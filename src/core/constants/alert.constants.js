@@ -1,0 +1,7 @@
+export const alertConstants = {
+  INFO: 'ALERT_INFO',
+  SUCCESS: 'ALERT_SUCCESS',
+  WARNING: 'ALERT_WARNING',
+  ERROR: 'ALERT_ERROR',
+  CLEAR: 'ALERT_CLEAR'
+};

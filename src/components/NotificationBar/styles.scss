@@ -1,0 +1,83 @@
+:local(.styles) {
+
+  padding: 1.2rem 1.6rem;
+  background-color: #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: gray;
+  position: relative;
+
+  .icon {
+    margin-right: 0.5rem;
+  }
+
+  &.info .icon {
+    fill: #00a2d3;
+  }
+  &.success .icon {
+    fill: #27ae60;
+  }
+  &.warning .icon {
+    fill: #f1c40f;
+  }
+  &.error .icon {
+    fill: #e74c3c;
+  }
+  .icon-close {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    svg {
+      fill: #CCCCCC;
+      width: 22;
+    }
+  }
+  .action {
+    justify-self: flex-end;
+  }
+
+  &.show {
+    pointer-events: auto;
+  }
+
+  [class^="effect-"].hide,
+  [class*=" effect-"].hide {
+    -webkit-animation-direction: reverse;
+    animation-direction: reverse;
+  }
+
+  &.effect-scale {
+    transform-origin: center top;
+  }
+  &.effect-scale.show {
+      -webkit-animation-name: animFlipDown;
+      animation-name: animFlipDown;
+      -webkit-animation-duration: 0.25s;
+      animation-duration: 0.25s;
+  }
+  &.effect-scale.hide {
+      -webkit-animation-name: animFlipUp;
+      animation-name: animFlipUp;
+      -webkit-animation-duration: 0.25s;
+      animation-duration: 0.25s;
+  }
+
+  @-webkit-keyframes animFlipDown {
+    0% { -webkit-transform: perspective(1000px) rotate3d(1,0,0,-90deg); }
+    100% { -webkit-transform: perspective(1000px); }
+  }
+  @keyframes animFlipDown {
+    0% { -webkit-transform: perspective(1000px) rotate3d(1,0,0,-90deg); transform: perspective(1000px) rotate3d(1,0,0,-90deg); }
+    100% { -webkit-transform: perspective(1000px); transform: perspective(1000px); }
+  }
+  @-webkit-keyframes animFlipUp {
+    0% { -webkit-transform: perspective(1000px) }
+    100% { -webkit-transform: perspective(1000px) rotate3d(1,0,0,-90deg); }
+  }
+  @keyframes animFlipUp {
+    0% { -webkit-transform: perspective(1000px); transform: perspective(1000px); }
+    100% { -webkit-transform: perspective(1000px) rotate3d(1,0,0,-90deg); transform: perspective(1000px) rotate3d(1,0,0,-90deg); }
+  }
+
+}
