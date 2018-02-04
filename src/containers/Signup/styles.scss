@@ -1,0 +1,54 @@
+:local(.styles) {
+  padding-top: 5rem;
+  .frame {
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+
+    header {
+      background-color: #2d3f52;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 4rem;
+    }
+    .content {
+      padding: 2rem 2rem 0;
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        & > div:not(.spacer) {
+          flex: 1;
+        }
+        .spacer {
+          width: 2rem;
+        }
+      }
+    }
+    h1 {
+      margin-bottom: 1rem;
+    }
+    .action-button {
+      background-color: #2d3f52;
+      min-height: 50px;
+      &:hover {
+        background-color: #16273a;
+      }
+    }
+    footer {
+      margin: 0 auto;
+      padding: 0 2rem 1.5rem;
+      text-align: center;
+      line-height: 19px;
+      font-size: 14px;
+      color: #bcb5b9;
+      div {
+          margin-top: 12px;
+      }
+      a {
+        color: #1976d2;
+      }
+    }
+  }
+
+}
