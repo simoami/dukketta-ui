@@ -6,6 +6,9 @@
   "env": {
     "start": {
       "presets": ["react-hmre", "stage-3"]
+    },
+    "build": {
+      "presets": ["stage-3"]      
     }
   }
 }
