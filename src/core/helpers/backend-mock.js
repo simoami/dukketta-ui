@@ -81,7 +81,7 @@ export function configureBackendMock() {
           return;
         }
 
-                // register user
+        // register user
         if (url.endsWith('/users/register') && opts.method === 'POST') {
                     // get new user object from post body
           let newUser = JSON.parse(opts.body);
@@ -109,7 +109,19 @@ export function configureBackendMock() {
           return;
         }
 
-                // delete user
+        // recover password
+        if (url.endsWith('/users/recoverPassword') && opts.method === 'POST') {
+
+          // respond 200 OK
+          resolve({
+            ok: true,
+            json: () => ({})
+          });
+
+          return;
+        }
+
+        // delete user
         if (url.match(/\/users\/\d+$/) && opts.method === 'DELETE') {
                     // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'Bearer fake-jwt-token') {
@@ -139,7 +151,7 @@ export function configureBackendMock() {
           return;
         }
 
-                // pass through any requests not handled above
+        // pass through any requests not handled above
         realFetch(url, opts).then(response => resolve(response));
 
       }, 500);

@@ -5,13 +5,15 @@ import { alertActions } from './';
 export const userActions = {
   login,
   logout,
-  register
+  register,
+  recoverPassword,
+  resetPassword
 };
 
-function login(username, password) {
+function login(email, password) {
   return dispatch => {
-    dispatch(request({ username }));
-    userService.login(username, password)
+    dispatch(request({ email }));
+    userService.login(email, password)
       .then(
         user => {
           dispatch(success(user));
@@ -53,4 +55,48 @@ function register(user) {
   function request(user) { return { type: userConstants.REGISTER_REQUEST, user } }
   function success(user) { return { type: userConstants.REGISTER_SUCCESS, user } }
   function failure(error) { return { type: userConstants.REGISTER_FAILURE, error } }
+}
+
+function recoverPassword(user) {
+  return dispatch => {
+    dispatch(request(user));
+
+    userService.recoverPassword(user)
+      .then(
+        user => {
+          dispatch(success(user));
+          dispatch(alertActions.success('A valid email was sent to you with details to reset your password.'));
+        },
+        error => {
+          dispatch(failure(error));
+          dispatch(alertActions.error(error));
+        }
+      );
+  };
+
+  function request(user) { return { type: userConstants.RECOVER_PASSWORD_REQUEST, user } }
+  function success(user) { return { type: userConstants.RECOVER_PASSWORD_SUCCESS, user } }
+  function failure(error) { return { type: userConstants.RECOVER_PASSWORD_FAILURE, error } }
+}
+
+function resetPassword(password) {
+  return dispatch => {
+    dispatch(request(password));
+
+    userService.resetPassword(password)
+      .then(
+        user => {
+          dispatch(success(user));
+          dispatch(alertActions.success('Your password was successfully updated.'));
+        },
+        error => {
+          dispatch(failure(error));
+          dispatch(alertActions.error(error));
+        }
+      );
+  };
+
+  function request(password) { return { type: userConstants.RESET_PASSWORD_REQUEST, password } }
+  function success(password) { return { type: userConstants.RESET_PASSWORD_SUCCESS, password } }
+  function failure(error) { return { type: userConstants.RESET_PASSWORD_FAILURE, error } }
 }

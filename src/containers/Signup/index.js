@@ -32,7 +32,7 @@ class SignupPage extends Component {
     super(props);
     this.state = {
       user: {
-        username: '',
+        email: '',
         password: '',
         firstName: '',
         lastName: ''
@@ -41,6 +41,7 @@ class SignupPage extends Component {
     };
     this.handleChange = this.handleChange.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
+    this.isValid = this.isValid.bind(this);
   }
   handleChange = name => event => {
     const {
@@ -55,6 +56,44 @@ class SignupPage extends Component {
         [name]: value
       }
     });
+    this.isValid(name);
+  }
+  isValid(name) {
+    let emailError, passwordError, firstNameError, lastNameError;
+    const value = this.state.user[name];
+    if (name === 'email') {
+      if (!value) {
+        emailError = 'Email is required';
+      } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(value)) {
+        emailError = 'Invalid email address';
+      }
+    }
+    if (name === 'password') {
+      if (!value) {
+        passwordError = 'Password is required';
+      } else if (!/(?=^.{8,}$)(?=.*\d)(?=.*[!@#$%^&*]+)(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/i.test(value)) {
+        passwordError = 'Weak password. Must contain at least 8 characters, \
+          one or more uppercase, one or more lowercase, one or more numeric, \
+          one or more special characters';
+      }
+    }
+    if (name === 'firstName') {
+      if (!value) {
+        firstNameError = 'First name is required';
+      }
+    }
+    if (name === 'lastName') {
+      if (!value) {
+        lastNameError = 'Last name is required';
+      }
+    }
+    this.setState({
+      emailError,
+      passwordError,
+      firstNameError,
+      lastNameError
+    });
+    return !emailError && !passwordError && !firstNameError && !lastNameError;
   }
   handleSubmit(e) {
     e.preventDefault();
@@ -67,7 +106,8 @@ class SignupPage extends Component {
     const {
       dispatch
     } = this.props;
-    if (user.firstName && user.lastName && user.username && user.password) {
+    if (this.isValid('email') && this.isValid('firstName')
+        && this.isValid('lastName') && this.isValid('password')) {
       dispatch(userActions.register(user));
     }
   }
@@ -75,7 +115,7 @@ class SignupPage extends Component {
   render() {
 
     const { registering, registered, alert, classes } = this.props;
-    const { user, submitted } = this.state;
+    const { user, emailError, passwordError, firstNameError, lastNameError, submitted } = this.state;
 
     // if registration is successful, take user to login
     if (registered) { return <Redirect to="/login" /> }
@@ -98,15 +138,15 @@ class SignupPage extends Component {
             <h1>Start using Dukketta!</h1>
 
             <TextField
-              id="username"
+              id="email"
               label="Email"
-              value={user.username}
+              value={user.email}
               margin="normal"
               placeholder="Enter your email"
-              helperText={(submitted && !user.username) ? 'Username is required' : ''}
+              helperText={submitted && emailError}
               fullWidth
-              error={submitted && !user.username}
-              onChange={this.handleChange('username')}
+              error={submitted && !!emailError}
+              onChange={this.handleChange('email')}
             />
             <div className="row">
             <TextField
@@ -115,8 +155,8 @@ class SignupPage extends Component {
               value={user.firstName}
               margin="normal"
               placeholder="Enter your first name"
-              helperText={(submitted && !user.firstName) ? 'First name is required' : ''}
-              error={submitted && !user.firstName}
+              helperText={submitted && firstNameError}
+              error={submitted && !!firstNameError}
               onChange={this.handleChange('firstName')}
             />
             <span className="spacer"/>
@@ -126,8 +166,8 @@ class SignupPage extends Component {
               value={user.lastName}
               margin="normal"
               placeholder="Enter your last name"
-              helperText={(submitted && !user.lastName) ? 'Last name is required' : ''}
-              error={submitted && !user.lastName}
+              helperText={submitted && lastNameError}
+              error={submitted && !!lastNameError}
               onChange={this.handleChange('lastName')}
             />
             </div>
@@ -138,9 +178,9 @@ class SignupPage extends Component {
               value={user.password}
               margin="normal"
               placeholder="Enter your password"
-              helperText={(submitted && !user.password) ? 'Password is required' : ''}
+              helperText={submitted && passwordError}
               fullWidth
-              error={submitted && !user.password}
+              error={submitted && !!passwordError}
               onChange={this.handleChange('password')}
             />
             <Button

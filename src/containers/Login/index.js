@@ -33,12 +33,13 @@ class LoginPage extends Component {
     // reset login status
     this.props.dispatch(userActions.logout());
     this.state = {
-      username: '',
+      email: '',
       password: '',
       submitted: false
     };
     this.handleChange = this.handleChange.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
+    this.isValid = this.isValid.bind(this);
   }
   handleChange = name => event => {
     const {
@@ -47,6 +48,26 @@ class LoginPage extends Component {
     this.setState({
       [name]: value
     });
+    this.isValid(name);
+  }
+  isValid(name) {
+    let emailError, passwordError;
+    const value = this.state[name];
+    if (name === 'email') {
+      if (!value) {
+        emailError = 'Email is required';
+      }
+    }
+    if (name === 'password') {
+      if (!value) {
+        passwordError = 'Password is required';
+      }
+    }
+    this.setState({
+      emailError,
+      passwordError
+    });
+    return !emailError && !passwordError;
   }
   handleSubmit(e) {
     e.preventDefault();
@@ -54,21 +75,21 @@ class LoginPage extends Component {
       submitted: true
     });
     const {
-      username,
+      email,
       password
     } = this.state;
     const {
       dispatch
     } = this.props;
-    if (username && password) {
-      dispatch(userActions.login(username, password));
+    if (this.isValid('email') && this.isValid('password')) {
+      dispatch(userActions.login(email, password));
     }
   }
 
   render() {
 
     const { loggingIn, loggedIn, alert, classes } = this.props;
-    const { username, password, submitted } = this.state;
+    const { email, password, emailError, passwordError, submitted } = this.state;
 
     if (loggedIn) {
       // registration successful. now take user to login
@@ -93,15 +114,15 @@ class LoginPage extends Component {
             <h1>Great to see you again!</h1>
 
             <TextField
-              id="username"
-              label="Username / Email"
-              value={username}
+              id="email"
+              label="Email"
+              value={email}
               margin="normal"
-              placeholder="Enter your Username"
-              helperText={(submitted && !username) ? 'Username is required' : ''}
+              placeholder="Enter your Email"
+              helperText={submitted && emailError}
               fullWidth
-              error={submitted && !username}
-              onChange={this.handleChange('username')}
+              error={submitted && !!emailError}
+              onChange={this.handleChange('email')}
             />
             <TextField
               id="password"
@@ -110,9 +131,9 @@ class LoginPage extends Component {
               value={password}
               margin="normal"
               placeholder="Enter your Password"
-              helperText={(submitted && !password) ? 'Password is required' : ''}
+              helperText={submitted && passwordError}
               fullWidth
-              error={submitted && !password}
+              error={submitted && !!passwordError}
               onChange={this.handleChange('password')}
             />
             <Button type="submit"

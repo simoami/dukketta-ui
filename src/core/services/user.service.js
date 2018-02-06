@@ -5,14 +5,16 @@ export const userService = {
   logout,
   register,
   getById,
-  update
+  update,
+  recoverPassword,
+  resetPassword
 };
 
-function login(username, password) {
+function login(email, password) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password })
+    body: JSON.stringify({ email, password })
   };
 
   return fetch('/users/authenticate', requestOptions)
@@ -68,10 +70,29 @@ function update(user) {
   return fetch('/users/' + user.id, requestOptions).then(handleResponse);
 }
 
+function recoverPassword(email) {
+  const requestOptions = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  };
+
+  return fetch('/users/recoverPassword', requestOptions).then(handleResponse);
+}
+
+function resetPassword(password) {
+  const requestOptions = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password })
+  };
+
+  return fetch('/users/restPassword', requestOptions).then(handleResponse);
+}
+
 function handleResponse(response) {
   if (!response.ok) {
     return Promise.reject(response.statusText);
   }
-
   return response.json();
 }
