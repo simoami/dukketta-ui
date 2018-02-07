@@ -7,36 +7,36 @@
 @import 'links';
 
 :global(body) {
-	position: relative;
-	height: 100vh;
-	//background-color: #EEEEEE;
-	background: linear-gradient(135deg, #d7d9e4 30%, #f9ede4 80%);
-	//background: linear-gradient(135deg,#00b7ea,#8ca246);
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
 
-	.header {
+  position: relative;
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  //background: linear-gradient(135deg, #d7d9e4 30%, #f9ede4 80%);
+  //background: linear-gradient(135deg,#00b7ea,#8ca246);
+
+  .header {
     border-bottom: 6px solid #0c6d6d;
     position: relative;
     height: auto;
-	}
-	.gradient {
-    background: #00b7ea;
-    background: linear-gradient(135deg,#00b7ea,#8ca246);
-		background:
-			linear-gradient(45deg, hsla(261, 78%, 48%, 1) 0%, hsla(261, 78%, 48%, 0) 70%),
-			linear-gradient(135deg, hsla(154, 77%, 50%, 1) 10%, hsla(154, 77%, 50%, 0) 80%),
-			linear-gradient(225deg, hsla(179, 43%, 37%, 1) 10%, hsla(8, 0%, 47%, 0) 80%),
-			linear-gradient(315deg, hsla(259, 77%, 47%, 1) 100%, hsla(259, 77%, 47%, 0) 70%);
-		// background:
-		// 		linear-gradient(45deg, hsla(271, 100%, 43%, 1) 0%, hsla(271, 100%, 43%, 0) 70%),
-		// 		linear-gradient(135deg, hsla(104, 95%, 47%, 1) 10%, hsla(104, 95%, 47%, 0) 80%),
-		// 		linear-gradient(225deg, hsla(205, 95%, 50%, 1) 10%, hsla(205, 95%, 50%, 0) 80%),
-		// 		linear-gradient(315deg, hsla(211, 99%, 44%, 1) 100%, hsla(211, 99%, 44%, 0) 70%);
-		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#00b7ea",endColorstr="#8ca246",GradientType=1);
+  }
+  .gradient {
+    //background: #00b7ea;
+    //background: linear-gradient(135deg,#00b7ea,#8ca246);
+    //filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#00b7ea",endColorstr="#8ca246",GradientType=1);
+    background:
+      linear-gradient(45deg, hsla(261, 78%, 48%, 1) 0%, hsla(261, 78%, 48%, 0) 70%),
+      linear-gradient(135deg, hsla(154, 77%, 50%, 1) 10%, hsla(154, 77%, 50%, 0) 80%),
+      linear-gradient(225deg, hsla(179, 43%, 37%, 1) 10%, hsla(8, 0%, 47%, 0) 80%),
+      linear-gradient(315deg, hsla(259, 77%, 47%, 1) 100%, hsla(259, 77%, 47%, 0) 70%);
+    // background:
+    // 		linear-gradient(45deg, hsla(271, 100%, 43%, 1) 0%, hsla(271, 100%, 43%, 0) 70%),
+    // 		linear-gradient(135deg, hsla(104, 95%, 47%, 1) 10%, hsla(104, 95%, 47%, 0) 80%),
+    // 		linear-gradient(225deg, hsla(205, 95%, 50%, 1) 10%, hsla(205, 95%, 50%, 0) 80%),
+    // 		linear-gradient(315deg, hsla(211, 99%, 44%, 1) 100%, hsla(211, 99%, 44%, 0) 70%);
     background-attachment: fixed;
-	}
-	.overlay {
+  }
+  .overlay {
     background: url(./triangles.png) 0 0 repeat;
     position: absolute;
     top: 0;
@@ -45,7 +45,7 @@
     height: 100%;
     opacity: .2;
     background-attachment: fixed;
-	}
+  }
 
   img {
     max-width: 100%;
@@ -70,16 +70,35 @@
     border: none;
   }
 
-	#root {
-		position: relative;
-		height: 100vh;
-	}
+  #root {
+    position: relative;
+    height: 100vh;
+  }
 
   .container {
     width: 1350px;
-		height: 100vh;
-		margin: auto;
-		background-color: white;
+    height: 100vh;
+    margin: auto;
+    background-color: white;
+  }
+
+  .mt5 {
+    margin-top: 5px;
+  }
+  .mt10 {
+    margin-top: 10px;
+  }
+  .mt20 {
+    margin-top: 20px;
+  }
+  .mt30 {
+    margin-top: 30px;
+  }
+  .mt40 {
+    margin-top: 40px;
+  }
+  .mt50 {
+    margin-top: 50px;
   }
 
 }

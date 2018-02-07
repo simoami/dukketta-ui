@@ -117,7 +117,7 @@ class RecoverPassword extends Component {
               color="primary"
               size="large"
               disabled={loading}
-              className={'action-button'}
+              className="action-button mt20"
               fullWidth
             >
               {!loading ? 'Recover Password' : <CircularProgress size={24} className={classes.buttonProgress} />}
