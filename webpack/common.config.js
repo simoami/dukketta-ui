@@ -3,7 +3,7 @@ const webpack = require('webpack');
 const merge = require('webpack-merge');
 const autoprefixer = require('autoprefixer');
 const OfflinePlugin = require('offline-plugin');
-
+const _ = require('lodash');
 
 const development = require('./dev.config.js');
 const production = require('./prod.config.js');
@@ -19,10 +19,37 @@ const PATHS = {
 
 process.env.BABEL_ENV = TARGET;
 
+const configFiles = {
+  start: 'config/dev.js',
+  build: 'config/prod.js'
+};
+const envConfig = require(path.join(__dirname, '..', configFiles[TARGET]));
+
+let target = development;
+let envPluginConfig = {
+  __CONFIG__: packinize(envConfig),
+  'process.env': {
+    NODE_ENV: '"development"'
+  },
+  __DEVELOPMENT__: true
+};
+
+
+if (TARGET === 'build') {
+  Object.assign(envPluginConfig, {
+    'process.env': {
+      NODE_ENV: '"production"'
+    },
+    __DEVELOPMENT__: false
+  });
+  target = production;
+}
+
+
 const common = {
   entry: [
     'babel-polyfill',
-    PATHS.app,
+    PATHS.app
   ],
 
   output: {
@@ -32,7 +59,7 @@ const common = {
 
   resolve: {
     extensions: ['.jsx', '.js', '.json', '.scss'],
-    modules: ['node_modules', PATHS.app],
+    modules: ['node_modules', PATHS.app]
   },
 
   module: {
@@ -44,10 +71,11 @@ const common = {
     {
       test: /\.jpe?g$|\.gif$|\.png$|\.svg$|\.woff$|\.ttf$|\.wav$|\.mp3$/,
       loader: "file-loader"
-    }],
+    }]
   },
 
   plugins: [
+    new webpack.DefinePlugin(envPluginConfig),
     new webpack.LoaderOptionsPlugin({
       options: {
         context: __dirname,
@@ -57,13 +85,16 @@ const common = {
       }
     })
   ]
-
 };
 
-if (TARGET === 'start' || !TARGET) {
-  module.exports = merge(development, common);
-}
+module.exports = merge(target, common);
 
-if (TARGET === 'build' || !TARGET) {
-  module.exports = merge(production, common);
+function packinize(obj){
+  _.each(obj, (v, i) => {
+    if(_.isString(v))
+      obj[i] = JSON.stringify(v)
+    else if(_.isObject(v) && !_.isFunction(v))
+      packinize(v)
+  })
+  return obj
 }

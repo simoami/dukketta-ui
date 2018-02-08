@@ -12,7 +12,7 @@ import { configureBackendMock }               from 'core/helpers/backend-mock';
 // global styles for entire app
 import './styles/app.scss';
 
-/* application containers */
+// Application containers
 import Authenticated          from 'containers/Authenticated';
 import Unauthenticated        from 'containers/Unauthenticated';
 import Home                   from 'containers/Home';
@@ -20,22 +20,16 @@ import Reports                from 'containers/Reports';
 import NotFound               from 'containers/NotFound';
 import Login                  from 'containers/Login';
 import Signup                 from 'containers/Signup';
+import RecoverPassword        from 'containers/RecoverPassword';
+import ResetPassword          from 'containers/ResetPassword';
 
 // setup fake backend
-if (common.isLocal()) {
+if (common.isLocal() && __CONFIG__.mockServer !== false) {
   configureBackendMock();
 }
 
 try { injectTapEventPlugin(); } catch (e) {
   // Do nothing, just preventing error
-}
-
-function RecoverPassword() {
-  return (<div>RecoverPassword</div>)
-}
-
-function ResetPassword() {
-  return (<div>ResetPassword</div>)
 }
 
 class App extends Component {

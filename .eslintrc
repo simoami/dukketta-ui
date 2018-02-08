@@ -45,5 +45,9 @@
           "Property": true
       }
     }]
+  },
+  "globals": {
+    "__CONFIG__": true,
+    "__DEVELOPMENT__": true
   }
 }

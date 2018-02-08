@@ -10,6 +10,9 @@ export const userService = {
   resetPassword
 };
 
+const apiServer = __CONFIG__.apiServer;
+const serverUrl = `${apiServer.url}${apiServer.basePath}`
+
 function login(email, password) {
   const requestOptions = {
     method: 'POST',
@@ -17,7 +20,7 @@ function login(email, password) {
     body: JSON.stringify({ email, password })
   };
 
-  return fetch('/users/authenticate', requestOptions)
+  return fetch(`${serverUrl}/users/authenticate`, requestOptions)
     .then(response => {
       if (!response.ok) {
         return Promise.reject(response.statusText);
@@ -47,7 +50,7 @@ function getById(id) {
     headers: authHeader()
   };
 
-  return fetch(`/users/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/${id}`, requestOptions).then(handleResponse);
 }
 
 function register(user) {
@@ -57,7 +60,7 @@ function register(user) {
     body: JSON.stringify(user)
   };
 
-  return fetch('/users/register', requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/register`, requestOptions).then(handleResponse);
 }
 
 function update(user) {
@@ -67,7 +70,7 @@ function update(user) {
     body: JSON.stringify(user)
   };
 
-  return fetch('/users/' + user.id, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/${user.id}`, requestOptions).then(handleResponse);
 }
 
 function recoverPassword(email) {
@@ -77,7 +80,7 @@ function recoverPassword(email) {
     body: JSON.stringify({ email })
   };
 
-  return fetch('/users/recoverPassword', requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/recoverPassword`, requestOptions).then(handleResponse);
 }
 
 function resetPassword(password) {
@@ -87,7 +90,7 @@ function resetPassword(password) {
     body: JSON.stringify({ password })
   };
 
-  return fetch('/users/restPassword', requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/restPassword`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {

@@ -23,7 +23,7 @@ module.exports = {
           },
           {
             loader: 'postcss-loader'
-          }, 
+          },
           {
             loader: 'sass-loader',
             options: {
@@ -41,12 +41,12 @@ module.exports = {
   },
 
   plugins: [
-    new webpack.DefinePlugin({
-      'process.env': {
-        NODE_ENV: '"production"',
-      },
-      __DEVELOPMENT__: false,
-    }),
+    // new webpack.DefinePlugin({
+    //   'process.env': {
+    //     NODE_ENV: '"production"',
+    //   },
+    //   __DEVELOPMENT__: false,
+    // }),
     new ExtractTextPlugin({filename:'bundle.css'}),
     new webpack.optimize.UglifyJsPlugin({
       compress: {
