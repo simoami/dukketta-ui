@@ -1,7 +1,10 @@
 import { userConstants } from 'core/constants';
 
 let user = JSON.parse(localStorage.getItem('user'));
-const initialState = user ? { loggedIn: true, user } : {};
+let token = JSON.parse(localStorage.getItem('token'));
+
+const loggedIn = token && token.expires ? new Date(token.expires) > new Date() : false;
+const initialState = loggedIn && user ? { loggedIn: true, user } : {};
 
 export function authentication(state = initialState, action) {
   switch (action.type) {

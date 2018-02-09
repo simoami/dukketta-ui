@@ -8,8 +8,8 @@ export function configureBackendMock() {
             // wrap in timeout to simulate server api call
       setTimeout(() => {
 
-                // authenticate
-        if (url.endsWith('/users/authenticate') && opts.method === 'POST') {
+        // authenticate
+        if (url.endsWith('/users/login') && opts.method === 'POST') {
                     // get parameters from post request
           let params = JSON.parse(opts.body);
 
@@ -22,12 +22,19 @@ export function configureBackendMock() {
                         // if login details are valid return user details and fake jwt token
             let user = filteredUsers[0];
             let responseJson = {
-              id: user.id,
-              username: user.username,
-              firstName: user.firstName,
-              lastName: user.lastName,
-              token: 'fake-jwt-token'
+              // fake-token
+              id: 'fake-token',
+              ttl: 1209600,
+              created: '2018-02-09T03:12:32.998Z',
+              userId: user.id
             };
+            // {
+            //   id: user.id,
+            //     username: user.username,
+            //   firstName: user.firstName,
+            //   lastName: user.lastName,
+            //   token: 'fake-jwt-token',
+            // }
             resolve({
               ok: true,
               json: () => responseJson
@@ -40,17 +47,24 @@ export function configureBackendMock() {
           return;
         }
 
-                // get users
+        if (url.endsWith('/users/logout') && opts.method === 'POST') {
+          resolve({
+            ok: true
+          });
+          return;
+        }
+
+          // get users
         if (url.endsWith('/users') && opts.method === 'GET') {
                     // check for fake auth token in header and return users if valid, this security is implemented server side in a real application
-          if (opts.headers && opts.headers.Authorization === 'Bearer fake-jwt-token') {
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
             resolve({
               ok: true,
               json: () => users
             });
           } else {
                         // return 401 not authorised if token is null or invalid
-            reject('Unauthorised');
+            reject('Unauthorized');
           }
 
           return;
@@ -59,7 +73,7 @@ export function configureBackendMock() {
                 // get user by id
         if (url.match(/\/users\/\d+$/) && opts.method === 'GET') {
                     // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
-          if (opts.headers && opts.headers.Authorization === 'Bearer fake-jwt-token') {
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
                         // find user by id in users array
             let urlParts = url.split('/');
             let id = parseInt(urlParts[urlParts.length - 1]);
@@ -75,27 +89,27 @@ export function configureBackendMock() {
             });
           } else {
                         // return 401 not authorised if token is null or invalid
-            reject('Unauthorised');
+            reject('Unauthorized');
           }
 
           return;
         }
 
         // register user
-        if (url.endsWith('/users/register') && opts.method === 'POST') {
+        if (url.endsWith('/users') && opts.method === 'POST') {
                     // get new user object from post body
           let newUser = JSON.parse(opts.body);
 
                     // validation
           let duplicateUser = users.filter(user => {
-            return user.username === newUser.username;
+            return user.email === newUser.email;
           }).length;
           if (duplicateUser) {
-            reject('Username "' + newUser.username + '" is already taken');
+            reject('Email "' + newUser.username + '" is already taken');
             return;
           }
 
-                    // save new user
+          // save new user
           newUser.id = users.length ? Math.max(...users.map(user => user.id)) + 1 : 1;
           users.push(newUser);
           localStorage.setItem('users', JSON.stringify(users));
@@ -103,7 +117,7 @@ export function configureBackendMock() {
                     // respond 200 OK
           resolve({
             ok: true,
-            json: () => ({})
+            json: () => newUser
           });
 
           return;
@@ -124,7 +138,7 @@ export function configureBackendMock() {
         // delete user
         if (url.match(/\/users\/\d+$/) && opts.method === 'DELETE') {
                     // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
-          if (opts.headers && opts.headers.Authorization === 'Bearer fake-jwt-token') {
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
                         // find user by id in users array
             let urlParts = url.split('/');
             let id = parseInt(urlParts[urlParts.length - 1]);
@@ -145,7 +159,7 @@ export function configureBackendMock() {
             });
           } else {
                         // return 401 not authorised if token is null or invalid
-            reject('Unauthorised');
+            reject('Unauthorized');
           }
 
           return;

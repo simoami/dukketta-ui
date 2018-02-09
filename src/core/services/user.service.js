@@ -20,7 +20,7 @@ function login(email, password) {
     body: JSON.stringify({ email, password })
   };
 
-  return fetch(`${serverUrl}/users/authenticate`, requestOptions)
+  return fetch(`${serverUrl}/users/login`, requestOptions)
     .then(response => {
       if (!response.ok) {
         return Promise.reject(response.statusText);
@@ -28,20 +28,35 @@ function login(email, password) {
 
       return response.json();
     })
-    .then(user => {
+    .then(token => {
       // login successful if there's a jwt token in the response
-      if (user && user.token) {
-          // store user details and jwt token in local storage to keep user logged in between page refreshes
-        localStorage.setItem('user', JSON.stringify(user));
+      if (!token && token.id) {
+        return Promise.reject('Login failed');
       }
-
+      // store user details and jwt token in local storage to keep user logged in between page refreshes
+      token.expires = new Date(new Date().getTime() + (token.ttl * 1000)).toISOString();
+      localStorage.setItem('token', JSON.stringify(token));
+      return getById(token.userId);
+    })
+    .then((user) => {
+      localStorage.setItem('user', JSON.stringify(user));
       return user;
     });
 }
 
 function logout() {
-    // remove user from local storage to log user out
-  localStorage.removeItem('user');
+  const requestOptions = {
+    method: 'POST',
+    headers: authHeader()
+  };
+
+  return fetch(`${serverUrl}/users/logout`, requestOptions)
+    .then(() => {
+      // remove user from local storage to log user out
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      return true;
+    })
 }
 
 function getById(id) {
@@ -60,7 +75,7 @@ function register(user) {
     body: JSON.stringify(user)
   };
 
-  return fetch(`${serverUrl}/users/register`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users`, requestOptions).then(handleResponse);
 }
 
 function update(user) {

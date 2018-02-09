@@ -111,7 +111,7 @@ class LoginPage extends Component {
           >
           <div className="content">
 
-            <h1>Great to see you again!</h1>
+            <h1>Sign in</h1>
 
             <TextField
               id="email"

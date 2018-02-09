@@ -20,7 +20,7 @@ function login(email, password) {
         },
         error => {
           dispatch(failure(error));
-          dispatch(alertActions.error(error));
+          dispatch(alertActions.error('Invalid email or password. Please try again'));
         }
       );
   };

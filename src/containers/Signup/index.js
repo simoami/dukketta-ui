@@ -71,11 +71,15 @@ class SignupPage extends Component {
     if (name === 'password') {
       if (!value) {
         passwordError = 'Password is required';
-      } else if (!/(?=^.{8,}$)(?=.*\d)(?=.*[!@#$%^&*]+)(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/i.test(value)) {
-        passwordError = 'Weak password. Must contain at least 8 characters, \
-          one or more uppercase, one or more lowercase, one or more numeric, \
-          one or more special characters';
+      } else if (!/(?=^.{6,}$)(?=.*\d)(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/i.test(value)) {
+        passwordError = 'Weak password. Must contain at least 6 characters, \
+          one or more uppercase, one or more lowercase, one or more numeric';
       }
+      // } else if (!/(?=^.{8,}$)(?=.*\d)(?=.*[!@#$%^&*]+)(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/i.test(value)) {
+      //   passwordError = 'Weak password. Must contain at least 8 characters, \
+      //     one or more uppercase, one or more lowercase, one or more numeric, \
+      //     one or more special characters';
+      // }
     }
     if (name === 'firstName') {
       if (!value) {
@@ -139,6 +143,7 @@ class SignupPage extends Component {
 
             <TextField
               id="email"
+              autoComplete="username"
               label="Email"
               value={user.email}
               margin="normal"
@@ -151,6 +156,7 @@ class SignupPage extends Component {
             <div className="row">
             <TextField
               id="firstName"
+              autoComplete="given-name"
               label="First"
               value={user.firstName}
               margin="normal"
@@ -162,6 +168,7 @@ class SignupPage extends Component {
             <span className="spacer"/>
             <TextField
               id="lastName"
+              autoComplete="family-name"
               label="Last"
               value={user.lastName}
               margin="normal"
@@ -173,6 +180,7 @@ class SignupPage extends Component {
             </div>
             <TextField
               id="password"
+              autoComplete="new-password"
               label="Password"
               type="password"
               value={user.password}
@@ -201,8 +209,7 @@ class SignupPage extends Component {
             Already have an account? <Link to="/login">Login here</Link>
           </div>
           <div>
-            By clicking ‘Sign up’, I agree to Dukketta’s
-            <Link to="/terms">Terms of Service</Link>
+            By clicking ‘Sign up’, I agree to Dukketta’s <Link to="/terms">Terms of Service</Link>
           </div>
         </footer>
       </Paper>
