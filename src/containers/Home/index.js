@@ -109,6 +109,10 @@ class Home extends Component {
     this.setState({ projectOptionsAnchorEl: null, entityOptionsAnchorEl: null });
   };
 
+  handleDeleteProjectClose = () => {
+    this.setState({ deleteProjectOpen: false });
+  };
+
   render() {
     const { classes } = this.props;
     const {
@@ -261,8 +265,8 @@ class Home extends Component {
             </DialogContentText>
           </DialogContent>
           <DialogActions>
-            <Button onClick={this.handleDeleteProjectClose} color="primary">Cancel</Button>
-            <Button onClick={this.handleDeleteProjectClose} color="primary" autoFocus>Ok</Button>
+            <Button onClick={this.handleDeleteProjectClose} color="primary">No</Button>
+            <Button onClick={this.handleDeleteProjectClose} color="primary" autoFocus>Yes</Button>
           </DialogActions>
         </Dialog>
 
