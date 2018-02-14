@@ -24,6 +24,11 @@ let muiTheme = createMuiTheme({
       secondary: gray[600]
     }
   },
+  typography: {
+    subheading: {
+      fontSize: 'inherit'
+    }
+  },
   spacing: {
     unit: 5
   },
@@ -76,6 +81,26 @@ muiTheme = {
         fontSize: '0.7rem',
         lineHeight: '1.4em',
         color: '#6C747D'
+      }
+    },
+    MuiDialogTitle: {
+      root: {
+        padding: '20px 20px 15px'
+      }
+    },
+    MuiDialogContent: {
+      root: {
+        padding: '0 20px 15px 20px'
+      }
+    },
+    MuiDialogActions: {
+      root: {
+        margin: '8px 4px'
+      }
+    },
+    MuiTypography: {
+      title: {
+        fontWeight: 400
       }
     }
   }

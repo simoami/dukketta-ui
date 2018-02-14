@@ -2,12 +2,12 @@ import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from 'material-ui/styles';
 import { PageLayout, Content } from 'containers/PageLayout';
+import Fade from 'material-ui/transitions/Fade';
 
 // Components
 import Snackbar               from 'material-ui/Snackbar';
 import Divider                from 'material-ui/Divider';
 import Menu, { MenuItem }     from 'material-ui/Menu';
-import { Panel, PanelHeader } from 'components/Panel';
 import Button                 from 'material-ui/Button';
 import IconButton             from 'material-ui/IconButton';
 import Header                 from 'containers/Header';
@@ -27,9 +27,15 @@ import {
   MoreVert as MoreVertIcon,
   Business as BusinessIcon
 }                             from 'material-ui-icons';
+import Dialog, {
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle
+}                             from 'material-ui/Dialog';
+import { Panel, PanelHeader } from 'components/Panel';
 import EntityIcon             from './icon-entity.png'
 
-console.log(EntityIcon);
 /* component styles */
 import { styles } from './styles.scss';
 
@@ -67,9 +73,10 @@ class Home extends Component {
   }
 
   state = {
-    open: true,
+    snackbarOpen: false,
     projectOptionsAnchorEl: null,
-    entityOptionsAnchorEl: null
+    entityOptionsAnchorEl: null,
+    deleteProjectOpen: false
   };
 
   handleSnackbarClose = (event, reason) => {
@@ -104,7 +111,11 @@ class Home extends Component {
 
   render() {
     const { classes } = this.props;
-    const { projectOptionsAnchorEl, entityOptionsAnchorEl } = this.state;
+    const {
+      snackbarOpen,
+      projectOptionsAnchorEl,
+      entityOptionsAnchorEl
+    } = this.state;
 
     const projects = [
       {
@@ -131,7 +142,7 @@ class Home extends Component {
         <Header />
         <Snackbar
           message="Test"
-          open={this.state.open}
+          open={snackbarOpen}
           anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
           autoHideDuration={6000} onClose={this.handleSnackbarClose}
           SnackbarContentProps={{ className: classes.snackbarContent }}
@@ -151,7 +162,6 @@ class Home extends Component {
             { projects.map(project => (
 
               <Card className="card" key={project.id}>
-
                 <CardHeader
                 avatar={
                 <BusinessIcon aria-label="Project" className="icon"/>
@@ -218,10 +228,11 @@ class Home extends Component {
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+          transition={Fade}
         >
           <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
           <Divider/>
-          <MenuItem onClick={this.handleOptionsClose}>Delete</MenuItem>
+          <MenuItem onClick={() => { this.handleOptionsClose(); this.state.deleteProjectOpen = true; }}>Delete</MenuItem>
         </Menu>
         <Menu
           anchorEl={entityOptionsAnchorEl}
@@ -230,11 +241,30 @@ class Home extends Component {
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+          transition={Fade}
         >
           <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
           <Divider/>
           <MenuItem onClick={this.handleOptionsClose}>Delete</MenuItem>
         </Menu>
+
+        <Dialog
+          open={this.state.deleteProjectOpen}
+          onClose={this.handleDeleteProjectClose}
+          aria-labelledby="alert-dialog-title"
+          aria-describedby="alert-dialog-description"
+        >
+          <DialogTitle>{"Delete Project"}</DialogTitle>
+          <DialogContent>
+            <DialogContentText>
+              Are you sure you want to delete this project?
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={this.handleDeleteProjectClose} color="primary">Cancel</Button>
+            <Button onClick={this.handleDeleteProjectClose} color="primary" autoFocus>Ok</Button>
+          </DialogActions>
+        </Dialog>
 
       </div>
     );
