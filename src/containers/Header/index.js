@@ -67,7 +67,7 @@ class Header extends Component {
         <MuiThemeProvider theme={darkTheme}>
           <AppBar position="static" color="inherit">
             <Toolbar style={{ alignItems: 'stretch' }}>
-              <Logo style={{ width: 140 }} />
+              <Logo style={{ width: 196 }} />
               <PageNavigation style={{ flex: 1 }} />
               <TopRightBar/>
             </Toolbar>

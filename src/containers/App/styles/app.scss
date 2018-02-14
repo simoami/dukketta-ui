@@ -79,7 +79,7 @@
     width: 1350px;
     height: 100vh;
     margin: auto;
-    background-color: white;
+    background: map_get($light-colors, 3);
   }
 
   .mt5 {
@@ -100,6 +100,75 @@
   .mt50 {
     margin-top: 50px;
   }
+
+  button.outline {
+    border: 1px solid;
+    border-radius: 22px;
+    text-transform: none;
+    border-color: #BFC5CE;
+    color: inherit;
+    padding: 0 0.7rem;
+    min-height: 30px;
+    background: transparent;
+    &:hover {
+      background: #9CA5AF;
+      border-color: #9CA5AF;
+      color: white;
+    }
+  }
+
+  /*
+  ref: https://bloomer.js.org/#/documentation/components/menu
+  .menu {
+    font-size: 1rem;
+  }
+  .menu-label {
+    color: #7a7a7a;
+    font-size: .75em;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .menu-label:not(:first-child) {
+    margin-top: 1em;
+  }
+  .menu-label:not(:last-child) {
+    margin-bottom: 1em;
+  }
+  .menu-list {
+    line-height: 1.25;
+  }
+  .menu-list a {
+    border-radius: 2px;
+    color: #4a4a4a;
+    display: block;
+    padding: .5em .75em;
+  }
+  <aside class="menu" style="margin-bottom: 15px;">
+    <p class="menu-label">General</p>
+    <ul class="menu-list">
+      <li><a>Dashboard</a></li>
+      <li><a>Customers</a></li>
+    </ul>
+    <p class="menu-label">Administration</p>
+    <ul class="menu-list">
+      <li><a>Team Settings</a></li>
+      <li><a class="is-active">Manage Your Team</a></li>
+      <ul class="menu-list">
+        <li><a>Members</a></li>
+        <li><a>Plugins</a></li>
+        <li><a>Add a Member</a></li>
+      </ul>
+      <li><a>Invitations</a></li>
+      <li><a>Authentication</a></li>
+    </ul>
+    <p class="menu-label">Transactions</p>
+    <ul class="menu-list">
+      <li><a>Payments</a></li>
+      <li><a>Transfers</a></li>
+      <li><a>Balance</a></li>
+    </ul>
+  </aside>
+   */
 
 }
 

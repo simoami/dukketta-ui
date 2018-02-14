@@ -1,12 +1,38 @@
-import React, { Component } from 'react';
-import Snackbar             from 'material-ui/Snackbar';
-import PropTypes from 'prop-types';
-import { withStyles } from 'material-ui/styles';
+import React, { Component }   from 'react';
+import PropTypes              from 'prop-types';
+import { withStyles }         from 'material-ui/styles';
+import { PageLayout, Content } from 'containers/PageLayout';
 
+// Components
+import Snackbar               from 'material-ui/Snackbar';
+import Divider                from 'material-ui/Divider';
+import Menu, { MenuItem }     from 'material-ui/Menu';
+import { Panel, PanelHeader } from 'components/Panel';
+import Button                 from 'material-ui/Button';
+import IconButton             from 'material-ui/IconButton';
+import Header                 from 'containers/Header';
+import Card, {
+  CardHeader,
+  CardContent
+}                             from 'material-ui/Card';
+import List, {
+  ListItem,
+  ListItemIcon,
+  ListItemSecondaryAction,
+  ListItemText,
+  ListSubheader
+}                             from 'material-ui/List';
+import {
+  Add as AddIcon,
+  MoreVert as MoreVertIcon,
+  Business as BusinessIcon
+}                             from 'material-ui-icons';
+import EntityIcon             from './icon-entity.png'
+
+console.log(EntityIcon);
 /* component styles */
 import { styles } from './styles.scss';
 
-import Header     from 'containers/Header';
 
 const styles1 = theme => ({
   snackbar: {
@@ -14,6 +40,24 @@ const styles1 = theme => ({
   },
   snackbarContent: {
     background: '#00a2d3'
+  },
+  leftIcon: {
+    marginRight: theme.spacing.unit / 2
+  },
+  rightIcon: {
+    marginLeft: theme.spacing.unit / 2
+  },
+  cardContent: {
+    padding: 0,
+    '&:last-child': {
+      paddingBottom: theme.spacing.unit
+    }
+  },
+  listItem: {
+    padding: '0 24px 0 8px'
+  },
+  optionsAction: {
+    right: '1em'
   }
 });
 
@@ -23,7 +67,9 @@ class Home extends Component {
   }
 
   state = {
-    open: true
+    open: true,
+    projectOptionsAnchorEl: null,
+    entityOptionsAnchorEl: null
   };
 
   handleSnackbarClose = (event, reason) => {
@@ -34,9 +80,52 @@ class Home extends Component {
     this.setState({ open: false });
   };
 
+  handleEntityClick = value => () => {
+    console.log('Open Entity: ', value);
+  };
+
+  handleAddEntity = value => () => {
+    console.log('Add new entity to project:', value)
+  };
+
+  handleProjectOptionsClick = project => event => {
+    console.log('Showing options for project:', project);
+    this.setState({ projectOptionsAnchorEl: event.currentTarget });
+  };
+
+  handleEntityOptionsClick = (project, entity) => (event) => {
+    console.log('Showing options for entity:', project, entity);
+    this.setState({ entityOptionsAnchorEl: event.currentTarget });
+  };
+
+  handleOptionsClose = () => {
+    this.setState({ projectOptionsAnchorEl: null, entityOptionsAnchorEl: null });
+  };
 
   render() {
     const { classes } = this.props;
+    const { projectOptionsAnchorEl, entityOptionsAnchorEl } = this.state;
+
+    const projects = [
+      {
+        id: 1,
+        name: 'Default Project',
+        description: 'This is a short summary of the project',
+        entities: [
+          { id: 1, name: 'Entity One', description: 'This is a short summary of the entity' },
+          { id: 2, name: 'Entity Two', description: null }
+        ]
+      },
+      {
+        id: 2,
+        name: 'Second Project',
+        description: null,
+        entities: [
+          { id: 3, name: 'Entity Three', description: 'This is a short summary of the entity' }
+        ]
+      }
+    ];
+
     return (
       <div className={['container', styles].join(' ')}>
         <Header />
@@ -48,8 +137,105 @@ class Home extends Component {
           SnackbarContentProps={{ className: classes.snackbarContent }}
           className={classes.snackbar}
         />
+        <Panel square>
+          <PanelHeader title="Projects">
+            <Button className="outline" size="small">
+              <AddIcon className={classes.leftIcon} />
+              Add Project</Button>
+          </PanelHeader>
+        </Panel>
+        <PageLayout fluid>
+          {/*<Sidebar style={{marginTop: 20}}>Left Nav</Sidebar>*/}
+          <Content style={{marginTop: 20, marginLeft: 20, marginRight: 20}}>
 
-        <h1>Home</h1>
+            { projects.map(project => (
+
+              <Card className="card" key={project.id}>
+
+                <CardHeader
+                avatar={
+                <BusinessIcon aria-label="Project" className="icon"/>
+              }
+                action={
+                <div className="options">
+                  <Button
+                    size="small"
+                    color="inherit"
+                    onClick={this.handleAddEntity(project.id)}
+                  >Add Entity</Button>
+                  <IconButton
+                    color="inherit"
+                    aria-label="Options"
+                    aria-owns={open ? 'menu-appbar' : null}
+                    aria-haspopup="true"
+                    onClick={this.handleProjectOptionsClick(project.id)}
+                  ><MoreVertIcon/></IconButton>
+                </div>
+              }
+                title={project.name}
+                subheader={project.description}
+                />
+                <CardContent className={classes.cardContent}>
+                  <div className="row-details">
+                    <List subheader={<ListSubheader className="subheader">Entities</ListSubheader>}>
+                    {project.entities.map(entity => (
+                      <ListItem
+                        key={entity.id}
+                        dense
+                        button
+                        className="entity"
+                        onClick={this.handleEntityClick(entity.id)}
+                      >
+                        <ListItemIcon className="icon">
+                          <img src={EntityIcon}/>
+                        </ListItemIcon>
+                        <ListItemText
+                          className={classes.listItem}
+                          primary={entity.name}
+                          secondary={entity.description || null}
+                        />
+                        <ListItemSecondaryAction className={classes.optionsAction}>
+                          <IconButton
+                            aria-label="Options"
+                            aria-owns={open ? 'menu-appbar' : null}
+                            aria-haspopup="true"
+                            onClick={this.handleEntityOptionsClick(project.id, entity.id)}
+                          ><MoreVertIcon/></IconButton>
+                        </ListItemSecondaryAction>
+                      </ListItem>
+                    ))}
+                    </List>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </Content>
+        </PageLayout>
+        <Menu
+          anchorEl={projectOptionsAnchorEl}
+          open={Boolean(projectOptionsAnchorEl)}
+          onClose={this.handleOptionsClose}
+          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          getContentAnchorEl={null}
+          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        >
+          <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
+          <Divider/>
+          <MenuItem onClick={this.handleOptionsClose}>Delete</MenuItem>
+        </Menu>
+        <Menu
+          anchorEl={entityOptionsAnchorEl}
+          open={Boolean(entityOptionsAnchorEl)}
+          onClose={this.handleOptionsClose}
+          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          getContentAnchorEl={null}
+          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        >
+          <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
+          <Divider/>
+          <MenuItem onClick={this.handleOptionsClose}>Delete</MenuItem>
+        </Menu>
+
       </div>
     );
   }

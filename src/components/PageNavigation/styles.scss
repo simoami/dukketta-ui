@@ -1,12 +1,19 @@
 :local(.styles) {
   display: flex;
   align-items: stretch;
+  a {
+    border-radius: 0;
+  }
   a:not(.active) {
     opacity: 0.6;
   }
+  a:hover {
+    opacity: 1;
+    background-color: rgba(0,0,0, 0.3)
+  }
   a.active {
-    background-color: rgba(0,0,0, 0.3);
-    /*rgba(255,255,255, 0.1); #006596*/
+    background: #4489d6;
+    color: white;
   }
 
 }
