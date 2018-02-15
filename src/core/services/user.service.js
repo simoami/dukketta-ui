@@ -11,7 +11,7 @@ export const userService = {
 };
 
 const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`
+const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
 function login(email, password) {
   const requestOptions = {

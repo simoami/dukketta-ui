@@ -15,7 +15,7 @@ import './styles/app.scss';
 // Application containers
 import Authenticated          from 'containers/Authenticated';
 import Unauthenticated        from 'containers/Unauthenticated';
-import Home                   from 'containers/Home';
+import Projects               from 'containers/Projects';
 import Reports                from 'containers/Reports';
 import NotFound               from 'containers/NotFound';
 import Login                  from 'containers/Login';
@@ -45,7 +45,7 @@ class App extends Component {
     return (
       <Router>
         <Switch>
-          <Authenticated exact path="/" component={Home} {...appProps} />
+          <Authenticated exact path="/" component={Projects} {...appProps} />
           <Authenticated path="/reports" component={Reports} {...appProps} />
           <Unauthenticated path="/login" component={Login} {...appProps}/>
           <Unauthenticated path="/signup" component={Signup} {...appProps}/>

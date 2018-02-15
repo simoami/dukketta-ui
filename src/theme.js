@@ -11,7 +11,7 @@ const shadowAmbientShadowOpacity = 0.12 - 0.1;
 let muiTheme = createMuiTheme({
   palette: {
     primary: {
-      main: blue[700]
+      main: blue[500]
     },
     // secondary: {
     //   main: blueGrey[900]
