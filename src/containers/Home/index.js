@@ -23,7 +23,6 @@ import List, {
   ListSubheader
 }                             from 'material-ui/List';
 import {
-  Add as AddIcon,
   MoreVert as MoreVertIcon,
   Business as BusinessIcon
 }                             from 'material-ui-icons';
@@ -53,6 +52,9 @@ const styles1 = theme => ({
   rightIcon: {
     marginLeft: theme.spacing.unit / 2
   },
+  pageCardHeader: {
+    margin: 0
+  },
   cardContent: {
     padding: 0,
     '&:last-child': {
@@ -80,40 +82,52 @@ class Home extends Component {
   };
 
   handleSnackbarClose = (event, reason) => {
+
     if (reason === 'clickaway') {
       return;
     }
-
     this.setState({ open: false });
   };
 
+  handleAddProject = () => {
+
+    console.log('Add new project');
+  };
+
   handleEntityClick = value => () => {
+
     console.log('Open Entity: ', value);
   };
 
   handleAddEntity = value => () => {
+
     console.log('Add new entity to project:', value)
   };
 
   handleProjectOptionsClick = project => event => {
+
     console.log('Showing options for project:', project);
     this.setState({ projectOptionsAnchorEl: event.currentTarget });
   };
 
   handleEntityOptionsClick = (project, entity) => (event) => {
+
     console.log('Showing options for entity:', project, entity);
     this.setState({ entityOptionsAnchorEl: event.currentTarget });
   };
 
   handleOptionsClose = () => {
+
     this.setState({ projectOptionsAnchorEl: null, entityOptionsAnchorEl: null });
   };
 
   handleDeleteProjectClose = () => {
+
     this.setState({ deleteProjectOpen: false });
   };
 
   render() {
+
     const { classes } = this.props;
     const {
       snackbarOpen,
@@ -154,11 +168,15 @@ class Home extends Component {
         />
         <Panel square>
           <PanelHeader title="Projects">
-            <Button className="outline" size="small">
-              <AddIcon className={classes.leftIcon} />
+            <Button
+              raised
+              color="primary"
+              onClick={this.handleAddProject}
+            >
               Add Project</Button>
           </PanelHeader>
         </Panel>
+
         <PageLayout fluid>
           {/*<Sidebar style={{marginTop: 20}}>Left Nav</Sidebar>*/}
           <Content style={{marginTop: 20, marginLeft: 20, marginRight: 20}}>
