@@ -1,5 +1,5 @@
-import { projectConstants } from 'core/constants';
-import { projectService } from 'core/services';
+import { projectConstants as constants } from 'core/constants';
+import { projectService as service } from 'core/services';
 import { alertActions } from './';
 
 export const projectActions = {
@@ -7,8 +7,6 @@ export const projectActions = {
   getById,
   create,
   update,
-  deleteOpenPrompt,
-  deleteClosePrompt,
   deleteProject
 };
 
@@ -16,10 +14,10 @@ function getAll() {
   return dispatch => {
     dispatch(request());
 
-    projectService.getAll()
+    service.getAll()
       .then(
-        projects => {
-          dispatch(success(projects));
+        items => {
+          dispatch(success(items));
         },
         error => {
           dispatch(failure(error));
@@ -28,19 +26,19 @@ function getAll() {
       );
   };
 
-  function request() { return { type: projectConstants.GETALL_REQUEST } }
-  function success(projects) { return { type: projectConstants.GETALL_SUCCESS, projects } }
-  function failure(error) { return { type: projectConstants.GETALL_FAILURE, error } }
+  function request() { return { type: constants.GETALL_REQUEST } }
+  function success(items) { return { type: constants.GETALL_SUCCESS, items } }
+  function failure(error) { return { type: constants.GETALL_FAILURE, error } }
 }
 
 function getById(id) {
   return dispatch => {
     dispatch(request(id));
 
-    projectService.getById(id)
+    service.getById(id)
       .then(
-        project => {
-          dispatch(success(project));
+        item => {
+          dispatch(success(item));
         },
         error => {
           dispatch(failure(error));
@@ -49,20 +47,20 @@ function getById(id) {
       );
   };
 
-  function request() { return { type: projectConstants.GETBYID_REQUEST } }
-  function success(project) { return { type: projectConstants.GETBYID_SUCCESS, project } }
-  function failure(error) { return { type: projectConstants.GETBYID_FAILURE, error } }
+  function request() { return { type: constants.GETBYID_REQUEST } }
+  function success(item) { return { type: constants.GETBYID_SUCCESS, item } }
+  function failure(error) { return { type: constants.GETBYID_FAILURE, error } }
 }
 
-function create(project) {
+function create(item) {
   return dispatch => {
-    dispatch(request(project));
+    dispatch(request(item));
 
-    projectService.create(project)
+    service.create(item)
       .then(
-        project => {
-          dispatch(success(project));
-          dispatch(alertActions.success(`Project ${project.name} successfully created`));
+        item => {
+          dispatch(success(item));
+          dispatch(alertActions.success(`Project ${item.name} successfully created`));
         },
         error => {
           dispatch(failure(error));
@@ -71,20 +69,20 @@ function create(project) {
       );
   };
 
-  function request(project) { return { type: projectConstants.CREATE_REQUEST, project } }
-  function success(project) { return { type: projectConstants.CREATE_SUCCESS, project } }
-  function failure(error) { return { type: projectConstants.CREATE_FAILURE, error } }
+  function request(item) { return { type: constants.CREATE_REQUEST, item } }
+  function success(item) { return { type: constants.CREATE_SUCCESS, item } }
+  function failure(error) { return { type: constants.CREATE_FAILURE, error } }
 }
 
-function update(project) {
+function update(item) {
   return dispatch => {
-    dispatch(request(project));
+    dispatch(request(item));
 
-    projectService.update(project)
+    service.update(item)
       .then(
-        project => {
-          dispatch(success(project));
-          dispatch(alertActions.success(`Project ${project.name} successfully updated`));
+        item => {
+          dispatch(success(item));
+          dispatch(alertActions.success(`Project ${item.name} successfully updated`));
         },
         error => {
           dispatch(failure(error));
@@ -93,26 +91,18 @@ function update(project) {
       );
   };
 
-  function request(project) { return { type: projectConstants.CREATE_REQUEST, project } }
-  function success(project) { return { type: projectConstants.CREATE_SUCCESS, project } }
-  function failure(error) { return { type: projectConstants.CREATE_FAILURE, error } }
+  function request(item) { return { type: constants.CREATE_REQUEST, item } }
+  function success(item) { return { type: constants.CREATE_SUCCESS, item } }
+  function failure(error) { return { type: constants.CREATE_FAILURE, error } }
 }
 
-function deleteOpenPrompt(project) {
-  return { type: projectConstants.DELETE_OPEN_PROMPT, project };
-}
-
-function deleteClosePrompt() {
-  return { type: projectConstants.DELETE_CLOSE_PROMPT };
-}
-
-function deleteProject(project) {
+function deleteProject(item) {
   return dispatch => {
-    dispatch(request({ project }));
-    return projectService.deleteById(project.id)
+    dispatch(request({ item }));
+    return service.deleteById(item.id)
       .then(
-        project => {
-          dispatch(success(project));
+        () => {
+          dispatch(success(item));
         },
         error => {
           dispatch(failure(error));
@@ -121,8 +111,8 @@ function deleteProject(project) {
       );
   };
 
-  function request(project) { return { type: projectConstants.DELETE_REQUEST, project } }
-  function success(project) { return { type: projectConstants.DELETE_SUCCESS, project } }
-  function failure(error) { return { type: projectConstants.DELETE_FAILURE, error } }
+  function request(item) { return { type: constants.DELETE_REQUEST, item } }
+  function success(item) { return { type: constants.DELETE_SUCCESS, item } }
+  function failure(error) { return { type: constants.DELETE_FAILURE, error } }
 }
 
