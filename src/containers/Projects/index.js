@@ -7,6 +7,7 @@ import { PageLayout, Content } from 'containers/PageLayout';
 // Components
 import Snackbar               from 'material-ui/Snackbar';
 import Button                 from 'material-ui/Button';
+import { CircularProgress }   from 'material-ui/Progress';
 import Header                 from 'containers/Header';
 import { Panel, PanelHeader } from 'components/Panel';
 import ProjectCard            from './components/ProjectCard';
@@ -14,7 +15,7 @@ import DeleteProject          from './components/DeleteProject';
 
 /* component styles */
 import { styles } from './styles.scss';
-import {projectActions} from "../../core/actions/project.actions";
+import {projectActions} from 'core/actions/project.actions';
 
 
 const styles1 = theme => ({
@@ -44,7 +45,15 @@ const styles1 = theme => ({
   },
   optionsAction: {
     right: '1em'
+  },
+  buttonProgress: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    marginTop: -12,
+    marginLeft: -12
   }
+
 });
 
 class Projects extends Component {
@@ -92,6 +101,7 @@ class Projects extends Component {
           SnackbarContentProps={{ className: classes.snackbarContent }}
           className={classes.snackbar}
         />
+
         <Panel square>
           <PanelHeader title="Projects">
             <Button
@@ -105,6 +115,8 @@ class Projects extends Component {
 
         <PageLayout fluid>
           <Content style={{marginTop: 20, marginLeft: 20, marginRight: 20}}>
+
+            {loading && <CircularProgress className={classes.buttonProgress} />}
 
             { projects.map(project => (<ProjectCard key={project.id} project={project}/>)) }
 
