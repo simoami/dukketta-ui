@@ -8,7 +8,12 @@ import { projectActions }     from 'core/actions';
 // Components
 import Divider                from 'material-ui/Divider';
 import Menu, { MenuItem }     from 'material-ui/Menu';
+import Dialog, { 
+  DialogActions, 
+  DialogTitle
+}                             from 'material-ui/Dialog';
 import Button                 from 'material-ui/Button';
+import CloseIcon              from 'material-ui-icons/Close';
 import IconButton             from 'material-ui/IconButton';
 import Card, {
   CardHeader,
@@ -69,7 +74,8 @@ class ProjectCard extends Component {
   state = {
     snackbarOpen: false,
     projectOptionsAnchorEl: null,
-    entityOptionsAnchorEl: null
+    entityOptionsAnchorEl: null,
+    isOpenEntityDialog: false
   };
 
   handleSnackbarClose = (event, reason) => {
@@ -87,9 +93,16 @@ class ProjectCard extends Component {
 
   handleAddEntity = project => () => {
 
-    console.log('Add new entity to project:', project)
+    console.log('Add new entity to project:', project);
+    this.handleOpenEntityDialog()
   };
-
+  handleOpenEntityDialog = () => {
+    this.setState({isOpenEntityDialog: true});
+  }
+  handleCancelEntityDialog = () => {
+    
+    this.setState({isOpenEntityDialog: false});
+  };
   handleProjectOptionsClick = project => event => {
 
     console.log('Showing options for project:', project.name);
@@ -119,7 +132,8 @@ class ProjectCard extends Component {
 
     const {
       projectOptionsAnchorEl,
-      entityOptionsAnchorEl
+      entityOptionsAnchorEl,
+      isOpenEntityDialog
     } = this.state;
 
     return (
@@ -136,6 +150,54 @@ class ProjectCard extends Component {
               color="inherit"
               onClick={this.handleAddEntity(project)}
             >Add Entity</Button>
+            <Dialog 
+              open={isOpenEntityDialog}
+              modal = {true}
+              aria-labelledby="add-entity-dialog"
+              autoDetectWindowHeight={true}
+              contentStyle= {{width: '100%', maxWidth: '70vw'}}>
+              <DialogTitle>
+                Add New Entity
+                <IconButton 
+                  color="inherit" 
+                  onClick={this.handleCancelEntityDialog} 
+                  aria-label="Close"
+                  iconClassName="muidocs-icon-custom-github"
+                  style={{float: 'right'}}
+                  >
+                  <CloseIcon/>
+                </IconButton>
+              </DialogTitle>
+                  <ListItem
+                    key={0}
+                    dense
+                    button
+                    className="entity"
+                    onClick={this.handleEntityClick(0)}
+                  >
+                    <ListItemIcon className="icon">
+                      <img src={EntityIcon}/>
+                    </ListItemIcon>
+                    <ListItemText
+                      className={classes.listItem}
+                      primary={project.entities[0].name}
+                      secondary={project.entities[0].description || null}
+                    />
+
+                  </ListItem>
+              <DialogActions>
+                <Button 
+                  color="primary"
+                  onClick={() => this.handleCancelEntityDialog()}>
+                  Cancel</Button>
+                <Button
+                  raised
+                  color="primary"
+                  onClick={() => this.handleAddEntity() }
+                >
+                  Create</Button>
+              </DialogActions>
+            </Dialog>
             <IconButton
               color="inherit"
               aria-label="Options"

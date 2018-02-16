@@ -9,6 +9,13 @@ import Snackbar               from 'material-ui/Snackbar';
 import Button                 from 'material-ui/Button';
 import { CircularProgress }   from 'material-ui/Progress';
 import Header                 from 'containers/Header';
+import Dialog, { 
+  DialogActions, 
+  DialogTitle
+}                             from 'material-ui/Dialog';
+import CloseIcon from 'material-ui-icons/Close';
+import IconButton from 'material-ui/IconButton';
+
 import { Panel, PanelHeader } from 'components/Panel';
 import ProjectCard            from './components/ProjectCard';
 import DeleteProject          from './components/DeleteProject';
@@ -67,7 +74,8 @@ class Projects extends Component {
     snackbarOpen: false,
     loading: false,
     projects: [],
-    projectToDelete: null
+    projectToDelete: null,
+    isOpenProjectDialog: false
   };
 
   handleSnackbarClose = (event, reason) => {
@@ -81,13 +89,22 @@ class Projects extends Component {
   handleAddProject = () => {
 
     console.log('Add new project');
+    this.handleOpenProjectDialog();
   };
 
+  handleOpenProjectDialog = () => {
+    this.setState({isOpenProjectDialog: true});
+  }
+  handleCancelProjectDialog = () => {
+    
+    this.setState({isOpenProjectDialog: false});
+  };
   render() {
 
     const { classes, projects, projectToDelete, loading } = this.props;
     const {
-      snackbarOpen
+      snackbarOpen,
+      isOpenProjectDialog
     } = this.state;
 
     return (
@@ -110,6 +127,39 @@ class Projects extends Component {
               onClick={this.handleAddProject}
             >
               Add Project</Button>
+
+          <Dialog 
+            open={isOpenProjectDialog}
+            modal = {true}
+            aria-labelledby="add-project-dialog"
+            autoDetectWindowHeight={true}
+            contentStyle= {{width: '100%', maxWidth: '70vw'}}>
+            <DialogTitle>
+              Add New Project
+              <IconButton 
+                color="inherit" 
+                onClick={this.handleCancelProjectDialog} 
+                aria-label="Close"
+                iconClassName="muidocs-icon-custom-github"
+                style={{float: 'right'}}
+                >
+                <CloseIcon/>
+              </IconButton>
+            </DialogTitle>
+            <ProjectCard key={0} project={projects[0]}/>
+            <DialogActions>
+              <Button 
+                color="primary"
+                onClick={() => this.handleCancelProjectDialog()}>
+                Cancel</Button>
+              <Button
+                raised
+                color="primary"
+                onClick={() => this.handleAddProject() }
+              >
+                Create</Button>
+            </DialogActions>
+          </Dialog>
           </PanelHeader>
         </Panel>
 
