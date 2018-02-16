@@ -69,8 +69,7 @@ class ProjectCard extends Component {
   state = {
     snackbarOpen: false,
     projectOptionsAnchorEl: null,
-    entityOptionsAnchorEl: null,
-    activeContext: null
+    entityOptionsAnchorEl: null
   };
 
   handleSnackbarClose = (event, reason) => {
@@ -94,7 +93,7 @@ class ProjectCard extends Component {
   handleProjectOptionsClick = project => event => {
 
     console.log('Showing options for project:', project.name);
-    this.setState({ projectOptionsAnchorEl: event.currentTarget, activeContext: project });
+    this.setState({ projectOptionsAnchorEl: event.currentTarget });
   };
 
   handleEntityOptionsClick = (project, entity) => (event) => {
@@ -109,9 +108,9 @@ class ProjectCard extends Component {
   };
 
   handleDeleteProject = () => {
-    const { activeContext } = this.state;
+    const { project } = this.props;
     this.handleOptionsClose();
-    this.props.dispatch(projectActions.deleteOpenPrompt(activeContext));
+    this.props.dispatch(projectActions.deleteOpenPrompt(project));
   };
 
   render() {

@@ -164,15 +164,6 @@ class RecoverPassword extends Component {
   }
 }
 
-// function mapStateToProps(state) {
-//   const { loggingIn, loggedIn } = state.authentication;
-//
-//   return {
-//     loggingIn,
-//     loggedIn
-//   };
-// }
-
 RecoverPassword.propTypes = {
   classes: PropTypes.object.isRequired
 };

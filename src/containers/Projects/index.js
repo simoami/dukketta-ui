@@ -14,6 +14,7 @@ import DeleteProject          from './components/DeleteProject';
 
 /* component styles */
 import { styles } from './styles.scss';
+import {projectActions} from "../../core/actions/project.actions";
 
 
 const styles1 = theme => ({
@@ -49,10 +50,14 @@ const styles1 = theme => ({
 class Projects extends Component {
   constructor(props) {
     super(props);
+
+    this.props.dispatch(projectActions.getAll());
   }
 
   state = {
     snackbarOpen: false,
+    loading: false,
+    projects: [],
     projectToDelete: null
   };
 
@@ -71,30 +76,10 @@ class Projects extends Component {
 
   render() {
 
-    const { classes, projectToDelete } = this.props;
+    const { classes, projects, projectToDelete, loading } = this.props;
     const {
       snackbarOpen
     } = this.state;
-
-    const projects = [
-      {
-        id: 1,
-        name: 'Default Project',
-        description: 'This is a short summary of the project',
-        entities: [
-          { id: 1, name: 'Entity One', description: 'This is a short summary of the entity' },
-          { id: 2, name: 'Entity Two', description: null }
-        ]
-      },
-      {
-        id: 2,
-        name: 'Second Project',
-        description: null,
-        entities: [
-          { id: 3, name: 'Entity Three', description: 'This is a short summary of the entity' }
-        ]
-      }
-    ];
 
     return (
       <div className={['container', styles].join(' ')}>
@@ -136,7 +121,9 @@ Projects.propTypes = {
 };
 
 const mapStateToProps = (state) => ({
-  projectToDelete: state.projects.projectToDelete
+  projects: state.projects.items || [],
+  projectToDelete: state.projects.projectToDelete,
+  loading: state.projects.loading
 });
 
 export default connect(mapStateToProps)(withStyles(styles1)(Projects));

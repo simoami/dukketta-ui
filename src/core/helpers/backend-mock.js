@@ -1,5 +1,28 @@
-// array in local storage for registered users
+// array in local storage for registered projects
 let users = JSON.parse(localStorage.getItem('users')) || [];
+let projects = JSON.parse(localStorage.getItem('projects'));
+
+if (projects === null) {
+  projects = [
+    {
+      id: 1,
+      name: 'Default Project',
+      description: 'This is a short summary of the project',
+      entities: [
+        { id: 1, name: 'Entity One', description: 'This is a short summary of the entity' },
+        { id: 2, name: 'Entity Two', description: null }
+      ]
+    },
+    {
+      id: 2,
+      name: 'Second Project',
+      description: null,
+      entities: [
+        { id: 3, name: 'Entity Three', description: 'This is a short summary of the entity' }
+      ]
+    }
+  ];
+}
 
 export function configureBackendMock() {
   let realFetch = window.fetch;
@@ -70,7 +93,7 @@ export function configureBackendMock() {
           return;
         }
 
-                // get user by id
+        // get user by id
         if (url.match(/\/users\/\d+$/) && opts.method === 'GET') {
                     // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
@@ -165,7 +188,104 @@ export function configureBackendMock() {
           return;
         }
 
-        // pass through any requests not handled above
+        // PROJECTS
+
+        // get projects
+        if (url.endsWith('/projects') && opts.method === 'GET') {
+          // check for fake auth token in header and return projects if valid, this security is implemented server side in a real application
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
+            resolve({
+              ok: true,
+              json: () => projects
+            });
+          } else {
+            // return 401 not authorised if token is null or invalid
+            reject('Unauthorized');
+          }
+          return;
+        }
+
+        // Get Project by id
+        if (url.match(/\/projects\/\d+$/) && opts.method === 'GET') {
+          // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
+            // find project by id in projects array
+            let urlParts = url.split('/');
+            let id = parseInt(urlParts[urlParts.length - 1]);
+            let matchedProjects = projects.filter(project => {
+              return project.id === id;
+            });
+            let project = matchedProjects.length ? matchedProjects[0] : null;
+
+            // respond 200 OK with project
+            resolve({
+              ok: true,
+              json: () => project
+            });
+          } else {
+            // return 401 not authorised if token is null or invalid
+            reject('Unauthorized');
+          }
+
+          return;
+        }
+
+        // Create project
+        if (url.endsWith('/projects') && opts.method === 'POST') {
+          // get new project object from post body
+          let newProject = JSON.parse(opts.body);
+
+          // save new project
+          newProject.id = projects.length ? Math.max(...projects.map(project => project.id)) + 1 : 1;
+          projects.push(newProject);
+          localStorage.setItem('projects', JSON.stringify(projects));
+
+          // respond 200 OK
+          resolve({
+            ok: true,
+            json: () => newProject
+          });
+          return;
+        }
+
+        // delete a project
+        if (url.match(/\/projects\/\d+$/) && opts.method === 'OPTIONS') {
+
+          console.log('OPTIONS Call');
+          resolve({
+            ok: true
+          });
+          return;
+        }
+
+        if (url.match(/\/projects\/\d+$/) && opts.method === 'DELETE') {
+
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
+            // find project by id in projects array
+            let urlParts = url.split('/');
+            let id = parseInt(urlParts[urlParts.length - 1]);
+            for (let i = 0; i < projects.length; i++) {
+              let project = projects[i];
+              if (project.id === id) {
+                // delete project
+                projects.splice(i, 1);
+                localStorage.setItem('projects', JSON.stringify(projects));
+                break;
+              }
+            }
+            // respond 200 OK
+            resolve({
+              ok: true,
+              json: () => ({})
+            });
+          } else {
+            // return 401 not authorised if token is null or invalid
+            reject('Unauthorized');
+          }
+          return;
+        }
+
+          // pass through any requests not handled above
         realFetch(url, opts).then(response => resolve(response));
 
       }, 500);
