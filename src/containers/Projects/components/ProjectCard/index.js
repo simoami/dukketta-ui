@@ -1,9 +1,7 @@
 import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
-import {connect}              from 'react-redux';
 import { withStyles }         from 'material-ui/styles';
 import Fade                   from 'material-ui/transitions/Fade';
-import { projectActions }     from 'core/actions';
 
 // Components
 import Divider                from 'material-ui/Divider';
@@ -108,9 +106,8 @@ class ProjectCard extends Component {
   };
 
   handleDeleteProject = () => {
-    const { project } = this.props;
     this.handleOptionsClose();
-    this.props.dispatch(projectActions.deleteOpenPrompt(project));
+    this.props.onDelete();
   };
 
   render() {
@@ -184,11 +181,11 @@ class ProjectCard extends Component {
         <Menu
           anchorEl={projectOptionsAnchorEl}
           open={Boolean(projectOptionsAnchorEl)}
-          onClose={this.handleOptionsClose}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
           transition={Fade}
+          onClose={this.handleOptionsClose}
         >
           <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
           <Divider/>
@@ -197,11 +194,11 @@ class ProjectCard extends Component {
         <Menu
           anchorEl={entityOptionsAnchorEl}
           open={Boolean(entityOptionsAnchorEl)}
-          onClose={this.handleOptionsClose}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
           transition={Fade}
+          onClose={this.handleOptionsClose}
         >
           <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
           <Divider/>
@@ -214,7 +211,8 @@ class ProjectCard extends Component {
 
 ProjectCard.propTypes = {
   classes: PropTypes.object.isRequired,
-  project: PropTypes.object.isRequired
+  project: PropTypes.object.isRequired,
+  onDelete: PropTypes.func.isRequired
 };
 
-export default connect(null)(withStyles(styles1)(ProjectCard));
+export default withStyles(styles1)(ProjectCard);
