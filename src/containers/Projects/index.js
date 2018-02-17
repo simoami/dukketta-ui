@@ -11,7 +11,7 @@ import { CircularProgress }   from 'material-ui/Progress';
 import Header                 from 'containers/Header';
 import { Panel, PanelHeader } from 'components/Panel';
 import ProjectCard            from './components/ProjectCard';
-import DeleteDialog          from 'components/DeleteDialog';
+import ConfirmationDialog          from 'components/ConfirmationDialog';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -96,9 +96,10 @@ class Projects extends Component {
       updating,
       deleting,
       deletePrompt,
-      onDelete,
-      onConfirmDelete,
-      onCancelDelete
+      onShowDelete,
+      onCancelDelete,
+      onConfirmDeleteProject,
+      onConfirmDeleteEntity
     } = this.props;
     const {
       snackbarOpen
@@ -138,17 +139,18 @@ class Projects extends Component {
               <ProjectCard
                 key={project.id}
                 project={project}
-                onDelete={() => onDelete(project)}
+                onShowDelete={onShowDelete}
+                onCancelDelete={onCancelDelete}
+                onConfirmDeleteProject={onConfirmDeleteProject}
+                onConfirmDeleteEntity={onConfirmDeleteEntity}
               />
             )) }
 
           </Content>
         </PageLayout>
-        <DeleteDialog
-          title={`Delete '${item && item.name}'?`}
+        <ConfirmationDialog
           open={deletePrompt}
-          onConfirmDelete={() => onConfirmDelete(item)}
-          onCancelDelete={onCancelDelete}
+          item={item}
         />
       </div>
     );
@@ -159,30 +161,37 @@ Projects.propTypes = {
   classes: PropTypes.object.isRequired
 };
 
-const mapStateToProps = (state) => ({
-  projects: state.projects.items,
-  loading: state.projects.loading,
-  creating: state.projects.creating,
-  updating: state.projects.updating,
-  deleting: state.projects.deleting,
-  deletePrompt: state.dialog.deletePrompt,
-  item: state.dialog.item
-});
+const mapStateToProps = (state) => {
+  console.log(state);
+  return {
+    projects: state.projects.items,
+    loading: state.projects.loading,
+    creating: state.projects.creating,
+    updating: state.projects.updating,
+    deleting: state.projects.deleting,
+    deletePrompt: state.dialog.deletePrompt,
+    item: state.dialog.item
+  };
+};
 
 const mapDispatchToProps = dispatch => {
   return {
     loadData: () => {
       dispatch(projectActions.getAll());
     },
-    onDelete: item => {
-      dispatch(dialogActions.deleteOpenPrompt(item));
+    onShowDelete: item => {
+      dispatch(dialogActions.openConfirmationDialog(item));
     },
-    onCancelDelete: () => {
-      dispatch(dialogActions.deleteClosePrompt());
+    onCancelDelete: (item) => {
+      dispatch(dialogActions.closeConfirmationDialog(item));
     },
-    onConfirmDelete: item => {
-      dispatch(dialogActions.deleteClosePrompt());
+    onConfirmDeleteProject: item => {
+      dispatch(dialogActions.closeConfirmationDialog());
       dispatch(projectActions.deleteProject(item));
+    },
+    onConfirmDeleteEntity: item => {
+      dispatch(dialogActions.closeConfirmationDialog());
+      dispatch(projectActions.deleteEntity(item));
     }
   };
 };

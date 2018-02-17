@@ -2,6 +2,7 @@ import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from 'material-ui/styles';
 import Fade                   from 'material-ui/transitions/Fade';
+import { Link } from 'react-router-dom';
 
 // Components
 import Divider                from 'material-ui/Divider';
@@ -21,7 +22,10 @@ import List, {
 }                             from 'material-ui/List';
 import {
   MoreVert as MoreVertIcon,
-  Business as BusinessIcon
+  Business as BusinessIcon,
+  Equalizer as ReportIcon,
+  Edit as EditIcon,
+  Delete as DeleteIcon
 }                             from 'material-ui-icons';
 import EntityIcon             from './icon-entity.png';
 
@@ -37,10 +41,10 @@ const styles1 = theme => ({
     background: '#00a2d3'
   },
   leftIcon: {
-    marginRight: theme.spacing.unit / 2
+    marginRight: theme.spacing.unit
   },
   rightIcon: {
-    marginLeft: theme.spacing.unit / 2
+    marginLeft: theme.spacing.unit
   },
   pageCardHeader: {
     margin: 0
@@ -78,11 +82,6 @@ class ProjectCard extends Component {
     this.setState({ open: false });
   };
 
-  handleEntityClick = value => () => {
-
-    console.log('Open Entity: ', value);
-  };
-
   handleAddEntity = project => () => {
 
     console.log('Add new entity to project:', project)
@@ -105,9 +104,28 @@ class ProjectCard extends Component {
     this.setState({ projectOptionsAnchorEl: null, entityOptionsAnchorEl: null });
   };
 
-  handleDeleteProject = () => {
+  handleDeleteProject = (item) => {
+    const { onShowDelete, onCancelDelete, onConfirmDeleteProject } = this.props;
     this.handleOptionsClose();
-    this.props.onDelete();
+    onShowDelete({
+      id: item.id,
+      title: `Delete '${item.name}'?`,
+      subheading: 'Are you sure you want to delete this item?',
+      onConfirm: () => onConfirmDeleteProject(item),
+      onClose: () => onCancelDelete(item)
+    });
+  };
+
+  handleDeleteEntity = (item) => {
+    const { onShowDelete, onCancelDelete, onConfirmDeleteEntity } = this.props;
+    this.handleOptionsClose();
+    onShowDelete({
+      id: item.id,
+      title: `Delete '${item.name}'?`,
+      subheading: 'Are you sure you want to delete this item?',
+      onConfirm: () => onConfirmDeleteEntity(item),
+      onClose: () => onCancelDelete(item)
+    });
   };
 
   render() {
@@ -140,6 +158,20 @@ class ProjectCard extends Component {
               aria-haspopup="true"
               onClick={this.handleProjectOptionsClick(project)}
             ><MoreVertIcon/></IconButton>
+            <Menu
+              anchorEl={projectOptionsAnchorEl}
+              open={Boolean(projectOptionsAnchorEl)}
+              anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+              getContentAnchorEl={null}
+              transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+              transition={Fade}
+              onClose={this.handleOptionsClose}
+            >
+              <MenuItem onClick={this.handleOptionsClose}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
+              <MenuItem onClick={this.handleOptionsClose}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+              <Divider/>
+              <MenuItem onClick={() => this.handleDeleteProject(project)}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
+            </Menu>
           </div>
         }
           title={project.name}
@@ -154,7 +186,8 @@ class ProjectCard extends Component {
                   dense
                   button
                   className="entity"
-                  onClick={this.handleEntityClick(entity.id)}
+                  component={Link}
+                  to={`/projects/${project.id}/entity/${entity.id}`}
                 >
                   <ListItemIcon className="icon">
                     <img src={EntityIcon}/>
@@ -171,6 +204,19 @@ class ProjectCard extends Component {
                       aria-haspopup="true"
                       onClick={this.handleEntityOptionsClick(project, entity)}
                     ><MoreVertIcon/></IconButton>
+                    <Menu
+                      anchorEl={entityOptionsAnchorEl}
+                      open={Boolean(entityOptionsAnchorEl)}
+                      anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+                      getContentAnchorEl={null}
+                      transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+                      transition={Fade}
+                      onClose={this.handleOptionsClose}
+                    >
+                      <MenuItem onClick={this.handleOptionsClose}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+                      <Divider/>
+                      <MenuItem onClick={() => this.handleDeleteEntity(entity)}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
+                    </Menu>
                   </ListItemSecondaryAction>
                 </ListItem>
               ))}
@@ -178,32 +224,6 @@ class ProjectCard extends Component {
             </div>
           </CardContent>
         </Card>
-        <Menu
-          anchorEl={projectOptionsAnchorEl}
-          open={Boolean(projectOptionsAnchorEl)}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          getContentAnchorEl={null}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          transition={Fade}
-          onClose={this.handleOptionsClose}
-        >
-          <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
-          <Divider/>
-          <MenuItem onClick={this.handleDeleteProject}>Delete</MenuItem>
-        </Menu>
-        <Menu
-          anchorEl={entityOptionsAnchorEl}
-          open={Boolean(entityOptionsAnchorEl)}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          getContentAnchorEl={null}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          transition={Fade}
-          onClose={this.handleOptionsClose}
-        >
-          <MenuItem onClick={this.handleOptionsClose}>Edit</MenuItem>
-          <Divider/>
-          <MenuItem onClick={this.handleOptionsClose}>Delete</MenuItem>
-        </Menu>
       </div>
     );
   }
@@ -212,7 +232,10 @@ class ProjectCard extends Component {
 ProjectCard.propTypes = {
   classes: PropTypes.object.isRequired,
   project: PropTypes.object.isRequired,
-  onDelete: PropTypes.func.isRequired
+  onShowDelete: PropTypes.func.isRequired,
+  onCancelDelete: PropTypes.func.isRequired,
+  onConfirmDeleteProject: PropTypes.func.isRequired,
+  onConfirmDeleteEntity: PropTypes.func.isRequired
 };
 
 export default withStyles(styles1)(ProjectCard);
