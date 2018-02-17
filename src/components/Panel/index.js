@@ -20,12 +20,15 @@ const Panel = ({children, elevation, square, ...props}) => {
 };
 
 const PanelHeader = ({children, title, subtitle, ...props}) => {
+
+  const titleContent = typeof title === 'function' ? title() : title;
+  const subtitleContent = typeof subtitle === 'function' ? subtitle() : subtitle;
   return (
     <div className="panel-header" {...props}>
       <div className="panel-header-row">
-        <div className="panel-header-title">
-          { title && <h2>{title}</h2> }
-          { subtitle && <h4>{subtitle}</h4> }
+        <div className="panel-header-left">
+          { titleContent && <div className="panel-header-title">{titleContent}</div> }
+          { subtitleContent && <div className="panel-header-subtitle">{subtitleContent}</div> }
         </div>
         { children &&
           <div className="panel-header-tools">
@@ -48,7 +51,7 @@ Panel.defaultProps = {
 
 PanelHeader.propTypes = {
   title: PropTypes.string,
-  subtitle: PropTypes.string
+  subtitle: PropTypes.oneOfType([PropTypes.string, PropTypes.func])
 };
 
 export { Panel, PanelHeader };

@@ -3,7 +3,12 @@ import PropTypes                              from 'prop-types';
 import { connect }                            from 'react-redux'
 import injectTapEventPlugin                   from 'react-tap-event-plugin'
 import { withStyles }                         from 'material-ui/styles'
-import { HashRouter as Router, Switch, Route } from 'react-router-dom'
+import {
+  HashRouter as Router,
+  Switch,
+  Route,
+  Redirect
+}                                             from 'react-router-dom'
 import history                                from 'core/helpers/history';
 import common                                 from 'core/helpers/common';
 import { alertActions }                       from 'core/actions';
@@ -17,6 +22,7 @@ import Authenticated          from 'containers/Authenticated';
 import Unauthenticated        from 'containers/Unauthenticated';
 import Projects               from 'containers/Projects';
 import Reports                from 'containers/Reports';
+import Entity                 from 'containers/Entity';
 import NotFound               from 'containers/NotFound';
 import Login                  from 'containers/Login';
 import Signup                 from 'containers/Signup';
@@ -45,7 +51,11 @@ class App extends Component {
     return (
       <Router>
         <Switch>
-          <Authenticated exact path="/" component={Projects} {...appProps} />
+          <Route exact path="/" render={() => (
+            <Redirect to="/projects" />
+          )}/>
+          <Authenticated exact path="/projects" component={Projects} {...appProps} />
+          <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} {...appProps} />
           <Authenticated path="/reports" component={Reports} {...appProps} />
           <Unauthenticated path="/login" component={Login} {...appProps}/>
           <Unauthenticated path="/signup" component={Signup} {...appProps}/>

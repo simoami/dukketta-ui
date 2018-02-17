@@ -5,13 +5,13 @@ export function dialog(state = {}, action) {
     case constants.OPEN_PROMPT:
       return {
         ...state,
-        deletePrompt: true,
+        showPrompt: true,
         item: action.item
       };
     case constants.CLOSE_PROMPT:
       return {
         ...state,
-        deletePrompt: false
+        showPrompt: false
       };
 
     default:

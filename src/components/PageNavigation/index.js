@@ -27,7 +27,7 @@ class PageNavigation extends React.Component {
 
     return (
       <div className={[className, styles].join(' ')} style={style}>
-        <Button component={NavLink} exact to="/">
+        <Button component={NavLink} to="/projects">
           Projects
         </Button>
         <Button component={NavLink} to="/reports">

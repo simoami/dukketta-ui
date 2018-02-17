@@ -1,13 +1,31 @@
 :local(.styles) {
 
   .panel-header-row {
-    height: 56px;
+    height: 65px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 15px;
-    .panel-header-title {
+    .panel-header-left {
       line-height: 1.6em;
+      .panel-header-title {
+        font-size: 1.2rem;
+        font-weight: 300;
+      }
+      .panel-header-subtitle {
+        font-size: 0.7rem;
+        font-weight: 400;
+        color: map_get($light-colors, 6);
+        & > * {
+          display: flex;
+          align-items: center;
+        }
+        .icon {
+          width: 1.5em;
+          height: 1.5em;
+          margin-right: 0.4em;
+        }
+      }
     }
   }
 

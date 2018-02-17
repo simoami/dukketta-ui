@@ -138,7 +138,7 @@ class ProjectCard extends Component {
     } = this.state;
 
     return (
-      <div className={[styles].join(' ')}>
+      <div className={styles}>
         <Card className="card" key={project.id}>
           <CardHeader
           avatar={

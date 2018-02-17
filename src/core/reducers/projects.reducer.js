@@ -74,7 +74,6 @@ export function projects(state = {items: []}, action) {
         error: action.error
       };
     case constants.DELETE_REQUEST:
-      // add 'deleting:true' property to item being deleted
       return {
         ...state,
         deleting: true
