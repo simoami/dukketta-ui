@@ -79,8 +79,8 @@ const Sidebar = ({children, style, ...props}) => {
     ...debugStyle,
     display: 'block',
     boxSizing: 'border-box',
-    padding: props.fluid ? '0' : '20px',
-    width: props.width || 200
+    padding: props.fluid ? '0' : '20px 0 20px 20px',
+    width: props.width || 250
   };
   return (<div className="sidebar" style={newStyle}>{children}</div>);
 };

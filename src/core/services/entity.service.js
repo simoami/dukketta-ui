@@ -26,7 +26,7 @@ function getById(id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/users/projects/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${id}`, requestOptions).then(handleResponse);
 }
 
 function create(project) {
@@ -36,7 +36,7 @@ function create(project) {
     body: JSON.stringify(project)
   };
 
-  return fetch(`${serverUrl}/users/projects`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities`, requestOptions).then(handleResponse);
 }
 
 function update(project) {
@@ -46,7 +46,7 @@ function update(project) {
     body: JSON.stringify(project)
   };
 
-  return fetch(`${serverUrl}/users/projects/${project.id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${project.id}`, requestOptions).then(handleResponse);
 }
 
 function deleteById(id) {
@@ -55,7 +55,7 @@ function deleteById(id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/users/projects/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${id}`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {

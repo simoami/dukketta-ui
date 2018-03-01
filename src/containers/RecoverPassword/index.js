@@ -99,14 +99,14 @@ class RecoverPassword extends Component {
           >
           <div className="content">
 
-            <h2>Enter your email address below to receive a link to reset your password.</h2>
+            <h3>Type the email you used to sign up for a Dukketta account
+              in order to recover your password.</h3>
 
             <TextField
               id="email"
               label="Email"
               value={email}
               margin="normal"
-              placeholder="Enter your email"
               helperText={submitted && emailError}
               fullWidth
               error={submitted && !!emailError}
@@ -126,8 +126,8 @@ class RecoverPassword extends Component {
         </form>
         <footer>
           <div>
-            <span><Link to="/recover-password">Forgot Password?</Link></span>
             <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
+            <span><Link to="/login">Log in instead</Link></span>
           </div>
         </footer>
       </Paper>

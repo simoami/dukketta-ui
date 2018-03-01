@@ -168,7 +168,7 @@ export function configureBackendMock() {
             for (let i = 0; i < users.length; i++) {
               let user = users[i];
               if (user.id === id) {
-                                // delete user
+                // delete user
                 users.splice(i, 1);
                 localStorage.setItem('users', JSON.stringify(users));
                 break;

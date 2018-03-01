@@ -35,7 +35,8 @@ export function entities(state = {items: []}, action) {
       return {
         ...state,
         loading: false,
-        error: action.error
+        error: action.error,
+        item: null
       };
 
     case constants.CREATE_REQUEST:

@@ -12,24 +12,18 @@ import PropTypes from 'prop-types';
 class ConfirmationDialog extends Component {
 
   onClose = () => {
-    const { item } = this.props;
-
-    if(item.onClose){
-      item.onClose(item.id);
-    }
+    const { onClose } = this.props;
+    onClose();
   };
   onConfirm = () => {
-    const { item } = this.props;
-
-    if (item.onConfirm) {
-      item.onConfirm(item.id);
-    }
+    const { onConfirm } = this.props;
+    onConfirm();
     this.onClose();
   };
 
   render() {
 
-    const { item, open } = this.props;
+    const { open, title, subheading } = this.props;
     return (
       <Dialog
         open={!!open}
@@ -37,10 +31,10 @@ class ConfirmationDialog extends Component {
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <DialogTitle>{ item && item.title }</DialogTitle>
+        <DialogTitle>{ title }</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            { item && item.subheading }
+            { subheading }
           </DialogContentText>
         </DialogContent>
         <DialogActions>
@@ -54,13 +48,10 @@ class ConfirmationDialog extends Component {
 
 ConfirmationDialog.propTypes = {
   open: PropTypes.bool,
-  item: PropTypes.shape({
-    id: PropTypes.number,
-    title: PropTypes.string,
-    subheading: PropTypes.string,
-    onClose: PropTypes.func.isRequired,
-    onConfirm: PropTypes.func.isRequired
-  })
+  title: PropTypes.string,
+  subheading: PropTypes.string,
+  onClose: PropTypes.func.isRequired,
+  onConfirm: PropTypes.func.isRequired
 };
 
 export default ConfirmationDialog;

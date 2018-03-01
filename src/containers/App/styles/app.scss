@@ -37,13 +37,14 @@
     background-attachment: fixed;
   }
   .overlay {
-    background: url(./triangles.png) 0 0 repeat;
+    //background: url(./triangles.png) 0 0 repeat;
+    background: url(./bg.gif) 0 0 repeat;
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    opacity: .2;
+    opacity: .05;
     background-attachment: fixed;
   }
 

@@ -147,7 +147,6 @@ class SignupPage extends Component {
               label="Email"
               value={user.email}
               margin="normal"
-              placeholder="Enter your email"
               helperText={submitted && emailError}
               fullWidth
               error={submitted && !!emailError}
@@ -160,7 +159,6 @@ class SignupPage extends Component {
               label="First"
               value={user.firstName}
               margin="normal"
-              placeholder="Enter your first name"
               helperText={submitted && firstNameError}
               error={submitted && !!firstNameError}
               onChange={this.handleChange('firstName')}
@@ -172,7 +170,6 @@ class SignupPage extends Component {
               label="Last"
               value={user.lastName}
               margin="normal"
-              placeholder="Enter your last name"
               helperText={submitted && lastNameError}
               error={submitted && !!lastNameError}
               onChange={this.handleChange('lastName')}
@@ -181,11 +178,10 @@ class SignupPage extends Component {
             <TextField
               id="password"
               autoComplete="new-password"
-              label="Password"
+              label="Password (min 6 chars)"
               type="password"
               value={user.password}
               margin="normal"
-              placeholder="Enter your password"
               helperText={submitted && passwordError}
               fullWidth
               error={submitted && !!passwordError}

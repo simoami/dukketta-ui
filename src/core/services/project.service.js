@@ -5,7 +5,8 @@ export const projectService = {
   getById,
   create,
   update,
-  deleteById
+  deleteById,
+  deleteEntityById
 };
 
 const apiServer = __CONFIG__.apiServer;
@@ -26,7 +27,7 @@ function getById(id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/users/projects/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/me/projects/${id}`, requestOptions).then(handleResponse);
 }
 
 function create(project) {
@@ -36,7 +37,7 @@ function create(project) {
     body: JSON.stringify(project)
   };
 
-  return fetch(`${serverUrl}/users/projects`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/me/projects`, requestOptions).then(handleResponse);
 }
 
 function update(project) {
@@ -46,7 +47,7 @@ function update(project) {
     body: JSON.stringify(project)
   };
 
-  return fetch(`${serverUrl}/users/projects/${project.id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/me/projects/${project.id}`, requestOptions).then(handleResponse);
 }
 
 function deleteById(id) {
@@ -55,12 +56,24 @@ function deleteById(id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/users/projects/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/me/projects/${id}`, requestOptions).then(handleResponse);
+}
+
+function deleteEntityById(projectId, id) {
+  const requestOptions = {
+    method: 'DELETE',
+    headers: authHeader()
+  };
+
+  return fetch(`${serverUrl}/projects/${projectId}/entities/${id}`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {
   if (!response.ok) {
     return Promise.reject(response.statusText);
+  }
+  if (response.status === 204) {
+    return Promise.resolve(true);
   }
   return response.json();
 }

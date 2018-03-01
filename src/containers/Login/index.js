@@ -111,14 +111,13 @@ class LoginPage extends Component {
           >
           <div className="content">
 
-            <h1>Sign in</h1>
+            <h1>Log in to Dukketta</h1>
 
             <TextField
               id="email"
               label="Email"
               value={email}
               margin="normal"
-              placeholder="Enter your Email"
               helperText={submitted && emailError}
               fullWidth
               error={submitted && !!emailError}
@@ -130,7 +129,6 @@ class LoginPage extends Component {
               type="password"
               value={password}
               margin="normal"
-              placeholder="Enter your Password"
               helperText={submitted && passwordError}
               fullWidth
               error={submitted && !!passwordError}
@@ -150,7 +148,7 @@ class LoginPage extends Component {
         </form>
         <footer>
           <div>
-            <span><Link to="/recover-password">Forgot Password?</Link></span>
+            <span><Link to="/recover-password">Forgot you password?</Link></span>
             <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
           </div>
         </footer>

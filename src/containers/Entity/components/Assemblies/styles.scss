@@ -1,0 +1,76 @@
+:local(.styles) {
+
+  .subheader {
+    line-height: 2.4em;
+    padding: 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    font-weight: 400;
+    font-size: 0.75rem;
+  }
+
+  .assembly {
+    margin: 8px 0;
+    a {
+      border-radius: 0;
+    }
+    a:not(.active) {
+      opacity: 0.6;
+    }
+    a:hover {
+      opacity: 1;
+      background-color: rgba(0,0,0, 0.3)
+    }
+    a.active {
+      background: #4489d6;
+      .label-primary, .icon {
+        color: white;
+        fill: white;
+      }
+    }
+  }
+  .empty-list {
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .icon-circle {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: solid 1px #a4aab4;
+    border-radius: 60px;
+    color: map_get($light-colors, 6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-button {
+    display: flex;
+    align-items: center;
+    color: map_get($light-colors, 7);
+    .icon-circle {
+      margin-right: 8px;
+    }
+    button {
+      text-transform: none;
+      font-weight: 400;
+      margin: 0.1rem 0;
+      font-size: 0.75rem;
+      text-align: left;
+      & > span {
+        justify-content: flex-start;
+      }
+      &:hover {
+        background-color: rgba(white, 0.5);
+      }
+    }
+
+  }
+
+  .twisty-icon {
+    transition: all 0.15s ease;
+    &.collapsed {
+      transform: rotate(-90deg);
+    }
+  }
+}

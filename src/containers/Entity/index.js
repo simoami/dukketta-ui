@@ -5,9 +5,12 @@ import { withStyles }         from 'material-ui/styles';
 // Components
 import Snackbar               from 'material-ui/Snackbar';
 import { CircularProgress }   from 'material-ui/Progress';
+import Card                   from 'material-ui/Card';
 import Header                 from 'containers/Header';
 import { PageLayout, Sidebar, Content } from 'containers/PageLayout';
 import { Panel, PanelHeader } from 'components/Panel';
+import Assemblies             from './components/Assemblies';
+
 import { entityActions }      from 'core/actions';
 import { Business as BusinessIcon } from 'material-ui-icons';
 
@@ -30,7 +33,13 @@ const styles1 = theme => ({
 class Entity extends React.Component {
 
   componentDidMount() {
-    this.props.loadData();
+    this.props.loadData(this.props.match.params.entityId);
+  }
+
+  componentWillReceiveProps(props) {
+    if (props.match.params.entityId !== this.props.match.params.entityId) {
+      this.props.loadData(props.match.params.entityId);
+    }
   }
 
   state = {
@@ -57,7 +66,8 @@ class Entity extends React.Component {
 
     const {
       classes,
-      loading
+      loading,
+      entity
     } = this.props;
 
     const {
@@ -79,17 +89,23 @@ class Entity extends React.Component {
         />
 
         <Panel square>
-          <PanelHeader title="Entity One" subtitle={() => (
-            <span><BusinessIcon aria-label="Project" className="icon"/>Default Project</span>
+          <PanelHeader title={entity ? entity.name : '-'} subtitle={() => (
+            <span><BusinessIcon aria-label="Project" className="icon"/>{entity ? entity.project.name : '-'}</span>
           )} />
         </Panel>
 
         <PageLayout fluid>
-          <Sidebar style={{marginTop: 20 }}>
-            Assembly view
+          <Sidebar>
+
+            <Assemblies entity={entity} />
+
           </Sidebar>
-          <Content style={{marginTop: 20, marginLeft: 20, marginRight: 20}}>
-            Entity View
+          <Content>
+
+            <Card style={{height: 400, padding: 20, boxSizing: 'border-box'}}>
+              Entity View
+            </Card>
+
           </Content>
 
         </PageLayout>
@@ -110,14 +126,14 @@ Entity.propTypes = {
 
 const mapStateToProps = (state) => ({
   assemblies: state.entities.items,
-  loading: state.entities.loading,
-  item: state.entities.item
+  entity: state.entities.item,
+  loading: state.entities.loading
 });
 
 const mapDispatchToProps = dispatch => {
   return {
     loadData: (id) => {
-      dispatch(entityActions.getAllByProjectId(id));
+      dispatch(entityActions.getById(id));
     }
   };
 };

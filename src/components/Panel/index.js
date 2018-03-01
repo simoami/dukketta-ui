@@ -41,7 +41,7 @@ const PanelHeader = ({children, title, subtitle, ...props}) => {
 };
 
 PanelHeader.propTypes = {
-  square: PropTypes.string,
+  square: PropTypes.bool,
   elevation: PropTypes.oneOfType([PropTypes.number, PropTypes.string])
 };
 

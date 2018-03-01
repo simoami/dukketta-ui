@@ -7,14 +7,15 @@ export const projectActions = {
   getById,
   create,
   update,
-  deleteProject
+  deleteProject,
+  deleteEntity
 };
 
 function getAll() {
   return dispatch => {
     dispatch(request());
 
-    service.getAll()
+    return service.getAll()
       .then(
         items => {
           dispatch(success(items));
@@ -116,3 +117,23 @@ function deleteProject(item) {
   function failure(error) { return { type: constants.DELETE_FAILURE, error } }
 }
 
+function deleteEntity(item) {
+  return dispatch => {
+    dispatch(request({ item }));
+    return service.deleteEntityById(item.project.id, item.id)
+      .then(() => dispatch(projectActions.getAll()))
+      .then(
+        () => {
+          dispatch(success(item));
+        },
+        error => {
+          dispatch(failure(error));
+          dispatch(alertActions.error(error));
+        }
+      );
+  };
+
+  function request(item) { return { type: constants.DELETE_ENTITY_REQUEST, item } }
+  function success(item) { return { type: constants.DELETE_ENTITY_SUCCESS, item } }
+  function failure(error) { return { type: constants.DELETE_ENTITY_FAILURE, error } }
+}

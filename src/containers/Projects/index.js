@@ -10,8 +10,7 @@ import Header                 from 'containers/Header';
 import { PageLayout, Content } from 'containers/PageLayout';
 import { Panel, PanelHeader } from 'components/Panel';
 import ProjectList            from './components/ProjectList';
-import ConfirmationDialog          from 'components/ConfirmationDialog';
-import { projectActions, dialogActions } from 'core/actions';
+import { projectActions } from 'core/actions';
 
 const styles1 = theme => ({
   snackbar: {
@@ -40,9 +39,7 @@ class Projects extends React.Component {
     loading: false,
     creating: false,
     updating: false,
-    deleting: false,
-    showPrompt: false,
-    item: null
+    deleting: false
   };
 
   handleSnackbarClose = (event, reason) => {
@@ -63,17 +60,13 @@ class Projects extends React.Component {
     const {
       classes,
       projects,
-      item,
       loading,
       creating,
       updating,
       deleting,
-      showPrompt,
       loadData,
-      onShowDelete,
-      onCancelDelete,
-      onConfirmDeleteProject,
-      onConfirmDeleteEntity
+      onDeleteProject,
+      onDeleteEntity
     } = this.props;
 
     const {
@@ -106,14 +99,12 @@ class Projects extends React.Component {
         </Panel>
 
         <PageLayout fluid>
-          <Content style={{marginTop: 20, marginLeft: 20, marginRight: 20}}>
+          <Content>
               <ProjectList
                 projects={projects}
                 loadData={loadData}
-                onShowDelete={onShowDelete}
-                onCancelDelete={onCancelDelete}
-                onConfirmDeleteProject={onConfirmDeleteProject}
-                onConfirmDeleteEntity={onConfirmDeleteEntity}
+                onDeleteProject={onDeleteProject}
+                onDeleteEntity={onDeleteEntity}
               />
           </Content>
         </PageLayout>
@@ -121,11 +112,6 @@ class Projects extends React.Component {
         {(loading || creating || updating || deleting) &&
           <CircularProgress className={classes.buttonProgress} />
         }
-
-        <ConfirmationDialog
-          open={showPrompt}
-          item={item}
-        />
       </div>
     );
   }
@@ -140,9 +126,7 @@ const mapStateToProps = (state) => ({
   loading: state.projects.loading,
   creating: state.projects.creating,
   updating: state.projects.updating,
-  deleting: state.projects.deleting,
-  showPrompt: state.dialog.showPrompt,
-  item: state.dialog.item
+  deleting: state.projects.deleting
 });
 
 const mapDispatchToProps = dispatch => {
@@ -150,18 +134,10 @@ const mapDispatchToProps = dispatch => {
     loadData: () => {
       dispatch(projectActions.getAll());
     },
-    onShowDelete: item => {
-      dispatch(dialogActions.openConfirmationDialog(item));
-    },
-    onCancelDelete: (item) => {
-      dispatch(dialogActions.closeConfirmationDialog(item));
-    },
-    onConfirmDeleteProject: item => {
-      dispatch(dialogActions.closeConfirmationDialog());
+    onDeleteProject: item => {
       dispatch(projectActions.deleteProject(item));
     },
-    onConfirmDeleteEntity: item => {
-      dispatch(dialogActions.closeConfirmationDialog());
+    onDeleteEntity: item => {
       dispatch(projectActions.deleteEntity(item));
     }
   };

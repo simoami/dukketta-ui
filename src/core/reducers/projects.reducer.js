@@ -1,6 +1,9 @@
 import {projectConstants as constants} from 'core/constants';
 
-export function projects(state = {items: []}, action) {
+const initialState = {
+  items: []
+};
+export function projects(state = initialState, action) {
   switch (action.type) {
     case constants.GETALL_REQUEST:
       return {
@@ -86,6 +89,24 @@ export function projects(state = {items: []}, action) {
         items: state.items.filter(item => item.id !== action.item.id)
       };
     case constants.DELETE_FAILURE:
+      return {
+        ...state,
+        deleting: false,
+        error: action.error
+      };
+    case constants.DELETE_ENTITY_REQUEST:
+      return {
+        ...state,
+        deleting: true
+      };
+    case constants.DELETE_ENTITY_SUCCESS:
+      // remove deleted item from state
+      return {
+        ...state,
+        deleting: false,
+        items: state.items.filter(item => item.id !== action.item.id)
+      };
+    case constants.DELETE_ENTITY_FAILURE:
       return {
         ...state,
         deleting: false,
