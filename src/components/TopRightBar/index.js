@@ -1,10 +1,8 @@
 /**
  * AppBar
  */
-
 import React, { Component }   from 'react';
-import { connect }            from 'react-redux';
-import { userActions }        from 'core/actions';
+import { inject, observer }       from 'mobx-react';
 
 // Components
 import Menu, { MenuItem }     from 'material-ui/Menu';
@@ -15,6 +13,8 @@ import AccountCircle          from 'material-ui-icons/AccountCircle';
 /* component styles */
 import { styles } from './styles.scss';
 
+@inject('projectStore', 'authStore')
+@observer
 class TopRightBar extends Component {
 
   state = {
@@ -31,7 +31,7 @@ class TopRightBar extends Component {
 
   handleLogout = () => {
     // reset login status
-    this.props.dispatch(userActions.logout());
+    this.props.authStore.logout();
   };
 
   render() {
@@ -65,4 +65,4 @@ class TopRightBar extends Component {
   }
 }
 
-export default connect(null)(TopRightBar);
+export default TopRightBar;

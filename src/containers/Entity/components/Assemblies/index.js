@@ -27,12 +27,6 @@ import Collapse               from 'material-ui/transitions/Collapse';
 import { styles } from './styles.scss';
 
 const styles1 = theme => ({
-  snackbar: {
-    margin: 50 + theme.spacing.unit
-  },
-  snackbarContent: {
-    background: '#00a2d3'
-  },
   leftIcon: {
     marginRight: theme.spacing.unit
   },
@@ -62,18 +56,9 @@ class Assemblies extends Component {
   }
 
   state = {
-    snackbarOpen: false,
     collapsedAssemblies: {},
     assemblyOptionsAnchorEl: null,
     flowOptionsAnchorEl: null
-  };
-
-  handleSnackbarClose = (event, reason) => {
-
-    if (reason === 'clickaway') {
-      return;
-    }
-    this.setState({ open: false });
   };
 
   handleAddAssembly = () => {
@@ -202,7 +187,7 @@ class Assemblies extends Component {
             </ListItem>
           )}
         </List>
-        <Divider/>
+        <Divider className="separation"/>
         <div className="icon-button">
           <Button color="inherit" size="small" fullWidth onClick={this.handleAddAssembly}>
             <div className="icon-circle"><AddIcon/></div>

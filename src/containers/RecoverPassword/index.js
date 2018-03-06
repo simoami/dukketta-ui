@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
-import { userActions } from 'core/actions';
+import { inject, observer } from 'mobx-react';
 import { Link, Redirect } from 'react-router-dom';
 import { withStyles } from 'material-ui/styles';
 
@@ -26,6 +25,8 @@ const styles1 = theme => ({
   }
 });
 
+@inject('userStore', 'notificationStore')
+@observer
 class RecoverPassword extends Component {
   constructor(props) {
     super(props);
@@ -70,16 +71,14 @@ class RecoverPassword extends Component {
     const {
       email
     } = this.state;
-    const {
-      dispatch
-    } = this.props;
     if (this.isValid('email')) {
-      dispatch(userActions.recoverPassword(email));
+      this.props.userStore.recoverPassword(email);
     }
   }
   render() {
 
-    const { loggedIn, loading, classes } = this.props;
+    const { classes, userStore } = this.props;
+    const { loading, loggedIn } = userStore;
     const { email, emailError, submitted } = this.state;
 
     if (loggedIn) {
@@ -136,16 +135,8 @@ class RecoverPassword extends Component {
   }
 }
 
-function mapStateToProps(state) {
-  const { loading } = state.authentication;
-
-  return {
-    loading
-  };
-}
-
 RecoverPassword.propTypes = {
   classes: PropTypes.object.isRequired
 };
 
-export default connect(mapStateToProps)(withStyles(styles1)(RecoverPassword));
+export default withStyles(styles1)(RecoverPassword);

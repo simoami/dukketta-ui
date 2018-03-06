@@ -1,17 +1,11 @@
 import React, { Component }                   from 'react'
 import PropTypes                              from 'prop-types';
-import { connect }                            from 'react-redux'
+import { inject } from 'mobx-react';
 import injectTapEventPlugin                   from 'react-tap-event-plugin'
-import { withStyles }                         from 'material-ui/styles'
-import {
-  HashRouter as Router,
-  Switch,
-  Route,
-  Redirect
-}                                             from 'react-router-dom'
+import { Switch, Route, Redirect }            from 'react-router-dom'
 import history                                from 'core/helpers/history';
+import Helmet                                 from 'react-helmet';
 import common                                 from 'core/helpers/common';
-import { alertActions }                       from 'core/actions';
 import { configureBackendMock }               from 'core/helpers/backend-mock';
 
 // global styles for entire app
@@ -28,6 +22,8 @@ import Login                  from 'containers/Login';
 import Signup                 from 'containers/Signup';
 import RecoverPassword        from 'containers/RecoverPassword';
 import ResetPassword          from 'containers/ResetPassword';
+import Notifications          from 'components/Notifications';
+
 
 // setup fake backend
 if (common.isLocal() && __CONFIG__.mockServer !== false) {
@@ -38,32 +34,40 @@ try { injectTapEventPlugin(); } catch (e) {
   // Do nothing, just preventing error
 }
 
+@inject('notificationStore')
 class App extends Component {
+
   constructor(props) {
     super(props);
-    const { dispatch } = this.props;
     // clear alert on location change
-    history.listen( () => dispatch(alertActions.clear()) );
+    history.listen( () => props.notificationStore.clear() );
   }
 
   render() {
-    const appProps = this.props;
+
+    const title = 'Dukketta'; //this.props.routing.title
+      // ? `${this.props.routing.title} | Dukketta`
+      // : 'App name';
+
     return (
-      <Router>
+      <section className="app-container">
         <Switch>
           <Route exact path="/" render={() => (
             <Redirect to="/projects" />
           )}/>
-          <Authenticated exact path="/projects" component={Projects} {...appProps} />
-          <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} {...appProps} />
-          <Authenticated path="/reports" component={Reports} {...appProps} />
-          <Unauthenticated path="/login" component={Login} {...appProps}/>
-          <Unauthenticated path="/signup" component={Signup} {...appProps}/>
+          <Authenticated exact path="/projects" component={Projects} />
+          <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} />
+          <Authenticated path="/reports" component={Reports} />
+          <Unauthenticated path="/login" component={Login} />
+          <Unauthenticated path="/signup" component={Signup} />
           <Route path="/recover-password" component={RecoverPassword}/>
           <Route path="/reset-password" component={ResetPassword}/>
           <Route component={NotFound}/>
         </Switch>
-      </Router>
+        <Helmet title={String(title)} />
+        {/*<Loader />*/}
+        <Notifications />
+      </section>
     )
   }
 }
@@ -73,21 +77,4 @@ App.propTypes = {
   loggedIn: PropTypes.bool
 };
 
-function mapStateToProps(state) {
-  const { loggingIn, loggedIn } = state.authentication;
-  const { alert } = state;
-
-  return {
-    loggingIn,
-    loggedIn,
-    alert
-  };
-}
-
-export default connect(mapStateToProps)(
-  withStyles(null)(App)
-);
-// const connectedApp = connect(mapStateToProps)(
-//   withStyles(null)(App)
-// );
-// export { connectedApp as App };
+export default App;

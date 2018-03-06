@@ -1,5 +1,5 @@
 import React, { Component }       from 'react';
-import { connect }                from 'react-redux';
+import { inject, observer }       from 'mobx-react';
 import AppBar                     from 'components/AppBar';
 import Logo                       from 'components/Logo';
 import TopRightBar                from 'components/TopRightBar';
@@ -56,6 +56,9 @@ const darkTheme = theme => createMuiTheme({
   }
 });
 
+
+@inject('projectStore')
+@observer
 class Header extends Component {
   constructor(props) {
     super(props);
@@ -78,10 +81,4 @@ class Header extends Component {
   }
 }
 
-function mapStateToProps(state) {
-  return {
-    user: state.user
-  };
-}
-
-export default connect(mapStateToProps)(Header);
+export default Header;

@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
-import { userActions } from 'core/actions';
+import { inject, observer } from 'mobx-react';
 import { Link, Redirect } from 'react-router-dom';
 import { withStyles } from 'material-ui/styles';
 
@@ -27,6 +26,8 @@ const styles1 = theme => ({
   }
 });
 
+@inject('registrationStore', 'userStore', 'notificationStore')
+@observer
 class SignupPage extends Component {
   constructor(props) {
     super(props);
@@ -107,12 +108,9 @@ class SignupPage extends Component {
     const {
       user
     } = this.state;
-    const {
-      dispatch
-    } = this.props;
     if (this.isValid('email') && this.isValid('firstName')
         && this.isValid('lastName') && this.isValid('password')) {
-      dispatch(userActions.register(user));
+      this.props.userStore.register(user);
     }
   }
 
@@ -214,18 +212,18 @@ class SignupPage extends Component {
   }
 }
 
-function mapStateToProps(state) {
-  const { registering, registered } = state.registration;
-  const { alert } = state;
-  return {
-    registering,
-    registered,
-    alert
-  };
-}
+// function mapStateToProps(state) {
+//   const { registering, registered } = state.registration;
+//   const { alert } = state;
+//   return {
+//     registering,
+//     registered,
+//     alert
+//   };
+// }
 
 SignupPage.propTypes = {
   classes: PropTypes.object.isRequired
 };
 
-export default connect(mapStateToProps)(withStyles(styles1)(SignupPage));
+export default withStyles(styles1)(SignupPage);

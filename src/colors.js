@@ -1,9 +1,12 @@
+// import { blue, yellow, green } from 'material-ui/colors'
+
 const gray = {
   50: '#fafafa',
   100: '#f4f6f8',
   200: '#F0F2F8',
   300: '#E6E9F0',
   400: '#BFC5CE',
+
   500: '#9CA5AF',
   600: '#6C747D',
   700: '#5D6670',
@@ -15,6 +18,30 @@ const gray = {
   A700: '#5D6670'
 };
 
+const natural = {
+  blue: '#4285F4', // '#3f97de',
+  lightBlue: '#33b5e5',
+  amber: '#ffa000',
+  orange: '#F80', // '#feab3b',
+  deepOrange: '#ff7043',
+  red: '#ff3547', // '#f55151',
+  green: '#00C851', // '#4caf6d',
+  lightGreen: '#8bc34a',
+  lightGreen1: '#2BBBAD',
+  yellow: '#fbc02d', // '#ffcc4d',
+  violet: '#cf74f9',
+  purple: '#a6c',
+  deepPurple: '#512da8',
+  brown: '#795548',
+  indigo: '#3f51b5',
+  darkGreen: '#388E3C',
+  cyan: '#00bcd4',
+  gray: '#78909c',
+  black: '#2E2E2E'
+};
+
+
 export {
-  gray
+  gray,
+  natural
 };

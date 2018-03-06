@@ -1,18 +1,22 @@
 import React          from 'react';
 import ReactDOM       from 'react-dom';
-import { Provider }   from 'react-redux';
-import configureStore from 'core/helpers/store';
-import { MuiThemeProvider } from 'material-ui/styles'
+import { Provider }   from 'mobx-react';
+import { useStrict }  from 'mobx';
+import { HashRouter as Router } from 'react-router-dom'
+import { MuiThemeProvider } from 'material-ui/styles';
 import App            from 'containers/App';
 import theme          from './theme'
+import * as stores         from 'core/stores';
 
-const store = configureStore();
+useStrict(true);
 
 ReactDOM.render(
-  <MuiThemeProvider theme={theme}>
-    <Provider store={store}>
-      <App/>
-    </Provider>
-  </MuiThemeProvider>,
+  <Provider {...stores}>
+    <Router>
+      <MuiThemeProvider theme={theme}>
+        <App/>
+      </MuiThemeProvider>
+    </Router>
+  </Provider>,
   document.getElementById('root')
 );

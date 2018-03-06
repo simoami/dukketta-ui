@@ -47,14 +47,6 @@ class ProjectCard extends Component {
     super(props);
   }
 
-  handleSnackbarClose = (event, reason) => {
-
-    if (reason === 'clickaway') {
-      return;
-    }
-    this.setState({ open: false });
-  };
-
   handleAddEntity = project => () => {
 
     console.log('Add new entity to project:', project)

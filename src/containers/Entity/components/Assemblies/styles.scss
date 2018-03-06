@@ -8,6 +8,11 @@
     font-size: 0.75rem;
   }
 
+  .separation {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
   .assembly {
     margin: 8px 0;
     a {
@@ -55,6 +60,7 @@
       text-transform: none;
       font-weight: 400;
       margin: 0.1rem 0;
+      padding: 6px 5px;
       font-size: 0.75rem;
       text-align: left;
       & > span {

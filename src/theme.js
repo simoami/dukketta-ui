@@ -1,28 +1,52 @@
 import { createMuiTheme } from 'material-ui/styles'
-import { fade } from 'material-ui/styles/colorManipulator';
-import { blue } from 'material-ui/colors'
-import { gray }           from './colors'
+import { fade, darken, lighten } from 'material-ui/styles/colorManipulator';
+import { gray, natural }           from './colors'
 
 const shadowKeyUmbraOpacity = 0.2 - 0.1;
 const shadowKeyPenumbraOpacity = 0.14 - 0.1;
 const shadowAmbientShadowOpacity = 0.12 - 0.1;
-
-
+const tonalOffset = 0.1;
+const contrastThreshold = 2.5;
 let muiTheme = createMuiTheme({
   palette: {
     primary: {
-      main: blue[500]
+      main: natural.blue
     },
-    // secondary: {
-    //   main: blueGrey[900]
-    // },
+    secondary: {
+      main: natural.purple
+    },
+    default: {
+      main: natural.purple
+    },
+    info: {
+      light: lighten(natural.lightBlue, tonalOffset),
+      main: natural.lightBlue,
+      dark: darken(natural.lightBlue, tonalOffset * 1.5)
+    },
+    success: {
+      light: lighten(natural.green, tonalOffset),
+      main: natural.green,
+      dark: darken(natural.green, tonalOffset * 1.5)
+    },
+    warning: {
+      light: lighten(natural.orange, tonalOffset),
+      main: natural.orange,
+      dark: darken(natural.orange, tonalOffset * 1.5)
+    },
+    error: {
+      light: lighten(natural.red, tonalOffset),
+      main: natural.red,
+      dark: darken(natural.red, tonalOffset * 1.5)
+    },
     divider: 'rgba(0,0,0,0.08)',
     action: {
       hover: fade(gray[700], 0.08)
     },
     text: {
       secondary: gray[600]
-    }
+    },
+    tonalOffset,
+    contrastThreshold
   },
   typography: {
     subheading: {
@@ -101,6 +125,35 @@ muiTheme = {
     MuiTypography: {
       title: {
         fontWeight: 400
+      }
+    },
+    MuiButton: {
+      root: {
+        fontSize: '0.7rem',
+        padding: '0.6rem 1.2rem',
+        minHeight: 34,
+        '&:hover': {
+          backgroundColor: fade(natural.gray, 0.12)
+        }
+      },
+      colorInherit: {
+        color: 'inherit',
+        backgroundColor: 'inherit'
+      },
+      raised: {
+        backgroundColor: gray[200],
+        color: muiTheme.palette.getContrastText(gray[200]),
+        '&:hover': {
+          backgroundColor: darken(gray[200], tonalOffset)
+        }
+      },
+      sizeSmall: {
+        fontSize: '0.6rem',
+        padding: '0.5rem 1rem',
+        minHeight: 26
+      },
+      sizeLarge: {
+        fontSize: '0.9rem'
       }
     }
   }

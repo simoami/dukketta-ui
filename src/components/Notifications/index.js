@@ -1,0 +1,88 @@
+import React from 'react';
+import { inject, observer } from 'mobx-react';
+import { Snackbar } from 'material-ui';
+import { withStyles } from 'material-ui/styles';
+
+const styles = theme => ({
+  snackbar: {
+    // margin: 20 + theme.spacing.unit
+  },
+  info: {
+    background: theme.palette.info.main
+  },
+  success: {
+    background: theme.palette.success.main
+  },
+  warning: {
+    background: theme.palette.warning.main,
+    color: theme.palette.getContrastText(theme.palette.warning.main)
+  },
+  error: {
+    background: theme.palette.error.main
+  }
+});
+
+@inject('notificationStore')
+@observer
+class Notifications extends React.Component {
+
+  show = false;
+  queueAction = false;
+  queue = [];
+
+  checkUpdate() {
+    const { show, message, type, duration } = this.props.notificationStore;
+    if (show && !this.queueAction) {
+      this.queue.push({ message, type, duration });
+    }
+    if (this.queueAction === 'show') {
+      this.show = true;
+    } else if (this.queueAction === 'hide') {
+      this.show = false;
+    } else {
+      this.show = !(this.show && show);
+    }
+    this.queueAction = null;
+  }
+
+  onClose = (event, reason) => {
+
+    if (reason === 'clickaway') {
+      return;
+    }
+    this.queueAction = 'hide';
+    this.forceUpdate();
+  };
+
+  onExited = () => {
+
+    this.queue.shift();
+    if (this.queue.length > 0) {
+      this.queueAction = 'show';
+      this.forceUpdate();
+    }
+  };
+
+  render() {
+
+    this.checkUpdate();
+    /* eslint-disable no-unused-vars */
+    const { classes, notificationStore, ...otherProps } = this.props;
+    const { message, type, duration } = (this.queue[0] || {});
+    return (
+      <Snackbar
+        open={this.show}
+        message={message}
+        autoHideDuration={duration || 2000}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        onClose={ this.onClose }
+        onExited={ this.onExited }
+        SnackbarContentProps={{ className: classes[type] }}
+        className={ classes.snackbar }
+        {...otherProps}
+      />
+    );
+  }
+}
+
+export default withStyles(styles)(Notifications);

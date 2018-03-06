@@ -1,9 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
-import { userActions } from 'core/actions';
 import { Link, Redirect } from 'react-router-dom';
 import { withStyles } from 'material-ui/styles';
+import { inject, observer } from 'mobx-react';
 
 // Components
 import Paper from 'material-ui/Paper';
@@ -27,19 +26,20 @@ const styles1 = theme => ({
   }
 });
 
+
+
+@inject('authStore', 'notificationStore')
+@observer
 class LoginPage extends Component {
   constructor(props) {
     super(props);
     // reset login status
-    this.props.dispatch(userActions.logout());
+    props.authStore.logout();
     this.state = {
       email: '',
       password: '',
       submitted: false
     };
-    this.handleChange = this.handleChange.bind(this);
-    this.handleSubmit = this.handleSubmit.bind(this);
-    this.isValid = this.isValid.bind(this);
   }
   handleChange = name => event => {
     const {
@@ -49,8 +49,9 @@ class LoginPage extends Component {
       [name]: value
     });
     this.isValid(name);
-  }
-  isValid(name) {
+  };
+
+  isValid = (name) => {
     let emailError, passwordError;
     const value = this.state[name];
     if (name === 'email') {
@@ -68,8 +69,9 @@ class LoginPage extends Component {
       passwordError
     });
     return !emailError && !passwordError;
-  }
-  handleSubmit(e) {
+  };
+
+  handleSubmit = (e) => {
     e.preventDefault();
     this.setState({
       submitted: true
@@ -78,20 +80,17 @@ class LoginPage extends Component {
       email,
       password
     } = this.state;
-    const {
-      dispatch
-    } = this.props;
     if (this.isValid('email') && this.isValid('password')) {
-      dispatch(userActions.login(email, password));
+      this.props.authStore.login(email, password);
     }
-  }
+  };
 
   render() {
 
-    const { loggingIn, loggedIn, alert, classes } = this.props;
+    const { classes, authStore, notificationStore } = this.props;
     const { email, password, emailError, passwordError, submitted } = this.state;
 
-    if (loggedIn) {
+    if (authStore.loggedIn) {
       // registration successful. now take user to login
       return <Redirect to="/" />
     }
@@ -102,8 +101,8 @@ class LoginPage extends Component {
         <header>
           <Logo/>
         </header>
-        { alert.message &&
-          <NotificationBar type={alert.type} message={ alert.message } effect="scale" />
+        { notificationStore.open &&
+          <NotificationBar type={notificationStore.type} message={ notificationStore.message } effect="scale" />
         }
         <form
             ref={ form => (this.loginForm = form) }
@@ -138,11 +137,11 @@ class LoginPage extends Component {
               raised
               color="primary"
               size="large"
-              disabled={loggingIn}
+              disabled={authStore.loggingIn}
               className="action-button mt20"
               fullWidth
             >
-              {!loggingIn ? 'Log in' : <CircularProgress size={24} className={classes.buttonProgress} />}
+              {!authStore.loggingIn ? 'Log in' : <CircularProgress size={24} className={classes.buttonProgress} />}
             </Button>
           </div>
         </form>
@@ -158,19 +157,8 @@ class LoginPage extends Component {
   }
 }
 
-function mapStateToProps(state) {
-  const { loggingIn, loggedIn } = state.authentication;
-  const { alert } = state;
-
-  return {
-    loggingIn,
-    loggedIn,
-    alert
-  };
-}
-
 LoginPage.propTypes = {
   classes: PropTypes.object.isRequired
 };
 
-export default connect(mapStateToProps)(withStyles(styles1)(LoginPage));
+export default withStyles(styles1)(LoginPage);
