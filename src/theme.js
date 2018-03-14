@@ -7,15 +7,12 @@ const shadowKeyPenumbraOpacity = 0.14 - 0.1;
 const shadowAmbientShadowOpacity = 0.12 - 0.1;
 const tonalOffset = 0.1;
 const contrastThreshold = 2.5;
-let muiTheme = createMuiTheme({
+let theme = createMuiTheme({
   palette: {
     primary: {
       main: natural.blue
     },
     secondary: {
-      main: natural.purple
-    },
-    default: {
       main: natural.purple
     },
     info: {
@@ -38,11 +35,12 @@ let muiTheme = createMuiTheme({
       main: natural.red,
       dark: darken(natural.red, tonalOffset * 1.5)
     },
-    divider: 'rgba(0,0,0,0.08)',
+    divider: fade(gray[800], 0.1),
     action: {
-      hover: fade(gray[700], 0.08)
+      hover: fade(natural.gray, 0.08)
     },
     text: {
+      primary: natural.black,
       secondary: gray[600]
     },
     tonalOffset,
@@ -55,6 +53,11 @@ let muiTheme = createMuiTheme({
   },
   spacing: {
     unit: 5
+  },
+  mixins: {
+    toolbar: {
+      minHeight: 50
+    }
   },
   shadows: [
     'none',
@@ -82,11 +85,27 @@ let muiTheme = createMuiTheme({
     createShadow(0, 10, 14, -6, 0, 22, 35, 3, 0, 8, 42, 7),
     createShadow(0, 11, 14, -7, 0, 23, 36, 3, 0, 9, 44, 8),
     createShadow(0, 11, 15, -7, 0, 24, 38, 3, 0, 9, 46, 8)
-  ]
+  ],
+  standards: {
+    drawerWidth: 240,
+    colors: {
+      gray,
+      natural
+    }
+  }
 });
 
-muiTheme = {
-  ...muiTheme,
+const gutters = theme.mixins.gutters({
+  paddingLeft: theme.spacing.unit * 2,
+  paddingRight: theme.spacing.unit * 2,
+  [theme.breakpoints.up('sm')]: {
+    paddingLeft: theme.spacing.unit * 3,
+    paddingRight: theme.spacing.unit * 3
+  }
+});
+
+theme = {
+  ...theme,
   overrides: {
     MuiCardHeader: {
       root: {
@@ -124,7 +143,17 @@ muiTheme = {
     },
     MuiTypography: {
       title: {
-        fontWeight: 400
+        fontWeight: 300,
+        fontSize: '1.2rem'
+      },
+      subheading: {
+        fontWeight: 300,
+        fontSize: '1rem'
+      }
+    },
+    MuiButtonBase: {
+      root: {
+        color: theme.palette.text.primary
       }
     },
     MuiButton: {
@@ -142,7 +171,7 @@ muiTheme = {
       },
       raised: {
         backgroundColor: gray[200],
-        color: muiTheme.palette.getContrastText(gray[200]),
+        color: theme.palette.getContrastText(gray[200]),
         '&:hover': {
           backgroundColor: darken(gray[200], tonalOffset)
         }
@@ -150,12 +179,68 @@ muiTheme = {
       sizeSmall: {
         fontSize: '0.6rem',
         padding: '0.5rem 1rem',
-        minHeight: 26
+        minHeight: 26,
+        '& svg': {
+          height: 19,
+          marginTop: -3,
+          marginBottom: -3
+        }
       },
       sizeLarge: {
         fontSize: '0.9rem'
       }
+    },
+    MuiIconButton: {
+      root: {
+        width: theme.spacing.unit * 6,
+        height: theme.spacing.unit * 6
+      }
+    },
+    MuiToolbar: {
+      root: {
+        minHeight: theme.mixins.toolbar.minHeight,
+        [theme.breakpoints.up('sm')]: {
+          minHeight: theme.mixins.toolbar.minHeight
+        }
+      },
+      gutters
+    },
+    MuiListItem: {
+      gutters
+    },
+    MuiListItemText: {
+      dense: {
+        fontSize: '0.75rem'
+      },
+      textDense: {
+        fontWeight: 400
+      }
+    },
+    MuiListSubheader: {
+      root: {
+        lineHeight: '2.4em',
+        paddingLeft: 0,
+        paddingRight: 0,
+        fontWeight: 400,
+        fontSize: '0.75rem',
+        textTransform: 'uppercase',
+        [theme.breakpoints.up('sm')]: {
+          paddingLeft: 0,
+          paddingRight: 0
+        }
+      }
+    },
+    MuiListItemSecondaryAction: {
+      root: {
+        right: 0
+      }
+    },
+    MuiDrawer: {
+      paper: {
+        width: theme.standards.drawerWidth
+      }
     }
+
   }
 };
 
@@ -169,8 +254,7 @@ function createShadow(...px) {
   ].join(',');
 }
 
-
-// let theme = createMuiTheme({
+// let theme = createtheme({
 //   standards: {
 //     colors: {
 //       primary: {
@@ -390,4 +474,4 @@ function createShadow(...px) {
 //   }
 // }
 
-export default muiTheme
+export default theme

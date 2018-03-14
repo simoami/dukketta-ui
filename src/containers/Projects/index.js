@@ -4,13 +4,26 @@ import { inject, observer } from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
 // Components
 import Button                 from 'material-ui/Button';
+import Toolbar                from 'material-ui/Toolbar';
+import Typography             from 'material-ui/Typography';
 import { CircularProgress }   from 'material-ui/Progress';
 import Header                 from 'containers/Header';
 import { PageLayout, Content } from 'containers/PageLayout';
-import { Panel, PanelHeader } from 'components/Panel';
 import ProjectList            from './components/ProjectList';
 
-const styles1 = () => ({
+const styles1 = theme => ({
+  appBar: {
+    zIndex: theme.zIndex.drawer + 1
+  },
+  content: {
+    flexGrow: 1,
+    backgroundColor: theme.palette.background.default,
+    padding: theme.spacing.unit * 3,
+    minWidth: 0 // So the Typography noWrap works
+  },
+  toolbar: {
+    minHeight: theme.mixins.toolbar.minHeight * 2
+  },
   buttonProgress: {
     position: 'absolute',
     top: '50%',
@@ -54,13 +67,23 @@ class Projects extends React.Component {
     return (
       <div className={'container'}>
 
-        <Header />
-
-        <Panel square>
-          <PanelHeader title="Projects">
+        <Header position="absolute" className={classes.appBar}>
+          <Toolbar style={{padding: '0 15px'}}>
+            <Typography variant="title" style={{ flex: 1 }}>Projects</Typography>
             <Button variant="raised" color="primary" onClick={this.handleAddProject}>Add Project</Button>
-          </PanelHeader>
-        </Panel>
+          </Toolbar>
+        </Header>
+
+        <main className={classes.content}>
+          <div className={classes.toolbar} />
+          <ProjectList
+            projects={projectStore.items.toJS()}
+            loadData={this.loadData}
+            onDeleteProject={this.onDeleteProject}
+            onDeleteEntity={this.onDeleteEntity}
+          />
+        </main>
+
 
         <PageLayout fluid>
           <Content>

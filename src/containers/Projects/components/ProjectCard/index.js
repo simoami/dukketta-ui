@@ -66,8 +66,6 @@ class ProjectCard extends Component {
           action={
           <div className="options">
             <Button
-              size="small"
-              color="inherit"
               onClick={this.handleAddEntity(project)}
             >Add Entity</Button>
             <IconButton

@@ -16,7 +16,7 @@ import {
 
 const styles1 = theme => ({
   leftIcon: {
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing.unit * 2
   }
 });
 

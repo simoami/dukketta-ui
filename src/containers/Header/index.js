@@ -1,5 +1,4 @@
 import React, { Component }       from 'react';
-import { inject, observer }       from 'mobx-react';
 import AppBar                     from 'components/AppBar';
 import Logo                       from 'components/Logo';
 import TopRightBar                from 'components/TopRightBar';
@@ -19,7 +18,7 @@ const baseTextColor = blueGrey[200]; //emphasize(baseBGColor, 0.75);
 const darkTheme = theme => createMuiTheme({
   palette: {
     type: 'dark',
-    background: { paper: baseBGColor, default: baseBGColor },
+    // background: { paper: baseBGColor, default: baseBGColor },
     primary: { main: blue[500] },
     secondary: { main: pink[500] },
     action: {
@@ -33,17 +32,19 @@ const darkTheme = theme => createMuiTheme({
   overrides: {
     MuiAppBar: {
       root: {
-        background: baseBGColor,
-        color: baseTextColor,
-        height: 50
+        // background: baseBGColor,
+        // color: baseTextColor,
+        // height: 50
       }
     },
     MuiToolbar: {
       root: {
-        height: 50,
-        minHeight: 50,
+        background: baseBGColor,
+        color: baseTextColor,
+        height: theme.mixins.toolbar.minHeight,
+        minHeight: theme.mixins.toolbar.minHeight,
         [theme.breakpoints.up('sm')]: {
-          minHeight: 50
+          minHeight: theme.mixins.toolbar.minHeight
         }
       }
     },
@@ -57,25 +58,27 @@ const darkTheme = theme => createMuiTheme({
 });
 
 
-@inject('projectStore')
-@observer
 class Header extends Component {
   constructor(props) {
     super(props);
   }
 
   render() {
+
+    const { className, position, children,...rest } = this.props;
+
     return (
-      <div className={styles}>
-        <MuiThemeProvider theme={darkTheme}>
-          <AppBar position="static" color="inherit">
-            <Toolbar style={{ alignItems: 'stretch' }}>
-              <Logo style={{ width: 196 }} />
-              <PageNavigation style={{ flex: 1 }} />
-              <TopRightBar/>
-            </Toolbar>
+      <div className={[className, styles].join(' ')} {...rest}>
+          <AppBar className="appbar" elevation={1} position={position} color="inherit">
+            <MuiThemeProvider theme={darkTheme}>
+              <Toolbar style={{ alignItems: 'stretch' }} disableGutters>
+                <Logo style={{ width: 240 }} />
+                <PageNavigation style={{ flex: 1 }} />
+                <TopRightBar/>
+              </Toolbar>
+            </MuiThemeProvider>
+            {children}
           </AppBar>
-        </MuiThemeProvider>
       </div>
     );
   }

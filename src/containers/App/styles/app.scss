@@ -16,7 +16,6 @@
   //background: linear-gradient(135deg,#00b7ea,#8ca246);
 
   .header {
-    border-bottom: 6px solid #0c6d6d;
     position: relative;
     height: auto;
   }
@@ -80,7 +79,7 @@
     width: 1350px;
     height: 100vh;
     margin: auto;
-    background: map_get($light-colors, 3);
+    background: map_get($light-colors, 2);
   }
 
   .mt5 {

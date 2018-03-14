@@ -3,6 +3,7 @@ import authStore from './auth.store';
 import userStore from './user.store';
 import projectStore  from './project.store';
 import entityStore  from './entity.store';
+import assemblyStore  from './assembly.store';
 // export * from './dialog.store';
 
 export {
@@ -10,6 +11,7 @@ export {
   authStore,
   userStore,
   projectStore,
-  entityStore
+  entityStore,
+  assemblyStore
 };
 

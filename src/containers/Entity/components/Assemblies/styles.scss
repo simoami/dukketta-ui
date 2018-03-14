@@ -1,16 +1,8 @@
 :local(.styles) {
 
-  .subheader {
-    line-height: 2.4em;
-    padding: 0;
-    border-bottom: 1px solid rgba(0,0,0,0.1);
-    font-weight: 400;
-    font-size: 0.75rem;
-  }
-
   .separation {
-    margin-top: 8px;
-    margin-bottom: 8px;
+    margin-top: 6px;
+    margin-bottom: 6px;
   }
 
   .assembly {
@@ -18,18 +10,17 @@
     a {
       border-radius: 0;
     }
-    a:not(.active) {
-      opacity: 0.6;
-    }
     a:hover {
       opacity: 1;
-      background-color: rgba(0,0,0, 0.3)
     }
     a.active {
       background: #4489d6;
       .label-primary, .icon {
         color: white;
         fill: white;
+      }
+      &+div svg {
+        color: white;
       }
     }
   }
@@ -41,33 +32,37 @@
   .icon-circle {
     width: 30px;
     height: 30px;
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(white, 0.5);
     border: solid 1px #a4aab4;
     border-radius: 60px;
     color: map_get($light-colors, 6);
     display: flex;
     align-items: center;
     justify-content: center;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
   }
   .icon-button {
     display: flex;
     align-items: center;
-    color: map_get($light-colors, 7);
     .icon-circle {
       margin-right: 8px;
+    }
+    svg {
+      color: map_get($light-colors, 7);
     }
     button {
       text-transform: none;
       font-weight: 400;
       margin: 0.1rem 0;
-      padding: 6px 5px;
+      padding-left: 5px;
+      padding-right: 5px;
       font-size: 0.75rem;
       text-align: left;
       & > span {
         justify-content: flex-start;
-      }
-      &:hover {
-        background-color: rgba(white, 0.5);
       }
     }
 
@@ -77,6 +72,14 @@
     transition: all 0.15s ease;
     &.collapsed {
       transform: rotate(-90deg);
+    }
+  }
+
+  .action-button {
+    // background-color: white;
+    // border: 1px solid rgba(0,0,0,0.1);
+    &:hover {
+      background-color: rgba(white, 0.5);
     }
   }
 }

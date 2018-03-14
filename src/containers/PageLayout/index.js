@@ -1,6 +1,8 @@
 import React                from 'react';
 import PropTypes            from 'prop-types';
 
+import { styles } from './styles.scss';
+
 class PageLayout extends React.Component {
 
   defaultStyle = {
@@ -42,8 +44,7 @@ class PageLayout extends React.Component {
         width: width || 960
       };
     }
-    return React.createElement(tagName || 'div', { ...rest, style}, newChildren);
-
+    return React.createElement(tagName || 'div', { ...rest, style, className: styles }, newChildren);
   }
 
 }

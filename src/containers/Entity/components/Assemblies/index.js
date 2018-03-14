@@ -1,11 +1,16 @@
 import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
+import { inject, observer }   from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
-import { NavLink }               from 'react-router-dom';
+import { NavLink, withRouter }            from 'react-router-dom';
+import Fade                   from 'material-ui/transitions/Fade';
 
 // Components
+import SvgIcon                from 'material-ui/SvgIcon';
 import Divider                from 'material-ui/Divider';
-// import Menu, { MenuItem }     from 'material-ui/Menu';
+import Menu, { MenuItem }     from 'material-ui/Menu';
+import ConfirmationDialog     from 'components/ConfirmationDialog';
+import FieldDialog            from 'components/FieldDialog';
 import Button                 from 'material-ui/Button';
 import IconButton             from 'material-ui/IconButton';
 import List, {
@@ -17,10 +22,28 @@ import List, {
 }                             from 'material-ui/List';
 import {
   MoreVert as MoreVertIcon,
-  Add as AddIcon
+  Add as AddIcon,
+  Flare as FlareIcon,
+  BorderColor as EditIcon,
+  Delete as DeleteIcon,
+  Equalizer as ReportIcon,
+  ContentCopy as ContentCopyIcon,
+  CreateNewFolder as CreateNewFolderIcon
 }                             from 'material-ui-icons';
 import ExpandMore             from 'material-ui-icons/ExpandMore';
 import Collapse               from 'material-ui/transitions/Collapse';
+
+
+const InflowIcon = props => (
+  <SvgIcon {...props}>
+    <path fillRule="evenodd" d="M11.2755016,11.7250606 L11.2755016,8.81435105 C11.2439373,8.81427845 11.2081713,8.81395391 11.1687044,8.81395391 L7.56005859,8.81395391 L7.56005859,7.61395391 L11.1687044,7.61395391 C12.1863928,7.61395391 12.4755016,7.85780236 12.4755016,8.81010112 L12.4755016,11.7200791 L13.5276408,10.66794 L14.4610217,11.6013209 L11.8730109,14.1893317 L9.28500009,11.6013209 L10.218381,10.66794 L11.2755016,11.7250606 Z M6,13.5 L6,16.5 L18,16.5 L18,13.5 L19.5,13.5 L19.5,18 L4.5,18 L4.5,13.5 L6,13.5 Z"/>
+  </SvgIcon>
+);
+const OutflowIcon = props => (
+  <SvgIcon {...props}>
+    <path fillRule="evenodd" d="M6,13.5 L6,16.5 L18,16.5 L18,13.5 L19.5,13.5 L19.5,18 L4.5,18 L4.5,13.5 L6,13.5 Z M13.8417209,8.95949902 L12.790603,7.90838109 L13.723984,6.97500014 L16.3119948,9.56301096 L13.723984,12.1510218 L12.790603,11.2176408 L13.8487448,10.159499 L10.4105371,10.159499 C10.3499999,10.159499 10.3499999,10.159499 10.3499999,10.2662962 L10.3499999,13.8749421 L9.14999986,13.8749421 L9.14999986,10.2662962 C9.14999986,9.23686476 9.40921198,8.95949902 10.4105371,8.95949902 L13.8417209,8.95949902 Z"/>
+  </SvgIcon>
+);
 
 
 /* component styles */
@@ -28,117 +51,179 @@ import { styles } from './styles.scss';
 
 const styles1 = theme => ({
   leftIcon: {
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing.unit * 2
   },
-  rightIcon: {
-    marginLeft: theme.spacing.unit
+  inflow: {
+    color: theme.standards.colors.natural.darkGreen
   },
-  pageCardHeader: {
-    margin: 0
+  outflow: {
+    color: theme.standards.colors.natural.lightRed
   },
-  cardContent: {
-    padding: 0,
-    '&:last-child': {
-      paddingBottom: theme.spacing.unit
-    }
+  assembly: {
+    backgroundColor: theme.standards.colors.gray[100]
+  },
+  flow: {
+    marginTop: theme.spacing.unit,
+    marginBottom: theme.spacing.unit,
+    paddingTop: theme.spacing.unit - 1,
+    paddingBottom: theme.spacing.unit - 1
   },
   primary: {
     paddingLeft: 0,
     paddingRight: 24
   },
-  optionsAction: {
+  secondary: {
+    fontSize: '0.7rem',
+    paddingLeft: 0,
+    paddingRight: 24
+  },
+  listItemGutters: {
+    paddingLeft: theme.spacing.unit,
+    paddingRight: theme.spacing.unit
   }
 });
 
+@inject('assemblyStore')
+@observer
 class Assemblies extends Component {
-  constructor(props) {
-    super(props);
-  }
 
   state = {
-    collapsedAssemblies: {},
+    assembly: null,
+    flow: null,
     assemblyOptionsAnchorEl: null,
-    flowOptionsAnchorEl: null
+    flowOptionsAnchorEl: null,
+    showDeleteAssemblyPrompt: false,
+    showDeleteFlowPrompt: false,
+    showCreateAssemblyPrompt: false,
+    showRenameAssemblyPrompt: false,
+    collapsedAssemblies: {}
   };
 
-  handleAddAssembly = () => {
+  componentDidMount() {
+    this.loadData();
+  }
 
-    console.log('Add new assembly');
+  loadData = () => {
+    const { entityId } = this.props;
+    this.props.assemblyStore.getAllByEntityId(entityId);
   };
 
-  handleAssemblyOptionsClick = assembly => event => {
-
-    console.log('Showing options for assembly:', assembly.name);
-    this.setState({ assemblyOptionsAnchorEl: event.currentTarget });
-  };
-
-  handleFlowOptionsClick = (assembly, flow) => (event) => {
-
-    console.log('Showing options for flow:', assembly.name, flow.name);
-    this.setState({ flowyOptionsAnchorEl: event.currentTarget });
-  };
-
-  handleOptionsClose = () => {
-
-    this.setState({ assemblyOptionsAnchorEl: null, flowOptionsAnchorEl: null });
-  };
-
-  handleExpand = id => event => {
+  onToggleAssembly = id => event => {
     event.preventDefault();
     this.state.collapsedAssemblies[id] = !this.state.collapsedAssemblies[id];
     this.setState(this.state);
   };
 
-  handleDeleteAssembly = (item) => {
-    const { onShowDelete, onCancelDelete, onConfirmDeleteAssembly } = this.props;
-    this.handleOptionsClose();
-    onShowDelete({
-      id: item.id,
-      title: `Delete '${item.name}'?`,
-      subheading: 'Are you sure you want to delete this item?',
-      onConfirm: () => onConfirmDeleteAssembly(item),
-      onClose: () => onCancelDelete(item)
+  onShowAssemblyMenu = assembly => event => {
+
+    this.setState({ assembly, assemblyOptionsAnchorEl: event.currentTarget });
+  };
+
+  onShowFlowMenu = flow => event => {
+
+    this.setState({ flow, flowOptionsAnchorEl: event.currentTarget });
+  };
+
+  onOptionsClose = () => {
+
+    this.setState({
+      assemblyOptionsAnchorEl: null,
+      flowOptionsAnchorEl: null
     });
   };
 
-  handleDeleteFlow = (item) => {
-    const { onShowDelete, onCancelDelete, onConfirmDeleteFlow } = this.props;
-    this.handleOptionsClose();
-    onShowDelete({
-      id: item.id,
-      title: `Delete '${item.name}'?`,
-      subheading: 'Are you sure you want to delete this item?',
-      onConfirm: () => onConfirmDeleteFlow(item),
-      onClose: () => onCancelDelete(item)
+  onShowCreateAssembly = () => {
+    this.onOptionsClose();
+    this.setState({ showCreateAssemblyPrompt: true })
+  };
+
+  onShowRenameAssembly = () => {
+    this.onOptionsClose();
+    this.setState({ showRenameAssemblyPrompt: true })
+  };
+
+  onShowDeleteAssembly = () => {
+    this.onOptionsClose();
+    this.setState({ showDeleteAssemblyPrompt: true })
+  };
+
+  onShowDeleteFlow = () => {
+    this.onOptionsClose();
+    this.setState({ showDeleteFlowPrompt: true })
+  };
+
+  onCancelDialog = () => {
+    this.setState({
+      showDeleteAssemblyPrompt: false,
+      showDeleteFlowPrompt: false,
+      showCreateAssemblyPrompt: false,
+      showRenameAssemblyPrompt: false
     });
+  };
+
+  onDeleteAssembly = (item) => {
+    const {assemblyStore} = this.props;
+    assemblyStore.deleteAssembly(item);
+  };
+
+  onDeleteFlow = (item) => {
+    // const { flowStore } = this.props;
+    console.log(`Delete ${item.name}`)
+  };
+
+  onConfirmCreateAssembly = name => {
+    const { entityId } = this.props;
+    this.props.assemblyStore.create({
+      name,
+      entityId
+    });
+  };
+
+  onConfirmRenameAssembly = name => {
+    const { assembly } = this.state;
+    this.props.assemblyStore.updateById(assembly, { name });
   };
 
   render() {
 
-    const defaultAssemblies = [
-      { id: 1, name: 'Assembly One', flows: [
-        { id: 1, name: 'Flow 1', type: 'inflow'},
-        { id: 2, name: 'Flow 2', type: 'outflow'}
-      ]},
-      { id: 2, name: 'Assembly Two', flows: [
-        { id: 3, name: 'Flow 3', type: 'inflow'},
-        { id: 4, name: 'Flow 4', type: 'outflow'}
-      ]}
+    const defaultFlows = [
+      { id: 1, name: 'Flow 1', type: 'inflow'},
+      { id: 2, name: 'Flow 2', type: 'outflow'}
     ];
 
-    const { classes, entity, assemblies = defaultAssemblies } = this.props;
+    const {
+      classes,
+      assemblyStore,
+      entityBasePath
+    } = this.props;
 
+    const assemblies = assemblyStore.items;
+
+    const {
+      assembly,
+      flow,
+      assemblyOptionsAnchorEl,
+      flowOptionsAnchorEl,
+      showDeleteAssemblyPrompt,
+      showDeleteFlowPrompt,
+      showCreateAssemblyPrompt,
+      showRenameAssemblyPrompt
+    } = this.state;
 
 
     return (
       <div className={styles}>
-        <List subheader={<ListSubheader className="subheader">Assemblies</ListSubheader>} disablePadding>
+        <List subheader={<ListSubheader>Assemblies</ListSubheader>} disablePadding>
           { assemblies.map(assembly => (
             <div className="assembly" key={assembly.id}>
               <ListItem
                 button
                 dense
-                onClick={this.handleExpand(assembly.id)}
+                classes={{
+                  button: classes.assembly,
+                  gutters: classes.listItemGutters
+                }}
+                onClick={this.onToggleAssembly(assembly.id)}
               >
                 <ListItemIcon className="icon">
                   <ExpandMore className={this.state.collapsedAssemblies[assembly.id] ? 'twisty-icon collapsed' : 'twisty-icon'} />
@@ -147,35 +232,54 @@ class Assemblies extends Component {
                   className={classes.primary}
                   primary={assembly.name}
                 />
-                <ListItemSecondaryAction className={classes.optionsAction}>
+                <ListItemSecondaryAction>
                   <IconButton
                     aria-label="Options"
-                    aria-owns={open ? 'menu-appbar' : null}
                     aria-haspopup="true"
-                    onClick={this.handleAssemblyOptionsClick(assembly)}
+                    onClick={this.onShowAssemblyMenu(assembly)}
                   ><MoreVertIcon/></IconButton>
                 </ListItemSecondaryAction>
               </ListItem>
               <Collapse in={!this.state.collapsedAssemblies[assembly.id]} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding>
-                  { assembly.flows.map(flow => (
-                    <div className="flow" key={`${assembly.id}-${flow.id}`}>
+                  { (assembly.flows || (assembly.name == 'Default Assembly' ? defaultFlows : [])).map(flow => (
+                    <div key={`${assembly.id}-${flow.id}`}>
                       <ListItem
+                        className={classes.flow}
                         button
                         dense
+                        classes={{
+                          gutters: classes.listItemGutters
+                        }}
                         component={NavLink}
-                        to={`/projects/${entity && entity.project.id}/entity/${entity && entity.id}/flow/${flow.id}`}
+                        to={`${entityBasePath}/flow/${flow.id}`}
                       >
-                        <ListItemIcon className={'icon'}><AddIcon/></ListItemIcon>
+
+                        { flow.type === 'inflow' && (<ListItemIcon className={'icon'}><InflowIcon className={classes.inflow}/></ListItemIcon>) }
+                        { flow.type === 'outflow' && (<ListItemIcon className={'icon'}><OutflowIcon className={classes.outflow}/></ListItemIcon>) }
+
                         <ListItemText
                           disableTypography
-                          className={`label-primary ${classes.primary}`}
+                          className={`label-primary ${classes.secondary}`}
                           primary={flow.name} />
+                        <ListItemSecondaryAction>
+                          <IconButton
+                            aria-label="Options"
+                            aria-haspopup="true"
+                            onClick={this.onShowFlowMenu(flow)}
+                          ><MoreVertIcon/></IconButton>
+                        </ListItemSecondaryAction>
                       </ListItem>
                     </div>
                   ))}
+                  { (assembly.name !== 'Default Assembly' && (!assembly.flows || !assembly.flows.length)) && (
+                    <ListItem dense disableGutters>
+                      <ListItemText
+                        className="empty-list"
+                        secondary={'No flows under this assembly'} />
+                    </ListItem>
+                  )}
                 </List>
-                <Button fullWidth>Add Flow</Button>
               </Collapse>
             </div>
           ))}
@@ -189,15 +293,81 @@ class Assemblies extends Component {
         </List>
         <Divider className="separation"/>
         <div className="icon-button">
-          <Button color="inherit" size="small" fullWidth onClick={this.handleAddAssembly}>
-            <div className="icon-circle"><AddIcon/></div>
+          <Button color="inherit" size="small" fullWidth onClick={this.onShowCreateAssembly}>
+            {/*<CreateNewFolder />*/}
+            <CreateNewFolderIcon className={classes.leftIcon}/>
             New Assembly</Button>
         </div>
         <div className="icon-button">
-          <Button color="inherit" size="small" fullWidth onClick={this.handleAddAssembly}>
-            <div className="icon-circle"><AddIcon/></div>
-            New Assembly from Library</Button>
+          <Button color="inherit" size="small" fullWidth onClick={this.onShowCreateAssembly}>
+            <FlareIcon className={classes.leftIcon}/>
+            Package Assemblies</Button>
         </div>
+
+        <Menu
+          anchorEl={assemblyOptionsAnchorEl}
+          open={Boolean(assemblyOptionsAnchorEl)}
+          getContentAnchorEl={null}
+          anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
+          transition={Fade}
+          onClose={this.onOptionsClose}
+        >
+          <MenuItem onClick={this.onOptionsClose}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
+          <Divider/>
+          <MenuItem onClick={this.onShowRenameAssembly}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
+          <MenuItem onClick={this.onOptionsClose}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <Divider/>
+          <MenuItem onClick={() => this.onShowDeleteAssembly(assembly)}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+        </Menu>
+
+        <Menu
+          anchorEl={flowOptionsAnchorEl}
+          open={Boolean(flowOptionsAnchorEl)}
+          getContentAnchorEl={null}
+          anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
+          transition={Fade}
+          onClose={this.onOptionsClose}
+        >
+          <MenuItem onClick={this.onOptionsClose}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+          <MenuItem onClick={this.onOptionsClose}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <Divider/>
+          <MenuItem onClick={() => this.onShowDeleteFlow(flow)}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+        </Menu>
+
+        <ConfirmationDialog
+          open={showDeleteAssemblyPrompt}
+          title={`Remove '${assembly && assembly.name}'?`}
+          subheading={'Are you sure you want to remove this item?'}
+          onConfirm={() => this.onDeleteAssembly(assembly)}
+          onClose={this.onCancelDialog}
+        />
+
+        <ConfirmationDialog
+          open={showDeleteFlowPrompt}
+          title={`Remove '${flow && flow.name}'?`}
+          subheading={'Are you sure you want to remove this item?'}
+          onConfirm={() => this.onDeleteFlow(flow)}
+          onClose={this.onCancelDialog}
+        />
+
+        <FieldDialog
+          open={showCreateAssemblyPrompt}
+          title="Create New Assembly"
+          subheading="Please enter a name for the assembly"
+          confirmLabel="Create"
+          onConfirm={this.onConfirmCreateAssembly}
+          onClose={this.onCancelDialog}
+        />
+
+        <FieldDialog
+          open={showRenameAssemblyPrompt}
+          title="Rename Assembly"
+          confirmLabel="Rename"
+          fieldValue={assembly ? assembly.name : ''}
+          onConfirm={this.onConfirmRenameAssembly}
+          onClose={this.onCancelDialog}
+        />
+
       </div>
     );
   }
@@ -206,11 +376,13 @@ class Assemblies extends Component {
 Assemblies.propTypes = {
   classes: PropTypes.object.isRequired,
   entity: PropTypes.object,
-  assemblies: PropTypes.arrayOf(PropTypes.object)
+  assemblies: PropTypes.arrayOf(PropTypes.object),
+  entityId: PropTypes.string,
+  entityBasePath: PropTypes.string
   // onShowDelete: PropTypes.func.isRequired,
-  // onCancelDelete: PropTypes.func.isRequired,
+  // onCancelDialog: PropTypes.func.isRequired,
   // onConfirmDeleteProject: PropTypes.func.isRequired,
   // onConfirmDeleteEntity: PropTypes.func.isRequired
 };
 
-export default withStyles(styles1)(Assemblies);
+export default withRouter(withStyles(styles1)(Assemblies));

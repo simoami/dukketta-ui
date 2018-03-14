@@ -1,5 +1,5 @@
 /**
- * Text Field - A common Text Field
+ * Panel
  */
 
 import React        from 'react';

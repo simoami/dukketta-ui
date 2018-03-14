@@ -1,3 +1,10 @@
 :local(.styles) {
-
+  height: 100%;
+  .sidebar {
+    background: map_get($light-colors, 2);
+    height: 100%;
+  }
+  .content {
+    height: 100%;
+  }
 }

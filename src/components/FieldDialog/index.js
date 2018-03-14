@@ -1,0 +1,90 @@
+import React, {Component} from 'react';
+import TextField from 'material-ui/TextField';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  DialogTitle
+} from 'material-ui';
+import PropTypes from 'prop-types';
+
+class FieldDialog extends Component {
+
+  onClose = () => {
+    const { onClose } = this.props;
+    onClose();
+  };
+
+  onConfirm = () => {
+    const { onConfirm } = this.props;
+    onConfirm(this.field.value);
+    this.onClose();
+  };
+
+  focusField = (f) => {
+    if (f) {
+      this.field = f;
+      setTimeout(() => f.select(), 50);
+    }
+  };
+
+  render() {
+
+    const { open, title, subheading, fieldTitle, fieldType, fieldValue, confirmLabel } = this.props;
+
+    return (
+      <Dialog
+        open={!!open}
+        onClose={this.onClose}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle>{ title }</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            { subheading }
+          </DialogContentText>
+          <TextField
+            fullWidth
+            margin="dense"
+            label={ fieldTitle }
+            defaultValue={ fieldValue }
+            type={ fieldType }
+            inputProps={{
+              ref: this.focusField
+            }}
+            onChange={this.onChange}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={this.onClose} color="primary">Cancel</Button>
+          <Button onClick={this.onConfirm} color="primary" autoFocus>{confirmLabel}</Button>
+        </DialogActions>
+      </Dialog>
+    );
+  }
+}
+
+FieldDialog.propTypes = {
+  open: PropTypes.bool,
+  title: PropTypes.string,
+  subheading: PropTypes.string,
+  fieldTitle: PropTypes.string,
+  fieldType: PropTypes.string,
+  fieldValue: PropTypes.string,
+  confirmLabel: PropTypes.string,
+  onClose: PropTypes.func.isRequired,
+  onConfirm: PropTypes.func.isRequired
+};
+
+FieldDialog.defaultProps = {
+  open: false,
+  fieldTitle: '',
+  fieldType: 'text',
+  confirmLabel: 'Confirm',
+  fieldValue: 'Untitled'
+};
+
+export default FieldDialog;

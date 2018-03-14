@@ -2,11 +2,10 @@
 
 const gray = {
   50: '#fafafa',
-  100: '#f4f6f8',
-  200: '#F0F2F8',
-  300: '#E6E9F0',
+  100: '#f7f9fb',
+  200: '#F0F2F4',
+  300: '#ECEEF0',
   400: '#BFC5CE',
-
   500: '#9CA5AF',
   600: '#6C747D',
   700: '#5D6670',
@@ -24,6 +23,7 @@ const natural = {
   amber: '#ffa000',
   orange: '#F80', // '#feab3b',
   deepOrange: '#ff7043',
+  lightRed: '#E85757',
   red: '#ff3547', // '#f55151',
   green: '#00C851', // '#4caf6d',
   lightGreen: '#8bc34a',
@@ -34,7 +34,7 @@ const natural = {
   deepPurple: '#512da8',
   brown: '#795548',
   indigo: '#3f51b5',
-  darkGreen: '#388E3C',
+  darkGreen: '#388E3C',//417505',
   cyan: '#00bcd4',
   gray: '#78909c',
   black: '#2E2E2E'
