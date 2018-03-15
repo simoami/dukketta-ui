@@ -8,21 +8,27 @@ import Toolbar                from 'material-ui/Toolbar';
 import Typography             from 'material-ui/Typography';
 import { CircularProgress }   from 'material-ui/Progress';
 import Header                 from 'containers/Header';
-import { PageLayout, Content } from 'containers/PageLayout';
+import Content                    from 'components/Content';
 import ProjectList            from './components/ProjectList';
 
 const styles1 = theme => ({
+  root: {
+    height: '100%',
+    zIndex: 1,
+    overflow: 'hidden',
+    position: 'relative'
+  },
   appBar: {
     zIndex: theme.zIndex.drawer + 1
   },
-  content: {
-    flexGrow: 1,
-    backgroundColor: theme.palette.background.default,
-    padding: theme.spacing.unit * 3,
-    minWidth: 0 // So the Typography noWrap works
-  },
+  content: theme.mixins.gutters({
+    paddingTop: 25,
+    paddingBottom: 25
+  }),
   toolbar: {
-    minHeight: theme.mixins.toolbar.minHeight * 2
+    background: 'white',
+    boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
+    minHeight: theme.mixins.toolbar.minHeight
   },
   buttonProgress: {
     position: 'absolute',
@@ -65,36 +71,24 @@ class Projects extends React.Component {
     } = this.props;
 
     return (
-      <div className={'container'}>
+      <div className={classes.root}>
 
-        <Header position="absolute" className={classes.appBar}>
-          <Toolbar style={{padding: '0 15px'}}>
-            <Typography variant="title" style={{ flex: 1 }}>Projects</Typography>
+        <Header position="absolute" className={classes.appBar} />
+
+        <Content>
+          <Toolbar className={classes.toolbar}>
+            <Typography variant="subheading" style={{ flex: 1 }}>Projects</Typography>
             <Button variant="raised" color="primary" onClick={this.handleAddProject}>Add Project</Button>
           </Toolbar>
-        </Header>
-
-        <main className={classes.content}>
-          <div className={classes.toolbar} />
-          <ProjectList
-            projects={projectStore.items.toJS()}
-            loadData={this.loadData}
-            onDeleteProject={this.onDeleteProject}
-            onDeleteEntity={this.onDeleteEntity}
-          />
-        </main>
-
-
-        <PageLayout fluid>
-          <Content>
-              <ProjectList
-                projects={projectStore.items.toJS()}
-                loadData={this.loadData}
-                onDeleteProject={this.onDeleteProject}
-                onDeleteEntity={this.onDeleteEntity}
-              />
-          </Content>
-        </PageLayout>
+          <div className={classes.content}>
+            <ProjectList
+              projects={projectStore.items.toJS()}
+              loadData={this.loadData}
+              onDeleteProject={this.onDeleteProject}
+              onDeleteEntity={this.onDeleteEntity}
+            />
+          </div>
+        </Content>
 
         {(projectStore.loading || projectStore.creating || projectStore.updating || projectStore.deleting) &&
           <CircularProgress className={classes.buttonProgress} />
