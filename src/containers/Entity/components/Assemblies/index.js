@@ -276,7 +276,7 @@ class Assemblies extends Component {
                     <ListItem dense disableGutters>
                       <ListItemText
                         className="empty-list"
-                        secondary={'No flows under this assembly'} />
+                        secondary={'This assembly is empty.'} />
                     </ListItem>
                   )}
                 </List>
