@@ -1,6 +1,5 @@
 import { observable, action, runInAction } from 'mobx';
 import { userService as service } from 'core/services';
-import notificationStore from 'core/stores/notification.store';
 
 let user = JSON.parse(localStorage.getItem('user'));
 let token = JSON.parse(localStorage.getItem('token'));
@@ -32,7 +31,6 @@ class AuthStore {
           runInAction(() => {
             this.loggingIn = false;
             this.error = error;
-            notificationStore.error(error);
           });
         }
       );

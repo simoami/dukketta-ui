@@ -98,13 +98,14 @@ class RecoverPassword extends Component {
           >
           <div className="content">
 
-            <h3>Type the email you used to sign up for a Dukketta account
-              in order to recover your password.</h3>
+            <h2>Type the email you used to sign up for a Dukketta account
+              in order to recover your password.</h2>
 
             <TextField
               id="email"
               label="Email"
               value={email}
+              className="text-md"
               margin="normal"
               helperText={submitted && emailError}
               fullWidth
@@ -112,7 +113,7 @@ class RecoverPassword extends Component {
               onChange={this.handleChange('email')}
             />
             <Button type="submit"
-              raised
+              variant="raised"
               color="primary"
               size="large"
               disabled={loading}

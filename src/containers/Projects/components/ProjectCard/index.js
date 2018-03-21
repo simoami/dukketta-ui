@@ -47,9 +47,9 @@ class ProjectCard extends Component {
     super(props);
   }
 
-  handleAddEntity = project => () => {
+  onShowCreateEntity = (project, entity) => () => {
 
-    console.log('Add new entity to project:', project)
+    this.props.onShowCreateEntity(project, entity);
   };
 
   render() {
@@ -66,7 +66,7 @@ class ProjectCard extends Component {
           action={
           <div className="options">
             <Button
-              onClick={this.handleAddEntity(project)}
+              onClick={this.onShowCreateEntity(project)}
             >Add Entity</Button>
             <IconButton
               color="inherit"
@@ -136,6 +136,7 @@ ProjectCard.propTypes = {
   project: PropTypes.object.isRequired,
   onShowProjectMenu: PropTypes.func.isRequired,
   onShowEntityMenu: PropTypes.func.isRequired,
+  onShowCreateEntity: PropTypes.func.isRequired,
   onDeleteProject: PropTypes.func.isRequired,
   onDeleteEntity: PropTypes.func.isRequired
 };

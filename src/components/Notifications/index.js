@@ -27,7 +27,7 @@ const styles = theme => ({
 class Notifications extends React.Component {
 
   show = false;
-  queueAction = false;
+  queueAction = 'hide';
   queue = [];
 
   checkUpdate() {

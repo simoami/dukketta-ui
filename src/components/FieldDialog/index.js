@@ -32,14 +32,16 @@ class FieldDialog extends Component {
 
   render() {
 
-    const { open, title, subheading, fieldTitle, fieldType, fieldValue, confirmLabel } = this.props;
+    const { open, title, subheading, fieldTitle, fieldType, fieldValue, confirmLabel, ...props } = this.props;
 
     return (
       <Dialog
         open={!!open}
         onClose={this.onClose}
+        disableAutoFocus={true}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
+        {...props}
       >
         <DialogTitle>{ title }</DialogTitle>
         <DialogContent>

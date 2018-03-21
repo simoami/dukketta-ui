@@ -2,7 +2,7 @@ import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
-import { NavLink, withRouter }            from 'react-router-dom';
+import { NavLink, withRouter } from 'react-router-dom';
 import Fade                   from 'material-ui/transitions/Fade';
 
 // Components
@@ -51,7 +51,7 @@ import { styles } from './styles.scss';
 
 const styles1 = theme => ({
   leftIcon: {
-    marginRight: theme.spacing.unit * 2
+    marginRight: theme.spacing.unit
   },
   inflow: {
     color: theme.standards.colors.natural.darkGreen
@@ -116,12 +116,12 @@ class Assemblies extends Component {
 
   onShowAssemblyMenu = assembly => event => {
 
-    this.setState({ assembly, assemblyOptionsAnchorEl: event.currentTarget });
+    this.setState({ assembly, assemblyOptionsAnchorEl: event.currentTarget }, () => (this.nextAction = undefined));
   };
 
   onShowFlowMenu = flow => event => {
 
-    this.setState({ flow, flowOptionsAnchorEl: event.currentTarget });
+    this.setState({ flow, flowOptionsAnchorEl: event.currentTarget }, () => (this.nextAction = undefined));
   };
 
   onOptionsClose = () => {
@@ -134,17 +134,17 @@ class Assemblies extends Component {
 
   onShowCreateAssembly = () => {
     this.onOptionsClose();
-    this.setState({ showCreateAssemblyPrompt: true })
+    this.setState({ showCreateAssemblyPrompt: true });
   };
 
   onShowRenameAssembly = () => {
+    this.nextAction = () => this.setState({ showRenameAssemblyPrompt: true });
     this.onOptionsClose();
-    this.setState({ showRenameAssemblyPrompt: true })
   };
 
   onShowDeleteAssembly = () => {
     this.onOptionsClose();
-    this.setState({ showDeleteAssemblyPrompt: true })
+    this.setState({ showDeleteAssemblyPrompt: true });
   };
 
   onShowDeleteFlow = () => {
@@ -310,7 +310,8 @@ class Assemblies extends Component {
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
           transition={Fade}
-          onClose={this.onOptionsClose}
+          onRequestClose={this.onOptionsClose}
+          onExited={() => this.nextAction && this.nextAction()}
         >
           <MenuItem onClick={this.onOptionsClose}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
           <Divider/>
@@ -326,7 +327,8 @@ class Assemblies extends Component {
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
           transition={Fade}
-          onClose={this.onOptionsClose}
+          onRequestClose={this.onOptionsClose}
+          onExited={() => this.nextAction && this.nextAction()}
         >
           <MenuItem onClick={this.onOptionsClose}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
           <MenuItem onClick={this.onOptionsClose}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
@@ -355,6 +357,8 @@ class Assemblies extends Component {
           title="Create New Assembly"
           subheading="Please enter a name for the assembly"
           confirmLabel="Create"
+          fullWidth
+          maxWidth="xs"
           onConfirm={this.onConfirmCreateAssembly}
           onClose={this.onCancelDialog}
         />
@@ -363,6 +367,8 @@ class Assemblies extends Component {
           open={showRenameAssemblyPrompt}
           title="Rename Assembly"
           confirmLabel="Rename"
+          fullWidth
+          maxWidth="xs"
           fieldValue={assembly ? assembly.name : ''}
           onConfirm={this.onConfirmRenameAssembly}
           onClose={this.onCancelDialog}

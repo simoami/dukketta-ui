@@ -6,22 +6,29 @@ class UserStore {
 
   @observable user = null;
   @observable error = null;
+  @observable registering = false;
+  @observable registered = false;
+
 
   @action
   register(user) {
+
+    this.registering = true;
 
     service.register(user)
       .then(
         user => {
           runInAction(() => {
+            this.registering = false;
+            this.registered = true;
             this.user = user;
             notificationStore.info('You have successfully registered.');
           });
         },
         error => {
           runInAction(() => {
+            this.registering = false;
             this.error = error;
-            notificationStore.error(error);
           });
         }
       );

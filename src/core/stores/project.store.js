@@ -46,6 +46,8 @@ class ProjectStore {
           runInAction(() => {
             this.loading = false;
             this.item = item;
+            const idx = this.items.findIndex(i => i.id === item.id);
+            this.items[idx] = item;
           });
         },
         error => {

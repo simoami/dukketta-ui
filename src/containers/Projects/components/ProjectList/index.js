@@ -8,6 +8,7 @@ import Divider                from 'material-ui/Divider';
 import Menu, { MenuItem }     from 'material-ui/Menu';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
 import ProjectCard            from '../ProjectCard';
+import EntityModal            from 'containers/EntityModal';
 import {
   Equalizer as ReportIcon,
   Edit as EditIcon,
@@ -27,8 +28,9 @@ class ProjectList extends Component {
     entity: null,
     projectOptionsAnchorEl: null,
     entityOptionsAnchorEl: null,
-    showDeleteProjectPrompt: false,
-    showDeleteEntityPrompt: false
+    showDeleteProject: false,
+    showDeleteEntity: false,
+    showCreateEntity: false
   };
 
   onShowProjectMenu = project => event => {
@@ -41,6 +43,11 @@ class ProjectList extends Component {
     this.setState({ entity, entityOptionsAnchorEl: event.currentTarget });
   };
 
+  onShowCreateEntity = (project, entity) => {
+
+    this.setState({ entity, showCreateEntity: true });
+  };
+
   onOptionsClose = () => {
 
     this.setState({
@@ -51,18 +58,19 @@ class ProjectList extends Component {
 
   onDeleteProject = () => {
     this.onOptionsClose();
-    this.setState({ showDeleteProjectPrompt: true })
+    this.setState({ showDeleteProject: true })
   };
 
   onDeleteEntity = () => {
     this.onOptionsClose();
-    this.setState({ showDeleteEntityPrompt: true })
+    this.setState({ showDeleteEntity: true })
   };
 
-  onCancelDelete = () => {
+  onCloseDialog = () => {
     this.setState({
-      showDeleteProjectPrompt: false,
-      showDeleteEntityPrompt: false
+      showDeleteProject: false,
+      showDeleteEntity: false,
+      showCreateEntity: false
     });
   };
 
@@ -80,8 +88,9 @@ class ProjectList extends Component {
       entity,
       projectOptionsAnchorEl,
       entityOptionsAnchorEl,
-      showDeleteProjectPrompt,
-      showDeleteEntityPrompt
+      showDeleteProject,
+      showDeleteEntity,
+      showCreateEntity
     } = this.state;
 
     return (
@@ -92,6 +101,7 @@ class ProjectList extends Component {
             project={project}
             onShowProjectMenu={this.onShowProjectMenu}
             onShowEntityMenu={this.onShowEntityMenu}
+            onShowCreateEntity={this.onShowCreateEntity}
             onDeleteProject={onDeleteProject}
             onDeleteEntity={onDeleteEntity}
           />
@@ -109,15 +119,15 @@ class ProjectList extends Component {
           <MenuItem onClick={this.onOptionsClose}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
           <MenuItem onClick={this.onOptionsClose}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
           <Divider/>
-          <MenuItem onClick={this.onDeleteProject}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
+          <MenuItem onClick={this.onDeleteProject}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
         <ConfirmationDialog
-          open={Boolean(showDeleteProjectPrompt)}
-          title={`Delete '${project && project.name}'?`}
-          subheading={'Are you sure you want to delete this item?'}
+          open={Boolean(showDeleteProject)}
+          title={`Remove '${project && project.name}'?`}
+          subheading={'Are you sure you want to remove this item?'}
           onConfirm={() => onDeleteProject(project)}
-          onClose={this.onCancelDelete}
+          onClose={this.onCloseDialog}
         />
         <Menu
           anchorEl={entityOptionsAnchorEl}
@@ -130,15 +140,22 @@ class ProjectList extends Component {
         >
           <MenuItem onClick={this.onOptionsClose}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
           <Divider/>
-          <MenuItem onClick={() => this.onDeleteEntity(entity)}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
+          <MenuItem onClick={() => this.onDeleteEntity(entity)}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
         <ConfirmationDialog
-          open={showDeleteEntityPrompt}
-          title={`Delete '${entity && entity.name}'?`}
-          subheading={'Are you sure you want to delete this item?'}
+          open={showDeleteEntity}
+          title={`Remove '${entity && entity.name}'?`}
+          subheading={'Are you sure you want to remove this item?'}
           onConfirm={() => onDeleteEntity(entity)}
-          onClose={this.onCancelDelete}
+          onClose={this.onCloseDialog}
+        />
+
+        <EntityModal
+          open={showCreateEntity}
+          fullWidth
+          onConfirm={this.onCloseDialog}
+          onCancel={this.onCloseDialog}
         />
       </div>
     );

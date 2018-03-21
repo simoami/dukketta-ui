@@ -26,7 +26,7 @@ const styles1 = theme => ({
   }
 });
 
-@inject('registrationStore', 'userStore', 'notificationStore')
+@inject('userStore', 'notificationStore')
 @observer
 class SignupPage extends Component {
   constructor(props) {
@@ -40,10 +40,8 @@ class SignupPage extends Component {
       },
       submitted: false
     };
-    this.handleChange = this.handleChange.bind(this);
-    this.handleSubmit = this.handleSubmit.bind(this);
-    this.isValid = this.isValid.bind(this);
   }
+
   handleChange = name => event => {
     const {
       value
@@ -58,8 +56,9 @@ class SignupPage extends Component {
       }
     });
     this.isValid(name);
-  }
-  isValid(name) {
+  };
+
+  isValid = (name) => {
     let emailError, passwordError, firstNameError, lastNameError;
     const value = this.state.user[name];
     if (name === 'email') {
@@ -99,8 +98,9 @@ class SignupPage extends Component {
       lastNameError
     });
     return !emailError && !passwordError && !firstNameError && !lastNameError;
-  }
-  handleSubmit(e) {
+  };
+
+  handleSubmit = e => {
     e.preventDefault();
     this.setState({
       submitted: true
@@ -112,11 +112,11 @@ class SignupPage extends Component {
         && this.isValid('lastName') && this.isValid('password')) {
       this.props.userStore.register(user);
     }
-  }
+  };
 
   render() {
 
-    const { registering, registered, alert, classes } = this.props;
+    const { registering, registered, userStore, classes } = this.props;
     const { user, emailError, passwordError, firstNameError, lastNameError, submitted } = this.state;
 
     // if registration is successful, take user to login
@@ -128,8 +128,8 @@ class SignupPage extends Component {
         <header>
           <Logo/>
         </header>
-        { alert.message &&
-          <NotificationBar type={alert.type} message={ alert.message } effect="scale" />
+        { userStore.error &&
+          <NotificationBar type="error" message={ userStore.error } effect="scale" />
         }
         <form
             ref={ form => (this.loginForm = form) }
@@ -137,13 +137,14 @@ class SignupPage extends Component {
           >
           <div className="content">
 
-            <h1>Start using Dukketta!</h1>
+            <h1>Create an account</h1>
 
             <TextField
               id="email"
               autoComplete="username"
               label="Email"
               value={user.email}
+              className="text-md"
               margin="normal"
               helperText={submitted && emailError}
               fullWidth
@@ -156,6 +157,7 @@ class SignupPage extends Component {
               autoComplete="given-name"
               label="First"
               value={user.firstName}
+              className="text-md"
               margin="normal"
               helperText={submitted && firstNameError}
               error={submitted && !!firstNameError}
@@ -167,6 +169,7 @@ class SignupPage extends Component {
               autoComplete="family-name"
               label="Last"
               value={user.lastName}
+              className="text-md"
               margin="normal"
               helperText={submitted && lastNameError}
               error={submitted && !!lastNameError}
@@ -179,6 +182,7 @@ class SignupPage extends Component {
               label="Password (min 6 chars)"
               type="password"
               value={user.password}
+              className="text-md"
               margin="normal"
               helperText={submitted && passwordError}
               fullWidth
@@ -187,7 +191,7 @@ class SignupPage extends Component {
             />
             <Button
               type="submit"
-              raised
+              variant="raised"
               color="primary"
               size="large"
               disabled={registering}

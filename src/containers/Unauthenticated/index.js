@@ -1,16 +1,18 @@
 import React                from 'react';
 import PropTypes            from 'prop-types';
 import { Route, Redirect }  from 'react-router-dom';
-import { inject }             from 'mobx-react';
+import { inject, observer } from 'mobx-react';
 
 @inject('authStore')
+@observer
 class Unauthenticated extends React.Component {
 
   render() {
     const {authStore, component, ...rest} = this.props;
+    const { loggedIn } = authStore;
     return (
       <Route {...rest} render={(props) => {
-        return !authStore.loggedIn ?
+        return !loggedIn ?
           (React.createElement(component, {...props, loggedIn: false})) :
           (<Redirect to="/"/>);
       }}/>

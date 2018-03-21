@@ -1,6 +1,7 @@
 import { observable, action, runInAction } from 'mobx';
 import { entityService as service } from 'core/services';
 import notificationStore from 'core/stores/notification.store';
+import projectStore from 'core/stores/project.store';
 
 class EntityStore {
 
@@ -16,6 +17,7 @@ class EntityStore {
   getAllByProjectId(id) {
 
     this.loading = true;
+    this.error = null;
 
     return service.getAllByProjectId(id)
       .then(
@@ -40,6 +42,7 @@ class EntityStore {
 
     this.loading = true;
     this.item = null;
+    this.error = null;
 
     service.getById(id)
       .then(
@@ -63,6 +66,8 @@ class EntityStore {
   create(item) {
 
     this.creating = true;
+    this.item = null;
+    this.error = null;
 
     service.create(item)
       .then(
@@ -70,6 +75,7 @@ class EntityStore {
           runInAction(() => {
             this.creating = false;
             this.item = item;
+            projectStore.getById(item.projectId);
             notificationStore.info(`Entity "${item.name}" successfully created`);
           });
         },
@@ -77,7 +83,7 @@ class EntityStore {
           runInAction(() => {
             this.creating = false;
             this.error = error;
-            notificationStore.error(error);
+            // notificationStore.error(error);
           });
         }
       );
@@ -87,6 +93,8 @@ class EntityStore {
   update(item) {
 
     this.updating = true;
+    this.item = null;
+    this.error = null;
 
     service.update(item)
       .then(
@@ -111,6 +119,8 @@ class EntityStore {
   deleteEntity(item) {
 
     this.deleting = true;
+    this.item = null;
+    this.error = null;
 
     return service.deleteById(item.id)
       .then(
@@ -132,6 +142,15 @@ class EntityStore {
       );
   }
 
+  @action
+  clear() {
+    this.item = null;
+    this.loading = false;
+    this.creating = false;
+    this.updating = false;
+    this.deleting = false;
+    this.error = null;
+  }
 
 }
 

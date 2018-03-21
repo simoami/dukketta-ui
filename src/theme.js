@@ -52,7 +52,7 @@ let theme = createMuiTheme({
     }
   },
   spacing: {
-    unit: 5
+    unit: 8
   },
   mixins: {
     toolbar: {
@@ -95,6 +95,8 @@ let theme = createMuiTheme({
   }
 });
 
+const light = theme.palette.type === 'light';
+
 const gutters = theme.mixins.gutters({
   paddingLeft: theme.spacing.unit * 2,
   paddingRight: theme.spacing.unit * 2,
@@ -103,6 +105,8 @@ const gutters = theme.mixins.gutters({
     paddingRight: theme.spacing.unit * 3
   }
 });
+
+const bottomLineColor = light ? fade(gray[600], 0.25) : fade('white', 0.25);
 
 theme = {
   ...theme,
@@ -128,17 +132,24 @@ theme = {
     },
     MuiDialogTitle: {
       root: {
-        padding: '20px 20px 15px'
+        padding: theme.spacing.unit * 2,
+        marginBottom: 0,
+        borderBottom: `1px solid ${theme.palette.divider}`,
+        '& h2': {
+          fontSize: '1rem'
+        }
       }
     },
     MuiDialogContent: {
       root: {
-        padding: '0 20px 15px 20px'
+        paddingTop: theme.spacing.unit * 2,
+        paddingBottom: theme.spacing.unit * 2,
+        paddingLeft: 20,
+        paddingRight: 20
       }
     },
     MuiDialogActions: {
       root: {
-        margin: '8px 4px'
       }
     },
     MuiTypography: {
@@ -208,6 +219,11 @@ theme = {
     MuiListItem: {
       gutters
     },
+    MuiListItemIcon: {
+      root: {
+        marginRight: theme.spacing.unit
+      }
+    },
     MuiListItemText: {
       dense: {
         fontSize: '0.75rem'
@@ -239,8 +255,51 @@ theme = {
       paper: {
         width: theme.standards.drawerWidth
       }
+    },
+    MuiFormLabel: {
+      root: {
+        fontSize: '0.9rem'
+      }
+    },
+    MuiInput: {
+      root: {
+        fontSize: 'inherit'
+      },
+      underline: {
+        '&:before': {
+          backgroundColor: bottomLineColor
+        },
+        '&:hover:not($disabled):before': {
+          backgroundColor: bottomLineColor
+        }
+      },
+      input: {
+        padding: '6px 0'
+      },
+      multiline: {
+        padding: '6px 0'
+      }
+    },
+    MuiInputLabel: {
+      root: {
+        fontSize: 'inherit'
+      }
+    },
+    MuiSelect: {
+      selectMenu: {
+        minHeight: '1em',
+        lineHeight: '1em'
+      },
+      select: {
+        paddingRight: 20
+      },
+      icon: {
+        top: 'calc(50% - 10px)',
+        color: gray[500],
+        width: 20,
+        height: 20
+      }
     }
-
   }
 };
 

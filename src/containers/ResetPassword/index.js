@@ -119,6 +119,7 @@ class RecoverPassword extends Component {
               label="New Password"
               type="password"
               value={password}
+              className="text-md"
               margin="normal"
               placeholder="Enter your password"
               helperText={submitted && passwordError}
@@ -131,6 +132,7 @@ class RecoverPassword extends Component {
               label="Repeat New Password"
               type="password"
               value={repeatPassword}
+              className="text-md"
               margin="normal"
               placeholder="Enter your password again"
               helperText={submitted && repeatPasswordError}
@@ -139,7 +141,7 @@ class RecoverPassword extends Component {
               onChange={this.handleChange('repeatPassword')}
             />
             <Button type="submit"
-              raised
+              variant="raised"
               color="primary"
               size="large"
               disabled={loggingIn}

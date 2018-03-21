@@ -50,11 +50,12 @@ function logout() {
     headers: authHeader()
   };
 
+  // remove user from local storage to log user out
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+
   return fetch(`${serverUrl}/users/logout`, requestOptions)
     .then(() => {
-      // remove user from local storage to log user out
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
       return true;
     })
 }

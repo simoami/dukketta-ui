@@ -82,6 +82,12 @@
     background: map_get($light-colors, 2);
   }
 
+  .m0 {
+    margin: 0;
+  }
+  .mt0 {
+    margin-top: 0;
+  }
   .mt5 {
     margin-top: 5px;
   }
@@ -100,6 +106,9 @@
   .mt50 {
     margin-top: 50px;
   }
+  .mb0 {
+    margin-top: 0;
+  }
 
   button.outline {
     border: 1px solid;
@@ -115,6 +124,13 @@
       border-color: #9CA5AF;
       color: white;
     }
+  }
+
+  .text-md {
+    font-size: 1.175rem;
+  }
+  .text-lg {
+    font-size: 1.25rem;
   }
 
   /*

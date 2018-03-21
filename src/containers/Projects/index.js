@@ -43,25 +43,35 @@ const styles1 = theme => ({
 @observer
 class Projects extends React.Component {
 
+  state = {
+    showCreateProject: false
+  };
+  
   componentDidMount() {
     this.loadData();
   }
 
-  handleAddProject = () => {
+  onShowCreateProject = () => {
 
-    console.log('Add new project');
+    this.setState({ showCreateProject: true });
+  };
+
+  onCloseModal = () => {
+
+    this.setState({ showCreateProject: false });
   };
 
   loadData = () => {
     this.props.projectStore.getAll();
   };
+
   onDeleteProject = item => {
     this.props.projectStore.deleteProject(item);
   };
+
   onDeleteEntity = item => {
     this.props.projectStore.deleteProjectEntity(item)
   };
-
 
   render() {
 
@@ -69,6 +79,8 @@ class Projects extends React.Component {
       classes,
       projectStore
     } = this.props;
+
+    // const { showCreateProject } = this.state;
 
     return (
       <div className={classes.root}>
@@ -78,7 +90,7 @@ class Projects extends React.Component {
         <Content>
           <Toolbar className={classes.toolbar}>
             <Typography variant="subheading" style={{ flex: 1 }}>Projects</Typography>
-            <Button variant="raised" color="primary" onClick={this.handleAddProject}>Add Project</Button>
+            <Button variant="raised" color="primary" onClick={this.onShowCreateProject}>Add Project</Button>
           </Toolbar>
           <div className={classes.content}>
             <ProjectList

@@ -116,6 +116,7 @@ class LoginPage extends Component {
               id="email"
               label="Email"
               value={email}
+              className="text-md"
               margin="normal"
               helperText={submitted && emailError}
               fullWidth
@@ -127,6 +128,7 @@ class LoginPage extends Component {
               label="Password"
               type="password"
               value={password}
+              className="text-md"
               margin="normal"
               helperText={submitted && passwordError}
               fullWidth
@@ -134,7 +136,7 @@ class LoginPage extends Component {
               onChange={this.handleChange('password')}
             />
             <Button type="submit"
-              raised
+              variant="raised"
               color="primary"
               size="large"
               disabled={authStore.loggingIn}
