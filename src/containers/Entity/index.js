@@ -12,6 +12,7 @@ import Toolbar                    from 'material-ui/Toolbar';
 import Typography                 from 'material-ui/Typography';
 import Header                     from 'containers/Header';
 import Assemblies                 from './components/Assemblies';
+import FlowHeader                 from 'containers/FlowHeader';
 
 // import { Business as BusinessIcon } from 'material-ui-icons';
 
@@ -27,10 +28,6 @@ const styles = theme => ({
   appBar: {
     zIndex: theme.zIndex.drawer + 1
   },
-  content: theme.mixins.gutters({
-    paddingTop: 25,
-    paddingBottom: 25
-  }),
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
@@ -45,21 +42,21 @@ const styles = theme => ({
   }
 });
 
-@inject('entityStore')
+const mapStateToProps = stores => ({
+  entityStore: stores.entityStore,
+  loading: stores.entityStore.loading,
+  entity: stores.entityStore.item
+});
+
+@inject(mapStateToProps)
 @observer
 class Entity extends React.Component {
-
-  state = {
-    loading: false,
-    assemblies: [],
-    item: null
-  };
 
   id = null;
 
   constructor(props) {
-    super(props)
-    this.id = this.props.match.params.entityId;
+    super(props);
+    this.id = props.match.params.entityId;
   }
 
   componentDidMount() {
@@ -85,12 +82,9 @@ class Entity extends React.Component {
 
     const {
       classes,
-      entityStore
+      entity,
+      loading
     } = this.props;
-
-
-
-    const entity = entityStore.item;
 
     const basePath = `/projects/${this.props.match.params.projectId}/entity/${this.props.match.params.entityId}`;
 
@@ -117,12 +111,13 @@ class Entity extends React.Component {
             <Typography variant="subheading" style={{ flex: 1 }}>{entity ? entity.project.name : 'Home'} > {entity ? entity.name : ''}</Typography>
             <Button variant="raised" color="primary" onClick={this.onAddFlow}>Add Flow</Button>
           </Toolbar>
-          <div className={classes.content}>
-            <Typography noWrap>{'Entity View'}</Typography>
+          <FlowHeader />
+          <div>
+            Content Goes Here
           </div>
         </Content>
 
-        { (entityStore.loading) &&
+        { loading &&
         <CircularProgress className={classes.buttonProgress} />
         }
 
