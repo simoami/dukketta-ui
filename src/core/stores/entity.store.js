@@ -116,7 +116,7 @@ class EntityStore {
   }
 
   @action
-  deleteEntity(item) {
+  destroy(item) {
 
     this.deleting = true;
     this.item = null;

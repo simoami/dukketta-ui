@@ -109,7 +109,7 @@ class ProjectStore {
   }
 
   @action
-  deleteProject(item) {
+  destroy(item) {
 
     this.deleting = true;
 

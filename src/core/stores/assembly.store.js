@@ -111,7 +111,7 @@ class AssemblyStore {
   }
 
   @action
-  deleteAssembly(item) {
+  destroy(item) {
 
     this.deleting = true;
 

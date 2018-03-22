@@ -5,8 +5,7 @@ export const projectService = {
   getById,
   create,
   update,
-  deleteById,
-  deleteEntityById
+  deleteById
 };
 
 const apiServer = __CONFIG__.apiServer;
@@ -57,15 +56,6 @@ function deleteById(id) {
   };
 
   return fetch(`${serverUrl}/users/me/projects/${id}`, requestOptions).then(handleResponse);
-}
-
-function deleteEntityById(projectId, id) {
-  const requestOptions = {
-    method: 'DELETE',
-    headers: authHeader()
-  };
-
-  return fetch(`${serverUrl}/projects/${projectId}/entities/${id}`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {

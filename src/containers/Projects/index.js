@@ -66,7 +66,7 @@ class Projects extends React.Component {
   };
 
   onDeleteProject = item => {
-    this.props.projectStore.deleteProject(item);
+    this.props.projectStore.destroy(item);
   };
 
   onDeleteEntity = item => {
