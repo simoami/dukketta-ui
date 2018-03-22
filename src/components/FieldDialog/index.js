@@ -13,13 +13,11 @@ import PropTypes from 'prop-types';
 class FieldDialog extends Component {
 
   onClose = () => {
-    const { onClose } = this.props;
-    onClose();
+    this.props.onClose();
   };
 
   onConfirm = () => {
-    const { onConfirm } = this.props;
-    onConfirm(this.field.value);
+    this.props.onConfirm(this.field.value);
     this.onClose();
   };
 
@@ -32,7 +30,8 @@ class FieldDialog extends Component {
 
   render() {
 
-    const { open, title, subheading, fieldTitle, fieldType, fieldValue, confirmLabel, ...props } = this.props;
+    /* eslint-disable no-unused-vars */
+    const { open, title, subheading, fieldTitle, fieldType, fieldValue, confirmLabel, onConfirm, onClose, ...props } = this.props;
 
     return (
       <Dialog
