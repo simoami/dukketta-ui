@@ -6,7 +6,6 @@ import { NavLink, withRouter } from 'react-router-dom';
 import Fade                   from 'material-ui/transitions/Fade';
 
 // Components
-import SvgIcon                from 'material-ui/SvgIcon';
 import Divider                from 'material-ui/Divider';
 import Menu, { MenuItem }     from 'material-ui/Menu';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
@@ -32,19 +31,8 @@ import {
 }                             from 'material-ui-icons';
 import ExpandMore             from 'material-ui-icons/ExpandMore';
 import Collapse               from 'material-ui/transitions/Collapse';
-
-
-const InflowIcon = props => (
-  <SvgIcon {...props}>
-    <path fillRule="evenodd" d="M11.2755016,11.7250606 L11.2755016,8.81435105 C11.2439373,8.81427845 11.2081713,8.81395391 11.1687044,8.81395391 L7.56005859,8.81395391 L7.56005859,7.61395391 L11.1687044,7.61395391 C12.1863928,7.61395391 12.4755016,7.85780236 12.4755016,8.81010112 L12.4755016,11.7200791 L13.5276408,10.66794 L14.4610217,11.6013209 L11.8730109,14.1893317 L9.28500009,11.6013209 L10.218381,10.66794 L11.2755016,11.7250606 Z M6,13.5 L6,16.5 L18,16.5 L18,13.5 L19.5,13.5 L19.5,18 L4.5,18 L4.5,13.5 L6,13.5 Z"/>
-  </SvgIcon>
-);
-const OutflowIcon = props => (
-  <SvgIcon {...props}>
-    <path fillRule="evenodd" d="M6,13.5 L6,16.5 L18,16.5 L18,13.5 L19.5,13.5 L19.5,18 L4.5,18 L4.5,13.5 L6,13.5 Z M13.8417209,8.95949902 L12.790603,7.90838109 L13.723984,6.97500014 L16.3119948,9.56301096 L13.723984,12.1510218 L12.790603,11.2176408 L13.8487448,10.159499 L10.4105371,10.159499 C10.3499999,10.159499 10.3499999,10.159499 10.3499999,10.2662962 L10.3499999,13.8749421 L9.14999986,13.8749421 L9.14999986,10.2662962 C9.14999986,9.23686476 9.40921198,8.95949902 10.4105371,8.95949902 L13.8417209,8.95949902 Z"/>
-  </SvgIcon>
-);
-
+import InflowIcon             from 'components/SvgIcons/Inflow';
+import OutflowIcon            from 'components/SvgIcons/Outflow';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -83,7 +71,15 @@ const styles1 = theme => ({
   }
 });
 
-@inject('assemblyStore')
+const mapStateToProps = stores => ({
+  assemblyStore: stores.assemblyStore,
+  flowStore: stores.flowStore,
+  loading: stores.assemblyStore.loading,
+  assemblies: stores.assemblyStore.items,
+  flow: stores.flowStore.item
+});
+
+@inject(mapStateToProps)
 @observer
 class Assemblies extends Component {
 
@@ -112,6 +108,10 @@ class Assemblies extends Component {
     event.preventDefault();
     this.state.collapsedAssemblies[id] = !this.state.collapsedAssemblies[id];
     this.setState(this.state);
+  };
+
+  onFlowSelect = flow => () => {
+    this.props.flowStore.setActive(flow);
   };
 
   onShowAssemblyMenu = assembly => event => {
@@ -162,8 +162,7 @@ class Assemblies extends Component {
   };
 
   onDeleteAssembly = (item) => {
-    const {assemblyStore} = this.props;
-    assemblyStore.deleteAssembly(item);
+    this.props.assemblyStore.destroy(item);
   };
 
   onDeleteFlow = (item) => {
@@ -193,11 +192,9 @@ class Assemblies extends Component {
 
     const {
       classes,
-      assemblyStore,
-      entityBasePath
+      entityBasePath,
+      assemblies
     } = this.props;
-
-    const assemblies = assemblyStore.items;
 
     const {
       assembly,
@@ -253,6 +250,7 @@ class Assemblies extends Component {
                         }}
                         component={NavLink}
                         to={`${entityBasePath}/flow/${flow.id}`}
+                        onClick={this.onFlowSelect(flow)}
                       >
 
                         { flow.type === 'inflow' && (<ListItemIcon className={'icon'}><InflowIcon className={classes.inflow}/></ListItemIcon>) }
@@ -310,7 +308,7 @@ class Assemblies extends Component {
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
           transition={Fade}
-          onRequestClose={this.onOptionsClose}
+          onClose={this.onOptionsClose}
           onExited={() => this.nextAction && this.nextAction()}
         >
           <MenuItem onClick={this.onOptionsClose}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
@@ -327,7 +325,7 @@ class Assemblies extends Component {
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
           transition={Fade}
-          onRequestClose={this.onOptionsClose}
+          onClose={this.onOptionsClose}
           onExited={() => this.nextAction && this.nextAction()}
         >
           <MenuItem onClick={this.onOptionsClose}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
