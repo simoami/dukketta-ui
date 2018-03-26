@@ -1,13 +1,15 @@
 import React, { Component }       from 'react';
-import AppBar                     from 'components/AppBar';
-import Logo                       from 'components/Logo';
-import TopRightBar                from 'components/TopRightBar';
-import PageNavigation             from 'components/PageNavigation';
-import Toolbar                    from 'material-ui/Toolbar';
 import { createMuiTheme, MuiThemeProvider } from 'material-ui/styles';
 import { fade, darken } from 'material-ui/styles/colorManipulator';
-
 import { blueGrey, blue, pink } from 'material-ui/colors';
+
+// Components
+import Toolbar                    from 'material-ui/Toolbar';
+import Logo                       from 'components/Logo';
+import AppBar                     from './components/AppBar';
+import TopRightBar                from './components/TopRightBar';
+import PageNavigation             from './components/PageNavigation';
+
 
 /* component styles */
 import { styles } from './styles.scss';

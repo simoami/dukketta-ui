@@ -1,0 +1,153 @@
+import React                  from 'react';
+import PropTypes              from 'prop-types';
+import { inject, observer } from 'mobx-react';
+import { withStyles }         from 'material-ui/styles';
+import { darken }       from 'material-ui/styles/colorManipulator';
+
+// Components
+import Button                 from 'material-ui/Button';
+import { NavLink }            from 'react-router-dom';
+
+const angleWidth = 10;
+const styles = theme => ({
+  root: theme.mixins.gutters({
+    paddingBottom: 12
+  }),
+  tab: {
+    fontWeight: 400,
+    backgroundColor: theme.standards.colors.gray[200],
+    color: theme.palette.getContrastText(theme.standards.colors.gray[200]),
+    paddingLeft: 14,
+    paddingRight: 14,
+    marginRight: angleWidth + 3,
+    minWidth: 'auto',
+    '&:not(:first-child)': {
+      borderTopLeftRadius: 0,
+      borderBottomLeftRadius: 0
+    },
+    '&:not(:last-child)': {
+      borderTopRightRadius: 0,
+      borderBottomRightRadius: 0
+    },
+    '&:before': {
+      content: '""',
+      display: 'block',
+      width: 0,
+      height: 0,
+      position: 'absolute',
+      top: 0,
+      left: -angleWidth,
+      border: '17px solid transparent',
+      borderLeftWidth: angleWidth,
+      borderRightWidth: 0,
+      borderColor: theme.standards.colors.gray[200],
+      borderLeftColor: 'transparent',
+      transition: 'all 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms'
+    },
+    '&:after': {
+      content: '""',
+      display: 'block',
+      width: 0,
+      height: 0,
+      position: 'absolute',
+      top: 0,
+      right: -angleWidth,
+      border: '17px solid transparent',
+      borderLeftWidth: angleWidth,
+      borderRightWidth: 0,
+      borderLeftColor: theme.standards.colors.gray[200],
+      transition: 'all 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms'
+    },
+    '&:first-of-type': {
+      borderRadius: '2px 0 0 2px',
+      paddingLeft: 15,
+      '&:before': {
+        display: 'none'
+      }
+    },
+    '&:last-of-type': {
+      borderRadius: '0 2px 2px 0',
+      marginRight: 25,
+      paddingRight: 15,
+      '&:after': {
+        display: 'none'
+      }
+    },
+    '&:hover': {
+      backgroundColor: darken(theme.standards.colors.gray[200], theme.palette.tonalOffset),
+      '&:before': {
+        borderColor: darken(theme.standards.colors.gray[200], theme.palette.tonalOffset),
+        borderLeftColor: 'transparent'
+      },
+      '&:after': {
+        borderLeftColor: darken(theme.standards.colors.gray[200], theme.palette.tonalOffset)
+      }
+    },
+    '&.active': {
+      background: theme.standards.colors.gray[900],
+      color: theme.palette.common.white,
+      cursor: 'pointer',
+
+      '&:before': {
+        borderColor: theme.standards.colors.gray[900],
+        borderLeftColor: 'transparent'
+      },
+
+      '&:after': {
+        borderLeftColor: theme.standards.colors.gray[900]
+      },
+
+      '&:hover': {
+        backgroundColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset),
+        borderColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset),
+        color: theme.palette.common.white,
+        textDecoration: 'none',
+
+        '&:before': {
+          borderColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset),
+          borderLeftColor: 'transparent'
+        },
+
+        '&:after': {
+          borderLeftColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset)
+        }
+      }
+    }
+  }
+});
+
+const mapStateToProps = stores => ({
+  flowStore: stores.flowStore,
+  flow: stores.flowStore.item
+});
+
+@inject(mapStateToProps)
+@observer
+class FlowTabs extends React.Component {
+
+  render() {
+
+    const { classes, match } = this.props;
+
+    return (
+      <div className={classes.root}>
+        <Button component={NavLink} to={`${match.url}`} exact className={classes.tab}>
+          Properties
+        </Button>
+        <Button component={NavLink} to={`${match.url}/pricing`} className={classes.tab}>
+          Pricing
+        </Button>
+        <Button component={NavLink} to={`${match.url}/forecasting`} className={classes.tab}>
+          Forecasting
+        </Button>
+      </div>
+    );
+  }
+
+}
+
+FlowTabs.propTypes = {
+  classes: PropTypes.object.isRequired
+};
+
+export default withStyles(styles)(FlowTabs);

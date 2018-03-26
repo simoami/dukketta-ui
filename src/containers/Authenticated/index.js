@@ -14,7 +14,7 @@ class Authenticated extends React.Component {
       <Route {...rest} render={(props) => {
         if (loggingIn) return <div></div>;
         return loggedIn ?
-          React.createElement(component, { ...props, ...authStore }):
+          React.createElement(component, { ...props, ...authStore, ...props.match.params }):
           (<Redirect to="/login" />);
       }} />
     );

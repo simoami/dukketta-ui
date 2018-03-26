@@ -2,9 +2,11 @@ import React                      from 'react';
 import PropTypes                  from 'prop-types';
 import { inject, observer }       from 'mobx-react';
 import { withStyles }             from 'material-ui/styles';
+import { Route }                  from 'react-router-dom';
 
 // Components
 import Button                     from 'material-ui/Button';
+import Divider                    from 'material-ui/Divider';
 import { CircularProgress }       from 'material-ui/Progress';
 import Drawer, { DrawerSection }  from 'components/Drawer';
 import Content                    from 'components/Content';
@@ -12,7 +14,9 @@ import Toolbar                    from 'material-ui/Toolbar';
 import Typography                 from 'material-ui/Typography';
 import Header                     from 'containers/Header';
 import Assemblies                 from './components/Assemblies';
-import FlowHeader                 from 'containers/FlowHeader';
+import FlowContainer              from 'containers/Flow/FlowContainer';
+import FlowHeader                 from 'containers/Flow/components/FlowHeader';
+import FlowTabs                   from 'containers/Flow/components/FlowTabs';
 
 // import { Business as BusinessIcon } from 'material-ui-icons';
 
@@ -39,6 +43,10 @@ const styles = theme => ({
     left: '50%',
     marginTop: -12,
     marginLeft: -12
+  },
+  divider: theme.mixins.gutters(),
+  empty: {
+    marginTop: '16vh'
   }
 });
 
@@ -52,20 +60,13 @@ const mapStateToProps = stores => ({
 @observer
 class Entity extends React.Component {
 
-  id = null;
-
-  constructor(props) {
-    super(props);
-    this.id = props.match.params.entityId;
-  }
-
   componentDidMount() {
-    this.loadData(this.id);
+    this.loadData(this.props.entityId);
   }
 
   componentWillReceiveProps(props) {
-    if (props.match.params.entityId !== this.props.match.params.entityId) {
-      this.loadData(props.match.params.entityId);
+    if (props.entityId !== this.props.entityId) {
+      this.loadData(props.entityId);
     }
   }
 
@@ -82,11 +83,11 @@ class Entity extends React.Component {
 
     const {
       classes,
+      entityId,
       entity,
-      loading
+      loading,
+      match
     } = this.props;
-
-    const basePath = `/projects/${this.props.match.params.projectId}/entity/${this.props.match.params.entityId}`;
 
     return (
       <div className={classes.root}>
@@ -102,19 +103,28 @@ class Entity extends React.Component {
 
         <Drawer variant="permanent">
           <DrawerSection>
-            <Assemblies entityBasePath={basePath} entityId={this.id} />
+            <Assemblies entityBasePath={match.url} entityId={entityId} />
           </DrawerSection>
         </Drawer>
 
         <Content>
           <Toolbar className={classes.toolbar}>
-            <Typography variant="subheading" style={{ flex: 1 }}>{entity ? entity.project.name : 'Home'} > {entity ? entity.name : ''}</Typography>
+            <Typography color="textSecondary" variant="caption" style={{ flex: 1 }}>{entity ? entity.project.name : 'Home'} > {entity ? entity.name : ''}</Typography>
             <Button variant="raised" color="primary" onClick={this.onAddFlow}>Add Flow</Button>
           </Toolbar>
-          <FlowHeader />
-          <div>
-            Content Goes Here
-          </div>
+
+          <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Assemblies section.</Typography>}/>
+
+          <Route path={`${match.path}/flow/:flowId`} render={ props => (
+            <FlowContainer flowId={props.match.params.flowId} {...props}>
+              <FlowHeader {...props} />
+              <FlowTabs {...props} />
+              <div className={classes.divider}><Divider/></div>
+              <div style={{paddingLeft: 24, paddingTop: 24 }}>
+                Content Goes Here
+              </div>
+            </FlowContainer>
+          )}/>
         </Content>
 
         { loading &&
@@ -127,7 +137,8 @@ class Entity extends React.Component {
 }
 
 Entity.propTypes = {
-  classes: PropTypes.object.isRequired
+  classes: PropTypes.object.isRequired,
+  entityId: PropTypes.string
 };
 
 export default withStyles(styles)(Entity);

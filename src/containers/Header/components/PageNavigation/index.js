@@ -13,6 +13,23 @@ import { lighten }            from 'material-ui/styles/colorManipulator';
 import { styles }             from './styles.scss';
 
 let styles1 = theme => ({
+  button: {
+    color: theme.palette.common.white,
+    borderRadius: 0,
+    '&:not(.active)': {
+      opacity: 0.6,
+      '& span': {
+        borderBottomColor: 'transparent'
+      }
+    },
+    '&:hover': {
+      opacity: 1,
+      backgroundColor: 'rgba(0,0,0,0.3)'
+    }
+  },
+  label: {
+    borderBottom: '2px solid #4489d6'
+  },
   active: {
     backgroundColor: lighten(theme.palette.background.default, 0.08)//'rgba(255, 255, 255, 0.12)',
   }
@@ -23,14 +40,14 @@ class PageNavigation extends React.Component {
 
   render() {
 
-    const { className, style } = this.props;
+    const { className, classes, style } = this.props;
 
     return (
       <div className={[className, styles].join(' ')} style={style}>
-        <Button component={NavLink} to="/projects">
+        <Button component={NavLink} to="/projects" classes={{root: classes.button, label: classes.label}}>
           Projects
         </Button>
-        <Button component={NavLink} to="/reports">
+        <Button component={NavLink} to="/reports" classes={{root: classes.button, label: classes.label}}>
           Reports
         </Button>
       </div>

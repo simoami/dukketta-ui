@@ -383,10 +383,6 @@ Assemblies.propTypes = {
   assemblies: PropTypes.arrayOf(PropTypes.object),
   entityId: PropTypes.string,
   entityBasePath: PropTypes.string
-  // onShowDelete: PropTypes.func.isRequired,
-  // onCancelDialog: PropTypes.func.isRequired,
-  // onConfirmDeleteProject: PropTypes.func.isRequired,
-  // onConfirmDeleteEntity: PropTypes.func.isRequired
 };
 
 export default withRouter(withStyles(styles1)(Assemblies));

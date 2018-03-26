@@ -6,7 +6,7 @@ import { withStyles }       from 'material-ui/styles';
 /* component styles */
 const styles = theme => ({
   drawerPaper: {
-    backgroundColor: '#F0F2F4',
+    backgroundColor: theme.standards.colors.gray[200],
     position: 'relative',
     // padding: '0 15px',
     boxSizing: 'border-box'

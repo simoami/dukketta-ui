@@ -10,28 +10,22 @@ import OutflowIcon            from 'components/SvgIcons/Outflow';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
-    paddingTop: 16,
-    paddingBottom: 16
+    paddingTop: 12,
+    paddingBottom: 12
   }),
   left: {
     flex: 1
   },
+  title: {
+    display: 'flex'
+  },
   inflow: {
     color: theme.standards.colors.natural.darkGreen,
-    width: '0.8em',
-    height: '0.8em'
+    marginRight: theme.spacing.unit / 2
   },
   outflow: {
     color: theme.standards.colors.natural.lightRed,
-    width: '0.8em',
-    height: '0.8em'
-  },
-  flowType: {
-    fontSize: '0.2rem',
-    display: 'flex',
-    alignItems: 'center',
-    marginLeft: -2,
-    textTransform: 'uppercase'
+    marginRight: theme.spacing.unit / 2
   }
 });
 
@@ -44,8 +38,6 @@ const mapStateToProps = stores => ({
 @observer
 class FlowHeader extends React.Component {
 
-  id = null;
-
   render() {
 
     const { classes, flow } = this.props;
@@ -53,12 +45,11 @@ class FlowHeader extends React.Component {
     return (
       <div className={classes.root}>
         <div className={classes.left}>
-          <div className={classes.flowType}>
+          <Typography variant="subheading" className={classes.title}>
             { flow && flow.type === 'inflow' && (<InflowIcon className={classes.inflow}/>) }
             { flow && flow.type === 'outflow' && (<OutflowIcon className={classes.outflow}/>) }
-            { flow && flow.type }
-          </div>
-          <Typography variant="subheading">{flow && flow.name}</Typography>
+            {flow && flow.name}
+          </Typography>
           </div>
       </div>
     );
