@@ -8,6 +8,10 @@ import { inject, observer } from 'mobx-react';
 import Paper from 'material-ui/Paper';
 import Button from 'material-ui/Button';
 import TextField from 'material-ui/TextField';
+import { InputAdornment } from 'material-ui/Input';
+import IconButton from 'material-ui/IconButton';
+import Visibility from 'material-ui-icons/Visibility';
+import VisibilityOff from 'material-ui-icons/VisibilityOff';
 import { CircularProgress } from 'material-ui/Progress';
 import Logo from 'components/Logo';
 import NotificationBar from 'components/NotificationBar'
@@ -38,7 +42,8 @@ class LoginPage extends Component {
     this.state = {
       email: '',
       password: '',
-      submitted: false
+      submitted: false,
+      showPassword: false
     };
   }
   handleChange = name => event => {
@@ -85,10 +90,19 @@ class LoginPage extends Component {
     }
   };
 
+  onMouseDownPassword = event => {
+    event.preventDefault();
+  };
+
+  onShowPasssword = () => {
+    this.setState({ showPassword: !this.state.showPassword });
+  };
+
+
   render() {
 
     const { classes, authStore, notificationStore } = this.props;
-    const { email, password, emailError, passwordError, submitted } = this.state;
+    const { email, password, emailError, passwordError, submitted, showPassword } = this.state;
 
     if (authStore.loggedIn) {
       // registration successful. now take user to login
@@ -126,7 +140,7 @@ class LoginPage extends Component {
             <TextField
               id="password"
               label="Password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               value={password}
               className="text-md"
               margin="normal"
@@ -134,6 +148,19 @@ class LoginPage extends Component {
               fullWidth
               error={submitted && !!passwordError}
               onChange={this.handleChange('password')}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                    aria-label="Toggle password visibility"
+                    onClick={this.onShowPasssword}
+                    onMouseDown={this.onMouseDownPassword}
+                    >
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                )
+              }}
             />
             <Button type="submit"
               variant="raised"
