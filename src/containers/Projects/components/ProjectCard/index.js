@@ -2,6 +2,7 @@ import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from 'material-ui/styles';
 import { Link } from 'react-router-dom';
+import { inject, observer }   from 'mobx-react';
 
 // Components
 import Button                 from 'material-ui/Button';
@@ -42,19 +43,35 @@ const styles1 = theme => ({
   }
 });
 
+@inject('viewStore', 'projectStore', 'entityStore') @observer
 class ProjectCard extends Component {
   constructor(props) {
     super(props);
   }
 
-  onShowCreateEntity = (project, entity) => () => {
+  onShowProjectMenu = project => event => {
 
-    this.props.onShowCreateEntity(project, entity);
+    this.props.projectStore.setActive(project);
+    this.props.viewStore.toggleProjectContextMenu(event.currentTarget)
   };
+
+  onShowEntityMenu = entity => event => {
+
+    this.props.entityStore.setActive(entity);
+    this.props.viewStore.toggleEntityContextMenu(event.currentTarget)
+  };
+
+  onShowCreateEntity = (project, entity) => {
+
+    this.props.projectStore.setActive(project);
+    this.props.entityStore.setActive(entity);
+    this.props.viewStore.toggleCreateEntityDialog();
+  };
+
 
   render() {
 
-    const { classes, project, onShowProjectMenu, onShowEntityMenu } = this.props;
+    const { classes, project } = this.props;
 
     return (
       <div className={styles}>
@@ -66,14 +83,14 @@ class ProjectCard extends Component {
           action={
           <div className="options">
             <Button
-              onClick={this.onShowCreateEntity(project)}
+              onClick={() => this.onShowCreateEntity(project)}
             >Add Entity</Button>
             <IconButton
               color="inherit"
               aria-label="Options"
               aria-owns={open ? 'menu-appbar' : null}
               aria-haspopup="true"
-              onClick={(e) => onShowProjectMenu(project)(e)}
+              onClick={(e) => this.onShowProjectMenu(project)(e)}
             ><MoreVertIcon/></IconButton>
 
           </div>
@@ -106,7 +123,7 @@ class ProjectCard extends Component {
                       aria-label="Options"
                       aria-owns={open ? 'menu-appbar' : null}
                       aria-haspopup="true"
-                      onClick={(e) => onShowEntityMenu(entity)(e)}
+                      onClick={(e) => this.onShowEntityMenu(entity)(e)}
                     ><MoreVertIcon/></IconButton>
 
                   </ListItemSecondaryAction>
@@ -133,12 +150,7 @@ class ProjectCard extends Component {
 
 ProjectCard.propTypes = {
   classes: PropTypes.object.isRequired,
-  project: PropTypes.object.isRequired,
-  onShowProjectMenu: PropTypes.func.isRequired,
-  onShowEntityMenu: PropTypes.func.isRequired,
-  onShowCreateEntity: PropTypes.func.isRequired,
-  onDeleteProject: PropTypes.func.isRequired,
-  onDeleteEntity: PropTypes.func.isRequired
+  project: PropTypes.object.isRequired
 };
 
 export default withStyles(styles1)(ProjectCard);

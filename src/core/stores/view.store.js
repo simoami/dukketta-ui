@@ -1,0 +1,109 @@
+import { observable, action } from 'mobx';
+
+export default class ViewStore {
+
+  @observable projectContextMenuEl = null;
+  @observable entityContextMenuEl = null;
+  @observable assemblyContextMenuEl = null;
+  @observable flowContextMenuEl = null;
+
+  @observable isProjectContextMenuShown = false;
+  @observable isEntityContextMenuShown = false;
+  @observable isAssemblyContextMenuShown = false;
+  @observable isFlowContextMenuShown = false;
+
+  @observable isDeleteProjectPromptShown = false;
+  @observable isDeleteEntityPromptShown = false;
+  @observable isDeleteAssemblyPromptShown = false;
+  @observable isDeleteFlowPromptShown = false;
+
+  @observable isCreateProjectDialogShown = false;
+  @observable isCreateEntityDialogShown = false;
+  @observable isCreateAssemblyDialogShown = false;
+  @observable isCreateFlowDialogShown = false;
+
+  @action
+  toggleContextMenus() {
+    this.isProjectContextMenuShown = false;
+    this.isEntityContextMenuShown = false;
+    this.isAssemblyContextMenuShown = false;
+    this.isFlowContextMenuShown = false;
+  }
+
+  @action toggleProjectContextMenu(el) {
+    const state = this.isProjectContextMenuShown;
+    this.toggleContextMenus();
+    this.isProjectContextMenuShown = !state;
+    this.projectContextMenuEl = el;
+  }
+
+  @action toggleEntityContextMenu(el) {
+    const state = this.isEntityContextMenuShown;
+    this.toggleContextMenus();
+    this.isEntityContextMenuShown = !state;
+    this.entityContextMenuEl = el;
+  }
+
+  @action toggleAssemblyContextMenu(el) {
+    const state = this.isAssemblyContextMenuShown;
+    this.toggleContextMenus();
+    this.isAssemblyContextMenuShown = !state;
+    this.assemblyContextMenuEl = el;
+  }
+
+  @action toggleFlowContextMenu(el) {
+    const state = this.isFlowContextMenuShown;
+    this.toggleContextMenus();
+    this.isFlowContextMenuShown = !state;
+    this.flowContextMenuEl = el;
+  }
+
+  @action toggleDeleteProjectPrompt() {
+    this.toggleContextMenus();
+    this.isDeleteProjectPromptShown = !this.isDeleteProjectPromptShown;
+  }
+
+  @action toggleDeleteEntityPrompt() {
+    this.toggleContextMenus();
+    this.isDeleteEntityPromptShown = !this.isDeleteEntityPromptShown;
+  }
+
+  @action toggleDeleteAssemblyPrompt() {
+    this.toggleContextMenus();
+    this.isDeleteAssemblyPromptShown = !this.isDeleteAssemblyPromptShown;
+  }
+
+  @action toggleDeleteFlowPrompt() {
+    this.toggleContextMenus();
+    this.isDeleteFlowPromptShown = !this.isDeleteFlowPromptShown;
+  }
+
+  @action toggleCreateProjectDialog() {
+    this.toggleContextMenus();
+    this.isCreateProjectDialogShown = !this.isCreateProjectDialogShown;
+  }
+
+  @action toggleCreateEntityDialog() {
+    this.toggleContextMenus();
+    this.isCreateEntityDialogShown = !this.isCreateEntityDialogShown;
+  }
+
+  @action toggleCreateAssemblyDialog() {
+    this.toggleContextMenus();
+    this.isCreateAssemblyDialogShown = !this.isCreateAssemblyDialogShown;
+  }
+
+  @action toggleCreateFlowDialog() {
+    this.toggleContextMenus();
+    this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown;
+  }
+
+  @action
+  showProjects() {
+  }
+
+  @action
+  showEntity() {
+  }
+
+}

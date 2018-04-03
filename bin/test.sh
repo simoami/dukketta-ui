@@ -5,10 +5,10 @@ while getopts wx OPTION
 do
      case $OPTION in
          w)
-            NODE_PATH=./src ./node_modules/.bin/mocha --opts test/mocha.opts --require ignore-styles --compilers js:babel-register --recursive --watch
+            NODE_PATH=./src ./node_modules/.bin/mocha ./src/**/*.spec.js --opts test/mocha.opts --require ignore-styles --compilers js:babel-register --recursive --watch
             ;;
          x)
-            NODE_PATH=./src ./node_modules/.bin/mocha --opts test/mocha.opts --require ignore-styles --compilers js:babel-register --recursive
+            NODE_PATH=./src ./node_modules/.bin/mocha ./src/**/*.spec.js --opts test/mocha.opts --require ignore-styles --compilers js:babel-register --recursive
             ;;
      esac
 done

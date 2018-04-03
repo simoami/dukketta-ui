@@ -10,10 +10,10 @@ const contrastThreshold = 2.5;
 let theme = createMuiTheme({
   palette: {
     primary: {
-      main: natural.blue
+      main: gray[1000]
     },
     secondary: {
-      main: natural.purple
+      main: natural.blue
     },
     info: {
       light: lighten(natural.lightBlue, tonalOffset),
@@ -283,6 +283,9 @@ theme = {
     MuiInputLabel: {
       root: {
         fontSize: 'inherit'
+      },
+      shrink: {
+        transform: 'translate(0, 1.5px) scale(0.85)'
       }
     },
     MuiSelect: {

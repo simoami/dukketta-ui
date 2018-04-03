@@ -1,12 +1,10 @@
 import React, { Component }                   from 'react'
 import PropTypes                              from 'prop-types';
-import { inject } from 'mobx-react';
-import injectTapEventPlugin                   from 'react-tap-event-plugin'
+import { inject }                    from 'mobx-react';
+import { hot }                                from 'react-hot-loader'
 import { Switch, Route, Redirect }            from 'react-router-dom'
 import history                                from 'core/helpers/history';
 import Helmet                                 from 'react-helmet';
-import common                                 from 'core/helpers/common';
-import { configureBackendMock }               from 'core/helpers/backend-mock';
 
 // global styles for entire app
 import './styles/app.scss';
@@ -23,16 +21,6 @@ import Signup                 from 'containers/Signup';
 import RecoverPassword        from 'containers/RecoverPassword';
 import ResetPassword          from 'containers/ResetPassword';
 import Notifications          from 'components/Notifications';
-
-
-// setup fake backend
-if (common.isLocal() && __CONFIG__.mockServer !== false) {
-  configureBackendMock();
-}
-
-try { injectTapEventPlugin(); } catch (e) {
-  // Do nothing, just preventing error
-}
 
 @inject('notificationStore')
 class App extends Component {
@@ -67,6 +55,7 @@ class App extends Component {
         <Helmet title={String(title)} />
         {/*<Loader />*/}
         <Notifications />
+
       </section>
     )
   }
@@ -77,4 +66,4 @@ App.propTypes = {
   loggedIn: PropTypes.bool
 };
 
-export default App;
+export default hot(module)(App);

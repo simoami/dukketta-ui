@@ -1,19 +1,30 @@
-import notificationStore from './notification.store';
-import authStore from './auth.store';
-import userStore from './user.store';
-import projectStore  from './project.store';
-import entityStore  from './entity.store';
-import assemblyStore  from './assembly.store';
-import flowStore  from './flow.store';
-// export * from './dialog.store';
+import { useStrict }  from 'mobx';
+import ViewStore from './view.store';
+import NotificationStore from './notification.store';
+import AuthStore from './auth.store';
+import UserStore from './user.store';
+import ProjectStore  from './project.store';
+import EntityStore  from './entity.store';
+import AssemblyStore  from './assembly.store';
+import FlowStore  from './flow.store';
+import {
+  projectService,
+  entityService,
+  assemblyService,
+  flowService,
+  userService
+} from 'core/services';
 
-export {
-  notificationStore,
-  authStore,
-  userStore,
-  projectStore,
-  entityStore,
-  assemblyStore,
-  flowStore
-};
+
+// Force strict mode so mutations are only allowed within actions.
+useStrict(true);
+
+export const viewStore = new ViewStore();
+export const notificationStore = new NotificationStore();
+export const authStore = new AuthStore(userService);
+export const userStore = new UserStore(userService);
+export const projectStore = new ProjectStore(projectService, entityService, notificationStore);
+export const entityStore = new EntityStore(entityService, projectStore, notificationStore);
+export const assemblyStore = new AssemblyStore(assemblyService, notificationStore);
+export const flowStore = new FlowStore(flowService, notificationStore);
 

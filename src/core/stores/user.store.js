@@ -1,21 +1,23 @@
 import { observable, action, runInAction } from 'mobx';
-import { userService as service } from 'core/services';
 import notificationStore from 'core/stores/notification.store';
 
-class UserStore {
+export default class UserStore {
 
   @observable user = null;
   @observable error = null;
   @observable registering = false;
   @observable registered = false;
 
+  constructor(service) {
+    this.service = service;
+  }
 
   @action
   register(user) {
 
     this.registering = true;
 
-    service.register(user)
+    this.service.register(user)
       .then(
         user => {
           runInAction(() => {
@@ -37,7 +39,7 @@ class UserStore {
   @action
   recoverPassword(user) {
 
-    service.recoverPassword(user)
+    this.service.recoverPassword(user)
       .then(
         user => {
           runInAction(() => {
@@ -57,7 +59,7 @@ class UserStore {
   @action
   resetPassword(password) {
 
-    service.resetPassword(password)
+    this.service.resetPassword(password)
       .then(
         user => {
           runInAction(() => {
@@ -75,8 +77,3 @@ class UserStore {
   }
 
 }
-
-const store = new UserStore();
-
-export default store;
-export { UserStore };

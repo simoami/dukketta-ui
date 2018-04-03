@@ -41,20 +41,32 @@ const styles1 = theme => ({
   leftIcon: {
     marginRight: theme.spacing.unit
   },
+  assembly: {
+    backgroundColor: theme.standards.colors.gray[100]
+  },
   inflow: {
     color: theme.standards.colors.natural.darkGreen
   },
   outflow: {
     color: theme.standards.colors.natural.lightRed
   },
-  assembly: {
-    backgroundColor: theme.standards.colors.gray[100]
-  },
   flow: {
     marginTop: theme.spacing.unit,
     marginBottom: theme.spacing.unit,
     paddingTop: theme.spacing.unit - 1,
-    paddingBottom: theme.spacing.unit - 1
+    paddingBottom: theme.spacing.unit - 1,
+    borderRadius: 0,
+    '&.active': {
+      background: theme.standards.colors.gray[1000],
+      '& .label-primary, & .icon': {
+        color: theme.palette.common.white,
+        fill: theme.palette.common.white
+      },
+      '&+div svg': {
+        color: theme.palette.common.white
+      }
+    }
+
   },
   primary: {
     paddingLeft: 0,

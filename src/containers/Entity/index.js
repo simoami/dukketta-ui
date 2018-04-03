@@ -17,6 +17,7 @@ import Assemblies                 from './components/Assemblies';
 import FlowContainer              from 'containers/Flow/FlowContainer';
 import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
+import FlowProperties             from 'containers/FlowProperties';
 
 // import { Business as BusinessIcon } from 'material-ui-icons';
 
@@ -120,9 +121,7 @@ class Entity extends React.Component {
               <FlowHeader {...props} />
               <FlowTabs {...props} />
               <div className={classes.divider}><Divider/></div>
-              <div style={{paddingLeft: 24, paddingTop: 24 }}>
-                Content Goes Here
-              </div>
+              <FlowProperties />
             </FlowContainer>
           )}/>
         </Content>

@@ -1,0 +1,10 @@
+{
+  "projects.title": "Dukketta",
+  "flows.properties.category": "Category",
+  "flows.properties.unitPrice": "Unit Price",
+  "flows.properties.initialQuantity": "Initial Quantity",
+  "flows.properties.assetUsefulLife": "Asset Useful Life",
+  "flows.properties.months": "months",
+  "flows.properties.save": "Save",
+  "flows.properties.saveContinue": "Save & Continue"
+}

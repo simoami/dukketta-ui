@@ -7,7 +7,9 @@ const styles = theme => ({
   root: {
     flexGrow: 1,
     backgroundColor: theme.palette.background.default,
-    minWidth: 0 // So the Typography noWrap works
+    minWidth: 0, // So the Typography noWrap works
+    height: '100vh',
+    overflow: 'auto'
   },
   gutters: theme.mixins.gutters(),
   toolbar: {

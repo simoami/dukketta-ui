@@ -1,3 +1,9 @@
-import createHistory from 'history/createBrowserHistory'
+import createBrowserHistory from 'history/createBrowserHistory'
 
-export default createHistory();
+let history;
+
+if (typeof document !== 'undefined') {
+  history = createBrowserHistory()
+}
+
+export default history

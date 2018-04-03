@@ -10,11 +10,6 @@ import AppBar                     from './components/AppBar';
 import TopRightBar                from './components/TopRightBar';
 import PageNavigation             from './components/PageNavigation';
 
-
-/* component styles */
-import { styles } from './styles.scss';
-
-const baseBGColor = '#2d3f52'; //blueGrey[800]; //'#21252B';
 const baseTextColor = blueGrey[200]; //emphasize(baseBGColor, 0.75);
 
 const darkTheme = theme => createMuiTheme({
@@ -25,7 +20,7 @@ const darkTheme = theme => createMuiTheme({
     secondary: { main: pink[500] },
     action: {
       disabled: fade(baseTextColor, 0.3),
-      hover: darken(baseBGColor, 0.3)
+      hover: darken(theme.standards.colors.gray[1000], 0.3)
     },
     text: {
       primary: baseTextColor
@@ -41,7 +36,7 @@ const darkTheme = theme => createMuiTheme({
     },
     MuiToolbar: {
       root: {
-        background: baseBGColor,
+        background: theme.standards.colors.gray[1000],
         color: baseTextColor,
         height: theme.mixins.toolbar.minHeight,
         minHeight: theme.mixins.toolbar.minHeight,
@@ -61,27 +56,22 @@ const darkTheme = theme => createMuiTheme({
 
 
 class Header extends Component {
-  constructor(props) {
-    super(props);
-  }
 
   render() {
 
     const { className, position, children,...rest } = this.props;
 
     return (
-      <div className={[className, styles].join(' ')} {...rest}>
-          <AppBar className="appbar" elevation={1} position={position} color="inherit">
-            <MuiThemeProvider theme={darkTheme}>
-              <Toolbar style={{ alignItems: 'stretch' }} disableGutters>
-                <Logo style={{ width: 240 }} />
-                <PageNavigation style={{ flex: 1 }} />
-                <TopRightBar/>
-              </Toolbar>
-            </MuiThemeProvider>
-            {children}
-          </AppBar>
-      </div>
+      <AppBar classes={{ root: className }} elevation={1} position={position} color="inherit" {...rest}>
+        <MuiThemeProvider theme={darkTheme}>
+          <Toolbar style={{ alignItems: 'stretch' }} disableGutters>
+            <Logo style={{ width: 240 }} />
+            <PageNavigation style={{ flex: 1 }} />
+            <TopRightBar/>
+          </Toolbar>
+        </MuiThemeProvider>
+        {children}
+      </AppBar>
     );
   }
 }

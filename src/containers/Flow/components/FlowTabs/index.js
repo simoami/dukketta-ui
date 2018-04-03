@@ -84,32 +84,32 @@ const styles = theme => ({
       }
     },
     '&.active': {
-      background: theme.standards.colors.gray[900],
+      background: theme.standards.colors.gray[1000],
       color: theme.palette.common.white,
       cursor: 'pointer',
 
       '&:before': {
-        borderColor: theme.standards.colors.gray[900],
+        borderColor: theme.standards.colors.gray[1000],
         borderLeftColor: 'transparent'
       },
 
       '&:after': {
-        borderLeftColor: theme.standards.colors.gray[900]
+        borderLeftColor: theme.standards.colors.gray[1000]
       },
 
       '&:hover': {
-        backgroundColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset),
-        borderColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset),
+        backgroundColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset),
+        borderColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset),
         color: theme.palette.common.white,
         textDecoration: 'none',
 
         '&:before': {
-          borderColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset),
+          borderColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset),
           borderLeftColor: 'transparent'
         },
 
         '&:after': {
-          borderLeftColor: darken(theme.standards.colors.gray[900], theme.palette.tonalOffset)
+          borderLeftColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset)
         }
       }
     }

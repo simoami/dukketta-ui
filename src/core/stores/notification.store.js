@@ -1,6 +1,6 @@
 import { observable, action } from 'mobx';
 
-class NotificationStore {
+export default class NotificationStore {
 
   @observable type = 'info';
   @observable message = '';
@@ -46,8 +46,3 @@ class NotificationStore {
     this.show = false;
   }
 }
-
-const store = window.notificationStore = new NotificationStore();
-
-export default store;
-export { NotificationStore };

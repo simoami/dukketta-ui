@@ -1,8 +1,6 @@
-import { observable, action, runInAction } from 'mobx';
-import { projectService as service, entityService } from 'core/services';
-import notificationStore from 'core/stores/notification.store';
+import { observable, action, computed, runInAction } from 'mobx';
 
-class ProjectStore {
+export default class ProjectStore {
 
   @observable items = [];
   @observable item = null;
@@ -12,12 +10,27 @@ class ProjectStore {
   @observable deleting = false;
   @observable error = null;
 
+  constructor(service, entityService, notificationStore) {
+    this.service = service;
+    this.entityService = entityService;
+    this.notificationStore = notificationStore;
+  }
+
+  @computed get itemName() {
+    return this.item && this.item.name;
+  }
+
+  @action
+  setActive(item) {
+    this.item = item;
+  }
+
   @action
   getAll() {
 
     this.loading = true;
 
-    return service.getAll()
+    return this.service.getAll()
       .then(
         items => {
           runInAction(() => {
@@ -40,7 +53,7 @@ class ProjectStore {
 
     this.loading = true;
 
-    service.getById(id)
+    this.service.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -54,7 +67,7 @@ class ProjectStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -65,20 +78,20 @@ class ProjectStore {
 
     this.creating = true;
 
-    service.create(item)
+    this.service.create(item)
       .then(
         item => {
           runInAction(() => {
             this.creating = false;
             this.item = item;
-            notificationStore.info(`Project "${item.name}" successfully created`);
+            this.notificationStore.info(`Project "${item.name}" successfully created`);
           });
         },
         error => {
           runInAction(() => {
             this.creating = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -89,20 +102,20 @@ class ProjectStore {
 
     this.updating = true;
 
-    service.update(item)
+    this.service.update(item)
       .then(
         item => {
           runInAction(() => {
             this.updating = false;
             this.item = item;
-            notificationStore.info(`Project "${item.name}" successfully updated`);
+            this.notificationStore.info(`Project "${item.name}" successfully updated`);
           });
         },
         error => {
           runInAction(() => {
             this.updating = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -113,21 +126,21 @@ class ProjectStore {
 
     this.deleting = true;
 
-    return service.deleteById(item.id)
+    return this.service.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {
             this.deleting = false;
             this.item = item;
             this.items = this.items.filter(i => i.id !== item.id);
-            notificationStore.info(`Project "${item.name}" successfully deleted`);
+            this.notificationStore.info(`Project "${item.name}" successfully deleted`);
           });
         },
         error => {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -138,20 +151,20 @@ class ProjectStore {
 
     this.deleting = true;
 
-    return entityService.deleteById(item.id)
+    return this.entityService.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {
             this.deleting = false;
             this.removeEntityFromProjects(item);
-            notificationStore.info(`Entity "${item.name}" successfully deleted`);
+            this.notificationStore.info(`Entity "${item.name}" successfully deleted`);
           });
         },
         error => {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -168,20 +181,3 @@ class ProjectStore {
 
 
 }
-
-const store = new ProjectStore();
-
-export default store;
-export { ProjectStore };
-
-/*
-
-  if (module.hot) {
-    // Enable Webpack hot module replacement for reducers
-    module.hot.accept('../reducers', () => {
-      const nextRootReducer = require('../reducers').default;
-      store.replaceReducer(nextRootReducer);
-    });
-  }
-
- */

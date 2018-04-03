@@ -1,18 +1,26 @@
 const webpack = require('webpack');
 const path = require('path');
-const ExtractTextPlugin = require('extract-text-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const precss = require('precss');
 const autoprefixer = require('autoprefixer');
+const paths = require('./paths');
+
+const publicPath = '/';
 
 module.exports = {
   devtool: 'source-map',
   entry: [
     'webpack-hot-middleware/client',
-    './src/index',
+    'react-hot-loader/patch', //require.resolve('react-hot-loader/patch'),
+
+    paths.appIndexJs
+    // We include the app code last so that if there is a runtime error during
+    // initialization, it doesn't blow up the WebpackDevServer client, and
+    // changing JS code would still trigger a refresh.
   ],
   output: {
-    publicPath: '',
+    // This is the URL that app is served from. We use "/" in development.
+    publicPath: publicPath
   },
 
   module: {
@@ -64,5 +72,9 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: 'src/index.html',
     })
-  ]
+  ],
+  devServer: {
+    host: 'localhost',
+    port: 3000
+  }
 };

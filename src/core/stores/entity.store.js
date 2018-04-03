@@ -1,9 +1,6 @@
-import { observable, action, runInAction } from 'mobx';
-import { entityService as service } from 'core/services';
-import notificationStore from 'core/stores/notification.store';
-import projectStore from 'core/stores/project.store';
+import { observable, action, computed, runInAction } from 'mobx';
 
-class EntityStore {
+export default class EntityStore {
 
   @observable items = [];
   @observable item = null;
@@ -13,13 +10,28 @@ class EntityStore {
   @observable deleting = false;
   @observable error = null;
 
+  constructor(service, projectStore, notificationStore) {
+    this.service = service;
+    this.projectStore = projectStore;
+    this.notificationStore = notificationStore;
+  }
+
+  @computed get itemName() {
+    return this.item && this.item.name;
+  }
+
+  @action
+  setActive(item) {
+    this.item = item;
+  }
+
   @action
   getAllByProjectId(id) {
 
     this.loading = true;
     this.error = null;
 
-    return service.getAllByProjectId(id)
+    return this.service.getAllByProjectId(id)
       .then(
         items => {
           runInAction(() => {
@@ -31,7 +43,7 @@ class EntityStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -44,7 +56,7 @@ class EntityStore {
     this.item = null;
     this.error = null;
 
-    service.getById(id)
+    this.service.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -56,7 +68,7 @@ class EntityStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -69,21 +81,21 @@ class EntityStore {
     this.item = null;
     this.error = null;
 
-    service.create(item)
+    this.service.create(item)
       .then(
         item => {
           runInAction(() => {
             this.creating = false;
             this.item = item;
-            projectStore.getById(item.projectId);
-            notificationStore.info(`Entity "${item.name}" successfully created`);
+            this.projectStore.getById(item.projectId);
+            this.notificationStore.info(`Entity "${item.name}" successfully created`);
           });
         },
         error => {
           runInAction(() => {
             this.creating = false;
             this.error = error;
-            // notificationStore.error(error);
+            // this.notificationStore.error(error);
           });
         }
       );
@@ -96,20 +108,20 @@ class EntityStore {
     this.item = null;
     this.error = null;
 
-    service.update(item)
+    this.service.update(item)
       .then(
         item => {
           runInAction(() => {
             this.updating = false;
             this.item = item;
-            notificationStore.info(`Entity "${item.name}" successfully updated`);
+            this.notificationStore.info(`Entity "${item.name}" successfully updated`);
           });
         },
         error => {
           runInAction(() => {
             this.updating = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -122,21 +134,21 @@ class EntityStore {
     this.item = null;
     this.error = null;
 
-    return service.deleteById(item.id)
+    return this.service.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {
             this.deleting = false;
             this.item = item;
             this.items = this.items.filter(i => i.id !== item.id);
-            notificationStore.info(`Entity "${item.name}" successfully deleted`);
+            this.notificationStore.info(`Entity "${item.name}" successfully deleted`);
           });
         },
         error => {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -153,8 +165,3 @@ class EntityStore {
   }
 
 }
-
-const store = new EntityStore();
-
-export default store;
-export { EntityStore };

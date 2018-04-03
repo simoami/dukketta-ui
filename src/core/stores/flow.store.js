@@ -1,8 +1,6 @@
-import { observable, action, runInAction } from 'mobx';
-import { flowService as service } from 'core/services';
-import notificationStore from 'core/stores/notification.store';
+import { observable, action, computed, runInAction } from 'mobx';
 
-class FlowStore {
+export default class FlowStore {
 
   @observable items = [];
   @observable item = null;
@@ -11,6 +9,15 @@ class FlowStore {
   @observable updating = false;
   @observable deleting = false;
   @observable error = null;
+
+  constructor(service, notificationStore) {
+    this.service = service;
+    this.notificationStore = notificationStore;
+  }
+
+  @computed get itemName() {
+    return this.item && this.item.name;
+  }
 
   @action
   setActive(item) {
@@ -22,7 +29,7 @@ class FlowStore {
 
     this.loading = true;
 
-    return service.getAllByAssemblyId(id)
+    return this.service.getAllByAssemblyId(id)
       .then(
         items => {
           runInAction(() => {
@@ -34,7 +41,7 @@ class FlowStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -46,7 +53,7 @@ class FlowStore {
     this.loading = true;
     this.item = null;
 
-    service.getById(id)
+    this.service.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -58,7 +65,7 @@ class FlowStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -69,21 +76,21 @@ class FlowStore {
 
     this.creating = true;
 
-    service.create(item)
+    this.service.create(item)
       .then(
         item => {
           runInAction(() => {
             this.creating = false;
             this.item = item;
             this.items.push(item);
-            notificationStore.info(`Flow "${item.name}" successfully created`);
+            this.notificationStore.info(`Flow "${item.name}" successfully created`);
           });
         },
         error => {
           runInAction(() => {
             this.creating = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -94,7 +101,7 @@ class FlowStore {
 
     this.updating = true;
 
-    service.updateById(item.id, attributes)
+    this.service.updateById(item.id, attributes)
       .then(
         item => {
           runInAction(() => {
@@ -102,14 +109,14 @@ class FlowStore {
             this.item = item;
             const idx = this.items.findIndex(i => i.id === item.id);
             this.items[idx] = item;
-            notificationStore.info(`Flow "${item.name}" successfully updated`);
+            this.notificationStore.info(`Flow "${item.name}" successfully updated`);
           });
         },
         error => {
           runInAction(() => {
             this.updating = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -120,30 +127,23 @@ class FlowStore {
 
     this.deleting = true;
 
-    return service.deleteById(item.id)
+    return this.service.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {
             this.deleting = false;
             this.item = item;
             this.items = this.items.filter(i => i.id !== item.id);
-            notificationStore.info(`Flow "${item.name}" successfully removed`);
+            this.notificationStore.info(`Flow "${item.name}" successfully removed`);
           });
         },
         error => {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
   }
-
-
 }
-
-const store = new FlowStore();
-
-export default store;
-export { FlowStore };

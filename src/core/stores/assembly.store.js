@@ -1,8 +1,6 @@
-import { observable, action, runInAction } from 'mobx';
-import { assemblyService as service } from 'core/services';
-import notificationStore from 'core/stores/notification.store';
+import { observable, action, computed, runInAction } from 'mobx';
 
-class AssemblyStore {
+export default class AssemblyStore {
 
   @observable items = [];
   @observable item = null;
@@ -12,12 +10,26 @@ class AssemblyStore {
   @observable deleting = false;
   @observable error = null;
 
+  constructor(service, notificationStore) {
+    this.service = service;
+    this.notificationStore = notificationStore;
+  }
+
+  @computed get itemName() {
+    return this.item && this.item.name;
+  }
+
+  @action
+  setActive(item) {
+    this.item = item;
+  }
+
   @action
   getAllByEntityId(id) {
 
     this.loading = true;
 
-    return service.getAllByEntityId(id)
+    return this.service.getAllByEntityId(id)
       .then(
         items => {
           runInAction(() => {
@@ -29,7 +41,7 @@ class AssemblyStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -41,7 +53,7 @@ class AssemblyStore {
     this.loading = true;
     this.item = null;
 
-    service.getById(id)
+    this.service.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -53,7 +65,7 @@ class AssemblyStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -64,21 +76,21 @@ class AssemblyStore {
 
     this.creating = true;
 
-    service.create(item)
+    this.service.create(item)
       .then(
         item => {
           runInAction(() => {
             this.creating = false;
             this.item = item;
             this.items.push(item);
-            notificationStore.info(`Assembly "${item.name}" successfully created`);
+            this.notificationStore.info(`Assembly "${item.name}" successfully created`);
           });
         },
         error => {
           runInAction(() => {
             this.creating = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -89,7 +101,7 @@ class AssemblyStore {
 
     this.updating = true;
 
-    service.updateById(item.id, attributes)
+    this.service.updateById(item.id, attributes)
       .then(
         item => {
           runInAction(() => {
@@ -97,14 +109,14 @@ class AssemblyStore {
             this.item = item;
             const idx = this.items.findIndex(i => i.id === item.id);
             this.items[idx] = item;
-            notificationStore.info(`Assembly "${item.name}" successfully updated`);
+            this.notificationStore.info(`Assembly "${item.name}" successfully updated`);
           });
         },
         error => {
           runInAction(() => {
             this.updating = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -115,21 +127,21 @@ class AssemblyStore {
 
     this.deleting = true;
 
-    return service.deleteById(item.id)
+    return this.service.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {
             this.deleting = false;
             this.item = item;
             this.items = this.items.filter(i => i.id !== item.id);
-            notificationStore.info(`Assembly "${item.name}" successfully removed`);
+            this.notificationStore.info(`Assembly "${item.name}" successfully removed`);
           });
         },
         error => {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
-            notificationStore.error(error);
+            this.notificationStore.error(error);
           });
         }
       );
@@ -137,8 +149,3 @@ class AssemblyStore {
 
 
 }
-
-const store = new AssemblyStore();
-
-export default store;
-export { AssemblyStore };

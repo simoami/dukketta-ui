@@ -1,15 +1,26 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
-import { inject, observer } from 'mobx-react';
+import { inject, observer }   from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
+
 // Components
+import Fade                   from 'material-ui/transitions/Fade';
 import Button                 from 'material-ui/Button';
 import Toolbar                from 'material-ui/Toolbar';
 import Typography             from 'material-ui/Typography';
 import { CircularProgress }   from 'material-ui/Progress';
+import Divider                from 'material-ui/Divider';
+import Menu, { MenuItem }     from 'material-ui/Menu';
+import EntityModal            from 'containers/EntityModal';
+import {
+  Equalizer as ReportIcon,
+  Edit as EditIcon,
+  Delete as DeleteIcon
+}                             from 'material-ui-icons';
 import Header                 from 'containers/Header';
-import Content                    from 'components/Content';
+import Content                from 'components/Content';
 import ProjectList            from './components/ProjectList';
+import ConfirmationDialog     from 'components/ConfirmationDialog';
 
 const styles1 = theme => ({
   root: {
@@ -17,6 +28,9 @@ const styles1 = theme => ({
     zIndex: 1,
     overflow: 'hidden',
     position: 'relative'
+  },
+  leftIcon: {
+    marginRight: theme.spacing.unit * 2
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1
@@ -39,7 +53,7 @@ const styles1 = theme => ({
   }
 });
 
-@inject('projectStore')
+@inject('viewStore', 'projectStore', 'entityStore') @observer
 @observer
 class Projects extends React.Component {
 
@@ -65,14 +79,6 @@ class Projects extends React.Component {
     this.props.projectStore.getAll();
   };
 
-  onDeleteProject = item => {
-    this.props.projectStore.destroy(item);
-  };
-
-  onDeleteEntity = item => {
-    this.props.projectStore.deleteProjectEntity(item)
-  };
-
   render() {
 
     const {
@@ -95,9 +101,6 @@ class Projects extends React.Component {
           <div className={classes.content}>
             <ProjectList
               projects={projectStore.items.toJS()}
-              loadData={this.loadData}
-              onDeleteProject={this.onDeleteProject}
-              onDeleteEntity={this.onDeleteEntity}
             />
           </div>
         </Content>
@@ -105,6 +108,59 @@ class Projects extends React.Component {
         {(projectStore.loading || projectStore.creating || projectStore.updating || projectStore.deleting) &&
           <CircularProgress className={classes.buttonProgress} />
         }
+
+        <Menu
+          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          getContentAnchorEl={null}
+          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+          transition={Fade}
+          anchorEl={this.props.viewStore.projectContextMenuEl}
+          open={this.props.viewStore.isProjectContextMenuShown}
+          onClose={() => this.props.viewStore.toggleProjectContextMenu()}
+        >
+          <MenuItem onClick={() => this.props.viewStore.toggleProjectContextMenu()}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
+          <MenuItem onClick={() => this.props.viewStore.toggleProjectContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+          <Divider/>
+          <MenuItem onClick={() => this.props.viewStore.toggleDeleteProjectPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+        </Menu>
+
+        <Menu
+          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          getContentAnchorEl={null}
+          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+          transition={Fade}
+          anchorEl={this.props.viewStore.entityContextMenuEl}
+          open={this.props.viewStore.isEntityContextMenuShown}
+          onClose={() => this.props.viewStore.toggleEntityContextMenu()}
+        >
+          <MenuItem onClick={() => this.props.viewStore.toggleEntityContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+          <Divider/>
+          <MenuItem onClick={() => this.props.viewStore.toggleDeleteEntityPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+        </Menu>
+
+        <ConfirmationDialog
+          title={`Remove '${this.props.projectStore.itemName}'?`}
+          subheading={'Are you sure you want to remove this item?'}
+          open={this.props.viewStore.isDeleteProjectPromptShown}
+          onClose={() => this.props.viewStore.toggleDeleteProjectPrompt()}
+          onConfirm={() => this.props.projectStore.destroy(this.props.projectStore.item)}
+        />
+
+        <ConfirmationDialog
+          title={`Remove '${this.props.entityStore.itemName}'?`}
+          subheading={'Are you sure you want to remove this item?'}
+          open={this.props.viewStore.isDeleteEntityPromptShown}
+          onClose={() => this.props.viewStore.toggleDeleteEntityPrompt()}
+          onConfirm={() => this.props.projectStore.deleteProjectEntity(this.props.entityStore.item)}
+        />
+
+        <EntityModal
+          fullWidth
+          open={this.props.viewStore.isCreateEntityDialogShown}
+          onClose={() => this.props.viewStore.toggleCreateEntityDialog()}
+          onConfirm={() => this.props.entityStore}
+        />
+
       </div>
     );
   }

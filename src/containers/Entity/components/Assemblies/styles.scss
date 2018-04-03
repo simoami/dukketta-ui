@@ -5,25 +5,6 @@
     margin-bottom: 6px;
   }
 
-  .assembly {
-    margin: 8px 0;
-    a {
-      border-radius: 0;
-    }
-    a:hover {
-      opacity: 1;
-    }
-    a.active {
-      background: #454f58;
-      .label-primary, .icon {
-        color: white;
-        fill: white;
-      }
-      &+div svg {
-        color: white;
-      }
-    }
-  }
   .empty-list {
     text-align: center;
     padding: 1rem 0;

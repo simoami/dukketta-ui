@@ -48,6 +48,9 @@
   },
   "globals": {
     "__CONFIG__": true,
-    "__DEVELOPMENT__": true
+    "__DEVELOPMENT__": true,
+    "describe": true,
+    "beforeEach": true,
+    "it": true
   }
 }

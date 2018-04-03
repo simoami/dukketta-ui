@@ -39,7 +39,7 @@ class ConfirmationDialog extends Component {
         </DialogContent>
         <DialogActions>
           <Button onClick={this.onClose} color="primary">No</Button>
-          <Button onClick={this.onConfirm} color="primary" autoFocus>Yes</Button>
+          <Button variant="raised" onClick={this.onConfirm} color="primary" autoFocus>Yes</Button>
         </DialogActions>
       </Dialog>
     );

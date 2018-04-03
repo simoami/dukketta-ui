@@ -1,5 +1,4 @@
 import { observable, action, runInAction } from 'mobx';
-import { userService as service } from 'core/services';
 
 let user = JSON.parse(localStorage.getItem('user'));
 let token = JSON.parse(localStorage.getItem('token'));
@@ -7,18 +6,22 @@ let token = JSON.parse(localStorage.getItem('token'));
 const loggedIn = token && token.expires ? new Date(token.expires) > new Date() : false;
 const initialState = { loggedIn, user };
 
-class AuthStore {
+export default class AuthStore {
 
   @observable loggingIn = false;
   @observable loggedIn = initialState.loggedIn;
   @observable me = initialState.user;
+
+  constructor(service) {
+    this.service = service;
+  }
 
   @action
   login(email, password) {
 
     this.loggingIn = true;
 
-    return service.login(email, password)
+    return this.service.login(email, password)
       .then(
         user => {
           runInAction(() => {
@@ -40,12 +43,7 @@ class AuthStore {
   logout() {
     this.loggedIn = false;
     this.me = null;
-    return service.logout();
+    return this.service.logout();
   }
 
 }
-
-const store = new AuthStore();
-
-export default store;
-export { AuthStore };

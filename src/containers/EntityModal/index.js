@@ -87,12 +87,11 @@ class EntityModal extends React.Component {
 
   onConfirm = () => {
     this.props.entityStore.create(this.state);
-    // this.props.onConfirm(this.state);
-    //this.setState({ name: '', description: '', projectId: '', type: '' });
+    this.onClose();
   };
 
-  onCancel = () => {
-    this.props.onCancel();
+  onClose = () => {
+    this.props.onClose();
     this.setState({ name: '', description: '', projectId: '', type: '' });
   };
 
@@ -103,9 +102,6 @@ class EntityModal extends React.Component {
       classes,
       entity,
       open,
-      onCancel,
-      onConfirm,
-      entityStore,
       projectStore,
       creating,
       error,
@@ -119,7 +115,7 @@ class EntityModal extends React.Component {
         open={open}
         modal="true"
         aria-labelledby="add-entity-dialog"
-        onClose={this.onCancel}
+        onClose={this.onClose}
         {...props}
       >
         <DialogTitle>Add Entity</DialogTitle>
@@ -194,8 +190,8 @@ class EntityModal extends React.Component {
           </Grid>
         </DialogContent>
         <DialogActions>
-          <Button color="primary" onClick={this.onCancel}>Cancel</Button>
-          <Button raised="true" color="primary" onClick={this.onConfirm}>
+          <Button color="primary" onClick={this.onClose}>Cancel</Button>
+          <Button variant="raised" color="primary" onClick={this.onConfirm}>
             {!creating ? 'Create' : <CircularProgress size={24} className={classes.buttonProgress} />}
           </Button>
         </DialogActions>
@@ -207,7 +203,7 @@ class EntityModal extends React.Component {
 EntityModal.propTypes = {
   entity: PropTypes.object,
   open: PropTypes.bool,
-  onCancel: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired,
   onConfirm: PropTypes.func.isRequired
 };
 
