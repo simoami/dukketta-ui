@@ -36,7 +36,7 @@ class FlowSettings extends React.Component {
     const {
       assemblies,
       data,
-      onChange,
+      onChange
     } = this.props;
 
     return (
