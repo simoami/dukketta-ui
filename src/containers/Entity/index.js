@@ -18,6 +18,7 @@ import FlowContainer              from 'containers/Flow/FlowContainer';
 import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
 import FlowProperties             from 'containers/FlowProperties';
+import FlowModal                  from 'containers/FlowModal';
 
 // import { Business as BusinessIcon } from 'material-ui-icons';
 
@@ -52,7 +53,9 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
   entityStore: stores.entityStore,
+  flowStore: stores.flowStore,
   loading: stores.entityStore.loading,
   entity: stores.entityStore.item
 });
@@ -77,7 +80,7 @@ class Entity extends React.Component {
 
   onAddFlow = () => {
 
-    console.log('Add new flow');
+    this.props.viewStore.toggleCreateFlowDialog();
   };
 
   render() {
@@ -129,6 +132,13 @@ class Entity extends React.Component {
         { loading &&
         <CircularProgress className={classes.buttonProgress} />
         }
+
+        <FlowModal
+          fullWidth
+          open={this.props.viewStore.isCreateFlowDialogShown}
+          onClose={() => this.props.viewStore.toggleCreateFlowDialog()}
+          onConfirm={(item) => this.props.flowStore.create(item)}
+        />
 
       </div>
     );

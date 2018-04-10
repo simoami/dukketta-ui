@@ -1,0 +1,72 @@
+import { observable, action, runInAction } from 'mobx';
+import FlatToNested from 'flat-to-nested';
+import TreeModel from 'tree-model';
+
+export default class FlowPresetStore {
+
+  @observable items = [];
+  @observable tree = [];
+  @observable loading = false;
+  @observable error = null;
+
+  constructor(service) {
+    this.service = service;
+    this.flatToNested = new FlatToNested({
+      parent: 'parentId'
+    });
+    this.treeModel = new TreeModel();
+  }
+
+  @action
+  getAll() {
+
+    this.loading = true;
+
+    return this.service.getAll()
+      .then(
+        items => {
+          runInAction(() => {
+            this.items = items;
+            const nested = this.flatToNested.convert(items);
+            const parsed = this.treeModel.parse(nested);
+            this.tree = parsed.children;
+            this.loading = false;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.loading = false;
+            this.error = error;
+          });
+        }
+      );
+  }
+
+  @action
+  filterTree(predicate) {
+    const filterFunc = (node) => this.filterNode(node, predicate);
+    return this.tree.map(node => this.filterNode(node, filterFunc)).filter(i => i !== null);
+  }
+
+  isLeaf(node) {
+    return !!node.model.type;
+  }
+
+  filterNode(node, predicate) {
+    let tree = null;
+    const self = this;
+    // to do fix below, hasChildren is meant to be !isLeaf()
+    const filteredChildren = !this.isLeaf(node) ? node.children.map((childNode) =>
+      self.filterNode(childNode, predicate)).filter(i => i !== null) : null;
+
+    const hasChildrenMatched = filteredChildren && filteredChildren.length > 0;
+    const isNodeItselfMatched = predicate(node);
+
+    if (isNodeItselfMatched || hasChildrenMatched) {
+      const childrenData = filteredChildren ? { children: filteredChildren } : {};
+      tree = Object.assign(new node.constructor(), node, childrenData);
+    }
+
+    return tree;
+  }
+}

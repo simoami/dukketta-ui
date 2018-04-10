@@ -86,7 +86,7 @@ class EntityModal extends React.Component {
   };
 
   onConfirm = () => {
-    this.props.entityStore.create(this.state);
+    this.props.onConfirm(this.state);
     this.onClose();
   };
 
@@ -102,9 +102,12 @@ class EntityModal extends React.Component {
       classes,
       entity,
       open,
-      projectStore,
       creating,
       error,
+      onClose,
+      onConfirm,
+      projectStore,
+      entityStore,
       ...props
     } = this.props;
     const { name, description, projectId, type } = this.state;

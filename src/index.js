@@ -1,15 +1,15 @@
-import React          from 'react';
-import ReactDOM       from 'react-dom';
-import { Provider }   from 'mobx-react';
-import { IntlProvider, addLocaleData } from 'react-intl';
-import { HashRouter as Router } from 'react-router-dom'
-import { MuiThemeProvider } from 'material-ui/styles';
-import App            from 'containers/App';
-import theme          from './theme'
-import * as stores         from 'core/stores';
-import common                                 from 'core/helpers/common';
-import { configureBackendMock }               from 'core/helpers/backend-mock';
-import injectTapEventPlugin                   from 'react-tap-event-plugin'
+import React                            from 'react';
+import ReactDOM                         from 'react-dom';
+import { Provider }                     from 'mobx-react';
+import { IntlProvider, addLocaleData }  from 'react-intl';
+import { HashRouter as Router }         from 'react-router-dom'
+import { MuiThemeProvider }             from 'material-ui/styles';
+import App                              from 'containers/App';
+import theme                            from './theme'
+import * as stores                      from 'core/stores';
+import * as common                      from 'core/helpers/common';
+import { configureBackendMock }         from 'core/helpers/backend-mock';
+import injectTapEventPlugin             from 'react-tap-event-plugin'
 
 
 // Translation

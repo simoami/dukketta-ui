@@ -158,7 +158,7 @@ class Projects extends React.Component {
           fullWidth
           open={this.props.viewStore.isCreateEntityDialogShown}
           onClose={() => this.props.viewStore.toggleCreateEntityDialog()}
-          onConfirm={() => this.props.entityStore}
+          onConfirm={(item) => this.props.entityStore.create(item)}
         />
 
       </div>

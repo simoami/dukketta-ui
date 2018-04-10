@@ -1,28 +1,40 @@
 import { observable, action, computed, runInAction } from 'mobx';
+import { deserialize } from 'serializr';
+import FlowModel from './models/flow.model';
+import { createViewModel } from 'mobx-utils';
 
 export default class FlowStore {
 
   @observable items = [];
-  @observable item = null;
+  @observable item = new FlowModel();
   @observable loading = false;
   @observable creating = false;
   @observable updating = false;
   @observable deleting = false;
   @observable error = null;
+  @observable _viewModel;
 
   constructor(service, notificationStore) {
     this.service = service;
     this.notificationStore = notificationStore;
   }
 
+
+  get viewModel() {
+    if (!this._viewModel) {
+      this._viewModel = createViewModel(this.item);
+    }
+    return this._viewModel;
+  }
+
   @computed get itemName() {
     return this.item && this.item.name;
   }
 
-  @action
-  setActive(item) {
-    this.item = item;
-  }
+  // @action
+  // setActive(item) {
+  //   this.item = item;
+  // }
 
   @action
   getAllByAssemblyId(id) {
@@ -34,7 +46,7 @@ export default class FlowStore {
         items => {
           runInAction(() => {
             this.loading = false;
-            this.items = items;
+            this.replaceItems(items);
           });
         },
         error => {
@@ -51,14 +63,13 @@ export default class FlowStore {
   getById(id) {
 
     this.loading = true;
-    this.item = null;
 
     this.service.getById(id)
       .then(
         item => {
           runInAction(() => {
             this.loading = false;
-            this.item = item;
+            this.setItem(item);
           });
         },
         error => {
@@ -81,8 +92,8 @@ export default class FlowStore {
         item => {
           runInAction(() => {
             this.creating = false;
-            this.item = item;
-            this.items.push(item);
+            this.setItem(item);
+            this.items.push(this.item);
             this.notificationStore.info(`Flow "${item.name}" successfully created`);
           });
         },
@@ -97,18 +108,18 @@ export default class FlowStore {
   }
 
   @action
-  updateById(item, attributes) {
+  updateById(id, attributes) {
 
     this.updating = true;
 
-    this.service.updateById(item.id, attributes)
+    this.service.updateById(id, attributes)
       .then(
         item => {
           runInAction(() => {
             this.updating = false;
-            this.item = item;
+            this.setItem(item);
             const idx = this.items.findIndex(i => i.id === item.id);
-            this.items[idx] = item;
+            this.items[idx] = this.item;
             this.notificationStore.info(`Flow "${item.name}" successfully updated`);
           });
         },
@@ -132,7 +143,7 @@ export default class FlowStore {
         () => {
           runInAction(() => {
             this.deleting = false;
-            this.item = item;
+            this.setItem(item);
             this.items = this.items.filter(i => i.id !== item.id);
             this.notificationStore.info(`Flow "${item.name}" successfully removed`);
           });
@@ -146,4 +157,25 @@ export default class FlowStore {
         }
       );
   }
+
+  @action.bound
+  setItem(flow) {
+    this.viewModel.reset();
+    // Object.assign(this.item, flow);
+
+    this.item = deserialize(FlowModel, flow);
+    this._viewModel = createViewModel(this.item);
+    // this._viewModel.model = this.item;
+  }
+
+  @action.bound
+  resetItem() {
+    this.setItem(new FlowModel());
+  }
+
+  @action.bound
+  replaceItems(data) {
+    this.items = data.map(flow => deserialize(FlowModel, flow));
+  }
+
 }

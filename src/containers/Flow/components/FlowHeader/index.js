@@ -4,9 +4,8 @@ import { inject, observer } from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
 
 // Components
-import Typography                 from 'material-ui/Typography';
-import InflowIcon             from 'components/SvgIcons/Inflow';
-import OutflowIcon            from 'components/SvgIcons/Outflow';
+import Typography             from 'material-ui/Typography';
+import FlowLabel              from 'components/FlowLabel';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -18,14 +17,6 @@ const styles = theme => ({
   },
   title: {
     display: 'flex'
-  },
-  inflow: {
-    color: theme.standards.colors.natural.darkGreen,
-    marginRight: theme.spacing.unit / 2
-  },
-  outflow: {
-    color: theme.standards.colors.natural.lightRed,
-    marginRight: theme.spacing.unit / 2
   }
 });
 
@@ -45,11 +36,11 @@ class FlowHeader extends React.Component {
     return (
       <div className={classes.root}>
         <div className={classes.left}>
-          <Typography variant="subheading" className={classes.title}>
-            { flow && flow.type === 'inflow' && (<InflowIcon className={classes.inflow}/>) }
-            { flow && flow.type === 'outflow' && (<OutflowIcon className={classes.outflow}/>) }
-            {flow && flow.name}
-          </Typography>
+          {flow &&
+            <Typography variant="subheading" className={classes.title}>
+              <FlowLabel type={flow.type}>{flow.name}</FlowLabel>
+            </Typography>
+          }
           </div>
       </div>
     );

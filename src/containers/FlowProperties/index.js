@@ -5,13 +5,25 @@ import { withStyles }         from 'material-ui/styles';
 
 // Components
 import Grid                                   from 'material-ui/Grid';
-import Input, { InputLabel, InputAdornment }  from 'material-ui/Input';
-import { FormControl }        from 'material-ui/Form';
+import { InputLabel, InputAdornment }  from 'material-ui/Input';
+import { FormControl, FormControlLabel }        from 'material-ui/Form';
 import TextField                              from 'material-ui/TextField';
 import Button                                 from 'material-ui/Button';
 import Typography                             from 'material-ui/Typography';
 import { CircularProgress }                   from 'material-ui/Progress';
 import { FormattedMessage }                    from 'react-intl';
+import Radio, { RadioGroup } from 'material-ui/Radio';
+import FlowLabel from 'components/FlowLabel';
+import { MenuItem  } from 'material-ui/Menu';
+
+// Balance Sheet
+const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
+
+// Profit & Loss
+const profitLossOptions = ['direct', 'indirect','other', 'taxes', 'afterTax', 'dividends'];
+
+// Statement of Cash Flow
+const cashFlowOptions = ['operating', 'investing', 'financing'];
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -37,7 +49,12 @@ const styles = theme => ({
   }
 });
 
+const localeMapping = {
+  'retained-earnings': 'retainedEarnings'
+};
+
 const mapStateToProps = stores => ({
+  item: stores.flowStore.viewModel,
   flowStore: stores.flowStore,
   updating: stores.flowStore.updating,
   error: stores.flowStore.error
@@ -48,21 +65,18 @@ const mapStateToProps = stores => ({
 class FlowProperties extends React.Component {
 
   state = {
-    unitPrice: 0,
     unitPriceError: null,
-    initialQuantity: 0,
     initialQuantityError: null,
-    assetUsefulLife: 0,
     assetUsefulLifeError: null
   };
 
-  handleChange = name => event => {
-    const {
-      value
-    } = event.target;
-    this.setState({
-      [name]: value
-    });
+  toLocaleKey(prefix, key) {
+    return `${prefix}${localeMapping[key] || key}`;
+  }
+
+  onChange = name => event => {
+    const { target: { value } } = event;
+    this.props.item[name] = value;
     this.isValid(name);
   };
 
@@ -71,9 +85,9 @@ class FlowProperties extends React.Component {
     let initialQuantityError;
     let assetUsefulLifeError;
 
-    const value = this.state[name];
+    const value = this.props.item[name];
     if (name === 'unitPrice') {
-      if (!value.length) {
+      if (!String(value).length) {
         unitPriceError = 'Unit Price is required';
       }
     }
@@ -95,90 +109,169 @@ class FlowProperties extends React.Component {
     return !unitPriceError && !initialQuantityError && !assetUsefulLifeError;
   };
 
-  onReadOnlyClick(event) {
-    event.target.blur();
-  }
+  onSave = () => {
+    const { item } = this.props;
+    item.submit();
+    this.props.flowStore.updateById(item.id, item.model);
+  };
+
+  onReset = () => {
+    this.props.item.reset();
+  };
+
 
   render() {
 
     const {
-      unitPrice,
-      unitPriceError,
-      initialQuantity,
-      initialQuantityError,
-      assetUsefulLife,
+      // unitPriceError,
+      // initialQuantityError,
       assetUsefulLifeError
     } = this.state;
 
-    const { classes, updating } = this.props;
+    const { classes, item, updating } = this.props;
 
     return (
       <div className={classes.root}>
         <Grid container spacing={24}>
-          <Grid item xs={12}>
-            <FormControl className={classes.field}>
-              <InputLabel htmlFor="category"><FormattedMessage id="flows.properties.category" /></InputLabel>
-              <Input
-                id="category"
-                value="Retained Earnings"
-                readOnly
-                disableUnderline
-                onClick={this.onReadOnlyClick}
-              />
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              autoFocus
+              margin="none"
+              label="Name"
+              placeholder="Give the flow a name"
+              value={ item.name || '' }
+              onChange={this.onChange('name')}
+            />
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              multiline
+              rowsMax={4}
+              margin="none"
+              label="Summary"
+              placeholder="Optionally give a summary"
+              // InputLabelProps={{ shrink: true }}
+              value={ item.description || '' }
+              onChange={this.onChange('description')}
+            />
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <FormControl>
+              <InputLabel shrink={true}>Type</InputLabel>
+              <RadioGroup
+                aria-label="type"
+                name="type"
+                row={true}
+                value={ item.type }
+                onChange={this.onChange('type')}
+              >
+                <FormControlLabel value="inflow" disabled={true} control={<Radio />} label={<FlowLabel type="inflow"/>} />
+                <FormControlLabel value="outflow" disabled={true} control={<Radio />} label={<FlowLabel type="outflow"/>} />
+              </RadioGroup>
             </FormControl>
           </Grid>
-          <Grid item>
+
+          <Grid item xs={12} md={6}>
             <TextField
-              className={classes.field}
-              label={<FormattedMessage id="flows.properties.unitPrice" defaultMessage="Unit Price" />}
-              id="unit-price"
+              fullWidth
+              select
+              margin="none"
+              label="Statement of Cash Flow"
+              placeholder="Select an option"
+              InputLabelProps={{ shrink: true }}
+              value={ item.cashFlow || '' }
+              onChange={this.onChange('cashFlow')}
+            >
+              {cashFlowOptions.map((option) => (
+                <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={`flows.common.cashFlow.${option}`} /></MenuItem>
+              ))}
+            </TextField>
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              select
+              margin="none"
+              label="Profit & Loss"
+              placeholder="Select an option"
+              InputLabelProps={{ shrink: true }}
+              value={ item.profitLoss || '' }
+              onChange={this.onChange('profitLoss')}
+            >
+              {profitLossOptions.map((option) => (
+                <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={`flows.common.profitLoss.${option}`} /></MenuItem>
+              ))}
+            </TextField>
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              select
+              margin="none"
+              label="Balance Sheet"
+              placeholder="Select an option"
+              InputLabelProps={{ shrink: true }}
+              value={ item.balanceSheet || '' }
+              onChange={this.onChange('balanceSheet')}
+            >
+              {balanceSheetOptions.map((option) => (
+                <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
+              ))}
+            </TextField>
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
               type="number"
-              value={String(unitPrice) || ''}
-              helperText={unitPriceError}
-              error={!!unitPriceError}
-              onChange={this.handleChange('unitPrice')}
+              margin="none"
+              label={<FormattedMessage id="flows.common.unitPrice.label" defaultMessage="Unit Price" />}
+              InputLabelProps={{ shrink: true }}
               InputProps={{
                 endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">USD</Typography></InputAdornment>
               }}
+              value={String(item.unitPrice) || ''}
+              onChange={this.onChange('unitPrice')}
             />
           </Grid>
-          <Grid item>
+
+          <Grid item xs={12} md={6}>
             <TextField
-              className={classes.field}
-              label={<FormattedMessage id="flows.properties.initialQuantity" defaultMessage="Initial Quantity" />}
-              id="initialQuantity"
+              fullWidth
               type="number"
-              value={String(initialQuantity) || ''}
-              helperText={initialQuantityError}
-              error={!!initialQuantityError}
-              onChange={this.handleChange('initialQuantity')}
-              InputLabelProps={{ shrink: true }}
-            />
-          </Grid>
-          <Grid item>
-            <TextField
-              className={classes.field}
-              label={<FormattedMessage id="flows.properties.assetUsefulLife" defaultMessage="Asset Useful Life" />}
-              id="assetUsefulLife"
-              type="number"
-              value={String(assetUsefulLife) || ''}
-              helperText={assetUsefulLifeError}
-              error={!!assetUsefulLifeError}
-              onChange={this.handleChange('assetUsefulLife')}
+              margin="none"
+              disabled={!(item.balanceSheet === 'assets' && item.cashFlow === 'investing' && item.profitLoss === 'indirect')}
+              label={<FormattedMessage id="flows.common.assetUsefulLife.label" defaultMessage="Asset Useful Life" />}
               InputLabelProps={{ shrink: true }}
               InputProps={{
-                endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption"><FormattedMessage id="flows.properties.months" defaultMessage="months" /></Typography></InputAdornment>
+                endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">months</Typography></InputAdornment>
               }}
+              helperText={assetUsefulLifeError}
+              error={!!assetUsefulLifeError}
+              value={String(item.assetUsefulLife) || ''}
+              onChange={this.onChange('assetUsefulLife')}
             />
           </Grid>
+          
           <Grid item xs={12} className={classes.actionBar}>
-            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button}>
-              {!updating ? <FormattedMessage id="flows.properties.save" defaultMessage="Save" /> : <CircularProgress size={24} className={classes.buttonProgress} />}
+            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!item.isDirty}>
+              <FormattedMessage id="common.actions.reset" defaultMessage="Reset"/>
             </Button>
-            <Button color="primary" onClick={this.onSave} className={classes.button}>
-              {!updating ? (<FormattedMessage id="flows.properties.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}
+            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>
+              {!updating ? <FormattedMessage id="common.actions.save" defaultMessage="Save"/> : <CircularProgress size={24} className={classes.buttonProgress} />}
+            </Button>
+            <Button color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>
+              {!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}
             </Button>
           </Grid>
+
         </Grid>
       </div>
     );

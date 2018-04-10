@@ -7,11 +7,13 @@ import ProjectStore  from './project.store';
 import EntityStore  from './entity.store';
 import AssemblyStore  from './assembly.store';
 import FlowStore  from './flow.store';
+import FlowPresetStore  from './flow-preset.store';
 import {
   projectService,
   entityService,
   assemblyService,
   flowService,
+  flowPresetService,
   userService
 } from 'core/services';
 
@@ -27,4 +29,7 @@ export const projectStore = new ProjectStore(projectService, entityService, noti
 export const entityStore = new EntityStore(entityService, projectStore, notificationStore);
 export const assemblyStore = new AssemblyStore(assemblyService, notificationStore);
 export const flowStore = new FlowStore(flowService, notificationStore);
+export const flowPresetStore = new FlowPresetStore(flowPresetService);
+
+window.flowStore = flowStore;
 

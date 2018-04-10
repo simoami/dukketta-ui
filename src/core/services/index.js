@@ -3,3 +3,4 @@ export * from './project.service';
 export * from './entity.service';
 export * from './assembly.service';
 export * from './flow.service';
+export * from './flow-preset.service';

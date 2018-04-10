@@ -216,8 +216,20 @@ theme = {
       },
       gutters
     },
+    MuiList: {
+      root: {
+        backgroundColor: 'inherit'
+      }
+    },
     MuiListItem: {
-      gutters
+      gutters,
+      root: {
+        height: 'auto'
+      },
+      default: {
+        paddingTop: theme.spacing.unit / 2,
+        paddingBottom: theme.spacing.unit / 2
+      }
     },
     MuiListItemIcon: {
       root: {
@@ -234,15 +246,18 @@ theme = {
     },
     MuiListSubheader: {
       root: {
-        lineHeight: '2.4em',
-        paddingLeft: 0,
-        paddingRight: 0,
-        fontWeight: 400,
+        lineHeight: '3em',
+        // paddingLeft: 0,
+        // paddingRight: 0,
+        paddingLeft: theme.spacing.unit * 2,
+        paddingRight: theme.spacing.unit * 2,
+        fontWeight: 500,
         fontSize: '0.75rem',
-        textTransform: 'uppercase',
         [theme.breakpoints.up('sm')]: {
-          paddingLeft: 0,
-          paddingRight: 0
+          // paddingLeft: 0,
+          // paddingRight: 0,
+          paddingLeft: theme.spacing.unit * 2,
+          paddingRight: theme.spacing.unit * 2
         }
       }
     },
@@ -258,7 +273,7 @@ theme = {
     },
     MuiFormLabel: {
       root: {
-        fontSize: '0.9rem'
+        fontSize: 'inherit'
       }
     },
     MuiInput: {
@@ -301,6 +316,35 @@ theme = {
         color: gray[500],
         width: 20,
         height: 20
+      }
+    },
+    MuiFormControlLabel: {
+      root: {
+        height: 24,
+        marginLeft: -9
+      },
+      label: {
+        fontSize: 'inherit'
+      }
+    },
+    MuiFormGroup: {
+      root: {
+        'label + &': {
+          marginTop: theme.spacing.unit * 2
+        }
+      }
+    },
+    MuiRadio: {
+      default: {
+        width: 36
+      }
+    },
+    MuiStepLabel: {
+      label: {
+        fontSize: 'inherit'
+      },
+      labelActive: {
+        fontWeight: 'inherit'
       }
     }
   }

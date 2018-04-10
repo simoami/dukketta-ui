@@ -7,6 +7,19 @@ function isLocal() {
   return false;
 }
 
-export default {
-  isLocal
+function copy(obj, include=[], exclude=[]) {
+
+  return Object.keys(obj).reduce((target, k) => {
+
+    if (exclude.length) {
+      if (exclude.indexOf(k) < 0) target[k] = obj[k];
+    } else if (include.indexOf(k) > -1) target[k] = obj[k];
+    return target;
+  }, {});
+}
+
+
+export {
+  isLocal,
+  copy
 };

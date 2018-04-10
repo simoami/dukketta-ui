@@ -41,6 +41,11 @@ const styles1 = theme => ({
   leftIcon: {
     marginRight: theme.spacing.unit
   },
+  subheader: {
+    paddingLeft: 0,
+    paddingRight: 0,
+    textTransform: 'uppercase'
+  },
   assembly: {
     backgroundColor: theme.standards.colors.gray[100]
   },
@@ -122,8 +127,11 @@ class Assemblies extends Component {
     this.setState(this.state);
   };
 
-  onFlowSelect = flow => () => {
-    this.props.flowStore.setActive(flow);
+  onFlowSelect = flow => {
+    const { flowStore } = this.props;
+    if (flowStore.item.id !== flow.id) {
+      flowStore.setItem(flow);
+    }
   };
 
   onShowAssemblyMenu = assembly => event => {
@@ -222,7 +230,7 @@ class Assemblies extends Component {
 
     return (
       <div className={styles}>
-        <List subheader={<ListSubheader>Assemblies</ListSubheader>} disablePadding>
+        <List subheader={<ListSubheader className={classes.subheader}>Assemblies</ListSubheader>} disablePadding>
           { assemblies.map(assembly => (
             <div className="assembly" key={assembly.id}>
               <ListItem
@@ -262,7 +270,7 @@ class Assemblies extends Component {
                         }}
                         component={NavLink}
                         to={`${entityBasePath}/flow/${flow.id}`}
-                        onClick={this.onFlowSelect(flow)}
+                        onClick={() => this.onFlowSelect(flow)}
                       >
 
                         { flow.type === 'inflow' && (<ListItemIcon className={'icon'}><InflowIcon className={classes.inflow}/></ListItemIcon>) }
