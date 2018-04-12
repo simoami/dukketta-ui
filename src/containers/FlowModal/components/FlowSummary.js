@@ -74,7 +74,8 @@ class FlowSummary extends React.Component {
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.assetUsefulLife.label" /></FormLabel>
-          <Typography><FormattedNumber value={data.assetUsefulLife || 0} /></Typography>
+          <Typography><FormattedMessage id="flows.common.assetUsefulLife.value"
+                                        values={{months: data.assetUsefulLife || 0 }} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel>Assembly</FormLabel>

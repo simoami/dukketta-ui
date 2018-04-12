@@ -12,14 +12,14 @@ import { FormControl, FormControlLabel } from 'material-ui/Form';
 import { InputLabel, InputAdornment }  from 'material-ui/Input';
 import FlowLabel              from 'components/FlowLabel';
 
-// Balance Sheet
-const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
+// Cash Flow
+const cashFlowOptions = ['operating', 'investing', 'financing'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect','other', 'taxes', 'afterTax', 'dividends'];
+const profitLossOptions = ['direct', 'indirect', 'other', 'taxes', 'afterTax', 'dividends'];
 
-// Statement of Cash Flow
-const cashFlowOptions = ['operating', 'investing', 'financing'];
+// Balance Sheet
+const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
 
 const localeMapping = {
   'retained-earnings': 'retainedEarnings'

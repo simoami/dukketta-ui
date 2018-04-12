@@ -92,9 +92,13 @@ class FlowModal extends React.Component {
   }
 
   onChange = name => event => {
-    this.setState({
+    const state = {
       [name]: event.target.value
-    });
+    };
+    if (['cashFlow', 'profitLoss', 'balanceSheet'].includes(name)) {
+      state.assetUsefulLife = 0;
+    }
+    this.setState(state);
   };
 
   onTemplateChange = panel => (event, expanded) => {
@@ -156,10 +160,13 @@ class FlowModal extends React.Component {
   };
 
   isValidStep = () => {
-    const { activeStep, template, selectedPreset } = this.state;
+    const { activeStep, template, selectedPreset, assemblyId, name, cashFlow, profitLoss, balanceSheet, type } = this.state;
+
     switch (activeStep) {
       case 0:
         return template === 'custom' || (template === 'predefined' && !!selectedPreset);
+      case 1:
+        return !!(assemblyId && name && cashFlow && profitLoss && balanceSheet && type);
       default:
         return true;
     }

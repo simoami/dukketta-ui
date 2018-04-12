@@ -35,6 +35,7 @@
   "flows.common.unitPrice.label": "Unit Price",
   "flows.common.initialQuantity.label": "Initial Quantity",
   "flows.common.assetUsefulLife.label": "Asset Useful Life",
+  "flows.common.assetUsefulLife.value": "{months, plural, one {# month} other {# months}}",
 
   "flows.addFlow.steps.selectSetting": "Select flow setting",
   "flows.addFlow.steps.configure": "Configure flow",
