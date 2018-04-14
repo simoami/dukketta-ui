@@ -4,17 +4,16 @@ import { inject, observer }   from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
 
 // Components
-import Grid                                   from 'material-ui/Grid';
-import { InputLabel, InputAdornment }  from 'material-ui/Input';
-import { FormControl, FormControlLabel }        from 'material-ui/Form';
-import TextField                              from 'material-ui/TextField';
-import Button                                 from 'material-ui/Button';
-import Typography                             from 'material-ui/Typography';
-import { CircularProgress }                   from 'material-ui/Progress';
-import { FormattedMessage }                    from 'react-intl';
-import Radio, { RadioGroup } from 'material-ui/Radio';
-import FlowLabel from 'components/FlowLabel';
-import { MenuItem  } from 'material-ui/Menu';
+import Grid                                from 'material-ui/Grid';
+import { InputAdornment }                  from 'material-ui/Input';
+import { FormLabel, FormControl }          from 'material-ui/Form';
+import TextField                           from 'material-ui/TextField';
+import Button                              from 'material-ui/Button';
+import Typography                          from 'material-ui/Typography';
+import { CircularProgress }                from 'material-ui/Progress';
+import { FormattedMessage, injectIntl }    from 'react-intl';
+import FlowLabel                           from 'components/FlowLabel';
+import { MenuItem  }                       from 'material-ui/Menu';
 
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
@@ -128,7 +127,7 @@ class FlowProperties extends React.Component {
       assetUsefulLifeError
     } = this.state;
 
-    const { classes, item, updating } = this.props;
+    const { classes, item, updating, intl } = this.props;
 
     return (
       <div className={classes.root}>
@@ -139,8 +138,8 @@ class FlowProperties extends React.Component {
               fullWidth
               autoFocus
               margin="none"
-              label="Name"
-              placeholder="Give the flow a name"
+              label={<FormattedMessage id="common.labels.name" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
               value={ item.name || '' }
               onChange={this.onChange('name')}
             />
@@ -152,8 +151,8 @@ class FlowProperties extends React.Component {
               multiline
               rowsMax={4}
               margin="none"
-              label="Summary"
-              placeholder="Optionally give a summary"
+              label={<FormattedMessage id="common.labels.description" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
               // InputLabelProps={{ shrink: true }}
               value={ item.description || '' }
               onChange={this.onChange('description')}
@@ -162,17 +161,8 @@ class FlowProperties extends React.Component {
 
           <Grid item xs={12} md={6}>
             <FormControl>
-              <InputLabel shrink={true}>Type</InputLabel>
-              <RadioGroup
-                aria-label="type"
-                name="type"
-                row={true}
-                value={ item.type }
-                onChange={this.onChange('type')}
-              >
-                <FormControlLabel value="inflow" disabled={true} control={<Radio />} label={<FlowLabel type="inflow"/>} />
-                <FormControlLabel value="outflow" disabled={true} control={<Radio />} label={<FlowLabel type="outflow"/>} />
-              </RadioGroup>
+              <FormLabel><FormattedMessage id="flows.common.type.label" /></FormLabel>
+              <FlowLabel type={item.type}><FormattedMessage id={`flows.common.type.${item.type}`} /></FlowLabel>
             </FormControl>
           </Grid>
 
@@ -181,8 +171,8 @@ class FlowProperties extends React.Component {
               fullWidth
               select
               margin="none"
-              label="Statement of Cash Flow"
-              placeholder="Select an option"
+              label={<FormattedMessage id="flows.common.cashFlow.label" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
               InputLabelProps={{ shrink: true }}
               value={ item.cashFlow || '' }
               onChange={this.onChange('cashFlow')}
@@ -198,8 +188,8 @@ class FlowProperties extends React.Component {
               fullWidth
               select
               margin="none"
-              label="Profit & Loss"
-              placeholder="Select an option"
+              label={<FormattedMessage id="flows.common.profitLoss.label" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
               InputLabelProps={{ shrink: true }}
               value={ item.profitLoss || '' }
               onChange={this.onChange('profitLoss')}
@@ -215,8 +205,8 @@ class FlowProperties extends React.Component {
               fullWidth
               select
               margin="none"
-              label="Balance Sheet"
-              placeholder="Select an option"
+              label={<FormattedMessage id="flows.common.balanceSheet.label" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
               InputLabelProps={{ shrink: true }}
               value={ item.balanceSheet || '' }
               onChange={this.onChange('balanceSheet')}
@@ -232,7 +222,7 @@ class FlowProperties extends React.Component {
               fullWidth
               type="number"
               margin="none"
-              label={<FormattedMessage id="flows.common.unitPrice.label" defaultMessage="Unit Price" />}
+              label={<FormattedMessage id="flows.common.unitPrice.label" />}
               InputLabelProps={{ shrink: true }}
               InputProps={{
                 endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">USD</Typography></InputAdornment>
@@ -248,7 +238,7 @@ class FlowProperties extends React.Component {
               type="number"
               margin="none"
               disabled={!(item.balanceSheet === 'assets' && item.cashFlow === 'investing' && item.profitLoss === 'indirect')}
-              label={<FormattedMessage id="flows.common.assetUsefulLife.label" defaultMessage="Asset Useful Life" />}
+              label={<FormattedMessage id="flows.common.assetUsefulLife.label" />}
               InputLabelProps={{ shrink: true }}
               InputProps={{
                 endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">months</Typography></InputAdornment>
@@ -262,14 +252,14 @@ class FlowProperties extends React.Component {
           
           <Grid item xs={12} className={classes.actionBar}>
             <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!item.isDirty}>
-              <FormattedMessage id="common.actions.reset" defaultMessage="Reset"/>
+              <FormattedMessage id="common.actions.reset" />
             </Button>
             <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>
-              {!updating ? <FormattedMessage id="common.actions.save" defaultMessage="Save"/> : <CircularProgress size={24} className={classes.buttonProgress} />}
+              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress size={24} className={classes.buttonProgress} />}
             </Button>
-            <Button color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>
-              {!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}
-            </Button>
+            {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>*/}
+              {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
+            {/*</Button>*/}
           </Grid>
 
         </Grid>
@@ -283,4 +273,4 @@ FlowProperties.propTypes = {
   flowId: PropTypes.string
 };
 
-export default withStyles(styles)(FlowProperties);
+export default withStyles(styles)(injectIntl(FlowProperties));

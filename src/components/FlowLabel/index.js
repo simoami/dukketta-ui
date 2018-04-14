@@ -25,7 +25,7 @@ const styles = theme => ({
 
 function FlowLabel({classes, type, children, ...props}) {
 
-  const typeLabel = (<FormattedMessage id={`flows.common.${type}`} />);
+  const typeLabel = (<FormattedMessage id={`flows.common.type.${type}`} />);
   const label = children ? children : typeLabel;
   return (
     <span className={classes.root} {...props}>

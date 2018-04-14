@@ -46,12 +46,9 @@ class LoginPage extends Component {
       showPassword: false
     };
   }
-  handleChange = name => event => {
-    const {
-      value
-    } = event.target;
+  handleChange = name => ({ target }) => {
     this.setState({
-      [name]: value
+      [name]: target.value
     });
     this.isValid(name);
   };

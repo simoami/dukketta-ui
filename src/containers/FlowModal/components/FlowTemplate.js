@@ -90,8 +90,8 @@ class FlowTemplate extends React.Component {
     return `${prefix}${localeMapping[key] || key}`;
   }
 
-  onFilter = (e) => {
-    this.setState({ search: e.target.value });
+  onFilter = ({ target }) => {
+    this.setState({ search: target.value });
   };
 
   render() {

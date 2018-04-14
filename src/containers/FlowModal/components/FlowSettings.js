@@ -2,7 +2,7 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 
 // Components
-import { FormattedMessage }   from 'react-intl';
+import { FormattedMessage, injectIntl }   from 'react-intl';
 import Grid                   from 'material-ui/Grid';
 import TextField              from 'material-ui/TextField';
 import Typography             from 'material-ui/Typography';
@@ -36,19 +36,19 @@ class FlowSettings extends React.Component {
     const {
       assemblies,
       data,
-      onChange
+      onChange,
+      intl
     } = this.props;
 
     return (
       <Grid container spacing={24}>
-
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
             autoFocus
             margin="none"
-            label="Name"
-            placeholder="Give the flow a name"
+            label={<FormattedMessage id="common.labels.name" />}
+            placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
             value={ data.name || '' }
             onChange={onChange('name')}
           />
@@ -60,8 +60,8 @@ class FlowSettings extends React.Component {
             multiline
             rowsMax={4}
             margin="none"
-            label="Summary"
-            placeholder="Optionally give a summary"
+            label={<FormattedMessage id="common.labels.description" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
             // InputLabelProps={{ shrink: true }}
             value={ data.description || '' }
             onChange={onChange('description')}
@@ -70,7 +70,7 @@ class FlowSettings extends React.Component {
 
         <Grid item xs={12} md={6}>
           <FormControl>
-            <InputLabel shrink={true}>Type</InputLabel>
+            <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
             <RadioGroup
               aria-label="type"
               name="type"
@@ -89,8 +89,8 @@ class FlowSettings extends React.Component {
             fullWidth
             select
             margin="none"
-            label="Statement of Cash Flow"
-            placeholder="Select an option"
+            label={<FormattedMessage id="flows.common.cashFlow.label" />}
+            placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
             value={ data.cashFlow || '' }
             onChange={onChange('cashFlow')}
@@ -106,8 +106,8 @@ class FlowSettings extends React.Component {
             fullWidth
             select
             margin="none"
-            label="Profit & Loss"
-            placeholder="Select an option"
+            label={<FormattedMessage id="flows.common.profitLoss.label" />}
+            placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
             value={ data.profitLoss || '' }
             onChange={onChange('profitLoss')}
@@ -123,8 +123,8 @@ class FlowSettings extends React.Component {
             fullWidth
             select
             margin="none"
-            label="Balance Sheet"
-            placeholder="Select an option"
+            label={<FormattedMessage id="flows.common.balanceSheet.label" />}
+            placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
             value={ data.balanceSheet || '' }
             onChange={onChange('balanceSheet')}
@@ -140,7 +140,7 @@ class FlowSettings extends React.Component {
             fullWidth
             type="number"
             margin="none"
-            label="Unit Price"
+            label={<FormattedMessage id="flows.common.unitPrice.label" />}
             InputLabelProps={{ shrink: true }}
             InputProps={{
               endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">USD</Typography></InputAdornment>
@@ -156,7 +156,7 @@ class FlowSettings extends React.Component {
             fullWidth
             type="number"
             margin="none"
-            label="Asset Useful Life"
+            label={<FormattedMessage id="flows.common.assetUsefulLife.label" />}
             InputLabelProps={{ shrink: true }}
             InputProps={{
               endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">months</Typography></InputAdornment>
@@ -172,7 +172,7 @@ class FlowSettings extends React.Component {
             width={150}
             select
             margin="none"
-            label="Assembly"
+            label={<FormattedMessage id="common.labels.assembly" />}
             InputLabelProps={{shrink: true}}
             value={ data.assemblyId || '' }
             onChange={onChange('assemblyId')}
@@ -187,7 +187,6 @@ class FlowSettings extends React.Component {
       </Grid>
     )
   }
-
 }
 
 FlowSettings.propTypes = {
@@ -196,4 +195,4 @@ FlowSettings.propTypes = {
   onChange: PropTypes.func.isRequired
 };
 
-export default FlowSettings;
+export default injectIntl(FlowSettings);

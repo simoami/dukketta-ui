@@ -39,12 +39,9 @@ class RecoverPassword extends Component {
     this.handleSubmit = this.handleSubmit.bind(this);
     this.isValid = this.isValid.bind(this);
   }
-  handleChange = name => event => {
-    const {
-      value
-    } = event.target;
+  handleChange = name => ({ target }) => {
     this.setState({
-      [name]: value
+      [name]: target.value
     });
     this.isValid(name);
   }

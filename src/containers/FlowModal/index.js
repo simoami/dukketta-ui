@@ -91,9 +91,9 @@ class FlowModal extends React.Component {
     }
   }
 
-  onChange = name => event => {
+  onChange = name => ({ target }) => {
     const state = {
-      [name]: event.target.value
+      [name]: target.value
     };
     if (['cashFlow', 'profitLoss', 'balanceSheet'].includes(name)) {
       state.assetUsefulLife = 0;

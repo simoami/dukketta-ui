@@ -42,17 +42,14 @@ class SignupPage extends Component {
     };
   }
 
-  handleChange = name => event => {
-    const {
-      value
-    } = event.target;
+  handleChange = name => ({ target }) => {
     const {
       user
     } = this.state;
     this.setState({
       user: {
         ...user,
-        [name]: value
+        [name]: target.value
       }
     });
     this.isValid(name);

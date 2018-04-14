@@ -74,9 +74,9 @@ class EntityModal extends React.Component {
     }
   }
 
-  onChange = name => event => {
+  onChange = name => ({ target }) => {
     this.setState({
-      [name]: event.target.value
+      [name]: target.value
     });
   };
 
