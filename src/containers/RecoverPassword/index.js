@@ -102,6 +102,8 @@ class RecoverPassword extends Component {
               id="email"
               label="Email"
               value={email}
+              autoComplete="username"
+              autoFocus
               className="text-md"
               margin="normal"
               helperText={submitted && emailError}

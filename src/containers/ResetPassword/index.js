@@ -116,6 +116,8 @@ class RecoverPassword extends Component {
               label="New Password"
               type="password"
               value={password}
+              autoComplete="new-password"
+              autoFocus
               className="text-md"
               margin="normal"
               placeholder="Enter your password"
@@ -129,6 +131,7 @@ class RecoverPassword extends Component {
               label="Repeat New Password"
               type="password"
               value={repeatPassword}
+              autoComplete="new-password"
               className="text-md"
               margin="normal"
               placeholder="Enter your password again"
