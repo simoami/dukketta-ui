@@ -1,15 +1,10 @@
-import React, {Component} from 'react';
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
-  DialogTitle
-} from 'material-ui';
+import React from 'react';
+import Button from 'material-ui/Button';
+import Dialog, { DialogContent, DialogContentText, DialogActions, DialogTitle } from 'material-ui/Dialog';
+
 import PropTypes from 'prop-types';
 
-class ConfirmationDialog extends Component {
+class ConfirmationDialog extends React.PureComponent {
 
   onClose = () => {
     const { onClose } = this.props;
@@ -33,7 +28,7 @@ class ConfirmationDialog extends Component {
       >
         <DialogTitle>{ title }</DialogTitle>
         <DialogContent>
-          <DialogContentText>
+          <DialogContentText variant="body1">
             { subheading }
           </DialogContentText>
         </DialogContent>

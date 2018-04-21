@@ -1,16 +1,10 @@
-import React, {Component} from 'react';
-import TextField from 'material-ui/TextField';
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
-  DialogTitle
-} from 'material-ui';
+import React from 'react';
 import PropTypes from 'prop-types';
+import TextField from 'material-ui/TextField';
+import Button from 'material-ui/Button';
+import Dialog, { DialogContent, DialogContentText, DialogActions, DialogTitle } from 'material-ui/Dialog';
 
-class FieldDialog extends Component {
+class FieldDialog extends React.PureComponent {
 
   onClose = () => {
     this.props.onClose();
