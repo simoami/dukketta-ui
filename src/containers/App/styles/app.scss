@@ -17,7 +17,7 @@
 
   .header {
     position: relative;
-    height: auto;
+    min-height: 100vh;
   }
   .gradient {
     //background: #00b7ea;
@@ -70,7 +70,7 @@
     border: none;
   }
 
-  #root {
+  #app {
     position: relative;
     height: 100vh;
   }

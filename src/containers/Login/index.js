@@ -127,6 +127,8 @@ class LoginPage extends Component {
               id="email"
               label="Email"
               value={email}
+              autoComplete="username"
+              autoFocus
               className="text-md"
               margin="normal"
               helperText={submitted && emailError}
@@ -139,6 +141,7 @@ class LoginPage extends Component {
               label="Password"
               type={showPassword ? 'text' : 'password'}
               value={password}
+              autoComplete="current-password"
               className="text-md"
               margin="normal"
               helperText={submitted && passwordError}

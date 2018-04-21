@@ -141,6 +141,7 @@ class SignupPage extends Component {
               autoComplete="username"
               label="Email"
               value={user.email}
+              autoFocus
               className="text-md"
               margin="normal"
               helperText={submitted && emailError}

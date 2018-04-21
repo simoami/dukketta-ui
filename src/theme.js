@@ -148,6 +148,12 @@ theme = {
         paddingRight: 20
       }
     },
+    MuiDialogContentText: {
+      root: {
+        color: 'inherit',
+        fontSize: 'inherit'
+      }
+    },
     MuiDialogActions: {
       root: {
       }
