@@ -25,7 +25,9 @@ const styles = theme => ({
 
 const mapProps = stores => ({
   notificationStore: stores.notificationStore,
-  messageInfo: stores.notificationStore.messageInfo
+  messageInfo: stores.notificationStore.messageInfo,
+  show: stores.notificationStore.show,
+  duration: stores.notificationStore.duration
 });
 
 @inject(mapProps)
@@ -81,12 +83,13 @@ class Notifications extends React.Component {
   render() {
 
     //this.checkUpdate();
-    const { classes, notificationStore, messageInfo, ...otherProps } = this.props;
-    const { show, duration } = notificationStore;
-
+    /* eslint-disable no-unused-vars */
+    const { classes, notificationStore, messageInfo, show, duration, ...otherProps } = this.props;
+    const key = new Date().getTime();
     // const { message, type, duration } = (this.queue[0] || {});
     return (
       <Snackbar
+        key={key}
         open={show}
         message={messageInfo && messageInfo.message}
         autoHideDuration={duration || 2000}
