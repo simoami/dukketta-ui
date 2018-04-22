@@ -16,7 +16,7 @@ import {
   styles
 } from './styles.scss';
 
-class NotificationBar extends React.Component {
+class NotificationBar extends React.PureComponent {
 
   componentDidMount() {
     if (typeof this.props.timeout === 'number') {
@@ -103,6 +103,6 @@ NotificationBar.propTypes = {
   onClose: PropTypes.func,
   html: PropTypes.bool,
   closeable: PropTypes.bool
-}
+};
 
 export default NotificationBar;

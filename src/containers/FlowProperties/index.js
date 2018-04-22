@@ -19,7 +19,7 @@ import { MenuItem  }                       from 'material-ui/Menu';
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect','other', 'taxes', 'afterTax', 'dividends'];
+const profitLossOptions = ['direct', 'indirect','other', 'taxes', 'after-tax', 'dividends'];
 
 // Statement of Cash Flow
 const cashFlowOptions = ['operating', 'investing', 'financing'];
@@ -49,7 +49,8 @@ const styles = theme => ({
 });
 
 const localeMapping = {
-  'retained-earnings': 'retainedEarnings'
+  'retained-earnings': 'retainedEarnings',
+  'after-tax': 'afterTax'
 };
 
 const mapStateToProps = stores => ({
@@ -178,7 +179,7 @@ class FlowProperties extends React.Component {
               onChange={this.onChange('cashFlow')}
             >
               {cashFlowOptions.map((option) => (
-                <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={`flows.common.cashFlow.${option}`} /></MenuItem>
+                <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
               ))}
             </TextField>
           </Grid>
@@ -195,7 +196,7 @@ class FlowProperties extends React.Component {
               onChange={this.onChange('profitLoss')}
             >
               {profitLossOptions.map((option) => (
-                <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={`flows.common.profitLoss.${option}`} /></MenuItem>
+                <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.profitLoss.', option)} /></MenuItem>
               ))}
             </TextField>
           </Grid>

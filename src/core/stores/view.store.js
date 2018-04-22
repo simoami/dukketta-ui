@@ -6,11 +6,13 @@ export default class ViewStore {
   @observable entityContextMenuEl = null;
   @observable assemblyContextMenuEl = null;
   @observable flowContextMenuEl = null;
+  @observable flowPricingContextMenuEl = null;
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
   @observable isAssemblyContextMenuShown = false;
   @observable isFlowContextMenuShown = false;
+  @observable isFlowPricingContextMenuShown = false;
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
@@ -20,90 +22,104 @@ export default class ViewStore {
   @observable isCreateProjectDialogShown = false;
   @observable isCreateEntityDialogShown = false;
   @observable isCreateAssemblyDialogShown = false;
+  @observable isRenameAssemblyDialogShown = false;
   @observable isCreateFlowDialogShown = false;
 
   @action
-  toggleContextMenus() {
+  toggleContextMenus = () => {
     this.isProjectContextMenuShown = false;
     this.isEntityContextMenuShown = false;
     this.isAssemblyContextMenuShown = false;
     this.isFlowContextMenuShown = false;
-  }
+    this.isFlowPricingContextMenuShown = false;
+  };
 
-  @action toggleProjectContextMenu(el) {
+  @action toggleProjectContextMenu = (el) => {
     const state = this.isProjectContextMenuShown;
     this.toggleContextMenus();
     this.isProjectContextMenuShown = !state;
     this.projectContextMenuEl = el;
-  }
+  };
 
-  @action toggleEntityContextMenu(el) {
+  @action toggleEntityContextMenu = (el) => {
     const state = this.isEntityContextMenuShown;
     this.toggleContextMenus();
     this.isEntityContextMenuShown = !state;
     this.entityContextMenuEl = el;
-  }
+  };
 
-  @action toggleAssemblyContextMenu(el) {
+  @action toggleAssemblyContextMenu = (el) => {
     const state = this.isAssemblyContextMenuShown;
     this.toggleContextMenus();
     this.isAssemblyContextMenuShown = !state;
     this.assemblyContextMenuEl = el;
-  }
+  };
 
-  @action toggleFlowContextMenu(el) {
+  @action toggleFlowContextMenu = (el) => {
     const state = this.isFlowContextMenuShown;
     this.toggleContextMenus();
     this.isFlowContextMenuShown = !state;
     this.flowContextMenuEl = el;
-  }
+  };
 
-  @action toggleDeleteProjectPrompt() {
+  @action toggleFlowPricingContextMenu = (el) => {
+    const state = this.isFlowPricingContextMenuShown;
+    this.toggleContextMenus();
+    this.isFlowPricingContextMenuShown = !state;
+    this.flowPricingContextMenuEl = el;
+  };
+
+  @action toggleDeleteProjectPrompt = () => {
     this.toggleContextMenus();
     this.isDeleteProjectPromptShown = !this.isDeleteProjectPromptShown;
-  }
+  };
 
-  @action toggleDeleteEntityPrompt() {
+  @action toggleDeleteEntityPrompt = () => {
     this.toggleContextMenus();
     this.isDeleteEntityPromptShown = !this.isDeleteEntityPromptShown;
-  }
+  };
 
-  @action toggleDeleteAssemblyPrompt() {
+  @action toggleDeleteAssemblyPrompt = () => {
     this.toggleContextMenus();
     this.isDeleteAssemblyPromptShown = !this.isDeleteAssemblyPromptShown;
-  }
+  };
 
-  @action toggleDeleteFlowPrompt() {
+  @action toggleDeleteFlowPrompt = () => {
     this.toggleContextMenus();
     this.isDeleteFlowPromptShown = !this.isDeleteFlowPromptShown;
-  }
+  };
 
-  @action toggleCreateProjectDialog() {
+  @action toggleCreateProjectDialog = () => {
     this.toggleContextMenus();
     this.isCreateProjectDialogShown = !this.isCreateProjectDialogShown;
-  }
+  };
 
-  @action toggleCreateEntityDialog() {
+  @action toggleCreateEntityDialog = () => {
     this.toggleContextMenus();
     this.isCreateEntityDialogShown = !this.isCreateEntityDialogShown;
-  }
+  };
 
-  @action toggleCreateAssemblyDialog() {
+  @action toggleCreateAssemblyDialog = () => {
     this.toggleContextMenus();
     this.isCreateAssemblyDialogShown = !this.isCreateAssemblyDialogShown;
-  }
+  };
 
-  @action toggleCreateFlowDialog() {
+  @action toggleRenameAssemblyDialog = () => {
+    this.toggleContextMenus();
+    this.isRenameAssemblyDialogShown = !this.isRenameAssemblyDialogShown;
+  };
+
+  @action toggleCreateFlowDialog = () => {
     this.toggleContextMenus();
     this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown;
-  }
+  };
 
   @action
-  showProjects() {
-  }
+  showProjects = () => {
+  };
 
   @action
-  showEntity() {
-  }
+  showEntity = () => {
+  };
 
 }

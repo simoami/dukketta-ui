@@ -19,16 +19,20 @@ export default class FlowStore {
     this.notificationStore = notificationStore;
   }
 
+  @action
+  setActive(item) {
+    this.item = item;
+  }
+
+  @computed get itemName() {
+    return this.item && this.item.name;
+  }
 
   get viewModel() {
     if (!this._viewModel) {
       this._viewModel = createViewModel(this.item);
     }
     return this._viewModel;
-  }
-
-  @computed get itemName() {
-    return this.item && this.item.name;
   }
 
   // @action

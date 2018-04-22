@@ -52,7 +52,7 @@ const styles = theme => ({
   }
 });
 
-class TreeView extends React.Component {
+class TreeView extends React.PureComponent {
 
   state = {
     expanded: {}

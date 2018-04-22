@@ -1,13 +1,14 @@
 /* global styles */
 
 @import 'variables';
-@import 'third-party/normalize';
+//@import 'third-party/normalize';
 @import 'fonts/roboto';
 @import 'typography';
 @import 'links';
 
 :global(body) {
 
+  margin: 0;
   position: relative;
   height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -37,7 +38,7 @@
   }
   .overlay {
     //background: url(./triangles.png) 0 0 repeat;
-    background: url(./bg.gif) 0 0 repeat;
+    //background: url(./bg.gif) 0 0 repeat;
     position: absolute;
     top: 0;
     left: 0;

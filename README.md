@@ -15,11 +15,12 @@ Then point your browser to http://localhost:3000
 ```
 $ npm run build
 ```
-Builds the app into the 'build' folder for deployment
-```
-$ npm run build:production
-```
 Clean the `build` folder and rebuilds the app for deployment
+
+```
+$ npm run build:debug
+```
+Builds the app into the 'build' folder without minification
 
 ## Run automated test suite
 ```
@@ -29,6 +30,17 @@ $ npm test
 ## Run ESLint
 ```
 $ npm run lint
+```
+
+## Deployment to production
+```
+npm run deploy
+```
+
+## Analyze build
+Analyze build by running and displaying a bundle audit report:
+```
+npm run analyze
 ```
 
 ## Material-UI Icons

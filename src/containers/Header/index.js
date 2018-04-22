@@ -1,12 +1,12 @@
-import React, { Component }       from 'react';
+import React                      from 'react';
 import { createMuiTheme, MuiThemeProvider } from 'material-ui/styles';
-import { fade, darken } from 'material-ui/styles/colorManipulator';
-import { blueGrey, blue, pink } from 'material-ui/colors';
+import { fade, darken }           from 'material-ui/styles/colorManipulator';
+import { blueGrey, blue, pink }   from 'material-ui/colors';
 
 // Components
 import Toolbar                    from 'material-ui/Toolbar';
+import AppBar                     from 'material-ui/AppBar';
 import Logo                       from 'components/Logo';
-import AppBar                     from './components/AppBar';
 import TopRightBar                from './components/TopRightBar';
 import PageNavigation             from './components/PageNavigation';
 
@@ -55,25 +55,18 @@ const darkTheme = theme => createMuiTheme({
 });
 
 
-class Header extends Component {
+export default function Header({ className, position, children,...rest }) {
 
-  render() {
-
-    const { className, position, children,...rest } = this.props;
-
-    return (
-      <AppBar classes={{ root: className }} elevation={1} position={position} color="inherit" {...rest}>
-        <MuiThemeProvider theme={darkTheme}>
-          <Toolbar style={{ alignItems: 'stretch' }} disableGutters>
-            <Logo style={{ width: 240 }} />
-            <PageNavigation style={{ flex: 1 }} />
-            <TopRightBar/>
-          </Toolbar>
-        </MuiThemeProvider>
-        {children}
-      </AppBar>
-    );
-  }
+  return (
+    <AppBar classes={{ root: className }} elevation={1} position={position} color="inherit" {...rest}>
+      <MuiThemeProvider theme={darkTheme}>
+        <Toolbar style={{ alignItems: 'stretch' }} disableGutters>
+          <Logo style={{ width: 240 }} />
+          <PageNavigation style={{ flex: 1 }} />
+          <TopRightBar/>
+        </Toolbar>
+      </MuiThemeProvider>
+      {children}
+    </AppBar>
+  );
 }
-
-export default Header;

@@ -17,7 +17,7 @@ export default class AuthStore {
   }
 
   @action
-  login(email, password) {
+  login = (email, password) => {
 
     this.loggingIn = true;
 
@@ -37,13 +37,13 @@ export default class AuthStore {
           });
         }
       );
-  }
+  };
 
   @action
-  logout() {
+  logout = () => {
     this.loggedIn = false;
     this.me = null;
     return this.service.logout();
-  }
+  };
 
 }

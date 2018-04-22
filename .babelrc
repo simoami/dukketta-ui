@@ -1,18 +1,23 @@
 {
-  "presets": ["react", "es2015", "stage-3"],
+  "presets": [["env", {"modules": false}], "react-app"],
   "plugins": [
     "transform-decorators-legacy",
-    "transform-class-properties",
-    "transform-class-properties",
-    "transform-object-rest-spread",
-    "react-hot-loader/babel"
-  ],
-  "env": {
-    "start": {
-      "presets": ["react-hmre", "stage-3"]
-    },
-    "build": {
-      "presets": ["stage-3"]      
+    "syntax-dynamic-import",
+    [
+      "transform-imports", {
+      "react-router-dom": {
+        "transform": "react-router-dom/es/${member}",
+        "preventFullImport": true
+      },
+      "material-ui": {
+        "transform": "material-ui/${member}",
+        "preventFullImport": true
+      },
+      "lodash": {
+        "transform": "lodash/${member}",
+        "preventFullImport": true
+      }
     }
-  }
+    ]
+  ]
 }

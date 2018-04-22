@@ -2,9 +2,9 @@
  * Text Field - A common Text Field
  */
 
-import React                              from 'react';
-import { TextField as MaterialTextField } from 'material-ui';
-import PropTypes                          from 'prop-types';
+import React              from 'react';
+import MaterialTextField  from 'material-ui/TextField';
+import PropTypes          from 'prop-types';
 
 
 /* component styles */
@@ -25,4 +25,4 @@ TextField.propTypes = {
 
 TextField.defaultProps = {
   type: 'text'
-}
+};

@@ -2,7 +2,7 @@
  * AppBar
  */
 import React, { Component }   from 'react';
-import { inject, observer }       from 'mobx-react';
+import { inject }       from 'mobx-react';
 
 // Components
 import Menu, { MenuItem }     from 'material-ui/Menu';
@@ -10,11 +10,11 @@ import IconButton             from 'material-ui/IconButton';
 import Divider                from 'material-ui/Divider';
 import AccountCircle          from 'material-ui-icons/AccountCircle';
 
-/* component styles */
-import { styles } from './styles.scss';
+const mapStateToProps = stores => ({
+  logout: stores.authStore.logout
+});
 
-@inject('projectStore', 'authStore')
-@observer
+@inject(mapStateToProps)
 class TopRightBar extends Component {
 
   state = {
@@ -31,13 +31,13 @@ class TopRightBar extends Component {
 
   handleLogout = () => {
     // reset login status
-    this.props.authStore.logout();
+    this.props.logout();
   };
 
   render() {
     const { anchorEl } = this.state;
     return (
-      <div className={styles}>
+      <div>
         <Menu
           anchorEl={anchorEl}
           open={Boolean(anchorEl)}

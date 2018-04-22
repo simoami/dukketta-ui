@@ -18,8 +18,17 @@ function copy(obj, include=[], exclude=[]) {
   }, {});
 }
 
+function classnames(...args) {
+
+  if (args && typeof args[0] === 'object') {
+    const classes = args[0];
+    return Object.keys(classes).filter(c => classes[c]).join(' ');
+  }
+  return args.join(' ');
+}
 
 export {
   isLocal,
-  copy
+  copy,
+  classnames
 };

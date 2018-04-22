@@ -12,11 +12,9 @@ import { CircularProgress }   from 'material-ui/Progress';
 import Divider                from 'material-ui/Divider';
 import Menu, { MenuItem }     from 'material-ui/Menu';
 import EntityModal            from 'containers/EntityModal';
-import {
-  Equalizer as ReportIcon,
-  Edit as EditIcon,
-  Delete as DeleteIcon
-}                             from 'material-ui-icons';
+import ReportIcon             from 'material-ui-icons/Equalizer';
+import EditIcon               from 'material-ui-icons/Edit';
+import DeleteIcon             from 'material-ui-icons/Delete';
 import Header                 from 'containers/Header';
 import Content                from 'components/Content';
 import ProjectList            from './components/ProjectList';

@@ -1,10 +1,9 @@
-import React, { Component }                   from 'react'
-import PropTypes                              from 'prop-types';
-import { inject }                    from 'mobx-react';
-import { hot }                                from 'react-hot-loader'
-import { Switch, Route, Redirect }            from 'react-router-dom'
-import history                                from 'core/helpers/history';
-import Helmet                                 from 'react-helmet';
+import React                  from 'react'
+import PropTypes              from 'prop-types';
+import { HashRouter as Router, Switch, Route, Redirect } from 'react-router-dom'
+import Helmet                 from 'react-helmet';
+import Loadable               from 'react-loadable';
+import ComponentLoader        from 'components/ComponentLoader';
 
 // global styles for entire app
 import './styles/app.scss';
@@ -12,24 +11,55 @@ import './styles/app.scss';
 // Application containers
 import Authenticated          from 'containers/Authenticated';
 import Unauthenticated        from 'containers/Unauthenticated';
-import Projects               from 'containers/Projects';
-import Reports                from 'containers/Reports';
-import Entity                 from 'containers/Entity';
-import NotFound               from 'containers/NotFound';
-import Login                  from 'containers/Login';
-import Signup                 from 'containers/Signup';
-import RecoverPassword        from 'containers/RecoverPassword';
-import ResetPassword          from 'containers/ResetPassword';
 import Notifications          from 'components/Notifications';
 
-@inject('notificationStore')
-class App extends Component {
 
-  constructor(props) {
-    super(props);
-    // clear alert on location change
-    history.listen( () => props.notificationStore.clear() );
-  }
+const Projects = Loadable({
+  loader: () => import(/* webpackChunkName: "projects" */ 'containers/Projects'),
+  loading: ComponentLoader
+});
+
+const Entity = Loadable({
+  loader: () => import(/* webpackChunkName: "entity" */ 'containers/Entity'),
+  loading: ComponentLoader
+});
+
+const Reports = Loadable({
+  loader: () => import(/* webpackChunkName: "reports" */ 'containers/Reports'),
+  loading: ComponentLoader
+});
+
+const Login = Loadable({
+  loader: () => import(/* webpackChunkName: "login" */ 'containers/Login'),
+  loading: ComponentLoader
+});
+
+const Signup = Loadable({
+  loader: () => import(/* webpackChunkName: "signup" */ 'containers/Signup'),
+  loading: ComponentLoader
+});
+
+const RecoverPassword = Loadable({
+  loader: () => import(/* webpackChunkName: "recover-password" */ 'containers/RecoverPassword'),
+  loading: ComponentLoader
+});
+
+const ResetPassword = Loadable({
+  loader: () => import(/* webpackChunkName: "reset-password" */ 'containers/ResetPassword'),
+  loading: ComponentLoader
+});
+
+const NotFound = Loadable({
+  loader: () => import(/* webpackChunkName: "not-found" */ 'containers/NotFound'),
+  loading: ComponentLoader
+});
+
+class App extends React.PureComponent {
+
+  static propTypes = {
+    loggingIn: PropTypes.bool,
+    loggedIn: PropTypes.bool
+  };
 
   render() {
 
@@ -38,32 +68,28 @@ class App extends Component {
       // : 'App name';
 
     return (
-      <section className="app-container">
+      <Router>
+        <React.Fragment>
         <Switch>
-          <Route exact path="/" render={() => (
-            <Redirect to="/projects" />
-          )}/>
-          <Authenticated exact path="/projects" component={Projects} />
-          <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} />
-          <Authenticated path="/reports" component={Reports} />
-          <Unauthenticated path="/login" component={Login} />
-          <Unauthenticated path="/signup" component={Signup} />
-          <Route path="/recover-password" component={RecoverPassword}/>
-          <Route path="/reset-password" component={ResetPassword}/>
-          <Route component={NotFound}/>
-        </Switch>
-        <Helmet title={String(title)} />
-        {/*<Loader />*/}
-        <Notifications />
-
-      </section>
+            <Route exact path="/" render={() => (
+              <Redirect to="/projects" />
+            )}/>
+            <Authenticated exact path="/projects" component={Projects} />
+            <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} />
+            <Authenticated path="/reports" component={Reports} />
+            <Unauthenticated path="/login" component={Login} />
+            <Unauthenticated path="/signup" component={Signup} />
+            <Route path="/recover-password" component={RecoverPassword}/>
+            <Route path="/reset-password" component={ResetPassword}/>
+            <Route component={NotFound}/>
+          </Switch>
+          <Helmet title={String(title)} />
+          {/*<Loader />*/}
+          <Notifications />
+        </React.Fragment>
+      </Router>
     )
   }
 }
 
-App.propTypes = {
-  loggingIn: PropTypes.bool,
-  loggedIn: PropTypes.bool
-};
-
-export default hot(module)(App);
+export default App;

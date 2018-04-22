@@ -18,10 +18,8 @@ import List, {
   ListItemText,
   ListSubheader
 }                             from 'material-ui/List';
-import {
-  MoreVert as MoreVertIcon,
-  Business as BusinessIcon
-}                             from 'material-ui-icons';
+import MoreVertIcon           from 'material-ui-icons/MoreVert';
+import BusinessIcon           from 'material-ui-icons/Business';
 import EntityIcon             from './icon-entity.png';
 
 /* component styles */
@@ -91,7 +89,7 @@ class ProjectCard extends Component {
               aria-owns={open ? 'menu-appbar' : null}
               aria-haspopup="true"
               onClick={(e) => this.onShowProjectMenu(project)(e)}
-            ><MoreVertIcon/></IconButton>
+            ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
 
           </div>
         }
@@ -124,7 +122,7 @@ class ProjectCard extends Component {
                       aria-owns={open ? 'menu-appbar' : null}
                       aria-haspopup="true"
                       onClick={(e) => this.onShowEntityMenu(entity)(e)}
-                    ><MoreVertIcon/></IconButton>
+                    ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
 
                   </ListItemSecondaryAction>
                 </ListItem>

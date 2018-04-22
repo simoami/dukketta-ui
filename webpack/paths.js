@@ -35,11 +35,14 @@ module.exports = {
   appPublic: resolveApp('public'),
   appHtml: resolveApp('public/index.html'),
   appIndexJs: resolveApp('src/index.js'),
+  stdLibJs: resolveApp('src/stdlib.js'),
   appPackageJson: resolveApp('package.json'),
   appSrc: resolveApp('src'),
   yarnLockFile: resolveApp('yarn.lock'),
   testsSetup: resolveApp('src/setupTests.js'),
   appNodeModules: resolveApp('node_modules'),
   ownNodeModules: resolveApp('node_modules'),
+  devConfig: resolveApp('config/dev.js'),
+  prodConfig: resolveApp('config/prod.js'),
   nodePaths: nodePaths
 };

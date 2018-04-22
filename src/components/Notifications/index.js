@@ -1,7 +1,8 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
-import { Snackbar } from 'material-ui';
+import Snackbar from 'material-ui/Snackbar';
 import { withStyles } from 'material-ui/styles';
+import history from 'core/helpers/history';
 
 const styles = theme => ({
   snackbar: {
@@ -11,7 +12,7 @@ const styles = theme => ({
     background: theme.palette.info.main
   },
   success: {
-    background: theme.palette.success.main
+    background: theme.palette.success.dark
   },
   warning: {
     background: theme.palette.warning.main,
@@ -29,6 +30,12 @@ class Notifications extends React.Component {
   show = false;
   queueAction = 'hide';
   queue = [];
+
+  constructor(props) {
+    super(props);
+    // clear alert on location change
+    history.listen( () => props.notificationStore.clear() );
+  }
 
   checkUpdate() {
     const { show, message, type, duration } = this.props.notificationStore;

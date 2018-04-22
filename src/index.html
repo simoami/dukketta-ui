@@ -1,21 +1,40 @@
 <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#00BCD4">
+    <link rel="manifest" href="manifest.json">
+    <!--<link rel="shortcut icon" type="image/png" href="/src/images/favicon.png"/>-->
+    <!--<link rel="icon" sizes="192x192" href="/images/chrome-touch-icon-192x192.png">-->
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <title></title>
-  <meta name="description" content="">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="manifest" href="manifest.json">
-  <link rel="shortcut icon" type="image/png" href="/src/images/favicon.png"/>
-  <link rel="icon" sizes="192x192" href="/images/chrome-touch-icon-192x192.png">
-</head>
+  <body>
+    <header class="header gradient">
+      <div class="overlay"></div>
 
-<body>
-  <header class="header gradient">
-    <div class="overlay"></div>
-    <div id="root"></div>
-  </header>
-</body>
+      <%= htmlWebpackPlugin.options.markup %>
 
+      <noscript>
+        <h1>Dukketta</h1>
+        <h2>Business valuation made easy</h2>
+        <ul>
+          <li>Tons of great features</li>
+        </ul>
+      </noscript>
 
+    </header>
+
+    <!--<script>-->
+      <!--if ('serviceWorker' in navigator) {-->
+        <!--window.addEventListener('load', function() {-->
+          <!--navigator.serviceWorker.register('sw.js');-->
+        <!--});-->
+      <!--}-->
+    <!--</script>-->
+    <% for (key in htmlWebpackPlugin.files.chunks) { %>
+    <script src="<%= htmlWebpackPlugin.files.chunks[key].entry %>" type="text/javascript"></script>
+    <% } %>
+  </body>
 </html>

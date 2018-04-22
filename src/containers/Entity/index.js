@@ -2,7 +2,7 @@ import React                      from 'react';
 import PropTypes                  from 'prop-types';
 import { inject, observer }       from 'mobx-react';
 import { withStyles }             from 'material-ui/styles';
-import { Route }                  from 'react-router-dom';
+import { Route }          from 'react-router-dom';
 
 // Components
 import Button                     from 'material-ui/Button';
@@ -17,10 +17,10 @@ import Assemblies                 from './components/Assemblies';
 import FlowContainer              from 'containers/Flow/FlowContainer';
 import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
-import FlowProperties             from 'containers/FlowProperties';
-import FlowModal                  from 'containers/FlowModal';
+import Loadable               from 'react-loadable';
+import ComponentLoader        from 'components/ComponentLoader';
 
-// import { Business as BusinessIcon } from 'material-ui-icons';
+// import BusinessIcon from 'material-ui-icons/Business';
 
 const styles = theme => ({
   root: {
@@ -60,6 +60,27 @@ const mapStateToProps = stores => ({
   entity: stores.entityStore.item
 });
 
+const FlowProperties = Loadable({
+  loader: () => import(/* webpackChunkName: "flow-properties" */ 'containers/FlowProperties'),
+  loading: ComponentLoader
+});
+
+const FlowPricing = Loadable({
+  loader: () => import(/* webpackChunkName: "flow-pricing" */ 'containers/FlowPricing'),
+  loading: ComponentLoader
+});
+
+const FlowForecasting = Loadable({
+  loader: () => import(/* webpackChunkName: "flow-forecasting" */ 'containers/FlowForecasting'),
+  loading: ComponentLoader
+});
+
+const FlowModal = Loadable({
+  loader: () => import(/* webpackChunkName: "flow-modal" */ 'containers/FlowModal'),
+  loading: () => null
+});
+
+
 @inject(mapStateToProps)
 @observer
 class Entity extends React.Component {
@@ -82,6 +103,14 @@ class Entity extends React.Component {
 
     this.props.viewStore.toggleCreateFlowDialog();
   };
+
+  getFlowHeader(props, classes) {
+    return (<React.Fragment>
+      <FlowHeader {...props} />
+      <FlowTabs {...props} />
+      <div className={classes.divider}><Divider/></div>
+    </React.Fragment>)
+  }
 
   render() {
 
@@ -117,16 +146,18 @@ class Entity extends React.Component {
             <Button variant="raised" color="primary" onClick={this.onAddFlow}>Add Flow</Button>
           </Toolbar>
 
-          <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Assemblies section.</Typography>}/>
+            <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Assemblies section.</Typography>}/>
 
-          <Route path={`${match.path}/flow/:flowId`} render={ props => (
-            <FlowContainer flowId={props.match.params.flowId} {...props}>
-              <FlowHeader {...props} />
-              <FlowTabs {...props} />
-              <div className={classes.divider}><Divider/></div>
-              <FlowProperties />
-            </FlowContainer>
-          )}/>
+            <Route path={`${match.path}/flow/:flowId`} render={ props => (
+              <FlowContainer flowId={props.match.params.flowId} {...props}>
+                { this.getFlowHeader(props, classes) }
+                <Route exact path={props.match.path} render={ props => (<FlowProperties {...props} />) } />
+                <Route path={`${props.match.path}/pricing`} render={ props => (<FlowPricing {...props} />) } />
+                <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting {...props} />) } />
+
+              </FlowContainer>
+            )}/>
+
         </Content>
 
         { loading &&

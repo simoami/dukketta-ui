@@ -1,4 +1,4 @@
-const webpack = require('webpack');
+const { NoEmitOnErrorsPlugin } = require('webpack');
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const precss = require('precss');
@@ -10,8 +10,8 @@ const publicPath = '/';
 module.exports = {
   devtool: 'source-map',
   entry: [
-    'webpack-hot-middleware/client',
-    'react-hot-loader/patch', //require.resolve('react-hot-loader/patch'),
+    // 'webpack-hot-middleware/client',
+    //'react-hot-loader/patch', //require.resolve('react-hot-loader/patch'),
 
     paths.appIndexJs
     // We include the app code last so that if there is a runtime error during
@@ -61,14 +61,14 @@ module.exports = {
   },
 
   plugins: [
-    // new webpack.DefinePlugin({
+    // new DefinePlugin({
     //   'process.env': {
     //     NODE_ENV: '"development"',
     //   },
     //   __DEVELOPMENT__: true,
     // }),
-    new webpack.HotModuleReplacementPlugin(),
-    new webpack.NoEmitOnErrorsPlugin(),
+    // new webpack.HotModuleReplacementPlugin(),
+    new NoEmitOnErrorsPlugin(),
     new HtmlWebpackPlugin({
       template: 'src/index.html',
     })

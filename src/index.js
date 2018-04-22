@@ -2,7 +2,6 @@ import React                            from 'react';
 import ReactDOM                         from 'react-dom';
 import { Provider }                     from 'mobx-react';
 import { IntlProvider, addLocaleData }  from 'react-intl';
-import { HashRouter as Router }         from 'react-router-dom'
 import { MuiThemeProvider }             from 'material-ui/styles';
 import App                              from 'containers/App';
 import theme                            from './theme'
@@ -11,6 +10,10 @@ import * as common                      from 'core/helpers/common';
 import { configureBackendMock }         from 'core/helpers/backend-mock';
 import injectTapEventPlugin             from 'react-tap-event-plugin'
 
+// if (process.env.NODE_ENV !== 'production') {
+//   const { whyDidYouUpdate } = require('why-did-you-update');
+//   whyDidYouUpdate(React, { groupByComponent: true, collapseComponentGroups: true, exclude: /^Connect/ });
+// }
 
 // Translation
 import en from 'react-intl/locale-data/en';
@@ -41,6 +44,10 @@ const formats = {
       style: 'percent',
       minimumFractionDigits: 2
     },
+    decimal: {
+      style: 'decimal',
+      minimumFractionDigits: 2
+    },
     currency: {
       style: 'currency',
       currency: 'USD',
@@ -54,14 +61,12 @@ function renderApp(app) {
   return ReactDOM.render(
     <Provider {...stores}>
       <IntlProvider locale={navigator.language} formats={formats} messages={messages[navigator.language]}>
-        <Router>
-          <MuiThemeProvider theme={theme}>
-            {app}
-          </MuiThemeProvider>
-        </Router>
+        <MuiThemeProvider theme={theme}>
+          {app}
+        </MuiThemeProvider>
       </IntlProvider>
     </Provider>,
-    document.getElementById('root')
+    document.getElementById('app')
   );
 }
 

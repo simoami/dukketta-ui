@@ -16,13 +16,14 @@ import FlowLabel              from 'components/FlowLabel';
 const cashFlowOptions = ['operating', 'investing', 'financing'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect', 'other', 'taxes', 'afterTax', 'dividends'];
+const profitLossOptions = ['direct', 'indirect', 'other', 'taxes', 'after-tax', 'dividends'];
 
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
 
 const localeMapping = {
-  'retained-earnings': 'retainedEarnings'
+  'retained-earnings': 'retainedEarnings',
+  'after-tax': 'afterTax'
 };
 
 class FlowSettings extends React.Component {
@@ -96,7 +97,7 @@ class FlowSettings extends React.Component {
             onChange={onChange('cashFlow')}
           >
             {cashFlowOptions.map((option) => (
-              <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={`flows.common.cashFlow.${option}`} /></MenuItem>
+              <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
             ))}
           </TextField>
         </Grid>
@@ -113,7 +114,7 @@ class FlowSettings extends React.Component {
             onChange={onChange('profitLoss')}
           >
             {profitLossOptions.map((option) => (
-              <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={`flows.common.profitLoss.${option}`} /></MenuItem>
+              <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.profitLoss.', option)} /></MenuItem>
             ))}
           </TextField>
         </Grid>

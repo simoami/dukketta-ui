@@ -3,10 +3,10 @@
  */
 
 import React                    from 'react';
-import { FlatButton,
-         RaisedButton,
-         FloatingActionButton,
-         IconButton }           from 'material-ui';
+import FlatButton   from 'material-ui/FlatButton';
+import RaisedButton   from 'material-ui/RaisedButton';
+import FloatingActionButton   from 'material-ui/FloatingActionButton';
+import IconButton   from 'material-ui/IconButton';
 import PropTypes                from 'prop-types';
 
 /* component styles */
@@ -110,4 +110,4 @@ Button.defaultProps = {
   disabled : false,
   primary : true,
   secondary: false
-}
+};

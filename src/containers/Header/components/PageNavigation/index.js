@@ -36,23 +36,18 @@ let styles1 = theme => ({
 });
 
 
-class PageNavigation extends React.Component {
+function PageNavigation({ className, classes, style }) {
 
-  render() {
-
-    const { className, classes, style } = this.props;
-
-    return (
-      <div className={[className, styles].join(' ')} style={style}>
-        <Button component={NavLink} to="/projects" classes={{root: classes.button, label: classes.label}}>
-          Projects
-        </Button>
-        <Button component={NavLink} to="/reports" classes={{root: classes.button, label: classes.label}}>
-          Reports
-        </Button>
-      </div>
-    );
-  }
+  return (
+    <div className={[className, styles].join(' ')} style={style}>
+      <Button component={NavLink} to="/projects" classes={{root: classes.button, label: classes.label}}>
+        Projects
+      </Button>
+      <Button component={NavLink} to="/reports" classes={{root: classes.button, label: classes.label}}>
+        Reports
+      </Button>
+    </div>
+  );
 }
 
 export default withStyles(styles1)(PageNavigation);
