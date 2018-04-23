@@ -38,7 +38,7 @@ class FieldDialog extends React.PureComponent {
       >
         <DialogTitle>{ title }</DialogTitle>
         <DialogContent>
-          <DialogContentText>
+          <DialogContentText variant="body1">
             { subheading }
           </DialogContentText>
           <TextField

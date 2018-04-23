@@ -2,7 +2,6 @@ import React from 'react';
 import { inject, observer } from 'mobx-react';
 import Snackbar from 'material-ui/Snackbar';
 import { withStyles } from 'material-ui/styles';
-import history from 'core/helpers/history';
 
 const styles = theme => ({
   snackbar: {
@@ -26,7 +25,6 @@ const styles = theme => ({
 const mapProps = stores => ({
   notificationStore: stores.notificationStore,
   messageInfo: stores.notificationStore.messageInfo,
-  show: stores.notificationStore.show,
   duration: stores.notificationStore.duration
 });
 
@@ -34,69 +32,67 @@ const mapProps = stores => ({
 @observer
 class Notifications extends React.Component {
 
-  // show = false;
-  // queueAction = 'hide';
-  // queue = [];
+  state = {
+    open: false,
+    messageInfo: {}
+  };
 
-  constructor(props) {
-    super(props);
-    // clear alert on location change
-    history.listen( () => props.notificationStore.clear() );
+  queue = [];
+
+  componentWillReceiveProps(props) {
+    if (props.messageInfo && props.messageInfo.message) {
+      this.showMessage(props.messageInfo);
+    }
   }
 
-  // checkUpdate() {
-  //   const { show, message, type, duration } = this.props.notificationStore;
-  //   if (show && !this.queueAction) {
-  //     this.queue.push({ message, type, duration });
-  //   }
-  //   if (this.queueAction === 'show') {
-  //     this.show = true;
-  //   } else if (this.queueAction === 'hide') {
-  //     this.show = false;
-  //   } else {
-  //     //this.show = !(this.show && show);
-  //   }
-  //   this.queueAction = null;
-  // }
+  showMessage = params => {
+    const messageInfo = {
+      ...params,
+      key: new Date().getTime()
+    };
+    this.queue.push(messageInfo);
+    if (this.state.open) {
+      // immediately begin dismissing current message
+      // to start showing new one
+      this.setState({ open: false });
+    } else {
+      this.processQueue();
+    }
+  };
+
+  processQueue = () => {
+    if (this.queue.length) {
+      const messageInfo = this.queue.shift();
+      this.setState({ messageInfo, open: true });
+    }
+  };
 
   onClose = (event, reason) => {
-
     if (reason === 'clickaway') {
       return;
     }
-    // this.queueAction = 'hide';
-    // this.forceUpdate();
-
-    this.props.notificationStore.clear();
-
+    this.setState({ open: false });
   };
 
   onExited = () => {
-
-    // this.queue.shift();
-    // if (this.queue.length > 0) {
-    //   this.queueAction = 'show';
-    //   this.forceUpdate();
-    // }
+    this.processQueue();
   };
 
   render() {
 
-    //this.checkUpdate();
     /* eslint-disable no-unused-vars */
-    const { classes, notificationStore, messageInfo, show, duration, ...otherProps } = this.props;
-    const key = new Date().getTime();
-    // const { message, type, duration } = (this.queue[0] || {});
+    const { classes, notificationStore, messageInfo, duration, ...otherProps } = this.props;
+    const { messageInfo: { message, type, key }, open } = this.state;
     return (
       <Snackbar
         key={key}
-        open={show}
-        message={messageInfo && messageInfo.message}
+        open={open}
+        message={message}
         autoHideDuration={duration || 2000}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         onClose={ this.onClose }
         onExited={ this.onExited }
-        SnackbarContentProps={{ className: messageInfo && classes[messageInfo.type] }}
+        SnackbarContentProps={{ className: classes[type] }}
         className={ classes.snackbar }
         {...otherProps}
       />
