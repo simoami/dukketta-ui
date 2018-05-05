@@ -75,22 +75,19 @@ class FlowProperties extends React.Component {
   }
 
   onChange = name => event => {
-    const { target: { value } } = event;
+    let { target: { value } } = event;
+    if (name === 'assetUsefulLife') {
+      value = parseInt(value, 10);
+    }
     this.props.item[name] = value;
     this.isValid(name);
   };
 
   isValid = (name) => {
-    let unitPriceError;
     let initialQuantityError;
     let assetUsefulLifeError;
 
     const value = this.props.item[name];
-    if (name === 'unitPrice') {
-      if (!String(value).length) {
-        unitPriceError = 'Unit Price is required';
-      }
-    }
     if (name === 'initialQuantity') {
       if (!value) {
         initialQuantityError = 'Initial Quantity is required';
@@ -102,11 +99,10 @@ class FlowProperties extends React.Component {
       }
     }
     this.setState({
-      unitPriceError,
       initialQuantityError,
       assetUsefulLifeError
     });
-    return !unitPriceError && !initialQuantityError && !assetUsefulLifeError;
+    return !initialQuantityError && !assetUsefulLifeError;
   };
 
   onSave = () => {
@@ -123,7 +119,6 @@ class FlowProperties extends React.Component {
   render() {
 
     const {
-      // unitPriceError,
       // initialQuantityError,
       assetUsefulLifeError
     } = this.state;
@@ -216,21 +211,6 @@ class FlowProperties extends React.Component {
                 <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
               ))}
             </TextField>
-          </Grid>
-
-          <Grid item xs={12} md={6}>
-            <TextField
-              fullWidth
-              type="number"
-              margin="none"
-              label={<FormattedMessage id="flows.common.unitPrice.label" />}
-              InputLabelProps={{ shrink: true }}
-              InputProps={{
-                endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">USD</Typography></InputAdornment>
-              }}
-              value={String(item.unitPrice) || ''}
-              onChange={this.onChange('unitPrice')}
-            />
           </Grid>
 
           <Grid item xs={12} md={6}>

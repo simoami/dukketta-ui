@@ -3,7 +3,7 @@ import PropTypes              from 'prop-types';
 import { withStyles }         from 'material-ui/styles';
 
 // Components
-import { FormattedMessage, FormattedNumber } from 'react-intl';
+import { FormattedMessage }   from 'react-intl';
 import Grid                   from 'material-ui/Grid';
 import Typography             from 'material-ui/Typography';
 import Divider                from 'material-ui/Divider';
@@ -67,10 +67,6 @@ class FlowSummary extends React.Component {
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.balanceSheet.label" /></FormLabel>
           <Typography><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', data.balanceSheet)} /></Typography>
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <FormLabel><FormattedMessage id="flows.common.unitPrice.label" /></FormLabel>
-          <Typography><FormattedNumber format="currency" value={data.unitPrice || 0} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.assetUsefulLife.label" /></FormLabel>

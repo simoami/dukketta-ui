@@ -15,21 +15,14 @@ export default class TableColumn extends React.Component {
     return null;
   }
 
-  static isColPinnedToSide(col, side) {
-    if (col.pinned === side) {
-      return true;
-    }
-    return side === 'left' && col.pinned === true;
-  }
-
-  static mapChildColumnDefs(columnProps) {
+  static mapChildColumns(columnProps) {
     return React.Children.map(columnProps.children, (child) => {
-      return TableColumn.toColDef(child.props);
+      return child ? TableColumn.toColDef(child.props, child.key) : null;
     })
   }
 
-  static toColDef(columnProps) {
-    let colDef = TableColumn.createColDefFromGridColumn(columnProps);
+  static toColDef(columnProps, key) {
+    let colDef = TableColumn.createColDefFromGridColumn(columnProps, key);
     if (TableColumn.hasChildColumns(columnProps)) {
       colDef.children = TableColumn.getChildColDefs(columnProps.children);
     }
@@ -46,8 +39,8 @@ export default class TableColumn extends React.Component {
     });
   }
 
-  static createColDefFromGridColumn(columnProps) {
-    let colDef = {};
+  static createColDefFromGridColumn(columnProps, key) {
+    let colDef = { key };
     TableColumn.assign(colDef, columnProps);
     delete colDef.children;
     return colDef;
@@ -74,20 +67,19 @@ const ColDefUtil = {};
 
 ColDefUtil.STRING_PROPERTIES = [
   'headerName',
-  // 'headerClass',
-  // 'colId',
-  'field',
-  // 'cellClass',
-  // 'template',
+  'headerClass',
+  'key',
+  'cellClass',
+  'headerClass',
   'cellRenderer',
-  'cellEditor',
+  'editor',
   'pinned',
   'align'
 ];
 ColDefUtil.OBJECT_PROPERTIES = [
   // 'cellStyle'
   // 'cellRendererParams',
-  // 'cellEditorParams',
+  // 'editorParams',
   // 'pinnedRowCellRendererParams',
   // 'filterParams',
   // 'headerComponent',
@@ -96,53 +88,25 @@ ColDefUtil.OBJECT_PROPERTIES = [
 ];
 ColDefUtil.ARRAY_PROPERTIES = [
   'children'
-  // 'sortingOrder',
-  // 'menuTabs',
-  // 'icons'
 ];
 ColDefUtil.NUMBER_PROPERTIES = [
-  // 'sortedAt',
   'width'
-  // 'minWidth',
-  // 'maxWidth'
 ];
 ColDefUtil.BOOLEAN_PROPERTIES = [
   'hide',
-  // 'checkboxSelection',
-  // 'headerCheckboxSelection',
   'suppressSelection',
-  // 'suppressMenu',
-  // 'suppressSorting',
-  // 'lockPosition',
-  // 'lockVisible',
-  // 'lockPinned',
-  // 'suppressSizeToFit',
-  // 'suppressResize',
-  // 'suppressAutoSize',
-  // 'enableValue',
   'editable'
   // 'autoHeight'
 ];
 ColDefUtil.FUNCTION_PROPERTIES = [
-  'cellRenderer'
+  'cellRenderer',
+  'getRowMetaData'
   // 'pinnedRowCellRenderer',
-  // 'valueFormatter',
-  // 'pinnedRowValueFormatter',
-  // 'valueParser',
-  // 'comparator',
-  // 'equals',
-  // 'pivotComparator',
-  // 'suppressKeyboardEvent',
   // 'colSpan',
-  // 'getQuickFilterText',
-  // 'newValueHandler',
   // 'onCellValueChanged',
   // 'onCellClicked',
   // 'onCellDoubleClicked',
-  // 'onCellContextMenu',
-  // 'tooltip',
-  // 'cellRendererSelector',
-  // 'cellEditorSelector'
+  // 'tooltip'
 ];
 
 addProperties(ColDefUtil.BOOLEAN_PROPERTIES, PropTypes.bool);

@@ -7,12 +7,14 @@ export default class ViewStore {
   @observable assemblyContextMenuEl = null;
   @observable flowContextMenuEl = null;
   @observable flowPricingContextMenuEl = null;
+  @observable flowPricingYearsMenuEl = null;
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
   @observable isAssemblyContextMenuShown = false;
   @observable isFlowContextMenuShown = false;
   @observable isFlowPricingContextMenuShown = false;
+  @observable isFlowPricingYearsMenuShown = false;
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
@@ -67,6 +69,13 @@ export default class ViewStore {
     this.toggleContextMenus();
     this.isFlowPricingContextMenuShown = !state;
     this.flowPricingContextMenuEl = el;
+  };
+
+  @action toggleFlowPricingYearsMenu = (el) => {
+    const state = this.isFlowPricingYearsMenuShown;
+    this.toggleContextMenus();
+    this.isFlowPricingYearsMenuShown = !state;
+    this.flowPricingYearsMenuEl = el;
   };
 
   @action toggleDeleteProjectPrompt = () => {

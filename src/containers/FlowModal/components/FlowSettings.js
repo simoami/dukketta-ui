@@ -138,21 +138,6 @@ class FlowSettings extends React.Component {
 
         <Grid item xs={12} md={6}>
           <TextField
-            fullWidth
-            type="number"
-            margin="none"
-            label={<FormattedMessage id="flows.common.unitPrice.label" />}
-            InputLabelProps={{ shrink: true }}
-            InputProps={{
-              endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">USD</Typography></InputAdornment>
-            }}
-            value={String(data.unitPrice) || '0'}
-            onChange={onChange('unitPrice')}
-          />
-        </Grid>
-
-        <Grid item xs={12} md={6}>
-          <TextField
             disabled={!(data.balanceSheet === 'assets' && data.cashFlow === 'investing' && data.profitLoss === 'indirect')}
             fullWidth
             type="number"

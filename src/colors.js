@@ -2,7 +2,7 @@
 
 const gray = {
   50: '#fafafa',
-  100: '#f7f9fb',
+  100: '#F5F6F7',
   200: '#F0F2F4',
   300: '#ECEEF0',
   400: '#BFC5CE',

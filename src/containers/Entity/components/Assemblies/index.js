@@ -83,6 +83,10 @@ const styles1 = theme => ({
   listItemGutters: {
     paddingLeft: theme.spacing.unit,
     paddingRight: theme.spacing.unit
+  },
+  optionIcon: {
+    width: theme.spacing.unit * 4,
+    height: theme.spacing.unit * 4
   }
 });
 
@@ -201,6 +205,7 @@ class Assemblies extends Component {
                   <IconButton
                     aria-label="Options"
                     aria-haspopup="true"
+                    className={classes.optionIcon}
                     onClick={this.onShowAssemblyMenu(assembly)}
                   ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
                 </ListItemSecondaryAction>
@@ -230,8 +235,10 @@ class Assemblies extends Component {
                           primary={flow.name} />
                         <ListItemSecondaryAction>
                           <IconButton
+                            size="small"
                             aria-label="Options"
                             aria-haspopup="true"
+                            className={classes.optionIcon}
                             onClick={this.onShowFlowMenu(flow)}
                           ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
                         </ListItemSecondaryAction>
@@ -272,7 +279,7 @@ class Assemblies extends Component {
 
         <Menu
           getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
+          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           transition={Fade}
           anchorEl={this.props.viewStore.assemblyContextMenuEl}
           open={this.props.viewStore.isAssemblyContextMenuShown}
@@ -288,7 +295,7 @@ class Assemblies extends Component {
 
         <Menu
           getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: 'top' }}
+          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           transition={Fade}
           anchorEl={this.props.viewStore.flowContextMenuEl}
           open={this.props.viewStore.isFlowContextMenuShown}

@@ -2,18 +2,26 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
+import { classnames }         from 'core/helpers/common';
 
 // Components
-import { CircularProgress }             from 'material-ui/Progress';
 import { FormattedMessage, injectIntl } from 'react-intl';
+import { CircularProgress }             from 'material-ui/Progress';
 import Fade                             from 'material-ui/transitions/Fade';
 import Divider                          from 'material-ui/Divider';
 import Menu, { MenuItem }               from 'material-ui/Menu';
 import Grid                             from 'material-ui/Grid';
 import Button                           from 'material-ui/Button';
-import IconButton                       from 'material-ui/IconButton';
 import MoreVertIcon                     from 'material-ui-icons/MoreVert';
-import Table, { TableColumn }           from './components/Table';
+import Tooltip                          from 'material-ui/Tooltip';
+import Typography                       from 'material-ui/Typography';
+import TextField                        from 'material-ui/TextField';
+import { InputAdornment }               from 'material-ui/Input';
+import InfoOutlineIcon                  from 'material-ui-icons/InfoOutline';
+import CheckCircleIcon                  from '@material-ui/icons/CheckCircle';
+import WarningIcon                      from '@material-ui/icons/Warning';
+import ArrowIcon                        from '@material-ui/icons/PlayArrow';
+import Table, { TableColumn }           from 'components/Table';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -23,22 +31,91 @@ const styles = theme => ({
   actionBar: {
     marginTop: theme.spacing.unit
   },
-  nameCellLabel: {
-    flex: 1
+  cellClass: {
+    fontSize: '90%'
   },
-  nameCellOptions: {
-    width: theme.spacing.unit * 4,
-    marginRight: -theme.spacing.unit * 3/2
+  totalCell: {
+    fontSize: '90%',
+    color: theme.palette.text.secondary,
+    paddingRight: theme.spacing.unit * 2
+  },
+  totalIcon: {
+    position: 'absolute',
+    top: 2,
+    right: 0
+  },
+  checkIcon: {
+    color: theme.palette.success.dark,
+    background: 'white',
+    marginLeft: theme.spacing.unit / 2,
+    borderRadius: '50%',
+    width: 12,
+    height: 12
+  },
+  warningIcon: {
+    color: theme.palette.text.secondary,
+    marginLeft: theme.spacing.unit / 2,
+    borderRadius: '50%',
+    width: 12,
+    height: 12
+  },
+  headerYear: {
+    color: theme.palette.common.white,
+    display: 'inline-block',
+    background: theme.standards.colors.gray[500],
+    padding: `0 ${theme.spacing.unit}px`,
+    borderRadius: '2px 0 0 2px',
+    lineHeight: 1.875
+  },
+  headerMonth: {
+    display: 'inline-block',
+    background: theme.palette.common.white,
+    padding: `0 ${theme.spacing.unit}px`,
+    borderRadius: '0 2px 2px 0',
+    lineHeight: 1.7
+  },
+  infoTip: {
+    color: theme.palette.text.secondary,
+    marginLeft: theme.spacing.unit / 2,
+    width: 12,
+    height: 12
+  },
+  tooltip: {
+    maxWidth: 300
+  },
+  yearHeader: {
+    justifyContent: 'flex-end'
+  },
+  yearTwisty: {
+    borderRadius: 2,
+    paddingLeft: theme.spacing.unit,
+    lineHeight: 1.875,
+    textTransform: 'uppercase',
+    display: 'flex',
+    alignItems: 'center',
+    '& svg': {
+      width: 16,
+      height: 16
+    },
+    '&:hover, &.active': {
+      background: theme.standards.colors.gray[500],
+      color: theme.palette.common.white,
+      '& svg': {
+        fill: theme.palette.common.white
+      }
+    }
   }
 });
 
 
 const mapStateToProps = stores => ({
-  item: stores.flowStore.viewModel,
+  pricing: stores.flowPricingStore.viewModel,
+  years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
-  flowStore: stores.flowStore,
-  updating: stores.flowStore.updating,
-  error: stores.flowStore.error
+  properties: stores.flowStore.viewModel,
+  flowPricingStore: stores.flowPricingStore,
+  updating: stores.flowPricingStore.updating,
+  error: stores.flowPricingStore.error
 });
 
 @inject(mapStateToProps)
@@ -46,109 +123,323 @@ const mapStateToProps = stores => ({
 class FlowPricing extends React.Component {
 
   state = {
-    viewType: 'monthly'
+    unitPriceError: null
   };
+
+  pricingKeys = {
+    0: 'cash',
+    1: 'recognition',
+    2: 'invoice'
+  };
+
+  componentWillMount() {
+
+    this.props.flowPricingStore.getByFlowId(this.props.flowId);
+  }
   
   cellRenderer = (params) => {
+
     return params.value ? this.props.intl.formatNumber(params.value, { format: 'decimal'}) : '-';
   };
 
-  nameCellRenderer = (params) => {
-    return (
-      <React.Fragment>
-        <div className={this.props.classes.nameCellLabel}>
-        { params.value }
-        </div>
+  valueHeaderRenderer = (column, index) => {
 
-        <IconButton
-          aria-label="Options"
-          aria-haspopup="true"
-          className={this.props.classes.nameCellOptions}
-          onClick={this.onShowPricingMenu(params)}
-        ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
-      </React.Fragment>
-    )
+    const { classes } = this.props;
+    const year = Math.ceil((index + 1) / 12);
+    const month = (index % 12) + 1;
+    return month === 1 ?
+      (<span>
+        <span className={classes.headerYear}>Y{year}</span>
+        <span className={classes.headerMonth}>M{month}</span>
+      </span>) :
+      <span>M{month}</span>;
   };
 
-  onShowPricingMenu = (/*params*/) => event => {
+  yearsHeaderRenderer = () => {
 
-    // this.props.flowStore.setActive(null);
+    const { classes, intl, years, viewStore: { isFlowPricingYearsMenuShown } } = this.props;
+    const description = intl.formatMessage({ id: 'flows.pricing.years.label' });
+    return (
+      <Tooltip classes={{popper: classes.tooltip }} id="tooltip-flow-pricing-years-label" placement="top" title={description}>
+        <div className={classnames({
+          [classes.yearTwisty]: true,
+          active: isFlowPricingYearsMenuShown
+        })}
+             onClick={this.onShowYearsMenu}>
+          <FormattedMessage id="flows.pricing.years.unit" values={{ count: years }}/>
+          <ArrowIcon viewBox="-4 -4 32 32"/>
+        </div>
+      </Tooltip>
+    );
+  };
+
+  nameCellRenderer = (params) => {
+
+    const { classes, intl } = this.props;
+    const { rowData } = params.dependentValues;
+    const description = intl.formatMessage({ id: `flows.pricing.${rowData.key}.outflow.description` });
+    return <React.Fragment>
+      { params.value }
+      <Tooltip classes={{popper: classes.tooltip }} id={`tooltip-flow-pricing${rowData.key}`} placement="top" title={description}>
+        <InfoOutlineIcon className={classes.infoTip}/>
+      </Tooltip>
+    </React.Fragment>
+  };
+
+  totalRenderer = (params) => {
+
+    const { classes, properties, intl } = this.props;
+    const unitPrice = parseFloat(properties.unitPrice) || 0;
+    const { total, key } = params.dependentValues;
+    const value = total ? intl.formatNumber(total, { format: 'decimal'}) : '-';
+    let showWarning = false;
+    let showValid = false;
+    let message = '';
+    if (total === 0) {
+      showWarning = false;
+      showValid = false;
+    } else if (unitPrice === 0) {
+      showWarning = true; // !isValid && unitPrice > 0 && total > 0;
+      message = 'Set the unit price to validate totals';
+    } else if (total !== unitPrice) {
+      showWarning = true; // !isValid && unitPrice > 0 && total > 0;
+      message = `Total should sum up to the unit price value of ${unitPrice}`;
+    } else {
+      showValid = true;
+      message = 'Total matches the unit price';
+    }
+    const id = `flow-pricing-total-${key}`;
+    return (
+      <div className={classes.totalCell}>
+        {value}
+        <Tooltip id={id} title={message}>
+          <div className={classes.totalIcon}>
+            { showValid &&
+              <CheckCircleIcon className={classes.checkIcon}/>
+            }
+            { showWarning &&
+              <WarningIcon className={classes.warningIcon}/>
+            }
+          </div>
+        </Tooltip>
+      </div>
+    );
+  };
+
+  getPricingTotal = (rowData, column, rowIdx) => {
+
+    const key = this.pricingKeys[rowIdx];
+    let total = 0;
+    if (key === 'cash') {
+      total = this.props.flowPricingStore.cashTotal;
+    } else if (key === 'recognition') {
+      total = this.props.flowPricingStore.recognitionTotal;
+    } else if (key === 'invoice') {
+      total = this.props.flowPricingStore.invoiceTotal;
+    }
+    return { column, total, key, rowIdx };
+  };
+
+  onShowPricingMenu = (rowIdx) => event => {
+
+    const key = this.pricingKeys[rowIdx];
+    this.props.flowPricingStore.setActive(key);
     this.props.viewStore.toggleFlowPricingContextMenu(event.currentTarget);
   };
 
-  generateRowValues = () => {
-    console.log('generate row values...');
+  onShowYearsMenu = event => {
+
+    this.props.viewStore.toggleFlowPricingYearsMenu(event.currentTarget);
+  };
+
+  onShowGenerateRowValues = () => {
+
+    console.log('Autofill row...');
     this.props.viewStore.toggleFlowPricingContextMenu();
   };
 
-  clearRowValues = () => {
-    console.log('clear values...');
+  onClearRowValues = () => {
+
+    const key = this.props.flowPricingStore.key;
+    this.props.flowPricingStore.clearPricing(key);
     this.props.viewStore.toggleFlowPricingContextMenu();
   };
+
+  onTableRowUpdated = ({ rowIdx, cellKey, updated }) => {
+
+    const pricing = this.props.pricing;
+    const dataIndex = cellKey.substr(1) - 1;
+    const pricingKey = this.pricingKeys[rowIdx]; // map row index to pricing key (cash, recognition, invoice
+    const rowData = [...pricing[pricingKey]]; // copy existing row data
+    const value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    const oldValue = parseFloat(rowData[dataIndex]) || 0;
+    if (value !== oldValue) {
+      rowData[dataIndex] = value; // change cell data in row.
+      pricing[pricingKey] = rowData; // replace entire row for record to be marked as dirty
+    }
+  };
+
+  onChange = name => event => {
+
+    let { target: { value } } = event;
+    if (name === 'unitPrice') {
+      value = parseFloat(value) || value || '';
+      this.props.properties[name] = value;
+    }
+    this.isValid(name, value)
+  };
+
+  onSelectYear = years => () => {
+
+    this.props.viewStore.toggleFlowPricingYearsMenu();
+    this.props.flowPricingStore.setPricingScope(years);
+  };
+
+  isValid = (name, value) => {
+
+    let unitPriceError;
+
+    if (name === 'unitPrice') {
+      if (!String(value).length) {
+        unitPriceError = 'Unit Price is required';
+      }
+      if (value < 0) {
+        unitPriceError = 'Value must be positive';
+      }
+    }
+    this.setState({ unitPriceError });
+    return !unitPriceError;
+  };
+
+  rowGetter = (i) => {
+
+    const { pricing } = this.props;
+    const rows = [
+      { key: 'cash', name: 'Cash'},
+      { key: 'recognition', name: 'Recognition'},
+      { key: 'invoice', name: 'Invoice'}
+    ];
+    pricing.cash.forEach((v, index) => {
+      rows[0][`m${index+1}`] = v;
+    });
+    pricing.recognition.forEach((v, index) => {
+      rows[1][`m${index+1}`] = v;
+    });
+    if (pricing.invoice) {
+      pricing.invoice.forEach((v, index) => {
+        rows[2][`m${index+1}`] = v;
+      });
+    }
+    return rows[i];
+  };
+
+  onSave = () => {
+
+    const { pricing, properties } = this.props;
+    properties.submit();
+    pricing.submit();
+    //this.props.flowStore.updateById(item.id, item.model);
+  };
+
+  onReset = () => {
+
+    this.props.properties.reset();
+    this.props.pricing.reset();
+  };
+
+  getCellActions = (column, rowData, rowIdx) => {
+
+    if (column.key === 'name') {
+      return [
+        {
+          icon: (<MoreVertIcon viewBox="-2 -2 28 28"/>),
+          callback: this.onShowPricingMenu(rowIdx)
+        }
+      ];
+    }
+  };
+
+  getColumns() {
+    const columns = [];
+    const { classes, pricing } = this.props;
+
+    columns.push(<TableColumn key="name" headerName=" " width={140} headerClass={classes.yearHeader} pinned cellRenderer={this.nameCellRenderer} headerRenderer={this.yearsHeaderRenderer} suppressSelection />);
+    { (pricing.cash || []).forEach((v, index) => {
+      const key = `m${index + 1}`;
+      const name = `M${index + 1}`;
+      columns.push(<TableColumn key={key} headerName={name} width={70} align="center"
+                          cellClass={classes.cellClass} cellRenderer={this.cellRenderer} headerRenderer={this.valueHeaderRenderer} editable
+                          editor="numeric"/>);
+    })}
+    columns.push(<TableColumn key="total" headerName="Total" width={90} pinned="right" align="right" cellRenderer={this.totalRenderer} getRowMetaData={this.getPricingTotal} />);
+    return columns;
+  }
 
   render() {
 
-    const { viewType } = this.state;
+    const { unitPriceError } = this.state;
 
-    const { classes, item, updating } = this.props;
-
-    const year = Array.apply(null, new Array(12)).map(Number.prototype.valueOf,0);
-    const cashValues = [0,120,0,0,0,0,0,0,0,0,0,0].concat(year);
-    const recognitionValues = [0,0,120,0,0,0,0,0,0,0,0,0].concat(year);
-    const invoiceValues = [120,0,0,0,0,0,0,0,0,0,0,0].concat(year);
-
-    const rowData = [
-      { name: 'Cash'},
-      { name: 'Recognition'},
-      { name: 'Invoice'}
-    ];
-    cashValues.forEach((v, index) => {
-      rowData[0][`m${index+1}`] = v;
-    });
-    recognitionValues.forEach((v, index) => {
-      rowData[1][`m${index+1}`] = v;
-    });
-    invoiceValues.forEach((v, index) => {
-      rowData[2][`m${index+1}`] = v;
-    });
-
+    const { classes, pricing, properties, updating } = this.props;
+    const isDirty = pricing.isDirty || properties.isDirty;
     return (
       <div className={classes.root}>
         <Grid container spacing={24}>
 
           <Grid item xs={12}>
-            [{viewType}]
+            <Typography variant="caption">Filling out the grid below will translate your business flows into financial statements.</Typography>
+          </Grid>
+          <Grid item xs={12}>
+            <Typography variant="body2">Unit Price</Typography>
+            <Typography variant="caption">How much will it cost?</Typography>
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+              autoFocus
+              type="number"
+              margin="none"
+              label={<FormattedMessage id="flows.common.unitPrice.label" />}
+              InputLabelProps={{ shrink: true }}
+              InputProps={{
+                endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">USD</Typography></InputAdornment>
+              }}
+              helperText={unitPriceError}
+              error={!!unitPriceError}
+              value={String(properties.unitPrice) || ''}
+              onChange={this.onChange('unitPrice')}
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <Typography variant="body2">Pricing Structure</Typography>
+            <Typography variant="caption">
+              For each row, input amounts totaling the unit price above according to how your business operates.
+              In most cases, be sure to start in month one.  The flow should be triggered by at least one of Cash, Recognition, Invoice.
+            </Typography>
+          </Grid>
+          <Grid item xs={12}>
+
             <Table
               // binding to array properties
-              rowData={rowData}
+              rowGetter={this.rowGetter}
+              rowCount={Object.keys(this.props.pricing.model).length}
               rowHeight={40}
               headerHeight={26}
+              enableCellSelect={true}
+              onRowUpdated={this.onTableRowUpdated}
+              getCellActions={this.getCellActions}
             >
-              <TableColumn field="name" headerName=" " width={140} pinned suppressSelection cellRenderer={this.nameCellRenderer} />
-              <TableColumn field="m1" headerName="M1" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m2" headerName="M2" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m3" headerName="M3" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m4" headerName="M4" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m5" headerName="M5" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m6" headerName="M6" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m7" headerName="M7" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m8" headerName="M8" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m9" headerName="M9" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m10" headerName="M10" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m11" headerName="M11" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
-              <TableColumn field="m12" headerName="M12" width={70} align="center" cellRenderer={this.cellRenderer} editable cellEditor="numeric" />
+              { this.getColumns() }
             </Table>
 
           </Grid>
 
           <Grid item xs={12} className={classes.actionBar}>
-            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!item.isDirty}>
+            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
               <FormattedMessage id="common.actions.reset" />
             </Button>
-            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>
+            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
               {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress size={24} className={classes.buttonProgress} />}
             </Button>
-            {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>*/}
+            {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>*/}
             {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
             {/*</Button>*/}
           </Grid>
@@ -157,15 +448,39 @@ class FlowPricing extends React.Component {
 
         <Menu
           getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: 8 }}
+          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           transition={Fade}
           anchorEl={this.props.viewStore.flowPricingContextMenuEl}
           open={this.props.viewStore.isFlowPricingContextMenuShown}
           onClose={this.props.viewStore.toggleFlowPricingContextMenu}
         >
-          <MenuItem onClick={this.generateRowValues}>Generate values...</MenuItem>
+          <MenuItem onClick={this.onShowGenerateRowValues}>Generate values...</MenuItem>
           <Divider/>
-          <MenuItem onClick={this.clearRowValues}>Clear row</MenuItem>
+          <MenuItem onClick={this.onClearRowValues}>Clear row</MenuItem>
+        </Menu>
+
+        <Menu
+          getContentAnchorEl={null}
+          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+          transition={Fade}
+          anchorEl={this.props.viewStore.flowPricingYearsMenuEl}
+          open={this.props.viewStore.isFlowPricingYearsMenuShown}
+          onClose={this.props.viewStore.toggleFlowPricingYearsMenu}
+          PaperProps={{
+            style: {
+              maxHeight: 48 * 5,
+              width: 90
+            }
+          }}
+        >
+          <MenuItem key={1} onClick={this.onSelectYear(1)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 1 }}/></MenuItem>
+          <MenuItem key={2} onClick={this.onSelectYear(2)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 2 }}/></MenuItem>
+          <MenuItem key={5} onClick={this.onSelectYear(5)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 5 }}/></MenuItem>
+          <MenuItem key={10} onClick={this.onSelectYear(10)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 10 }}/></MenuItem>
+          <MenuItem key={15} onClick={this.onSelectYear(15)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 15 }}/></MenuItem>
+          <MenuItem key={20} onClick={this.onSelectYear(20)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 20 }}/></MenuItem>
+          <MenuItem key={25} onClick={this.onSelectYear(25)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 25 }}/></MenuItem>
+          <MenuItem key={30} onClick={this.onSelectYear(30)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 30 }}/></MenuItem>
         </Menu>
 
       </div>

@@ -30,7 +30,7 @@ const styles = theme => ({
     borderColor: '#34495E'
   },
   expansionExpanded: {
-    minHeight: 'inherit'
+    minHeight: 0
   },
   expansionDetails: {
     paddingTop: 0
@@ -39,8 +39,8 @@ const styles = theme => ({
     //color: theme.palette.success.dark,
     position: 'absolute',
     background: 'white',
-    marginTop: -70,
-    marginLeft: -10,
+    marginTop: -74,
+    right: -10,
     borderRadius: '50%',
     width: 20,
     height: 20

@@ -81,11 +81,13 @@
     "why-did-you-update": "^0.1.1"
   },
   "dependencies": {
+    "@material-ui/icons": "1.0.0-beta.43",
     "axios": "0.17.1",
     "flat-to-nested": "^1.1.0",
     "history": "4.7.2",
     "localforage": "1.5.6",
-    "material-ui": "^1.0.0-beta.40",
+    "lodash.isequal": "^4.5.0",
+    "material-ui": "1.0.0-beta.44",
     "material-ui-icons": "1.0.0-beta.17",
     "mobx": "3.6.1",
     "mobx-react": "4.4.2",

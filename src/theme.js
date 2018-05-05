@@ -155,10 +155,13 @@ theme = {
       }
     },
     MuiDialogActions: {
-      root: {
-      }
+      root: {}
     },
     MuiTypography: {
+      display1: {},
+      display2: {},
+      display3: {},
+      display4: {},
       title: {
         fontWeight: 300,
         fontSize: '1.2rem'
@@ -209,8 +212,8 @@ theme = {
     },
     MuiIconButton: {
       root: {
-        width: theme.spacing.unit * 6,
-        height: theme.spacing.unit * 6
+        width: theme.spacing.unit * 5,
+        height: theme.spacing.unit * 5
       }
     },
     MuiToolbar: {
@@ -351,6 +354,14 @@ theme = {
       },
       labelActive: {
         fontWeight: 'inherit'
+      }
+    },
+    MuiTooltip: {
+      popper: {
+        pointerEvents: 'none',
+        '&$open': {
+          pointerEvents: 'none'
+        }
       }
     }
   }

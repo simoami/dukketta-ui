@@ -35,11 +35,6 @@ export default class FlowStore {
     return this._viewModel;
   }
 
-  // @action
-  // setActive(item) {
-  //   this.item = item;
-  // }
-
   @action
   getAllByAssemblyId(id) {
 
@@ -164,12 +159,11 @@ export default class FlowStore {
 
   @action.bound
   setItem(flow) {
-    this.viewModel.reset();
+    //this.viewModel.reset();
     // Object.assign(this.item, flow);
 
     this.item = deserialize(FlowModel, flow);
     this._viewModel = createViewModel(this.item);
-    // this._viewModel.model = this.item;
   }
 
   @action.bound
