@@ -25,11 +25,11 @@ export default class AssemblyStore {
   }
 
   @action
-  getAllByEntityId(id) {
+  getAll(id) {
 
     this.loading = true;
 
-    return this.service.getAllByEntityId(id)
+    return this.service.getAll(id)
       .then(
         items => {
           runInAction(() => {
@@ -48,12 +48,12 @@ export default class AssemblyStore {
   }
 
   @action
-  getById(id) {
+  getById(entityId, id) {
 
     this.loading = true;
     this.item = null;
 
-    this.service.getById(id)
+    this.service.getById(entityId, id)
       .then(
         item => {
           runInAction(() => {
@@ -72,11 +72,11 @@ export default class AssemblyStore {
   }
 
   @action
-  create(item) {
+  create(entityId, item) {
 
     this.creating = true;
 
-    this.service.create(item)
+    this.service.create(entityId, item)
       .then(
         item => {
           runInAction(() => {
@@ -97,11 +97,11 @@ export default class AssemblyStore {
   }
 
   @action
-  updateById(item, attributes) {
+  updateById(entityId, item, attributes) {
 
     this.updating = true;
 
-    this.service.updateById(item.id, attributes)
+    this.service.updateById(entityId, item.id, attributes)
       .then(
         item => {
           runInAction(() => {
@@ -123,11 +123,11 @@ export default class AssemblyStore {
   }
 
   @action
-  destroy(item) {
+  destroy(entityId, item) {
 
     this.deleting = true;
 
-    return this.service.deleteById(item.id)
+    return this.service.deleteById(entityId, item.id)
       .then(
         () => {
           runInAction(() => {
@@ -146,6 +146,5 @@ export default class AssemblyStore {
         }
       );
   }
-
 
 }

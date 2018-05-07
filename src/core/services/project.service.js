@@ -62,8 +62,8 @@ function handleResponse(response) {
   if (!response.ok) {
     return Promise.reject(response.statusText);
   }
-  if (response.status === 204) {
-    return Promise.resolve(true);
+  if (response.status === 204 || response.status === 205) {
+    return null;
   }
   return response.json();
 }

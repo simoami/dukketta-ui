@@ -114,7 +114,7 @@ class Assemblies extends Component {
 
   loadData = () => {
     const { entityId } = this.props;
-    this.props.assemblyStore.getAllByEntityId(entityId);
+    this.props.assemblyStore.getAll(entityId);
   };
 
   onToggleAssembly = id => event => {
@@ -146,7 +146,7 @@ class Assemblies extends Component {
   onConfirmCreateAssembly = name => {
 
     const { entityId } = this.props;
-    this.props.assemblyStore.create({
+    this.props.assemblyStore.create(entityId, {
       name,
       entityId
     });
@@ -154,12 +154,14 @@ class Assemblies extends Component {
 
   onConfirmRenameAssembly = name => {
 
-    this.props.assemblyStore.updateById(this.props.assemblyStore.item, { name });
+    const { entityId, assemblyStore } = this.props;
+    assemblyStore.updateById(entityId, assemblyStore.item, { name });
   };
 
   onConfirmDeleteAssembly = () => {
 
-    this.props.assemblyStore.destroy(this.props.assemblyStore.item)
+    const { entityId, assemblyStore } = this.props;
+    assemblyStore.destroy(entityId, assemblyStore.item)
   };
 
   onConfirmDeleteFlow = () => {

@@ -1,7 +1,7 @@
 import { authHeader } from 'core/helpers/auth-header';
 
 export const assemblyService = {
-  getAllByEntityId,
+  getAll,
   getById,
   create,
   updateById,
@@ -11,56 +11,58 @@ export const assemblyService = {
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function getAllByEntityId(id) {
+function getAll(entityId) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/entities/${id}/assemblies`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${entityId}/assemblies`, requestOptions).then(handleResponse);
 }
 
-function getById(id) {
+function getById(entityId, id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
 }
 
-function create(attributes) {
+function create(entityId, attributes) {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify(attributes)
   };
-
-  return fetch(`${serverUrl}/assemblies`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${entityId}/assemblies`, requestOptions).then(handleResponse);
 }
 
-function updateById(id, attributes) {
+function updateById(entityId, id, attributes) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify(attributes)
   };
 
-  return fetch(`${serverUrl}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
 }
 
-function deleteById(id) {
+function deleteById(entityId, id) {
   const requestOptions = {
     method: 'DELETE',
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {
   if (!response.ok) {
     return Promise.reject(response.statusText);
+  }
+  if (response.status === 204 || response.status === 205) {
+    return null;
   }
   return response.json();
 }
