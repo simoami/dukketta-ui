@@ -21,18 +21,12 @@ function getAllByAssemblyId(id) {
 }
 
 function getById(id) {
-  // const requestOptions = {
-  //   method: 'GET',
-  //   headers: authHeader()
-  // };
 
-  const filtered = [
-    { id: '1', name: 'Flow 1', type: 'inflow'},
-    { id: '2', name: 'Flow 2', type: 'outflow'}
-  ].find(f => f.id === id);
-  return Promise.resolve(filtered);
-
-  // return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
+  const requestOptions = {
+    method: 'GET',
+    headers: authHeader()
+  };
+  return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
 }
 
 function create(attributes) {

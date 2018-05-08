@@ -171,11 +171,6 @@ class Assemblies extends Component {
 
   render() {
 
-    const defaultFlows = [
-      { id: 1, name: 'Flow 1', type: 'inflow'},
-      { id: 2, name: 'Flow 2', type: 'outflow'}
-    ];
-
     const {
       classes,
       entityBasePath,
@@ -214,7 +209,7 @@ class Assemblies extends Component {
               </ListItem>
               <Collapse in={!this.state.collapsedAssemblies[assembly.id]} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding>
-                  { (assembly.flows || (assembly.name === 'Default Assembly' ? defaultFlows : [])).map(flow => (
+                  { (assembly.flows || []).map(flow => (
                     <div key={`${assembly.id}-${flow.id}`}>
                       <ListItem
                         className={classes.flow}
