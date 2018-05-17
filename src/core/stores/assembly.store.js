@@ -10,8 +10,9 @@ export default class AssemblyStore {
   @observable deleting = false;
   @observable error = null;
 
-  constructor(service, notificationStore) {
+  constructor(service, flowService, notificationStore) {
     this.service = service;
+    this.flowService = flowService;
     this.notificationStore = notificationStore;
   }
 
@@ -146,5 +147,62 @@ export default class AssemblyStore {
         }
       );
   }
+
+  @action
+  deleteAssemblyFlow(item) {
+
+    this.deleting = true;
+
+    return this.flowService.deleteById(item.id)
+      .then(
+        () => {
+          runInAction(() => {
+            this.deleting = false;
+            this.removeFlowFromAssemblies(item);
+            this.notificationStore.info(`Flow "${item.name}" successfully deleted`);
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.deleting = false;
+            this.error = error;
+            this.notificationStore.error(error);
+          });
+        }
+      );
+  }
+
+  @action
+  removeFlowFromAssemblies(item) {
+    const flowId = item.id;
+    const assemblyId = item.assemblyId;
+    const assembly = this.items.find(p => p.id === assemblyId);
+    if (assembly) {
+      assembly.flows.replace(assembly.flows.filter(e => e.id !== flowId));
+    }
+  }
+
+  @action
+  addFlowToAssemblies(item) {
+
+    const assemblyId = item.assemblyId;
+    const assembly = this.items.find(p => p.id === assemblyId);
+    if (assembly) {
+      assembly.flows = assembly.flows.concat(item);
+    }
+  }
+
+  @action
+  updateFlowInAssemblies(item) {
+
+    const assemblyId = item.assemblyId;
+    const assembly = this.items.find(p => p.id === assemblyId);
+    if (assembly) {
+      const idx = assembly.flows.findIndex(i => i.id === item.id);
+      assembly.flows[idx] = item;
+    }
+  }
+
+
 
 }

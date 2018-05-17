@@ -29,8 +29,8 @@ export const authStore = new AuthStore(userService);
 export const userStore = new UserStore(userService);
 export const projectStore = new ProjectStore(projectService, entityService, notificationStore);
 export const entityStore = new EntityStore(entityService, projectStore, notificationStore);
-export const assemblyStore = new AssemblyStore(assemblyService, notificationStore);
-export const flowStore = new FlowStore(flowService, notificationStore);
+export const assemblyStore = new AssemblyStore(assemblyService, flowService, notificationStore);
+export const flowStore = new FlowStore(flowService, assemblyStore, notificationStore);
 export const flowPresetStore = new FlowPresetStore(flowPresetService);
 export const flowPricingStore = new FlowPricingStore(flowPricingService, notificationStore);
 

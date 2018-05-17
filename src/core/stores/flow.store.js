@@ -11,11 +11,13 @@ export default class FlowStore {
   @observable creating = false;
   @observable updating = false;
   @observable deleting = false;
+  @observable deletedRecord = null;
   @observable error = null;
   @observable _viewModel;
 
-  constructor(service, notificationStore) {
+  constructor(service, assemblyStore, notificationStore) {
     this.service = service;
+    this.assemblyStore = assemblyStore;
     this.notificationStore = notificationStore;
   }
 
@@ -91,8 +93,10 @@ export default class FlowStore {
         item => {
           runInAction(() => {
             this.creating = false;
-            this.setItem(item);
-            this.items.push(this.item);
+            // this.setItem(item);
+            // this.items.push(this.item);
+            this.assemblyStore.addFlowToAssemblies(item);
+            //this.assemblyStore.getById(item.assemblyId);
             this.notificationStore.info(`Flow "${item.name}" successfully created`);
           });
         },
@@ -119,6 +123,7 @@ export default class FlowStore {
             this.setItem(item);
             const idx = this.items.findIndex(i => i.id === item.id);
             this.items[idx] = this.item;
+            this.assemblyStore.updateFlowInAssemblies(item);
             this.notificationStore.info(`Flow "${item.name}" successfully updated`);
           });
         },
@@ -142,8 +147,12 @@ export default class FlowStore {
         () => {
           runInAction(() => {
             this.deleting = false;
-            this.setItem(item);
+            //this.setItem(item);
+            // this will allow us to modify state for the sake of redirecting record
+            // if it was selected as the active record
+            this.deletedRecord = item;
             this.items = this.items.filter(i => i.id !== item.id);
+            this.assemblyStore.removeFlowFromAssemblies(item);
             this.notificationStore.info(`Flow "${item.name}" successfully removed`);
           });
         },
@@ -162,7 +171,7 @@ export default class FlowStore {
     //this.viewModel.reset();
     // Object.assign(this.item, flow);
 
-    this.item = deserialize(FlowModel, flow);
+    this.item = flow ? deserialize(FlowModel, flow) : new FlowModel();
     this._viewModel = createViewModel(this.item);
   }
 

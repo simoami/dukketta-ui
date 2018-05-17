@@ -131,7 +131,7 @@ export default class FlowPricingStore {
   }
 
   getZeroArray(size) {
-    return Array.apply(null, new Array(size)).map(Number.prototype.valueOf,0)
+    return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
   }
 
 
