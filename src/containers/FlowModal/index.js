@@ -16,7 +16,7 @@ import Divider                from 'material-ui/Divider';
 import { CircularProgress }   from 'material-ui/Progress';
 import Tooltip                from 'material-ui/Tooltip';
 import Stepper, { Step, StepLabel } from 'material-ui/Stepper';
-import InfoOutlineIcon        from 'material-ui-icons/InfoOutline';
+import InfoOutlineIcon        from '@material-ui/icons/InfoOutline';
 import FlowTemplate           from './components/FlowTemplate';
 import FlowSettings           from './components/FlowSettings';
 import FlowSummary            from './components/FlowSummary';

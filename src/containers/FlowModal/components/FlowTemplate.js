@@ -11,7 +11,7 @@ import ExpansionPanel, {
 import Typography           from 'material-ui/Typography';
 import Grid                 from 'material-ui/Grid';
 import TextField            from 'material-ui/TextField';
-import CheckCircleIcon      from 'material-ui-icons/CheckCircle';
+import CheckCircleIcon      from '@material-ui/icons/CheckCircle';
 import FlowLabel            from 'components/FlowLabel';
 import TreeView             from 'components/TreeView';
 

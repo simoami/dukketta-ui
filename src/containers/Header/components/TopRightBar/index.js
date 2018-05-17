@@ -8,7 +8,7 @@ import { inject }       from 'mobx-react';
 import Menu, { MenuItem }     from 'material-ui/Menu';
 import IconButton             from 'material-ui/IconButton';
 import Divider                from 'material-ui/Divider';
-import AccountCircle          from 'material-ui-icons/AccountCircle';
+import AccountCircle          from '@material-ui/icons/AccountCircle';
 
 const mapStateToProps = stores => ({
   logout: stores.authStore.logout

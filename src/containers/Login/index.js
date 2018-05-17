@@ -10,8 +10,8 @@ import Button from 'material-ui/Button';
 import TextField from 'material-ui/TextField';
 import { InputAdornment } from 'material-ui/Input';
 import IconButton from 'material-ui/IconButton';
-import Visibility from 'material-ui-icons/Visibility';
-import VisibilityOff from 'material-ui-icons/VisibilityOff';
+import Visibility from '@material-ui/icons/Visibility';
+import VisibilityOff from '@material-ui/icons/VisibilityOff';
 import { CircularProgress } from 'material-ui/Progress';
 import Logo from 'components/Logo';
 import NotificationBar from 'components/NotificationBar'

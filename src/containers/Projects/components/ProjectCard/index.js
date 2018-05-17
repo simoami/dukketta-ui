@@ -18,8 +18,8 @@ import List, {
   ListItemText,
   ListSubheader
 }                             from 'material-ui/List';
-import MoreVertIcon           from 'material-ui-icons/MoreVert';
-import BusinessIcon           from 'material-ui-icons/Business';
+import MoreVertIcon           from '@material-ui/icons/MoreVert';
+import BusinessIcon           from '@material-ui/icons/Business';
 import EntityIcon             from './icon-entity.png';
 
 /* component styles */

@@ -19,15 +19,15 @@ import List, {
   ListItemText,
   ListSubheader
 }                             from 'material-ui/List';
-import MoreVertIcon from 'material-ui-icons/MoreVert';
-import AddIcon from 'material-ui-icons/Add';
-import FlareIcon from 'material-ui-icons/Flare';
-import EditIcon from 'material-ui-icons/BorderColor';
-import DeleteIcon from 'material-ui-icons/Delete';
-import ReportIcon from 'material-ui-icons/Equalizer';
-import ContentCopyIcon from 'material-ui-icons/ContentCopy';
-import CreateNewFolderIcon from 'material-ui-icons/CreateNewFolder';
-import ExpandMore             from 'material-ui-icons/ExpandMore';
+import MoreVertIcon from '@material-ui/icons/MoreVert';
+import AddIcon from '@material-ui/icons/Add';
+import FlareIcon from '@material-ui/icons/Flare';
+import EditIcon from '@material-ui/icons/BorderColor';
+import DeleteIcon from '@material-ui/icons/Delete';
+import ReportIcon from '@material-ui/icons/Equalizer';
+import ContentCopyIcon from '@material-ui/icons/ContentCopy';
+import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
+import ExpandMore             from '@material-ui/icons/ExpandMore';
 import Collapse               from 'material-ui/transitions/Collapse';
 import InflowIcon             from 'components/SvgIcons/Inflow';
 import OutflowIcon            from 'components/SvgIcons/Outflow';

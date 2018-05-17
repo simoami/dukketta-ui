@@ -6,10 +6,10 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import PropTypes from 'prop-types';
 import Button from 'material-ui/Button';
-import Info from 'material-ui-icons/Info';
-import Success from 'material-ui-icons/CheckCircle';
-import Warning from 'material-ui-icons/Warning';
-import Danger from 'material-ui-icons/Error';
+import Info from '@material-ui/icons/Info';
+import Success from '@material-ui/icons/CheckCircle';
+import Warning from '@material-ui/icons/Warning';
+import Danger from '@material-ui/icons/Error';
 
 /* component styles */
 import {

@@ -21,7 +21,7 @@ import Loadable                   from 'react-loadable';
 import ComponentLoader            from 'components/ComponentLoader';
 import AddIcon                    from '@material-ui/icons/AddCircle';
 
-// import BusinessIcon from 'material-ui-icons/Business';
+// import BusinessIcon from '@material-ui/icons/Business';
 
 const styles = theme => ({
   root: {
