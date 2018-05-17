@@ -1,11 +1,12 @@
 import React from 'react';
 import PropTypes                  from 'prop-types';
 import { inject, observer }       from 'mobx-react';
+import { Redirect }               from 'react-router-dom';
 
 const mapStateToProps = stores => ({
   flowStore: stores.flowStore,
-  loading: stores.flowStore.loading,
-  flow: stores.flowStore.item
+  flow: stores.flowStore.item,
+  deletedRecord: stores.flowStore.deletedRecord
 });
 
 @inject(mapStateToProps)
@@ -13,12 +14,15 @@ const mapStateToProps = stores => ({
 class FlowContainer extends React.Component {
 
   componentDidMount() {
-    this.loadData(this.props.flowId);
+    const flowId = this.props.match.params.flowId;
+    this.loadData(flowId);
   }
 
   componentWillReceiveProps(props) {
-    if (props.flowId !== this.props.flowId) {
-      this.loadData(props.flowId);
+
+    const flowId = this.props.match.params.flowId;
+    if (props.match.params.flowId !== flowId) {
+      this.loadData(props.match.params.flowId);
     }
   }
 
@@ -27,7 +31,12 @@ class FlowContainer extends React.Component {
   };
 
   render() {
-    const { children } = this.props;
+
+    const { flow, deletedRecord, parentUrl, children } = this.props;
+
+    if (deletedRecord && flow && flow.id === deletedRecord.id) {
+      return <Redirect to={parentUrl} />
+    }
     return (<div>
       { children }
     </div>);
@@ -35,7 +44,9 @@ class FlowContainer extends React.Component {
 }
 
 FlowContainer.propTypes = {
-  flowId: PropTypes.string
+  flowId: PropTypes.string,
+  flow: PropTypes.object,
+  parentUrl: PropTypes.string.isRequired
 };
 
 export default FlowContainer;
