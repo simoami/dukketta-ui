@@ -2,7 +2,7 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from 'material-ui/styles';
-import { classnames }         from 'core/helpers/common';
+import { copy, classnames }         from 'core/helpers/common';
 
 // Components
 import { FormattedMessage, injectIntl } from 'react-intl';
@@ -22,6 +22,7 @@ import CheckCircleIcon                  from '@material-ui/icons/CheckCircle';
 import WarningIcon                      from '@material-ui/icons/Warning';
 import ArrowIcon                        from '@material-ui/icons/PlayArrow';
 import Table, { TableColumn }           from 'components/Table';
+import AutofillPricingDialog            from './components/AutofillPricingDialog'
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -107,12 +108,12 @@ const styles = theme => ({
   }
 });
 
-
 const mapStateToProps = stores => ({
   pricing: stores.flowPricingStore.viewModel,
   years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
   properties: stores.flowStore.viewModel,
+  flowStore: stores.flowStore,
   flowPricingStore: stores.flowPricingStore,
   updating: stores.flowPricingStore.updating,
   error: stores.flowPricingStore.error
@@ -134,9 +135,15 @@ class FlowPricing extends React.Component {
 
   componentWillMount() {
 
-    this.props.flowPricingStore.getByFlowId(this.props.flowId);
+    const flowId = this.props.match.params.flowId;
+    this.loadData(flowId);
   }
-  
+
+  loadData = (id) => {
+
+    this.props.flowPricingStore.getByFlowId(id);
+  };
+
   cellRenderer = (params) => {
 
     return params.value ? this.props.intl.formatNumber(params.value, { format: 'decimal'}) : '-';
@@ -255,7 +262,12 @@ class FlowPricing extends React.Component {
   onShowGenerateRowValues = () => {
 
     console.log('Autofill row...');
-    this.props.viewStore.toggleFlowPricingContextMenu();
+    this.props.viewStore.toggleAutofillPricingDialog();
+  };
+
+  onConfirmPopulatePricingValues = () => {
+
+    console.log('Populating values...');
   };
 
   onClearRowValues = () => {
@@ -313,11 +325,10 @@ class FlowPricing extends React.Component {
 
   rowGetter = (i) => {
 
-    const { pricing } = this.props;
+    const { pricing, properties } = this.props;
     const rows = [
       { key: 'cash', name: 'Cash'},
-      { key: 'recognition', name: 'Recognition'},
-      { key: 'invoice', name: 'Invoice'}
+      { key: 'recognition', name: 'Recognition'}
     ];
     pricing.cash.forEach((v, index) => {
       rows[0][`m${index+1}`] = v;
@@ -325,7 +336,8 @@ class FlowPricing extends React.Component {
     pricing.recognition.forEach((v, index) => {
       rows[1][`m${index+1}`] = v;
     });
-    if (pricing.invoice) {
+    if (pricing.invoice && properties.type === 'outflow') {
+      rows.push({ key: 'invoice', name: 'Invoice' });
       pricing.invoice.forEach((v, index) => {
         rows[2][`m${index+1}`] = v;
       });
@@ -333,12 +345,25 @@ class FlowPricing extends React.Component {
     return rows[i];
   };
 
+  rowCount = () => {
+    if (!Object.keys(this.props.pricing.model).length) {
+      return 0;
+    }
+    return this.props.properties.type === 'inflow' ? 2 : 3;
+  };
+
   onSave = () => {
 
+    const flowId = this.props.match.params.flowId;
     const { pricing, properties } = this.props;
     properties.submit();
     pricing.submit();
-    //this.props.flowStore.updateById(item.id, item.model);
+    this.props.flowStore.updateById(flowId, properties);
+    const data = copy(pricing, ['cash', 'recognition', 'invoice']);
+    if (properties.type === 'inflow') {
+      data.invoice = null;
+    }
+    this.props.flowPricingStore.updateByFlowId(flowId, data);
   };
 
   onReset = () => {
@@ -420,7 +445,7 @@ class FlowPricing extends React.Component {
             <Table
               // binding to array properties
               rowGetter={this.rowGetter}
-              rowCount={Object.keys(this.props.pricing.model).length}
+              rowCount={this.rowCount()}
               rowHeight={40}
               headerHeight={26}
               enableCellSelect={true}
@@ -454,7 +479,7 @@ class FlowPricing extends React.Component {
           open={this.props.viewStore.isFlowPricingContextMenuShown}
           onClose={this.props.viewStore.toggleFlowPricingContextMenu}
         >
-          <MenuItem onClick={this.onShowGenerateRowValues}>Generate values...</MenuItem>
+          <MenuItem onClick={this.onShowGenerateRowValues}>Auto-fill...</MenuItem>
           <Divider/>
           <MenuItem onClick={this.onClearRowValues}>Clear row</MenuItem>
         </Menu>
@@ -482,6 +507,12 @@ class FlowPricing extends React.Component {
           <MenuItem key={25} onClick={this.onSelectYear(25)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 25 }}/></MenuItem>
           <MenuItem key={30} onClick={this.onSelectYear(30)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 30 }}/></MenuItem>
         </Menu>
+
+        <AutofillPricingDialog
+          open={this.props.viewStore.isAutofillPricingDialogShown}
+          onClose={this.props.viewStore.toggleAutofillPricingDialog}
+          onConfirm={this.onConfirmPopulatePricingValues}
+        />
 
       </div>
     );
