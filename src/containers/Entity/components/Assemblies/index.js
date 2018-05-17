@@ -45,7 +45,8 @@ const styles1 = theme => ({
     textTransform: 'uppercase'
   },
   assembly: {
-    backgroundColor: theme.standards.colors.gray[100]
+    backgroundColor: theme.standards.colors.gray[100],
+    borderRadius: 2
   },
   inflow: {
     color: theme.standards.colors.natural.darkGreen
@@ -54,11 +55,11 @@ const styles1 = theme => ({
     color: theme.standards.colors.natural.lightRed
   },
   flow: {
-    marginTop: theme.spacing.unit,
-    marginBottom: theme.spacing.unit,
-    paddingTop: theme.spacing.unit - 1,
-    paddingBottom: theme.spacing.unit - 1,
-    borderRadius: 0,
+    marginTop: theme.spacing.unit / 1.5,
+    marginBottom: theme.spacing.unit / 1.5,
+    paddingTop: theme.spacing.unit / 1.5,
+    paddingBottom: theme.spacing.unit / 1.5,
+    borderRadius: 2,
     '&.active': {
       background: theme.standards.colors.gray[1000],
       '& .label-primary, & .icon': {
@@ -78,7 +79,14 @@ const styles1 = theme => ({
   secondary: {
     fontSize: '0.7rem',
     paddingLeft: 0,
-    paddingRight: 24
+    paddingRight: 24,
+    maxHeight: '3em',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    display: '-webkit-box',
+    '-webkit-line-clamp': 2,
+    '-webkit-box-orient': 'vertical'
+
   },
   listItemGutters: {
     paddingLeft: theme.spacing.unit,
@@ -133,14 +141,19 @@ class Assemblies extends Component {
 
   onShowAssemblyMenu = assembly => event => {
 
-    this.props.assemblyStore.setActive(assembly);
+    this.props.viewStore.setSelected(assembly);
     this.props.viewStore.toggleAssemblyContextMenu(event.currentTarget);
   };
 
   onShowFlowMenu = flow => event => {
 
-    this.props.flowStore.setActive(flow);
+    this.props.viewStore.setSelected(flow);
     this.props.viewStore.toggleFlowContextMenu(event.currentTarget);
+  };
+
+  onShowCreateFlowDialog = () => {
+
+    this.props.viewStore.toggleCreateFlowDialog();
   };
 
   onConfirmCreateAssembly = name => {
@@ -154,19 +167,19 @@ class Assemblies extends Component {
 
   onConfirmRenameAssembly = name => {
 
-    const { entityId, assemblyStore } = this.props;
-    assemblyStore.updateById(entityId, assemblyStore.item, { name });
+    const { entityId, assemblyStore, viewStore } = this.props;
+    assemblyStore.updateById(entityId, viewStore.selected, { name });
   };
 
   onConfirmDeleteAssembly = () => {
 
-    const { entityId, assemblyStore } = this.props;
-    assemblyStore.destroy(entityId, assemblyStore.item)
+    const { entityId, assemblyStore, viewStore } = this.props;
+    assemblyStore.destroy(entityId, viewStore.selected);
   };
 
   onConfirmDeleteFlow = () => {
 
-    this.props.flowStore.destroy(this.props.flowStore.item)
+    this.props.flowStore.destroy(this.props.viewStore.selected);
   };
 
   render() {
@@ -174,7 +187,8 @@ class Assemblies extends Component {
     const {
       classes,
       entityBasePath,
-      assemblies
+      assemblies,
+      viewStore
     } = this.props;
 
     return (
@@ -263,13 +277,13 @@ class Assemblies extends Component {
         </List>
         <Divider className="separation"/>
         <div className="icon-button">
-          <Button color="inherit" size="small" fullWidth onClick={this.props.viewStore.toggleCreateAssemblyDialog}>
+          <Button color="inherit" size="small" fullWidth onClick={viewStore.toggleCreateAssemblyDialog}>
             {/*<CreateNewFolder />*/}
             <CreateNewFolderIcon className={classes.leftIcon}/>
             New Assembly</Button>
         </div>
         <div className="icon-button">
-          <Button color="inherit" size="small" fullWidth onClick={this.props.viewStore.toggleCreateAssemblyDialog}>
+          <Button color="inherit" size="small" fullWidth onClick={viewStore.toggleCreateAssemblyDialog}>
             <FlareIcon className={classes.leftIcon}/>
             Package Assemblies</Button>
         </div>
@@ -278,67 +292,67 @@ class Assemblies extends Component {
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           transition={Fade}
-          anchorEl={this.props.viewStore.assemblyContextMenuEl}
-          open={this.props.viewStore.isAssemblyContextMenuShown}
-          onClose={this.props.viewStore.toggleAssemblyContextMenu}
+          anchorEl={viewStore.assemblyContextMenuEl}
+          open={viewStore.isAssemblyContextMenuShown}
+          onClose={viewStore.toggleAssemblyContextMenu}
         >
-          <MenuItem onClick={this.props.viewStore.toggleAssemblyContextMenu}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
+          <MenuItem onClick={this.onShowCreateFlowDialog}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
           <Divider/>
-          <MenuItem onClick={this.props.viewStore.toggleRenameAssemblyDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
-          <MenuItem onClick={this.props.viewStore.toggleAssemblyContextMenu}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <MenuItem onClick={viewStore.toggleRenameAssemblyDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
+          <MenuItem onClick={viewStore.toggleAssemblyContextMenu}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
           <Divider/>
-          <MenuItem onClick={this.props.viewStore.toggleDeleteAssemblyPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+          <MenuItem onClick={viewStore.toggleDeleteAssemblyPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
         <Menu
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           transition={Fade}
-          anchorEl={this.props.viewStore.flowContextMenuEl}
-          open={this.props.viewStore.isFlowContextMenuShown}
-          onClose={this.props.viewStore.toggleFlowContextMenu}
+          anchorEl={viewStore.flowContextMenuEl}
+          open={viewStore.isFlowContextMenuShown}
+          onClose={viewStore.toggleFlowContextMenu}
         >
-          <MenuItem onClick={this.props.viewStore.toggleFlowContextMenu}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
-          <MenuItem onClick={this.props.viewStore.toggleFlowContextMenu}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <MenuItem onClick={viewStore.toggleFlowContextMenu}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+          <MenuItem onClick={viewStore.toggleFlowContextMenu}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
           <Divider/>
-          <MenuItem onClick={this.props.viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
         <ConfirmationDialog
-          open={this.props.viewStore.isDeleteAssemblyPromptShown}
-          title={`Remove '${this.props.assemblyStore.itemName}'?`}
+          open={viewStore.isDeleteAssemblyPromptShown}
+          title={`Remove '${viewStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           onConfirm={this.onConfirmDeleteAssembly}
-          onClose={this.props.viewStore.toggleDeleteAssemblyPrompt}
+          onClose={viewStore.toggleDeleteAssemblyPrompt}
         />
         <ConfirmationDialog
-          open={this.props.viewStore.isDeleteFlowPromptShown}
-          title={`Remove '${this.props.flowStore.itemName}'?`}
+          open={viewStore.isDeleteFlowPromptShown}
+          title={`Remove '${viewStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           onConfirm={this.onConfirmDeleteFlow}
-          onClose={this.props.viewStore.toggleDeleteFlowPrompt}
+          onClose={viewStore.toggleDeleteFlowPrompt}
         />
 
         <FieldDialog
-          open={this.props.viewStore.isCreateAssemblyDialogShown}
+          open={viewStore.isCreateAssemblyDialogShown}
           title="Create New Assembly"
           subheading="Please enter a name for the assembly"
           confirmLabel="Create"
           fullWidth
           maxWidth="xs"
           onConfirm={this.onConfirmCreateAssembly}
-          onClose={this.props.viewStore.toggleCreateAssemblyDialog}
+          onClose={viewStore.toggleCreateAssemblyDialog}
         />
 
         <FieldDialog
-          open={this.props.viewStore.isRenameAssemblyDialogShown}
+          open={viewStore.isRenameAssemblyDialogShown}
           title="Rename Assembly"
           confirmLabel="Rename"
           fullWidth
           maxWidth="xs"
-          fieldValue={this.props.assemblyStore.itemName}
+          fieldValue={viewStore.selectedName}
           onConfirm={this.onConfirmRenameAssembly}
-          onClose={this.props.viewStore.toggleRenameAssemblyDialog}
+          onClose={viewStore.toggleRenameAssemblyDialog}
         />
 
       </div>

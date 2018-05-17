@@ -1,6 +1,8 @@
-import { observable, action } from 'mobx';
+import { observable, action, computed } from 'mobx';
 
 export default class ViewStore {
+
+  @observable selected = null;
 
   @observable projectContextMenuEl = null;
   @observable entityContextMenuEl = null;
@@ -26,6 +28,16 @@ export default class ViewStore {
   @observable isCreateAssemblyDialogShown = false;
   @observable isRenameAssemblyDialogShown = false;
   @observable isCreateFlowDialogShown = false;
+  @observable isAutofillPricingDialogShown = false;
+
+  @computed get selectedName() {
+    return this.selected && this.selected.name;
+  }
+
+  @action
+  setSelected = (item) => {
+    this.selected = item;
+  };
 
   @action
   toggleContextMenus = () => {
@@ -121,6 +133,11 @@ export default class ViewStore {
   @action toggleCreateFlowDialog = () => {
     this.toggleContextMenus();
     this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown;
+  };
+
+  @action toggleAutofillPricingDialog = () => {
+    this.toggleContextMenus();
+    this.isAutofillPricingDialogShown = !this.isAutofillPricingDialogShown;
   };
 
   @action

@@ -19,6 +19,7 @@ import Header                 from 'containers/Header';
 import Content                from 'components/Content';
 import ProjectList            from './components/ProjectList';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
+import AddIcon                from '@material-ui/icons/AddCircle';
 
 const styles1 = theme => ({
   root: {
@@ -40,7 +41,8 @@ const styles1 = theme => ({
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
-    minHeight: theme.mixins.toolbar.minHeight
+    minHeight: theme.mixins.toolbar.minHeight,
+    paddingRight: theme.spacing.unit * 2
   },
   buttonProgress: {
     position: 'absolute',
@@ -48,6 +50,11 @@ const styles1 = theme => ({
     left: '50%',
     marginTop: -12,
     marginLeft: -12
+  },
+  iconLeft: {
+    marginRight: theme.spacing.unit / 2,
+    marginTop: -theme.spacing.unit,
+    marginBottom: -theme.spacing.unit
   }
 });
 
@@ -94,7 +101,7 @@ class Projects extends React.Component {
         <Content>
           <Toolbar className={classes.toolbar}>
             <Typography variant="subheading" style={{ flex: 1 }}>Projects</Typography>
-            <Button variant="raised" color="primary" onClick={this.onShowCreateProject}>Add Project</Button>
+            <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
           </Toolbar>
           <div className={classes.content}>
             <ProjectList

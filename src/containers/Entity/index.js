@@ -17,8 +17,9 @@ import Assemblies                 from './components/Assemblies';
 import FlowContainer              from 'containers/Flow/FlowContainer';
 import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
-import Loadable               from 'react-loadable';
-import ComponentLoader        from 'components/ComponentLoader';
+import Loadable                   from 'react-loadable';
+import ComponentLoader            from 'components/ComponentLoader';
+import AddIcon                    from '@material-ui/icons/AddCircle';
 
 // import BusinessIcon from 'material-ui-icons/Business';
 
@@ -37,7 +38,8 @@ const styles = theme => ({
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
-    minHeight: theme.mixins.toolbar.minHeight
+    minHeight: theme.mixins.toolbar.minHeight,
+    paddingRight: theme.spacing.unit * 2
   },
   buttonProgress: {
     position: 'absolute',
@@ -49,6 +51,11 @@ const styles = theme => ({
   divider: theme.mixins.gutters(),
   empty: {
     marginTop: '16vh'
+  },
+  iconLeft: {
+    marginRight: theme.spacing.unit / 2,
+    marginTop: -theme.spacing.unit,
+    marginBottom: -theme.spacing.unit
   }
 });
 
@@ -143,13 +150,13 @@ class Entity extends React.Component {
         <Content>
           <Toolbar className={classes.toolbar}>
             <Typography color="textSecondary" variant="caption" style={{ flex: 1 }}>{entity ? entity.project.name : 'Home'} > {entity ? entity.name : ''}</Typography>
-            <Button variant="raised" color="primary" onClick={this.onAddFlow}>Add Flow</Button>
+            <Button color="primary" onClick={this.onAddFlow}><AddIcon className={classes.iconLeft}/>Add Flow</Button>
           </Toolbar>
 
             <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Assemblies section.</Typography>}/>
 
             <Route path={`${match.path}/flow/:flowId`} render={ props => (
-              <FlowContainer flowId={props.match.params.flowId} {...props}>
+              <FlowContainer parentUrl={match.url} {...props}>
                 { this.getFlowHeader(props, classes) }
                 <Route exact path={props.match.path} render={ props => (<FlowProperties {...props} />) } />
                 <Route path={`${props.match.path}/pricing`} render={ props => (<FlowPricing {...props} />) } />
