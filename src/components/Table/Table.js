@@ -1,6 +1,6 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 import { copy, isFunction, isKeyPrintable, isCtrlKeyHeldDown }   from 'core/helpers/common';
 import TableColumn            from './TableColumn';
 import HeaderContainer        from './HeaderContainer';
@@ -451,7 +451,7 @@ class Table extends React.Component {
     let absoluteIdx;
     let pinned;
     const { cellNavigationMode } = this.props;
-    ({idx, absoluteIdx, rowIdx, pinned} = this.calculateNextSelectionPosition(cellNavigationMode, cellDelta, rowDelta));
+    ((({idx, absoluteIdx, rowIdx, pinned} = this.calculateNextSelectionPosition(cellNavigationMode, cellDelta, rowDelta))));
     if (!pinned) {
       this.scrollToColumn(idx);
     }

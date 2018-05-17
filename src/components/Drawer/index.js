@@ -1,7 +1,7 @@
 import React                from 'react';
-import MuiDrawer            from 'material-ui/Drawer';
+import MuiDrawer            from '@material-ui/core/Drawer';
 import PropTypes            from 'prop-types';
-import { withStyles }       from 'material-ui/styles';
+import { withStyles }       from '@material-ui/core/styles';
 
 /* component styles */
 const styles = theme => ({

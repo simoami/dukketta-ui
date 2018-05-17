@@ -3,13 +3,16 @@ import PropTypes              from 'prop-types';
 
 // Components
 import { FormattedMessage, injectIntl }   from 'react-intl';
-import Grid                   from 'material-ui/Grid';
-import TextField              from 'material-ui/TextField';
-import Typography             from 'material-ui/Typography';
-import { MenuItem  }          from 'material-ui/Menu';
-import Radio, { RadioGroup }  from 'material-ui/Radio';
-import { FormControl, FormControlLabel } from 'material-ui/Form';
-import { InputLabel, InputAdornment }  from 'material-ui/Input';
+import Grid                   from '@material-ui/core/Grid';
+import TextField              from '@material-ui/core/TextField';
+import Typography             from '@material-ui/core/Typography';
+import MenuItem               from '@material-ui/core/MenuItem';
+import Radio                  from '@material-ui/core/Radio';
+import RadioGroup             from '@material-ui/core/RadioGroup';
+import FormControl            from '@material-ui/core/FormControl';
+import FormControlLabel       from '@material-ui/core/FormControlLabel';
+import InputLabel             from '@material-ui/core/InputLabel';
+import InputAdornment         from '@material-ui/core/InputAdornment';
 import FlowLabel              from 'components/FlowLabel';
 
 // Cash Flow

@@ -2,7 +2,7 @@ import React                            from 'react';
 import ReactDOM                         from 'react-dom';
 import { Provider }                     from 'mobx-react';
 import { IntlProvider, addLocaleData }  from 'react-intl';
-import { MuiThemeProvider }             from 'material-ui/styles';
+import { MuiThemeProvider }             from '@material-ui/core/styles';
 import App                              from 'containers/App';
 import theme                            from './theme'
 import * as stores                      from 'core/stores';

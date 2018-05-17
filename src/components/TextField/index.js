@@ -3,7 +3,7 @@
  */
 
 import React              from 'react';
-import MaterialTextField  from 'material-ui/TextField';
+import MaterialTextField  from '@material-ui/core/TextField';
 import PropTypes          from 'prop-types';
 
 

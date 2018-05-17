@@ -1,13 +1,13 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 
 // Components
 import { FormattedMessage }   from 'react-intl';
-import Grid                   from 'material-ui/Grid';
-import Typography             from 'material-ui/Typography';
-import Divider                from 'material-ui/Divider';
-import { FormLabel }          from 'material-ui/Form';
+import Grid                   from '@material-ui/core/Grid';
+import Typography             from '@material-ui/core/Typography';
+import Divider                from '@material-ui/core/Divider';
+import FormLabel              from '@material-ui/core/FormLabel';
 import FlowLabel              from 'components/FlowLabel';
 
 const styles = () => ({

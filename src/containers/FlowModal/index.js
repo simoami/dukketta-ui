@@ -1,21 +1,22 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 import { copy }               from 'core/helpers/common';
 
 // Components
 import { FormattedMessage }   from 'react-intl';
-import Dialog, {
-  DialogActions,
-  DialogTitle,
-  DialogContent
-}                             from 'material-ui/Dialog';
-import Button                 from 'material-ui/Button';
-import Divider                from 'material-ui/Divider';
-import { CircularProgress }   from 'material-ui/Progress';
-import Tooltip                from 'material-ui/Tooltip';
-import Stepper, { Step, StepLabel } from 'material-ui/Stepper';
+import Dialog                 from '@material-ui/core/Dialog'
+import DialogContent          from '@material-ui/core/DialogContent';
+import DialogActions          from '@material-ui/core/DialogActions';
+import DialogTitle            from '@material-ui/core/DialogTitle';
+import Button                 from '@material-ui/core/Button';
+import Divider                from '@material-ui/core/Divider';
+import CircularProgress       from '@material-ui/core/CircularProgress';
+import Tooltip                from '@material-ui/core/Tooltip';
+import Stepper                from '@material-ui/core/Stepper';
+import Step                   from '@material-ui/core/Step';
+import StepLabel              from '@material-ui/core/StepLabel';
 import InfoOutlineIcon        from '@material-ui/icons/InfoOutline';
 import FlowTemplate           from './components/FlowTemplate';
 import FlowSettings           from './components/FlowSettings';
@@ -218,7 +219,7 @@ class FlowModal extends React.Component {
 
     return (
       <Dialog
-        open={open}
+        open={Boolean(open)}
         modal="true"
         aria-labelledby="add-flow-dialog"
         onClose={this.onClose}

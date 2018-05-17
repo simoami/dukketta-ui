@@ -3,7 +3,7 @@
  */
 
 import React        from 'react';
-import Paper        from 'material-ui/Paper';
+import Paper        from '@material-ui/core/Paper';
 import PropTypes    from 'prop-types';
 
 /* component styles */

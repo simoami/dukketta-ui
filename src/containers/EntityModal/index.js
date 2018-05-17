@@ -1,19 +1,18 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 
 // Components
-import Dialog, {
-  DialogActions,
-  DialogTitle,
-  DialogContent
-}                             from 'material-ui/Dialog';
-import Button                 from 'material-ui/Button';
-import Grid                   from 'material-ui/Grid';
-import TextField              from 'material-ui/TextField';
-import MenuItem               from 'material-ui/Menu/MenuItem';
-import { CircularProgress }   from 'material-ui/Progress';
+import Dialog                           from '@material-ui/core/Dialog'
+import DialogContent                    from '@material-ui/core/DialogContent';
+import DialogActions                    from '@material-ui/core/DialogActions';
+import DialogTitle                      from '@material-ui/core/DialogTitle';
+import Button                 from '@material-ui/core/Button';
+import Grid                   from '@material-ui/core/Grid';
+import TextField              from '@material-ui/core/TextField';
+import MenuItem               from '@material-ui/core/MenuItem';
+import CircularProgress       from '@material-ui/core/CircularProgress';
 import NotificationBar from 'components/NotificationBar'
 
 const entityTypes = [

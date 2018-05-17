@@ -1,18 +1,18 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link, Redirect } from 'react-router-dom';
-import { withStyles } from 'material-ui/styles';
+import { withStyles } from '@material-ui/core/styles';
 import { inject, observer } from 'mobx-react';
 
 // Components
-import Paper from 'material-ui/Paper';
-import Button from 'material-ui/Button';
-import TextField from 'material-ui/TextField';
-import { InputAdornment } from 'material-ui/Input';
-import IconButton from 'material-ui/IconButton';
+import Paper from '@material-ui/core/Paper';
+import Button from '@material-ui/core/Button';
+import TextField from '@material-ui/core/TextField';
+import InputAdornment                   from '@material-ui/core/InputAdornment';
+import IconButton from '@material-ui/core/IconButton';
 import Visibility from '@material-ui/icons/Visibility';
 import VisibilityOff from '@material-ui/icons/VisibilityOff';
-import { CircularProgress } from 'material-ui/Progress';
+import CircularProgress from '@material-ui/core/CircularProgress';
 import Logo from 'components/Logo';
 import NotificationBar from 'components/NotificationBar'
 

@@ -1,19 +1,18 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 
 // Components
-import { FormattedMessage } from 'react-intl';
-import ExpansionPanel, {
-  ExpansionPanelSummary,
-  ExpansionPanelDetails
-}                           from 'material-ui/ExpansionPanel';
-import Typography           from 'material-ui/Typography';
-import Grid                 from 'material-ui/Grid';
-import TextField            from 'material-ui/TextField';
-import CheckCircleIcon      from '@material-ui/icons/CheckCircle';
-import FlowLabel            from 'components/FlowLabel';
-import TreeView             from 'components/TreeView';
+import { FormattedMessage }   from 'react-intl';
+import ExpansionPanel         from '@material-ui/core/ExpansionPanel';
+import ExpansionPanelSummary  from '@material-ui/core/ExpansionPanelSummary';
+import ExpansionPanelDetails  from '@material-ui/core/ExpansionPanelDetails';
+import Typography             from '@material-ui/core/Typography';
+import Grid                   from '@material-ui/core/Grid';
+import TextField              from '@material-ui/core/TextField';
+import CheckCircleIcon        from '@material-ui/icons/CheckCircle';
+import FlowLabel              from 'components/FlowLabel';
+import TreeView               from 'components/TreeView';
 
 const styles = theme => ({
   root: {

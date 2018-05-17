@@ -4,10 +4,10 @@
 
 import React                  from 'react';
 
-import Button                 from 'material-ui/Button';
+import Button                 from '@material-ui/core/Button';
 import { NavLink }            from 'react-router-dom';
-import { withStyles }         from 'material-ui/styles';
-import { lighten }            from 'material-ui/styles/colorManipulator';
+import { withStyles }         from '@material-ui/core/styles';
+import { lighten }            from '@material-ui/core/styles/colorManipulator';
 
 /* component styles */
 import { styles }             from './styles.scss';

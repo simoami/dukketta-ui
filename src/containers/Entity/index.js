@@ -1,17 +1,17 @@
 import React                      from 'react';
 import PropTypes                  from 'prop-types';
 import { inject, observer }       from 'mobx-react';
-import { withStyles }             from 'material-ui/styles';
+import { withStyles }             from '@material-ui/core/styles';
 import { Route }          from 'react-router-dom';
 
 // Components
-import Button                     from 'material-ui/Button';
-import Divider                    from 'material-ui/Divider';
-import { CircularProgress }       from 'material-ui/Progress';
+import Button                     from '@material-ui/core/Button';
+import Divider                    from '@material-ui/core/Divider';
+import CircularProgress           from '@material-ui/core/CircularProgress';
 import Drawer, { DrawerSection }  from 'components/Drawer';
 import Content                    from 'components/Content';
-import Toolbar                    from 'material-ui/Toolbar';
-import Typography                 from 'material-ui/Typography';
+import Toolbar                    from '@material-ui/core/Toolbar';
+import Typography                 from '@material-ui/core/Typography';
 import Header                     from 'containers/Header';
 import Assemblies                 from './components/Assemblies';
 import FlowContainer              from 'containers/Flow/FlowContainer';
@@ -126,7 +126,9 @@ class Entity extends React.Component {
       entityId,
       entity,
       loading,
-      match
+      match,
+      viewStore,
+      flowStore
     } = this.props;
 
     return (
@@ -173,9 +175,9 @@ class Entity extends React.Component {
 
         <FlowModal
           fullWidth
-          open={this.props.viewStore.isCreateFlowDialogShown}
-          onClose={() => this.props.viewStore.toggleCreateFlowDialog()}
-          onConfirm={(item) => this.props.flowStore.create(item)}
+          open={viewStore.isCreateFlowDialogShown}
+          onClose={() => viewStore.toggleCreateFlowDialog()}
+          onConfirm={(item) => flowStore.create(item)}
         />
 
       </div>

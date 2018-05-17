@@ -1,25 +1,26 @@
 import React                            from 'react';
 import PropTypes                        from 'prop-types';
-import { withStyles }                   from 'material-ui/styles';
+import { withStyles }                   from '@material-ui/core/styles';
 import { classnames }                   from 'core/helpers/common';
 
 // Components
-import Grid                             from 'material-ui/Grid';
-import TextField                        from 'material-ui/TextField';
+import Grid                             from '@material-ui/core/Grid';
+import TextField                        from '@material-ui/core/TextField';
 import { injectIntl } from 'react-intl';
-import Button from 'material-ui/Button';
-import Dialog, {
-  DialogContent,
-  DialogActions,
-  DialogTitle
-}                                       from 'material-ui/Dialog';
-import Typography                       from 'material-ui/Typography';
-import { FormControlLabel }             from 'material-ui/Form';
-import Input, { InputAdornment }        from 'material-ui/Input';
-import Radio, { RadioGroup }            from 'material-ui/Radio';
-import { MenuItem  }                    from 'material-ui/Menu';
+import Button from '@material-ui/core/Button';
+import Dialog                           from '@material-ui/core/Dialog'
+import DialogContent                    from '@material-ui/core/DialogContent';
+import DialogActions                    from '@material-ui/core/DialogActions';
+import DialogTitle                      from '@material-ui/core/DialogTitle';
+import Typography                       from '@material-ui/core/Typography';
+import FormControlLabel                 from '@material-ui/core/FormControlLabel';
+import Input                            from '@material-ui/core/Input';
+import InputAdornment                   from '@material-ui/core/InputAdornment';
+import Radio                            from '@material-ui/core/Radio';
+import RadioGroup                       from '@material-ui/core/RadioGroup';
+import MenuItem                         from '@material-ui/core/MenuItem';
 import BulletLabel                      from 'components/BulletLabel';
-import Divider                          from 'material-ui/Divider';
+import Divider                          from '@material-ui/core/Divider';
 
 const styles = theme => ({
   input: {

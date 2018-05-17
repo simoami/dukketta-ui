@@ -3,10 +3,10 @@
  */
 
 import React                    from 'react';
-import FlatButton   from 'material-ui/FlatButton';
-import RaisedButton   from 'material-ui/RaisedButton';
-import FloatingActionButton   from 'material-ui/FloatingActionButton';
-import IconButton   from 'material-ui/IconButton';
+import FlatButton   from '@material-ui/core/FlatButton';
+import RaisedButton   from '@material-ui/core/RaisedButton';
+import FloatingActionButton   from '@material-ui/core/FloatingActionButton';
+import IconButton   from '@material-ui/core/IconButton';
 import PropTypes                from 'prop-types';
 
 /* component styles */

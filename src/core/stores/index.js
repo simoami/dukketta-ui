@@ -35,4 +35,5 @@ export const flowPresetStore = new FlowPresetStore(flowPresetService);
 export const flowPricingStore = new FlowPricingStore(flowPricingService, notificationStore);
 
 window.flowStore = flowStore;
+window.viewStore = viewStore;
 

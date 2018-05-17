@@ -1,11 +1,11 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer } from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
-import { darken }       from 'material-ui/styles/colorManipulator';
+import { withStyles }         from '@material-ui/core/styles';
+import { darken }       from '@material-ui/core/styles/colorManipulator';
 
 // Components
-import Button                 from 'material-ui/Button';
+import Button                 from '@material-ui/core/Button';
 import { NavLink }            from 'react-router-dom';
 
 const angleWidth = 10;

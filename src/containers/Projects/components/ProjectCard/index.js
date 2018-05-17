@@ -1,26 +1,24 @@
 import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 import { Link } from 'react-router-dom';
 import { inject, observer }   from 'mobx-react';
 
 // Components
-import Button                 from 'material-ui/Button';
-import IconButton             from 'material-ui/IconButton';
-import Card, {
-  CardHeader,
-  CardContent
-}                             from 'material-ui/Card';
-import List, {
-  ListItem,
-  ListItemIcon,
-  ListItemSecondaryAction,
-  ListItemText,
-  ListSubheader
-}                             from 'material-ui/List';
-import MoreVertIcon           from '@material-ui/icons/MoreVert';
-import BusinessIcon           from '@material-ui/icons/Business';
-import EntityIcon             from './icon-entity.png';
+import Button                   from '@material-ui/core/Button';
+import IconButton               from '@material-ui/core/IconButton';
+import Card                     from '@material-ui/core/Card';
+import CardHeader               from '@material-ui/core/CardHeader';
+import CardContent              from '@material-ui/core/CardContent';
+import List                     from '@material-ui/core/List';
+import ListItem                 from '@material-ui/core/ListItem';
+import ListItemIcon             from '@material-ui/core/ListItemIcon';
+import ListItemSecondaryAction  from '@material-ui/core/ListItemSecondaryAction';
+import ListItemText             from '@material-ui/core/ListItemText';
+import ListSubheader            from '@material-ui/core/ListSubheader';
+import MoreVertIcon             from '@material-ui/icons/MoreVert';
+import BusinessIcon             from '@material-ui/icons/Business';
+import EntityIcon               from './icon-entity.png';
 
 /* component styles */
 import { styles } from './styles.scss';

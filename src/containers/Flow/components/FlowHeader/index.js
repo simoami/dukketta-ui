@@ -1,10 +1,10 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer } from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 
 // Components
-import Typography             from 'material-ui/Typography';
+import Typography             from '@material-ui/core/Typography';
 import FlowLabel              from 'components/FlowLabel';
 
 const styles = theme => ({

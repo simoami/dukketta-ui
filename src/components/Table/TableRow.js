@@ -1,11 +1,11 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 import { injectIntl }         from 'react-intl';
 import { classnames, copy }   from 'core/helpers/common';
 import { isColPinnedToSide, getColumn } from './utils/ColumnUtils';
 import TableCell from './TableCell';
-import { lighten }            from 'material-ui/styles/colorManipulator';
+import { lighten }            from '@material-ui/core/styles/colorManipulator';
 
 const styles = theme => ({
   bodyRow: {

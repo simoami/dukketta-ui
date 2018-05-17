@@ -1,5 +1,5 @@
-import { createMuiTheme } from 'material-ui/styles'
-import { fade, darken, lighten } from 'material-ui/styles/colorManipulator';
+import { createMuiTheme } from '@material-ui/core/styles'
+import { fade, darken, lighten } from '@material-ui/core/styles/colorManipulator';
 import { gray, natural }           from './colors'
 
 const shadowKeyUmbraOpacity = 0.2 - 0.1;
@@ -295,10 +295,10 @@ theme = {
       },
       underline: {
         '&:before': {
-          backgroundColor: bottomLineColor
+          borderBottomColor: bottomLineColor
         },
         '&:hover:not($disabled):before': {
-          backgroundColor: bottomLineColor
+          borderBottomColor: bottomLineColor
         }
       },
       input: {

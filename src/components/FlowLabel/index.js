@@ -1,9 +1,9 @@
 import React                    from 'react';
 import PropTypes              from 'prop-types';
-import { withStyles }           from 'material-ui/styles';
+import { withStyles }           from '@material-ui/core/styles';
 
 // Components
-import Tooltip from 'material-ui/Tooltip';
+import Tooltip from '@material-ui/core/Tooltip';
 import InflowIcon             from 'components/SvgIcons/Inflow';
 import OutflowIcon            from 'components/SvgIcons/Outflow';
 import { FormattedMessage }   from 'react-intl';

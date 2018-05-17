@@ -1,22 +1,23 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 import { copy, classnames }         from 'core/helpers/common';
 
 // Components
 import { FormattedMessage, injectIntl } from 'react-intl';
-import { CircularProgress }             from 'material-ui/Progress';
-import Fade                             from 'material-ui/transitions/Fade';
-import Divider                          from 'material-ui/Divider';
-import Menu, { MenuItem }               from 'material-ui/Menu';
-import Grid                             from 'material-ui/Grid';
-import Button                           from 'material-ui/Button';
+import CircularProgress                 from '@material-ui/core/CircularProgress';
+import Fade                             from '@material-ui/core/Fade';
+import Divider                          from '@material-ui/core/Divider';
+import Menu                             from '@material-ui/core/Menu';
+import MenuItem                         from '@material-ui/core/MenuItem';
+import Grid                             from '@material-ui/core/Grid';
+import Button                           from '@material-ui/core/Button';
 import MoreVertIcon                     from '@material-ui/icons/MoreVert';
-import Tooltip                          from 'material-ui/Tooltip';
-import Typography                       from 'material-ui/Typography';
-import TextField                        from 'material-ui/TextField';
-import { InputAdornment }               from 'material-ui/Input';
+import Tooltip                          from '@material-ui/core/Tooltip';
+import Typography                       from '@material-ui/core/Typography';
+import TextField                        from '@material-ui/core/TextField';
+import InputAdornment                   from '@material-ui/core/InputAdornment';
 import InfoOutlineIcon                  from '@material-ui/icons/InfoOutline';
 import CheckCircleIcon                  from '@material-ui/icons/CheckCircle';
 import WarningIcon                      from '@material-ui/icons/Warning';

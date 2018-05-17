@@ -1,24 +1,24 @@
 import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 import { NavLink, withRouter } from 'react-router-dom';
 
 // Components
-import Fade                   from 'material-ui/transitions/Fade';
-import Divider                from 'material-ui/Divider';
-import Menu, { MenuItem }     from 'material-ui/Menu';
+import Fade                   from '@material-ui/core/Fade';
+import Divider                from '@material-ui/core/Divider';
+import Menu                   from '@material-ui/core/Menu';
+import MenuItem               from '@material-ui/core/MenuItem';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
 import FieldDialog            from 'components/FieldDialog';
-import Button                 from 'material-ui/Button';
-import IconButton             from 'material-ui/IconButton';
-import List, {
-  ListItem,
-  ListItemIcon,
-  ListItemSecondaryAction,
-  ListItemText,
-  ListSubheader
-}                             from 'material-ui/List';
+import Button                 from '@material-ui/core/Button';
+import IconButton             from '@material-ui/core/IconButton';
+import List                     from '@material-ui/core/List';
+import ListItem                 from '@material-ui/core/ListItem';
+import ListItemIcon             from '@material-ui/core/ListItemIcon';
+import ListItemSecondaryAction  from '@material-ui/core/ListItemSecondaryAction';
+import ListItemText             from '@material-ui/core/ListItemText';
+import ListSubheader            from '@material-ui/core/ListSubheader';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import AddIcon from '@material-ui/icons/Add';
 import FlareIcon from '@material-ui/icons/Flare';
@@ -28,7 +28,7 @@ import ReportIcon from '@material-ui/icons/Equalizer';
 import ContentCopyIcon from '@material-ui/icons/ContentCopy';
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
 import ExpandMore             from '@material-ui/icons/ExpandMore';
-import Collapse               from 'material-ui/transitions/Collapse';
+import Collapse               from '@material-ui/core/Collapse';
 import InflowIcon             from 'components/SvgIcons/Inflow';
 import OutflowIcon            from 'components/SvgIcons/Outflow';
 

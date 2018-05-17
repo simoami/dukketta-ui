@@ -2,13 +2,13 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 
 // Components
 import { FormattedMessage, FormattedNumber, injectIntl } from 'react-intl';
-import Button                              from 'material-ui/Button';
-import Grid                                from 'material-ui/Grid';
-import Typography                          from 'material-ui/Typography';
+import Button                              from '@material-ui/core/Button';
+import Grid                                from '@material-ui/core/Grid';
+import Typography                          from '@material-ui/core/Typography';
 
 const styles = theme => ({
   root: theme.mixins.gutters({

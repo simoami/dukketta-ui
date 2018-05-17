@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
-import Snackbar from 'material-ui/Snackbar';
-import { withStyles } from 'material-ui/styles';
+import Snackbar from '@material-ui/core/Snackbar';
+import { withStyles } from '@material-ui/core/styles';
 
 const styles = theme => ({
   snackbar: {

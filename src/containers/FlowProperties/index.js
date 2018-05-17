@@ -1,19 +1,20 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 
 // Components
-import Grid                                from 'material-ui/Grid';
-import { InputAdornment }                  from 'material-ui/Input';
-import { FormLabel, FormControl }          from 'material-ui/Form';
-import TextField                           from 'material-ui/TextField';
-import Button                              from 'material-ui/Button';
-import Typography                          from 'material-ui/Typography';
-import { CircularProgress }                from 'material-ui/Progress';
+import Grid                                from '@material-ui/core/Grid';
+import InputAdornment                      from '@material-ui/core/InputAdornment';
+import FormControl                         from '@material-ui/core/FormControl';
+import FormLabel                           from '@material-ui/core/FormLabel';
+import TextField                           from '@material-ui/core/TextField';
+import Button                              from '@material-ui/core/Button';
+import Typography                          from '@material-ui/core/Typography';
+import CircularProgress                    from '@material-ui/core/CircularProgress';
 import { FormattedMessage, injectIntl }    from 'react-intl';
 import FlowLabel                           from 'components/FlowLabel';
-import { MenuItem  }                       from 'material-ui/Menu';
+import MenuItem                            from '@material-ui/core/MenuItem';
 
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];

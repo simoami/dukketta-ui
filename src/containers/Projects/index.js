@@ -1,16 +1,17 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from 'material-ui/styles';
+import { withStyles }         from '@material-ui/core/styles';
 
 // Components
-import Fade                   from 'material-ui/transitions/Fade';
-import Button                 from 'material-ui/Button';
-import Toolbar                from 'material-ui/Toolbar';
-import Typography             from 'material-ui/Typography';
-import { CircularProgress }   from 'material-ui/Progress';
-import Divider                from 'material-ui/Divider';
-import Menu, { MenuItem }     from 'material-ui/Menu';
+import Fade                   from '@material-ui/core/Fade';
+import Button                 from '@material-ui/core/Button';
+import Toolbar                from '@material-ui/core/Toolbar';
+import Typography             from '@material-ui/core/Typography';
+import CircularProgress       from '@material-ui/core/CircularProgress';
+import Divider                from '@material-ui/core/Divider';
+import Menu                   from '@material-ui/core/Menu';
+import MenuItem               from '@material-ui/core/MenuItem';
 import EntityModal            from 'containers/EntityModal';
 import ReportIcon             from '@material-ui/icons/Equalizer';
 import EditIcon               from '@material-ui/icons/Edit';
