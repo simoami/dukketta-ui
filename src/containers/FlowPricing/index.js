@@ -474,7 +474,7 @@ class FlowPricing extends React.Component {
         <Menu
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          transition={Fade}
+          TransitionComponent={Fade}
           anchorEl={this.props.viewStore.flowPricingContextMenuEl}
           open={this.props.viewStore.isFlowPricingContextMenuShown}
           onClose={this.props.viewStore.toggleFlowPricingContextMenu}
@@ -487,7 +487,7 @@ class FlowPricing extends React.Component {
         <Menu
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          transition={Fade}
+          TransitionComponent={Fade}
           anchorEl={this.props.viewStore.flowPricingYearsMenuEl}
           open={this.props.viewStore.isFlowPricingYearsMenuShown}
           onClose={this.props.viewStore.toggleFlowPricingYearsMenu}

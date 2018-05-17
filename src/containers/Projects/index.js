@@ -118,7 +118,7 @@ class Projects extends React.Component {
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          transition={Fade}
+          TransitionComponent={Fade}
           anchorEl={this.props.viewStore.projectContextMenuEl}
           open={this.props.viewStore.isProjectContextMenuShown}
           onClose={() => this.props.viewStore.toggleProjectContextMenu()}
@@ -133,7 +133,7 @@ class Projects extends React.Component {
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          transition={Fade}
+          TransitionComponent={Fade}
           anchorEl={this.props.viewStore.entityContextMenuEl}
           open={this.props.viewStore.isEntityContextMenuShown}
           onClose={() => this.props.viewStore.toggleEntityContextMenu()}

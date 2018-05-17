@@ -92,7 +92,7 @@ class Notifications extends React.Component {
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         onClose={ this.onClose }
         onExited={ this.onExited }
-        SnackbarContentProps={{ className: classes[type] }}
+        ContentProps={{ className: classes[type] }}
         className={ classes.snackbar }
         {...otherProps}
       />

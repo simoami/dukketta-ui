@@ -291,7 +291,7 @@ class Assemblies extends Component {
         <Menu
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          transition={Fade}
+          TransitionComponent={Fade}
           anchorEl={viewStore.assemblyContextMenuEl}
           open={viewStore.isAssemblyContextMenuShown}
           onClose={viewStore.toggleAssemblyContextMenu}
@@ -307,7 +307,7 @@ class Assemblies extends Component {
         <Menu
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          transition={Fade}
+          TransitionComponent={Fade}
           anchorEl={viewStore.flowContextMenuEl}
           open={viewStore.isFlowContextMenuShown}
           onClose={viewStore.toggleFlowContextMenu}
