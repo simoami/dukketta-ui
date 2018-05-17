@@ -17,8 +17,8 @@
   "common.instructions.provideDescription": "Provide a description",
 
   "flows.common.type.label": "Type",
-  "flows.common.type.inflow": "Inflow",
-  "flows.common.type.outflow": "Outflow",
+  "flows.common.type.inflow": "Income",
+  "flows.common.type.outflow": "Expense",
   "flows.common.balanceSheet.label": "Balance Sheet",
   "flows.common.balanceSheet.altLabel": "BS",
   "flows.common.balanceSheet.assets": "Assets",
