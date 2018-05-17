@@ -348,7 +348,7 @@ theme = {
       }
     },
     MuiRadio: {
-      default: {
+      root: {
         width: 36
       }
     },
@@ -356,7 +356,7 @@ theme = {
       label: {
         fontSize: 'inherit'
       },
-      labelActive: {
+      active: {
         fontWeight: 'inherit'
       }
     },
