@@ -12,11 +12,11 @@ import CellAction from './CellAction';
 
 const styles = theme => ({
   bodyCell: {
+    display: 'inline-block',
     userSelect: 'none',
     outline: 'none',
     boxSizing: 'border-box',
     cursor: 'default',
-    overflow: 'hidden',
     // position: 'absolute',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',

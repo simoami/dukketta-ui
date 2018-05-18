@@ -10,8 +10,8 @@ const styles = theme => ({
     boxSizing: 'border-box',
     width: '100%',
     height: '100%',
-    display: 'flex'
-    // position: 'absolute'
+    display: 'flex',
+    overflow: 'auto'
   },
   pinnedLeftColsViewport: {
     overflow: 'hidden'
@@ -31,12 +31,9 @@ const styles = theme => ({
   },
   bodyViewportWrapper: {
     flex: 1,
-    height: '100%',
-    overflow: 'hidden'
+    overflow: 'auto'
   },
   bodyViewport: {
-    overflow: 'auto',
-    height: '100%'
   },
   bodyContainer: {
     position: 'relative'
@@ -58,6 +55,7 @@ class RowContainer extends React.PureComponent {
   static propTypes = {
     rowRenderer: PropTypes.oneOfType([PropTypes.func, PropTypes.element]),
     rowHeight: PropTypes.number.isRequired,
+    minHeight: PropTypes.number,
     rows: PropTypes.arrayOf(PropTypes.object).isRequired,
     columns: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired,
     defaultColWidth: PropTypes.number,
@@ -186,6 +184,14 @@ class RowContainer extends React.PureComponent {
       }));
   }
 
+  getStyle = () => {
+    return {
+      overflow: 'auto',
+      outline: 0,
+      position: 'relative',
+      height: this.props.height
+    };
+  };
 
   render() {
 
@@ -199,13 +205,14 @@ class RowContainer extends React.PureComponent {
     const pinnedRightRows = this.getRows('right');
 
     return (
-      <div className={classes.tableBody}
-
-           tabIndex={this.props.tabIndex}
-           onKeyDown={this.props.onContainerKeydown}
-           onKeyUp={this.props.onContainerKeyup}
-           onClick={this.props.onContainerClick}
-           onDoubleClick={this.props.onContainerDoubleClick}
+      <div
+        className={classes.tableBody}
+        style={this.getStyle()}
+        tabIndex={this.props.tabIndex}
+        onKeyDown={this.props.onContainerKeydown}
+        onKeyUp={this.props.onContainerKeyup}
+        onClick={this.props.onContainerClick}
+        onDoubleClick={this.props.onContainerDoubleClick}
       >
 
         {pinnedLeftWidth > 0 &&
@@ -218,8 +225,8 @@ class RowContainer extends React.PureComponent {
         </div>
         }
 
-        <div className={classes.bodyViewportWrapper}>
-          <div className={classes.bodyViewport} onScroll={this.onScroll}>
+        <div className={classes.bodyViewportWrapper} onScroll={this.onScroll}>
+          <div className={classes.bodyViewport}>
             <div className={classes.bodyContainer}>
 
               {centerRows}

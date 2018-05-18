@@ -9,10 +9,10 @@ import { lighten }            from '@material-ui/core/styles/colorManipulator';
 
 const styles = theme => ({
   bodyRow: {
+    display: 'inline-flex',
     boxSizing: 'border-box',
     transition: 'background-color 0.1s',
-    whiteSpace: 'nowrap',
-    display: 'inline-flex'
+    whiteSpace: 'nowrap'
   },
   focusRow: {
     backgroundColor: lighten(theme.standards.colors.gray[200], 0.4)
@@ -144,7 +144,6 @@ class TableRow extends React.PureComponent {
 
     let style = {
       height: this.props.height,
-      overflow: 'hidden',
       contain: 'layout'
     };
 

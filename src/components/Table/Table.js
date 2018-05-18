@@ -82,7 +82,7 @@ class Table extends React.Component {
     rowHeight: PropTypes.number,
     enableCellSelect: PropTypes.bool,
     enableRowSelect: PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
-    minHeight: PropTypes.number.isRequired,
+    height: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
     onRowUpdated: PropTypes.func,
     rowGetter: PropTypes.oneOfType([
       PropTypes.func.isRequired,
@@ -136,7 +136,7 @@ class Table extends React.Component {
     tabIndex: -1,
     rowHeight: 35,
     enableRowSelect: false,
-    minHeight: 350,
+    height: 'auto',
     rowKey: 'id',
     cellNavigationMode: 'none',
     enableCellAutoFocus: true,
@@ -584,6 +584,7 @@ class Table extends React.Component {
         <RowContainer
           rowRenderer={this.props.rowRenderer}
           rowHeight={this.props.rowHeight}
+          height={this.props.height === 'auto' ? this.props.height : (this.props.height - this.props.headerHeight) }
           rows={rows}
           columns={columns}
           defaultColWidth={this.defaultColWidth}
