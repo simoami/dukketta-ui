@@ -38,7 +38,7 @@ const natural = {
   darkGreen: '#388E3C',//417505',
   cyan: '#00bcd4',
   gray: '#78909c',
-  black: '#2E2E2E'
+  black: '#333333'
 };
 
 

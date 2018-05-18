@@ -7,6 +7,10 @@ const shadowKeyPenumbraOpacity = 0.14 - 0.1;
 const shadowAmbientShadowOpacity = 0.12 - 0.1;
 const tonalOffset = 0.1;
 const contrastThreshold = 2.5;
+const fontWeightLight = 300;
+const fontWeightRegular = 400;
+// const fontWeightMedium = 500;
+
 let theme = createMuiTheme({
   palette: {
     primary: {
@@ -37,6 +41,7 @@ let theme = createMuiTheme({
     },
     divider: fade(gray[800], 0.1),
     action: {
+      selected: natural.blue,
       hover: fade(natural.gray, 0.08)
     },
     text: {
@@ -47,9 +52,33 @@ let theme = createMuiTheme({
     contrastThreshold
   },
   typography: {
+    fontSize: 13,
+    display4: {},
+    display3: {},
+    display2: {},
+    display1: {
+      fontWeight: fontWeightRegular,
+      fontSize: '1rem',
+      color: 'inherit',
+      lineHeight: 2
+    },
+    headline: {},
+    title: {
+      fontWeight: fontWeightLight,
+      fontSize: '1.2rem'
+    },
     subheading: {
+      fontWeight: fontWeightRegular,
       fontSize: 'inherit'
-    }
+    },
+    body2: {
+      fontWeight: fontWeightRegular
+    },
+    body1: {
+      fontWeight: fontWeightLight
+    },
+    caption: {},
+    button: {}
   },
   spacing: {
     unit: 8
@@ -119,12 +148,12 @@ theme = {
         marginRight: '0.8rem'
       },
       title: {
-        fontWeight: 300,
+        fontWeight: theme.typography.fontWeightLight,
         fontSize: '1.2rem',
         lineHeight: '1.4em'
       },
       subheader: {
-        fontWeight: 400,
+        fontWeight: theme.typography.fontWeightRegular,
         fontSize: '0.7rem',
         lineHeight: '1.4em',
         color: '#6C747D'
@@ -156,20 +185,6 @@ theme = {
     },
     MuiDialogActions: {
       root: {}
-    },
-    MuiTypography: {
-      display1: {},
-      display2: {},
-      display3: {},
-      display4: {},
-      title: {
-        fontWeight: 300,
-        fontSize: '1.2rem'
-      },
-      subheading: {
-        fontWeight: 300,
-        fontSize: '1rem'
-      }
     },
     MuiButtonBase: {
       root: {
@@ -250,7 +265,7 @@ theme = {
         fontSize: '0.75rem'
       },
       textDense: {
-        fontWeight: 400
+        fontWeight: theme.typography.fontWeightRegular
       }
     },
     MuiListSubheader: {
@@ -260,7 +275,7 @@ theme = {
         // paddingRight: 0,
         paddingLeft: theme.spacing.unit * 2,
         paddingRight: theme.spacing.unit * 2,
-        fontWeight: 500,
+        fontWeight: theme.typography.fontWeightMedium,
         fontSize: '0.75rem',
         [theme.breakpoints.up('sm')]: {
           // paddingLeft: 0,
@@ -297,8 +312,8 @@ theme = {
         '&:before': {
           borderBottomColor: bottomLineColor
         },
-        '&:hover:not($disabled):before': {
-          borderBottomColor: bottomLineColor
+        '&:hover:not($disabled):not($focused):not($error):before': {
+          borderBottom: `1px solid ${theme.palette.text.primary}`
         }
       },
       input: {
@@ -313,7 +328,8 @@ theme = {
         fontSize: 'inherit'
       },
       shrink: {
-        transform: 'translate(0, 1.5px) scale(0.85)'
+        transform: 'translate(0, 1.5px) scale(0.85)',
+        fontWeight: theme.typography.fontWeightRegular
       }
     },
     MuiSelect: {
@@ -354,18 +370,32 @@ theme = {
     },
     MuiStepLabel: {
       label: {
-        fontSize: 'inherit'
-      },
-      active: {
-        fontWeight: 'inherit'
+        fontSize: 'inherit',
+        '&$active': {
+          fontWeight: theme.typography.fontWeightRegular
+        },
+        '&$completed': {
+          fontWeight: theme.typography.fontWeightRegular
+        }
       }
     },
     MuiTooltip: {
+      tooltip: {
+        backgroundColor: gray[800],
+        fontWeight: theme.typography.fontWeightRegular,
+        fontSize: theme.typography.pxToRem(11),
+        padding: `${theme.spacing.unit}px ${theme.spacing.unit * 1.5}px`
+      },
       popper: {
         pointerEvents: 'none',
         '&$open': {
           pointerEvents: 'none'
         }
+      }
+    },
+    MuiMenuItem: {
+      selected: {
+        color: theme.palette.common.white
       }
     }
   }

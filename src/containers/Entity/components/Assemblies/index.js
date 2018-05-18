@@ -77,7 +77,8 @@ const styles1 = theme => ({
     paddingRight: 24
   },
   secondary: {
-    fontSize: '0.7rem',
+    fontSize: theme.typography.pxToRem(12),
+    fontWeight: theme.typography.fontWeightRegular,
     paddingLeft: 0,
     paddingRight: 24,
     maxHeight: '3em',

@@ -9,6 +9,7 @@ const styles = theme => ({
     boxSizing: 'border-box',
     backgroundColor: theme.standards.colors.gray[200],
     fontSize: '75%',
+    fontWeight: theme.typography.fontWeightRegular,
     color: theme.palette.text.secondary,
     display: 'flex',
     alignItems: 'stretch'

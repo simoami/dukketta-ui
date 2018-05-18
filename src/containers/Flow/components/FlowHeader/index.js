@@ -15,8 +15,18 @@ const styles = theme => ({
   left: {
     flex: 1
   },
+  icon: {
+    marginRight: theme.spacing.unit,
+    borderRadius: theme.spacing.unit * 2,
+    width: 40,
+    height: 28,
+    textAlign: 'center',
+    border: `1px solid ${theme.standards.colors.gray[300]}`,
+    background: theme.palette.common.white
+  },
   title: {
-    display: 'flex'
+    display: 'flex',
+    alignItems: 'center'
   }
 });
 
@@ -37,8 +47,8 @@ class FlowHeader extends React.Component {
       <div className={classes.root}>
         <div className={classes.left}>
           {flow &&
-            <Typography variant="subheading" className={classes.title}>
-              <FlowLabel type={flow.type}>{flow.name}</FlowLabel>
+            <Typography variant="title" className={classes.title}>
+              <FlowLabel noLabel type={flow.type} className={classes.icon} />{flow.name}
             </Typography>
           }
           </div>

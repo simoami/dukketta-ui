@@ -130,6 +130,13 @@ class FlowProperties extends React.Component {
       <div className={classes.root}>
         <Grid container spacing={24}>
 
+          <Grid item xs={12}>
+            <FormControl>
+              <FormLabel><FormattedMessage id="flows.common.type.label" /></FormLabel>
+              <FlowLabel type={item.type}><FormattedMessage id={`flows.common.type.${item.type}`} /></FlowLabel>
+            </FormControl>
+          </Grid>
+
           <Grid item xs={12} md={6}>
             <TextField
               fullWidth
@@ -154,13 +161,6 @@ class FlowProperties extends React.Component {
               value={ item.description || '' }
               onChange={this.onChange('description')}
             />
-          </Grid>
-
-          <Grid item xs={12} md={6}>
-            <FormControl>
-              <FormLabel><FormattedMessage id="flows.common.type.label" /></FormLabel>
-              <FlowLabel type={item.type}><FormattedMessage id={`flows.common.type.${item.type}`} /></FlowLabel>
-            </FormControl>
           </Grid>
 
           <Grid item xs={12} md={6}>

@@ -1,6 +1,7 @@
-import React                    from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles }           from '@material-ui/core/styles';
+import React          from 'react';
+import PropTypes      from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+import { classnames } from 'core/helpers/common';
 
 // Components
 import Tooltip from '@material-ui/core/Tooltip';
@@ -14,35 +15,37 @@ const styles = theme => ({
     alignItems: 'center'
   },
   inflow: {
-    color: theme.standards.colors.natural.darkGreen,
-    marginRight: theme.spacing.unit / 2
+    color: theme.standards.colors.natural.darkGreen
   },
   outflow: {
-    color: theme.standards.colors.natural.lightRed,
+    color: theme.standards.colors.natural.lightRed
+  },
+  withLabel: {
     marginRight: theme.spacing.unit / 2
   }
 });
 
-function FlowLabel({classes, type, children, ...props}) {
+function FlowLabel({classes, type, noLabel, children, ...props}) {
 
   const typeLabel = (<FormattedMessage id={`flows.common.type.${type}`} />);
   const label = children ? children : typeLabel;
   return (
     <span className={classes.root} {...props}>
       <Tooltip id="flow-icon" title={typeLabel} placement="top">
-        <span>
-        { type === 'inflow' && (<InflowIcon className={classes.inflow}/>) }
-        { type === 'outflow' && (<OutflowIcon className={classes.outflow}/>) }
-        </span>
+        <React.Fragment>
+        { type === 'inflow' && (<InflowIcon className={classnames({ [classes.inflow]: true, [classes.withLabel]: !noLabel})}/>) }
+        { type === 'outflow' && (<OutflowIcon className={classnames({ [classes.outflow]: true, [classes.withLabel]: !noLabel})}/>) }
+        </React.Fragment>
       </Tooltip>
-      { label }
+      { !noLabel ? label : null }
     </span>
   );
 }
 
 FlowLabel.propTypes = {
   type: PropTypes.string,
-  children: PropTypes.node
+  children: PropTypes.node,
+  noLabel: PropTypes.bool
 };
 
 FlowLabel.defaultProps = {
