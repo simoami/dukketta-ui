@@ -22,7 +22,8 @@ const styles = theme => ({
     height: 28,
     textAlign: 'center',
     border: `1px solid ${theme.standards.colors.gray[300]}`,
-    background: theme.palette.common.white
+    background: theme.palette.common.white,
+    justifyContent: 'center'
   },
   title: {
     display: 'flex',

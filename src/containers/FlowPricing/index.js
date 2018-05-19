@@ -116,9 +116,10 @@ const mapStateToProps = stores => ({
   years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
   properties: stores.flowStore.viewModel,
+  updatingProperties: stores.flowStore.updating,
+  updatingPricing: stores.flowPricingStore.updating,
   flowStore: stores.flowStore,
   flowPricingStore: stores.flowPricingStore,
-  updating: stores.flowPricingStore.updating,
   error: stores.flowPricingStore.error
 });
 
@@ -211,7 +212,7 @@ class FlowPricing extends React.Component {
     } else if (unitPrice === 0) {
       showWarning = true; // !isValid && unitPrice > 0 && total > 0;
       message = 'Set the unit price to validate totals';
-    } else if (total !== unitPrice) {
+    } else if (total - unitPrice > 0.000001) {
       showWarning = true; // !isValid && unitPrice > 0 && total > 0;
       message = `Total should sum up to the unit price value of ${unitPrice}`;
     } else {
@@ -420,12 +421,14 @@ class FlowPricing extends React.Component {
   render() {
 
     const { unitPriceError } = this.state;
-    const { classes, pricing, properties, updating } = this.props;
+    const { classes, pricing, properties, updatingProperties, updatingPricing } = this.props;
     const rowCount = this.getRowCount();
     if (rowCount) {
       this.generateRows();
     }
     const isDirty = pricing.isDirty || properties.isDirty;
+    const updating = updatingProperties || updatingPricing;
+
     return (
       <div className={classes.root}>
         <Grid container spacing={24}>
@@ -482,7 +485,7 @@ class FlowPricing extends React.Component {
               <FormattedMessage id="common.actions.reset" />
             </Button>
             <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
-              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress size={24} className={classes.buttonProgress} />}
+              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress variant="raised" size={24} className={classes.buttonProgress} />}
             </Button>
             {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>*/}
             {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}

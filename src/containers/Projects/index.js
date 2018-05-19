@@ -95,7 +95,6 @@ class Projects extends React.Component {
     } else {
       this.props.entityStore.create(entity);
     }
-    //this.props.viewStore.toggleCreateEntityDialog();
   };
 
   render() {

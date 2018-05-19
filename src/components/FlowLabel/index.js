@@ -11,9 +11,8 @@ import { FormattedMessage }   from 'react-intl';
 /* component styles */
 const styles = theme => ({
   root: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center'
+    display: 'flex',
+    alignItems: 'center'
   },
   icon: {
   },
