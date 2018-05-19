@@ -3,7 +3,11 @@ import { createViewModel } from 'mobx-utils';
 
 export default class FlowPricingStore {
 
-  @observable pricing = {};
+  @observable pricing = {
+    cash: [0,0,0,0,0,0,0,0,0,0,0,0],
+    recognition: [0,0,0,0,0,0,0,0,0,0,0,0],
+    invoice: []
+  };
   @observable key = null;
   @observable loading = false;
   @observable updating = false;

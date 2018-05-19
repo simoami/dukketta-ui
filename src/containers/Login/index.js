@@ -170,7 +170,7 @@ class LoginPage extends Component {
               className="action-button mt20"
               fullWidth
             >
-              {!authStore.loggingIn ? 'Log in' : <CircularProgress size={24} className={classes.buttonProgress} />}
+              {!authStore.loggingIn ? 'Log in' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
             </Button>
           </div>
         </form>

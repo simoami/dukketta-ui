@@ -95,6 +95,7 @@ class Projects extends React.Component {
     } else {
       this.props.entityStore.create(entity);
     }
+    //this.props.viewStore.toggleCreateEntityDialog();
   };
 
   render() {
@@ -166,7 +167,7 @@ class Projects extends React.Component {
         />
 
         <ConfirmationDialog
-          title={`Remove '${this.props.entityStore.selectedName}'?`}
+          title={`Remove '${this.props.viewStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           open={this.props.viewStore.isDeleteEntityPromptShown}
           onClose={() => this.props.viewStore.toggleDeleteEntityPrompt()}

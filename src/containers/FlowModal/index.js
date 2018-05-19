@@ -275,7 +275,7 @@ class FlowModal extends React.Component {
           }
           {activeStep === steps.length - 1 &&
           <Button color="primary" variant="raised" onClick={this.onConfirm}>
-            {!creating ? <FormattedMessage id="common.actions.create" /> : <CircularProgress size={24} className={classes.buttonProgress}/>}
+            {!creating ? <FormattedMessage id="common.actions.create" /> : <CircularProgress variant="raised" size={24} className={classes.buttonProgress}/>}
           </Button>
           }
         </DialogActions>

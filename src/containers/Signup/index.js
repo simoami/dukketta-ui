@@ -196,7 +196,7 @@ class SignupPage extends Component {
               className="action-button mt20"
               fullWidth
             >
-              {!registering ? 'Sign Up' : <CircularProgress size={24} className={classes.buttonProgress} />}
+              {!registering ? 'Sign Up' : <CircularProgress variant="raised" size={24} className={classes.buttonProgress} />}
             </Button>
           </div>
         </form>

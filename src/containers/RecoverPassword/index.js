@@ -119,7 +119,7 @@ class RecoverPassword extends Component {
               className="action-button mt20"
               fullWidth
             >
-              {!loading ? 'Recover Password' : <CircularProgress size={24} className={classes.buttonProgress} />}
+              {!loading ? 'Recover Password' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
             </Button>
           </div>
         </form>

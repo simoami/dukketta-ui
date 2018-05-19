@@ -3,6 +3,7 @@ import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import { copy }               from 'core/helpers/common';
+import { FormattedMessage }   from 'react-intl';
 
 // Components
 import Dialog                 from '@material-ui/core/Dialog'
@@ -56,25 +57,46 @@ class EntityModal extends React.Component {
 
   state = {
     entity: {},
+    creating: false,
+    updating: false,
     open: false
   };
+
+  componentDidUpdate() {
+
+    if (this.props.open && !this.state.open) {
+      this.onClose();
+    }
+  }
 
   static getDerivedStateFromProps(nextProps, prevState) {
 
     const open = !!(prevState && prevState.open);
     if (nextProps.open && !open) {
+      // just opening dialog, so copy attributes from passed external prop
       const entity = Object.assign({type: 'product'},
         copy(nextProps.entity, ['id', 'name', 'description', 'type', 'projectId', 'userId'])
       );
-
       return {
         entity,
         open: nextProps.open
       };
     }
-    if (nextProps.open != open) {
+
+    if ((prevState.creating && !nextProps.creating) || (prevState.updating && !nextProps.updating)) {
+      // transfer a change in creating or updating over to open
       return {
-        open: nextProps.open
+        open: false,
+        creating: nextProps.creating,
+        updating: nextProps.updating
+      };
+    }
+    if (nextProps.open != open || nextProps.creating != prevState.creating || nextProps.updating != prevState.updating) {
+      // case when open is set to false
+      return {
+        open: nextProps.open,
+        creating: nextProps.creating,
+        updating: nextProps.updating
       };
     }
     return null;
@@ -89,7 +111,7 @@ class EntityModal extends React.Component {
 
   onConfirm = () => {
     this.props.onConfirm(this.state.entity);
-    this.onClose();
+    this.state = { entity: {}, open: false };
   };
 
   onClose = () => {
@@ -197,11 +219,13 @@ class EntityModal extends React.Component {
           </Grid>
         </DialogContent>
         <DialogActions>
-          <Button color="primary" onClick={this.onClose}>Cancel</Button>
-          <Button variant="raised" color="primary" onClick={this.onConfirm}>
+          <Button color="primary" onClick={this.onClose}>
+            <FormattedMessage id="common.actions.cancel" />
+          </Button>
+          <Button variant="raised" color="primary" onClick={this.onConfirm} disabled={creating || updating}>
             { creating || updating ?
-              <CircularProgress size={24} className={classes.buttonProgress} /> :
-              id ? 'Update' : 'Create'
+              <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> :
+              id ? <FormattedMessage id="common.actions.save" /> : <FormattedMessage id="common.actions.create" />
             }
           </Button>
         </DialogActions>
