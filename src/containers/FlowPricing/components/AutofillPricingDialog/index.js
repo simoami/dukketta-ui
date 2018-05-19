@@ -1,13 +1,14 @@
 import React                            from 'react';
 import PropTypes                        from 'prop-types';
-import { withStyles }                   from '@material-ui/core/styles';
 import { classnames }                   from 'core/helpers/common';
+import { inject }                       from 'mobx-react';
+import { injectIntl }                   from 'react-intl';
+import { withStyles }                   from '@material-ui/core/styles';
 
 // Components
 import Grid                             from '@material-ui/core/Grid';
 import TextField                        from '@material-ui/core/TextField';
-import { injectIntl } from 'react-intl';
-import Button from '@material-ui/core/Button';
+import Button                           from '@material-ui/core/Button';
 import Dialog                           from '@material-ui/core/Dialog'
 import DialogContent                    from '@material-ui/core/DialogContent';
 import DialogActions                    from '@material-ui/core/DialogActions';
@@ -19,8 +20,9 @@ import InputAdornment                   from '@material-ui/core/InputAdornment';
 import Radio                            from '@material-ui/core/Radio';
 import RadioGroup                       from '@material-ui/core/RadioGroup';
 import MenuItem                         from '@material-ui/core/MenuItem';
-import BulletLabel                      from 'components/BulletLabel';
 import Divider                          from '@material-ui/core/Divider';
+import Table, { TableColumn }           from 'components/Table';
+import BulletLabel                      from 'components/BulletLabel';
 
 const styles = theme => ({
   input: {
@@ -47,24 +49,48 @@ const styles = theme => ({
   }
 });
 
+
+@inject('flowPricingStore')
 class AutofillPricingDialog extends React.PureComponent {
 
-  state = {
+  initialState = {
     startMonth: 1,
     startYear: 1,
     paymentFrequency: 1,
     paymentRepeatType: 'payments',
     totalPayments: 1,
     totalYears: 1,
-    totalAmount: 0
+    totalAmount: 0,
+    open: false
   };
+
+  state = this.initialState;
+
+  previewRows = [];
+
+  static getDerivedStateFromProps(nextProps, prevState) {
+
+    const open = !!(prevState && prevState.open);
+    if (nextProps.open && !open) {
+      return {
+        totalAmount: nextProps.totalAmount,
+        open: nextProps.open
+      };
+    }
+    if (nextProps.open != open) {
+      return {
+        open: nextProps.open
+      };
+    }
+    return null;
+  }
 
   onClose = () => {
     this.props.onClose();
   };
 
   onConfirm = () => {
-    this.props.onConfirm();
+    this.props.onConfirm(this.getSchedule());
     this.onClose();
   };
 
@@ -74,56 +100,62 @@ class AutofillPricingDialog extends React.PureComponent {
     if (name === 'totalAmount') {
       value = parseFloat(value) || value || '';
     }
-
     this.setState({
       [name]: value
     });
     if (this.isValid()) {
       this.generatePreview();
     }
-    // if (name === 'unitPrice') {
-    //   value = parseFloat(value) || value || '';
-    //   this.props.properties[name] = value;
-    // }
-    //this.isValid(name, value)
   };
 
   isValid = () => {
     return true;
   };
 
-  generatePreview = () => {
+  getSchedule = () => {
 
-    const { startMonth, startYear, paymentFrequency, paymentRepeatType, totalPayments, totalYears, totalAmount } = this.state;
-
+    const {startMonth, startYear, paymentFrequency, paymentRepeatType, totalPayments, totalYears, totalAmount} = this.state;
     const start = startMonth - 1 + (startYear - 1) * 12;
     const paymentLength = (paymentRepeatType === 'payments' ? paymentFrequency * totalPayments : totalYears * 12);
-    const totalLength = start + paymentLength;
-    const schedule = this.getZeroArray(totalLength);
-
-    const amount = Math.floor(totalAmount / (paymentLength / paymentFrequency) * 100) / 100;
-    let cummulatedAmount = 0;
-    for (let i = start; i < totalLength; i += paymentFrequency) {
-      cummulatedAmount += amount;
-      schedule[i] = amount;
-    }
-    // adjust the last payment
-    if (cummulatedAmount !== totalAmount && schedule.length > 1) {
-      const last = schedule.length - 1;
-      schedule[last] = Math.floor((schedule[last] + totalAmount - cummulatedAmount) * 100) / 100;
-    }
-
-    return schedule;
+    return this.props.flowPricingStore.generateSchedule(start, paymentLength, paymentFrequency, totalAmount);
   };
 
-  getZeroArray(size) {
-    return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
-  }
+  generatePreview = () => {
+
+    this.previewRows = this.getSchedule()
+      .map((v, index) => {
+        return {
+          period: index,
+          amount: v
+        }
+      })
+      .filter(d => d.amount > 0);
+    return this.previewRows;
+  };
+
+  rowGetter = (i) => {
+
+    return this.previewRows[i];
+  };
+
+  periodRenderer = (params) => {
+    const month = (params.value % 12 + 1);
+    const year = Math.ceil((params.value + 1) / 12);
+
+    return <Typography variant="caption">{`Y${year} M${month}`}</Typography>;
+  };
+
+  amountRenderer = (params) => {
+
+    return this.props.intl.formatNumber(params.value, { format: 'currency'});
+  };
 
   render() {
 
     const {classes, open} = this.props;
     const { startMonth, startYear, paymentFrequency, paymentRepeatType, totalPayments, totalYears, totalAmount } = this.state;
+    this.generatePreview();
+    const rowCount = this.previewRows.length;
 
     return (
       <Dialog
@@ -142,10 +174,10 @@ class AutofillPricingDialog extends React.PureComponent {
                 Use the autofill tool to split down a payment over a custom period.
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={6} className={classes.gridItem}>
+            <Grid item xs={12} sm={5} className={classes.gridItem}>
               <BulletLabel number={1}>Payment Starts</BulletLabel>
             </Grid>
-            <Grid item xs={12} sm={6} className={classes.gridItem}>
+            <Grid item xs={12} sm={7} className={classes.gridItem}>
               <TextField
                 select
                 margin="none"
@@ -167,10 +199,10 @@ class AutofillPricingDialog extends React.PureComponent {
 
             <Divider className={classes.divider}/>
 
-            <Grid item xs={12} sm={6} className={classes.gridItem}>
+            <Grid item xs={12} sm={5} className={classes.gridItem}>
               <BulletLabel number={2}>Payment Breakdown</BulletLabel>
             </Grid>
-            <Grid item xs={12} sm={6} className={classes.gridItem}>
+            <Grid item xs={12} sm={7} className={classes.gridItem}>
               <div>
                 {'Make a payment '}
                 <TextField
@@ -219,10 +251,10 @@ class AutofillPricingDialog extends React.PureComponent {
 
             <Divider className={classes.divider}/>
 
-            <Grid item xs={12} sm={6} className={classes.gridItem}>
+            <Grid item xs={12} sm={5} className={classes.gridItem}>
               <BulletLabel number={3}>Total Amount</BulletLabel>
             </Grid>
-            <Grid item xs={12} sm={6} className={classes.gridItem}>
+            <Grid item xs={12} sm={7} className={classes.gridItem}>
 
               <TextField
                 className={classnames(classes.input, classes.inputUnit, classes.inputFirst)}
@@ -236,15 +268,31 @@ class AutofillPricingDialog extends React.PureComponent {
 
             <Divider className={classes.divider}/>
 
-            <Grid item xs={12}>
-              <Typography variant="body1">Schedule Preview</Typography>
-              { this.generatePreview().join(',') }
+            <Grid item xs={12} sm={5}>
+              <BulletLabel number={4}>Schedule Preview</BulletLabel>
+            </Grid>
+
+            <Grid item xs={12} sm={7}>
+
+              <Table
+                // binding to array properties
+                rowGetter={this.rowGetter}
+                rowCount={rowCount}
+                rowHeight={28}
+                headerHeight={26}
+                height={120}
+                onRowUpdated={this.onTableRowUpdated}
+              >
+                <TableColumn key="period" headerName="SCHEDULE" width={140} cellRenderer={this.periodRenderer} />
+                <TableColumn key="amount" headerName="AMOUNT" width={140} cellRenderer={this.amountRenderer} />
+              </Table>
+
             </Grid>
           </Grid>
         </DialogContent>
         <DialogActions>
           <Button onClick={this.onClose} color="primary">Cancel</Button>
-          <Button onClick={this.onConfirm} color="primary" autoFocus>Apply</Button>
+          <Button onClick={this.onConfirm} color="primary" disabled={this.state.totalAmount == 0}>Apply</Button>
         </DialogActions>
       </Dialog>
 
@@ -255,12 +303,14 @@ class AutofillPricingDialog extends React.PureComponent {
 
 AutofillPricingDialog.propTypes = {
   classes: PropTypes.object.isRequired,
-  flowId: PropTypes.string,
-  open: PropTypes.bool
+  open: PropTypes.bool.isRequired,
+  totalAmount: PropTypes.number,
+  onConfirm: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired
 };
 
 AutofillPricingDialog.defaultProps = {
   open: false
 };
 
-export default withStyles(styles)(injectIntl(AutofillPricingDialog));
+export default withStyles(styles, { name: 'AutofillPricingDialog'})(injectIntl(AutofillPricingDialog));

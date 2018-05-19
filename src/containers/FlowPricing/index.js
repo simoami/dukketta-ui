@@ -34,10 +34,12 @@ const styles = theme => ({
     marginTop: theme.spacing.unit
   },
   cellClass: {
-    fontSize: '90%'
+    fontSize: '90%',
+    fontWeight: theme.typography.fontWeightRegular
   },
   totalCell: {
     fontSize: '90%',
+    fontWeight: theme.typography.fontWeightRegular,
     color: theme.palette.text.secondary,
     paddingRight: theme.spacing.unit * 2
   },
@@ -251,7 +253,7 @@ class FlowPricing extends React.Component {
   onShowPricingMenu = (rowIdx) => event => {
 
     const key = this.pricingKeys[rowIdx];
-    this.props.flowPricingStore.setActive(key);
+    this.props.viewStore.setSelected({ key, rowIdx });
     this.props.viewStore.toggleFlowPricingContextMenu(event.currentTarget);
   };
 
@@ -260,20 +262,20 @@ class FlowPricing extends React.Component {
     this.props.viewStore.toggleFlowPricingYearsMenu(event.currentTarget);
   };
 
-  onShowGenerateRowValues = () => {
+  onShowAutofill = () => {
 
-    console.log('Autofill row...');
     this.props.viewStore.toggleAutofillPricingDialog();
   };
 
-  onConfirmPopulatePricingValues = () => {
+  onApplyPricingSchedule = (schedule) => {
 
-    console.log('Populating values...');
+    const key = this.props.viewStore.selected.key;
+    this.props.flowPricingStore.setKeyPricing(key, schedule);
   };
 
   onClearRowValues = () => {
 
-    const key = this.props.flowPricingStore.key;
+    const key = this.props.viewStore.selected.key;
     this.props.flowPricingStore.clearPricing(key);
     this.props.viewStore.toggleFlowPricingContextMenu();
   };
@@ -324,7 +326,9 @@ class FlowPricing extends React.Component {
     return !unitPriceError;
   };
 
-  rowGetter = (i) => {
+  pricingRows = [];
+
+  generateRows = () => {
 
     const { pricing, properties } = this.props;
     const rows = [
@@ -343,10 +347,15 @@ class FlowPricing extends React.Component {
         rows[2][`m${index+1}`] = v;
       });
     }
-    return rows[i];
+    this.pricingRows = rows;
+    return rows;
   };
 
-  rowCount = () => {
+  rowGetter = (i) => {
+    return this.pricingRows[i];
+  };
+
+  getRowCount = () => {
     if (!Object.keys(this.props.pricing.model).length) {
       return 0;
     }
@@ -355,16 +364,23 @@ class FlowPricing extends React.Component {
 
   onSave = () => {
 
-    const flowId = this.props.match.params.flowId;
-    const { pricing, properties } = this.props;
-    properties.submit();
-    pricing.submit();
-    this.props.flowStore.updateById(flowId, properties);
-    const data = copy(pricing, ['cash', 'recognition', 'invoice']);
-    if (properties.type === 'inflow') {
-      data.invoice = null;
+    const { pricing, properties, match, flowStore, flowPricingStore } = this.props;
+    const flowId = match.params.flowId;
+
+    if (properties.isDirty) {
+
+      flowStore.updateById(flowId, properties);
+      properties.submit();
     }
-    this.props.flowPricingStore.updateByFlowId(flowId, data);
+    if (pricing.isDirty) {
+
+      const data = copy(pricing, ['cash', 'recognition', 'invoice']);
+      if (properties.type === 'inflow') {
+        data.invoice = null;
+      }
+      flowPricingStore.updateByFlowId(flowId, data);
+      pricing.submit();
+    }
   };
 
   onReset = () => {
@@ -404,19 +420,22 @@ class FlowPricing extends React.Component {
   render() {
 
     const { unitPriceError } = this.state;
-
     const { classes, pricing, properties, updating } = this.props;
+    const rowCount = this.getRowCount();
+    if (rowCount) {
+      this.generateRows();
+    }
     const isDirty = pricing.isDirty || properties.isDirty;
     return (
       <div className={classes.root}>
         <Grid container spacing={24}>
 
           <Grid item xs={12}>
-            <Typography variant="caption">Filling out the grid below will translate your business flows into financial statements.</Typography>
+            <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
           </Grid>
           <Grid item xs={12}>
-            <Typography variant="body2">Unit Price</Typography>
-            <Typography variant="caption">How much will it cost?</Typography>
+            <Typography variant="display1">Unit Price</Typography>
+            <Typography variant="body1">How much will it cost?</Typography>
           </Grid>
           <Grid item xs={12}>
             <TextField
@@ -435,8 +454,8 @@ class FlowPricing extends React.Component {
             />
           </Grid>
           <Grid item xs={12}>
-            <Typography variant="body2">Pricing Structure</Typography>
-            <Typography variant="caption">
+            <Typography variant="display1">Pricing Structure</Typography>
+            <Typography variant="body1">
               For each row, input amounts totaling the unit price above according to how your business operates.
               In most cases, be sure to start in month one.  The flow should be triggered by at least one of Cash, Recognition, Invoice.
             </Typography>
@@ -446,7 +465,7 @@ class FlowPricing extends React.Component {
             <Table
               // binding to array properties
               rowGetter={this.rowGetter}
-              rowCount={this.rowCount()}
+              rowCount={rowCount}
               rowHeight={40}
               headerHeight={26}
               enableCellSelect={true}
@@ -480,7 +499,7 @@ class FlowPricing extends React.Component {
           open={this.props.viewStore.isFlowPricingContextMenuShown}
           onClose={this.props.viewStore.toggleFlowPricingContextMenu}
         >
-          <MenuItem onClick={this.onShowGenerateRowValues}>Auto-fill...</MenuItem>
+          <MenuItem onClick={this.onShowAutofill}>Auto-fill...</MenuItem>
           <Divider/>
           <MenuItem onClick={this.onClearRowValues}>Clear row</MenuItem>
         </Menu>
@@ -511,8 +530,9 @@ class FlowPricing extends React.Component {
 
         <AutofillPricingDialog
           open={this.props.viewStore.isAutofillPricingDialogShown}
+          totalAmount={properties.unitPrice}
           onClose={this.props.viewStore.toggleAutofillPricingDialog}
-          onConfirm={this.onConfirmPopulatePricingValues}
+          onConfirm={this.onApplyPricingSchedule}
         />
 
       </div>

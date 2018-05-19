@@ -112,22 +112,20 @@ export default class FlowPricingStore {
   @action.bound
   setPricingScope(size) {
     const keys = Object.keys(this.viewModel.model);
-    const years = Math.ceil(this.viewModel[keys[0]].length / 12);
-    const diff = size - years;
-    if (diff === 0) {
-      return;
-    }
-    if (diff > 0) {
-      // append zeros
-      keys.forEach((key) => {
+    keys.forEach((key) => {
+      const years = Math.ceil(this.viewModel[key].length / 12);
+      const diff = size - years;
+      if (diff === 0) {
+        return;
+      }
+      if (diff > 0) {
+        // append zeros
         this.viewModel[key] = this.viewModel[key].concat(this.getZeroArray(diff * 12));
-      });
-    } else {
-      // trim arrays
-      keys.forEach((key) => {
+      } else {
+        // trim arrays
         this.viewModel[key] = this.viewModel[key].slice(0, (years + diff) * 12);
-      });
-    }
+      }
+    });
   }
 
   getZeroArray(size) {
@@ -136,8 +134,37 @@ export default class FlowPricingStore {
 
 
   @action.bound
+  setKeyPricing(key, schedule) {
+    this.viewModel[key] = schedule;
+    const keys = Object.keys(this.viewModel.model);
+    const maxKeyIndex = keys.reduce((maxI,key,i,arr) => this.viewModel[key].length > this.viewModel[arr[maxI]].length ? i : maxI, 0);
+    const maxSize = Math.floor((this.viewModel[keys[maxKeyIndex]].length - 1) / 12) + 1;
+    this.setPricingScope(maxSize);
+  }
+
+  @action.bound
   clearPricing(key) {
     this.viewModel[key] = this.getZeroArray(this.pricing[key].length);
+  }
+
+  generateSchedule(start, paymentLength, paymentFrequency, totalAmount) {
+
+    const totalLength = start + paymentLength;
+    const schedule = this.getZeroArray(totalLength);
+
+    const amount = Math.floor(totalAmount / (paymentLength / paymentFrequency) * 100) / 100;
+    let cumulativeAmount = 0;
+    let i = start;
+    for (; i < totalLength; i += paymentFrequency) {
+      cumulativeAmount += amount;
+      schedule[i] = amount;
+    }
+    // adjust the last payment
+    if (cumulativeAmount !== totalAmount && schedule.length > 1) {
+      const last = i - paymentFrequency;
+      schedule[last] = Math.round((schedule[last] + totalAmount - cumulativeAmount) * 100) / 100;
+    }
+    return schedule;
   }
 
 }
