@@ -16,7 +16,7 @@ const styles = theme => ({
     flex: 1
   },
   icon: {
-    marginRight: theme.spacing.unit,
+    marginRight: theme.spacing.unit * 1.5,
     borderRadius: theme.spacing.unit * 2,
     width: 40,
     height: 28,

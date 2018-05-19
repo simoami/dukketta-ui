@@ -7,7 +7,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import Grid                                from '@material-ui/core/Grid';
 import InputAdornment                      from '@material-ui/core/InputAdornment';
 import FormControl                         from '@material-ui/core/FormControl';
-import FormLabel                           from '@material-ui/core/FormLabel';
+import InputLabel                          from '@material-ui/core/InputLabel';
 import TextField                           from '@material-ui/core/TextField';
 import Button                              from '@material-ui/core/Button';
 import Typography                          from '@material-ui/core/Typography';
@@ -39,6 +39,9 @@ const styles = theme => ({
   },
   actionBar: {
     marginTop: theme.spacing.unit
+  },
+  labelControl: {
+    marginTop: theme.spacing.unit * 2
   },
   buttonProgress: {
     position: 'absolute',
@@ -132,8 +135,10 @@ class FlowProperties extends React.Component {
 
           <Grid item xs={12}>
             <FormControl>
-              <FormLabel><FormattedMessage id="flows.common.type.label" /></FormLabel>
-              <FlowLabel type={item.type}><FormattedMessage id={`flows.common.type.${item.type}`} /></FlowLabel>
+              <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
+              <FlowLabel type={item.type} className={classes.labelControl}>
+                <FormattedMessage id={`flows.common.type.${item.type}`} />
+              </FlowLabel>
             </FormControl>
           </Grid>
 

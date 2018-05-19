@@ -1,4 +1,4 @@
-import { useStrict }  from 'mobx';
+import { configure }  from 'mobx';
 import ViewStore from './view.store';
 import NotificationStore from './notification.store';
 import AuthStore from './auth.store';
@@ -21,7 +21,7 @@ import {
 
 
 // Force strict mode so mutations are only allowed within actions.
-useStrict(true);
+configure({ enforceActions: true });
 
 export const viewStore = new ViewStore();
 export const notificationStore = window.notificationStore = new NotificationStore();

@@ -170,7 +170,30 @@ export default class ProjectStore {
       );
   }
 
+  @action
+  addEntityToProjects(item) {
+
+    const projectId = item.projectId;
+    const project = this.items.find(p => p.id === projectId);
+    if (project) {
+      project.entities = project.entities.concat(item);
+    }
+  }
+
+  @action
+  updateEntityInProjects(item) {
+
+    const projectId = item.projectId;
+    const project = this.items.find(p => p.id === projectId);
+    if (project) {
+      const idx = project.entities.findIndex(i => i.id === item.id);
+      project.entities[idx] = item;
+    }
+  }
+
+  @action.bound
   removeEntityFromProjects(item) {
+
     const entityId = item.id;
     const projectId = item.project.id;
     const project = this.items.find(p => p.id === projectId);
@@ -178,6 +201,4 @@ export default class ProjectStore {
       project.entities.replace(project.entities.filter(e => e.id !== entityId));
     }
   }
-
-
 }

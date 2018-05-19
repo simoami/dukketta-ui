@@ -86,8 +86,8 @@ export default class EntityStore {
         item => {
           runInAction(() => {
             this.creating = false;
-            this.item = item;
-            this.projectStore.getById(item.projectId);
+            //this.item = item;
+            this.projectStore.addEntityToProjects(item);
             this.notificationStore.info(`Entity "${item.name}" successfully created`);
           });
         },
@@ -114,6 +114,7 @@ export default class EntityStore {
           runInAction(() => {
             this.updating = false;
             this.item = item;
+            this.projectStore.updateEntityInProjects(item);
             this.notificationStore.info(`Entity "${item.name}" successfully updated`);
           });
         },
@@ -141,6 +142,7 @@ export default class EntityStore {
             this.deleting = false;
             this.item = item;
             this.items = this.items.filter(i => i.id !== item.id);
+            this.projectStore.removeEntityFromProjects(item);
             this.notificationStore.info(`Entity "${item.name}" successfully deleted`);
           });
         },

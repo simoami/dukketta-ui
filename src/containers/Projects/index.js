@@ -63,26 +63,38 @@ const styles1 = theme => ({
 @observer
 class Projects extends React.Component {
 
-  state = {
-    showCreateProject: false
-  };
-  
   componentDidMount() {
+
     this.loadData();
   }
 
   onShowCreateProject = () => {
 
-    this.setState({ showCreateProject: true });
+    this.props.viewStore.toggleCreateProjectDialog();
   };
 
-  onCloseModal = () => {
+  onShowEditProject = () => {
 
-    this.setState({ showCreateProject: false });
+    this.props.viewStore.toggleProjectContextMenu();
+  };
+
+  onShowEditEntity = () => {
+
+    this.props.viewStore.toggleCreateEntityDialog();
   };
 
   loadData = () => {
+
     this.props.projectStore.getAll();
+  };
+
+  onConfirmCreateEditEntity = (entity) => {
+
+    if (entity.id) {
+      this.props.entityStore.update(entity);
+    } else {
+      this.props.entityStore.create(entity);
+    }
   };
 
   render() {
@@ -124,8 +136,8 @@ class Projects extends React.Component {
           open={this.props.viewStore.isProjectContextMenuShown}
           onClose={() => this.props.viewStore.toggleProjectContextMenu()}
         >
-          <MenuItem onClick={() => this.props.viewStore.toggleProjectContextMenu()}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
           <MenuItem onClick={() => this.props.viewStore.toggleProjectContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+          <MenuItem onClick={this.onShowEditProject}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
           <Divider/>
           <MenuItem onClick={() => this.props.viewStore.toggleDeleteProjectPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
@@ -140,33 +152,34 @@ class Projects extends React.Component {
           onClose={() => this.props.viewStore.toggleEntityContextMenu()}
         >
           <MenuItem onClick={() => this.props.viewStore.toggleEntityContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+          <MenuItem onClick={this.onShowEditEntity}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
           <Divider/>
           <MenuItem onClick={() => this.props.viewStore.toggleDeleteEntityPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
         <ConfirmationDialog
-          title={`Remove '${this.props.projectStore.itemName}'?`}
+          title={`Remove '${this.props.viewStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           open={this.props.viewStore.isDeleteProjectPromptShown}
           onClose={() => this.props.viewStore.toggleDeleteProjectPrompt()}
-          onConfirm={() => this.props.projectStore.destroy(this.props.projectStore.item)}
+          onConfirm={() => this.props.projectStore.destroy(this.props.viewStore.selected)}
         />
 
         <ConfirmationDialog
-          title={`Remove '${this.props.entityStore.itemName}'?`}
+          title={`Remove '${this.props.entityStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           open={this.props.viewStore.isDeleteEntityPromptShown}
           onClose={() => this.props.viewStore.toggleDeleteEntityPrompt()}
-          onConfirm={() => this.props.projectStore.deleteProjectEntity(this.props.entityStore.item)}
+          onConfirm={() => this.props.projectStore.deleteProjectEntity(this.props.viewStore.selected)}
         />
 
         <EntityModal
           fullWidth
+          entity={this.props.viewStore.selected}
           open={this.props.viewStore.isCreateEntityDialogShown}
           onClose={() => this.props.viewStore.toggleCreateEntityDialog()}
-          onConfirm={(item) => this.props.entityStore.create(item)}
+          onConfirm={this.onConfirmCreateEditEntity}
         />
-
       </div>
     );
   }

@@ -29,24 +29,24 @@ function getById(id) {
   return fetch(`${serverUrl}/entities/${id}`, requestOptions).then(handleResponse);
 }
 
-function create(project) {
+function create(entity) {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(project)
+    body: JSON.stringify(entity)
   };
 
   return fetch(`${serverUrl}/entities`, requestOptions).then(handleResponse);
 }
 
-function update(project) {
+function update(entity) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(project)
+    body: JSON.stringify(entity)
   };
 
-  return fetch(`${serverUrl}/entities/${project.id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/entities/${entity.id}`, requestOptions).then(handleResponse);
 }
 
 function deleteById(id) {

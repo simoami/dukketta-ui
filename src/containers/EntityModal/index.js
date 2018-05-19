@@ -2,18 +2,19 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
+import { copy }               from 'core/helpers/common';
 
 // Components
-import Dialog                           from '@material-ui/core/Dialog'
-import DialogContent                    from '@material-ui/core/DialogContent';
-import DialogActions                    from '@material-ui/core/DialogActions';
-import DialogTitle                      from '@material-ui/core/DialogTitle';
+import Dialog                 from '@material-ui/core/Dialog'
+import DialogContent          from '@material-ui/core/DialogContent';
+import DialogActions          from '@material-ui/core/DialogActions';
+import DialogTitle            from '@material-ui/core/DialogTitle';
 import Button                 from '@material-ui/core/Button';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import MenuItem               from '@material-ui/core/MenuItem';
 import CircularProgress       from '@material-ui/core/CircularProgress';
-import NotificationBar from 'components/NotificationBar'
+import NotificationBar        from 'components/NotificationBar'
 
 const entityTypes = [
   {
@@ -43,7 +44,9 @@ const styles = () => ({
 const mapStateToProps = stores => ({
   projectStore: stores.projectStore,
   entityStore: stores.entityStore,
+  viewStore: stores.viewStore,
   creating: stores.entityStore.creating,
+  updating: stores.entityStore.updating,
   error: stores.entityStore.error
 });
 
@@ -52,46 +55,46 @@ const mapStateToProps = stores => ({
 class EntityModal extends React.Component {
 
   state = {
-    name: '',
-    description: '',
-    projectId: '',
-    type: 'product'
+    entity: {},
+    open: false
   };
 
-  componentWillReceiveProps(props) {
-    if (!this.props.open && props.open) {
-      props.entityStore.clear();
-      if (props.entity) {
-        const { name, description, project, type = 'product' } = props.entity || {};
-        this.setState({ name, description, projectId: project ? project.id : this.getFirstProject(), type });
-      } else {
-        this.setState({ projectId: this.getFirstProject() });
-      }
+  static getDerivedStateFromProps(nextProps, prevState) {
+
+    const open = !!(prevState && prevState.open);
+    if (nextProps.open && !open) {
+      const entity = Object.assign({type: 'product'},
+        copy(nextProps.entity, ['id', 'name', 'description', 'type', 'projectId', 'userId'])
+      );
+
+      return {
+        entity,
+        open: nextProps.open
+      };
     }
-    if (this.props.creating && !props.creating && !props.error) {
-      this.props.onConfirm(this.state);
+    if (nextProps.open != open) {
+      return {
+        open: nextProps.open
+      };
     }
+    return null;
   }
 
-  onChange = name => ({ target }) => {
-    this.setState({
-      [name]: target.value
-    });
-  };
 
-  getFirstProject = () => {
-    const items = this.props.projectStore.items;
-    return items.length ? items[0].id : '';
+  onChange = name => ({ target: { value } }) => {
+    const newState = Object.assign({}, this.state);
+    newState.entity[name] = value;
+    this.setState(newState);
   };
 
   onConfirm = () => {
-    this.props.onConfirm(this.state);
+    this.props.onConfirm(this.state.entity);
     this.onClose();
   };
 
   onClose = () => {
     this.props.onClose();
-    this.setState({ name: '', description: '', projectId: '', type: '' });
+    this.state = { entity: {}, open: false };
   };
 
   render() {
@@ -102,21 +105,23 @@ class EntityModal extends React.Component {
       entity,
       open,
       creating,
+      updating,
       error,
       onClose,
       onConfirm,
       projectStore,
       entityStore,
+      viewStore,
       ...props
     } = this.props;
-    const { name, description, projectId, type } = this.state;
+    const { entity: { id, name, description, projectId, type } } = this.state;
     const projects = projectStore.items;
 
     return (
       <Dialog
         open={open}
         modal="true"
-        aria-labelledby="add-entity-dialog"
+        aria-labelledby="add-edit-entity-dialog"
         onClose={this.onClose}
         {...props}
       >
@@ -194,7 +199,10 @@ class EntityModal extends React.Component {
         <DialogActions>
           <Button color="primary" onClick={this.onClose}>Cancel</Button>
           <Button variant="raised" color="primary" onClick={this.onConfirm}>
-            {!creating ? 'Create' : <CircularProgress size={24} className={classes.buttonProgress} />}
+            { creating || updating ?
+              <CircularProgress size={24} className={classes.buttonProgress} /> :
+              id ? 'Update' : 'Create'
+            }
           </Button>
         </DialogActions>
       </Dialog>

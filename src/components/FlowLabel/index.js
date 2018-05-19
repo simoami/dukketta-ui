@@ -11,8 +11,11 @@ import { FormattedMessage }   from 'react-intl';
 /* component styles */
 const styles = theme => ({
   root: {
-    display: 'flex',
-    alignItems: 'center'
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  icon: {
   },
   inflow: {
     color: theme.standards.colors.natural.darkGreen
@@ -25,17 +28,21 @@ const styles = theme => ({
   }
 });
 
-function FlowLabel({classes, type, noLabel, children, ...props}) {
+function FlowLabel({classes, type, noLabel, children, className, ...props}) {
 
   const typeLabel = (<FormattedMessage id={`flows.common.type.${type}`} />);
   const label = children ? children : typeLabel;
+  const iconClassName = classnames({
+    [classes.icon]: true,
+    [classes.inflow]: type === 'inflow',
+    [classes.outflow]: type === 'outflow',
+    [classes.withLabel]: !noLabel
+  });
+  const Icon = type === 'inflow' ? InflowIcon : OutflowIcon;
   return (
-    <span className={classes.root} {...props}>
+    <span className={classnames(classes.root, className)} {...props}>
       <Tooltip id="flow-icon" title={typeLabel} placement="top">
-        <React.Fragment>
-        { type === 'inflow' && (<InflowIcon className={classnames({ [classes.inflow]: true, [classes.withLabel]: !noLabel})}/>) }
-        { type === 'outflow' && (<OutflowIcon className={classnames({ [classes.outflow]: true, [classes.withLabel]: !noLabel})}/>) }
-        </React.Fragment>
+        <Icon className={iconClassName} />
       </Tooltip>
       { !noLabel ? label : null }
     </span>
