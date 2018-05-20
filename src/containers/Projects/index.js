@@ -60,7 +60,6 @@ const styles1 = theme => ({
 });
 
 @inject('viewStore', 'projectStore', 'entityStore') @observer
-@observer
 class Projects extends React.Component {
 
   componentDidMount() {
