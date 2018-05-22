@@ -5,7 +5,7 @@
 import React                    from 'react';
 import { withStyles }           from '@material-ui/core/styles';
 import { Link }                 from 'react-router-dom';
-import logo                     from './logo.png';
+import logo                     from './logo-light.png';
 
 /* component styles */
 const styles = theme => ({
