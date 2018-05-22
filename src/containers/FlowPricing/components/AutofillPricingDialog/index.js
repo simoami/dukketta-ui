@@ -17,6 +17,7 @@ import Typography                       from '@material-ui/core/Typography';
 import FormControlLabel                 from '@material-ui/core/FormControlLabel';
 import Input                            from '@material-ui/core/Input';
 import InputAdornment                   from '@material-ui/core/InputAdornment';
+import Checkbox                         from '@material-ui/core/Checkbox';
 import Radio                            from '@material-ui/core/Radio';
 import RadioGroup                       from '@material-ui/core/RadioGroup';
 import MenuItem                         from '@material-ui/core/MenuItem';
@@ -61,6 +62,7 @@ class AutofillPricingDialog extends React.PureComponent {
     totalPayments: 1,
     totalYears: 1,
     totalAmount: 0,
+    preserveDecimals: true,
     open: false
   };
 
@@ -94,11 +96,14 @@ class AutofillPricingDialog extends React.PureComponent {
     this.onClose();
   };
 
-  onChange = name => event => {
+  onChange = name => (event, checked) => {
 
     let { target: { value } } = event;
     if (name === 'totalAmount') {
       value = parseFloat(value) || value || '';
+    }
+    if (name === 'preserveDecimals') {
+      value = checked;
     }
     this.setState({
       [name]: value
@@ -114,10 +119,10 @@ class AutofillPricingDialog extends React.PureComponent {
 
   getSchedule = () => {
 
-    const {startMonth, startYear, paymentFrequency, paymentRepeatType, totalPayments, totalYears, totalAmount} = this.state;
+    const {startMonth, startYear, paymentFrequency, paymentRepeatType, totalPayments, preserveDecimals, totalYears, totalAmount} = this.state;
     const start = startMonth - 1 + (startYear - 1) * 12;
     const paymentLength = (paymentRepeatType === 'payments' ? paymentFrequency * totalPayments : totalYears * 12);
-    return this.props.flowPricingStore.generateSchedule(start, paymentLength, paymentFrequency, totalAmount);
+    return this.props.flowPricingStore.generateSchedule(start, paymentLength, paymentFrequency, totalAmount, preserveDecimals);
   };
 
   generatePreview = () => {
@@ -153,7 +158,7 @@ class AutofillPricingDialog extends React.PureComponent {
   render() {
 
     const {classes, open} = this.props;
-    const { startMonth, startYear, paymentFrequency, paymentRepeatType, totalPayments, totalYears, totalAmount } = this.state;
+    const { startMonth, startYear, paymentFrequency, paymentRepeatType, totalPayments, preserveDecimals, totalYears, totalAmount } = this.state;
     this.generatePreview();
     const rowCount = this.previewRows.length;
 
@@ -246,6 +251,11 @@ class AutofillPricingDialog extends React.PureComponent {
                     </span>
                   } />
                 </RadioGroup>
+                <FormControlLabel className={classes.radioRow} value="preserveDecimals" control={<Checkbox
+                  checked={preserveDecimals}
+                  onChange={this.onChange('preserveDecimals')}
+                />} label="Preserve Decimals" />
+
               </div>
             </Grid>
 
