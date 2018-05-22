@@ -151,14 +151,15 @@ export default class FlowPricingStore {
     this.viewModel[key] = this.getZeroArray(this.pricing[key].length);
   }
 
-  generateSchedule(start, paymentLength, paymentFrequency, totalAmount) {
+  generateSchedule(start, paymentLength, paymentFrequency, totalAmount, preserveDecimals) {
 
     const totalLength = start + paymentLength;
     const schedule = this.getZeroArray(totalLength);
-
-    const amount = Math.floor(totalAmount / (paymentLength / paymentFrequency) * 100) / 100;
+    const rawAmount = totalAmount / (paymentLength / paymentFrequency);
+    const amount = preserveDecimals ? Math.floor(rawAmount * 100) / 100 : Math.floor(rawAmount);
     let cumulativeAmount = 0;
     let i = start;
+
     for (; i < totalLength; i += paymentFrequency) {
       cumulativeAmount += amount;
       schedule[i] = amount;
