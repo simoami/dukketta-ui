@@ -8,14 +8,14 @@ const styles = theme => ({
     // margin: 20 + theme.spacing.unit
   },
   info: {
-    background: theme.palette.info.main
+    background: theme.palette.info ? theme.palette.info.main : ''
   },
   success: {
-    background: theme.palette.success.dark
+    background: theme.palette.success ? theme.palette.success.dark : ''
   },
   warning: {
-    background: theme.palette.warning.main,
-    color: theme.palette.getContrastText(theme.palette.warning.main)
+    background: theme.palette.warning ? theme.palette.warning.main : '',
+    color: theme.palette.warning ? theme.palette.getContrastText(theme.palette.warning.main) : ''
   },
   error: {
     background: theme.palette.error.main

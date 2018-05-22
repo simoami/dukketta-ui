@@ -12,7 +12,7 @@
     "build:run": "http-server ./build -p 3010 -g -r -s -o",
     "clean": "rimraf build",
     "lint": "eslint src",
-    "test": "bin/test.sh -x"
+    "test": "npm run lint && jest"
   },
   "repository": {
     "type": "git",
@@ -20,8 +20,9 @@
   },
   "devDependencies": {
     "autoprefixer": "6.6.1",
-    "babel-core": "6.26.0",
+    "babel-core": "^6.26.0",
     "babel-eslint": "^7.2.3",
+    "babel-jest": "^22.4.4",
     "babel-loader": "6.2.4",
     "babel-plugin-syntax-dynamic-import": "^6.18.0",
     "babel-plugin-transform-class-properties": "6.24.1",
@@ -39,7 +40,8 @@
     "copy-webpack-plugin": "3.0.1",
     "cross-env": "5.0.0",
     "css-loader": "0.28.0",
-    "enzyme": "2.3.0",
+    "enzyme": "^3.3.0",
+    "enzyme-adapter-react-16": "^1.1.1",
     "eslint": "2.11.1",
     "eslint-config-airbnb": "3.1.0",
     "eslint-plugin-react": "3.15.0",
@@ -51,8 +53,8 @@
     "http-server": "^0.11.1",
     "ignore-styles": "2.0.0",
     "imports-loader": "0.6.5",
-    "jest": "21.0.2",
-    "mocha": "5.0.5",
+    "jest": "^22.4.4",
+    "jest-cli": "^22.4.4",
     "morgan": "1.6.1",
     "node-sass": "4.7.2",
     "offline-plugin": "4.9.0",
@@ -61,7 +63,6 @@
     "postcss-loader": "1.3.3",
     "precss": "1.4.0",
     "preload-webpack-plugin": "^2.3.0",
-    "react-addons-test-utils": "15.1.0",
     "react-hot-loader": "^4.0.1",
     "react-lite": "^0.15.39",
     "react-transform-hmr": "1.0.1",
@@ -103,5 +104,20 @@
     "react-tap-event-plugin": "3.0.2",
     "serializr": "1.1.14",
     "tree-model": "1.0.6"
+  },
+  "jest": {
+    "setupTestFrameworkScriptFile": "<rootDir>/test/setupTests.js",
+    "moduleNameMapper": {
+      "components/(.*)$": "<rootDir>/src/components/$1",
+      "containers/(.*)$": "<rootDir>/src/containers/$1",
+      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/test/fileMock.js",
+      "\\.(css|scss)$": "<rootDir>/test/styleMock.js"
+    },
+    "transform": {
+      "^.+\\.jsx$": "babel-jest",
+      "^.+\\.js$": "babel-jest"
+    },
+    "collectCoverage": true,
+    "coverageReporters": ["html", "text"]
   }
 }

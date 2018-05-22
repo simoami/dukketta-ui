@@ -1,7 +1,7 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import { observable, useStrict } from 'mobx';
-import { HashRouter as Router } from 'react-router-dom'
+import { createShallow, createRender } from '@material-ui/core/test-utils';
+import { observable } from 'mobx';
+import { Provider } from 'mobx-react';
 import App from './index';
 
 describe('App', () => {
@@ -10,7 +10,6 @@ describe('App', () => {
 
   beforeEach(() => {
     //turn off strict mode when testing with mock store
-    useStrict(false);
 
     notificationStore = observable({
       type: 'info',
@@ -24,9 +23,24 @@ describe('App', () => {
     });
   });
 
-  it('renders without crashing', () => {
-    console.log('app teti');
-    const div = document.createElement('div');
-    ReactDOM.render(<Router><App notificationStore={notificationStore}/></Router>, div);
+  it('shallow renders App without crashing', () => {
+    const shallow = createShallow();
+    expect(shallow(<App/>));
   });
+
+  it('renders App without crashing', () => {
+    const render = createRender({ untilSelector: true });
+    const rendered = render(
+      <Provider notificationStore={notificationStore}>
+        <App />
+      </Provider>
+    );
+    expect(rendered);
+  });
+
+  it('should render to static HTML', () => {
+    const shallow = createShallow();
+    expect(shallow(<App />).text()).toEqual('<HashRouter />');
+  });
+
 });

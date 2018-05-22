@@ -37,8 +37,8 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   // source map config
   const sourceMap =  production ? 'cheap-module-source-map' : 'source-map';
 
-  // redirect the request of importing react to react-lite
   const resolve = {
+    // redirect the request of importing react to react-lite
     alias: lite ? {
       'react': 'react-lite',
       'react-dom': 'react-lite'
@@ -114,11 +114,7 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
         }
       ]
     },
-
-    devtool: sourceMap,
-
     resolve,
-
     plugins: [
       new optimize.CommonsChunkPlugin({
         // name: 'app', // <---- same as entry point
@@ -198,6 +194,8 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
       //   minify: production
       // })
     ],
+    // DEVELOPMENT
+    devtool: sourceMap,
     devServer: {
       inline: true,
       progress: true,
@@ -207,6 +205,7 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
     }
   };
 
+  // PRODUCTION
   // webpack additional build for production ready version
   if (production) {
     webpackConfig.plugins = webpackConfig.plugins.concat([
