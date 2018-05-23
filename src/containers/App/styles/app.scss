@@ -22,14 +22,14 @@
     min-height: 100vh;
   }
   .gradient {
-    //background: #00b7ea;
+    background: #fafafa;
     //background: linear-gradient(135deg,#00b7ea,#8ca246);
     //filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#00b7ea",endColorstr="#8ca246",GradientType=1);
-    background:
-      linear-gradient(45deg, hsla(261, 78%, 48%, 1) 0%, hsla(261, 78%, 48%, 0) 70%),
-      linear-gradient(135deg, hsla(154, 77%, 50%, 1) 10%, hsla(154, 77%, 50%, 0) 80%),
-      linear-gradient(225deg, hsla(179, 43%, 37%, 1) 10%, hsla(8, 0%, 47%, 0) 80%),
-      linear-gradient(315deg, hsla(259, 77%, 47%, 1) 100%, hsla(259, 77%, 47%, 0) 70%);
+    //background:
+    //  linear-gradient(45deg, hsla(261, 78%, 48%, 1) 0%, hsla(261, 78%, 48%, 0) 70%),
+    //  linear-gradient(135deg, hsla(154, 77%, 50%, 1) 10%, hsla(154, 77%, 50%, 0) 80%),
+    //  linear-gradient(225deg, hsla(179, 43%, 37%, 1) 10%, hsla(8, 0%, 47%, 0) 80%),
+    //  linear-gradient(315deg, hsla(259, 77%, 47%, 1) 100%, hsla(259, 77%, 47%, 0) 70%);
     // background:
     // 		linear-gradient(45deg, hsla(271, 100%, 43%, 1) 0%, hsla(271, 100%, 43%, 0) 70%),
     // 		linear-gradient(135deg, hsla(104, 95%, 47%, 1) 10%, hsla(104, 95%, 47%, 0) 80%),

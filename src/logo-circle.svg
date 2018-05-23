@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100" viewBox="0 0 100 100">
+  <defs>
+    <path id="logo-circle-a" d="M63.3103585,1.79110731 C65.1600748,7.87042615 66.333399,13.7083112 66.8303313,19.3047624 C61.8364407,16.5607629 56.1004882,15 50,15 C30.6700338,15 15,30.6700338 15,50 C15,69.3299662 30.6700338,85 50,85 C69.3299662,85 85,69.3299662 85,50 C85,50.5435738 85,50.0949265 85,48.6540579 C85,33.5489254 78.372872,18.1063811 65.118616,2.32642496 C85.3428725,8.73426283 100,27.6554536 100,50 C100,77.6142375 77.6142375,100 50,100 C22.3857625,100 0,77.6142375 0,50 C0,22.3857625 22.3857625,0 50,0 C54.6090348,0 59.0724134,0.623628209 63.3103585,1.79110731 Z"/>
+    <linearGradient id="logo-circle-c" x1="100%" x2="0%" y1="100%" y2="0%">
+      <stop offset="0%" stop-color="#15E88A"/>
+      <stop offset="100%" stop-color="#09CBC0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <mask id="logo-circle-b" fill="#fff">
+      <use xlink:href="#logo-circle-a"/>
+    </mask>
+    <use fill="#000" xlink:href="#logo-circle-a"/>
+    <g fill="url(#logo-circle-c)" mask="url(#logo-circle-b)">
+      <rect width="100" height="100"/>
+    </g>
+  </g>
+</svg>
