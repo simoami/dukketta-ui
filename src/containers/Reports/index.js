@@ -1,18 +1,20 @@
-import React, { Component } from 'react';
+import React      from 'react';
+import { inject } from 'mobx-react';
 
-/* component styles */
-import { styles } from './styles.scss';
-
+// Components
 import Header     from 'containers/Header';
 
-export default class Reports extends Component {
-  constructor(props) {
-    super(props);
+@inject('viewStore')
+export default class Reports extends React.Component {
+
+  componentDidMount() {
+
+    this.props.viewStore.hideLoadingMask();
   }
 
   render() {
     return (
-      <div className={['container', styles].join(' ')}>
+      <div className={'container'}>
         <Header />
         <h1>Reports</h1>
       </div>

@@ -148,4 +148,17 @@ export default class ViewStore {
   showEntity = () => {
   };
 
+  hideLoadingMask() {
+
+    const ele = document.getElementById('ipl-progress-indicator');
+    if (ele) {
+      // fade out
+      ele.classList.add('available');
+      setTimeout(() => {
+        // remove from DOM
+        ele.outerHTML = ''
+      }, 2000);
+    }
+  }
+
 }

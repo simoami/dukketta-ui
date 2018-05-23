@@ -65,7 +65,9 @@ class Projects extends React.Component {
   componentDidMount() {
 
     this.loadData();
+    this.props.viewStore.hideLoadingMask();
   }
+
 
   onShowCreateProject = () => {
 

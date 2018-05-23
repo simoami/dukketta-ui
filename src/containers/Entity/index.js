@@ -59,14 +59,6 @@ const styles = theme => ({
   }
 });
 
-const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
-  entityStore: stores.entityStore,
-  flowStore: stores.flowStore,
-  loading: stores.entityStore.loading,
-  entity: stores.entityStore.item
-});
-
 const FlowProperties = Loadable({
   loader: () => import(/* webpackChunkName: "flow-properties" */ 'containers/FlowProperties'),
   loading: ComponentLoader
@@ -87,13 +79,22 @@ const FlowModal = Loadable({
   loading: () => null
 });
 
+const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
+  entityStore: stores.entityStore,
+  flowStore: stores.flowStore,
+  loading: stores.entityStore.loading,
+  entity: stores.entityStore.item
+});
 
 @inject(mapStateToProps)
 @observer
 class Entity extends React.Component {
 
   componentDidMount() {
+
     this.loadData(this.props.entityId);
+    this.props.viewStore.hideLoadingMask();
   }
 
   componentWillReceiveProps(props) {

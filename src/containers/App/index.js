@@ -84,7 +84,6 @@ class App extends React.PureComponent {
             <Route component={NotFound}/>
           </Switch>
           <Helmet title={String(title)} />
-          {/*<Loader />*/}
           <Notifications />
         </React.Fragment>
       </Router>
