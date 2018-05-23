@@ -46,7 +46,8 @@ const styles1 = theme => ({
   },
   assembly: {
     backgroundColor: theme.standards.colors.gray[100],
-    borderRadius: 2
+    borderRadius: 2,
+    boxShadow: '0 1px 2px rgba(0,0,0,0.08)'
   },
   inflow: {
     color: theme.standards.colors.natural.darkGreen
@@ -89,8 +90,12 @@ const styles1 = theme => ({
     '-webkit-box-orient': 'vertical'
 
   },
-  listItemGutters: {
+  assemblyGutters: {
     paddingLeft: theme.spacing.unit,
+    paddingRight: theme.spacing.unit
+  },
+  flowGutters: {
+    paddingLeft: theme.spacing.unit * 2,
     paddingRight: theme.spacing.unit
   },
   optionIcon: {
@@ -202,7 +207,7 @@ class Assemblies extends Component {
                 dense
                 classes={{
                   button: classes.assembly,
-                  gutters: classes.listItemGutters
+                  gutters: classes.assemblyGutters
                 }}
                 onClick={this.onToggleAssembly(assembly.id)}
               >
@@ -231,7 +236,7 @@ class Assemblies extends Component {
                         button
                         dense
                         classes={{
-                          gutters: classes.listItemGutters
+                          gutters: classes.flowGutters
                         }}
                         component={NavLink}
                         to={`${entityBasePath}/flow/${flow.id}`}
