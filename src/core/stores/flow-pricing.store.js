@@ -138,7 +138,7 @@ export default class FlowPricingStore {
 
 
   @action.bound
-  setKeyPricing(key, schedule) {
+  setPricingElement(key, schedule) {
     this.viewModel[key] = schedule;
     const keys = Object.keys(this.viewModel.model);
     const maxKeyIndex = keys.reduce((maxI,key,i,arr) => this.viewModel[key].length > this.viewModel[arr[maxI]].length ? i : maxI, 0);

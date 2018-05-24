@@ -17,7 +17,6 @@ import MoreVertIcon                     from '@material-ui/icons/MoreVert';
 import Tooltip                          from '@material-ui/core/Tooltip';
 import Typography                       from '@material-ui/core/Typography';
 import TextField                        from '@material-ui/core/TextField';
-import InputAdornment                   from '@material-ui/core/InputAdornment';
 import InfoOutlineIcon                  from '@material-ui/icons/InfoOutline';
 import CheckCircleIcon                  from '@material-ui/icons/CheckCircle';
 import WarningIcon                      from '@material-ui/icons/Warning';
@@ -137,7 +136,9 @@ class FlowPricing extends React.Component {
     2: 'invoice'
   };
 
-  componentWillMount() {
+  pricingRows = [];
+
+  componentDidMount() {
 
     const flowId = this.props.match.params.flowId;
     this.loadData(flowId);
@@ -153,7 +154,7 @@ class FlowPricing extends React.Component {
     return params.value ? this.props.intl.formatNumber(params.value, { format: 'decimal'}) : '-';
   };
 
-  valueHeaderRenderer = (column, index) => {
+  periodHeaderRenderer = (column, index) => {
 
     const { classes } = this.props;
     const year = Math.ceil((index + 1) / 12);
@@ -271,7 +272,7 @@ class FlowPricing extends React.Component {
   onApplyPricingSchedule = (schedule) => {
 
     const key = this.props.viewStore.selected.key;
-    this.props.flowPricingStore.setKeyPricing(key, schedule);
+    this.props.flowPricingStore.setPricingElement(key, schedule);
   };
 
   onClearRowValues = () => {
@@ -326,8 +327,6 @@ class FlowPricing extends React.Component {
     this.setState({ unitPriceError });
     return !unitPriceError;
   };
-
-  pricingRows = [];
 
   generateRows = () => {
 
@@ -411,7 +410,7 @@ class FlowPricing extends React.Component {
       const key = `m${index + 1}`;
       const name = `M${index + 1}`;
       columns.push(<TableColumn key={key} headerName={name} width={70} align="center"
-                          cellClass={classes.cellClass} cellRenderer={this.cellRenderer} headerRenderer={this.valueHeaderRenderer} editable
+                          cellClass={classes.cellClass} cellRenderer={this.cellRenderer} headerRenderer={this.periodHeaderRenderer} editable
                           editor="numeric"/>);
     })}
     columns.push(<TableColumn key="total" headerName="Total" width={90} pinned="right" align="right" cellRenderer={this.totalRenderer} getRowMetaData={this.getPricingTotal} />);
@@ -437,19 +436,12 @@ class FlowPricing extends React.Component {
             <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
           </Grid>
           <Grid item xs={12}>
-            <Typography variant="display1">Unit Price</Typography>
+            <Typography variant="display1"><FormattedMessage id="flows.common.unitPrice.label" /></Typography>
             <Typography variant="body1">How much will it cost?</Typography>
-          </Grid>
-          <Grid item xs={12}>
             <TextField
               autoFocus
               type="number"
               margin="none"
-              label={<FormattedMessage id="flows.common.unitPrice.label" />}
-              InputLabelProps={{ shrink: true }}
-              InputProps={{
-                endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">USD</Typography></InputAdornment>
-              }}
               helperText={unitPriceError}
               error={!!unitPriceError}
               value={String(properties.unitPrice) || ''}
