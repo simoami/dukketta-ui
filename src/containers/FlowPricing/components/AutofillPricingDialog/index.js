@@ -177,6 +177,7 @@ class AutofillPricingDialog extends React.PureComponent {
             <Grid item xs={12} className={classes.gridItem}>
               <Typography variant="body1">
                 Use the autofill tool to split down a payment over a custom period.
+                The last payment is adjusted to match the total amount.
               </Typography>
             </Grid>
             <Grid item xs={12} sm={5} className={classes.gridItem}>
@@ -217,7 +218,7 @@ class AutofillPricingDialog extends React.PureComponent {
                   onChange={this.onChange('paymentFrequency')}
                 >
                   <MenuItem key={1} value={1}>{'every month'}</MenuItem>
-                  { [...new Array(10)].map((e, i) => <MenuItem key={i+2} value={i+2}>{`every ${i+2} months`}</MenuItem>) }
+                  { [...new Array(5)].map((e, i) => <MenuItem key={i+2} value={i+2}>{`every ${i+2} months`}</MenuItem>) }
                   <MenuItem key={12} value={12}>{'once a year'}</MenuItem>
                 </TextField>
               </div>
