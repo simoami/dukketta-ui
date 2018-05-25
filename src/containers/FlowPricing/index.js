@@ -32,6 +32,9 @@ const styles = theme => ({
   actionBar: {
     marginTop: theme.spacing.unit
   },
+  button: {
+    marginRight: theme.spacing.unit
+  },
   cellClass: {
     fontSize: '90%',
     fontWeight: theme.typography.fontWeightRegular
