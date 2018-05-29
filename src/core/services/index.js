@@ -5,3 +5,4 @@ export * from './assembly.service';
 export * from './flow.service';
 export * from './flow-preset.service';
 export * from './flow-pricing.service';
+export * from './flow-forecasting.service';

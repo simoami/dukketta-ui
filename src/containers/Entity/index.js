@@ -150,11 +150,12 @@ class Entity extends React.Component {
           </DrawerSection>
         </Drawer>
 
-        <Content>
+        <Content topToolbar={(
           <Toolbar className={classes.toolbar}>
             <Typography color="textSecondary" variant="caption" style={{ flex: 1 }}>{entity ? entity.project.name : 'Home'} > {entity ? entity.name : ''}</Typography>
             <Button color="primary" onClick={this.onAddFlow}><AddIcon className={classes.iconLeft}/>Add Flow</Button>
           </Toolbar>
+        )}>
 
             <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Assemblies section.</Typography>}/>
 
@@ -167,7 +168,6 @@ class Entity extends React.Component {
 
               </FlowContainer>
             )}/>
-
         </Content>
 
         { loading &&

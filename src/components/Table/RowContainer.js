@@ -95,33 +95,16 @@ class RowContainer extends React.PureComponent {
     focusRow: -1
   };
 
-  hStickies = [];
-  vStickies = [];
-
   componentWillMount() {
 
     this.rows = [];
   }
 
-  componentDidMount() {
-
-    this.hStickies = document.querySelectorAll('[data-sticky-horizontal]');
-    this.vStickies = document.querySelectorAll('[data-sticky-vertical]');
-  }
-
   onScroll = (e) => {
-
-    if (this.hStickies) {
-      this.hStickies.forEach((el) => el.style.left = `${-e.target.scrollLeft}px`);
-    }
-    if (this.vStickies) {
-      this.vStickies.forEach((el) => el.style.top = `${e.target.scrollLeft}px`);
-    }
 
     if (this.props.onScroll) {
       this.props.onScroll({scrollTop: e.target.scrollTop, scrollLeft: e.target.scrollLeft});
     }
-
   };
 
   onFocusRow = (params) => () => {

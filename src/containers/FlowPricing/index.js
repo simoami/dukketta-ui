@@ -480,7 +480,7 @@ class FlowPricing extends React.Component {
               <FormattedMessage id="common.actions.reset" />
             </Button>
             <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
-              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress variant="raised" size={24} className={classes.buttonProgress} />}
+              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
             </Button>
             {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>*/}
             {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}

@@ -1,6 +1,8 @@
 import React                from 'react';
 import PropTypes            from 'prop-types';
 import { withStyles }       from '@material-ui/core/styles';
+import { classnames }       from 'core/helpers/common';
+import ScrollView           from 'components/ScrollView';
 
 /* component styles */
 const styles = theme => ({
@@ -8,25 +10,51 @@ const styles = theme => ({
     flexGrow: 1,
     backgroundColor: theme.palette.background.default,
     minWidth: 0, // So the Typography noWrap works
-    height: '100vh',
-    overflow: 'auto'
+    height: '100vh'
   },
   gutters: theme.mixins.gutters(),
   toolbar: {
     minHeight: theme.mixins.toolbar.minHeight
+  },
+  scrollView: {
+    height: `calc(100vh - ${theme.mixins.toolbar.minHeight * 2}px)`
+  },
+  shadow: {
+    boxShadow: '0 2px 4px rgba(0,0,0,0.04)'
   }
 });
 
 
-const Content = ({children, classes, ...props}) => {
+class Content extends React.PureComponent {
 
-  return (
-    <main className={classes.root} {...props}>
-      <div className={classes.toolbar} />
-      {children}
-    </main>
-  );
-};
+  state = {
+    hasShadow: false
+  };
+
+  onScroll = (pos) => {
+
+    this.setState({ hasShadow: pos > 0 });
+  };
+
+  render() {
+
+    const {children, classes, topToolbar, ...props} = this.props;
+
+    const hasShadow =  topToolbar && this.state.hasShadow;
+
+    return (
+      <main className={classes.root} {...props}>
+        <div className={classes.toolbar} />
+        <div className={classnames({ [classes.toolbar]: true, [classes.shadow]: hasShadow })}>
+          { topToolbar }
+        </div>
+        <ScrollView className={classes.scrollView} onScroll={this.onScroll}>
+          {children}
+        </ScrollView>
+      </main>
+    );
+  }
+}
 
 Content.propTypes = {
   classes: PropTypes.object.isRequired

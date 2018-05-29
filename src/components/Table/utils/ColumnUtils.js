@@ -22,8 +22,8 @@ export function isColPinned(col) {
 
 export function canEdit(col, rowData, enableCellSelect) {
   if (!col) return false;
-  if (!col.editable && typeof(col.editable) === 'function') {
-    return enableCellSelect === true && col.editable(rowData);
+  if (col.editable && typeof col.editable === 'function') {
+    return enableCellSelect === true && col.editable(col, rowData);
   }
   return enableCellSelect === true && (!!col.editor || !!col.editable);
 }

@@ -60,26 +60,13 @@ const styles = theme => ({
 
 class Table extends React.Component {
 
-  gridOptions = {};
-  defaultColWidth = 70;
-
-  constructor(props, context) {
-    super(props, context);
-    let initialState = { selectedRows: [], scrollOffset: 0, lastRowIdxUiSelected: -1 };
-    if (props.enableCellSelect) {
-      initialState.selected = { rowIdx: 0, idx: 0, absoluteIdx: 0, pinned: true };
-    } else {
-      initialState.selected = { rowIdx: -1, idx: -1, absoluteIdx: -1, pinned: false };
-    }
-    this.state = initialState;
-  }
-
-
   static propTypes = {
     classes: PropTypes.object.isRequired,
     gridOptions: PropTypes.object,
     headerHeight: PropTypes.number,
     rowHeight: PropTypes.number,
+    rowRenderer: PropTypes.oneOfType([PropTypes.element, PropTypes.func]),
+    emptyRowsView: PropTypes.func,
     enableCellSelect: PropTypes.bool,
     enableRowSelect: PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
     height: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
@@ -127,7 +114,8 @@ class Table extends React.Component {
     selectAllRenderer: PropTypes.object,
     minColumnWidth: PropTypes.number,
     columnEquality: PropTypes.func,
-    onColumnResize: PropTypes.func
+    onColumnResize: PropTypes.func,
+    onScroll: PropTypes.func
   };
 
   static defaultProps = {
@@ -143,8 +131,28 @@ class Table extends React.Component {
     onBeforeEdit: () => {},
     minColumnWidth: 80
     //columnEquality: ColumnMetrics.sameColumn
-
   };
+
+  gridOptions = {};
+  defaultColWidth = 70;
+
+  gridRef = React.createRef();
+  emptyRef = React.createRef();
+
+  hStickies = [];
+  vStickies = [];
+
+  constructor(props, context) {
+    super(props, context);
+    let initialState = { selectedRows: [], scrollOffset: 0, lastRowIdxUiSelected: -1 };
+    // if (props.enableCellSelect) {
+    //   initialState.selected = { rowIdx: 0, idx: 0, absoluteIdx: 0, pinned: true };
+    // } else {
+    //   initialState.selected = { rowIdx: -1, idx: -1, absoluteIdx: -1, pinned: false };
+    // }
+    initialState.selected = { rowIdx: -1, idx: -1, absoluteIdx: -1, pinned: false };
+    this.state = initialState;
+  }
 
   componentWillReceiveProps(props) {
     if (TableColumn.hasChildColumns(props)) {
@@ -165,6 +173,25 @@ class Table extends React.Component {
       'rowHeight'
     ]));
   }
+
+  componentDidMount() {
+
+    this.hStickies = this.gridRef.current.querySelectorAll('[data-sticky-horizontal]');
+    this.vStickies = this.gridRef.current.querySelectorAll('[data-sticky-vertical]');
+  }
+
+  onScroll = (params) => {
+
+    if (this.hStickies) {
+      this.hStickies.forEach((el) => el.style.left = `${-params.scrollLeft}px`);
+    }
+    if (this.vStickies) {
+      this.vStickies.forEach((el) => el.style.top = `${params.scrollLeft}px`);
+    }
+    if (this.props.onScroll) {
+      this.props.onScroll(params);
+    }
+  };
 
   getColumn = (idx) => {
     return getColumn(this.gridOptions.columns, idx);
@@ -222,6 +249,10 @@ class Table extends React.Component {
       || this.state.selected.active === false) {
       let idx = selected.idx;
       let rowIdx = selected.rowIdx;
+      const column = this.getColumn(selected.absoluteIdx);
+      if (!column || column.suppressSelection) {
+        return;
+      }
       if (this.isCellWithinBounds(selected)) {
         const oldSelection = this.state.selected;
         this.setState({ selected }, () => {
@@ -357,8 +388,8 @@ class Table extends React.Component {
   };
 
   scrollToColumn = (colIdx) => {
-    if (this.grid) {
-      let canvas = this.grid.querySelector('.table-body-viewport');
+    if (this.gridRef) {
+      let canvas = this.gridRef.current.querySelector('.table-body-viewport');
       if (canvas) {
         let left = 0;
         let locked = 0;
@@ -549,6 +580,8 @@ class Table extends React.Component {
     const headerHeight = this.gridOptions.headerHeight;
 
     const rows = this.getRows();
+    let EmptyRowsView = this.props.emptyRowsView;
+
 
     let cellMetaData = {
       rowKey: this.props.rowKey,
@@ -571,8 +604,9 @@ class Table extends React.Component {
     };
 
     return (
-      <div className={classes.root}
-        ref={(node) => { this.grid = node; }}>
+      <div
+        className={classes.root}
+        ref={this.gridRef}>
 
         <HeaderContainer
           columns={columns}
@@ -581,25 +615,30 @@ class Table extends React.Component {
           cellMetaData={cellMetaData}
         />
 
-        <RowContainer
-          rowRenderer={this.props.rowRenderer}
-          rowHeight={this.props.rowHeight}
-          height={this.props.height === 'auto' ? this.props.height : (this.props.height - this.props.headerHeight) }
-          rows={rows}
-          columns={columns}
-          defaultColWidth={this.defaultColWidth}
-          onScroll={this.onScroll}
-          selectedRows={this.getSelectedRows()}
-          cellMetaData={cellMetaData}
-          rowKey={this.props.rowKey}
-          rowSelection={this.getRowSelectionProps()}
-          isScrolling={this.state.isScrolling || false}
-          onContainerKeydown={this.onKeyDown}
-          onContainerKeyup={this.onKeyUp}
-          onContainerClick={this.deselect}
-          onContainerDoubleClick={this.deselect}
-        />
-
+        { this.props.rowCount === 0 && this.props.emptyRowsView ?
+          <div ref={this.emptyRef} className="table-empty-view">
+            <EmptyRowsView />
+          </div>
+          :
+          <RowContainer
+            rowRenderer={this.props.rowRenderer}
+            rowHeight={this.props.rowHeight}
+            height={this.props.height === 'auto' ? this.props.height : (this.props.height - this.props.headerHeight) }
+            rows={rows}
+            columns={columns}
+            defaultColWidth={this.defaultColWidth}
+            onScroll={this.onScroll}
+            selectedRows={this.getSelectedRows()}
+            cellMetaData={cellMetaData}
+            rowKey={this.props.rowKey}
+            rowSelection={this.getRowSelectionProps()}
+            isScrolling={this.state.isScrolling || false}
+            onContainerKeydown={this.onKeyDown}
+            onContainerKeyup={this.onKeyUp}
+            onContainerClick={this.deselect}
+            onContainerDoubleClick={this.deselect}
+          />
+        }
       </div>
     );
   }

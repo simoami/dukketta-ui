@@ -112,11 +112,12 @@ class Projects extends React.Component {
 
         <Header position="absolute" className={classes.appBar} />
 
-        <Content>
+        <Content topToolbar={(
           <Toolbar className={classes.toolbar}>
             <Typography variant="subheading" style={{ flex: 1 }}>Projects</Typography>
             <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
           </Toolbar>
+        )}>
           <div className={classes.content}>
             <ProjectList
               projects={projectStore.items.toJS()}
@@ -125,7 +126,7 @@ class Projects extends React.Component {
         </Content>
 
         {(projectStore.loading || projectStore.creating || projectStore.updating || projectStore.deleting) &&
-          <CircularProgress className={classes.buttonProgress} />
+          <CircularProgress color="inherit" className={classes.buttonProgress} />
         }
 
         <Menu

@@ -1,0 +1,232 @@
+import React                  from 'react';
+import PropTypes              from 'prop-types';
+import { inject, observer }   from 'mobx-react';
+import { withStyles }         from '@material-ui/core/styles';
+
+// Components
+import { FormattedNumber } from 'react-intl';
+import Table, { TableColumn }           from 'components/Table';
+import ArrowUpIcon                      from '@material-ui/icons/ArrowDropUp';
+import ArrowDownIcon                    from '@material-ui/icons/ArrowDropDown';
+
+const styles = theme => ({
+  headerYear: {
+    color: theme.palette.common.white,
+    display: 'inline-block',
+    background: theme.standards.colors.gray[500],
+    padding: `0 ${theme.spacing.unit}px`,
+    borderRadius: '2px 0 0 2px',
+    lineHeight: 1.875
+  },
+  headerMonth: {
+    display: 'inline-block',
+    background: theme.palette.common.white,
+    padding: `0 ${theme.spacing.unit}px`,
+    borderRadius: '0 2px 2px 0',
+    lineHeight: 1.7
+  },
+  growthValue: {
+    '& svg': {
+      width: 8,
+      height: 8,
+      marginRight: theme.spacing.unit / 2,
+      '&.up': {
+        color: 'mediumseagreen'
+      },
+      '&.down': {
+        color: theme.standards.colors.natural.lightRed
+      }
+    }
+  },
+  tableToolbar: {
+    background: theme.standards.colors.gray[200]
+  },
+  cellClass: {
+    fontSize: '90%',
+    fontWeight: theme.typography.fontWeightRegular,
+    '& .table-cell-value': {
+      height: '100%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }
+  }
+});
+
+const mapStateToProps = stores => ({
+  forecasting: stores.flowForecastingStore.viewModel,
+  viewStore: stores.viewStore,
+  properties: stores.flowStore.viewModel,
+  updatingProperties: stores.flowStore.updating,
+  updatingForecasting: stores.flowForecastingStore.updating,
+  flowStore: stores.flowStore,
+  flowForecastingStore: stores.flowForecastingStore,
+  error: stores.flowForecastingStore.error
+});
+
+@inject(mapStateToProps)
+@observer
+class GrowthProfile extends React.Component {
+
+  growthRows = [];
+
+  growthKeys = {
+    0: 'priceGrowth',
+    1: 'quantityGrowth'
+  };
+
+  getColumns() {
+
+    const columns = [];
+    const { classes, viewType, forecasting } = this.props;
+
+    columns.push(<TableColumn key="name"
+                              headerName=" "
+                              width={140}
+                              headerClass={classes.yearHeader}
+                              pinned
+                              suppressSelection />);
+    { (forecasting.priceGrowth || []).forEach((v, index) => {
+      const key = `p${index + 1}`;
+      const name = `${viewType === 'monthly' ? 'M' : 'Y'}${index + 1}`;
+      const component = React.createElement(TableColumn, {
+        key,
+        headerName: name,
+        width: 100,
+        align: 'center',
+        cellClass: classes.cellClass,
+        cellRenderer: this.cellRenderer,
+        headerRenderer: this.periodHeaderRenderer,
+        editable: this.checkCellEditable,
+        editor: index > 0 ? 'numeric' : null
+      });
+      columns.push(component);
+    })}
+    return columns;
+  }
+
+  rowGetter = (i) => {
+    return this.growthRows[i];
+  };
+
+  getRowCount = () => {
+    if (!Object.keys(this.props.forecasting.model).length) {
+      return 0;
+    }
+    return 2;
+  };
+
+  generateRows = () => {
+
+    const { forecasting } = this.props;
+    const rows = [
+      { key: 'priceGrowth', name: 'Price Growth'},
+      { key: 'quantityGrowth', name: 'Quantity Growth'}
+    ];
+    forecasting.price.forEach((v, index) => {
+
+      const priceGrowth = forecasting.priceGrowth[index];
+      const quantityGrowth = forecasting.quantityGrowth[index];
+      const priceGrowthType = forecasting.priceGrowthType[index];
+      const quantityGrowthType = forecasting.quantityGrowthType[index];
+
+      const colValues = {
+        priceGrowth: priceGrowth,
+        priceGrowthType: priceGrowthType,
+        quantityGrowth: quantityGrowth,
+        quantityGrowthType: quantityGrowthType
+      };
+      rows[0][`data${index+1}`] = colValues;
+      rows[0][`p${index+1}`] = colValues.priceGrowth;
+      rows[1][`data${index+1}`] = colValues;
+      rows[1][`p${index+1}`] = colValues.quantityGrowth;
+    });
+    this.growthRows = rows;
+    return rows;
+  };
+
+  cellRenderer = (params) => {
+
+    const { classes } = this.props;
+    const { column, rowData } = params.dependentValues;
+    const data = rowData[`data${column.colIdx}`];
+    const key = rowData.key;
+    const dataIndex = column.key.substr(1) - 1;
+    const oldValue = parseFloat(rowData[`p${dataIndex}`]) || 0;
+
+    const growthIcon = data[key] > oldValue ?
+      <ArrowUpIcon className="up" viewBox="7 6 10 10"/> :
+      data[key] < oldValue ?
+      <ArrowDownIcon className="down" viewBox="7 7 10 10"/> :
+      null;
+    const isFirst = column.key === 'p1';
+
+    return <div className={classes.growthValue}>
+      { !isFirst && data[`${key}Type`] === 'percent' && growthIcon }
+      <FormattedNumber format="percent" value={params.value / 100} />
+    </div>;
+  };
+
+  periodHeaderRenderer = (column, index) => {
+
+    const { classes, viewType } = this.props;
+    if (viewType === 'yearly') {
+      return <span>Y{index + 1}</span>
+    }
+    const year = Math.ceil((index + 1) / 12);
+    const month = (index % 12) + 1;
+    return month === 1 ?
+      (<span>
+        <span className={classes.headerYear}>Y{year}</span>
+        <span className={classes.headerMonth}>M{month}</span>
+      </span>) :
+      <span>M{month}</span>;
+  };
+
+  checkCellEditable = (col) => {
+
+    return col.key !== 'p1';
+  };
+
+  onRowUpdated = ({ rowIdx, cellKey, updated }) => {
+
+    const forecasting = this.props.forecasting;
+    const dataIndex = cellKey.substr(1) - 1;
+    const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
+    const rowData = [...forecasting[growthKey]]; // copy existing row data
+    const value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    const oldValue = parseFloat(rowData[dataIndex]) || 0;
+    if (value !== oldValue && typeof this.props.onRowUpdated === 'function') {
+      this.props.onRowUpdated(value, growthKey, dataIndex);
+    }
+  };
+
+  render() {
+
+    const rowCount = this.getRowCount();
+
+    if (rowCount) {
+      this.generateRows();
+    }
+
+    return <Table
+      rowGetter={this.rowGetter}
+      rowCount={rowCount}
+      rowHeight={40}
+      headerHeight={26}
+      enableCellSelect={true}
+      onRowUpdated={this.onRowUpdated}
+      getCellActions={this.getCellActions}
+    >
+      { this.getColumns() }
+    </Table>
+  }
+}
+
+GrowthProfile.propTypes = {
+  classes: PropTypes.object.isRequired,
+  viewType: PropTypes.string.isRequired,
+  onRowUpdated: PropTypes.func
+};
+
+export default withStyles(styles)(GrowthProfile);

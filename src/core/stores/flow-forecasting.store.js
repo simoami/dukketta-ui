@@ -1,0 +1,170 @@
+import { observable, action, computed, runInAction } from 'mobx';
+import { createViewModel } from 'mobx-utils';
+
+export default class FlowForecastingStore {
+
+  @observable forecasting = {
+    price: [0,0,0,0,0,0,0,0,0,0],
+    priceGrowth: [0,0,0,0,0,0,0,0,0,0],
+    priceGrowthType: ['none','none','none','none','none','none','none','none','none','none'],
+    quantity: [0,0,0,0,0,0,0,0,0,0],
+    quantityGrowth: [0,0,0,0,0,0,0,0,0,0],
+    quantityGrowthType: ['none','none','none','none','none','none','none','none','none','none'],
+    total: [0,0,0,0,0,0,0,0,0,0]
+  };
+  @observable key = null;
+  @observable loading = false;
+  @observable updating = false;
+  @observable error = null;
+  @observable _viewModel;
+
+  constructor(service, notificationStore) {
+    this.service = service;
+    this.notificationStore = notificationStore;
+  }
+
+  get viewModel() {
+    if (!this._viewModel) {
+      this._viewModel = createViewModel(this.forecasting);
+    }
+    return this._viewModel;
+  }
+
+  @computed get years() {
+
+    const forecasting = this.viewModel;
+    const keys = Object.keys(forecasting.model);
+    const months = keys.reduce((x, k) => Math.max(x, forecasting[k].length), 0);
+    return Math.ceil(months / 12);
+  }
+
+  @action
+  setActive(key) {
+    this.key = key;
+  }
+
+  @action
+  getByFlowId(id) {
+
+    this.loading = true;
+
+    return this.service.getByFlowId(id)
+      .then(
+        forecasting => {
+          runInAction(() => {
+            this.setForecasting(forecasting);
+            this.loading = false;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.loading = false;
+            this.error = error;
+            this.notificationStore.error(error);
+          });
+        }
+      );
+  }
+
+  @action
+  updateByFlowId(id, attributes) {
+
+    this.updating = true;
+
+    this.service.updateByFlowId(id, attributes)
+      .then(
+        forecasting => {
+          runInAction(() => {
+            this.updating = false;
+            this.setForecasting(forecasting);
+            this.notificationStore.info('Forecasting successfully updated');
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.updating = false;
+            this.error = error;
+            this.notificationStore.error(error);
+          });
+        }
+      );
+  }
+
+  // private
+  @action.bound
+  setForecasting(forecasting) {
+
+    this.forecasting = forecasting;
+    this._viewModel = createViewModel(this.forecasting);
+  }
+
+  @action.bound
+  setForecastingScope(size) {
+
+    const keys = Object.keys(this.viewModel.model);
+    keys.forEach((key) => {
+      const years = Math.ceil(this.viewModel[key].length / 12);
+      const diff = size - years;
+      if (diff === 0) {
+        return;
+      }
+      if (diff > 0) {
+        // append zeros
+        this.viewModel[key] = this.viewModel[key].concat(this.getZeroArray(diff * 12));
+      } else {
+        // trim arrays
+        this.viewModel[key] = this.viewModel[key].slice(0, (years + diff) * 12);
+      }
+    });
+  }
+
+  getZeroArray(size) {
+
+    return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
+  }
+
+
+  @action.bound
+  setForecastingElement(key, schedule) {
+    this.viewModel[key] = schedule;
+    const keys = Object.keys(this.viewModel.model);
+    const maxKeyIndex = keys.reduce((maxI,key,i,arr) => this.viewModel[key].length > this.viewModel[arr[maxI]].length ? i : maxI, 0);
+    const maxSize = Math.floor((this.viewModel[keys[maxKeyIndex]].length - 1) / 12) + 1;
+    this.setForecastingScope(maxSize);
+  }
+
+  @action.bound
+  clearForecasting(key) {
+    this.viewModel[key] = this.getZeroArray(this.forecasting[key].length);
+  }
+
+  @action.bound
+  regenerateValues(unitPrice, initialQuantity) {
+
+    const forecasting = this.viewModel;
+    const priceArray = [];
+    const quantityArray = [];
+
+
+    forecasting.priceGrowth.forEach((v, index) => {
+
+      const priceGrowth = forecasting.priceGrowth[index];
+      const quantityGrowth = forecasting.quantityGrowth[index];
+      // const priceGrowthType = forecasting.priceGrowthType[index];
+      // const quantityGrowthType = forecasting.quantityGrowthType[index];
+
+      const priorPrice = index === 0 ? (unitPrice || 0) : priceArray[index - 1];
+      const priorQuantity = index === 0 ? (initialQuantity || 0) : quantityArray[index - 1];
+      const price = Math.round(priorPrice * (100 + priceGrowth)) / 100;
+      const quantity = Math.round(priorQuantity * (100 + quantityGrowth)) / 100;
+
+      priceArray.push(price);
+      quantityArray.push(quantity);
+    });
+    forecasting.price = priceArray;
+    forecasting.quantity = quantityArray;
+  }
+
+
+
+}

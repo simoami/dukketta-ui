@@ -42,7 +42,7 @@ const formats = {
   number: {
     percent: {
       style: 'percent',
-      minimumFractionDigits: 2
+      maximumFractionDigits: 2
     },
     decimal: {
       style: 'decimal',

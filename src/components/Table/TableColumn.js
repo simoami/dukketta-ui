@@ -16,13 +16,13 @@ export default class TableColumn extends React.Component {
   }
 
   static mapChildColumns(columnProps) {
-    return React.Children.map(columnProps.children, (child) => {
-      return child ? TableColumn.toColDef(child.props, child.key) : null;
+    return React.Children.map(columnProps.children, (child, index) => {
+      return child ? TableColumn.toColDef(child.props, child.key, index) : null;
     })
   }
 
-  static toColDef(columnProps, key) {
-    let colDef = TableColumn.createColDefFromGridColumn(columnProps, key);
+  static toColDef(columnProps, key, index) {
+    let colDef = TableColumn.createColDefFromGridColumn(columnProps, key, index);
     if (TableColumn.hasChildColumns(columnProps)) {
       colDef.children = TableColumn.getChildColDefs(columnProps.children);
     }
@@ -39,8 +39,8 @@ export default class TableColumn extends React.Component {
     });
   }
 
-  static createColDefFromGridColumn(columnProps, key) {
-    let colDef = { key };
+  static createColDefFromGridColumn(columnProps, key, index) {
+    let colDef = { key, colIdx: index };
     TableColumn.assign(colDef, columnProps);
     delete colDef.children;
     return colDef;

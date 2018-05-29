@@ -9,6 +9,7 @@ import AssemblyStore  from './assembly.store';
 import FlowStore  from './flow.store';
 import FlowPresetStore  from './flow-preset.store';
 import FlowPricingStore  from './flow-pricing.store';
+import FlowForecastingStore  from './flow-forecasting.store';
 import {
   projectService,
   entityService,
@@ -16,6 +17,7 @@ import {
   flowService,
   flowPresetService,
   flowPricingService,
+  flowForecastingService,
   userService
 } from 'core/services';
 
@@ -33,6 +35,7 @@ export const assemblyStore = new AssemblyStore(assemblyService, flowService, not
 export const flowStore = new FlowStore(flowService, assemblyStore, notificationStore);
 export const flowPresetStore = new FlowPresetStore(flowPresetService);
 export const flowPricingStore = new FlowPricingStore(flowPricingService, notificationStore);
+export const flowForecastingStore = new FlowForecastingStore(flowForecastingService, notificationStore);
 
 window.flowStore = flowStore;
 window.viewStore = viewStore;

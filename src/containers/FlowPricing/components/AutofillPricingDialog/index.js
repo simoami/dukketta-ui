@@ -292,6 +292,7 @@ class AutofillPricingDialog extends React.PureComponent {
                 rowHeight={28}
                 headerHeight={26}
                 height={120}
+                emptyRowsView={EmptyRowsView}
                 onRowUpdated={this.onTableRowUpdated}
               >
                 <TableColumn key="period" headerName="SCHEDULE" width={140} cellRenderer={this.periodRenderer} />
@@ -309,6 +310,19 @@ class AutofillPricingDialog extends React.PureComponent {
 
     );
 
+  }
+}
+
+import ListItem from '@material-ui/core/ListItem';
+import ListItemText from '@material-ui/core/ListItemText';
+
+class EmptyRowsView extends React.Component {
+  render() {
+    return (
+      <ListItem>
+        <ListItemText secondary="Set the total amount to show a preview." />
+      </ListItem>
+    );
   }
 }
 

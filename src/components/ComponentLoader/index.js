@@ -15,7 +15,7 @@ const styles = () => ({
 
 const ComponentLoader = ({ isLoading, error, pastDelay, classes }) => {
   if (isLoading) {
-    return pastDelay ? <CircularProgress className={classes.root} /> : null;
+    return pastDelay ? <CircularProgress color="primary" className={classes.root} /> : null;
   }
   if (error) {
     return (
