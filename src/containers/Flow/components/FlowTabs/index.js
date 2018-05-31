@@ -5,6 +5,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import { darken }       from '@material-ui/core/styles/colorManipulator';
 
 // Components
+import { FormattedMessage }   from 'react-intl';
 import Button                 from '@material-ui/core/Button';
 import { NavLink }            from 'react-router-dom';
 
@@ -132,13 +133,16 @@ class FlowTabs extends React.Component {
     return (
       <div className={classes.root}>
         <Button component={NavLink} to={`${match.url}`} exact className={classes.tab}>
-          Properties
+          <FormattedMessage id="flows.properties.title" />
         </Button>
         <Button component={NavLink} to={`${match.url}/pricing`} className={classes.tab}>
-          Pricing
+          <FormattedMessage id="flows.pricing.title" />
         </Button>
         <Button component={NavLink} to={`${match.url}/forecasting`} className={classes.tab}>
-          Forecasting
+          <FormattedMessage id="flows.forecasting.title" />
+        </Button>
+        <Button component={NavLink} to={`${match.url}/output`} className={classes.tab}>
+          <FormattedMessage id="flows.output.title" />
         </Button>
       </div>
     );
