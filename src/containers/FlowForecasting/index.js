@@ -228,9 +228,9 @@ class FlowForecasting extends React.Component {
               Description tbd.
             </Typography>
 
-            <div className={classes.tableToolbar}>
-              <Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>
-            </div>
+            {/*<div className={classes.tableToolbar}>*/}
+              {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
+            {/*</div>*/}
 
             <SummaryTable
               viewType={viewType}
