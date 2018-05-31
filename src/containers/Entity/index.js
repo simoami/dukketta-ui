@@ -37,7 +37,7 @@ const styles = theme => ({
   },
   toolbar: {
     background: 'white',
-    boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
+    boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
     paddingRight: theme.spacing.unit * 2
   },
