@@ -74,6 +74,11 @@ const FlowForecasting = Loadable({
   loading: ComponentLoader
 });
 
+const FlowOutput = Loadable({
+  loader: () => import(/* webpackChunkName: "flow-output" */ 'containers/FlowOutput'),
+  loading: ComponentLoader
+});
+
 const FlowModal = Loadable({
   loader: () => import(/* webpackChunkName: "flow-modal" */ 'containers/FlowModal'),
   loading: () => null
@@ -165,7 +170,7 @@ class Entity extends React.Component {
                 <Route exact path={props.match.path} render={ props => (<FlowProperties {...props} />) } />
                 <Route path={`${props.match.path}/pricing`} render={ props => (<FlowPricing {...props} />) } />
                 <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting {...props} />) } />
-
+                <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput {...props} />) } />
               </FlowContainer>
             )}/>
         </Content>
