@@ -14,13 +14,15 @@ const styles = theme => ({
   },
   gutters: theme.mixins.gutters(),
   toolbar: {
-    minHeight: theme.mixins.toolbar.minHeight
+    minHeight: theme.mixins.toolbar.minHeight,
+    position: 'relative'
   },
   scrollView: {
     height: `calc(100vh - ${theme.mixins.toolbar.minHeight * 2}px)`
   },
   shadow: {
-    boxShadow: '0 2px 4px rgba(0,0,0,0.04)'
+    boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
+    zIndex: 1
   }
 });
 
@@ -33,7 +35,10 @@ class Content extends React.PureComponent {
 
   onScroll = (pos) => {
 
-    this.setState({ hasShadow: pos > 0 });
+    const hasShadow = pos > 0;
+    if (this.props.topToolbar && this.state.hasShadow !== hasShadow) {
+      this.setState({ hasShadow });
+    }
   };
 
   render() {
@@ -45,9 +50,11 @@ class Content extends React.PureComponent {
     return (
       <main className={classes.root} {...props}>
         <div className={classes.toolbar} />
-        <div className={classnames({ [classes.toolbar]: true, [classes.shadow]: hasShadow })}>
-          { topToolbar }
-        </div>
+        { topToolbar &&
+          <div className={classnames({[classes.toolbar]: true, [classes.shadow]: hasShadow})}>
+            {topToolbar}
+          </div>
+        }
         <ScrollView className={classes.scrollView} onScroll={this.onScroll}>
           {children}
         </ScrollView>
@@ -57,7 +64,8 @@ class Content extends React.PureComponent {
 }
 
 Content.propTypes = {
-  classes: PropTypes.object.isRequired
+  classes: PropTypes.object.isRequired,
+  topToolbar: PropTypes.object
 };
 
 Content.defaultProps = {};
