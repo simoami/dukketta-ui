@@ -119,17 +119,17 @@ export default class FlowPricingStore {
   setPricingScope(size) {
     const keys = Object.keys(this.viewModel.model);
     keys.forEach((key) => {
-      const years = Math.ceil(this.viewModel[key].length / 12);
-      const diff = size - years;
+      const months = this.viewModel[key].length;
+      const diff = size * 12 - months;
       if (diff === 0) {
         return;
       }
       if (diff > 0) {
         // append zeros
-        this.viewModel[key] = this.viewModel[key].concat(this.getZeroArray(diff * 12));
+        this.viewModel[key] = this.viewModel[key].concat(this.getZeroArray(diff));
       } else {
         // trim arrays
-        this.viewModel[key] = this.viewModel[key].slice(0, (years + diff) * 12);
+        this.viewModel[key] = this.viewModel[key].slice(0, (months + diff));
       }
     });
   }
