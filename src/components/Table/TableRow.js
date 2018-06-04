@@ -9,10 +9,10 @@ import { lighten }            from '@material-ui/core/styles/colorManipulator';
 
 const styles = theme => ({
   bodyRow: {
-    display: 'inline-flex',
+    display: 'block',
     boxSizing: 'border-box',
     transition: 'background-color 0.1s',
-    whiteSpace: 'nowrap'
+    minWidth: '100%'
   },
   focusRow: {
     backgroundColor: lighten(theme.standards.colors.gray[200], 0.4)
@@ -119,6 +119,20 @@ class TableRow extends React.PureComponent {
     return cells;
   };
 
+  getTotalWidth = () => {
+    const { pinned } = this.props;
+    let width = 0;
+    if (this.props.columns) {
+      this.props.columns
+        .filter(c => isColPinnedToSide(c, pinned) && !c.hide)
+        .forEach((column) => {
+          width = width + column.width;
+        });
+    }
+    return width;
+  };
+
+
   getCellValue = (key) => {
     let val;
     if (key === 'select-row') {
@@ -142,12 +156,14 @@ class TableRow extends React.PureComponent {
       [classes.selectedRow]: this.props.isSelected
     });
 
+    const cells = this.getCells();
+
     let style = {
+      width: this.getTotalWidth(),
       height: this.props.height,
       contain: 'layout'
     };
 
-    const cells = this.getCells();
 
     const events = {
       onMouseOver: this.props.onFocusRow({ row: this.props.idx }),

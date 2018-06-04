@@ -12,49 +12,6 @@ const styles = theme => ({
   root: {
     boxSizing: 'border-box',
     borderBottom: `1px solid ${theme.palette.divider}`
-  },
-  tableBody: {
-    boxSizing: 'border-box',
-    width: '100%',
-    height: '100%',
-    display: 'flex'
-    // position: 'absolute'
-  },
-  pinnedLeftColsViewport: {
-    overflow: 'hidden'
-  },
-  pinnedLeftColsContainer: {
-    // display: 'table-row-group',
-    position: 'relative'
-  },
-  pinnedRightColsViewport: {
-    overflowX: 'hidden',
-    overflowY: 'auto'
-  },
-  pinnedRightColsContainer: {
-    display: 'inline-block',
-    position: 'relative'
-  },
-  bodyViewportWrapper: {
-    flex: 1,
-    height: '100%',
-    overflow: 'hidden'
-  },
-  bodyViewport: {
-    overflow: 'auto',
-    height: '100%'
-  },
-  bodyContainer: {
-    position: 'relative'
-  },
-  bodyRow: {
-    boxSizing: 'border-box',
-    transition: 'background-color 0.1s',
-    whiteSpace: 'nowrap',
-    display: 'inline-flex',
-    '&:hover .table-cell': {
-      backgroundColor: theme.standards.colors.gray[200]
-    }
   }
 });
 
