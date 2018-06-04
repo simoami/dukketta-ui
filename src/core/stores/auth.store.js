@@ -20,6 +20,7 @@ export default class AuthStore {
   login = (email, password) => {
 
     this.loggingIn = true;
+    this.error = null;
 
     return this.service.login(email, password)
       .then(
@@ -41,6 +42,8 @@ export default class AuthStore {
 
   @action
   logout = () => {
+
+    this.error = null;
     this.loggedIn = false;
     this.me = null;
     return this.service.logout();

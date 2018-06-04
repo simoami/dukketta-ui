@@ -76,7 +76,16 @@ function register(user) {
     body: JSON.stringify(user)
   };
 
-  return fetch(`${serverUrl}/users`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users`, requestOptions)
+    .then(response => {
+      if (response.status === 422) {
+        return Promise.reject('Email already exists');
+      }
+      if (!response.ok) {
+        return Promise.reject(response.statusText);
+      }
+      return response.json();
+    });
 }
 
 function update(user) {

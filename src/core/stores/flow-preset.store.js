@@ -21,6 +21,7 @@ export default class FlowPresetStore {
   getAll() {
 
     this.loading = true;
+    this.error = null;
 
     return this.service.getAll()
       .then(

@@ -44,7 +44,6 @@ const styles = () => ({
 
 const mapStateToProps = stores => ({
   projectStore: stores.projectStore,
-  entityStore: stores.entityStore,
   viewStore: stores.viewStore,
   creating: stores.entityStore.creating,
   updating: stores.entityStore.updating,
@@ -132,7 +131,6 @@ class EntityModal extends React.Component {
       onClose,
       onConfirm,
       projectStore,
-      entityStore,
       viewStore,
       ...props
     } = this.props;
@@ -170,8 +168,8 @@ class EntityModal extends React.Component {
                 multiline
                 rowsMax={4}
                 margin="none"
-                label="Summary"
-                placeholder="Optionally give a summary"
+                label="Description"
+                placeholder="Optionally give a description"
                 // InputLabelProps={{ shrink: true }}
                 value={ description || '' }
                 onChange={this.onChange('description')}

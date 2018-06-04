@@ -26,20 +26,32 @@ const styles1 = theme => ({
   }
 });
 
-@inject('userStore', 'notificationStore')
+const mapStateToProps = stores => ({
+  userStore: stores.userStore,
+  notificationStore: stores.notificationStore,
+  viewStore: stores.viewStore,
+  registering: stores.userStore.registering,
+  registered: stores.userStore.registered,
+  error: stores.entityStore.error
+});
+@inject(mapStateToProps)
+@inject('viewStore', 'userStore', 'notificationStore')
 @observer
 class SignupPage extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      user: {
-        email: '',
-        password: '',
-        firstName: '',
-        lastName: ''
-      },
-      submitted: false
-    };
+
+  state = {
+    user: {
+      email: '',
+      password: '',
+      firstName: '',
+      lastName: ''
+    },
+    submitted: false
+  };
+
+  componentDidMount() {
+
+    this.props.viewStore.hideLoadingMask();
   }
 
   handleChange = name => ({ target }) => {

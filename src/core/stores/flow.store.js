@@ -41,6 +41,7 @@ export default class FlowStore {
   getAllByAssemblyId(id) {
 
     this.loading = true;
+    this.error = null;
 
     return this.service.getAllByAssemblyId(id)
       .then(
@@ -64,6 +65,7 @@ export default class FlowStore {
   getById(id) {
 
     this.loading = true;
+    this.error = null;
 
     this.service.getById(id)
       .then(
@@ -87,6 +89,7 @@ export default class FlowStore {
   create(item) {
 
     this.creating = true;
+    this.error = null;
 
     this.service.create(item)
       .then(
@@ -114,6 +117,7 @@ export default class FlowStore {
   updateById(id, attributes) {
 
     this.updating = true;
+    this.error = null;
 
     this.service.updateById(id, attributes)
       .then(
@@ -141,6 +145,7 @@ export default class FlowStore {
   destroy(item) {
 
     this.deleting = true;
+    this.error = null;
 
     return this.service.deleteById(item.id)
       .then(

@@ -28,7 +28,7 @@ configure({ enforceActions: true });
 export const viewStore = new ViewStore();
 export const notificationStore = window.notificationStore = new NotificationStore();
 export const authStore = new AuthStore(userService);
-export const userStore = new UserStore(userService);
+export const userStore = new UserStore(userService, notificationStore);
 export const projectStore = new ProjectStore(projectService, entityService, notificationStore);
 export const entityStore = new EntityStore(entityService, projectStore, notificationStore);
 export const assemblyStore = new AssemblyStore(assemblyService, flowService, notificationStore);

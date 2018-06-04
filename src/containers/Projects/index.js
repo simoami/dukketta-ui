@@ -12,6 +12,7 @@ import CircularProgress       from '@material-ui/core/CircularProgress';
 import Divider                from '@material-ui/core/Divider';
 import Menu                   from '@material-ui/core/Menu';
 import MenuItem               from '@material-ui/core/MenuItem';
+import ProjectModal           from 'containers/ProjectModal';
 import EntityModal            from 'containers/EntityModal';
 import ReportIcon             from '@material-ui/icons/Equalizer';
 import EditIcon               from '@material-ui/icons/Edit';
@@ -71,12 +72,13 @@ class Projects extends React.Component {
 
   onShowCreateProject = () => {
 
+    this.props.viewStore.setSelected(null);
     this.props.viewStore.toggleCreateProjectDialog();
   };
 
   onShowEditProject = () => {
 
-    this.props.viewStore.toggleProjectContextMenu();
+    this.props.viewStore.toggleCreateProjectDialog();
   };
 
   onShowEditEntity = () => {
@@ -87,6 +89,15 @@ class Projects extends React.Component {
   loadData = () => {
 
     this.props.projectStore.getAll();
+  };
+
+  onConfirmCreateEditProject = (project) => {
+
+    if (project.id) {
+      this.props.projectStore.update(project);
+    } else {
+      this.props.projectStore.create(project);
+    }
   };
 
   onConfirmCreateEditEntity = (entity) => {
@@ -173,6 +184,14 @@ class Projects extends React.Component {
           open={this.props.viewStore.isDeleteEntityPromptShown}
           onClose={() => this.props.viewStore.toggleDeleteEntityPrompt()}
           onConfirm={() => this.props.projectStore.deleteProjectEntity(this.props.viewStore.selected)}
+        />
+
+        <ProjectModal
+          fullWidth
+          project={this.props.viewStore.selected}
+          open={this.props.viewStore.isCreateProjectDialogShown}
+          onClose={() => this.props.viewStore.toggleCreateProjectDialog()}
+          onConfirm={this.onConfirmCreateEditProject}
         />
 
         <EntityModal

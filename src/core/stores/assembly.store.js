@@ -29,6 +29,7 @@ export default class AssemblyStore {
   getAll(id) {
 
     this.loading = true;
+    this.error = null;
 
     return this.service.getAll(id)
       .then(
@@ -53,6 +54,7 @@ export default class AssemblyStore {
 
     this.loading = true;
     this.item = null;
+    this.error = null;
 
     this.service.getById(entityId, id)
       .then(
@@ -76,6 +78,7 @@ export default class AssemblyStore {
   create(entityId, item) {
 
     this.creating = true;
+    this.error = null;
 
     this.service.create(entityId, item)
       .then(
@@ -101,6 +104,7 @@ export default class AssemblyStore {
   updateById(entityId, item, attributes) {
 
     this.updating = true;
+    this.error = null;
 
     this.service.updateById(entityId, item.id, attributes)
       .then(
@@ -127,6 +131,7 @@ export default class AssemblyStore {
   destroy(entityId, item) {
 
     this.deleting = true;
+    this.error = null;
 
     return this.service.deleteById(entityId, item.id)
       .then(
@@ -152,6 +157,7 @@ export default class AssemblyStore {
   deleteAssemblyFlow(item) {
 
     this.deleting = true;
+    this.error = null;
 
     return this.flowService.deleteById(item.id)
       .then(
@@ -174,6 +180,7 @@ export default class AssemblyStore {
 
   @action
   removeFlowFromAssemblies(item) {
+
     const flowId = item.id;
     const assemblyId = item.assemblyId;
     const assembly = this.items.find(p => p.id === assemblyId);

@@ -32,21 +32,26 @@ const styles1 = theme => ({
 
 
 
-@inject('authStore', 'notificationStore')
+@inject('viewStore', 'authStore', 'notificationStore')
 @observer
 class LoginPage extends Component {
-  constructor(props) {
-    super(props);
+
+  state = {
+    email: '',
+    password: '',
+    submitted: false,
+    showPassword: false
+  };
+
+  componentDidMount() {
+
     // reset login status
-    props.authStore.logout();
-    this.state = {
-      email: '',
-      password: '',
-      submitted: false,
-      showPassword: false
-    };
+    this.props.authStore.logout();
+    this.props.viewStore.hideLoadingMask();
   }
+
   handleChange = name => ({ target }) => {
+
     this.setState({
       [name]: target.value
     });
@@ -102,7 +107,7 @@ class LoginPage extends Component {
     const { email, password, emailError, passwordError, submitted, showPassword } = this.state;
 
     if (authStore.loggedIn) {
-      // registration successful. now take user to login
+      // sign in successful. now take user to home
       return <Redirect to="/" />
     }
 

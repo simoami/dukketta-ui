@@ -29,6 +29,7 @@ export default class ProjectStore {
   getAll() {
 
     this.loading = true;
+    this.error = null;
 
     return this.service.getAll()
       .then(
@@ -52,6 +53,7 @@ export default class ProjectStore {
   getById(id) {
 
     this.loading = true;
+    this.error = null;
 
     this.service.getById(id)
       .then(
@@ -77,6 +79,7 @@ export default class ProjectStore {
   create(item) {
 
     this.creating = true;
+    this.error = null;
 
     this.service.create(item)
       .then(
@@ -84,6 +87,7 @@ export default class ProjectStore {
           runInAction(() => {
             this.creating = false;
             this.item = item;
+            this.items = this.items.concat(item);
             this.notificationStore.info(`Project "${item.name}" successfully created`);
           });
         },
@@ -101,6 +105,7 @@ export default class ProjectStore {
   update(item) {
 
     this.updating = true;
+    this.error = null;
 
     this.service.update(item)
       .then(
@@ -108,6 +113,8 @@ export default class ProjectStore {
           runInAction(() => {
             this.updating = false;
             this.item = item;
+            const idx = this.items.findIndex(i => i.id === item.id);
+            this.items[idx] = item;
             this.notificationStore.info(`Project "${item.name}" successfully updated`);
           });
         },
@@ -125,6 +132,7 @@ export default class ProjectStore {
   destroy(item) {
 
     this.deleting = true;
+    this.error = null;
 
     return this.service.deleteById(item.id)
       .then(
@@ -150,6 +158,7 @@ export default class ProjectStore {
   deleteProjectEntity(item) {
 
     this.deleting = true;
+    this.error = null;
 
     return this.entityService.deleteById(item.id)
       .then(

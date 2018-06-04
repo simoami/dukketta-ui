@@ -25,30 +25,31 @@ const styles1 = theme => ({
   }
 });
 
-@inject('userStore', 'notificationStore')
+@inject('viewStore', 'userStore', 'notificationStore')
 @observer
 class RecoverPassword extends Component {
-  constructor(props) {
-    super(props);
 
-    this.state = {
-      password: '',
-      repeatPassword: '',
-      passwordError: '',
-      repeatPasswordError: '',
-      submitted: false
-    };
-    this.handleChange = this.handleChange.bind(this);
-    this.handleSubmit = this.handleSubmit.bind(this);
-    this.isValid = this.isValid.bind(this);
+  state = {
+    password: '',
+    repeatPassword: '',
+    passwordError: '',
+    repeatPasswordError: '',
+    submitted: false
+  };
+
+  componentDidMount() {
+
+    this.props.viewStore.hideLoadingMask();
   }
+
   handleChange = name => ({ target }) => {
     this.setState({
       [name]: target.value
     });
     this.isValid(name);
-  }
-  isValid(name) {
+  };
+
+  isValid = (name) => {
     let passwordError, repeatPasswordError;
     const value = this.state[name];
     if (name === 'password') {
@@ -72,8 +73,9 @@ class RecoverPassword extends Component {
       repeatPasswordError
     });
     return !(passwordError || repeatPasswordError);
-  }
-  handleSubmit(e) {
+  };
+
+  handleSubmit = (e) => {
     e.preventDefault();
     this.setState({
       submitted: true
@@ -84,7 +86,7 @@ class RecoverPassword extends Component {
     if (this.isValid('password') && this.isValid('repeatPassword')) {
       this.props.userStore.resetPassword(password);
     }
-  }
+  };
 
   render() {
 

@@ -62,6 +62,7 @@ export default class FlowPricingStore {
   getByFlowId(id) {
 
     this.loading = true;
+    this.error = null;
 
     return this.service.getByFlowId(id)
       .then(
@@ -85,6 +86,7 @@ export default class FlowPricingStore {
   updateByFlowId(id, attributes) {
 
     this.updating = true;
+    this.error = null;
 
     this.service.updateByFlowId(id, attributes)
       .then(

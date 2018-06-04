@@ -25,27 +25,29 @@ const styles1 = theme => ({
   }
 });
 
-@inject('userStore', 'notificationStore')
+@inject('viewStore', 'userStore', 'notificationStore')
 @observer
 class RecoverPassword extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      email: '',
-      emailError: '',
-      submitted: false
-    };
-    this.handleChange = this.handleChange.bind(this);
-    this.handleSubmit = this.handleSubmit.bind(this);
-    this.isValid = this.isValid.bind(this);
+
+  state = {
+    email: '',
+    emailError: '',
+    submitted: false
+  };
+
+  componentDidMount() {
+
+    this.props.viewStore.hideLoadingMask();
   }
+
   handleChange = name => ({ target }) => {
     this.setState({
       [name]: target.value
     });
     this.isValid(name);
-  }
-  isValid(name) {
+  };
+
+  isValid = (name) => {
     let emailError;
     const value = this.state[name];
     if (name === 'email') {
@@ -59,8 +61,9 @@ class RecoverPassword extends Component {
       emailError
     });
     return !emailError;
-  }
-  handleSubmit(e) {
+  };
+
+  handleSubmit = (e) => {
     e.preventDefault();
     this.setState({
       submitted: true
@@ -71,7 +74,8 @@ class RecoverPassword extends Component {
     if (this.isValid('email')) {
       this.props.userStore.recoverPassword(email);
     }
-  }
+  };
+
   render() {
 
     const { classes, userStore } = this.props;
