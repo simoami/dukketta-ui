@@ -9,7 +9,7 @@ function isLocal() {
 
 function copy(obj, include=[], exclude=[]) {
 
-  return Object.keys(obj).reduce((target, k) => {
+  return Object.keys(obj || {}).reduce((target, k) => {
 
     if (exclude.length) {
       if (exclude.indexOf(k) < 0) target[k] = obj[k];
