@@ -108,7 +108,7 @@ class LoginPage extends Component {
 
     if (authStore.loggedIn) {
       // sign in successful. now take user to home
-      return <Redirect to="/" />
+      return <Redirect to={authStore.targetUrl} />
     }
 
     return (
@@ -117,11 +117,10 @@ class LoginPage extends Component {
         <header>
           <Logo/>
         </header>
-        { notificationStore.open &&
-          <NotificationBar type={notificationStore.type} message={ notificationStore.message } effect="scale" />
+        { authStore.error &&
+          <NotificationBar type="error" message={ authStore.error } effect="scale" />
         }
         <form
-            ref={ form => (this.loginForm = form) }
             onSubmit={ this.handleSubmit }
           >
           <div className="content">
