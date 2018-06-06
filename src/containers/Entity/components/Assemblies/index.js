@@ -262,7 +262,7 @@ class Assemblies extends Component {
                       </ListItem>
                     </div>
                   ))}
-                  { (assembly.name !== 'Default Assembly' && (!assembly.flows || !assembly.flows.length)) && (
+                  { (!assembly.flows || !assembly.flows.length) && (
                     <ListItem dense disableGutters>
                       <ListItemText
                         className="empty-list"

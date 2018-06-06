@@ -150,13 +150,13 @@ export default class ViewStore {
 
   hideLoadingMask() {
 
-    const ele = document.getElementById('ipl-progress-indicator');
-    if (ele) {
+    const el = document.getElementById('ipl-progress-indicator');
+    if (el) {
       // fade out
-      ele.classList.add('available');
+      el.classList.add('available');
       setTimeout(() => {
         // remove from DOM
-        ele.outerHTML = ''
+        el.parentNode.removeChild(el);
       }, 2000);
     }
   }

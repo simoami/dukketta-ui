@@ -85,9 +85,9 @@ export default class AssemblyStore {
         item => {
           runInAction(() => {
             this.creating = false;
-            this.item = item;
-            this.items.push(item);
-            this.notificationStore.info(`Assembly "${item.name}" successfully created`);
+            this.item = Object.assign({ flows: [] }, item);
+            this.items.push(this.item);
+            this.notificationStore.info(`Assembly "${this.item.name}" successfully created`);
           });
         },
         error => {
@@ -195,7 +195,7 @@ export default class AssemblyStore {
     const assemblyId = item.assemblyId;
     const assembly = this.items.find(p => p.id === assemblyId);
     if (assembly) {
-      assembly.flows = assembly.flows.concat(item);
+      assembly.flows = (assembly.flows || []).concat(item);
     }
   }
 
