@@ -147,6 +147,12 @@ class FlowPricing extends React.Component {
     this.loadData(flowId);
   }
 
+  componentWillUnmount() {
+
+    this.props.properties.reset();
+    this.props.pricing.reset();
+  }
+
   loadData = (id) => {
 
     this.props.flowPricingStore.getByFlowId(id);

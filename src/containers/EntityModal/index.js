@@ -17,21 +17,6 @@ import MenuItem               from '@material-ui/core/MenuItem';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 import NotificationBar        from 'components/NotificationBar'
 
-const entityTypes = [
-  {
-    value: 'product',
-    label: 'Product'
-  },
-  {
-    value: 'service',
-    label: 'Service'
-  },
-  {
-    value: 'other',
-    label: 'Other'
-  }
-];
-
 const styles = () => ({
   buttonProgress: {
     position: 'absolute',
@@ -74,7 +59,7 @@ class EntityModal extends React.Component {
     if (nextProps.open && !open) {
       // just opening dialog, so copy attributes from passed external prop
       const entity = Object.assign({type: 'product'},
-        copy(nextProps.entity, ['id', 'name', 'description', 'type', 'projectId', 'userId'])
+        copy(nextProps.entity, ['id', 'name', 'description', 'projectId', 'userId'])
       );
       return {
         entity,
@@ -134,7 +119,7 @@ class EntityModal extends React.Component {
       viewStore,
       ...props
     } = this.props;
-    const { entity: { id, name, description, projectId, type } } = this.state;
+    const { entity: { id, name, description, projectId } } = this.state;
     const projects = projectStore.items;
 
     return (
@@ -174,24 +159,6 @@ class EntityModal extends React.Component {
                 value={ description || '' }
                 onChange={this.onChange('description')}
               />
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                select
-                margin="none"
-                label="Type"
-                placeholder="Select the type"
-                InputLabelProps={{ shrink: true }}
-                value={ type || 'product' }
-                onChange={this.onChange('type')}
-              >
-                {entityTypes.map(option => (
-                  <MenuItem key={option.value} value={option.value}>
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </TextField>
             </Grid>
             { !entity &&
             <Grid item xs={12} md={6}>

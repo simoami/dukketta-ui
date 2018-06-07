@@ -58,7 +58,7 @@ const localeMapping = {
 };
 
 const mapStateToProps = stores => ({
-  item: stores.flowStore.viewModel,
+  properties: stores.flowStore.viewModel,
   flowStore: stores.flowStore,
   updating: stores.flowStore.updating,
   error: stores.flowStore.error
@@ -74,6 +74,12 @@ class FlowProperties extends React.Component {
     assetUsefulLifeError: null
   };
 
+  componentWillUnmount() {
+
+    this.props.properties.reset();
+  }
+
+
   toLocaleKey(prefix, key) {
     return `${prefix}${localeMapping[key] || key}`;
   }
@@ -83,7 +89,7 @@ class FlowProperties extends React.Component {
     if (name === 'assetUsefulLife') {
       value = parseInt(value, 10);
     }
-    this.props.item[name] = value;
+    this.props.properties[name] = value;
     this.isValid(name);
   };
 
@@ -91,7 +97,7 @@ class FlowProperties extends React.Component {
     let initialQuantityError;
     let assetUsefulLifeError;
 
-    const value = this.props.item[name];
+    const value = this.props.properties[name];
     if (name === 'initialQuantity') {
       if (!value) {
         initialQuantityError = 'Initial Quantity is required';
@@ -110,13 +116,13 @@ class FlowProperties extends React.Component {
   };
 
   onSave = () => {
-    const { item } = this.props;
-    item.submit();
-    this.props.flowStore.updateById(item.id, item.model);
+    const { properties } = this.props;
+    properties.submit();
+    this.props.flowStore.updateById(properties.id, properties.model);
   };
 
   onReset = () => {
-    this.props.item.reset();
+    this.props.properties.reset();
   };
 
 
@@ -127,7 +133,7 @@ class FlowProperties extends React.Component {
       assetUsefulLifeError
     } = this.state;
 
-    const { classes, item, updating, intl } = this.props;
+    const { classes, properties, updating, intl } = this.props;
 
     return (
       <div className={classes.root}>
@@ -136,8 +142,8 @@ class FlowProperties extends React.Component {
           <Grid item xs={12}>
             <FormControl>
               <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
-              <FlowLabel type={item.type} className={classes.labelControl}>
-                <FormattedMessage id={`flows.common.type.${item.type}`} />
+              <FlowLabel type={properties.type} className={classes.labelControl}>
+                <FormattedMessage id={`flows.common.type.${properties.type}`} />
               </FlowLabel>
             </FormControl>
           </Grid>
@@ -149,7 +155,7 @@ class FlowProperties extends React.Component {
               margin="none"
               label={<FormattedMessage id="common.labels.name" />}
               placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
-              value={ item.name || '' }
+              value={ properties.name || '' }
               onChange={this.onChange('name')}
             />
           </Grid>
@@ -163,7 +169,7 @@ class FlowProperties extends React.Component {
               label={<FormattedMessage id="common.labels.description" />}
               placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
               // InputLabelProps={{ shrink: true }}
-              value={ item.description || '' }
+              value={ properties.description || '' }
               onChange={this.onChange('description')}
             />
           </Grid>
@@ -176,7 +182,7 @@ class FlowProperties extends React.Component {
               label={<FormattedMessage id="flows.common.cashFlow.label" />}
               placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
               InputLabelProps={{ shrink: true }}
-              value={ item.cashFlow || '' }
+              value={ properties.cashFlow || '' }
               onChange={this.onChange('cashFlow')}
             >
               {cashFlowOptions.map((option) => (
@@ -193,7 +199,7 @@ class FlowProperties extends React.Component {
               label={<FormattedMessage id="flows.common.profitLoss.label" />}
               placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
               InputLabelProps={{ shrink: true }}
-              value={ item.profitLoss || '' }
+              value={ properties.profitLoss || '' }
               onChange={this.onChange('profitLoss')}
             >
               {profitLossOptions.map((option) => (
@@ -210,7 +216,7 @@ class FlowProperties extends React.Component {
               label={<FormattedMessage id="flows.common.balanceSheet.label" />}
               placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
               InputLabelProps={{ shrink: true }}
-              value={ item.balanceSheet || '' }
+              value={ properties.balanceSheet || '' }
               onChange={this.onChange('balanceSheet')}
             >
               {balanceSheetOptions.map((option) => (
@@ -224,7 +230,7 @@ class FlowProperties extends React.Component {
               fullWidth
               type="number"
               margin="none"
-              disabled={!(item.balanceSheet === 'assets' && item.cashFlow === 'investing' && item.profitLoss === 'indirect')}
+              disabled={!(properties.balanceSheet === 'assets' && properties.cashFlow === 'investing' && properties.profitLoss === 'indirect')}
               label={<FormattedMessage id="flows.common.assetUsefulLife.label" />}
               InputLabelProps={{ shrink: true }}
               InputProps={{
@@ -232,19 +238,19 @@ class FlowProperties extends React.Component {
               }}
               helperText={assetUsefulLifeError}
               error={!!assetUsefulLifeError}
-              value={String(item.assetUsefulLife) || ''}
+              value={String(properties.assetUsefulLife) || ''}
               onChange={this.onChange('assetUsefulLife')}
             />
           </Grid>
           
           <Grid item xs={12} className={classes.actionBar}>
-            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!item.isDirty}>
+            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!properties.isDirty}>
               <FormattedMessage id="common.actions.reset" />
             </Button>
-            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>
+            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!properties.isDirty}>
               {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
             </Button>
-            {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>*/}
+            {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!properties.isDirty}>*/}
               {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
             {/*</Button>*/}
           </Grid>

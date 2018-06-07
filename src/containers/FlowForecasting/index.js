@@ -100,6 +100,12 @@ class FlowForecasting extends React.Component {
     this.loadData(flowId);
   }
 
+  componentWillUnmount() {
+
+    this.props.properties.reset();
+    this.props.forecasting.reset();
+  }
+
   loadData = (id) => {
 
     this.props.flowForecastingStore.getByFlowId(id);
@@ -149,23 +155,23 @@ class FlowForecasting extends React.Component {
 
   onSave = () => {
 
-    // const { pricing, properties, match, flowStore, flowPricingStore } = this.props;
-    // const flowId = match.params.flowId;
-    //
-    // if (properties.isDirty) {
-    //
-    //   flowStore.updateById(flowId, properties);
-    //   properties.submit();
-    // }
-    // if (pricing.isDirty) {
+    const { forecasting, properties, match, flowStore, flowForecastingStore } = this.props;
+    const flowId = match.params.flowId;
+
+    if (properties.isDirty) {
+
+      flowStore.updateById(flowId, properties);
+      properties.submit();
+    }
+    if (forecasting.isDirty) {
     //
     //   const data = copy(pricing, ['cash', 'recognition', 'invoice']);
     //   if (properties.type === 'inflow') {
     //     data.invoice = null;
     //   }
-    //   flowPricingStore.updateByFlowId(flowId, data);
-    //   pricing.submit();
-    // }
+      flowForecastingStore.updateByFlowId(flowId, forecasting);
+      forecasting.submit();
+    }
   };
 
 
