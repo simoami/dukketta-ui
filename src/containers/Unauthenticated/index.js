@@ -9,12 +9,12 @@ class Unauthenticated extends React.Component {
 
   render() {
     const {authStore, component, ...rest} = this.props;
-    const { loggedIn } = authStore;
+    const { loggedIn, targetUrl } = authStore;
     return (
       <Route {...rest} render={(props) => {
         return !loggedIn ?
           (React.createElement(component, {...props, loggedIn: false})) :
-          (<Redirect to="/"/>);
+          (<Redirect to={targetUrl} />);
       }}/>
     );
   }

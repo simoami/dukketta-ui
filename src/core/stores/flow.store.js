@@ -15,10 +15,11 @@ export default class FlowStore {
   @observable error = null;
   @observable _viewModel;
 
-  constructor(service, assemblyStore, notificationStore) {
+  constructor(service, assemblyStore, notificationStore, authStore) {
     this.service = service;
     this.assemblyStore = assemblyStore;
     this.notificationStore = notificationStore;
+    this.authStore = authStore;
   }
 
   @action
@@ -55,6 +56,10 @@ export default class FlowStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -79,6 +84,10 @@ export default class FlowStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -107,6 +116,10 @@ export default class FlowStore {
           runInAction(() => {
             this.creating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -135,6 +148,10 @@ export default class FlowStore {
           runInAction(() => {
             this.updating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -165,6 +182,10 @@ export default class FlowStore {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }

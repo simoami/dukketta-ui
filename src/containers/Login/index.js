@@ -45,8 +45,6 @@ class LoginPage extends Component {
 
   componentDidMount() {
 
-    // reset login status
-    this.props.authStore.logout();
     this.props.viewStore.hideLoadingMask();
   }
 
@@ -103,7 +101,7 @@ class LoginPage extends Component {
 
   render() {
 
-    const { classes, authStore, notificationStore } = this.props;
+    const { classes, authStore } = this.props;
     const { email, password, emailError, passwordError, submitted, showPassword } = this.state;
 
     if (authStore.loggedIn) {

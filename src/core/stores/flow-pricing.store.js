@@ -14,9 +14,10 @@ export default class FlowPricingStore {
   @observable error = null;
   @observable _viewModel;
 
-  constructor(service, notificationStore) {
+  constructor(service, notificationStore, authStore) {
     this.service = service;
     this.notificationStore = notificationStore;
+    this.authStore = authStore;
   }
 
   get viewModel() {
@@ -76,6 +77,10 @@ export default class FlowPricingStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -101,6 +106,10 @@ export default class FlowPricingStore {
           runInAction(() => {
             this.updating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }

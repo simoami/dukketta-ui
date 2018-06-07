@@ -26,16 +26,16 @@ import {
 configure({ enforceActions: true });
 
 export const viewStore = new ViewStore();
-export const notificationStore = window.notificationStore = new NotificationStore();
-export const authStore = new AuthStore(userService);
+export const notificationStore = new NotificationStore();
+export const authStore = new AuthStore(userService, notificationStore);
 export const userStore = new UserStore(userService, notificationStore);
-export const projectStore = new ProjectStore(projectService, entityService, notificationStore);
-export const entityStore = new EntityStore(entityService, projectStore, notificationStore);
-export const assemblyStore = new AssemblyStore(assemblyService, flowService, notificationStore);
-export const flowStore = new FlowStore(flowService, assemblyStore, notificationStore);
+export const projectStore = new ProjectStore(projectService, entityService, notificationStore, authStore);
+export const entityStore = new EntityStore(entityService, projectStore, notificationStore, authStore);
+export const assemblyStore = new AssemblyStore(assemblyService, flowService, notificationStore, authStore);
+export const flowStore = new FlowStore(flowService, assemblyStore, notificationStore, authStore);
 export const flowPresetStore = new FlowPresetStore(flowPresetService);
-export const flowPricingStore = new FlowPricingStore(flowPricingService, notificationStore);
-export const flowForecastingStore = new FlowForecastingStore(flowForecastingService, notificationStore);
+export const flowPricingStore = new FlowPricingStore(flowPricingService, notificationStore, authStore);
+export const flowForecastingStore = new FlowForecastingStore(flowForecastingService, notificationStore, authStore);
 
 window.flowStore = flowStore;
 window.viewStore = viewStore;

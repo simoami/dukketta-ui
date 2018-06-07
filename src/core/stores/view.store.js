@@ -156,7 +156,7 @@ export default class ViewStore {
       el.classList.add('available');
       setTimeout(() => {
         // remove from DOM
-        el.parentNode.removeChild(el);
+        el.parentNode && el.parentNode.removeChild(el);
       }, 2000);
     }
   }

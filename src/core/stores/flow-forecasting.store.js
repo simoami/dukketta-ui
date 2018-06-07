@@ -18,9 +18,10 @@ export default class FlowForecastingStore {
   @observable error = null;
   @observable _viewModel;
 
-  constructor(service, notificationStore) {
+  constructor(service, notificationStore, authStore) {
     this.service = service;
     this.notificationStore = notificationStore;
+    this.authStore = authStore;
   }
 
   get viewModel() {
@@ -61,6 +62,10 @@ export default class FlowForecastingStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -86,6 +91,10 @@ export default class FlowForecastingStore {
           runInAction(() => {
             this.updating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -125,7 +134,6 @@ export default class FlowForecastingStore {
     return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
   }
 
-
   @action.bound
   setForecastingElement(key, schedule) {
     this.viewModel[key] = schedule;
@@ -146,7 +154,6 @@ export default class FlowForecastingStore {
     const forecasting = this.viewModel;
     const priceArray = [];
     const quantityArray = [];
-
 
     forecasting.priceGrowth.forEach((v, index) => {
 

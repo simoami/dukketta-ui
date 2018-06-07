@@ -12,10 +12,14 @@ class Authenticated extends React.Component {
     const { loggedIn, loggingIn } = authStore;
     return (
       <Route {...rest} render={(props) => {
+        const targetUrl = props.match.url || '/';
         if (loggingIn) return <div></div>;
+        if (!loggedIn) {
+          localStorage.setItem('targetUrl', targetUrl);
+        }
         return loggedIn ?
           React.createElement(component, { ...props, ...authStore, ...props.match.params }):
-          (<Redirect to="/login" />);
+          (<Redirect to={`/login?targetUrl=${targetUrl}`}/>);
       }} />
     );
   }

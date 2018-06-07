@@ -10,10 +10,11 @@ export default class EntityStore {
   @observable deleting = false;
   @observable error = null;
 
-  constructor(service, projectStore, notificationStore) {
+  constructor(service, projectStore, notificationStore, authStore) {
     this.service = service;
     this.projectStore = projectStore;
     this.notificationStore = notificationStore;
+    this.authStore = authStore;
   }
 
   @computed get itemName() {
@@ -43,6 +44,10 @@ export default class EntityStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -68,6 +73,10 @@ export default class EntityStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -95,6 +104,9 @@ export default class EntityStore {
           runInAction(() => {
             this.creating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+            }
             // this.notificationStore.error(error);
           });
         }
@@ -122,6 +134,10 @@ export default class EntityStore {
           runInAction(() => {
             this.updating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -150,6 +166,10 @@ export default class EntityStore {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }

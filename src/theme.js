@@ -30,9 +30,9 @@ let theme = createMuiTheme({
       dark: darken(natural.green, tonalOffset * 1.5)
     },
     warning: {
-      light: lighten(natural.orange, tonalOffset),
-      main: natural.orange,
-      dark: darken(natural.orange, tonalOffset * 1.5)
+      light: lighten(natural.yellow, tonalOffset),
+      main: natural.yellow,
+      dark: darken(natural.yellow, tonalOffset * 1.5)
     },
     error: {
       light: lighten(natural.red, tonalOffset),

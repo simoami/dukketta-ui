@@ -10,10 +10,11 @@ export default class AssemblyStore {
   @observable deleting = false;
   @observable error = null;
 
-  constructor(service, flowService, notificationStore) {
+  constructor(service, flowService, notificationStore, authStore) {
     this.service = service;
     this.flowService = flowService;
     this.notificationStore = notificationStore;
+    this.authStore = authStore;
   }
 
   @computed get itemName() {
@@ -43,6 +44,10 @@ export default class AssemblyStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -68,6 +73,10 @@ export default class AssemblyStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -94,6 +103,10 @@ export default class AssemblyStore {
           runInAction(() => {
             this.creating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -121,6 +134,10 @@ export default class AssemblyStore {
           runInAction(() => {
             this.updating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -147,6 +164,10 @@ export default class AssemblyStore {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -172,6 +193,10 @@ export default class AssemblyStore {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -209,7 +234,4 @@ export default class AssemblyStore {
       assembly.flows[idx] = item;
     }
   }
-
-
-
 }

@@ -10,10 +10,11 @@ export default class ProjectStore {
   @observable deleting = false;
   @observable error = null;
 
-  constructor(service, entityService, notificationStore) {
+  constructor(service, entityService, notificationStore, authStore) {
     this.service = service;
     this.entityService = entityService;
     this.notificationStore = notificationStore;
+    this.authStore = authStore;
   }
 
   @computed get itemName() {
@@ -43,6 +44,10 @@ export default class ProjectStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             //alertActions.error(error);
           });
         }
@@ -69,6 +74,10 @@ export default class ProjectStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -95,6 +104,10 @@ export default class ProjectStore {
           runInAction(() => {
             this.creating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -122,6 +135,10 @@ export default class ProjectStore {
           runInAction(() => {
             this.updating = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -148,6 +165,10 @@ export default class ProjectStore {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -173,6 +194,10 @@ export default class ProjectStore {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
+            if (this.error === 'Unauthorized') {
+              this.authStore.requireLogin();
+              return;
+            }
             this.notificationStore.error(error);
           });
         }
@@ -185,7 +210,7 @@ export default class ProjectStore {
     const projectId = item.projectId;
     const project = this.items.find(p => p.id === projectId);
     if (project) {
-      project.entities = project.entities.concat(item);
+      project.entities = (project.entities || []).concat(item);
     }
   }
 

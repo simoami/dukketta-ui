@@ -4,17 +4,18 @@ let user = JSON.parse(localStorage.getItem('user'));
 let token = JSON.parse(localStorage.getItem('token'));
 
 const loggedIn = token && token.expires ? new Date(token.expires) > new Date() : false;
-const initialState = { loggedIn, user, targetUrl: '/' };
+const initialState = { loggedIn, user };
 
 export default class AuthStore {
 
   @observable loggingIn = false;
   @observable loggedIn = initialState.loggedIn;
-  @observable targetUrl = initialState.targetUrl;
+  @observable targetUrl = '';
   @observable me = initialState.user;
 
-  constructor(service) {
+  constructor(service, notificationStore) {
     this.service = service;
+    this.notificationStore = notificationStore;
   }
 
   @action
@@ -30,6 +31,8 @@ export default class AuthStore {
             this.me = user;
             this.loggedIn = true;
             this.loggingIn = false;
+            this.targetUrl = localStorage.getItem('targetUrl');
+            localStorage.removeItem('targetUrl');
           });
         },
         error => {
@@ -47,14 +50,17 @@ export default class AuthStore {
     this.error = null;
     this.loggedIn = false;
     this.me = null;
+    this.targetUrl = '';
     return this.service.logout();
   };
 
   @action
-  setTargetUrl = (targetUrl) => {
+  requireLogin = () => {
 
-    this.targetUrl = targetUrl || initialState.targetUrl;
+    this.loggedIn = false;
+    this.me = null;
+    localStorage.removeItem('token');
+    this.notificationStore.warning('Your session expired. Please log back in to resume your session.');
   };
 
-
-  }
+}

@@ -43,6 +43,9 @@ function handleResponse(response) {
   if (!response.ok) {
     return Promise.reject(response.statusText);
   }
+  if (response.status === 401) {
+    return Promise.reject('Unauthorized');
+  }
   if (response.status === 204 || response.status === 205) {
     return null;
   }
