@@ -151,7 +151,7 @@ class SummaryTable extends React.Component {
     const rows = [
       { key: 'price', name: 'Price'},
       { key: 'quantity', name: 'Quantity'},
-      { key: 'total', name: 'Total (P*Q)'}
+      { key: 'total', name: 'Total (PxQ)'}
     ];
     forecasting.price.forEach((v, index) => {
 

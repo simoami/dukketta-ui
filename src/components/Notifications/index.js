@@ -3,24 +3,14 @@ import { inject, observer } from 'mobx-react';
 import Snackbar from '@material-ui/core/Snackbar';
 import { withStyles } from '@material-ui/core/styles';
 
+import NotificationContent from './NotificationContent';
+
 const styles = theme => ({
   snackbar: {
     // margin: 20 + theme.spacing.unit
   },
   snackbarContent: {
     fontWeight: theme.typography.fontWeightRegular
-  },
-  info: {
-    background: theme.palette.primary.main
-  },
-  success: {
-    background: theme.palette.success ? theme.palette.success.dark : ''
-  },
-  warning: {
-    background: theme.palette.warning ? theme.palette.warning.dark : ''
-  },
-  error: {
-    background: theme.palette.error.dark
   }
 });
 
@@ -89,15 +79,20 @@ class Notifications extends React.Component {
       <Snackbar
         key={key}
         open={open}
-        message={message}
         autoHideDuration={duration || 2000}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         onClose={ this.onClose }
         onExited={ this.onExited }
-        ContentProps={{ className: `${classes.snackbarContent} ${classes[type]}` }}
         className={ classes.snackbar }
         {...otherProps}
-      />
+      >
+        <NotificationContent
+          className={classes.snackbarContent}
+          onClose={this.onClose}
+          variant={type}
+          message={message}
+        />
+      </Snackbar>
     );
   }
 }
