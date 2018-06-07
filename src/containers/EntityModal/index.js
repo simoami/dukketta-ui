@@ -160,7 +160,6 @@ class EntityModal extends React.Component {
                 onChange={this.onChange('description')}
               />
             </Grid>
-            { !entity &&
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
@@ -171,6 +170,7 @@ class EntityModal extends React.Component {
                 placeholder="Select a project"
                 InputLabelProps={{shrink: true}}
                 value={projectId || ''}
+                disabled={!!id}
                 onChange={this.onChange('projectId')}
               >
                 {projects.map(option => (
@@ -180,7 +180,6 @@ class EntityModal extends React.Component {
                 ))}
               </TextField>
             </Grid>
-            }
           </Grid>
         </DialogContent>
         <DialogActions>

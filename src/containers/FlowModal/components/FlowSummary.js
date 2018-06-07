@@ -53,7 +53,7 @@ class FlowSummary extends React.Component {
           <FlowLabel type={data.type}>{data.name || '-'}</FlowLabel>
         </Grid>
         <Grid item xs={12} md={6}>
-          <FormLabel>Summary</FormLabel>
+          <FormLabel>Description</FormLabel>
           <Typography>{data.description || '-'}</Typography>
         </Grid>
         <Grid item xs={12} md={6}>

@@ -131,7 +131,7 @@ class ProjectModal extends React.Component {
       >
         <DialogTitle>Add Project</DialogTitle>
         { error &&
-        <NotificationBar type="error" message={ error } effect="scale" />
+        <NotificationBar type="error" message={ String(error) } effect="scale" />
         }
         <DialogContent>
           <Grid container spacing={24}>
