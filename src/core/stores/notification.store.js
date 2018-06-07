@@ -12,7 +12,7 @@ export default class NotificationStore {
       type: 'info'
     };
     this.message = message;
-    this.duration = 3000;
+    this.duration = 4000;
   }
 
   @action
@@ -21,7 +21,7 @@ export default class NotificationStore {
       message,
       type: 'success'
     };
-    this.duration = 3000;
+    this.duration = 4000;
   }
 
   @action
@@ -30,7 +30,7 @@ export default class NotificationStore {
       message,
       type: 'warning'
     };
-    this.duration = 4000;
+    this.duration = 5000;
   }
 
   @action
@@ -39,7 +39,7 @@ export default class NotificationStore {
       message,
       type: 'error'
     };
-    this.duration = 6000;
+    this.duration = 8000;
   }
 
   @action

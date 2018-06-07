@@ -7,18 +7,20 @@ const styles = theme => ({
   snackbar: {
     // margin: 20 + theme.spacing.unit
   },
+  snackbarContent: {
+    fontWeight: theme.typography.fontWeightRegular
+  },
   info: {
-    background: theme.palette.info ? theme.palette.info.main : ''
+    background: theme.palette.primary.main
   },
   success: {
     background: theme.palette.success ? theme.palette.success.dark : ''
   },
   warning: {
-    background: theme.palette.warning ? theme.palette.warning.main : '',
-    color: theme.palette.warning ? theme.palette.getContrastText(theme.palette.warning.main) : ''
+    background: theme.palette.warning ? theme.palette.warning.dark : ''
   },
   error: {
-    background: theme.palette.error.main
+    background: theme.palette.error.dark
   }
 });
 
@@ -92,7 +94,7 @@ class Notifications extends React.Component {
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         onClose={ this.onClose }
         onExited={ this.onExited }
-        ContentProps={{ className: classes[type] }}
+        ContentProps={{ className: `${classes.snackbarContent} ${classes[type]}` }}
         className={ classes.snackbar }
         {...otherProps}
       />

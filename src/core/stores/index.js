@@ -26,7 +26,7 @@ import {
 configure({ enforceActions: true });
 
 export const viewStore = new ViewStore();
-export const notificationStore = new NotificationStore();
+export const notificationStore = window.notificationStore = new NotificationStore();
 export const authStore = new AuthStore(userService, notificationStore);
 export const userStore = new UserStore(userService, notificationStore);
 export const projectStore = new ProjectStore(projectService, entityService, notificationStore, authStore);

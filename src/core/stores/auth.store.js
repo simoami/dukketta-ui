@@ -33,6 +33,7 @@ export default class AuthStore {
             this.loggingIn = false;
             this.targetUrl = localStorage.getItem('targetUrl');
             localStorage.removeItem('targetUrl');
+            this.notificationStore.info(`Welcome back ${user.firstName}`);
           });
         },
         error => {
