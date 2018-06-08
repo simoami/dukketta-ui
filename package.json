@@ -101,15 +101,15 @@
     "react-loadable": "^5.3.1",
     "react-router": "4.2.0",
     "react-router-dom": "4.2.2",
-    "react-tap-event-plugin": "3.0.2",
     "serializr": "1.1.14",
     "tree-model": "1.0.6"
   },
   "jest": {
     "setupTestFrameworkScriptFile": "<rootDir>/test/setupTests.js",
     "moduleNameMapper": {
-      "components/(.*)$": "<rootDir>/src/components/$1",
-      "containers/(.*)$": "<rootDir>/src/containers/$1",
+      "^core/(.*)$": "<rootDir>/src/core/$1",
+      "^components/(.*)$": "<rootDir>/src/components/$1",
+      "^containers/(.*)$": "<rootDir>/src/containers/$1",
       "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/test/fileMock.js",
       "\\.(css|scss)$": "<rootDir>/test/styleMock.js"
     },
