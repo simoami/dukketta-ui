@@ -8,7 +8,6 @@ import theme                            from './theme'
 import * as stores                      from 'core/stores';
 import * as common                      from 'core/helpers/common';
 import { configureBackendMock }         from 'core/helpers/backend-mock';
-import injectTapEventPlugin             from 'react-tap-event-plugin'
 
 // if (process.env.NODE_ENV !== 'production') {
 //   const { whyDidYouUpdate } = require('why-did-you-update');
@@ -26,10 +25,6 @@ addLocaleData([...en, ...fr]);
 // setup fake backend
 if (common.isLocal() && __CONFIG__.mockServer !== false) {
   configureBackendMock();
-}
-
-try { injectTapEventPlugin(); } catch (e) {
-  // Do nothing, just preventing error
 }
 
 const messages = {
