@@ -20,7 +20,7 @@ import MenuItem                            from '@material-ui/core/MenuItem';
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect','other', 'taxes', 'after-tax', 'dividends'];
+const profitLossOptions = ['direct', 'indirect','other', 'taxes', 'dividends'];
 
 // Statement of Cash Flow
 const cashFlowOptions = ['operating', 'investing', 'financing'];
@@ -53,8 +53,7 @@ const styles = theme => ({
 });
 
 const localeMapping = {
-  'retained-earnings': 'retainedEarnings',
-  'after-tax': 'afterTax'
+  'retained-earnings': 'retainedEarnings'
 };
 
 const mapStateToProps = stores => ({

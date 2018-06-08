@@ -59,7 +59,7 @@ class FlowOutput extends React.PureComponent {
               <Tab label="Balance Sheet" />
             </Tabs>
 
-            {value === 0 && <TabContainer>P&L Details</TabContainer>}
+            {value === 0 && <TabContainer>P&L Details...</TabContainer>}
             {value === 1 && <TabContainer>Statement of Cash Flow Details</TabContainer>}
             {value === 2 && <TabContainer>Balance Sheet Details</TabContainer>}
 

@@ -19,14 +19,13 @@ import FlowLabel              from 'components/FlowLabel';
 const cashFlowOptions = ['operating', 'investing', 'financing'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect', 'other', 'taxes', 'after-tax', 'dividends'];
+const profitLossOptions = ['direct', 'indirect', 'other', 'taxes', 'dividends'];
 
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
 
 const localeMapping = {
-  'retained-earnings': 'retainedEarnings',
-  'after-tax': 'afterTax'
+  'retained-earnings': 'retainedEarnings'
 };
 
 class FlowSettings extends React.Component {

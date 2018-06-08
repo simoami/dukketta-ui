@@ -31,7 +31,6 @@
   "flows.common.profitLoss.indirect": "Indirect",
   "flows.common.profitLoss.other": "Other",
   "flows.common.profitLoss.taxes": "Taxes",
-  "flows.common.profitLoss.afterTax": "After Tax",
   "flows.common.profitLoss.dividends": "Dividends",
   "flows.common.cashFlow.label": "Cash Flow",
   "flows.common.cashFlow.operating": "Operating",

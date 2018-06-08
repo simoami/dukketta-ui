@@ -5,7 +5,7 @@
   "scripts": {
     "prestart": "opn https://localhost:3000 -- 'google chrome' --incognito --ignore-certificate-errors --unsafely-treat-insecure-origin-as-secure=https://0.0.0.0:3000",
     "start": "webpack-dev-server --https --config webpack/common.config.js",
-    "build": "npm run clean && webpack --env.production --progress --colors --display-error-details --config webpack/common.config.js",
+    "build": "npm run clean && webpack --env.production --colors --display-error-details --config webpack/common.config.js",
     "build:debug": "npm run clean && webpack --progress --colors --display-error-details --config webpack/common.config.js",
     "deploy": "npm run build && aws s3 sync build/ s3://testapp.dukketta.com --delete",
     "analyze": "webpack --env.production --progress --colors --profile --json --config webpack/common.config.js > ./node_modules/.bundle-data.json && webpack-bundle-analyzer ./node_modules/.bundle-data.json",
