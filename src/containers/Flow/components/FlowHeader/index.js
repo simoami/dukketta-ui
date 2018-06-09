@@ -28,14 +28,14 @@ const styles = theme => ({
     borderRadius: theme.spacing.unit * 2,
     overflow: 'hidden',
     '&:hover $iconLabel': {
-      maxWidth: 200
+      maxWidth: 100
     }
   },
   iconLabel: {
     maxWidth: 0,
     overflow: 'hidden',
     textTransform: 'uppercase',
-    transition: 'max-width 0.5s ease-out',
+    transition: 'max-width 0.3s ease-out',
     '& > *': {
       marginRight: theme.spacing.unit / 2
     }
