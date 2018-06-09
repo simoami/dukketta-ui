@@ -18,6 +18,13 @@ jobs:
 
     steps:
       - checkout
+      - run:
+          name: Check versions and env
+          command: |
+            npm --version
+            node --version
+            docker --version
+            env
 
       # Download and cache dependencies
       - restore_cache:
@@ -26,14 +33,19 @@ jobs:
           # fallback to using the latest cache if no exact match is found
           - v1-dependencies-
 
-      - run: npm install --no-progress
+      - run:
+          name: Install js dependencies
+          command: npm install --no-progress
+
       - save_cache:
           paths:
             - node_modules
           key: v1-dependencies-{{ checksum "package.json" }}
 
       # run tests!
-      - run: npm test
+      - run:
+          name: Run Tests
+          command: npm test
 
       # build and deploy
       - deploy:
