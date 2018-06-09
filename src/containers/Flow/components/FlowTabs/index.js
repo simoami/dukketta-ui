@@ -9,6 +9,7 @@ import { FormattedMessage } from 'react-intl';
 import Button               from '@material-ui/core/Button';
 import { NavLink }          from 'react-router-dom';
 import SettingsIcon         from '@material-ui/icons/Settings';
+import Tooltip              from '@material-ui/core/Tooltip';
 
 const angleWidth = 10;
 const styles = theme => ({
@@ -170,7 +171,9 @@ class FlowTabs extends React.Component {
           </Button>
         </div>
         <Button component={NavLink} to={`${match.url}`} exact className={classes.settings}>
-          <SettingsIcon/>
+          <Tooltip placement="top" title={<FormattedMessage id="flows.settings.title" />}>
+            <SettingsIcon/>
+          </Tooltip>
         </Button>
       </div>
     );

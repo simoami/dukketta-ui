@@ -43,7 +43,7 @@
   "flows.common.assetUsefulLife.value": "{months, plural, one {# month} other {# months}}",
 
 
-  "flows.properties.title": "Properties",
+  "flows.settings.title": "Settings",
 
   "flows.pricing.title": "Pricing",
   "flows.pricing.years.label": "Pricing Timespan",
