@@ -239,7 +239,7 @@ class Assemblies extends Component {
                           gutters: classes.flowGutters
                         }}
                         component={NavLink}
-                        to={`${entityBasePath}/flow/${flow.id}/pricing`}
+                        to={`${entityBasePath}/flow/${flow.id}`}
                         onClick={() => this.onFlowSelect(flow)}
                       >
 

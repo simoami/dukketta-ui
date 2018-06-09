@@ -167,10 +167,10 @@ class Entity extends React.Component {
             <Route path={`${match.path}/flow/:flowId`} render={ props => (
               <FlowContainer parentUrl={match.url} {...props}>
                 { this.getFlowHeader(props, classes) }
-                <Route exact path={props.match.path} render={ props => (<FlowProperties {...props} />) } />
-                <Route path={`${props.match.path}/pricing`} render={ props => (<FlowPricing {...props} />) } />
+                <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing {...props} />) } />
                 <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting {...props} />) } />
                 <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput {...props} />) } />
+                <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties {...props} />) } />
               </FlowContainer>
             )}/>
         </Content>
