@@ -181,6 +181,7 @@ class Entity extends React.Component {
 
         <FlowModal
           fullWidth
+          assemblyId={viewStore.selected ? viewStore.selected.id : null}
           open={viewStore.isCreateFlowDialogShown}
           onClose={() => viewStore.toggleCreateFlowDialog()}
           onConfirm={(item) => flowStore.create(item)}

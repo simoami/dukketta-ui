@@ -87,7 +87,7 @@ class FlowModal extends React.Component {
   componentWillReceiveProps(props) {
     if (!this.props.open && props.open) {
       this.setState(this.initialState);
-      this.setState({ assemblyId: this.getFirstAssembly() });
+      this.setState({ assemblyId: props.assemblyId || this.getFirstAssembly() });
       this.props.flowPresetStore.getAll();
     }
   }
@@ -285,6 +285,7 @@ class FlowModal extends React.Component {
 }
 
 FlowModal.propTypes = {
+  assemblyId: PropTypes.string,
   open: PropTypes.bool,
   onClose: PropTypes.func.isRequired,
   onConfirm: PropTypes.func.isRequired
