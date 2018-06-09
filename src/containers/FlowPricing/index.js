@@ -216,13 +216,14 @@ class FlowPricing extends React.Component {
     let showWarning = false;
     let showValid = false;
     let message = '';
+    const diff = total - unitPrice;
     if (total === 0) {
       showWarning = false;
       showValid = false;
     } else if (unitPrice === 0) {
       showWarning = true; // !isValid && unitPrice > 0 && total > 0;
       message = 'Set the unit price to validate totals';
-    } else if (total - unitPrice > 0.000001) {
+    } else if (Math.abs(diff) > 0.000000001) {
       showWarning = true; // !isValid && unitPrice > 0 && total > 0;
       message = `Total should sum up to the unit price value of ${unitPrice}`;
     } else {
@@ -297,8 +298,10 @@ class FlowPricing extends React.Component {
     const dataIndex = cellKey.substr(1) - 1;
     const pricingKey = this.pricingKeys[rowIdx]; // map row index to pricing key (cash, recognition, invoice
     const rowData = [...pricing[pricingKey]]; // copy existing row data
-    const value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
     const oldValue = parseFloat(rowData[dataIndex]) || 0;
+    let value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    // round the value to 2 decimal digits
+    value = Math.round(value * 100) / 100;
     if (value !== oldValue) {
       rowData[dataIndex] = value; // change cell data in row.
       pricing[pricingKey] = rowData; // replace entire row for record to be marked as dirty
