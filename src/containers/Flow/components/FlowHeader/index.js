@@ -6,6 +6,7 @@ import { withStyles }         from '@material-ui/core/styles';
 // Components
 import Typography             from '@material-ui/core/Typography';
 import FlowLabel              from 'components/FlowLabel';
+import { FormattedMessage }   from 'react-intl';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -15,15 +16,32 @@ const styles = theme => ({
   left: {
     flex: 1
   },
-  icon: {
-    marginRight: theme.spacing.unit,
-    borderRadius: theme.spacing.unit * 2,
-    width: 40,
-    height: 28,
-    textAlign: 'center',
+  expandingIcon: {
     border: `1px solid ${theme.standards.colors.gray[300]}`,
     background: theme.palette.common.white,
-    justifyContent: 'center'
+    display: 'flex',
+    alignItems: 'center',
+    height: 28,
+    marginRight: theme.spacing.unit,
+    paddingLeft: theme.spacing.unit,
+    paddingRight: theme.spacing.unit,
+    borderRadius: theme.spacing.unit * 2,
+    overflow: 'hidden',
+    '&:hover $iconLabel': {
+      maxWidth: 200
+    }
+  },
+  iconLabel: {
+    maxWidth: 0,
+    overflow: 'hidden',
+    textTransform: 'uppercase',
+    transition: 'max-width 0.5s ease-out',
+    '& > *': {
+      marginRight: theme.spacing.unit / 2
+    }
+  },
+  icon: {
+    height: 28
   },
   title: {
     display: 'flex',
@@ -48,9 +66,13 @@ class FlowHeader extends React.Component {
       <div className={classes.root}>
         <div className={classes.left}>
           {flow &&
-            <Typography variant="title" className={classes.title}>
-              <FlowLabel noLabel type={flow.type} className={classes.icon} />{flow.name}
-            </Typography>
+            <div className={classes.title}>
+              <div className={classes.expandingIcon}>
+                <FlowLabel noTooltip noLabel type={flow.type} className={classes.icon} />
+                <Typography variant="caption" className={classes.iconLabel}><FormattedMessage id={`flows.common.type.${flow.type}`} /></Typography>
+              </div>
+              <Typography variant="title">{flow.name}</Typography>
+            </div>
           }
           </div>
       </div>

@@ -27,7 +27,7 @@ const styles = theme => ({
   }
 });
 
-function FlowLabel({classes, type, noLabel, children, className, ...props}) {
+function FlowLabel({classes, type, noLabel, noTooltip, children, className, ...props}) {
 
   const typeLabel = (<FormattedMessage id={`flows.common.type.${type}`} />);
   const label = children ? children : typeLabel;
@@ -40,9 +40,12 @@ function FlowLabel({classes, type, noLabel, children, className, ...props}) {
   const Icon = type === 'inflow' ? InflowIcon : OutflowIcon;
   return (
     <span className={classnames(classes.root, className)} {...props}>
-      <Tooltip id="flow-icon" title={typeLabel} placement="top">
-        <Icon className={iconClassName} />
-      </Tooltip>
+      { noTooltip && <Icon className={iconClassName} /> }
+      { !noTooltip &&
+        <Tooltip id="flow-icon" title={typeLabel} placement="top">
+          <Icon className={iconClassName}/>
+        </Tooltip>
+      }
       { !noLabel ? label : null }
     </span>
   );
@@ -51,7 +54,8 @@ function FlowLabel({classes, type, noLabel, children, className, ...props}) {
 FlowLabel.propTypes = {
   type: PropTypes.string,
   children: PropTypes.node,
-  noLabel: PropTypes.bool
+  noLabel: PropTypes.bool,
+  noTooltip: PropTypes.bool
 };
 
 FlowLabel.defaultProps = {
