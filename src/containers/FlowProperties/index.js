@@ -6,15 +6,13 @@ import { withStyles }         from '@material-ui/core/styles';
 // Components
 import Grid                                from '@material-ui/core/Grid';
 import InputAdornment                      from '@material-ui/core/InputAdornment';
-import FormControl                         from '@material-ui/core/FormControl';
-import InputLabel                          from '@material-ui/core/InputLabel';
 import TextField                           from '@material-ui/core/TextField';
 import Button                              from '@material-ui/core/Button';
 import Typography                          from '@material-ui/core/Typography';
 import CircularProgress                    from '@material-ui/core/CircularProgress';
 import { FormattedMessage, injectIntl }    from 'react-intl';
-import FlowLabel                           from 'components/FlowLabel';
 import MenuItem                            from '@material-ui/core/MenuItem';
+import Divider                    from '@material-ui/core/Divider';
 
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
@@ -29,7 +27,8 @@ const styles = theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing.unit * 2,
     paddingBottom: theme.spacing.unit * 2,
-    maxWidth: 700
+    maxWidth: 700,
+    backgroundColor: theme.palette.common.white
   }),
   field: {
     width: 150
@@ -135,127 +134,130 @@ class FlowProperties extends React.Component {
     const { classes, properties, updating, intl } = this.props;
 
     return (
-      <div className={classes.root}>
-        <Grid container spacing={24}>
+      <React.Fragment>
+        <div className={classes.root}>
+          <Grid container spacing={24}>
 
-          <Grid item xs={12}>
-            <FormControl>
-              <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
-              <FlowLabel type={properties.type} className={classes.labelControl}>
-                <FormattedMessage id={`flows.common.type.${properties.type}`} />
-              </FlowLabel>
-            </FormControl>
-          </Grid>
+            {/*<Grid item xs={12}>*/}
+              {/*<FormControl>*/}
+                {/*<InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>*/}
+                {/*<FlowLabel type={properties.type} className={classes.labelControl}>*/}
+                  {/*<FormattedMessage id={`flows.common.type.${properties.type}`} />*/}
+                {/*</FlowLabel>*/}
+              {/*</FormControl>*/}
+            {/*</Grid>*/}
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              fullWidth
-              autoFocus
-              margin="none"
-              label={<FormattedMessage id="common.labels.name" />}
-              placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
-              value={ properties.name || '' }
-              onChange={this.onChange('name')}
-            />
-          </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                autoFocus
+                margin="none"
+                label={<FormattedMessage id="common.labels.name" />}
+                placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
+                value={ properties.name || '' }
+                onChange={this.onChange('name')}
+              />
+            </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              fullWidth
-              multiline
-              rowsMax={4}
-              margin="none"
-              label={<FormattedMessage id="common.labels.description" />}
-              placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
-              // InputLabelProps={{ shrink: true }}
-              value={ properties.description || '' }
-              onChange={this.onChange('description')}
-            />
-          </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                multiline
+                rowsMax={4}
+                margin="none"
+                label={<FormattedMessage id="common.labels.description" />}
+                placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
+                // InputLabelProps={{ shrink: true }}
+                value={ properties.description || '' }
+                onChange={this.onChange('description')}
+              />
+            </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              fullWidth
-              select
-              margin="none"
-              label={<FormattedMessage id="flows.common.cashFlow.label" />}
-              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-              InputLabelProps={{ shrink: true }}
-              value={ properties.cashFlow || '' }
-              onChange={this.onChange('cashFlow')}
-            >
-              {cashFlowOptions.map((option) => (
-                <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
-              ))}
-            </TextField>
-          </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                select
+                margin="none"
+                label={<FormattedMessage id="flows.common.cashFlow.label" />}
+                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                InputLabelProps={{ shrink: true }}
+                value={ properties.cashFlow || '' }
+                onChange={this.onChange('cashFlow')}
+              >
+                {cashFlowOptions.map((option) => (
+                  <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
+                ))}
+              </TextField>
+            </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              fullWidth
-              select
-              margin="none"
-              label={<FormattedMessage id="flows.common.profitLoss.label" />}
-              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-              InputLabelProps={{ shrink: true }}
-              value={ properties.profitLoss || '' }
-              onChange={this.onChange('profitLoss')}
-            >
-              {profitLossOptions.map((option) => (
-                <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.profitLoss.', option)} /></MenuItem>
-              ))}
-            </TextField>
-          </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                select
+                margin="none"
+                label={<FormattedMessage id="flows.common.profitLoss.label" />}
+                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                InputLabelProps={{ shrink: true }}
+                value={ properties.profitLoss || '' }
+                onChange={this.onChange('profitLoss')}
+              >
+                {profitLossOptions.map((option) => (
+                  <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.profitLoss.', option)} /></MenuItem>
+                ))}
+              </TextField>
+            </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              fullWidth
-              select
-              margin="none"
-              label={<FormattedMessage id="flows.common.balanceSheet.label" />}
-              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-              InputLabelProps={{ shrink: true }}
-              value={ properties.balanceSheet || '' }
-              onChange={this.onChange('balanceSheet')}
-            >
-              {balanceSheetOptions.map((option) => (
-                <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
-              ))}
-            </TextField>
-          </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                select
+                margin="none"
+                label={<FormattedMessage id="flows.common.balanceSheet.label" />}
+                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                InputLabelProps={{ shrink: true }}
+                value={ properties.balanceSheet || '' }
+                onChange={this.onChange('balanceSheet')}
+              >
+                {balanceSheetOptions.map((option) => (
+                  <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
+                ))}
+              </TextField>
+            </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              fullWidth
-              type="number"
-              margin="none"
-              disabled={!(properties.balanceSheet === 'assets' && properties.cashFlow === 'investing' && properties.profitLoss === 'indirect')}
-              label={<FormattedMessage id="flows.common.assetUsefulLife.label" />}
-              InputLabelProps={{ shrink: true }}
-              InputProps={{
-                endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">months</Typography></InputAdornment>
-              }}
-              helperText={assetUsefulLifeError}
-              error={!!assetUsefulLifeError}
-              value={String(properties.assetUsefulLife) || ''}
-              onChange={this.onChange('assetUsefulLife')}
-            />
-          </Grid>
-          
-          <Grid item xs={12} className={classes.actionBar}>
-            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!properties.isDirty}>
-              <FormattedMessage id="common.actions.reset" />
-            </Button>
-            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!properties.isDirty}>
-              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-            </Button>
-            {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!properties.isDirty}>*/}
-              {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
-            {/*</Button>*/}
-          </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                type="number"
+                margin="none"
+                disabled={!(properties.balanceSheet === 'assets' && properties.cashFlow === 'investing' && properties.profitLoss === 'indirect')}
+                label={<FormattedMessage id="flows.common.assetUsefulLife.label" />}
+                InputLabelProps={{ shrink: true }}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">months</Typography></InputAdornment>
+                }}
+                helperText={assetUsefulLifeError}
+                error={!!assetUsefulLifeError}
+                value={String(properties.assetUsefulLife) || ''}
+                onChange={this.onChange('assetUsefulLife')}
+              />
+            </Grid>
 
-        </Grid>
-      </div>
+            <Grid item xs={12} className={classes.actionBar}>
+              <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!properties.isDirty}>
+                <FormattedMessage id="common.actions.reset" />
+              </Button>
+              <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!properties.isDirty}>
+                {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+              </Button>
+              {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!properties.isDirty}>*/}
+                {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
+              {/*</Button>*/}
+            </Grid>
+
+          </Grid>
+        </div>
+        <Divider/>
+      </React.Fragment>
     );
   }
 }

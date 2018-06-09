@@ -7,12 +7,15 @@ import Grid                   from '@material-ui/core/Grid';
 import Tabs                   from '@material-ui/core/Tabs';
 import Tab                    from '@material-ui/core/Tab';
 import Typography             from '@material-ui/core/Typography';
+import Divider                    from '@material-ui/core/Divider';
 
-function TabContainer({ children }) {
+function TabContainer({ classes, children }) {
   return (
-    <Typography component="div" style={{ padding: 8 * 3 }}>
-      {children}
-    </Typography>
+    <div className={classes.content}>
+      <Typography component="div">
+        {children}
+      </Typography>
+    </div>
   );
 }
 
@@ -23,10 +26,16 @@ TabContainer.propTypes = {
 const styles = theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing.unit * 2,
-    paddingBottom: theme.spacing.unit * 2
+    paddingBottom: theme.spacing.unit * 2,
+    backgroundColor: theme.palette.common.white
     // maxWidth: 700,
-  })
+  }),
+  content: {
+    padding: theme.spacing.unit * 3
+  }
 });
+
+const WrappedTabContainer = withStyles(styles)(TabContainer);
 
 class FlowOutput extends React.PureComponent {
 
@@ -44,28 +53,31 @@ class FlowOutput extends React.PureComponent {
     const { value } = this.state;
 
     return (
-      <div className={classes.root}>
-        <Grid container>
-          <Grid item xs>
-            <Tabs
-              value={this.state.value}
-              onChange={this.handleChange}
-              indicatorColor="primary"
-              textColor="primary"
-              centered
-            >
-              <Tab label="Profit & Loss" />
-              <Tab label="Statement of Cash Flow" />
-              <Tab label="Balance Sheet" />
-            </Tabs>
+      <React.Fragment>
+        <div className={classes.root}>
+          <Grid container>
+            <Grid item xs>
+              <Tabs
+                value={this.state.value}
+                onChange={this.handleChange}
+                indicatorColor="primary"
+                textColor="primary"
+                centered
+              >
+                <Tab label="Profit & Loss" />
+                <Tab label="Statement of Cash Flow" />
+                <Tab label="Balance Sheet" />
+              </Tabs>
 
-            {value === 0 && <TabContainer>P&L Details...</TabContainer>}
-            {value === 1 && <TabContainer>Statement of Cash Flow Details</TabContainer>}
-            {value === 2 && <TabContainer>Balance Sheet Details</TabContainer>}
+              {value === 0 && <WrappedTabContainer>P&L Details...</WrappedTabContainer>}
+              {value === 1 && <WrappedTabContainer>Statement of Cash Flow Details</WrappedTabContainer>}
+              {value === 2 && <WrappedTabContainer>Balance Sheet Details</WrappedTabContainer>}
 
+            </Grid>
           </Grid>
-        </Grid>
-      </div>
+        </div>
+        <Divider/>
+      </React.Fragment>
     );
   }
 }

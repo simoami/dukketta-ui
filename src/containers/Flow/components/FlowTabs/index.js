@@ -5,15 +5,41 @@ import { withStyles }         from '@material-ui/core/styles';
 import { darken }       from '@material-ui/core/styles/colorManipulator';
 
 // Components
-import { FormattedMessage }   from 'react-intl';
-import Button                 from '@material-ui/core/Button';
-import { NavLink }            from 'react-router-dom';
+import { FormattedMessage } from 'react-intl';
+import Button               from '@material-ui/core/Button';
+import { NavLink }          from 'react-router-dom';
+import SettingsIcon         from '@material-ui/icons/Settings';
 
 const angleWidth = 10;
 const styles = theme => ({
   root: theme.mixins.gutters({
-    paddingBottom: 12
+    paddingBottom: 12,
+    display: 'flex',
+    alignItems: 'stretch'
   }),
+  settings: {
+    backgroundColor: theme.standards.colors.gray[200],
+    color: theme.palette.getContrastText(theme.standards.colors.gray[200]),
+    paddingLeft: 14,
+    paddingRight: 14,
+    paddingTop: 0,
+    paddingBottom: 0,
+    marginRight: theme.spacing.unit / 2,
+    minWidth: 0,
+    minHeight: 0,
+    '&.active': {
+      background: theme.standards.colors.gray[1000],
+      color: theme.palette.common.white,
+      cursor: 'pointer'
+    },
+    '& svg': {
+      width: 16,
+      height: 16
+    }
+  },
+  tabs: {
+    display: 'inline-block'
+  },
   tab: {
     fontWeight: 400,
     backgroundColor: theme.standards.colors.gray[200],
@@ -68,7 +94,7 @@ const styles = theme => ({
     },
     '&:last-of-type': {
       borderRadius: '0 2px 2px 0',
-      marginRight: 25,
+      marginRight: theme.spacing.unit / 2,
       paddingRight: 15,
       '&:after': {
         display: 'none'
@@ -132,17 +158,19 @@ class FlowTabs extends React.Component {
 
     return (
       <div className={classes.root}>
-        <Button component={NavLink} to={`${match.url}`} exact className={classes.tab}>
-          <FormattedMessage id="flows.properties.title" />
-        </Button>
-        <Button component={NavLink} to={`${match.url}/pricing`} className={classes.tab}>
-          <FormattedMessage id="flows.pricing.title" />
-        </Button>
-        <Button component={NavLink} to={`${match.url}/forecasting`} className={classes.tab}>
-          <FormattedMessage id="flows.forecasting.title" />
-        </Button>
-        <Button component={NavLink} to={`${match.url}/output`} className={classes.tab}>
-          <FormattedMessage id="flows.output.title" />
+        <div className={classes.tabs}>
+          <Button component={NavLink} to={`${match.url}/pricing`} className={classes.tab}>
+            <FormattedMessage id="flows.pricing.title" />
+          </Button>
+          <Button component={NavLink} to={`${match.url}/forecasting`} className={classes.tab}>
+            <FormattedMessage id="flows.forecasting.title" />
+          </Button>
+          <Button component={NavLink} to={`${match.url}/output`} className={classes.tab}>
+            <FormattedMessage id="flows.output.title" />
+          </Button>
+        </div>
+        <Button component={NavLink} to={`${match.url}`} exact className={classes.settings}>
+          <SettingsIcon/>
         </Button>
       </div>
     );

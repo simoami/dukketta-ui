@@ -48,7 +48,7 @@ const styles = theme => ({
     marginTop: -12,
     marginLeft: -12
   },
-  divider: theme.mixins.gutters(),
+  //divider: theme.mixins.gutters(),
   empty: {
     marginTop: '16vh'
   },

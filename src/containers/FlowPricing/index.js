@@ -27,7 +27,8 @@ import AutofillPricingDialog            from './components/AutofillPricingDialog
 const styles = theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing.unit * 2,
-    paddingBottom: theme.spacing.unit * 2
+    paddingBottom: theme.spacing.unit * 2,
+    backgroundColor: theme.palette.common.white
   }),
   actionBar: {
     marginTop: theme.spacing.unit
@@ -441,108 +442,111 @@ class FlowPricing extends React.Component {
     const updating = updatingProperties || updatingPricing;
 
     return (
-      <div className={classes.root}>
-        <Grid container spacing={24}>
+      <React.Fragment>
+        <div className={classes.root}>
+          <Grid container spacing={24}>
 
-          <Grid item xs={12}>
-            <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
+            <Grid item xs={12}>
+              <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
+            </Grid>
+            <Grid item xs={12}>
+              <Typography variant="display1"><FormattedMessage id="flows.common.unitPrice.label" /></Typography>
+              <Typography variant="body1">How much will it cost?</Typography>
+              <TextField
+                autoFocus
+                type="number"
+                margin="none"
+                helperText={unitPriceError}
+                error={!!unitPriceError}
+                value={String(properties.unitPrice) || ''}
+                onChange={this.onChange('unitPrice')}
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <Typography variant="display1">Pricing Structure</Typography>
+              <Typography variant="body1">
+                For each row, input amounts totaling the unit price above according to how your business operates.
+                In most cases, be sure to start in month one.  The flow should be triggered by at least one of Cash, Recognition, Invoice.
+              </Typography>
+            </Grid>
+            <Grid item xs={12}>
+
+              <Table
+                // binding to array properties
+                rowGetter={this.rowGetter}
+                rowCount={rowCount}
+                rowHeight={40}
+                headerHeight={26}
+                enableCellSelect={true}
+                onRowUpdated={this.onTableRowUpdated}
+                getCellActions={this.getCellActions}
+              >
+                { this.getColumns() }
+              </Table>
+
+            </Grid>
+
+            <Grid item xs={12} className={classes.actionBar}>
+              <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
+                <FormattedMessage id="common.actions.reset" />
+              </Button>
+              <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
+                {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+              </Button>
+              {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>*/}
+              {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
+              {/*</Button>*/}
+            </Grid>
+
           </Grid>
-          <Grid item xs={12}>
-            <Typography variant="display1"><FormattedMessage id="flows.common.unitPrice.label" /></Typography>
-            <Typography variant="body1">How much will it cost?</Typography>
-            <TextField
-              autoFocus
-              type="number"
-              margin="none"
-              helperText={unitPriceError}
-              error={!!unitPriceError}
-              value={String(properties.unitPrice) || ''}
-              onChange={this.onChange('unitPrice')}
-            />
-          </Grid>
-          <Grid item xs={12}>
-            <Typography variant="display1">Pricing Structure</Typography>
-            <Typography variant="body1">
-              For each row, input amounts totaling the unit price above according to how your business operates.
-              In most cases, be sure to start in month one.  The flow should be triggered by at least one of Cash, Recognition, Invoice.
-            </Typography>
-          </Grid>
-          <Grid item xs={12}>
 
-            <Table
-              // binding to array properties
-              rowGetter={this.rowGetter}
-              rowCount={rowCount}
-              rowHeight={40}
-              headerHeight={26}
-              enableCellSelect={true}
-              onRowUpdated={this.onTableRowUpdated}
-              getCellActions={this.getCellActions}
-            >
-              { this.getColumns() }
-            </Table>
+          <Menu
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+            TransitionComponent={Fade}
+            anchorEl={this.props.viewStore.flowPricingContextMenuEl}
+            open={this.props.viewStore.isFlowPricingContextMenuShown}
+            onClose={this.props.viewStore.toggleFlowPricingContextMenu}
+          >
+            <MenuItem onClick={this.onShowAutofill}>Auto-fill...</MenuItem>
+            <Divider/>
+            <MenuItem onClick={this.onClearRowValues}>Clear row</MenuItem>
+          </Menu>
 
-          </Grid>
+          <Menu
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+            TransitionComponent={Fade}
+            anchorEl={this.props.viewStore.flowPricingYearsMenuEl}
+            open={this.props.viewStore.isFlowPricingYearsMenuShown}
+            onClose={this.props.viewStore.toggleFlowPricingYearsMenu}
+            PaperProps={{
+              style: {
+                maxHeight: 48 * 5,
+                width: 90
+              }
+            }}
+          >
+            <MenuItem key={1} onClick={this.onSelectYear(1)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 1 }}/></MenuItem>
+            <MenuItem key={2} onClick={this.onSelectYear(2)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 2 }}/></MenuItem>
+            <MenuItem key={5} onClick={this.onSelectYear(5)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 5 }}/></MenuItem>
+            <MenuItem key={10} onClick={this.onSelectYear(10)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 10 }}/></MenuItem>
+            <MenuItem key={15} onClick={this.onSelectYear(15)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 15 }}/></MenuItem>
+            <MenuItem key={20} onClick={this.onSelectYear(20)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 20 }}/></MenuItem>
+            <MenuItem key={25} onClick={this.onSelectYear(25)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 25 }}/></MenuItem>
+            <MenuItem key={30} onClick={this.onSelectYear(30)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 30 }}/></MenuItem>
+          </Menu>
 
-          <Grid item xs={12} className={classes.actionBar}>
-            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
-              <FormattedMessage id="common.actions.reset" />
-            </Button>
-            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
-              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-            </Button>
-            {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>*/}
-            {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
-            {/*</Button>*/}
-          </Grid>
+          <AutofillPricingDialog
+            open={this.props.viewStore.isAutofillPricingDialogShown}
+            totalAmount={properties.unitPrice}
+            onClose={this.props.viewStore.toggleAutofillPricingDialog}
+            onConfirm={this.onApplyPricingSchedule}
+          />
 
-        </Grid>
-
-        <Menu
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          TransitionComponent={Fade}
-          anchorEl={this.props.viewStore.flowPricingContextMenuEl}
-          open={this.props.viewStore.isFlowPricingContextMenuShown}
-          onClose={this.props.viewStore.toggleFlowPricingContextMenu}
-        >
-          <MenuItem onClick={this.onShowAutofill}>Auto-fill...</MenuItem>
-          <Divider/>
-          <MenuItem onClick={this.onClearRowValues}>Clear row</MenuItem>
-        </Menu>
-
-        <Menu
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          TransitionComponent={Fade}
-          anchorEl={this.props.viewStore.flowPricingYearsMenuEl}
-          open={this.props.viewStore.isFlowPricingYearsMenuShown}
-          onClose={this.props.viewStore.toggleFlowPricingYearsMenu}
-          PaperProps={{
-            style: {
-              maxHeight: 48 * 5,
-              width: 90
-            }
-          }}
-        >
-          <MenuItem key={1} onClick={this.onSelectYear(1)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 1 }}/></MenuItem>
-          <MenuItem key={2} onClick={this.onSelectYear(2)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 2 }}/></MenuItem>
-          <MenuItem key={5} onClick={this.onSelectYear(5)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 5 }}/></MenuItem>
-          <MenuItem key={10} onClick={this.onSelectYear(10)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 10 }}/></MenuItem>
-          <MenuItem key={15} onClick={this.onSelectYear(15)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 15 }}/></MenuItem>
-          <MenuItem key={20} onClick={this.onSelectYear(20)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 20 }}/></MenuItem>
-          <MenuItem key={25} onClick={this.onSelectYear(25)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 25 }}/></MenuItem>
-          <MenuItem key={30} onClick={this.onSelectYear(30)}><FormattedMessage id="flows.pricing.years.unit" values={{ count: 30 }}/></MenuItem>
-        </Menu>
-
-        <AutofillPricingDialog
-          open={this.props.viewStore.isAutofillPricingDialogShown}
-          totalAmount={properties.unitPrice}
-          onClose={this.props.viewStore.toggleAutofillPricingDialog}
-          onConfirm={this.onApplyPricingSchedule}
-        />
-
-      </div>
+        </div>
+        <Divider/>
+      </React.Fragment>
     );
   }
 

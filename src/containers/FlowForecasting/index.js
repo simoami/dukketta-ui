@@ -12,11 +12,13 @@ import Grid                             from '@material-ui/core/Grid';
 import TextField                        from '@material-ui/core/TextField';
 import GrowthProfile                    from './components/GrowthProfile';
 import SummaryTable                     from './components/SummaryTable';
+import Divider                    from '@material-ui/core/Divider';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing.unit * 2,
-    paddingBottom: theme.spacing.unit * 2
+    paddingBottom: theme.spacing.unit * 2,
+    backgroundColor: theme.palette.common.white
   }),
   button: {
     marginRight: theme.spacing.unit
@@ -190,73 +192,77 @@ class FlowForecasting extends React.Component {
     const updating = updatingProperties || updatingPricing;
 
     return (
-      <div className={classes.root}>
-        <Grid container spacing={24}>
+      <React.Fragment>
+        <div className={classes.root}>
+          <Grid container spacing={24}>
 
-          <Grid item xs={12}>
-            <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
+            <Grid item xs={12}>
+              <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
+            </Grid>
+
+            <Grid item xs={12}>
+              <Typography variant="display1"><FormattedMessage id="flows.common.initialQuantity.label" /></Typography>
+              <Typography variant="body1">Specify the starting quantity on the first year.</Typography>
+              <TextField
+                autoFocus
+                type="number"
+                margin="none"
+                helperText={initialQuantityError}
+                error={!!initialQuantityError}
+                value={String(properties.initialQuantity) || ''}
+                onChange={this.onChange('initialQuantity')}
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <Typography variant="display1">Growth Profile</Typography>
+              <Typography variant="body1">
+                Description tbd.
+              </Typography>
+
+              {/*<div className={classes.tableToolbar}>*/}
+                {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
+              {/*</div>*/}
+
+              <GrowthProfile
+                viewType={viewType}
+                onRowUpdated={this.onGrowthUpdated}
+                getCellActions={this.getCellActions}
+              />
+
+            </Grid>
+
+            <Grid item xs={12}>
+              <Typography variant="display1">Summary</Typography>
+              <Typography variant="body1">
+                Description tbd.
+              </Typography>
+
+              {/*<div className={classes.tableToolbar}>*/}
+                {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
+              {/*</div>*/}
+
+              <SummaryTable
+                viewType={viewType}
+                onRowUpdated={this.onGrowthUpdated}
+              />
+
+            </Grid>
+
+
+            <Grid item xs={12} className={classes.actionBar}>
+              <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
+                <FormattedMessage id="common.actions.reset" />
+              </Button>
+              <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
+                {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+              </Button>
+            </Grid>
+
           </Grid>
+        </div>
+        <Divider/>
+      </React.Fragment>
 
-          <Grid item xs={12}>
-            <Typography variant="display1"><FormattedMessage id="flows.common.initialQuantity.label" /></Typography>
-            <Typography variant="body1">Specify the starting quantity on the first year.</Typography>
-            <TextField
-              autoFocus
-              type="number"
-              margin="none"
-              helperText={initialQuantityError}
-              error={!!initialQuantityError}
-              value={String(properties.initialQuantity) || ''}
-              onChange={this.onChange('initialQuantity')}
-            />
-          </Grid>
-          <Grid item xs={12}>
-            <Typography variant="display1">Growth Profile</Typography>
-            <Typography variant="body1">
-              Description tbd.
-            </Typography>
-
-            {/*<div className={classes.tableToolbar}>*/}
-              {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
-            {/*</div>*/}
-
-            <GrowthProfile
-              viewType={viewType}
-              onRowUpdated={this.onGrowthUpdated}
-              getCellActions={this.getCellActions}
-            />
-
-          </Grid>
-
-          <Grid item xs={12}>
-            <Typography variant="display1">Summary</Typography>
-            <Typography variant="body1">
-              Description tbd.
-            </Typography>
-
-            {/*<div className={classes.tableToolbar}>*/}
-              {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
-            {/*</div>*/}
-
-            <SummaryTable
-              viewType={viewType}
-              onRowUpdated={this.onGrowthUpdated}
-            />
-
-          </Grid>
-
-
-          <Grid item xs={12} className={classes.actionBar}>
-            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
-              <FormattedMessage id="common.actions.reset" />
-            </Button>
-            <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
-              {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-            </Button>
-          </Grid>
-
-        </Grid>
-      </div>
     );
   }
 
