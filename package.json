@@ -7,7 +7,7 @@
     "start": "webpack-dev-server --https --config webpack/common.config.js",
     "build": "npm run clean && webpack --env.production --colors --display-error-details --config webpack/common.config.js",
     "build:debug": "npm run clean && webpack --progress --colors --display-error-details --config webpack/common.config.js",
-    "deploy": "npm run build && aws s3 sync build/ s3://testapp.dukketta.com --delete --metadata-directive REPLACE --cache-control max-age=604800",
+    "deploy": "npm run build",
     "analyze": "webpack --env.production --progress --colors --profile --json --config webpack/common.config.js > ./node_modules/.bundle-data.json && webpack-bundle-analyzer ./node_modules/.bundle-data.json",
     "build:run": "http-server ./build -p 3010 -g -r -s -o",
     "clean": "rimraf build",

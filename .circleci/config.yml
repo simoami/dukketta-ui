@@ -51,11 +51,16 @@ jobs:
       - deploy:
           command: |
             if [ "${CIRCLE_BRANCH}" = "master" ] || [ "${CIRCLE_BRANCH}" = "develop" ]; then
+              S3BUCKETNAME="testapp.dukketta.com"
               sudo apt-get update && sudo apt-get install -y python-dev
               sudo curl -O https://bootstrap.pypa.io/get-pip.py
               sudo python get-pip.py
               sudo pip install awscli --upgrade
               aws --version
               aws s3 ls
-              npm run deploy
+              npm run build
+              aws s3 sync build/ s3://$S3BUCKETNAME --delete --metadata-directive REPLACE --cache-control max-age=31536000,public
+              # aws s3 cp s3://$S3BUCKETNAME/service-worker.js s3://$S3BUCKETNAME/service-worker.js --metadata-directive REPLACE --cache-control max-age=0,no-cache,no-store,must-revalidate --content-type application/javascript --acl public-read
+              aws s3 cp s3://$S3BUCKETNAME/index.html s3://$S3BUCKETNAME/index.html --metadata-directive REPLACE --cache-control max-age=0,no-cache,no-store,must-revalidate --content-type text/html --acl public-read
+
             fi
