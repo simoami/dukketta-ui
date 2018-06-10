@@ -40,6 +40,9 @@ let theme = createMuiTheme({
       dark: darken(natural.red, tonalOffset * 1.5)
     },
     divider: fade(gray[800], 0.1),
+    background: {
+      default: gray[50]
+    },
     action: {
       selected: natural.blue,
       hover: fade(natural.gray, 0.08)

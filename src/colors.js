@@ -1,7 +1,7 @@
 // import { blue, yellow, green } from '@material-ui/core/colors'
 
 const gray = {
-  50: '#fafafa',
+  50: '#f9fbfc',
   100: '#F5F6F7',
   200: '#F0F2F4',
   300: '#E9ECF0',
