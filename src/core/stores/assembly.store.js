@@ -126,7 +126,7 @@ export default class AssemblyStore {
             this.updating = false;
             this.item = item;
             const idx = this.items.findIndex(i => i.id === item.id);
-            this.items[idx] = item;
+            this.items[idx] = Object.assign({ flows: this.items[idx].flows }, item);
             this.notificationStore.info(`Assembly "${item.name}" successfully updated`);
           });
         },
