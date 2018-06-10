@@ -32,17 +32,17 @@ class FlowSummary extends React.Component {
 
   render() {
 
-    const { classes, data, assembly } = this.props;
+    const { classes, data, template, selected, assembly } = this.props;
 
     return (
       <Grid container spacing={24}>
-        {data.template === 'predefined' &&
+        {template === 'predefined' &&
           <React.Fragment>
             <Grid item xs={12}>
               <FormLabel>From Predefined Flow</FormLabel>
               <Typography className={classes.predefinedFlow}>
-                {data.selectedPreset.getPath().map(n => n.model.title).slice(1, -1).join(' > ')} >
-                <FlowLabel type={data.selectedPreset.model.type}>{data.selectedPreset.model.title}</FlowLabel>
+                {selected.getPath().map(n => n.model.title).slice(1, -1).join(' > ')} >
+                <FlowLabel type={selected.model.type}>{selected.model.title}</FlowLabel>
               </Typography>
             </Grid>
             <Divider className={classes.divider}/>
@@ -86,6 +86,8 @@ class FlowSummary extends React.Component {
 FlowSummary.propTypes = {
   classes: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
+  template: PropTypes.string,
+  selected: PropTypes.object,
   assembly: PropTypes.string.isRequired
 };
 

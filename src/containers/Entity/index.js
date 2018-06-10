@@ -114,6 +114,7 @@ class Entity extends React.Component {
 
   onAddFlow = () => {
 
+    this.props.viewStore.setSelected(null); // prevent previously selected assembly from being used here.
     this.props.viewStore.toggleCreateFlowDialog();
   };
 

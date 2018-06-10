@@ -124,7 +124,7 @@ class EntityModal extends React.Component {
 
     return (
       <Dialog
-        open={open}
+        open={Boolean(open)}
         modal="true"
         aria-labelledby="add-edit-entity-dialog"
         onClose={this.onClose}

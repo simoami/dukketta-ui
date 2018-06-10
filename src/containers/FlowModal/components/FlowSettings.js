@@ -39,6 +39,7 @@ class FlowSettings extends React.Component {
     const {
       assemblies,
       data,
+      template,
       onChange,
       intl
     } = this.props;
@@ -81,8 +82,8 @@ class FlowSettings extends React.Component {
               value={data.type}
               onChange={onChange('type')}
             >
-              <FormControlLabel value="inflow" disabled={data.template === 'predefined'} control={<Radio />} label={<FlowLabel type="inflow"/>} />
-              <FormControlLabel value="outflow" disabled={data.template === 'predefined'} control={<Radio />} label={<FlowLabel type="outflow"/>} />
+              <FormControlLabel value="inflow" disabled={template === 'predefined'} control={<Radio />} label={<FlowLabel type="inflow"/>} />
+              <FormControlLabel value="outflow" disabled={template === 'predefined'} control={<Radio />} label={<FlowLabel type="outflow"/>} />
             </RadioGroup>
           </FormControl>
         </Grid>
@@ -95,6 +96,7 @@ class FlowSettings extends React.Component {
             label={<FormattedMessage id="flows.common.cashFlow.label" />}
             placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
+            disabled={template === 'predefined'}
             value={ data.cashFlow || '' }
             onChange={onChange('cashFlow')}
           >
@@ -112,6 +114,7 @@ class FlowSettings extends React.Component {
             label={<FormattedMessage id="flows.common.profitLoss.label" />}
             placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
+            disabled={template === 'predefined'}
             value={ data.profitLoss || '' }
             onChange={onChange('profitLoss')}
           >
@@ -129,6 +132,7 @@ class FlowSettings extends React.Component {
             label={<FormattedMessage id="flows.common.balanceSheet.label" />}
             placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
+            disabled={template === 'predefined'}
             value={ data.balanceSheet || '' }
             onChange={onChange('balanceSheet')}
           >
@@ -179,6 +183,8 @@ class FlowSettings extends React.Component {
 
 FlowSettings.propTypes = {
   data: PropTypes.object.isRequired,
+  template: PropTypes.string,
+  selected: PropTypes.object,
   assemblies: PropTypes.arrayOf(PropTypes.object).isRequired,
   onChange: PropTypes.func.isRequired
 };

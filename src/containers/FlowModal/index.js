@@ -56,8 +56,28 @@ const styles = theme => ({
   }
 });
 
+const initialFlow = {
+  name: '',
+  description: '',
+  assemblyId: null,
+  cashFlow: 'operating',
+  profitLoss: 'indirect',
+  balanceSheet: 'retained-earnings',
+  type: 'outflow',
+  unitPrice: 0,
+  initialQuantity: 0,
+  assetUsefulLife: 0
+};
+
+const initialState = {
+  selectedPreset: null,
+  template: null,
+  activeStep: 0,
+  creating: false
+};
+
 const mapStateToProps = stores => ({
-  assemblyStore: stores.assemblyStore,
+  assemblies: stores.assemblyStore.items,
   flowStore: stores.flowStore,
   flowPresetStore: stores.flowPresetStore,
   creating: stores.flowStore.creating
@@ -67,39 +87,51 @@ const mapStateToProps = stores => ({
 @observer
 class FlowModal extends React.Component {
 
-  initialState = {
-    name: 'Untitled',
-    description: '',
-    assemblyId: '',
-    selectedPreset: null,
-    cashFlow: 'operating',
-    profitLoss: 'indirect',
-    balanceSheet: 'retained-earnings',
-    type: 'inflow',
-    unitPrice: 0,
-    assetUsefulLife: 0,
-    template: null,
-    activeStep: 0
-  };
+  state = {};
 
-  state = this.initialState;
+  componentDidUpdate() {
 
-  componentWillReceiveProps(props) {
-    if (!this.props.open && props.open) {
-      this.setState(this.initialState);
-      this.setState({ assemblyId: props.assemblyId || this.getFirstAssembly() });
-      this.props.flowPresetStore.getAll();
+    if (this.props.open && !this.state.open) {
+      this.onClose();
     }
   }
 
+  static getDerivedStateFromProps(nextProps, prevState) {
+
+    const open = !!(prevState && prevState.open);
+    if (prevState.creating && !nextProps.creating) {
+      // transfer a change in creating or updating over to open
+      return {
+        open: false,
+        creating: nextProps.creating
+      };
+    }
+    if (nextProps.open != open || nextProps.creating != prevState.creating) {
+      // case when open is set to false
+      return {
+        open: nextProps.open,
+        creating: nextProps.creating
+      };
+    }
+    return null;
+  }
+
+  onEnter = () => {
+    this.props.flowPresetStore.getAll();
+    const newState = Object.assign({ flow: Object.assign({}, initialFlow) }, initialState);
+    newState.flow.assemblyId = this.props.assemblyId || this.getFirstAssembly();
+    this.setState(newState);
+  };
+
   onChange = name => ({ target }) => {
     const state = {
+      ...this.state.flow,
       [name]: target.value
     };
     if (['cashFlow', 'profitLoss', 'balanceSheet'].includes(name)) {
       state.assetUsefulLife = 0;
     }
-    this.setState(state);
+    this.setState({ flow: state });
   };
 
   onTemplateChange = panel => (event, expanded) => {
@@ -117,7 +149,7 @@ class FlowModal extends React.Component {
   };
 
   getFirstAssembly = () => {
-    const items = this.props.assemblyStore.items;
+    const items = this.props.assemblies;
     return items.length ? items[0].id : '';
   };
 
@@ -126,17 +158,18 @@ class FlowModal extends React.Component {
   }
 
   onNext = () => {
-    const { activeStep, template, selectedPreset } = this.state;
+    const { activeStep, template, selectedPreset, flow } = this.state;
     const newState = {
+      flow,
       activeStep: activeStep + 1
     };
     if (activeStep === 0) {
 
       if (template === 'predefined') {
         // apply selected predefined setting to flow
-        Object.assign(newState, copy(selectedPreset.model, ['cashFlow', 'profitLoss', 'balanceSheet']));
-        newState.name = selectedPreset.model.title;
-        newState.type = selectedPreset.model.type;
+        Object.assign(newState.flow, copy(selectedPreset.model, ['cashFlow', 'profitLoss', 'balanceSheet']));
+        newState.flow.name = selectedPreset.model.title;
+        newState.flow.type = selectedPreset.model.type;
       }
     }
     this.setState(newState);
@@ -151,9 +184,8 @@ class FlowModal extends React.Component {
 
 
   onConfirm = () => {
-    const data = copy(this.state, ['id', 'assemblyId', 'name', 'description', 'type', 'cashFlow', 'profitLoss', 'balanceSheet', 'unitPrice', 'assetUsefulLife']);
-    this.props.onConfirm(data);
-    this.onClose();
+    this.props.onConfirm(this.state.flow);
+    this.state = { flow: {}, open: false };
   };
 
   onClose = () => {
@@ -161,7 +193,7 @@ class FlowModal extends React.Component {
   };
 
   isValidStep = () => {
-    const { activeStep, template, selectedPreset, assemblyId, name, cashFlow, profitLoss, balanceSheet, type } = this.state;
+    const { activeStep, template, selectedPreset, flow: { assemblyId, name, cashFlow, profitLoss, balanceSheet, type } } = this.state;
 
     switch (activeStep) {
       case 0:
@@ -174,8 +206,8 @@ class FlowModal extends React.Component {
   };
 
   getSelectedAssemblyName = () => {
-    const id = this.state.assemblyId;
-    const assembly = this.props.assemblyStore.items.find(a => a.id === id);
+    const id = this.state.flow.assemblyId;
+    const assembly = this.props.assemblies.find(a => a.id === id);
     return assembly ? assembly.name : '';
   };
 
@@ -204,7 +236,8 @@ class FlowModal extends React.Component {
       classes,
       open,
       creating,
-      assemblyStore,
+      assemblies,
+      assemblyId,
       onClose,
       onConfirm,
       flowStore,
@@ -213,9 +246,7 @@ class FlowModal extends React.Component {
     } = this.props;
 
     const steps = this.getSteps();
-    const { activeStep, template, selectedPreset } = this.state;
-
-    const assemblies = assemblyStore.items.toJS();
+    const { activeStep, template, selectedPreset, flow } = this.state;
 
     return (
       <Dialog
@@ -223,6 +254,7 @@ class FlowModal extends React.Component {
         modal="true"
         aria-labelledby="add-flow-dialog"
         onClose={this.onClose}
+        onEnter={this.onEnter}
         {...props}
       >
         <DialogTitle>Add Flow</DialogTitle>
@@ -236,29 +268,33 @@ class FlowModal extends React.Component {
         <Divider/>
         <DialogContent>
           {activeStep === 0 &&
-          <FlowTemplate
-            data={this.state}
-            template={template}
-            selected={selectedPreset}
-            onChange={this.onTemplateChange}
-            onPredefinedFlowSelect={this.onPredefinedFlowSelect}
-            getPredefinedFlowIcon={this.getPredefinedFlowIcon}
-            getPredefinedFlowTitle={this.getPredefinedFlowTitle}
-            filterTree={this.filterTree}
-          />
+            <FlowTemplate
+              data={flow}
+              template={template}
+              selected={selectedPreset}
+              onChange={this.onTemplateChange}
+              onPredefinedFlowSelect={this.onPredefinedFlowSelect}
+              getPredefinedFlowIcon={this.getPredefinedFlowIcon}
+              getPredefinedFlowTitle={this.getPredefinedFlowTitle}
+              filterTree={this.filterTree}
+            />
           }
           {activeStep === 1 &&
-          <FlowSettings
-            data={this.state}
-            assemblies={assemblies}
-            onChange={this.onChange}
-          />
+            <FlowSettings
+              data={flow}
+              template={template}
+              selected={selectedPreset}
+              assemblies={assemblies.toJS()}
+              onChange={this.onChange}
+            />
           }
           {activeStep === 2 &&
-          <FlowSummary
-            data={this.state}
-            assembly={this.getSelectedAssemblyName()}
-          />
+            <FlowSummary
+              data={flow}
+              template={template}
+              selected={selectedPreset}
+              assembly={this.getSelectedAssemblyName()}
+            />
           }
         </DialogContent>
         <DialogActions>
@@ -274,7 +310,7 @@ class FlowModal extends React.Component {
           </Button>
           }
           {activeStep === steps.length - 1 &&
-          <Button color="primary" variant="raised" onClick={this.onConfirm}>
+          <Button color="primary" variant="raised" onClick={this.onConfirm} disabled={creating}>
             {!creating ? <FormattedMessage id="common.actions.create" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress}/>}
           </Button>
           }
