@@ -19,7 +19,7 @@ import FlowLabel              from 'components/FlowLabel';
 const cashFlowOptions = ['operating', 'investing', 'financing'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect', 'other', 'taxes', 'dividends'];
+const profitLossOptions = ['direct', 'indirect', 'interest', 'other', 'taxes', 'dividends', 'none'];
 
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];

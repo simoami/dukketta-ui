@@ -29,9 +29,11 @@
   "flows.common.profitLoss.altLabel": "P&L",
   "flows.common.profitLoss.direct": "Direct",
   "flows.common.profitLoss.indirect": "Indirect",
+  "flows.common.profitLoss.interest": "Interest",
   "flows.common.profitLoss.other": "Other",
   "flows.common.profitLoss.taxes": "Taxes",
   "flows.common.profitLoss.dividends": "Dividends",
+  "flows.common.profitLoss.none": "None",
   "flows.common.cashFlow.label": "Cash Flow",
   "flows.common.cashFlow.operating": "Operating",
   "flows.common.cashFlow.investing": "Investing",
@@ -62,7 +64,9 @@
   "flows.addFlow.customFlow.label": "Custom Flow",
   "flows.addFlow.customFlow.description": "This option is gives you the most flexibility to customize your flow even more.",
 
-  "flows.forecasting.title": "Forecasting",
+  "flows.forecasting.title": "Trend",
+  "flows.forecasting.priceTrend.title": "Price Trend",
+  "flows.forecasting.quantityTrend.title": "Quantity Trend",
 
   "flows.output.title": "Output"
 }

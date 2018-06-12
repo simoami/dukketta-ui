@@ -227,7 +227,7 @@ class FlowForecasting extends React.Component {
             </Grid>
             <Grid item xs={12}>
               <Typography variant="display1">
-                Price Growth
+                <FormattedMessage id="flows.forecasting.priceTrend.title" />
                 <Tooltip classes={{popper: toolTip}} id="tooltip-price-growth" placement="top" title="Description tbd."><InfoOutlineIcon className={infoTip}/></Tooltip>
               </Typography>
 
@@ -241,7 +241,7 @@ class FlowForecasting extends React.Component {
 
             <Grid item xs={12}>
               <Typography variant="display1">
-                Quantity Growth
+                <FormattedMessage id="flows.forecasting.quantityTrend.title" />
                 <Tooltip classes={{popper: toolTip}} id="tooltip-price-growth" placement="top" title="Description tbd."><InfoOutlineIcon className={infoTip}/></Tooltip>
               </Typography>
 
