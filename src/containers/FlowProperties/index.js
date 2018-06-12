@@ -178,6 +178,7 @@ class FlowProperties extends React.Component {
                 fullWidth
                 select
                 margin="none"
+                disabled={true}
                 label={<FormattedMessage id="flows.common.cashFlow.label" />}
                 placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                 InputLabelProps={{ shrink: true }}
@@ -195,6 +196,7 @@ class FlowProperties extends React.Component {
                 fullWidth
                 select
                 margin="none"
+                disabled={true}
                 label={<FormattedMessage id="flows.common.profitLoss.label" />}
                 placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                 InputLabelProps={{ shrink: true }}
@@ -212,6 +214,7 @@ class FlowProperties extends React.Component {
                 fullWidth
                 select
                 margin="none"
+                disabled={true}
                 label={<FormattedMessage id="flows.common.balanceSheet.label" />}
                 placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                 InputLabelProps={{ shrink: true }}
