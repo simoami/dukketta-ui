@@ -72,7 +72,7 @@ class GrowthProfile extends React.Component {
 
   growthKeys = {
     0: 'priceGrowth',
-    1: 'quantityGrowth'
+    1: 'total'
   };
 
   getColumns() {
@@ -120,26 +120,23 @@ class GrowthProfile extends React.Component {
 
     const { forecasting } = this.props;
     const rows = [
-      { key: 'priceGrowth', name: 'Price Growth'},
-      { key: 'quantityGrowth', name: 'Quantity Growth'}
+      { key: 'priceGrowth', name: 'Growth'},
+      { key: 'total', name: 'Total'}
     ];
     forecasting.price.forEach((v, index) => {
 
       const priceGrowth = forecasting.priceGrowth[index];
-      const quantityGrowth = forecasting.quantityGrowth[index];
       const priceGrowthType = forecasting.priceGrowthType[index];
-      const quantityGrowthType = forecasting.quantityGrowthType[index];
-
+      const total = forecasting.price[index];
       const colValues = {
-        priceGrowth: priceGrowth,
-        priceGrowthType: priceGrowthType,
-        quantityGrowth: quantityGrowth,
-        quantityGrowthType: quantityGrowthType
+        priceGrowth,
+        priceGrowthType,
+        total
       };
       rows[0][`data${index+1}`] = colValues;
       rows[0][`p${index+1}`] = colValues.priceGrowth;
       rows[1][`data${index+1}`] = colValues;
-      rows[1][`p${index+1}`] = colValues.quantityGrowth;
+      rows[1][`p${index+1}`] = colValues.total;
     });
     this.growthRows = rows;
     return rows;
@@ -147,25 +144,42 @@ class GrowthProfile extends React.Component {
 
   cellRenderer = (params) => {
 
+    const { rowIdx } = params.dependentValues;
+    if (rowIdx === 0) {
+      return this.growthRenderer(params.value, params);
+    }
+    return this.totalRenderer(params.value);
+  };
+
+  growthRenderer = (value, params) => {
+
     const { classes } = this.props;
     const { column, rowData } = params.dependentValues;
     const data = rowData[`data${column.colIdx}`];
-    const key = rowData.key;
-    const dataIndex = column.key.substr(1) - 1;
+    const dataIndex = column.colIdx - 1;
+    const growthType = data.priceGrowthType;
     const oldValue = parseFloat(rowData[`p${dataIndex}`]) || 0;
+    const isFirst = column.colIdx === 1;
 
-    const growthIcon = data[key] > oldValue ?
+    const growthIcon = value > oldValue ?
       <ArrowUpIcon className="up" viewBox="7 6 10 10"/> :
-      data[key] < oldValue ?
+      value < oldValue ?
       <ArrowDownIcon className="down" viewBox="7 7 10 10"/> :
       null;
-    const isFirst = column.key === 'p1';
 
-    return <div className={classes.growthValue}>
-      { !isFirst && data[`${key}Type`] === 'percent' && growthIcon }
-      <FormattedNumber format="percent" value={params.value / 100} />
-    </div>;
+    return (
+      <div className={classes.growthValue}>
+        { !isFirst && growthType === 'percent' && growthIcon }
+        { isFirst ? '–' : <FormattedNumber format="percent" value={value / 100} /> }
+      </div>
+    );
   };
+
+  totalRenderer = (value) => {
+
+    return <FormattedNumber format="decimal" value={value} />;
+  };
+
 
   periodHeaderRenderer = (column, index) => {
 
@@ -183,9 +197,9 @@ class GrowthProfile extends React.Component {
       <span>M{month}</span>;
   };
 
-  checkCellEditable = (col) => {
+  checkCellEditable = (col, rowData) => {
 
-    return col.key !== 'p1';
+    return col.key !== 'p1' && rowData.key !== 'total';
   };
 
   onRowUpdated = ({ rowIdx, cellKey, updated }) => {

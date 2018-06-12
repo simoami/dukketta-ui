@@ -134,15 +134,15 @@ class FlowTemplate extends React.Component {
                   </Grid>
                   <Grid item xs={12}>
                     <Typography variant="caption"><FormattedMessage id="flows.common.cashFlow.label" /></Typography>
-                    {<FormattedMessage id={`flows.common.cashFlow.${selected.model.cashFlow}`} /> || '-'}
+                    {<FormattedMessage id={`flows.common.cashFlow.${selected.model.cashFlow}`} /> || '–'}
                   </Grid>
                   <Grid item xs={12}>
                     <Typography variant="caption"><FormattedMessage id="flows.common.profitLoss.label" /></Typography>
-                    {<FormattedMessage id={`flows.common.profitLoss.${selected.model.profitLoss}`} /> || '-'}
+                    {<FormattedMessage id={`flows.common.profitLoss.${selected.model.profitLoss}`} /> || '–'}
                   </Grid>
                   <Grid item xs={12}>
                     <Typography variant="caption"><FormattedMessage id="flows.common.balanceSheet.label" /></Typography>
-                    {<FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', selected.model.balanceSheet)} /> || '-'}
+                    {<FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', selected.model.balanceSheet)} /> || '–'}
                   </Grid>
                 </Grid>
                 }

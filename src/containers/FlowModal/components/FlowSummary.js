@@ -50,11 +50,11 @@ class FlowSummary extends React.Component {
         }
         <Grid item xs={12} md={6}>
           <FormLabel>Name</FormLabel>
-          <FlowLabel type={data.type}>{data.name || '-'}</FlowLabel>
+          <FlowLabel type={data.type}>{data.name || '–'}</FlowLabel>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel>Description</FormLabel>
-          <Typography>{data.description || '-'}</Typography>
+          <Typography>{data.description || '–'}</Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.cashFlow.label" /></FormLabel>
@@ -75,7 +75,7 @@ class FlowSummary extends React.Component {
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel>Assembly</FormLabel>
-          <Typography>{assembly || '-'}</Typography>
+          <Typography>{assembly || '–'}</Typography>
         </Grid>
       </Grid>
     )

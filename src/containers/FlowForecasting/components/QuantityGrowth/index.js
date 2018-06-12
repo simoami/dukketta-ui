@@ -66,14 +66,13 @@ const mapStateToProps = stores => ({
 
 @inject(mapStateToProps)
 @observer
-class SummaryTable extends React.Component {
+class GrowthProfile extends React.Component {
 
-  summaryRows = [];
+  growthRows = [];
 
-  summaryKeys = {
-    0: 'price',
-    1: 'quantity',
-    2: 'total'
+  growthKeys = {
+    0: 'quantityGrowth',
+    1: 'total'
   };
 
   getColumns() {
@@ -87,7 +86,7 @@ class SummaryTable extends React.Component {
                               headerClass={classes.yearHeader}
                               pinned
                               suppressSelection />);
-    { (forecasting.price || []).forEach((v, index) => {
+    { (forecasting.quantityGrowth || []).forEach((v, index) => {
       const key = `p${index + 1}`;
       const name = `${viewType === 'monthly' ? 'M' : 'Y'}${index + 1}`;
       const component = React.createElement(TableColumn, {
@@ -97,7 +96,9 @@ class SummaryTable extends React.Component {
         align: 'center',
         cellClass: classes.cellClass,
         cellRenderer: this.cellRenderer,
-        headerRenderer: this.periodHeaderRenderer
+        headerRenderer: this.periodHeaderRenderer,
+        editable: this.checkCellEditable,
+        editor: index > 0 ? 'numeric' : null
       });
       columns.push(component);
     })}
@@ -105,150 +106,73 @@ class SummaryTable extends React.Component {
   }
 
   rowGetter = (i) => {
-    return this.summaryRows[i];
+    return this.growthRows[i];
   };
 
   getRowCount = () => {
     if (!Object.keys(this.props.forecasting.model).length) {
       return 0;
     }
-    return 3;
+    return 2;
   };
-
-  // generateRows = () => {
-  //
-  //   const { forecasting, initialQuantity, unitPrice } = this.props;
-  //   const rows = [
-  //     { key: 'price', name: 'Price'},
-  //     { key: 'quantity', name: 'Quantity'},
-  //     { key: 'total', name: 'Total (PxQ)'}
-  //   ];
-  //   forecasting.price.forEach((v, index) => {
-  //
-  //     const priceGrowth = forecasting.priceGrowth[index];
-  //     const quantityGrowth = forecasting.quantityGrowth[index];
-  //     const priceGrowthType = forecasting.priceGrowthType[index];
-  //     const quantityGrowthType = forecasting.quantityGrowthType[index];
-  //
-  //     const colValues = {
-  //       priceGrowth: priceGrowth,
-  //       priceGrowthType: priceGrowthType,
-  //       quantityGrowth: quantityGrowth,
-  //       quantityGrowthType: quantityGrowthType
-  //     };
-  //     rows[0][`data${index+1}`] = colValues;
-  //     rows[0][`p${index+1}`] = colValues.priceGrowth;
-  //     rows[1][`data${index+1}`] = colValues;
-  //     rows[1][`p${index+1}`] = colValues.quantityGrowth;
-  //   });
-  //   this.summaryRows = rows;
-  //   return rows;
-  // };
 
   generateRows = () => {
 
     const { forecasting } = this.props;
     const rows = [
-      { key: 'price', name: 'Price'},
-      { key: 'quantity', name: 'Quantity'},
-      { key: 'total', name: 'Total (PxQ)'}
+      { key: 'quantityGrowth', name: 'Growth'},
+      { key: 'total', name: 'Total'}
     ];
-    forecasting.price.forEach((v, index) => {
+    forecasting.quantity.forEach((v, index) => {
 
-      const priceGrowth = forecasting.priceGrowth[index];
       const quantityGrowth = forecasting.quantityGrowth[index];
-      const priceGrowthType = forecasting.priceGrowthType[index];
       const quantityGrowthType = forecasting.quantityGrowthType[index];
-
-      const price = forecasting.price[index];
-      const quantity = forecasting.quantity[index];
-
+      const total = forecasting.quantity[index];
       const colValues = {
-        price: price,
-        priceGrowth: priceGrowth,
-        priceGrowthType: priceGrowthType,
-        quantity: quantity,
-        quantityGrowth: quantityGrowth,
-        quantityGrowthType: quantityGrowthType,
-        total: price * quantity
+        quantityGrowth,
+        quantityGrowthType,
+        total
       };
       rows[0][`data${index+1}`] = colValues;
-      rows[0][`p${index+1}`] = colValues.price;
+      rows[0][`p${index+1}`] = colValues.quantityGrowth;
       rows[1][`data${index+1}`] = colValues;
-      rows[1][`p${index+1}`] = colValues.quantity;
-      rows[2][`data${index+1}`] = colValues;
-      rows[2][`p${index+1}`] = colValues.total;
+      rows[1][`p${index+1}`] = colValues.total;
     });
-    this.summaryRows = rows;
+    this.growthRows = rows;
     return rows;
   };
 
-
-  // cellRenderer = (params) => {
-  //
-  //   const { classes } = this.props;
-  //   const { column, rowData } = params.dependentValues;
-  //   const data = rowData[`data${column.colIdx}`];
-  //   const key = rowData.key;
-  //   const dataIndex = column.key.substr(1) - 1;
-  //   const oldValue = parseFloat(rowData[`p${dataIndex}`]) || 0;
-  //
-  //   const growthIcon = data[key] > oldValue ?
-  //     <ArrowUpIcon className="up" viewBox="7 6 10 10"/> :
-  //     data[key] < oldValue ?
-  //     <ArrowDownIcon className="down" viewBox="7 7 10 10"/> :
-  //     null;
-  //   const isFirst = column.key === 'p1';
-  //
-  //   return <div className={classes.growthValue}>
-  //     { !isFirst && data[`${key}Type`] === 'percent' && growthIcon }
-  //     <FormattedNumber format="percent" value={params.value / 100} />
-  //   </div>;
-  // };
-
   cellRenderer = (params) => {
 
-    const { rowIdx, column, rowData } = params.dependentValues;
-    const data = rowData[`data${column.colIdx}`];
+    const { rowIdx } = params.dependentValues;
     if (rowIdx === 0) {
-      return this.priceRenderer(params.value, data, column.colIdx);
-    }
-    if (rowIdx === 1) {
-      return this.quantityRenderer(params.value, data, column.colIdx);
+      return this.growthRenderer(params.value, params);
     }
     return this.totalRenderer(params.value);
   };
 
-  priceRenderer = (value, data, colIdx) => {
+  growthRenderer = (value, params) => {
 
     const { classes } = this.props;
-    const growth = data.priceGrowth;
-    const growthType = data.priceGrowthType;
-    const growthIcon = growth < 0 ? <ArrowDownIcon className="down" viewBox="7 7 10 10"/> : <ArrowUpIcon className="up" viewBox="7 6 10 10"/>;
-    const isFirst = colIdx === 1;
+    const { column, rowData } = params.dependentValues;
+    const data = rowData[`data${column.colIdx}`];
+    const dataIndex = column.colIdx - 1;
+    const growthType = data.quantityGrowthType;
+    const oldValue = parseFloat(rowData[`p${dataIndex}`]) || 0;
+    const isFirst = column.colIdx === 1;
+
+    const growthIcon = value > oldValue ?
+      <ArrowUpIcon className="up" viewBox="7 6 10 10"/> :
+      value < oldValue ?
+      <ArrowDownIcon className="down" viewBox="7 7 10 10"/> :
+      null;
 
     return (
       <div className={classes.growthValue}>
         { !isFirst && growthType === 'percent' && growthIcon }
-        <FormattedNumber format="decimal" value={value} />
+        { isFirst ? '–' : <FormattedNumber format="percent" value={value / 100} /> }
       </div>
     );
-  };
-
-  quantityRenderer = (value, data, colIdx) => {
-
-    const { classes } = this.props;
-    const growth = data.quantityGrowth;
-    const growthType = data.quantityGrowthType;
-    const growthIcon = growth < 0 ? <ArrowDownIcon className="down" viewBox="7 7 10 10"/> : <ArrowUpIcon className="up" viewBox="7 6 10 10"/>;
-    const isFirst = colIdx === 1;
-
-    return (
-      <div className={classes.growthValue}>
-        { !isFirst && growthType === 'percent' && growthIcon }
-        <FormattedNumber value={value} />
-      </div>
-      );
   };
 
   totalRenderer = (value) => {
@@ -273,6 +197,24 @@ class SummaryTable extends React.Component {
       <span>M{month}</span>;
   };
 
+  checkCellEditable = (col, rowData) => {
+
+    return col.key !== 'p1' && rowData.key !== 'total';
+  };
+
+  onRowUpdated = ({ rowIdx, cellKey, updated }) => {
+
+    const forecasting = this.props.forecasting;
+    const dataIndex = cellKey.substr(1) - 1;
+    const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
+    const rowData = [...forecasting[growthKey]]; // copy existing row data
+    const value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    const oldValue = parseFloat(rowData[dataIndex]) || 0;
+    if (value !== oldValue && typeof this.props.onRowUpdated === 'function') {
+      this.props.onRowUpdated(value, growthKey, dataIndex);
+    }
+  };
+
   render() {
 
     const rowCount = this.getRowCount();
@@ -286,15 +228,19 @@ class SummaryTable extends React.Component {
       rowCount={rowCount}
       rowHeight={40}
       headerHeight={26}
+      enableCellSelect={true}
+      onRowUpdated={this.onRowUpdated}
+      getCellActions={this.getCellActions}
     >
       { this.getColumns() }
     </Table>
   }
 }
 
-SummaryTable.propTypes = {
+GrowthProfile.propTypes = {
   classes: PropTypes.object.isRequired,
-  viewType: PropTypes.string.isRequired
+  viewType: PropTypes.string.isRequired,
+  onRowUpdated: PropTypes.func
 };
 
-export default withStyles(styles)(SummaryTable);
+export default withStyles(styles)(GrowthProfile);

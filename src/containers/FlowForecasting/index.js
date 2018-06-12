@@ -10,9 +10,11 @@ import Button                           from '@material-ui/core/Button';
 import CircularProgress                 from '@material-ui/core/CircularProgress';
 import Grid                             from '@material-ui/core/Grid';
 import TextField                        from '@material-ui/core/TextField';
-import GrowthProfile                    from './components/GrowthProfile';
-import SummaryTable                     from './components/SummaryTable';
-import Divider                    from '@material-ui/core/Divider';
+import PriceGrowth                      from './components/PriceGrowth';
+import QuantityGrowth                   from './components/QuantityGrowth';
+import Divider                          from '@material-ui/core/Divider';
+import Tooltip                          from '@material-ui/core/Tooltip';
+import InfoOutlineIcon                  from '@material-ui/icons/InfoOutline';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -73,6 +75,15 @@ const styles = theme => ({
       alignItems: 'center',
       justifyContent: 'center'
     }
+  },
+  infoTip: {
+    color: theme.palette.text.secondary,
+    marginLeft: theme.spacing.unit / 2,
+    width: 12,
+    height: 12
+  },
+  toolTip: {
+    maxWidth: 300
   }
 });
 
@@ -187,6 +198,7 @@ class FlowForecasting extends React.Component {
 
     const { initialQuantityError, viewType } = this.state;
     const { classes, forecasting, properties, updatingProperties, updatingPricing } = this.props;
+    const { infoTip, toolTip } = classes;
 
     const isDirty = forecasting.isDirty || properties.isDirty;
     const updating = updatingProperties || updatingPricing;
@@ -214,16 +226,12 @@ class FlowForecasting extends React.Component {
               />
             </Grid>
             <Grid item xs={12}>
-              <Typography variant="display1">Growth Profile</Typography>
-              <Typography variant="body1">
-                Description tbd.
+              <Typography variant="display1">
+                Price Growth
+                <Tooltip classes={{popper: toolTip}} id="tooltip-price-growth" placement="top" title="Description tbd."><InfoOutlineIcon className={infoTip}/></Tooltip>
               </Typography>
 
-              {/*<div className={classes.tableToolbar}>*/}
-                {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
-              {/*</div>*/}
-
-              <GrowthProfile
+              <PriceGrowth
                 viewType={viewType}
                 onRowUpdated={this.onGrowthUpdated}
                 getCellActions={this.getCellActions}
@@ -232,18 +240,19 @@ class FlowForecasting extends React.Component {
             </Grid>
 
             <Grid item xs={12}>
-              <Typography variant="display1">Summary</Typography>
-              <Typography variant="body1">
-                Description tbd.
+              <Typography variant="display1">
+                Quantity Growth
+                <Tooltip classes={{popper: toolTip}} id="tooltip-price-growth" placement="top" title="Description tbd."><InfoOutlineIcon className={infoTip}/></Tooltip>
               </Typography>
 
               {/*<div className={classes.tableToolbar}>*/}
                 {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
               {/*</div>*/}
 
-              <SummaryTable
+              <QuantityGrowth
                 viewType={viewType}
                 onRowUpdated={this.onGrowthUpdated}
+                getCellActions={this.getCellActions}
               />
 
             </Grid>

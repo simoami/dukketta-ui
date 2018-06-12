@@ -10,13 +10,12 @@ const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
 function getByFlowId(/*id*/) {
 
-  const priceValues = [120,123.6,0,0,0,0,0,0,0,0];
+  const priceValues = [0,0,0,0,0,0,0,0,0,0];
   const priceGrowthValues = [0,3,3,3,3,3,3,3,3,3];
   const priceGrowthType = ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'];
-  const quantityValues = [100,0,0,0,0,0,0,0,0,0];
+  const quantityValues = [0,0,0,0,0,0,0,0,0,0];
   const quantityGrowthValues = [0,3,3,3,3,3,3,3,3,3];
   const quantityGrowthType = ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'];
-  const total = [12000,0,0,0,0,0,0,0,0,0];
 
   const data = {
     price: priceValues,
@@ -24,8 +23,7 @@ function getByFlowId(/*id*/) {
     priceGrowthType: priceGrowthType,
     quantity: quantityValues,
     quantityGrowth: quantityGrowthValues,
-    quantityGrowthType: quantityGrowthType,
-    total: total
+    quantityGrowthType: quantityGrowthType
   };
   return Promise.resolve(data);
 
