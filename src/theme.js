@@ -295,11 +295,7 @@ theme = {
     },
     MuiDrawer: {
       paper: {
-        width: 0,
-        //width: theme.standards.drawerWidth,
-        [theme.breakpoints.up('sm')]: {
-          width: theme.standards.drawerWidth
-        }
+        width: theme.standards.drawerWidth
       }
     },
     MuiFormLabel: {

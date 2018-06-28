@@ -30,6 +30,8 @@ export default class ViewStore {
   @observable isCreateFlowDialogShown = false;
   @observable isAutofillPricingDialogShown = false;
 
+  @observable isMobileDrawerOpen = false;
+
   @computed get selectedName() {
     return this.selected && this.selected.name;
   }
@@ -138,6 +140,10 @@ export default class ViewStore {
   @action toggleAutofillPricingDialog = () => {
     this.toggleContextMenus();
     this.isAutofillPricingDialogShown = !this.isAutofillPricingDialogShown;
+  };
+
+  @action toggleMobileDrawer = () => {
+    this.isMobileDrawerOpen = !this.isMobileDrawerOpen;
   };
 
   @action

@@ -5,6 +5,7 @@
 import React                    from 'react';
 import { withStyles }           from '@material-ui/core/styles';
 import { Link }                 from 'react-router-dom';
+import { classnames }           from 'core/helpers/common';
 import logo                     from './logo-light.png';
 
 /* component styles */
@@ -21,9 +22,9 @@ const styles = theme => ({
   gutters: theme.mixins.gutters()
 });
 
-function Logo({classes, ...props}) {
+function Logo({className, classes, ...props}) {
   return (
-    <div className={`${classes.root} ${classes.gutters}`} {...props}>
+    <div className={classnames(classes.root, classes.gutters, className)} {...props}>
       <Link to="/"><img className={classes.logo} src={logo} alt="DUKKETTA" /></Link>
     </div>
   );

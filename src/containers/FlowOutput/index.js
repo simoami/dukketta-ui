@@ -8,6 +8,8 @@ import Tabs                   from '@material-ui/core/Tabs';
 import Tab                    from '@material-ui/core/Tab';
 import Typography             from '@material-ui/core/Typography';
 import Divider                    from '@material-ui/core/Divider';
+import Report from './Report';
+
 
 function TabContainer({ classes, children }) {
   return (
@@ -69,7 +71,7 @@ class FlowOutput extends React.PureComponent {
                 <Tab label="Balance Sheet" />
               </Tabs>
 
-              {value === 0 && <WrappedTabContainer>P&L Details...</WrappedTabContainer>}
+              {value === 0 && <WrappedTabContainer>P&L Details...<Report></Report></WrappedTabContainer>}
               {value === 1 && <WrappedTabContainer>Statement of Cash Flow Details</WrappedTabContainer>}
               {value === 2 && <WrappedTabContainer>Balance Sheet Details</WrappedTabContainer>}
 

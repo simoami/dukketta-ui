@@ -8,7 +8,7 @@ import { Route }          from 'react-router-dom';
 import Button                     from '@material-ui/core/Button';
 import Divider                    from '@material-ui/core/Divider';
 import CircularProgress           from '@material-ui/core/CircularProgress';
-import Drawer, { DrawerSection }  from 'components/Drawer';
+import { DrawerSection }          from 'components/Drawer';
 import Content                    from 'components/Content';
 import Toolbar                    from '@material-ui/core/Toolbar';
 import Typography                 from '@material-ui/core/Typography';
@@ -141,7 +141,11 @@ class Entity extends React.Component {
     return (
       <div className={classes.root}>
 
-        <Header position="absolute" className={classes.appBar}>
+        <Header position="absolute" className={classes.appBar} drawerContent={
+          <DrawerSection title="Assemblies">
+            <Assemblies entityBasePath={match.url} entityId={entityId} />
+          </DrawerSection>
+        }>
 
           {/*<Panel square>*/}
           {/*<PanelHeader title={entity ? entity.name : '-'} subtitle={() => (*/}
@@ -149,12 +153,6 @@ class Entity extends React.Component {
           {/*)} />*/}
           {/*</Panel>*/}
         </Header>
-
-        <Drawer variant="permanent">
-          <DrawerSection>
-            <Assemblies entityBasePath={match.url} entityId={entityId} />
-          </DrawerSection>
-        </Drawer>
 
         <Content topToolbar={(
           <Toolbar className={classes.toolbar}>

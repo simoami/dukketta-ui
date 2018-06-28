@@ -1,6 +1,9 @@
 // array in local storage for registered projects
 let users = JSON.parse(localStorage.getItem('users')) || [];
 let projects = JSON.parse(localStorage.getItem('projects'));
+let entities = JSON.parse(localStorage.getItem('entities'));
+let flows = JSON.parse(localStorage.getItem('flows'));
+let flowPricing = JSON.parse(localStorage.getItem('flowPricing'));
 
 if (projects === null) {
   projects = [
@@ -20,6 +23,127 @@ if (projects === null) {
       entities: [
         { id: 3, name: 'Entity Three', description: 'This is a short summary of the entity' }
       ]
+    }
+  ];
+}
+
+if (entities === null) {
+  entities = [
+    {
+      id: 1,
+      name: 'Entity One',
+      description: 'This is a short summary of the entity',
+      projectId: 1,
+      project: {
+        id: 1,
+        name: 'Default Project'
+      },
+      assemblies: [
+        {
+          id: 1,
+          name: 'Assembly 1',
+          flows: [
+            {
+              id: 1,
+              name: 'Flow 1',
+              type: 'inflow'
+            },
+            {
+              id: 2,
+              name: 'Flow 2',
+              type: 'outflow'
+            }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Assembly 2',
+          flows: [
+            {
+              id: 3,
+              name: 'Flow 3',
+              type: 'inflow'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 2,
+      name: 'Entity Two',
+      description: null,
+      projectId: 1,
+      project: {
+        id: 1,
+        name: 'Default Project'
+      },
+      assemblies: [
+        { id: 3, name: 'Assembly 3' },
+        { id: 4, name: 'Assembly 4' }
+      ]
+    },
+    {
+      id: 3,
+      name: 'Entity Three',
+      description: null,
+      projectId: 2,
+      project: {
+        id: 2,
+        name: 'Second Project'
+      },
+      assemblies: [
+        { id: 3, name: 'Default Assembly' }
+      ]
+    }
+  ];
+}
+
+if (flows === null) {
+  flows = [
+    {
+      id: 1,
+      name: 'Flow 1',
+      type: 'inflow',
+      unitPrice: 0,
+      initialQuantity: 0,
+      assetUsefulLife: 0
+    },
+    {
+      id: 2,
+      name: 'Flow 2',
+      type: 'outflow',
+      unitPrice: 0,
+      initialQuantity: 0,
+      assetUsefulLife: 0
+    },
+    {
+      id: 3,
+      name: 'Flow 3',
+      type: 'inflow',
+      unitPrice: 0,
+      initialQuantity: 0,
+      assetUsefulLife: 0
+    }
+  ];
+}
+
+if (flowPricing === null) {
+  flowPricing = [
+    {
+      id: 1,
+      cash: [0,0,0,0,0,0,0,0,0,0,0,0],
+      recognition: [0,0,0,0,0,0,0,0,0,0,0,0]
+    },
+    {
+      id: 2,
+      cash: [0,0,0,0,0,0,0,0,0,0,0,0],
+      recognition: [0,0,0,0,0,0,0,0,0,0,0,0],
+      invoice: [0,0,0,0,0,0,0,0,0,0,0,0]
+    },
+    {
+      id: 3,
+      cash: [0,0,0,0,0,0,0,0,0,0,0,0],
+      recognition: [0,0,0,0,0,0,0,0,0,0,0,0]
     }
   ];
 }
@@ -285,7 +409,113 @@ export function configureBackendMock() {
           return;
         }
 
-          // pass through any requests not handled above
+        /// Entities
+
+        // Get entity by id
+        const RE_ENTITY_BY_ID = /\/entities\/(\d+)$/;
+        if (url.match(RE_ENTITY_BY_ID) && opts.method === 'GET') {
+          // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
+            // find project by id in projects array
+            let id = parseInt(url.match(RE_ENTITY_BY_ID)[1]);
+            let matchedEntities = entities.filter(entity => {
+              return entity.id === id;
+            });
+            let entity = matchedEntities.length ? matchedEntities[0] : null;
+
+            // respond 200 OK with project
+            resolve({
+              ok: true,
+              json: () => entity
+            });
+          } else {
+            // return 401 not authorised if token is null or invalid
+            reject('Unauthorized');
+          }
+
+          return;
+        }
+
+        // Get assemblies by entity id
+        const RE_ENTITY_ASSEMBLIES = /\/entities\/(\d+)\/assemblies$/;
+        if (url.match(RE_ENTITY_ASSEMBLIES) && opts.method === 'GET') {
+          // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
+            // find project by id in projects array
+            let id = parseInt(url.match(RE_ENTITY_ASSEMBLIES)[1]);
+            let matchedEntities = entities.filter(entity => {
+              return entity.id === id;
+            });
+            let entity = matchedEntities.length ? matchedEntities[0] : null;
+
+            // respond 200 OK with project
+            resolve({
+              ok: true,
+              json: () => entity && entity.assemblies
+            });
+          } else {
+            // return 401 not authorised if token is null or invalid
+            reject('Unauthorized');
+          }
+
+          return;
+        }
+
+        /// Flows
+
+        // Get flow by id
+        const RE_FLOW_BY_ID = /\/flows\/(\d+)$/;
+        if (url.match(RE_FLOW_BY_ID) && opts.method === 'GET') {
+          // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
+            // find project by id in projects array
+            let id = parseInt(url.match(RE_FLOW_BY_ID)[1]);
+            let matchedEntities = flows.filter(flow => {
+              return flow.id === id;
+            });
+            let flow = matchedEntities.length ? matchedEntities[0] : null;
+
+            // respond 200 OK with project
+            resolve({
+              ok: true,
+              json: () => flow
+            });
+          } else {
+            // return 401 not authorised if token is null or invalid
+            reject('Unauthorized');
+          }
+
+          return;
+        }
+
+        // Get flow by id
+        const RE_FLOW_PRICING_BY_ID = /\/flows\/(\d+)\/pricing$/;
+        if (url.match(RE_FLOW_PRICING_BY_ID) && opts.method === 'GET') {
+          // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
+          if (opts.headers && opts.headers.Authorization === 'fake-token') {
+            // find project by id in projects array
+            let id = parseInt(url.match(RE_FLOW_PRICING_BY_ID)[1]);
+            let matchedPricing = flowPricing.filter(pricing => {
+              return pricing.id === id;
+            });
+            let pricing = matchedPricing.length ? matchedPricing[0] : null;
+
+            // respond 200 OK with project
+            resolve({
+              ok: true,
+              json: () => pricing
+            });
+          } else {
+            // return 401 not authorised if token is null or invalid
+            reject('Unauthorized');
+          }
+
+          return;
+        }
+
+
+
+        // pass through any requests not handled above
         realFetch(url, opts).then(response => resolve(response));
 
       }, 500);

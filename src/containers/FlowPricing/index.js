@@ -1,5 +1,6 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
+import { compose }            from 'recompose';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import { copy, classnames }         from 'core/helpers/common';
@@ -557,4 +558,8 @@ FlowPricing.propTypes = {
   flowId: PropTypes.string
 };
 
-export default withStyles(styles)(injectIntl(FlowPricing));
+export default compose(
+  withStyles(styles),
+  injectIntl
+)(FlowPricing);
+

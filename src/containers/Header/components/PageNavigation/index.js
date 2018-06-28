@@ -8,11 +8,15 @@ import Button                 from '@material-ui/core/Button';
 import { NavLink }            from 'react-router-dom';
 import { withStyles }         from '@material-ui/core/styles';
 import { lighten }            from '@material-ui/core/styles/colorManipulator';
+import { classnames }         from 'core/helpers/common';
 
 /* component styles */
-import { styles }             from './styles.scss';
 
-let styles1 = theme => ({
+const styles = theme => ({
+  root: {
+    display: 'flex',
+    alignItems: 'stretch'
+  },
   button: {
     color: theme.palette.common.white,
     borderRadius: 0,
@@ -35,11 +39,10 @@ let styles1 = theme => ({
   }
 });
 
-
-function PageNavigation({ className, classes, style }) {
+function PageNavigation({ className, classes, ...rest }) {
 
   return (
-    <div className={[className, styles].join(' ')} style={style}>
+    <div className={classnames(classes.root, className)} {...rest}>
       <Button component={NavLink} to="/projects" classes={{root: classes.button, label: classes.label}}>
         Projects
       </Button>
@@ -50,4 +53,4 @@ function PageNavigation({ className, classes, style }) {
   );
 }
 
-export default withStyles(styles1)(PageNavigation);
+export default withStyles(styles)(PageNavigation);

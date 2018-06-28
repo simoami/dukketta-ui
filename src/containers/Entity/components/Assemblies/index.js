@@ -1,5 +1,6 @@
 import React, { Component }   from 'react';
 import PropTypes              from 'prop-types';
+import { compose }            from 'recompose';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import { NavLink, withRouter } from 'react-router-dom';
@@ -18,7 +19,6 @@ import ListItem                 from '@material-ui/core/ListItem';
 import ListItemIcon             from '@material-ui/core/ListItemIcon';
 import ListItemSecondaryAction  from '@material-ui/core/ListItemSecondaryAction';
 import ListItemText             from '@material-ui/core/ListItemText';
-import ListSubheader            from '@material-ui/core/ListSubheader';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import AddIcon from '@material-ui/icons/Add';
 import FlareIcon from '@material-ui/icons/Flare';
@@ -199,7 +199,7 @@ class Assemblies extends Component {
 
     return (
       <div className={styles}>
-        <List subheader={<ListSubheader className={classes.subheader}>Assemblies</ListSubheader>} disablePadding>
+        <List disablePadding>
           { assemblies.map(assembly => (
             <div className="assembly" key={assembly.id}>
               <ListItem
@@ -284,7 +284,6 @@ class Assemblies extends Component {
         <Divider className="separation"/>
         <div className="icon-button">
           <Button color="inherit" size="small" fullWidth onClick={viewStore.toggleCreateAssemblyDialog}>
-            {/*<CreateNewFolder />*/}
             <CreateNewFolderIcon className={classes.leftIcon}/>
             New Assembly</Button>
         </div>
@@ -374,4 +373,7 @@ Assemblies.propTypes = {
   entityBasePath: PropTypes.string
 };
 
-export default withRouter(withStyles(styles1)(Assemblies));
+export default compose(
+  withStyles(styles1),
+  withRouter
+)(Assemblies);

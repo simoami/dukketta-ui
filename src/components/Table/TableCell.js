@@ -1,5 +1,6 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
+import { compose }            from 'recompose';
 import { withStyles }         from '@material-ui/core/styles';
 import { injectIntl }         from 'react-intl';
 import isEqual                from 'lodash.isequal';
@@ -523,4 +524,7 @@ class TableCell extends React.Component {
   }
 }
 
-export default withStyles(styles)(injectIntl(TableCell));
+export default compose(
+  withStyles(styles),
+  injectIntl
+)(TableCell);

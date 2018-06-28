@@ -28,7 +28,8 @@ const styles1 = theme => ({
     height: '100%',
     zIndex: 1,
     overflow: 'hidden',
-    position: 'relative'
+    position: 'relative',
+    display: 'flex'
   },
   leftIcon: {
     marginRight: theme.spacing.unit * 2
@@ -121,7 +122,7 @@ class Projects extends React.Component {
     return (
       <div className={classes.root}>
 
-        <Header position="absolute" className={classes.appBar} />
+        <Header position="absolute" className={classes.appBar} noDrawer />
 
         <Content topToolbar={(
           <Toolbar className={classes.toolbar}>

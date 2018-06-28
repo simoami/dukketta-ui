@@ -1,5 +1,6 @@
 import React                            from 'react';
 import PropTypes                        from 'prop-types';
+import { compose }                      from 'recompose';
 import { classnames }                   from 'core/helpers/common';
 import { inject }                       from 'mobx-react';
 import { injectIntl }                   from 'react-intl';
@@ -338,4 +339,7 @@ AutofillPricingDialog.defaultProps = {
   open: false
 };
 
-export default withStyles(styles, { name: 'AutofillPricingDialog'})(injectIntl(AutofillPricingDialog));
+export default compose(
+  withStyles(styles),
+  injectIntl
+)(AutofillPricingDialog);

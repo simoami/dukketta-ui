@@ -1,5 +1,6 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
+import { compose }            from 'recompose';
 import { withStyles }         from '@material-ui/core/styles';
 import { injectIntl }         from 'react-intl';
 import { classnames, copy }   from 'core/helpers/common';
@@ -182,4 +183,7 @@ class TableRow extends React.PureComponent {
 
 }
 
-export default withStyles(styles)(injectIntl(TableRow));
+export default compose(
+  withStyles(styles),
+  injectIntl
+)(TableRow);
