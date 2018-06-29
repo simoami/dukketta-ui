@@ -1,7 +1,8 @@
 import { observable, action, computed, runInAction } from 'mobx';
-import { deserialize } from 'serializr';
-import FlowModel from './models/flow.model';
-import { createViewModel } from 'mobx-utils';
+import { deserialize }      from 'serializr';
+import FlowModel            from './models/flow.model';
+import { createViewModel }  from 'mobx-utils';
+import { toJson }           from 'core/helpers/common';
 
 export default class FlowStore {
 
@@ -100,7 +101,7 @@ export default class FlowStore {
     this.creating = true;
     this.error = null;
 
-    this.service.create(item)
+    this.service.create(toJson(item))
       .then(
         item => {
           runInAction(() => {
@@ -132,7 +133,7 @@ export default class FlowStore {
     this.updating = true;
     this.error = null;
 
-    this.service.updateById(id, attributes)
+    this.service.updateById(id, toJson(attributes))
       .then(
         item => {
           runInAction(() => {

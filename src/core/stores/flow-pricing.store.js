@@ -1,6 +1,6 @@
 import { observable, action, computed, runInAction } from 'mobx';
 import { createViewModel } from 'mobx-utils';
-
+import { toJson }          from 'core/helpers/common';
 export default class FlowPricingStore {
 
   @observable pricing = {
@@ -93,7 +93,7 @@ export default class FlowPricingStore {
     this.updating = true;
     this.error = null;
 
-    this.service.updateByFlowId(id, attributes)
+    this.service.updateByFlowId(id, toJson(attributes))
       .then(
         pricing => {
           runInAction(() => {
@@ -146,7 +146,6 @@ export default class FlowPricingStore {
   getZeroArray(size) {
     return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
   }
-
 
   @action.bound
   setPricingElement(key, schedule) {

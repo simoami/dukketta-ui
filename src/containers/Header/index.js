@@ -3,7 +3,7 @@ import PropTypes                  from 'prop-types';
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core/styles';
 import { fade, darken }           from '@material-ui/core/styles/colorManipulator';
 import { withStyles }             from '@material-ui/core/styles';
-import { inject, observer }                 from 'mobx-react';
+import { inject, observer }       from 'mobx-react';
 import blueGrey                   from '@material-ui/core/colors/blueGrey';
 import blue                       from '@material-ui/core/colors/blue';
 import pink                       from '@material-ui/core/colors/pink';

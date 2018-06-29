@@ -383,7 +383,7 @@ class FlowPricing extends React.Component {
 
     if (properties.isDirty) {
 
-      flowStore.updateById(flowId, properties);
+      flowStore.updateById(flowId, properties.model);
       properties.submit();
     }
     if (pricing.isDirty) {

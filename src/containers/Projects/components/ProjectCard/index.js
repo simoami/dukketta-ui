@@ -79,8 +79,11 @@ class ProjectCard extends Component {
           action={
           <div className="options">
             <Button
+              color="primary"
               onClick={() => this.onShowCreateEntity(project)}
-            >Add Entity</Button>
+            >
+              Add Entity
+            </Button>
             <IconButton
               color="inherit"
               aria-label="Options"

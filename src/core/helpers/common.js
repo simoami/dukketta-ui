@@ -1,3 +1,4 @@
+import { isObservableObject, toJS } from 'mobx';
 
 function isLocal() {
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
@@ -48,11 +49,19 @@ function isCtrlKeyHeldDown(e) {
   return (e.ctrlKey === true || e.metaKey === true) && e.key !== 'Control';
 }
 
+function toJson(value) {
+  if (isObservableObject(value)) {
+    return toJS(value);
+  }
+  return value;
+}
+
 export {
   isLocal,
   copy,
   classnames,
   isFunction,
   isKeyPrintable,
-  isCtrlKeyHeldDown
+  isCtrlKeyHeldDown,
+  toJson
 };

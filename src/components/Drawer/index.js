@@ -2,6 +2,9 @@ import React                from 'react';
 import MuiDrawer            from '@material-ui/core/Drawer';
 import PropTypes            from 'prop-types';
 import { withStyles }       from '@material-ui/core/styles';
+import { inject }           from 'mobx-react';
+import IconButton             from '@material-ui/core/IconButton';
+import CloseIcon              from '@material-ui/icons/Close';
 
 /* component styles */
 const styles = theme => ({
@@ -24,7 +27,10 @@ const styles = theme => ({
   drawerSections: {
     '& > .drawer-section:first-child': {
       paddingTop: 14,
-      paddingBottom: 14
+      paddingBottom: 14,
+      [theme.breakpoints.down('sm')]: {
+        paddingTop: 0
+      }
     },
     '& > .drawer-section:not(first-child)': {
       paddingTop: 8,
@@ -39,7 +45,13 @@ const styles = theme => ({
     paddingRight: theme.spacing.unit * 3
   },
   toolbar: {
+    display: 'flex',
+    alignItems: 'center',
+    paddingLeft: theme.spacing.unit / 2,
     minHeight: theme.mixins.toolbar.minHeight
+  },
+  icon: {
+    //fontSize: 20
   }
 });
 
@@ -67,24 +79,44 @@ DrawerSectionPresentation.defaultProps = {
   disableGutters: false
 };
 
-const Drawer = ({children, classes, variant, ...props}) => {
+@inject('viewStore')
+class Drawer extends React.PureComponent {
 
-  return (
-    <MuiDrawer
-      classes={{
-        paper: classes.drawerPaper,
-        paperAnchorDockedLeft: classes.drawerPaperAnchor
-      }}
-      variant={variant}
-      {...props}
-    >
-      { variant === 'permanent' && <div className={classes.toolbar} /> }
-      <div className={classes.drawerSections}>
-        {children}
-      </div>
-    </MuiDrawer>
-  );
-};
+  onClose = () => {
+    this.props.viewStore.toggleMobileDrawer();
+  };
+  render() {
+
+    /* eslint-disable no-unused-vars */
+    const {children, classes, variant, viewStore, ...props} = this.props;
+
+    return (
+      <MuiDrawer
+        classes={{
+          paper: classes.drawerPaper,
+          paperAnchorDockedLeft: classes.drawerPaperAnchor
+        }}
+        variant={variant}
+        {...props}
+      >
+        <div className={classes.toolbar}>
+          <IconButton
+            key="close"
+            aria-label="Close"
+            color="inherit"
+            className={classes.close}
+            onClick={this.onClose}
+          >
+            <CloseIcon className={classes.icon}/>
+          </IconButton>
+        </div>
+        <div className={classes.drawerSections}>
+          {children}
+        </div>
+      </MuiDrawer>
+    );
+  }
+}
 
 Drawer.propTypes = {
   classes: PropTypes.object.isRequired
