@@ -39,7 +39,11 @@ const styles = theme => ({
     }
   },
   tabs: {
-    display: 'inline-block'
+    display: 'inline-block',
+    [theme.breakpoints.down('xs')]: {
+      flex: 1,
+      display: 'flex'
+    }
   },
   tab: {
     fontWeight: 400,
@@ -49,6 +53,7 @@ const styles = theme => ({
     paddingRight: 14,
     marginRight: angleWidth + 3,
     minWidth: 'auto',
+    flex: 1,
     '&:not(:first-child)': {
       borderTopLeftRadius: 0,
       borderBottomLeftRadius: 0
