@@ -3,8 +3,9 @@ import MuiDrawer            from '@material-ui/core/Drawer';
 import PropTypes            from 'prop-types';
 import { withStyles }       from '@material-ui/core/styles';
 import { inject }           from 'mobx-react';
-import IconButton             from '@material-ui/core/IconButton';
-import CloseIcon              from '@material-ui/icons/Close';
+import blueGrey             from '@material-ui/core/colors/blueGrey';
+import IconButton           from '@material-ui/core/IconButton';
+import CloseIcon            from '@material-ui/icons/Close';
 
 /* component styles */
 const styles = theme => ({
@@ -27,10 +28,7 @@ const styles = theme => ({
   drawerSections: {
     '& > .drawer-section:first-child': {
       paddingTop: 14,
-      paddingBottom: 14,
-      [theme.breakpoints.down('sm')]: {
-        paddingTop: 0
-      }
+      paddingBottom: 14
     },
     '& > .drawer-section:not(first-child)': {
       paddingTop: 8,
@@ -48,6 +46,8 @@ const styles = theme => ({
     display: 'flex',
     alignItems: 'center',
     paddingLeft: theme.spacing.unit / 2,
+    backgroundColor: theme.palette.primary.main,
+    color: blueGrey[200],
     minHeight: theme.mixins.toolbar.minHeight
   },
   icon: {
