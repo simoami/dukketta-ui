@@ -200,7 +200,7 @@ class Header extends React.Component {
         </MuiThemeProvider>
         {children}
       </AppBar>
-      <Hidden mdUp>
+      <Hidden mdUp implementation="css">
         <Drawer
           variant="temporary"
           open={viewStore.isMobileDrawerOpen}
