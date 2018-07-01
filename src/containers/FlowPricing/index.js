@@ -383,17 +383,17 @@ class FlowPricing extends React.Component {
 
     if (properties.isDirty) {
 
-      flowStore.updateById(flowId, properties.model);
       properties.submit();
+      flowStore.updateById(flowId, properties.model);
     }
     if (pricing.isDirty) {
 
-      const data = copy(pricing, ['cash', 'recognition', 'invoice']);
+      pricing.submit();
+      const data = copy(pricing.model, ['cash', 'recognition', 'invoice']);
       if (properties.type === 'inflow') {
         data.invoice = null;
       }
       flowPricingStore.updateByFlowId(flowId, data);
-      pricing.submit();
     }
   };
 

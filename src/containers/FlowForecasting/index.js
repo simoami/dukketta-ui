@@ -174,8 +174,8 @@ class FlowForecasting extends React.Component {
 
     if (properties.isDirty) {
 
-      flowStore.updateById(flowId, properties.model);
       properties.submit();
+      flowStore.updateById(flowId, properties.model);
     }
     if (forecasting.isDirty) {
     //
@@ -183,8 +183,8 @@ class FlowForecasting extends React.Component {
     //   if (properties.type === 'inflow') {
     //     data.invoice = null;
     //   }
-      flowForecastingStore.updateByFlowId(flowId, forecasting.model);
       forecasting.submit();
+      flowForecastingStore.updateByFlowId(flowId, forecasting.model);
     }
   };
 
