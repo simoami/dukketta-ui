@@ -14,15 +14,14 @@ const mapStateToProps = stores => ({
 class FlowContainer extends React.Component {
 
   componentDidMount() {
-    const flowId = this.props.match.params.flowId;
-    this.loadData(flowId);
+
+    this.loadData(this.props.flowId);
   }
 
-  componentWillReceiveProps(props) {
+  componentDidUpdate(prevProps) {
 
-    const flowId = this.props.match.params.flowId;
-    if (props.match.params.flowId !== flowId) {
-      this.loadData(props.match.params.flowId);
+    if (this.props.flowId !== prevProps.flowId) {
+      this.loadData(this.props.flowId);
     }
   }
 
@@ -32,9 +31,9 @@ class FlowContainer extends React.Component {
 
   render() {
 
-    const { flow, deletedRecord, parentUrl, children } = this.props;
+    const { flowId, deletedRecord, parentUrl, children } = this.props;
 
-    if (deletedRecord && flow && flow.id === deletedRecord.id) {
+    if (deletedRecord && flowId === deletedRecord.id) {
       return <Redirect to={parentUrl} />
     }
     return (<div>
@@ -45,7 +44,6 @@ class FlowContainer extends React.Component {
 
 FlowContainer.propTypes = {
   flowId: PropTypes.string,
-  flow: PropTypes.object,
   parentUrl: PropTypes.string.isRequired
 };
 

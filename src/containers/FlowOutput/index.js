@@ -45,6 +45,23 @@ class FlowOutput extends React.PureComponent {
     value: 0
   };
 
+  componentDidMount() {
+
+    this.loadData(this.props.flowId);
+  }
+
+  componentDidUpdate(prevProps) {
+
+    if (this.props.flowId !== prevProps.flowId) {
+      this.loadData(this.props.flowId);
+    }
+  }
+
+  loadData = (id) => {
+
+    // this.props.flowOutputStore.getByFlowId(id);
+  };
+
   handleChange = (event, value) => {
     this.setState({ value });
   };

@@ -112,6 +112,13 @@ const styles = theme => ({
         fill: theme.palette.common.white
       }
     }
+  },
+  buttonProgress: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    marginTop: -12,
+    marginLeft: -12
   }
 });
 
@@ -120,6 +127,8 @@ const mapStateToProps = stores => ({
   years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
   properties: stores.flowStore.viewModel,
+  loadingProperties: stores.flowStore.loading,
+  loadingPricing: stores.flowPricingStore.loading,
   updatingProperties: stores.flowStore.updating,
   updatingPricing: stores.flowPricingStore.updating,
   flowStore: stores.flowStore,
@@ -145,8 +154,14 @@ class FlowPricing extends React.Component {
 
   componentDidMount() {
 
-    const flowId = this.props.match.params.flowId;
-    this.loadData(flowId);
+    this.loadData(this.props.flowId);
+  }
+
+  componentDidUpdate(prevProps) {
+
+    if (this.props.flowId !== prevProps.flowId) {
+      this.loadData(this.props.flowId);
+    }
   }
 
   componentWillUnmount() {
@@ -434,13 +449,14 @@ class FlowPricing extends React.Component {
   render() {
 
     const { unitPriceError } = this.state;
-    const { classes, pricing, properties, updatingProperties, updatingPricing } = this.props;
+    const { classes, pricing, properties, loadingProperties, loadingPricing, updatingProperties, updatingPricing } = this.props;
     const rowCount = this.getRowCount();
     if (rowCount) {
       this.generateRows();
     }
     const isDirty = pricing.isDirty || properties.isDirty;
     const updating = updatingProperties || updatingPricing;
+    const loading = loadingProperties || loadingPricing;
 
     return (
       <React.Fragment>
@@ -500,6 +516,10 @@ class FlowPricing extends React.Component {
             </Grid>
 
           </Grid>
+
+          { loading &&
+          <CircularProgress color="inherit" className={classes.buttonProgress} />
+          }
 
           <Menu
             getContentAnchorEl={null}

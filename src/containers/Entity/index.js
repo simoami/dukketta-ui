@@ -102,9 +102,10 @@ class Entity extends React.Component {
     this.props.viewStore.hideLoadingMask();
   }
 
-  componentWillReceiveProps(props) {
-    if (props.entityId !== this.props.entityId) {
-      this.loadData(props.entityId);
+  componentDidUpdate(prevProps) {
+
+    if (this.props.entityId !== prevProps.entityId) {
+      this.loadData(this.props.entityId);
     }
   }
 
@@ -164,12 +165,12 @@ class Entity extends React.Component {
             <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Assemblies section.</Typography>}/>
 
             <Route path={`${match.path}/flow/:flowId`} render={ props => (
-              <FlowContainer parentUrl={match.url} {...props}>
+              <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
                 { this.getFlowHeader(props, classes) }
-                <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing {...props} />) } />
-                <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting {...props} />) } />
-                <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput {...props} />) } />
-                <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties {...props} />) } />
+                <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing flowId={props.match.params.flowId} {...props} />) } />
+                <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting flowId={props.match.params.flowId} {...props} />) } />
+                <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput flowId={props.match.params.flowId} {...props} />) } />
+                <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties flowId={props.match.params.flowId} {...props} />) } />
               </FlowContainer>
             )}/>
         </Content>

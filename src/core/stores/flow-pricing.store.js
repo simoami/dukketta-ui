@@ -1,13 +1,16 @@
 import { observable, action, computed, runInAction } from 'mobx';
 import { createViewModel } from 'mobx-utils';
 import { toJson }          from 'core/helpers/common';
+
+const initialPricing = {
+  cash: [0,0,0,0,0,0,0,0,0,0,0,0],
+  recognition: [0,0,0,0,0,0,0,0,0,0,0,0],
+  invoice: []
+};
+
 export default class FlowPricingStore {
 
-  @observable pricing = {
-    cash: [0,0,0,0,0,0,0,0,0,0,0,0],
-    recognition: [0,0,0,0,0,0,0,0,0,0,0,0],
-    invoice: []
-  };
+  @observable pricing = Object.assign({}, initialPricing);
   @observable key = null;
   @observable loading = false;
   @observable updating = false;
@@ -64,6 +67,8 @@ export default class FlowPricingStore {
 
     this.loading = true;
     this.error = null;
+
+    this.setPricing(Object.assign({}, initialPricing));
 
     return this.service.getByFlowId(id)
       .then(

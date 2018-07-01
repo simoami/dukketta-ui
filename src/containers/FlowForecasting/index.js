@@ -110,8 +110,14 @@ class FlowForecasting extends React.Component {
 
   componentDidMount() {
 
-    const flowId = this.props.match.params.flowId;
-    this.loadData(flowId);
+    this.loadData(this.props.flowId);
+  }
+
+  componentDidUpdate(prevProps) {
+
+    if (this.props.flowId !== prevProps.flowId) {
+      this.loadData(this.props.flowId);
+    }
   }
 
   componentWillUnmount() {
