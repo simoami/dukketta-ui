@@ -57,7 +57,7 @@ class FlowOutput extends React.PureComponent {
     }
   }
 
-  loadData = (id) => {
+  loadData = (/*id*/) => {
 
     // this.props.flowOutputStore.getByFlowId(id);
   };
