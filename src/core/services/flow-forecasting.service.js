@@ -8,30 +8,30 @@ export const flowForecastingService = {
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function getByFlowId(/*id*/) {
+function getByFlowId(id) {
 
-  const priceValues = [0,0,0,0,0,0,0,0,0,0];
-  const priceGrowthValues = [0,3,3,3,3,3,3,3,3,3];
-  const priceGrowthType = ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'];
-  const quantityValues = [0,0,0,0,0,0,0,0,0,0];
-  const quantityGrowthValues = [0,3,3,3,3,3,3,3,3,3];
-  const quantityGrowthType = ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'];
-
-  const data = {
-    price: priceValues,
-    priceGrowth: priceGrowthValues,
-    priceGrowthType: priceGrowthType,
-    quantity: quantityValues,
-    quantityGrowth: quantityGrowthValues,
-    quantityGrowthType: quantityGrowthType
-  };
-  return Promise.resolve(data);
-
-  // const requestOptions = {
-  //   method: 'GET',
-  //   headers: authHeader()
+  // const priceValues = [0,0,0,0,0,0,0,0,0,0];
+  // const priceGrowthValues = [0,3,3,3,3,3,3,3,3,3];
+  // const priceGrowthType = ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'];
+  // const quantityValues = [0,0,0,0,0,0,0,0,0,0];
+  // const quantityGrowthValues = [0,3,3,3,3,3,3,3,3,3];
+  // const quantityGrowthType = ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'];
+  //
+  // const data = {
+  //   price: priceValues,
+  //   priceGrowth: priceGrowthValues,
+  //   priceGrowthType: priceGrowthType,
+  //   quantity: quantityValues,
+  //   quantityGrowth: quantityGrowthValues,
+  //   quantityGrowthType: quantityGrowthType
   // };
-  // return fetch(`${serverUrl}/flows/${id}/forecasting`, requestOptions).then(handleResponse);
+  // return Promise.resolve(data);
+
+  const requestOptions = {
+    method: 'GET',
+    headers: authHeader()
+  };
+  return fetch(`${serverUrl}/flows/${id}/growth`, requestOptions).then(handleResponse);
 }
 
 function updateByFlowId(id, data) {
@@ -41,7 +41,7 @@ function updateByFlowId(id, data) {
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
   };
-  return fetch(`${serverUrl}/flows/${id}/forecasting`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/flows/${id}/growth`, requestOptions).then(handleResponse);
 }
 
 

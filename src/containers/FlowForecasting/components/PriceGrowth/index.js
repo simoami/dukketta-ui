@@ -71,7 +71,7 @@ class GrowthProfile extends React.Component {
   growthRows = [];
 
   growthKeys = {
-    0: 'priceGrowth',
+    0: 'priceGrowthValues',
     1: 'total'
   };
 
@@ -86,7 +86,7 @@ class GrowthProfile extends React.Component {
                               headerClass={classes.yearHeader}
                               pinned
                               suppressSelection />);
-    { (forecasting.priceGrowth || []).forEach((v, index) => {
+    { (forecasting.priceGrowthValues || []).forEach((v, index) => {
       const key = `p${index + 1}`;
       const name = `${viewType === 'monthly' ? 'M' : 'Y'}${index + 1}`;
       const component = React.createElement(TableColumn, {
@@ -123,11 +123,11 @@ class GrowthProfile extends React.Component {
       { key: 'priceGrowth', name: 'Growth'},
       { key: 'total', name: 'Total'}
     ];
-    forecasting.price.forEach((v, index) => {
+    forecasting.priceGrowthValues.forEach((v, index) => {
 
-      const priceGrowth = forecasting.priceGrowth[index];
+      const priceGrowth = v;
       const priceGrowthType = forecasting.priceGrowthType[index];
-      const total = forecasting.price[index];
+      const total = forecasting.priceValues[index];
       const colValues = {
         priceGrowth,
         priceGrowthType,

@@ -166,11 +166,11 @@ class FlowForecasting extends React.Component {
 
   onGrowthUpdated = (value, growthKey, dataIndex) => {
 
-    const { forecasting, flowForecastingStore, properties } = this.props;
+    const { forecasting, flowForecastingStore, properties: { unitPrice, initialQuantity } } = this.props;
     const rowData = [...forecasting[growthKey]]; // copy existing row data
     rowData[dataIndex] = value; // change cell data in row.
     forecasting[growthKey] = rowData; // replace entire row for record to be marked as dirty
-    flowForecastingStore.regenerateValues(properties.unitPrice, properties.initialQuantity);
+    flowForecastingStore.regenerateValues(unitPrice, initialQuantity);
   };
 
   onSave = () => {
@@ -184,11 +184,7 @@ class FlowForecasting extends React.Component {
       flowStore.updateById(flowId, properties.model);
     }
     if (forecasting.isDirty) {
-    //
-    //   const data = copy(pricing, ['cash', 'recognition', 'invoice']);
-    //   if (properties.type === 'inflow') {
-    //     data.invoice = null;
-    //   }
+
       forecasting.submit();
       flowForecastingStore.updateByFlowId(flowId, forecasting.model);
     }

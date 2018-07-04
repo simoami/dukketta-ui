@@ -4,13 +4,12 @@ import { createViewModel } from 'mobx-utils';
 export default class FlowForecastingStore {
 
   @observable forecasting = {
-    price: [0,0,0,0,0,0,0,0,0,0],
-    priceGrowth: [0,0,0,0,0,0,0,0,0,0],
+    priceGrowthValues: [0,0,0,0,0,0,0,0,0,0],
     priceGrowthType: ['none','none','none','none','none','none','none','none','none','none'],
-    quantity: [0,0,0,0,0,0,0,0,0,0],
-    quantityGrowth: [0,0,0,0,0,0,0,0,0,0],
+    priceValues: [0,0,0,0,0,0,0,0,0,0],
+    quantityGrowthValues: [0,0,0,0,0,0,0,0,0,0],
     quantityGrowthType: ['none','none','none','none','none','none','none','none','none','none'],
-    total: [0,0,0,0,0,0,0,0,0,0]
+    quantityValues: [0,0,0,0,0,0,0,0,0,0]
   };
   @observable key = null;
   @observable loading = false;
@@ -107,6 +106,7 @@ export default class FlowForecastingStore {
 
     this.forecasting = forecasting;
     this._viewModel = createViewModel(this.forecasting);
+    this.viewModel.submit();
   }
 
   @action.bound
@@ -155,10 +155,10 @@ export default class FlowForecastingStore {
     const priceArray = [];
     const quantityArray = [];
 
-    forecasting.priceGrowth.forEach((v, index) => {
+    forecasting.priceGrowthValues.forEach((v, index) => {
 
-      const priceGrowth = forecasting.priceGrowth[index];
-      const quantityGrowth = forecasting.quantityGrowth[index];
+      const priceGrowth = forecasting.priceGrowthValues[index];
+      const quantityGrowth = forecasting.quantityGrowthValues[index];
       // const priceGrowthType = forecasting.priceGrowthType[index];
       // const quantityGrowthType = forecasting.quantityGrowthType[index];
 
@@ -170,8 +170,8 @@ export default class FlowForecastingStore {
       priceArray.push(price);
       quantityArray.push(quantity);
     });
-    forecasting.price = priceArray;
-    forecasting.quantity = quantityArray;
+    forecasting.priceValues = priceArray;
+    forecasting.quantityValues = quantityArray;
   }
 
 
