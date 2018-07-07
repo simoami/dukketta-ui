@@ -265,7 +265,7 @@ class FlowModal extends React.Component {
     } = this.props;
 
     const steps = this.getSteps();
-    const { activeStep, template, selectedPreset, flow,  } = this.state;
+    const { activeStep, template, selectedPreset, flow } = this.state;
 
     return (
       <Dialog
