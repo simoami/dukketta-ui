@@ -16,9 +16,10 @@ import FormControl            from '@material-ui/core/FormControl';
 import FormControlLabel       from '@material-ui/core/FormControlLabel';
 import InputLabel             from '@material-ui/core/InputLabel';
 import InputAdornment         from '@material-ui/core/InputAdornment';
-import FlowLabel              from 'components/FlowLabel';
 import IconButton             from '@material-ui/core/IconButton';
 import CreateNewFolderIcon    from '@material-ui/icons/CreateNewFolder';
+import Tooltip                from '@material-ui/core/Tooltip';
+import FlowLabel              from 'components/FlowLabel';
 
 // Cash Flow
 const cashFlowOptions = ['operating', 'investing', 'financing'];
@@ -207,10 +208,12 @@ class FlowSettings extends React.Component {
           <IconButton
             className={classes.actionButton}
             color="inherit"
-            aria-label="New Assembly"
+            aria-label={intl.formatMessage({ id: 'flows.addFlow.settings.addAssembly'})}
             onClick={viewStore.toggleCreateAssemblyDialog}
           >
-            <CreateNewFolderIcon />
+            <Tooltip placement="top" title={<FormattedMessage id="flows.addFlow.settings.addAssembly" />}>
+              <CreateNewFolderIcon />
+            </Tooltip>
           </IconButton>
 
         </Grid>
