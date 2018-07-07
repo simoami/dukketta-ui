@@ -1,5 +1,8 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
+import { compose }            from 'recompose';
+import { withStyles }         from '@material-ui/core/styles';
+import { inject }             from 'mobx-react';
 
 // Components
 import { FormattedMessage, injectIntl }   from 'react-intl';
@@ -14,6 +17,8 @@ import FormControlLabel       from '@material-ui/core/FormControlLabel';
 import InputLabel             from '@material-ui/core/InputLabel';
 import InputAdornment         from '@material-ui/core/InputAdornment';
 import FlowLabel              from 'components/FlowLabel';
+import IconButton             from '@material-ui/core/IconButton';
+import CreateNewFolderIcon    from '@material-ui/icons/CreateNewFolder';
 
 // Cash Flow
 const cashFlowOptions = ['operating', 'investing', 'financing'];
@@ -28,6 +33,21 @@ const localeMapping = {
   'retained-earnings': 'retainedEarnings'
 };
 
+const styles = theme => ({
+  leftIcon: {
+    marginRight: theme.spacing.unit
+  },
+  flexContainer: {
+    display: 'flex'
+  },
+  actionButton: {
+    marginLeft: theme.spacing.unit / 2,
+    marginTop: theme.spacing.unit,
+    marginBottom: -theme.spacing.unit
+  }
+});
+
+@inject('viewStore')
 class FlowSettings extends React.Component {
 
   toLocaleKey(prefix, key) {
@@ -37,10 +57,13 @@ class FlowSettings extends React.Component {
   render() {
 
     const {
+      classes,
       assemblies,
       data,
+      assemblyId,
       template,
       onChange,
+      viewStore,
       intl
     } = this.props;
 
@@ -158,15 +181,16 @@ class FlowSettings extends React.Component {
           />
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} md={6} className={classes.flexContainer}>
           <TextField
             fullWidth
             width={150}
             select
             margin="none"
+            disabled={!assemblies.length}
             label={<FormattedMessage id="common.labels.assembly" />}
             InputLabelProps={{shrink: true}}
-            value={ data.assemblyId || '' }
+            value={ assemblies.length > 0 ? assemblyId || '' : 'none' }
             onChange={onChange('assemblyId')}
           >
             {assemblies.map(option => (
@@ -174,7 +198,21 @@ class FlowSettings extends React.Component {
                 {option.name}
               </MenuItem>
             ))}
+            {!assemblies.length &&
+              <MenuItem value="none">
+                <em><FormattedMessage id="flows.addFlow.settings.noAssemblies" /></em>
+              </MenuItem>
+            }
           </TextField>
+          <IconButton
+            className={classes.actionButton}
+            color="inherit"
+            aria-label="New Assembly"
+            onClick={viewStore.toggleCreateAssemblyDialog}
+          >
+            <CreateNewFolderIcon />
+          </IconButton>
+
         </Grid>
       </Grid>
     )
@@ -183,10 +221,14 @@ class FlowSettings extends React.Component {
 
 FlowSettings.propTypes = {
   data: PropTypes.object.isRequired,
+  assemblyId: PropTypes.string,
   template: PropTypes.string,
   selected: PropTypes.object,
   assemblies: PropTypes.arrayOf(PropTypes.object).isRequired,
   onChange: PropTypes.func.isRequired
 };
 
-export default injectIntl(FlowSettings);
+export default compose(
+  withStyles(styles),
+  injectIntl
+)(FlowSettings);

@@ -63,6 +63,7 @@
   "flows.addFlow.predefinedFlow.description": "Select a predefined flow to continue.",
   "flows.addFlow.customFlow.label": "Custom Flow",
   "flows.addFlow.customFlow.description": "This option is gives you the most flexibility to customize your flow even more.",
+  "flows.addFlow.settings.noAssemblies": "No assemblies. Add one?",
 
   "flows.forecasting.title": "Trend",
   "flows.forecasting.priceTrend.title": "Price Trend",

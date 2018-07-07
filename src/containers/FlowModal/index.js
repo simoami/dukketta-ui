@@ -59,7 +59,6 @@ const styles = theme => ({
 const initialFlow = {
   name: '',
   description: '',
-  assemblyId: null,
   cashFlow: 'operating',
   profitLoss: 'indirect',
   balanceSheet: 'retained-earnings',
@@ -73,7 +72,8 @@ const initialState = {
   selectedPreset: null,
   template: null,
   activeStep: 0,
-  creating: false
+  creating: false,
+  assemblyId: null
 };
 
 const mapStateToProps = stores => ({
@@ -94,6 +94,11 @@ class FlowModal extends React.Component {
     if (this.props.open && !this.state.open) {
       this.onClose();
     }
+
+    // if no assembly was previously assigned (case where user just added first assembly), then auto-assign first one
+    if (!this.state.assemblyId && this.props.assemblies.length > 0) {
+      this.setState({ assemblyId: this.getFirstAssembly() });
+    }
   }
 
   static getDerivedStateFromProps(nextProps, prevState) {
@@ -113,25 +118,37 @@ class FlowModal extends React.Component {
         creating: nextProps.creating
       };
     }
+    if (prevState.flow && !prevState.flow.assemblyId && nextProps.assemblies.length > 0) {
+      return {
+        assemblyId: nextProps.assemblies[0].id
+      };
+    }
     return null;
   }
 
   onEnter = () => {
     this.props.flowPresetStore.getAll();
     const newState = Object.assign({ flow: Object.assign({}, initialFlow) }, initialState);
-    newState.flow.assemblyId = this.props.assemblyId || this.getFirstAssembly();
+    newState.assemblyId = this.props.assemblyId || this.getFirstAssembly();
     this.setState(newState);
   };
 
   onChange = name => ({ target }) => {
-    const state = {
+
+    const value = target.value;
+
+    if (name === 'assemblyId') {
+      this.setState({ assemblyId: value });
+      return;
+    }
+    const flowState = {
       ...this.state.flow,
-      [name]: target.value
+      [name]: value
     };
     if (['cashFlow', 'profitLoss', 'balanceSheet'].includes(name)) {
-      state.assetUsefulLife = 0;
+      flowState.assetUsefulLife = 0;
     }
-    this.setState({ flow: state });
+    this.setState({ flow: flowState });
   };
 
   onTemplateChange = panel => (event, expanded) => {
@@ -184,8 +201,10 @@ class FlowModal extends React.Component {
 
 
   onConfirm = () => {
-    this.props.onConfirm(this.state.flow);
-    this.state = { flow: {}, open: false };
+    const assemblyId = this.state.assemblyId;
+    const flow = Object.assign({ assemblyId }, this.state.flow);
+    this.props.onConfirm(flow);
+    this.state = { flow: Object.assign({}, initialFlow), open: false, assemblyId: '' };
   };
 
   onClose = () => {
@@ -193,7 +212,7 @@ class FlowModal extends React.Component {
   };
 
   isValidStep = () => {
-    const { activeStep, template, selectedPreset, flow: { assemblyId, name, cashFlow, profitLoss, balanceSheet, type } } = this.state;
+    const { activeStep, template, selectedPreset, assemblyId, flow: { name, cashFlow, profitLoss, balanceSheet, type } } = this.state;
 
     switch (activeStep) {
       case 0:
@@ -206,7 +225,7 @@ class FlowModal extends React.Component {
   };
 
   getSelectedAssemblyName = () => {
-    const id = this.state.flow.assemblyId;
+    const id = this.state.assemblyId;
     const assembly = this.props.assemblies.find(a => a.id === id);
     return assembly ? assembly.name : '';
   };
@@ -246,7 +265,7 @@ class FlowModal extends React.Component {
     } = this.props;
 
     const steps = this.getSteps();
-    const { activeStep, template, selectedPreset, flow } = this.state;
+    const { activeStep, template, selectedPreset, flow,  } = this.state;
 
     return (
       <Dialog
@@ -282,6 +301,7 @@ class FlowModal extends React.Component {
           {activeStep === 1 &&
             <FlowSettings
               data={flow}
+              assemblyId={this.state.assemblyId}
               template={template}
               selected={selectedPreset}
               assemblies={assemblies.toJS()}
