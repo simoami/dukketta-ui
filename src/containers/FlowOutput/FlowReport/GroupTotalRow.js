@@ -9,13 +9,15 @@ import { FormattedNumber }    from 'react-intl';
 
 const styles = theme => ({
   root: {
-    backgroundColor: theme.palette.primary.main
+    backgroundColor: theme.palette.primary.main,
+    display: 'table'
   },
   content: {
     paddingTop: theme.spacing.unit / 2,
     paddingBottom: theme.spacing.unit / 2,
     paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit
+    paddingRight: theme.spacing.unit,
+    whiteSpace: 'nowrap'
   },
   infoTip: {
     color: theme.palette.text.secondary,
@@ -71,7 +73,6 @@ class GroupTotalRow extends React.PureComponent {
           </div>
           {this.getCells()}
         </div>
-        {/*<Divider/>*/}
       </div>
     );
   }
@@ -90,7 +91,7 @@ GroupTotalRow.propTypes = {
 };
 
 GroupTotalRow.defaultProps = {
-  titleWidth: 250,
+  titleWidth: 200,
   data: []
 };
 

@@ -10,12 +10,14 @@ import { FormattedNumber }    from 'react-intl';
 
 const styles = theme => ({
   root: {
+    display: 'table'
   },
   content: {
     paddingTop: theme.spacing.unit / 2,
     paddingBottom: theme.spacing.unit / 2,
     paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit
+    paddingRight: theme.spacing.unit,
+    whiteSpace: 'nowrap'
   },
   infoTip: {
     color: theme.palette.text.secondary,
@@ -91,7 +93,7 @@ DataRow.propTypes = {
 
 DataRow.defaultProps = {
   indent: 1,
-  titleWidth: 250,
+  titleWidth: 200,
   data: []
 };
 

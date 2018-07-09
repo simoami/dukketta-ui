@@ -98,12 +98,26 @@ class FlowOutput extends React.PureComponent {
 
               {value === 0 &&
               <WrappedTabContainer>
-                P&L Report...
+                <Report columns={data.length}>
+                  <Group>
+                    <SectionRow title="Indirect">
+                      <DataRow title="SG&A" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Total Indirect Costs" data={data}/>
+                  </Group>
+                </Report>
               </WrappedTabContainer>
               }
               {value === 1 &&
               <WrappedTabContainer>
-                Statement of Cash Flow Details
+                <Report columns={data.length}>
+                  <Group>
+                    <SectionRow title="Operating / Indirect">
+                      <DataRow title="SG&A" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Total Cash" data={data}/>
+                  </Group>
+                </Report>
               </WrappedTabContainer>
               }
               {value === 2 &&

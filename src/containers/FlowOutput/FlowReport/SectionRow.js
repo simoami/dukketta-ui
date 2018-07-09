@@ -10,13 +10,15 @@ import { FormattedNumber }    from 'react-intl';
 
 const styles = theme => ({
   root: {
+    display: 'table'
   },
   content: {
     backgroundColor: theme.standards.colors.gray[200],
     paddingTop: theme.spacing.unit,
     paddingBottom: theme.spacing.unit,
     paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit
+    paddingRight: theme.spacing.unit,
+    whiteSpace: 'nowrap'
   },
   infoTip: {
     color: theme.palette.text.secondary,
@@ -61,7 +63,6 @@ class SectionRow extends React.PureComponent {
 
     return (
       <div className={classes.root}>
-        {/*<Divider />*/}
         <div className={classes.content}>
           <div className={classes.titleColumn} style={{width: titleWidth}}>
             <Typography variant="subheading" className={classes.title}>
@@ -95,7 +96,7 @@ SectionRow.propTypes = {
 };
 
 SectionRow.defaultProps = {
-  titleWidth: 250,
+  titleWidth: 200,
   data: []
 };
 

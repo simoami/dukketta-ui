@@ -8,19 +8,21 @@ const styles = theme => ({
   root: {
     paddingTop: theme.spacing.unit * 2,
     paddingBottom: theme.spacing.unit * 2,
-    backgroundColor: theme.palette.common.white
-    // maxWidth: 700,
+    backgroundColor: theme.palette.common.white,
+    overflow: 'auto',
+    display: 'table',
+    margin: 'auto'
   }
 });
 
 class Report extends React.PureComponent {
 
   render() {
-    const {classes, children, columns} = this.props;
+    const {classes, children, columns, period} = this.props;
 
     return (
       <div className={classes.root}>
-        <ReportHeaderRow columns={columns}/>
+        <ReportHeaderRow columns={columns} period={period}/>
         {children}
       </div>
     );
@@ -33,7 +35,8 @@ Report.propTypes = {
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node
   ]),
-  columns: PropTypes.number
+  columns: PropTypes.number,
+  period: PropTypes.oneOf(['year', 'month'])
 };
 
 Report.defaultProps = {

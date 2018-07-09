@@ -9,12 +9,14 @@ import InfoOutlineIcon        from '@material-ui/icons/InfoOutline';
 
 const styles = theme => ({
   root: {
+    display: 'table'
   },
   content: {
     paddingTop: theme.spacing.unit / 2,
     paddingBottom: theme.spacing.unit / 2,
     paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit
+    paddingRight: theme.spacing.unit,
+    whiteSpace: 'nowrap'
   },
   infoTip: {
     color: theme.palette.text.secondary,
@@ -33,7 +35,8 @@ const styles = theme => ({
   },
   titleColumn: {
     display: 'inline-block',
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
+    width: '80%'
   },
   column: {
     display: 'inline-block',
@@ -48,10 +51,11 @@ const styles = theme => ({
 class ReportHeaderRow extends React.PureComponent {
 
   getCells() {
-    const {classes, columns} = this.props;
+    const {classes, columns, period} = this.props;
     const cells = [];
+    const prefix = period === 'year' ? 'Y' : 'M';
     for(let i=0; i < columns; i++) {
-      cells.push(<div key={`data-cell-${i}`} className={classes.column}>{`Y${i+1}`}</div>);
+      cells.push(<div key={`data-cell-${i}`} className={classes.column}>{`${prefix}${i+1}`}</div>);
     }
     return cells;
   }
@@ -62,7 +66,6 @@ class ReportHeaderRow extends React.PureComponent {
 
     return (
       <div className={classes.root}>
-        {/*<Divider/>*/}
         <div className={classes.content}>
           <div className={classes.titleColumn} style={{width: titleWidth}}>
             <Typography variant="body1" className={classes.title}>{title}</Typography>
@@ -89,12 +92,14 @@ ReportHeaderRow.propTypes = {
   title: PropTypes.string,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
-  columns: PropTypes.arrayOf(PropTypes.number)
+  columns: PropTypes.number,
+  period: PropTypes.oneOf(['year', 'month'])
 };
 
 ReportHeaderRow.defaultProps = {
-  titleWidth: 250,
-  columns: 0
+  titleWidth: 200,
+  columns: 0,
+  period: 'year'
 };
 
 export default withStyles(styles)(ReportHeaderRow);
