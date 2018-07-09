@@ -58,6 +58,11 @@ const darkTheme = theme => createMuiTheme({
         }
       }
     },
+    MuiPaper: {
+      root: {
+        backgroundColor: theme.standards.colors.gray[1000]
+      }
+    },
     MuiMenuItem: {
       root: { paddingTop: 8, paddingBottom: 8, fontWeight: 300 }
     },
@@ -93,6 +98,13 @@ const styles = theme => ({
     flex: 1,
     [theme.breakpoints.down('sm')]: {
       display: 'none'
+    }
+  },
+  topRightBar: {
+    marginRight: theme.spacing.unit * 2,
+    [theme.breakpoints.down('sm')]: {
+      opacity: 0,
+      pointerEvents: 'none'
     }
   },
   drawerPaper: {
@@ -166,6 +178,86 @@ class NavigationSection extends React.PureComponent {
 
 const DrawerNavigationSection = withStyles(styles)(NavigationSection);
 
+@inject('viewStore', 'authStore')
+class MoreSection extends React.PureComponent {
+
+  onClick = () => {
+    this.props.viewStore.toggleMobileDrawer();
+  };
+
+  onLogout = () => {
+    // reset login status
+    this.props.viewStore.toggleMobileDrawer();
+    this.props.authStore.logout();
+  };
+
+
+  render() {
+    const { classes } = this.props;
+
+    return (
+      <DrawerSection title="More">
+        <List disablePadding>
+          <ListItem
+            button
+            dense
+            className={classes.listItem}
+            classes={{
+              button: classes.assembly,
+              gutters: classes.assemblyGutters
+            }}
+            component={NavLink}
+            to="/account"
+            onClick={this.onClick}
+          >
+            <ListItemText
+              disableTypography
+              className={`label-primary ${classes.secondary}`}
+              primary="My Account"
+            />
+          </ListItem>
+          <ListItem
+            button
+            dense
+            className={classes.listItem}
+            classes={{
+              button: classes.assembly,
+              gutters: classes.assemblyGutters
+            }}
+            component={NavLink}
+            to="/settings"
+            onClick={this.onClick}
+          >
+            <ListItemText
+              disableTypography
+              className={classes.primary}
+              primary="Settings"
+            />
+          </ListItem>
+          <ListItem
+            button
+            dense
+            className={classes.listItem}
+            classes={{
+              button: classes.assembly,
+              gutters: classes.assemblyGutters
+            }}
+            onClick={this.onLogout}
+          >
+            <ListItemText
+              disableTypography
+              className={classes.primary}
+              primary="Logout"
+            />
+          </ListItem>
+        </List>
+      </DrawerSection>
+    );
+  }
+}
+
+const DrawerMoreSection = withStyles(styles)(MoreSection);
+
 
 @inject('viewStore') @observer
 class Header extends React.Component {
@@ -195,7 +287,7 @@ class Header extends React.Component {
               <Logo className={classes.logo}/>
             </div>
             <PageNavigation className={classes.navigation}/>
-            <TopRightBar/>
+            <TopRightBar className={classes.topRightBar}/>
           </Toolbar>
         </MuiThemeProvider>
         {children}
@@ -214,6 +306,7 @@ class Header extends React.Component {
         >
           <DrawerNavigationSection />
           {drawerContent}
+          <DrawerMoreSection />
         </Drawer>
       </Hidden>
 

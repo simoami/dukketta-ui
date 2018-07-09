@@ -38,7 +38,7 @@ class TopRightBar extends Component {
   render() {
     const { anchorEl } = this.state;
     return (
-      <div>
+      <div className={this.props.className}>
         <Menu
           anchorEl={anchorEl}
           open={Boolean(anchorEl)}
@@ -47,8 +47,8 @@ class TopRightBar extends Component {
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
         >
-          <MenuItem onClick={this.handleClose}>Profile</MenuItem>
-          <MenuItem onClick={this.handleClose}>My account</MenuItem>
+          <MenuItem onClick={this.handleClose}>My Account</MenuItem>
+          <MenuItem onClick={this.handleClose}>Settings</MenuItem>
           <Divider/>
           <MenuItem onClick={this.handleLogout}>Logout</MenuItem>
         </Menu>
