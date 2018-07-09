@@ -48,6 +48,18 @@ const formats = {
       currency: 'USD',
       currencyDisplay: 'symbol',
       maximumFractionDigits: 2
+    },
+    'currency-report': {
+      style: 'currency',
+      currency: 'USD',
+      currencyDisplay: 'symbol',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    },
+    'currency-report-no-symbol': {
+      style: 'decimal',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
     }
   }
 };

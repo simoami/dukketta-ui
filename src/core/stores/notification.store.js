@@ -35,8 +35,9 @@ export default class NotificationStore {
 
   @action
   error(message) {
+
     this.messageInfo = {
-      message,
+      message: message instanceof Error ? message.message : message,
       type: 'error'
     };
     this.duration = 8000;

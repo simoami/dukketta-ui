@@ -7,8 +7,14 @@ import Grid                   from '@material-ui/core/Grid';
 import Tabs                   from '@material-ui/core/Tabs';
 import Tab                    from '@material-ui/core/Tab';
 import Typography             from '@material-ui/core/Typography';
-import Divider                    from '@material-ui/core/Divider';
-import Report from './Report';
+import Divider                from '@material-ui/core/Divider';
+
+import Report                 from './FlowReport/Report';
+import Group                 from './FlowReport/Group';
+import SectionRow             from './FlowReport/SectionRow';
+import DataRow                from './FlowReport/DataRow';
+import SectionSubtotalRow     from './FlowReport/SectionSubtotalRow';
+import GroupTotalRow          from './FlowReport/GroupTotalRow';
 
 
 function TabContainer({ classes, children }) {
@@ -71,6 +77,8 @@ class FlowOutput extends React.PureComponent {
     const { classes } = this.props;
     const { value } = this.state;
 
+    const data = [0, 120, 140, 0];
+
     return (
       <React.Fragment>
         <div className={classes.root}>
@@ -84,13 +92,44 @@ class FlowOutput extends React.PureComponent {
                 centered
               >
                 <Tab label="Profit & Loss" />
-                <Tab label="Statement of Cash Flow" />
+                <Tab label="Cash Flow" />
                 <Tab label="Balance Sheet" />
               </Tabs>
 
-              {value === 0 && <WrappedTabContainer>P&L Details...<Report></Report></WrappedTabContainer>}
-              {value === 1 && <WrappedTabContainer>Statement of Cash Flow Details</WrappedTabContainer>}
-              {value === 2 && <WrappedTabContainer>Balance Sheet Details</WrappedTabContainer>}
+              {value === 0 &&
+              <WrappedTabContainer>
+                P&L Report...
+              </WrappedTabContainer>
+              }
+              {value === 1 &&
+              <WrappedTabContainer>
+                Statement of Cash Flow Details
+              </WrappedTabContainer>
+              }
+              {value === 2 &&
+              <WrappedTabContainer>
+                <Report columns={data.length}>
+                  <Group>
+                    <SectionRow title="Assets">
+                      <DataRow title="Cash" data={data} description={"This is a description"} />
+                      <DataRow title="Prepaid Expenses" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Total Assets" data={data}/>
+                  </Group>
+                  <Group>
+                    <SectionRow title="Liabilities">
+                      <DataRow title="Accrued Expenses" data={data} />
+                      <DataRow title="Payables" data={data} />
+                      <SectionSubtotalRow title="Total Liabilities" data={data} />
+                    </SectionRow>
+                    <SectionRow title="Owner's Equity">
+                      <DataRow title="Retained Earnings" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Liabilities & Equity Total" data={data}/>
+                  </Group>
+                </Report>
+              </WrappedTabContainer>
+              }
 
             </Grid>
           </Grid>
