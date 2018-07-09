@@ -5,11 +5,10 @@ import { withStyles }         from '@material-ui/core/styles';
 const styles = theme => ({
   root: {
     marginBottom: theme.spacing.unit * 3,
-    backgroundColor: theme.palette.common.white
-    //borderLeft: `${theme.spacing.unit}px solid ${theme.palette.primary.main}`,
-    //borderRight: `1px solid ${theme.palette.divider}`,
-    //border: `1px solid ${theme.palette.divider}`,
-    //borderRadius: 4
+    backgroundColor: theme.palette.common.white,
+    '&:last-child': {
+      marginBottom: 0
+    }
   }
 });
 

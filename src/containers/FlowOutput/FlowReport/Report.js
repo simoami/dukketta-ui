@@ -6,10 +6,10 @@ import ReportHeaderRow        from './ReportHeaderRow';
 
 const styles = theme => ({
   root: {
-    paddingTop: theme.spacing.unit * 2,
-    paddingBottom: theme.spacing.unit * 2,
+    overflow: 'auto'
+  },
+  wrapper: {
     backgroundColor: theme.palette.common.white,
-    overflow: 'auto',
     display: 'table',
     margin: 'auto'
   }
@@ -22,8 +22,10 @@ class Report extends React.PureComponent {
 
     return (
       <div className={classes.root}>
-        <ReportHeaderRow columns={columns} period={period}/>
-        {children}
+        <div className={classes.wrapper}>
+          <ReportHeaderRow columns={columns} period={period}/>
+          {children}
+        </div>
       </div>
     );
   }
