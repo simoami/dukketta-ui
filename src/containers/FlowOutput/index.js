@@ -77,7 +77,7 @@ class FlowOutput extends React.PureComponent {
     const { classes } = this.props;
     const { value } = this.state;
 
-    const data = [0, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320];
+    const data = [0, 120, 140, 160, 180, 200, 220, 240, 260, 280];
 
     return (
       <React.Fragment>
