@@ -17,7 +17,7 @@ function getAllByProjectId(id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/users/me/projects/${id}/entities`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/projects/${id}/entities`, requestOptions).then(handleResponse);
 }
 
 function getById(id) {

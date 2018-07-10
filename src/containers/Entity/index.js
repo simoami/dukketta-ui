@@ -5,21 +5,27 @@ import { withStyles }             from '@material-ui/core/styles';
 import { Route }          from 'react-router-dom';
 
 // Components
+import Loadable                   from 'react-loadable';
 import Button                     from '@material-ui/core/Button';
 import Divider                    from '@material-ui/core/Divider';
 import CircularProgress           from '@material-ui/core/CircularProgress';
-import { DrawerSection }          from 'components/Drawer';
-import Content                    from 'components/Content';
 import Toolbar                    from '@material-ui/core/Toolbar';
 import Typography                 from '@material-ui/core/Typography';
+import AddIcon                    from '@material-ui/icons/AddCircle';
 import Header                     from 'containers/Header';
-import Assemblies                 from './components/Assemblies';
 import FlowContainer              from 'containers/Flow/FlowContainer';
 import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
-import Loadable                   from 'react-loadable';
+import Content                    from 'components/Content';
 import ComponentLoader            from 'components/ComponentLoader';
-import AddIcon                    from '@material-ui/icons/AddCircle';
+import { DrawerSection }          from 'components/Drawer';
+import Breadcrumb                 from 'components/Breadcrumb';
+import Assemblies                 from './components/Assemblies';
+import BusinessIcon               from '@material-ui/icons/Business';
+import MonetizationOnIcon         from '@material-ui/icons/MonetizationOn';
+import Menu                       from '@material-ui/core/Menu';
+import MenuItem                   from '@material-ui/core/MenuItem';
+import { NavLink }                from 'react-router-dom';
 
 // import BusinessIcon from '@material-ui/icons/Business';
 
@@ -52,10 +58,13 @@ const styles = theme => ({
   empty: {
     marginTop: '16vh'
   },
-  iconLeft: {
+  addButtonIcon: {
     marginRight: theme.spacing.unit / 2,
     marginTop: -theme.spacing.unit,
     marginBottom: -theme.spacing.unit
+  },
+  leftIcon: {
+    marginRight: theme.spacing.unit
   }
 });
 
@@ -127,6 +136,19 @@ class Entity extends React.Component {
     </React.Fragment>)
   }
 
+  onBCEntityClick = entity => event => {
+
+    const { entityStore, viewStore } = this.props;
+    entityStore.getAllByProjectId(entity.project.id);
+    viewStore.toggleBreadcrumbEntitiesContextMenu(event.currentTarget);
+  };
+
+  onBCEntitySelect = () => {
+
+    this.props.viewStore.toggleBreadcrumbEntitiesContextMenu(event.currentTarget);
+  };
+
+
   render() {
 
     const {
@@ -135,6 +157,7 @@ class Entity extends React.Component {
       entity,
       loading,
       match,
+      entityStore,
       viewStore,
       flowStore
     } = this.props;
@@ -157,8 +180,14 @@ class Entity extends React.Component {
 
         <Content topToolbar={(
           <Toolbar className={classes.toolbar}>
-            <Typography color="textSecondary" variant="caption" style={{ flex: 1 }}>{entity ? entity.project.name : 'Home'} > {entity ? entity.name : ''}</Typography>
-            <Button color="primary" onClick={this.onAddFlow}><AddIcon className={classes.iconLeft}/>Add Flow</Button>
+            <Breadcrumb
+              style={{ flex: 1 }}
+              back="/projects"
+              data={[
+              { icon: <BusinessIcon/>, label: entity ? entity.project.name : 'Home'},
+              { icon: <MonetizationOnIcon/>, label: entity ? entity.name : '', onClick: this.onBCEntityClick(entity)}
+              ]} />
+            <Button color="primary" onClick={this.onAddFlow}><AddIcon className={classes.addButtonIcon}/>Add Flow</Button>
           </Toolbar>
         )}>
 
@@ -186,6 +215,23 @@ class Entity extends React.Component {
           onClose={() => viewStore.toggleCreateFlowDialog()}
           onConfirm={(item) => flowStore.create(item)}
         />
+
+        <Menu
+          getContentAnchorEl={null}
+          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+          transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+          anchorEl={this.props.viewStore.breadcrumbEntitiesContextMenuEl}
+          open={this.props.viewStore.isBreadcrumbEntitiesContextMenuShown}
+          onClose={this.props.viewStore.toggleBreadcrumbEntitiesContextMenu}
+        >
+          { entityStore.items.map((e, index) => (
+            <MenuItem key={`bc-menu-entities-${index}`}
+                      component={NavLink}
+                      to={`/projects/${e.project.id}/entity/${e.id}`}
+                      onClick={this.onBCEntitySelect}><MonetizationOnIcon className={classes.leftIcon}/>{e.name}</MenuItem>
+          ))}
+        </Menu>
+
 
       </div>
     );

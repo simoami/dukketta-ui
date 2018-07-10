@@ -10,6 +10,8 @@ export default class ViewStore {
   @observable flowContextMenuEl = null;
   @observable flowPricingContextMenuEl = null;
   @observable flowPricingYearsMenuEl = null;
+  @observable breadcrumbProjectsContextMenuEl = null;
+  @observable breadcrumbEntitiesContextMenuEl = null;
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
@@ -17,6 +19,8 @@ export default class ViewStore {
   @observable isFlowContextMenuShown = false;
   @observable isFlowPricingContextMenuShown = false;
   @observable isFlowPricingYearsMenuShown = false;
+  @observable isBreadcrumbProjectsContextMenuShown = false;
+  @observable isBreadcrumbEntitiesContextMenuShown = false;
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
@@ -48,6 +52,8 @@ export default class ViewStore {
     this.isAssemblyContextMenuShown = false;
     this.isFlowContextMenuShown = false;
     this.isFlowPricingContextMenuShown = false;
+    this.isBreadcrumbProjectsContextMenuShown = false;
+    this.isBreadcrumbEntitiesContextMenuShown = false;
   };
 
   @action toggleProjectContextMenu = (el) => {
@@ -90,6 +96,20 @@ export default class ViewStore {
     this.toggleContextMenus();
     this.isFlowPricingYearsMenuShown = !state;
     this.flowPricingYearsMenuEl = el;
+  };
+
+  @action toggleBreadcrumbProjectsContextMenu = (el) => {
+    const state = this.isBreadcrumbProjectsContextMenuShown;
+    this.toggleContextMenus();
+    this.isBreadcrumbProjectsContextMenuShown = !state;
+    this.breadcrumbProjectsContextMenuEl = el;
+  };
+
+  @action toggleBreadcrumbEntitiesContextMenu = (el) => {
+    const state = this.isBreadcrumbEntitiesContextMenuShown;
+    this.toggleContextMenus();
+    this.isBreadcrumbEntitiesContextMenuShown = !state;
+    this.breadcrumbEntitiesContextMenuEl = el;
   };
 
   @action toggleDeleteProjectPrompt = () => {
