@@ -67,7 +67,7 @@ class Breadcrumb extends React.PureComponent {
         <Chip
           label={<NavigateBeforeIcon/>}
           className={classes.back}
-          component={NavLink}
+          component={withStyles({})(NavLink)}
           to={back}
           clickable={"true"}
         />
