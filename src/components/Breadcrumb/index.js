@@ -27,6 +27,11 @@ const styles = theme => ({
     '&:active': {
       boxShadow: theme.shadows[1],
       backgroundColor: emphasize(theme.standards.colors.gray[300], 0.12)
+    },
+    '&:not(:last-child)': {
+      [theme.breakpoints.down('xs')]: {
+        display: 'none'
+      }
     }
   },
   avatar: {
@@ -51,9 +56,12 @@ const styles = theme => ({
     width: 20,
     height: height,
     background: 'none',
-    color: theme.palette.grey[300]
+    color: theme.palette.grey[300],
     //marginLeft: -theme.spacing.unit / 2,
     //marginRight: -theme.spacing.unit / 2
+    [theme.breakpoints.down('xs')]: {
+      display: 'none'
+    }
   }
 });
 
