@@ -58,6 +58,7 @@ export default class ProjectStore {
   getById(id) {
 
     this.loading = true;
+    this.item = null;
     this.error = null;
 
     this.service.getById(id)

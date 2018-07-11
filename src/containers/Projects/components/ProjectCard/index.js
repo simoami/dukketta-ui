@@ -1,8 +1,8 @@
-import React, { Component }   from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles }         from '@material-ui/core/styles';
-import { Link } from 'react-router-dom';
-import { inject, observer }   from 'mobx-react';
+import React, { Component }     from 'react';
+import PropTypes                from 'prop-types';
+import { withStyles }           from '@material-ui/core/styles';
+import { Link }                 from 'react-router-dom';
+import { inject, observer }     from 'mobx-react';
 
 // Components
 import Button                   from '@material-ui/core/Button';
@@ -19,6 +19,8 @@ import ListSubheader            from '@material-ui/core/ListSubheader';
 import MoreVertIcon             from '@material-ui/icons/MoreVert';
 import BusinessIcon             from '@material-ui/icons/Business';
 import EntityIcon               from './icon-entity.png';
+import Avatar                   from '@material-ui/core/Avatar';
+import green                    from '@material-ui/core/colors/green';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -36,6 +38,13 @@ const styles1 = theme => ({
   },
   optionsAction: {
     right: '1em'
+  },
+  avatar: {
+    backgroundColor: green[500]
+  },
+  icon: {
+    width: 40,
+    height: 40
   }
 });
 
@@ -73,29 +82,29 @@ class ProjectCard extends Component {
       <div className={styles}>
         <Card className="card" key={project.id}>
           <CardHeader
-          avatar={
-          <BusinessIcon aria-label="Project" className="icon"/>
-        }
-          action={
-          <div className="options">
-            <Button
-              color="primary"
-              onClick={() => this.onShowCreateEntity(project)}
-            >
-              Add Entity
-            </Button>
-            <IconButton
-              color="inherit"
-              aria-label="Options"
-              aria-owns={open ? 'menu-appbar' : null}
-              aria-haspopup="true"
-              onClick={(e) => this.onShowProjectMenu(project)(e)}
-            ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
+            avatar={
+              <BusinessIcon aria-label="Project" className="icon"/>
+            }
+            action={
+              <div className="options">
+                <Button
+                  color="primary"
+                  onClick={() => this.onShowCreateEntity(project)}
+                >
+                  Add Entity
+                </Button>
+                <IconButton
+                  color="inherit"
+                  aria-label="Options"
+                  aria-owns={open ? 'menu-appbar' : null}
+                  aria-haspopup="true"
+                  onClick={(e) => this.onShowProjectMenu(project)(e)}
+                ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
 
-          </div>
-        }
-          title={project.name}
-          subheader={project.description}
+              </div>
+            }
+            title={project.name}
+            subheader={project.description}
           />
           <CardContent className={classes.cardContent}>
             <div className="row-details">
@@ -110,7 +119,9 @@ class ProjectCard extends Component {
                   to={`/projects/${project.id}/entity/${entity.id}`}
                 >
                   <ListItemIcon className="icon">
-                    <img src={EntityIcon}/>
+                    <Avatar aria-label="Project" className={classes.avatar}>
+                      <img src={EntityIcon} className={classes.icon}/>
+                    </Avatar>
                   </ListItemIcon>
                   <ListItemText
                     className={classes.listItem}

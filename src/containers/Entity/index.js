@@ -232,7 +232,6 @@ class Entity extends React.Component {
           ))}
         </Menu>
 
-
       </div>
     );
   }
