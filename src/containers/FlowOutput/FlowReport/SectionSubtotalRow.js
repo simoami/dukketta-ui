@@ -32,7 +32,10 @@ const styles = theme => ({
   },
   title: {
     fontWeight: theme.typography.fontWeightRegular,
-    display: 'inline',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
+    width: '100%',
+    display: 'inline-block',
     verticalAlign: 'middle'
   },
   titleColumn: {
@@ -53,7 +56,7 @@ class SectionSubtotalRow extends React.PureComponent {
   getCells() {
     const {classes, data} = this.props;
     return data.map((value, index) => <div key={`data-cell-${index}`} className={classes.column}>
-      <FormattedNumber format="currency-report-no-symbol" value={value} />
+      <FormattedNumber format="currency-report" value={value} />
     </div>);
   }
 

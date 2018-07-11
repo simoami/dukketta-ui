@@ -10,6 +10,7 @@ import { FormattedNumber }    from 'react-intl';
 const styles = theme => ({
   root: {
     backgroundColor: theme.palette.primary.main,
+    borderBottom: `1px solid ${theme.palette.primary.light}`,
     display: 'table'
   },
   content: {
@@ -32,7 +33,10 @@ const styles = theme => ({
   title: {
     fontWeight: theme.typography.fontWeightRegular,
     color: theme.palette.common.white,
-    display: 'inline',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
+    width: '100%',
+    display: 'inline-block',
     verticalAlign: 'middle'
   },
   titleColumn: {

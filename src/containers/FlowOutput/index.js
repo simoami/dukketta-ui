@@ -100,10 +100,65 @@ class FlowOutput extends React.PureComponent {
               <WrappedTabContainer>
                 <Report columns={data.length}>
                   <Group>
-                    <SectionRow title="Indirect">
-                      <DataRow title="SG&A" data={data} />
+                    <SectionRow title="Revenue">
+                      <DataRow title="Revenue" data={data} />
+                      <DataRow title="Other Revenue" data={data} />
+                      <SectionSubtotalRow title="Total Revenue" data={data} />
                     </SectionRow>
-                    <GroupTotalRow title="Total Indirect Costs" data={data}/>
+                    <SectionRow title="Direct Cost">
+                      <DataRow title="Cost of revenue" data={data} />
+                      <DataRow title="Cost of other revenue" data={data} />
+                      <SectionSubtotalRow title="Cost of Revenue, Total" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Gross Profit" data={data}/>
+                  </Group>
+                  <Group>
+                    <SectionRow title="Indirect cost">
+                      <DataRow title="Selling/General/Admin. Expenses, Total" data={data} />
+                      <DataRow title="Research & Development" data={data} />
+                      <DataRow title="Depreciation/Amortization" data={data} />
+                      <DataRow title="Interest Income" data={data} />
+                      <DataRow title="Interest Expense" data={data} />
+                      <DataRow title="Unusual Income" data={data} />
+                      <DataRow title="Unusual Expense" data={data} />
+                      <DataRow title="Other Operating Income" data={data} />
+                      <DataRow title="Other Operating Expense" data={data} />
+                      <SectionSubtotalRow title="Total Indirect Cost" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Total Operating Expense" data={data}/>
+                    <GroupTotalRow title="Operating Income" data={data}/>
+                  </Group>
+                  <Group>
+                    <SectionRow title="Other Income / Expenses">
+                      <DataRow title="Interest Income Non-Operating" data={data} />
+                      <DataRow title="Interest Expense Non-Operating" data={data} />
+                      <DataRow title="Gain on Sale of Assets" data={data} />
+                      <DataRow title="Loss on Sale of Assets" data={data} />
+                      <DataRow title="Other Gain" data={data} />
+                      <DataRow title="Other Loss" data={data} />
+                      <SectionSubtotalRow title="Total Other Income / Expenses" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Income Before Tax" data={data}/>
+                  </Group>
+                  <Group>
+                    <SectionRow title="Taxes" data={data}>
+                      <SectionSubtotalRow title="Total Taxes" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Income After Tax" data={data}/>
+                  </Group>
+                  <Group>
+                    <SectionRow title="Extraordinary Items">
+                      <DataRow title="Accounting Change" data={data} />
+                      <DataRow title="Discontinued Operations" data={data} />
+                      <DataRow title="Extraordinary Item" data={data} />
+                      <SectionSubtotalRow title="Total Extraordinary Items" data={data} />
+                    </SectionRow>
+                    <GroupTotalRow title="Net Income" data={data}/>
+                  </Group>
+                  <Group>
+                    <SectionRow title="Dividends" data={data}>
+                      <SectionSubtotalRow title="Total Dividends" data={data} />
+                    </SectionRow>
                   </Group>
                 </Report>
               </WrappedTabContainer>
@@ -138,6 +193,7 @@ class FlowOutput extends React.PureComponent {
                     </SectionRow>
                     <SectionRow title="Owner's Equity">
                       <DataRow title="Retained Earnings" data={data} />
+                      <SectionSubtotalRow title="Total Equity" data={data} />
                     </SectionRow>
                     <GroupTotalRow title="Liabilities & Equity Total" data={data}/>
                   </Group>

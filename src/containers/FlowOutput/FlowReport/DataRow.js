@@ -30,7 +30,10 @@ const styles = theme => ({
     maxWidth: 300
   },
   title: {
-    display: 'inline',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
+    width: '100%',
+    display: 'inline-block',
     verticalAlign: 'middle'
   },
   titleColumn: {

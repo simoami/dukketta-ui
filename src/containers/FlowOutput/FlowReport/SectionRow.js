@@ -34,7 +34,10 @@ const styles = theme => ({
     textTransform: 'uppercase',
     fontSize: '90%',
     fontWeight: theme.typography.fontWeightRegular,
-    display: 'inline',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
+    width: '100%',
+    display: 'inline-block',
     verticalAlign: 'middle'
   },
   titleColumn: {
