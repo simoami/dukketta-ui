@@ -7,7 +7,6 @@ import { withStyles }         from '@material-ui/core/styles';
 import Fade                   from '@material-ui/core/Fade';
 import Button                 from '@material-ui/core/Button';
 import Toolbar                from '@material-ui/core/Toolbar';
-import Typography             from '@material-ui/core/Typography';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 import Divider                from '@material-ui/core/Divider';
 import Menu                   from '@material-ui/core/Menu';
@@ -22,6 +21,8 @@ import Content                from 'components/Content';
 import ProjectList            from './components/ProjectList';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
 import AddIcon                from '@material-ui/icons/AddCircle';
+import Breadcrumb                 from 'components/Breadcrumb';
+import BusinessIcon               from '@material-ui/icons/Business';
 
 const styles1 = theme => ({
   root: {
@@ -45,6 +46,7 @@ const styles1 = theme => ({
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
+    paddingLeft: theme.spacing.unit * 2,
     paddingRight: theme.spacing.unit * 2
   },
   buttonProgress: {
@@ -126,7 +128,11 @@ class Projects extends React.Component {
 
         <Content topToolbar={(
           <Toolbar className={classes.toolbar}>
-            <Typography variant="subheading" style={{ flex: 1 }}>Projects</Typography>
+            <Breadcrumb
+              style={{ flex: 1 }}
+              data={[
+                { icon: <BusinessIcon/>, label: 'Projects'}
+              ]} />
             <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
           </Toolbar>
         )}>

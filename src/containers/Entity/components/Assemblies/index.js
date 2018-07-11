@@ -123,12 +123,19 @@ class Assemblies extends Component {
   };
 
   componentDidMount() {
-    this.loadData();
+    this.loadData(this.props.entityId);
   }
 
-  loadData = () => {
-    const { entityId } = this.props;
-    this.props.assemblyStore.getAll(entityId);
+  componentDidUpdate(prevProps) {
+
+    if (this.props.entityId !== prevProps.entityId) {
+      this.loadData(this.props.entityId);
+    }
+  }
+
+
+  loadData = (id) => {
+    this.props.assemblyStore.getAll(id);
   };
 
   onToggleAssembly = id => event => {

@@ -6,7 +6,7 @@ import Chip               from '@material-ui/core/Chip';
 import ExpandMoreIcon     from '@material-ui/icons/ExpandMore';
 import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore';
 import NavigateNextIcon   from '@material-ui/icons/NavigateNext';
-import { NavLink }        from 'react-router-dom';
+import { Link }           from 'react-router-dom';
 import { emphasize }      from '@material-ui/core/styles/colorManipulator';
 
 const height = 24;
@@ -72,13 +72,13 @@ class Breadcrumb extends React.PureComponent {
     const {classes, data, back, ...rest} = this.props;
     return (
       <div className={classes.root} {...rest}>
-        <Chip
+        { back && <Chip
           label={<NavigateBeforeIcon/>}
           className={classes.back}
-          component={withStyles({})(NavLink)}
+          component={withStyles({})(Link)}
           to={back}
           clickable={"true"}
-        />
+        /> }
         { data.map((part, index) => (
             <React.Fragment key={`bc-chip-${index}`}>
               { index > 0 && <Avatar className={classes.separator}><NavigateNextIcon/></Avatar> }

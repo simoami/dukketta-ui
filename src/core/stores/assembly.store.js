@@ -30,6 +30,7 @@ export default class AssemblyStore {
   getAll(id) {
 
     this.loading = true;
+    this.items = [];
     this.error = null;
 
     return this.service.getAll(id)

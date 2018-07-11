@@ -30,6 +30,7 @@ export default class EntityStore {
   getAllByProjectId(id) {
 
     this.loading = true;
+    this.items = [];
     this.error = null;
 
     return this.service.getAllByProjectId(id)
