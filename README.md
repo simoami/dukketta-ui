@@ -1,6 +1,6 @@
 # Dukketta UI
 
-[![CircleCI](https://circleci.com/bb/dukketta/dukketta-ui.svg?style=svg&circle-token=***REMOVED***)]
+[![CircleCI](https://circleci.com/bb/dukketta/dukketta-ui/tree/develop.svg?style=svg&circle-token=***REMOVED***)](https://circleci.com/bb/dukketta/dukketta-ui/tree/develop)
 
 Dukketta Front-End App, built with React.
 
