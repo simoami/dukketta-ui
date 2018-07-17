@@ -19,6 +19,11 @@ const Projects = Loadable({
   loading: ComponentLoader
 });
 
+const Project = Loadable({
+  loader: () => import(/* webpackChunkName: "project" */ 'containers/Project'),
+  loading: ComponentLoader
+});
+
 const Entity = Loadable({
   loader: () => import(/* webpackChunkName: "entity" */ 'containers/Entity'),
   loading: ComponentLoader
@@ -75,6 +80,7 @@ class App extends React.PureComponent {
               <Redirect to="/projects" />
             )}/>
             <Authenticated exact path="/projects" component={Projects} />
+            <Authenticated exact path="/projects/:projectId" component={Project} />
             <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} />
             <Authenticated path="/reports" component={Reports} />
             <Unauthenticated path="/login" component={Login} />

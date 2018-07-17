@@ -21,8 +21,9 @@ import Content                from 'components/Content';
 import ProjectList            from './components/ProjectList';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
 import AddIcon                from '@material-ui/icons/AddCircle';
-import Breadcrumb                 from 'components/Breadcrumb';
+import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import BusinessIcon               from '@material-ui/icons/Business';
+import NavigateNextIcon           from '@material-ui/icons/NavigateNext';
 
 const styles1 = theme => ({
   root: {
@@ -128,12 +129,10 @@ class Projects extends React.Component {
 
         <Content topToolbar={(
           <Toolbar className={classes.toolbar}>
-            <Breadcrumb
-              style={{ flex: 1 }}
-              data={[
-                { icon: <BusinessIcon/>, label: 'Projects'}
-              ]} />
-            <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
+            <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
+              <BreadcrumbItem icon={<BusinessIcon/>} label="Projects" active />
+            </Breadcrumb>
+              <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
           </Toolbar>
         )}>
           <div className={classes.content}>

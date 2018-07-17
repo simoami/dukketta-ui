@@ -2,7 +2,7 @@ import React                      from 'react';
 import PropTypes                  from 'prop-types';
 import { inject, observer }       from 'mobx-react';
 import { withStyles }             from '@material-ui/core/styles';
-import { Route }          from 'react-router-dom';
+import { Route, Link }            from 'react-router-dom';
 
 // Components
 import Loadable                   from 'react-loadable';
@@ -19,13 +19,14 @@ import FlowTabs                   from 'containers/Flow/components/FlowTabs';
 import Content                    from 'components/Content';
 import ComponentLoader            from 'components/ComponentLoader';
 import { DrawerSection }          from 'components/Drawer';
-import Breadcrumb                 from 'components/Breadcrumb';
+import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import Assemblies                 from './components/Assemblies';
 import BusinessIcon               from '@material-ui/icons/Business';
 import MonetizationOnIcon         from '@material-ui/icons/MonetizationOn';
 import Menu                       from '@material-ui/core/Menu';
 import MenuItem                   from '@material-ui/core/MenuItem';
 import { NavLink }                from 'react-router-dom';
+import NavigateNextIcon           from '@material-ui/icons/NavigateNext';
 
 // import BusinessIcon from '@material-ui/icons/Business';
 
@@ -65,6 +66,10 @@ const styles = theme => ({
   },
   leftIcon: {
     marginRight: theme.spacing.unit
+  },
+  separator: {
+    marginLeft: -theme.spacing.unit / 2,
+    marginRight: -theme.spacing.unit / 2
   }
 });
 
@@ -162,6 +167,8 @@ class Entity extends React.Component {
       flowStore
     } = this.props;
 
+    const projectId = entity && entity.project.id;
+
     return (
       <div className={classes.root}>
 
@@ -182,11 +189,12 @@ class Entity extends React.Component {
           <Toolbar className={classes.toolbar}>
             <Breadcrumb
               style={{ flex: 1 }}
-              back="/projects"
-              data={[
-              { icon: <BusinessIcon/>, label: entity ? entity.project.name : 'Home'},
-              { icon: <MonetizationOnIcon/>, label: entity ? entity.name : '', onClick: this.onBCEntityClick(entity)}
-              ]} />
+              maxItems={2}
+              separator={<NavigateNextIcon className={classes.separator} />}>
+              <BreadcrumbItem icon={<BusinessIcon/>} label="Projects" component={Link} to="/projects">Projects</BreadcrumbItem>
+              <BreadcrumbItem icon={<BusinessIcon/>} label={entity ? entity.project.name : 'Home'} component={Link} to={`/projects/${projectId}`} />
+              <BreadcrumbItem icon={<MonetizationOnIcon/>} label={entity ? entity.name : ''} onClick={this.onBCEntityClick(entity)} active />
+            </Breadcrumb>
             <Button color="primary" onClick={this.onAddFlow}><AddIcon className={classes.addButtonIcon}/>Add Flow</Button>
           </Toolbar>
         )}>
