@@ -19,7 +19,7 @@ import Divider                    from '@material-ui/core/Divider';
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect', 'interest', 'other', 'taxes', 'dividends', 'none'];
+const profitLossOptions = ['direct', 'indirect', 'taxes', 'dividends', 'none'];
 
 // Statement of Cash Flow
 const cashFlowOptions = ['operating', 'investing', 'financing'];

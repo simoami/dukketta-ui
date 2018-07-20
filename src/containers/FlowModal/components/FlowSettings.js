@@ -25,7 +25,7 @@ import FlowLabel              from 'components/FlowLabel';
 const cashFlowOptions = ['operating', 'investing', 'financing'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect', 'interest', 'other', 'taxes', 'dividends', 'none'];
+const profitLossOptions = ['direct', 'indirect', 'taxes', 'dividends', 'none'];
 
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
@@ -168,7 +168,7 @@ class FlowSettings extends React.Component {
 
         <Grid item xs={12} md={6}>
           <TextField
-            disabled={!(data.balanceSheet === 'assets' && data.cashFlow === 'investing' && data.profitLoss === 'indirect')}
+            disabled={!(data.balanceSheet === 'assets' && data.cashFlow === 'investing' && data.profitLoss === 'none')}
             fullWidth
             type="number"
             margin="none"
