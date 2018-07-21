@@ -218,7 +218,7 @@ class FlowPricing extends React.Component {
     const description = intl.formatMessage({ id: `flows.pricing.${rowData.key}.outflow.description` });
     return <React.Fragment>
       { params.value }
-      <Tooltip classes={{popper: classes.tooltip }} id={`tooltip-flow-pricing${rowData.key}`} placement="top" title={description}>
+      <Tooltip classes={{popper: classes.tooltip }} id={`tooltip-flow-pricing${rowData.key}`} placement="right" title={description}>
         <InfoOutlineIcon className={classes.infoTip}/>
       </Tooltip>
     </React.Fragment>
@@ -251,7 +251,7 @@ class FlowPricing extends React.Component {
     return (
       <div className={classes.totalCell}>
         {value}
-        <Tooltip id={id} title={message}>
+        <Tooltip id={id} title={message} placement="top-end">
           <div className={classes.totalIcon}>
             { showValid &&
               <CheckCircleIcon className={classes.checkIcon}/>
