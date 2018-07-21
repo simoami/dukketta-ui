@@ -50,12 +50,7 @@ const darkTheme = theme => createMuiTheme({
     MuiToolbar: {
       root: {
         background: theme.standards.colors.gray[1000],
-        color: baseTextColor,
-        height: theme.mixins.toolbar.minHeight,
-        minHeight: theme.mixins.toolbar.minHeight,
-        [theme.breakpoints.up('sm')]: {
-          minHeight: theme.mixins.toolbar.minHeight
-        }
+        color: baseTextColor
       }
     },
     MuiPaper: {
@@ -274,7 +269,7 @@ class Header extends React.Component {
       <React.Fragment>
       <AppBar classes={{root: className}} elevation={1} position={position} color="inherit" {...rest}>
         <MuiThemeProvider theme={darkTheme}>
-          <Toolbar style={{alignItems: 'stretch'}} disableGutters>
+          <Toolbar style={{alignItems: 'stretch'}} disableGutters variant="dense">
             <div className={classes.logoWrapper}>
               <IconButton
                 className={classes.menuButton}

@@ -88,7 +88,7 @@ let theme = createMuiTheme({
   },
   mixins: {
     toolbar: {
-      minHeight: 50
+      minHeight: 48
     }
   },
   shadows: [
