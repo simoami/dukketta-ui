@@ -199,6 +199,7 @@ theme = {
         fontSize: '0.7rem',
         padding: '0.6rem 1.2rem',
         minHeight: 34,
+        borderRadius: 2,
         '&:hover': {
           backgroundColor: fade(natural.gray, 0.12)
         }
@@ -207,7 +208,7 @@ theme = {
         color: 'inherit',
         backgroundColor: 'inherit'
       },
-      raised: {
+      contained: {
         backgroundColor: gray[200],
         color: theme.palette.getContrastText(gray[200]),
         '&:hover': {

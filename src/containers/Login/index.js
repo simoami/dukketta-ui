@@ -116,7 +116,7 @@ class LoginPage extends Component {
           <Logo/>
         </header>
         { authStore.error &&
-          <NotificationBar type="error" message={ authStore.error } effect="scale" />
+          <NotificationBar type="error" message={ authStore.error.message } effect="scale" />
         }
         <form
             onSubmit={ this.handleSubmit }
@@ -164,8 +164,9 @@ class LoginPage extends Component {
                 )
               }}
             />
-            <Button type="submit"
-              variant="raised"
+            <Button
+              type="submit"
+              variant="contained"
               color="primary"
               size="large"
               disabled={authStore.loggingIn}

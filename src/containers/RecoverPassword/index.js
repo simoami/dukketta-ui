@@ -116,7 +116,7 @@ class RecoverPassword extends Component {
               onChange={this.handleChange('email')}
             />
             <Button type="submit"
-              variant="raised"
+              variant="contained"
               color="primary"
               size="large"
               disabled={loading}

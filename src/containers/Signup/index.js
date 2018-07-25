@@ -201,7 +201,7 @@ class SignupPage extends Component {
             />
             <Button
               type="submit"
-              variant="raised"
+              variant="contained"
               color="primary"
               size="large"
               disabled={registering}

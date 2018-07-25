@@ -143,7 +143,7 @@ class RecoverPassword extends Component {
               onChange={this.handleChange('repeatPassword')}
             />
             <Button type="submit"
-              variant="raised"
+              variant="contained"
               color="primary"
               size="large"
               disabled={loggingIn}

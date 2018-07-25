@@ -11,11 +11,11 @@ import Button                           from '@material-ui/core/Button';
 import CircularProgress                 from '@material-ui/core/CircularProgress';
 import Grid                             from '@material-ui/core/Grid';
 import TextField                        from '@material-ui/core/TextField';
-import PriceGrowth                      from './components/PriceGrowth';
-import QuantityGrowth                   from './components/QuantityGrowth';
 import Divider                          from '@material-ui/core/Divider';
 import Tooltip                          from '@material-ui/core/Tooltip';
 import InfoOutlineIcon                  from '@material-ui/icons/InfoOutline';
+import PriceGrowth                      from './components/PriceGrowth';
+import QuantityGrowth                   from './components/QuantityGrowth';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -265,7 +265,7 @@ class FlowForecasting extends React.Component {
               <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
                 <FormattedMessage id="common.actions.reset" />
               </Button>
-              <Button variant="raised" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
+              <Button variant="contained" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
                 {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
               </Button>
             </Grid>

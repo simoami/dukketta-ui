@@ -165,7 +165,7 @@ class ProjectModal extends React.Component {
           <Button color="primary" onClick={this.onClose}>
             <FormattedMessage id="common.actions.cancel" />
           </Button>
-          <Button variant="raised" color="primary" onClick={this.onConfirm} disabled={creating || updating}>
+          <Button variant="contained" color="primary" onClick={this.onConfirm} disabled={creating || updating}>
             { creating || updating ?
               <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> :
               id ? <FormattedMessage id="common.actions.save" /> : <FormattedMessage id="common.actions.create" />
