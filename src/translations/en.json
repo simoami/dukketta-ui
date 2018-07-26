@@ -42,14 +42,16 @@
   "flows.common.subcategory.label": "Subcategory",
   "flows.common.unitPrice.label": "Unit Price",
   "flows.common.initialQuantity.label": "Initial Quantity",
-  "flows.common.assetUsefulLife.label": "Asset Useful Life",
+  "flows.common.assetUsefulLife.label": "Useful Life",
   "flows.common.assetUsefulLife.value": "{months, plural, one {# month} other {# months}}",
 
 
   "flows.settings.title": "Settings",
 
   "flows.pricing.title": "Pricing",
-  "flows.pricing.years.label": "Pricing Timespan",
+  "flows.pricing.months.label": "Months",
+  "flows.pricing.years.label": "Years",
+  "flows.pricing.timespan.label": "Pricing Timespan",
   "flows.pricing.years.unit": "{count, plural, one {1 year} other {# years}}",
   "flows.pricing.cash.inflow.description": "Input when you actually receive cash for your product or service.  You can receive cash before, during, or after you deliver your product or service.  It can be all at once or in increments.",
   "flows.pricing.cash.outflow.description": "Input when you actually pay cash for the expense.  You can pay cash before, during, or after you receive the product or service.  It can be all at once or in increments.",

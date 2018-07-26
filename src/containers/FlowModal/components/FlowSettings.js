@@ -147,22 +147,6 @@ class FlowSettings extends React.Component {
           </FormControl>
         </Grid>
 
-        {/*<Grid item xs={12} md={6}>*/}
-          {/*<TextField*/}
-            {/*disabled={!(data.balanceSheet === 'assets' && data.cashFlow === 'investing' && data.profitLoss === 'none')}*/}
-            {/*fullWidth*/}
-            {/*type="number"*/}
-            {/*margin="none"*/}
-            {/*label={<FormattedMessage id="flows.common.assetUsefulLife.label" />}*/}
-            {/*InputLabelProps={{ shrink: true }}*/}
-            {/*InputProps={{*/}
-              {/*endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">months</Typography></InputAdornment>*/}
-            {/*}}*/}
-            {/*value={String(data.assetUsefulLife) || '0'}*/}
-            {/*onChange={onChange('assetUsefulLife')}*/}
-          {/*/>*/}
-        {/*</Grid>*/}
-
         <Grid item xs={12} md={6} className={classes.flexContainer}>
           <TextField
             fullWidth

@@ -18,6 +18,7 @@ import MoreVertIcon                     from '@material-ui/icons/MoreVert';
 import Tooltip                          from '@material-ui/core/Tooltip';
 import Typography                       from '@material-ui/core/Typography';
 import TextField                        from '@material-ui/core/TextField';
+import InputAdornment                   from '@material-ui/core/InputAdornment';
 import InfoOutlineIcon                  from '@material-ui/icons/InfoOutline';
 import CheckCircleIcon                  from '@material-ui/icons/CheckCircle';
 import WarningIcon                      from '@material-ui/icons/Warning';
@@ -141,7 +142,8 @@ const mapStateToProps = stores => ({
 class FlowPricing extends React.Component {
 
   state = {
-    unitPriceError: null
+    unitPriceError: null,
+    assetUsefulLife: null
   };
 
   pricingKeys = {
@@ -196,7 +198,7 @@ class FlowPricing extends React.Component {
   yearsHeaderRenderer = () => {
 
     const { classes, intl, years, viewStore: { isFlowPricingYearsMenuShown } } = this.props;
-    const description = intl.formatMessage({ id: 'flows.pricing.years.label' });
+    const description = intl.formatMessage({ id: 'flows.pricing.timespan.label' });
     return (
       <Tooltip classes={{popper: classes.tooltip }} id="tooltip-flow-pricing-years-label" placement="top" title={description}>
         <div className={classnames({
@@ -328,7 +330,7 @@ class FlowPricing extends React.Component {
   onChange = name => event => {
 
     let { target: { value } } = event;
-    if (name === 'unitPrice') {
+    if (name === 'unitPrice' || name === 'assetUsefulLife') {
       value = parseFloat(value) || value || '';
       this.props.properties[name] = value;
     }
@@ -344,6 +346,7 @@ class FlowPricing extends React.Component {
   isValid = (name, value) => {
 
     let unitPriceError;
+    let assetUsefulLifeError;
 
     if (name === 'unitPrice') {
       if (!String(value).length) {
@@ -353,8 +356,16 @@ class FlowPricing extends React.Component {
         unitPriceError = 'Value must be positive';
       }
     }
-    this.setState({ unitPriceError });
-    return !unitPriceError;
+    if (name === 'assetUsefulLife') {
+      if (!String(value).length) {
+        assetUsefulLifeError = 'Useful Life is required';
+      }
+      if (value < 0) {
+        assetUsefulLifeError = 'Value must be positive';
+      }
+    }
+    this.setState({ unitPriceError, assetUsefulLifeError });
+    return !unitPriceError && !assetUsefulLifeError;
   };
 
   generateRows = () => {
@@ -448,8 +459,8 @@ class FlowPricing extends React.Component {
 
   render() {
 
-    const { unitPriceError } = this.state;
-    const { classes, pricing, properties, loadingProperties, loadingPricing, updatingProperties, updatingPricing } = this.props;
+    const { unitPriceError, assetUsefulLifeError } = this.state;
+    const { classes, pricing, properties, loadingProperties, loadingPricing, updatingProperties, updatingPricing, flowStore } = this.props;
     const rowCount = this.getRowCount();
     if (rowCount) {
       this.generateRows();
@@ -457,6 +468,7 @@ class FlowPricing extends React.Component {
     const isDirty = pricing.isDirty || properties.isDirty;
     const updating = updatingProperties || updatingPricing;
     const loading = loadingProperties || loadingPricing;
+    const intraAsset = flowStore.isIntraAsset(properties);
 
     return (
       <React.Fragment>
@@ -479,6 +491,25 @@ class FlowPricing extends React.Component {
                 onChange={this.onChange('unitPrice')}
               />
             </Grid>
+            {intraAsset &&
+            <Grid item xs={12}>
+              <Typography variant="display1"><FormattedMessage id="flows.common.assetUsefulLife.label"/></Typography>
+              <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>
+              <TextField
+                autoFocus
+                type="number"
+                margin="none"
+                helperText={assetUsefulLifeError}
+                error={!!assetUsefulLifeError}
+                InputLabelProps={{ shrink: true }}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption"><FormattedMessage id="flows.pricing.years.label"/></Typography></InputAdornment>
+                }}
+                value={String(properties.assetUsefulLife) || ''}
+                onChange={this.onChange('assetUsefulLife')}
+              />
+            </Grid>
+            }
             <Grid item xs={12}>
               <Typography variant="display1">Pricing Structure</Typography>
               <Typography variant="body1">
