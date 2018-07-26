@@ -61,7 +61,9 @@ const initialFlow = {
   description: '',
   cashFlow: 'operating',
   profitLoss: 'indirect',
+  profitLossSubcategory: '',
   balanceSheet: 'retained-earnings',
+  balanceSheetSubcategory: '',
   type: 'outflow',
   unitPrice: 0,
   initialQuantity: 0,
@@ -203,6 +205,9 @@ class FlowModal extends React.Component {
   onConfirm = () => {
     const assemblyId = this.state.assemblyId;
     const flow = Object.assign({ assemblyId }, this.state.flow);
+    if (flow.balanceSheetSubcategory === 'none') {
+      flow.balanceSheetSubcategory = null;
+    }
     this.props.onConfirm(flow);
     this.state = { flow: Object.assign({}, initialFlow), open: false, assemblyId: '' };
   };

@@ -39,6 +39,7 @@
   "flows.common.cashFlow.investing": "Investing",
   "flows.common.cashFlow.financing": "Financing",
   "flows.common.category.label": "Category",
+  "flows.common.subcategory.label": "Subcategory",
   "flows.common.unitPrice.label": "Unit Price",
   "flows.common.initialQuantity.label": "Initial Quantity",
   "flows.common.assetUsefulLife.label": "Asset Useful Life",
@@ -63,6 +64,7 @@
   "flows.addFlow.predefinedFlow.description": "Select a predefined flow to continue.",
   "flows.addFlow.customFlow.label": "Custom Flow",
   "flows.addFlow.customFlow.description": "This option is gives you the most flexibility to customize your flow even more.",
+  "flows.addFlow.settings.noOptions": "No applicable options",
   "flows.addFlow.settings.noAssemblies": "No assemblies. Add one?",
   "flows.addFlow.settings.addAssembly": "Add new assembly",
 
