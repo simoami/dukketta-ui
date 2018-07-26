@@ -6,10 +6,8 @@ import { withStyles }         from '@material-ui/core/styles';
 
 // Components
 import Grid                                from '@material-ui/core/Grid';
-import InputAdornment                      from '@material-ui/core/InputAdornment';
 import TextField                           from '@material-ui/core/TextField';
 import Button                              from '@material-ui/core/Button';
-import Typography                          from '@material-ui/core/Typography';
 import CircularProgress                    from '@material-ui/core/CircularProgress';
 import { FormattedMessage, injectIntl }    from 'react-intl';
 import MenuItem                            from '@material-ui/core/MenuItem';
@@ -67,12 +65,6 @@ const mapStateToProps = stores => ({
 @observer
 class FlowProperties extends React.Component {
 
-  state = {
-    unitPriceError: null,
-    initialQuantityError: null,
-    assetUsefulLifeError: null
-  };
-
   componentWillUnmount() {
 
     this.props.properties.reset();
@@ -85,33 +77,7 @@ class FlowProperties extends React.Component {
 
   onChange = name => event => {
     let { target: { value } } = event;
-    if (name === 'assetUsefulLife') {
-      value = parseInt(value, 10);
-    }
     this.props.properties[name] = value;
-    this.isValid(name);
-  };
-
-  isValid = (name) => {
-    let initialQuantityError;
-    let assetUsefulLifeError;
-
-    const value = this.props.properties[name];
-    if (name === 'initialQuantity') {
-      if (!value) {
-        initialQuantityError = 'Initial Quantity is required';
-      }
-    }
-    if (name === 'assetUsefulLife') {
-      if (!value) {
-        assetUsefulLifeError = 'Asset Useful Life is required';
-      }
-    }
-    this.setState({
-      initialQuantityError,
-      assetUsefulLifeError
-    });
-    return !initialQuantityError && !assetUsefulLifeError;
   };
 
   onSave = () => {
@@ -126,11 +92,6 @@ class FlowProperties extends React.Component {
 
 
   render() {
-
-    const {
-      // initialQuantityError,
-      assetUsefulLifeError
-    } = this.state;
 
     const { classes, properties, updating, intl } = this.props;
 
@@ -226,24 +187,6 @@ class FlowProperties extends React.Component {
                   <MenuItem key={`type-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
                 ))}
               </TextField>
-            </Grid>
-
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                type="number"
-                margin="none"
-                disabled={!(properties.balanceSheet === 'assets' && properties.cashFlow === 'investing' && properties.profitLoss === 'indirect')}
-                label={<FormattedMessage id="flows.common.assetUsefulLife.label" />}
-                InputLabelProps={{ shrink: true }}
-                InputProps={{
-                  endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption">months</Typography></InputAdornment>
-                }}
-                helperText={assetUsefulLifeError}
-                error={!!assetUsefulLifeError}
-                value={String(properties.assetUsefulLife) || ''}
-                onChange={this.onChange('assetUsefulLife')}
-              />
             </Grid>
 
             <Grid item xs={12} className={classes.actionBar}>

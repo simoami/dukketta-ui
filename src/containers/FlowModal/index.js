@@ -147,8 +147,21 @@ class FlowModal extends React.Component {
       ...this.state.flow,
       [name]: value
     };
-    if (['cashFlow', 'profitLoss', 'balanceSheet'].includes(name)) {
-      flowState.assetUsefulLife = 0;
+    // reset fs mapping if any relevant parameters are changed
+    if (['type'].includes(name)) {
+      flowState.profitLossSubcategory = null;
+      flowState.balanceSheetSubcategory = null;
+    }
+    if (['cashFlow'].includes(name)) {
+      flowState.profitLossSubcategory = null;
+      flowState.balanceSheetSubcategory = null;
+    }
+    if (['profitLoss'].includes(name)) {
+      flowState.profitLossSubcategory = null;
+      flowState.balanceSheetSubcategory = null;
+    }
+    if (['balanceSheet'].includes(name)) {
+      flowState.balanceSheetSubcategory = null;
     }
     this.setState({ flow: flowState });
   };
