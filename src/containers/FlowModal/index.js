@@ -218,6 +218,9 @@ class FlowModal extends React.Component {
   onConfirm = () => {
     const assemblyId = this.state.assemblyId;
     const flow = Object.assign({ assemblyId }, this.state.flow);
+    if (flow.profitLossSubcategory === 'none') {
+      flow.profitLossSubcategory = null;
+    }
     if (flow.balanceSheetSubcategory === 'none') {
       flow.balanceSheetSubcategory = null;
     }
