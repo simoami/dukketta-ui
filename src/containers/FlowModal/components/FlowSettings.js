@@ -96,17 +96,17 @@ class FlowSettings extends React.Component {
 
   filterProfitLossSubcategories = (option) => {
     const { data } = this.props;
-    return option.flowType.indexOf(data.type) >= 0
-      && (!option.cashFlow || option.cashFlow.indexOf(data.cashFlow) >= 0)
-      && (!option.profitLoss || option.profitLoss.indexOf(data.profitLoss) >= 0)
+    return option.flowType.split(',').indexOf(data.type) >= 0
+      && (!option.cashFlow || option.cashFlow.split(',').indexOf(data.cashFlow) >= 0)
+      && (!option.profitLoss || option.profitLoss.split(',').indexOf(data.profitLoss) >= 0)
       && option.balanceSheet === data.balanceSheet;
   };
 
   filterBSSubcategories = (option) => {
     const { data } = this.props;
-    return option.flowType.indexOf(data.type) >= 0
-      && (!option.cashFlow || option.cashFlow.indexOf(data.cashFlow) >= 0)
-      && (!option.profitLoss || option.profitLoss.indexOf(data.profitLoss) >= 0)
+    return option.flowType.split(',').indexOf(data.type) >= 0
+      && (!option.cashFlow || option.cashFlow.split(',').indexOf(data.cashFlow) >= 0)
+      && (!option.profitLoss || option.profitLoss.split(',').indexOf(data.profitLoss) >= 0)
       && option.balanceSheet === data.balanceSheet;
   };
 
