@@ -26,7 +26,14 @@ import FSIcon                 from './icon-fs.png';
 const cashFlowOptions = ['operating', 'investing', 'financing'];
 
 // Profit & Loss
-const profitLossOptions = ['direct', 'indirect', 'taxes', 'dividends', 'none'];
+const profitLossOptions = [
+  { id: 'direct', name: 'Direct', flowType: 'inflow,outflow', cashFlow: 'operating', balanceSheet: 'retained-earnings'},
+  { id: 'indirect', name: 'Indirect', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: 'retained-earnings' },
+  { id: 'taxes', name: 'Taxes', flowType: 'outflow', cashFlow: '', balanceSheet: 'retained-earnings' },
+  { id: 'dividends', name: 'Dividends', flowType: 'outflow', cashFlow: 'financing', balanceSheet: 'retained-earnings' },
+  { id: 'none', name: 'None', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: '' }
+];
+// Profit & Loss Subcategories
 const profitLossSubcategoryOptions = [
   { id: '1', name: 'Revenue', flowType: 'inflow', cashFlow: 'operating', profitLoss: 'direct', balanceSheet: 'retained-earnings' },
   { id: '2', name: 'COGS', flowType: 'outflow', cashFlow: 'operating', profitLoss: 'direct',	balanceSheet: 'retained-earnings' },
@@ -45,6 +52,7 @@ const profitLossSubcategoryOptions = [
 ];
 // Balance Sheet
 const balanceSheetOptions = ['assets', 'liabilities', 'equity', 'retained-earnings'];
+// Balance Sheet Subcategories
 const balanceSheetSubcategoryOptions = [
   { id: 'fixed-asset', name: 'Fixed Asset', flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets'},
   { id: 'inventory', name: 'Inventory', flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets'},
@@ -94,19 +102,26 @@ class FlowSettings extends React.Component {
     return `${prefix}${localeMapping[key] || key}`;
   }
 
+  filterPLCategories = (option) => {
+    const { data } = this.props;
+    return option.flowType.split(',').includes(data.type)
+      && (!option.cashFlow || option.cashFlow.split(',').includes(data.cashFlow))
+      && (!option.balanceSheet || option.balanceSheet.split(',').includes(data.balanceSheet));
+  };
+
   filterProfitLossSubcategories = (option) => {
     const { data } = this.props;
-    return option.flowType.split(',').indexOf(data.type) >= 0
-      && (!option.cashFlow || option.cashFlow.split(',').indexOf(data.cashFlow) >= 0)
-      && (!option.profitLoss || option.profitLoss.split(',').indexOf(data.profitLoss) >= 0)
+    return option.flowType.split(',').includes(data.type)
+      && (!option.cashFlow || option.cashFlow.split(',').includes(data.cashFlow))
+      && (!option.profitLoss || option.profitLoss.split(',').includes(data.profitLoss))
       && option.balanceSheet === data.balanceSheet;
   };
 
   filterBSSubcategories = (option) => {
     const { data } = this.props;
-    return option.flowType.split(',').indexOf(data.type) >= 0
-      && (!option.cashFlow || option.cashFlow.split(',').indexOf(data.cashFlow) >= 0)
-      && (!option.profitLoss || option.profitLoss.split(',').indexOf(data.profitLoss) >= 0)
+    return option.flowType.split(',').includes(data.type)
+      && (!option.cashFlow || option.cashFlow.split(',').includes(data.cashFlow))
+      && (!option.profitLoss || option.profitLoss.split(',').includes(data.profitLoss))
       && option.balanceSheet === data.balanceSheet;
   };
 
@@ -123,6 +138,7 @@ class FlowSettings extends React.Component {
       intl
     } = this.props;
 
+    const plOptions = profitLossOptions.filter(this.filterPLCategories)
     const plSubOptions = profitLossSubcategoryOptions.filter(this.filterProfitLossSubcategories);
     const bsSubOptions = balanceSheetSubcategoryOptions.filter(this.filterBSSubcategories);
 
@@ -243,61 +259,6 @@ class FlowSettings extends React.Component {
           </Grid>
         </Grid>
 
-        {/*Row 2*/}
-        <Grid item xs={12} className={classes.fsLabel}>
-          <Typography variant="subheading"><FormattedMessage id="flows.common.profitLoss.label" /></Typography>
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
-            <Grid item>
-              <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
-                <img src={FSIcon} className={classes.icon}/>
-              </Avatar>
-            </Grid>
-            <Grid item xs>
-              <TextField
-                fullWidth
-                select
-                margin="none"
-                label={<FormattedMessage id="flows.common.category.label" />}
-                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-                InputLabelProps={{ shrink: true }}
-                disabled={template === 'predefined'}
-                value={ data.profitLoss || '' }
-                onChange={onChange('profitLoss')}
-              >
-                {profitLossOptions.map((option) => (
-                  <MenuItem key={`profit-loss-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.profitLoss.', option)} /></MenuItem>
-                ))}
-              </TextField>
-            </Grid>
-          </Grid>
-        </Grid>
-
-        <Grid item xs={12} sm={6}>
-          <TextField
-            fullWidth
-            select
-            margin="none"
-            label={<FormattedMessage id="flows.common.subcategory.label" />}
-            placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-            InputLabelProps={{ shrink: true }}
-            disabled={template === 'predefined'}
-            value={ data.profitLossSubcategory || 'none' }
-            onChange={onChange('profitLossSubcategory')}
-          >
-            { plSubOptions.length > 0 &&
-            plSubOptions.map((option) => (
-              <MenuItem key={`profit-loss-cat-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
-            ))}
-            { !plSubOptions.length &&
-            <MenuItem value="none">
-              <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
-            </MenuItem>
-            }
-          </TextField>
-        </Grid>
-
         {/*Row 3*/}
         <Grid item xs={12} className={classes.fsLabel}>
           <Typography variant="subheading"><FormattedMessage id="flows.common.balanceSheet.label" /></Typography>
@@ -348,6 +309,61 @@ class FlowSettings extends React.Component {
             ))}
 
             { !bsSubOptions.length &&
+            <MenuItem value="none">
+              <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
+            </MenuItem>
+            }
+          </TextField>
+        </Grid>
+
+        {/*Row 2*/}
+        <Grid item xs={12} className={classes.fsLabel}>
+          <Typography variant="subheading"><FormattedMessage id="flows.common.profitLoss.label" /></Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
+            <Grid item>
+              <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
+                <img src={FSIcon} className={classes.icon}/>
+              </Avatar>
+            </Grid>
+            <Grid item xs>
+              <TextField
+                fullWidth
+                select
+                margin="none"
+                label={<FormattedMessage id="flows.common.category.label" />}
+                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                InputLabelProps={{ shrink: true }}
+                disabled={template === 'predefined'}
+                value={ data.profitLoss || '' }
+                onChange={onChange('profitLoss')}
+              >
+                {plOptions.map((option) => (
+                  <MenuItem key={`profit-loss-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
+                ))}
+              </TextField>
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <TextField
+            fullWidth
+            select
+            margin="none"
+            label={<FormattedMessage id="flows.common.subcategory.label" />}
+            placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+            InputLabelProps={{ shrink: true }}
+            disabled={template === 'predefined'}
+            value={ data.profitLossSubcategory || 'none' }
+            onChange={onChange('profitLossSubcategory')}
+          >
+            { plSubOptions.length > 0 &&
+            plSubOptions.map((option) => (
+              <MenuItem key={`profit-loss-cat-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
+            ))}
+            { !plSubOptions.length &&
             <MenuItem value="none">
               <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
             </MenuItem>
