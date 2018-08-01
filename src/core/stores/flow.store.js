@@ -222,4 +222,53 @@ export default class FlowStore {
       && flow.profitLoss === 'none';
   }
 
+  get cashFlowOptions() {
+    return ['operating', 'investing', 'financing'];
+  }
+
+  get profitLossOptions() {
+    return [
+      { id: 'direct', name: 'Direct', flowType: 'inflow,outflow', cashFlow: 'operating', balanceSheet: 'retained-earnings'},
+      { id: 'indirect', name: 'Indirect', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: 'retained-earnings' },
+      { id: 'taxes', name: 'Taxes', flowType: 'outflow', cashFlow: '', balanceSheet: 'retained-earnings' },
+      { id: 'dividends', name: 'Dividends', flowType: 'outflow', cashFlow: 'financing', balanceSheet: 'retained-earnings' },
+      { id: 'none', name: 'None', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: 'assets,liabilities,equity' }
+    ];
+  }
+
+  get profitLossSubcategoryOptions() {
+    return [
+      { id: '1', name: 'Revenue', flowType: 'inflow', cashFlow: 'operating', profitLoss: 'direct', balanceSheet: 'retained-earnings' },
+      { id: '2', name: 'COGS', flowType: 'outflow', cashFlow: 'operating', profitLoss: 'direct',	balanceSheet: 'retained-earnings' },
+      { id: '3', name: 'SG&A', flowType: 'outflow', cashFlow: 'operating',profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '4', name: 'Unusual Income', flowType: 'inflow', cashFlow: 'operating',	profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '5', name: 'Unusual Expense',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '6', name: 'Other Indirect Income',	flowType: 'inflow', cashFlow: 'operating', profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '7', name: 'Other Indirect Expense', flowType: 'outflow', cashFlow: 'operating',	profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '8', name: 'Interest Income',	flowType: 'inflow', cashFlow: 'investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '9', name: 'Interest Expense', flowType: 'outflow', cashFlow: 'financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '10', name: 'Non-operating Income', flowType: 'inflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '11', name: 'Non-operating Expense',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings' },
+      { id: '12', name: 'Operating',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'taxes', balanceSheet: 'retained-earnings' },
+      { id: '13', name: 'Non Operating',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'taxes', balanceSheet: 'retained-earnings' },
+      { id: '14', name: 'Dividends',	flowType: 'outflow', cashFlow: 'financing', profitLoss: 'dividends', balanceSheet: 'retained-earnings' }
+    ];
+  }
+
+  get balanceSheetOptions() {
+    return ['assets', 'liabilities', 'equity', 'retained-earnings'];
+  }
+
+  get balanceSheetSubcategoryOptions() {
+    return [
+      { id: 'fixed-asset', name: 'Fixed Asset', flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets'},
+      { id: 'inventory', name: 'Inventory', flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets'},
+      { id: 'securities', name: 'Securities', flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets'},
+      { id: 'other-assets', name: 'Other Assets', flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets'},
+      { id: 'debt', name: 'Debt', flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities'},
+      { id: 'other-liabilities', name: 'Other Liabilities', flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities'},
+      { id: 'other-equity', name: 'Other Equity', flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity'},
+      { id: 'funding', name: 'Funding', flowType: 'inflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity'}
+    ];
+  }
 }
