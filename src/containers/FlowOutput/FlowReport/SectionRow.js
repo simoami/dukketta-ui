@@ -3,9 +3,8 @@ import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
 
 import Typography             from '@material-ui/core/Typography';
-import Divider             from '@material-ui/core/Divider';
-import Tooltip                from '@material-ui/core/Tooltip';
-import InfoOutlineIcon        from '@material-ui/icons/InfoOutline';
+import Divider                from '@material-ui/core/Divider';
+import HelpIcon               from 'components/HelpIcon';
 import { FormattedNumber }    from 'react-intl';
 
 const styles = theme => ({
@@ -19,16 +18,6 @@ const styles = theme => ({
     paddingLeft: theme.spacing.unit * 2,
     paddingRight: theme.spacing.unit,
     whiteSpace: 'nowrap'
-  },
-  infoTip: {
-    color: theme.palette.text.secondary,
-    marginLeft: theme.spacing.unit / 2,
-    width: 12,
-    height: 12,
-    verticalAlign: 'middle'
-  },
-  tooltip: {
-    maxWidth: 300
   },
   title: {
     textTransform: 'uppercase',
@@ -70,12 +59,8 @@ class SectionRow extends React.PureComponent {
           <div className={classes.titleColumn} style={{width: titleWidth}}>
             <Typography variant="subheading" className={classes.title}>
               {title}
-              {description &&
-              <Tooltip classes={{popper: classes.tooltip}} placement="top" title={description}>
-                <InfoOutlineIcon className={classes.infoTip}/>
-              </Tooltip>
-              }
-            </Typography>
+              {description && <HelpIcon text={description} />}
+              </Typography>
           </div>
           {this.getCells()}
         </div>

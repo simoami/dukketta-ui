@@ -5,7 +5,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import { inject }             from 'mobx-react';
 
 // Components
-import { FormattedMessage, injectIntl }   from 'react-intl';
+import { FormattedMessage, injectIntl } from 'react-intl';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import Typography             from '@material-ui/core/Typography';
@@ -18,9 +18,10 @@ import InputLabel             from '@material-ui/core/InputLabel';
 import IconButton             from '@material-ui/core/IconButton';
 import CreateNewFolderIcon    from '@material-ui/icons/CreateNewFolder';
 import Tooltip                from '@material-ui/core/Tooltip';
-import FlowLabel              from 'components/FlowLabel';
 import Avatar                 from '@material-ui/core/Avatar';
+import FlowLabel              from 'components/FlowLabel';
 import FSIcon                 from './icon-fs.png';
+import HelpIcon               from 'components/HelpIcon';
 
 // Cash Flow
 const cashFlowOptions = ['operating', 'investing', 'financing'];
@@ -31,7 +32,7 @@ const profitLossOptions = [
   { id: 'indirect', name: 'Indirect', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: 'retained-earnings' },
   { id: 'taxes', name: 'Taxes', flowType: 'outflow', cashFlow: '', balanceSheet: 'retained-earnings' },
   { id: 'dividends', name: 'Dividends', flowType: 'outflow', cashFlow: 'financing', balanceSheet: 'retained-earnings' },
-  { id: 'none', name: 'None', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: '' }
+  { id: 'none', name: 'None', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: 'assets,liabilities,equity' }
 ];
 // Profit & Loss Subcategories
 const profitLossSubcategoryOptions = [
@@ -145,7 +146,7 @@ class FlowSettings extends React.Component {
     return (
       <React.Fragment>
       <Grid container spacing={24}>
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} sm={6}>
           <TextField
             fullWidth
             autoFocus
@@ -157,7 +158,7 @@ class FlowSettings extends React.Component {
           />
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} sm={6}>
           <TextField
             fullWidth
             multiline
@@ -171,7 +172,7 @@ class FlowSettings extends React.Component {
           />
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} sm={6}>
           <FormControl>
             <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
             <RadioGroup
@@ -187,7 +188,7 @@ class FlowSettings extends React.Component {
           </FormControl>
         </Grid>
 
-        <Grid item xs={12} md={6} className={classes.flexContainer}>
+        <Grid item xs={12} sm={6} className={classes.flexContainer}>
           <TextField
             fullWidth
             width={150}
@@ -230,7 +231,10 @@ class FlowSettings extends React.Component {
 
         {/*Row 1*/}
         <Grid item xs={12} className={classes.fsLabel}>
-          <Typography variant="subheading"><FormattedMessage id="flows.common.cashFlow.label" /></Typography>
+          <Typography variant="subheading">
+            <FormattedMessage id="flows.common.cashFlow.label" />
+            <HelpIcon placement="right" text={<FormattedMessage id="flows.common.cashFlow.definition" />} />
+          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
@@ -261,7 +265,10 @@ class FlowSettings extends React.Component {
 
         {/*Row 3*/}
         <Grid item xs={12} className={classes.fsLabel}>
-          <Typography variant="subheading"><FormattedMessage id="flows.common.balanceSheet.label" /></Typography>
+          <Typography variant="subheading">
+            <FormattedMessage id="flows.common.balanceSheet.label" />
+            <HelpIcon placement="right" text={<FormattedMessage id="flows.common.balanceSheet.definition" />} />
+          </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
           <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
@@ -318,7 +325,10 @@ class FlowSettings extends React.Component {
 
         {/*Row 2*/}
         <Grid item xs={12} className={classes.fsLabel}>
-          <Typography variant="subheading"><FormattedMessage id="flows.common.profitLoss.label" /></Typography>
+          <Typography variant="subheading">
+            <FormattedMessage id="flows.common.profitLoss.label" />
+            <HelpIcon placement="right" text={<FormattedMessage id="flows.common.profitLoss.definition" />} />
+          </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
           <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">

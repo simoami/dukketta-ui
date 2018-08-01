@@ -4,8 +4,7 @@ import { withStyles }         from '@material-ui/core/styles';
 
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
-import Tooltip                from '@material-ui/core/Tooltip';
-import InfoOutlineIcon        from '@material-ui/icons/InfoOutline';
+import HelpIcon               from 'components/HelpIcon';
 
 const styles = theme => ({
   root: {
@@ -17,16 +16,6 @@ const styles = theme => ({
     paddingLeft: theme.spacing.unit * 2,
     paddingRight: theme.spacing.unit,
     whiteSpace: 'nowrap'
-  },
-  infoTip: {
-    color: theme.palette.text.secondary,
-    marginLeft: theme.spacing.unit / 2,
-    width: 12,
-    height: 12,
-    verticalAlign: 'middle'
-  },
-  tooltip: {
-    maxWidth: 300
   },
   title: {
     fontWeight: theme.typography.fontWeightRegular,
@@ -69,11 +58,7 @@ class ReportHeaderRow extends React.PureComponent {
         <div className={classes.content}>
           <div className={classes.titleColumn} style={{width: titleWidth}}>
             <Typography variant="body1" className={classes.title}>{title}</Typography>
-            {description &&
-            <Tooltip classes={{popper: classes.tooltip}} placement="top" title={description}>
-              <InfoOutlineIcon className={classes.infoTip}/>
-            </Tooltip>
-            }
+            {description && <HelpIcon text={description} />}
           </div>
           {this.getCells()}
         </div>

@@ -12,8 +12,7 @@ import CircularProgress                 from '@material-ui/core/CircularProgress
 import Grid                             from '@material-ui/core/Grid';
 import TextField                        from '@material-ui/core/TextField';
 import Divider                          from '@material-ui/core/Divider';
-import Tooltip                          from '@material-ui/core/Tooltip';
-import InfoOutlineIcon                  from '@material-ui/icons/InfoOutline';
+import HelpIcon                         from 'components/HelpIcon';
 import PriceGrowth                      from './components/PriceGrowth';
 import QuantityGrowth                   from './components/QuantityGrowth';
 
@@ -76,15 +75,6 @@ const styles = theme => ({
       alignItems: 'center',
       justifyContent: 'center'
     }
-  },
-  infoTip: {
-    color: theme.palette.text.secondary,
-    marginLeft: theme.spacing.unit / 2,
-    width: 12,
-    height: 12
-  },
-  toolTip: {
-    maxWidth: 300
   }
 });
 
@@ -201,7 +191,6 @@ class FlowForecasting extends React.Component {
 
     const { initialQuantityError, viewType } = this.state;
     const { classes, forecasting, properties, updatingProperties, updatingPricing } = this.props;
-    const { infoTip, toolTip } = classes;
 
     const isDirty = forecasting.isDirty || properties.isDirty;
     const updating = updatingProperties || updatingPricing;
@@ -231,7 +220,7 @@ class FlowForecasting extends React.Component {
             <Grid item xs={12}>
               <Typography variant="display1">
                 <FormattedMessage id="flows.forecasting.priceTrend.title" />
-                <Tooltip classes={{popper: toolTip}} id="tooltip-price-growth" placement="right" title="Description tbd."><InfoOutlineIcon className={infoTip}/></Tooltip>
+                <HelpIcon placement="right" text="Description tbd." />
               </Typography>
 
               <PriceGrowth
@@ -245,7 +234,7 @@ class FlowForecasting extends React.Component {
             <Grid item xs={12}>
               <Typography variant="display1">
                 <FormattedMessage id="flows.forecasting.quantityTrend.title" />
-                <Tooltip classes={{popper: toolTip}} id="tooltip-price-growth" placement="right" title="Description tbd."><InfoOutlineIcon className={infoTip}/></Tooltip>
+                <HelpIcon placement="right" text="Description tbd." />
               </Typography>
 
               {/*<div className={classes.tableToolbar}>*/}

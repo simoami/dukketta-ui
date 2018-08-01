@@ -4,8 +4,7 @@ import { withStyles }         from '@material-ui/core/styles';
 
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
-import Tooltip                from '@material-ui/core/Tooltip';
-import InfoOutlineIcon        from '@material-ui/icons/InfoOutline';
+import HelpIcon               from 'components/HelpIcon';
 import { FormattedNumber }    from 'react-intl';
 
 const styles = theme => ({
@@ -19,20 +18,10 @@ const styles = theme => ({
     paddingRight: theme.spacing.unit,
     whiteSpace: 'nowrap'
   },
-  infoTip: {
-    color: theme.palette.text.secondary,
-    marginLeft: theme.spacing.unit / 2,
-    width: 12,
-    height: 12,
-    verticalAlign: 'middle'
-  },
-  tooltip: {
-    maxWidth: 300
-  },
   title: {
     textOverflow: 'ellipsis',
     overflow: 'hidden',
-    width: '100%',
+    width: 'calc(100% - 16px)',
     display: 'inline-block',
     verticalAlign: 'middle'
   },
@@ -67,11 +56,7 @@ class DataRow extends React.PureComponent {
         <div className={classes.content}>
           <div className={classes.titleColumn} style={{paddingLeft: indent * indentSpacing, width: titleWidth}}>
             <Typography variant="body1" className={classes.title}>{title}</Typography>
-            {description &&
-            <Tooltip classes={{popper: classes.tooltip}} placement="top" title={description}>
-              <InfoOutlineIcon className={classes.infoTip}/>
-            </Tooltip>
-            }
+            {description && <HelpIcon text={description} />}
           </div>
           {this.getCells()}
         </div>

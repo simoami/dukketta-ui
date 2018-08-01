@@ -19,11 +19,11 @@ import Tooltip                          from '@material-ui/core/Tooltip';
 import Typography                       from '@material-ui/core/Typography';
 import TextField                        from '@material-ui/core/TextField';
 import InputAdornment                   from '@material-ui/core/InputAdornment';
-import InfoOutlineIcon                  from '@material-ui/icons/InfoOutline';
 import CheckCircleIcon                  from '@material-ui/icons/CheckCircle';
 import WarningIcon                      from '@material-ui/icons/Warning';
 import ArrowIcon                        from '@material-ui/icons/PlayArrow';
 import Table, { TableColumn }           from 'components/Table';
+import HelpIcon                         from 'components/HelpIcon';
 import AutofillPricingDialog            from './components/AutofillPricingDialog'
 
 const styles = theme => ({
@@ -82,12 +82,6 @@ const styles = theme => ({
     padding: `0 ${theme.spacing.unit}px`,
     borderRadius: '0 2px 2px 0',
     lineHeight: 1.7
-  },
-  infoTip: {
-    color: theme.palette.text.secondary,
-    marginLeft: theme.spacing.unit / 2,
-    width: 12,
-    height: 12
   },
   tooltip: {
     maxWidth: 300
@@ -215,15 +209,13 @@ class FlowPricing extends React.Component {
 
   nameCellRenderer = (params) => {
 
-    const { classes, intl } = this.props;
     const { rowData } = params.dependentValues;
-    const description = intl.formatMessage({ id: `flows.pricing.${rowData.key}.outflow.description` });
-    return <React.Fragment>
-      { params.value }
-      <Tooltip classes={{popper: classes.tooltip }} id={`tooltip-flow-pricing${rowData.key}`} placement="right" title={description}>
-        <InfoOutlineIcon className={classes.infoTip}/>
-      </Tooltip>
-    </React.Fragment>
+    return (
+      <React.Fragment>
+        { params.value }
+        <HelpIcon key={`tooltip-flow-pricing${rowData.key}`} placement="right" text={<FormattedMessage id={`flows.pricing.${rowData.key}.outflow.description`}/>} />
+      </React.Fragment>
+    );
   };
 
   totalRenderer = (params) => {

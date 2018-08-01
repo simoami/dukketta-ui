@@ -21,7 +21,7 @@ import Content                from 'components/Content';
 import EntityList             from './components/EntityList';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
 import AddIcon                from '@material-ui/icons/AddCircle';
-import Breadcrumb             from 'components/Breadcrumb';
+import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import BusinessIcon           from '@material-ui/icons/Business';
 import { NavLink }            from 'react-router-dom';
 
@@ -155,12 +155,9 @@ class Project extends React.Component {
 
         <Content topToolbar={(
           <Toolbar className={classes.toolbar}>
-            <Breadcrumb
-              style={{ flex: 1 }}
-              back="/projects"
-              data={[
-                { icon: <BusinessIcon/>, label: project ? project.name : '', onClick: this.onBCProjectClick}
-              ]} />
+            <Breadcrumb style={{ flex: 1 }}>
+              <BreadcrumbItem icon={<BusinessIcon/>} label={project ? project.name : ''} active />
+            </Breadcrumb>
             <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Entity</Button>
           </Toolbar>
         )}>

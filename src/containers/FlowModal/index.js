@@ -13,16 +13,15 @@ import DialogTitle            from '@material-ui/core/DialogTitle';
 import Button                 from '@material-ui/core/Button';
 import Divider                from '@material-ui/core/Divider';
 import CircularProgress       from '@material-ui/core/CircularProgress';
-import Tooltip                from '@material-ui/core/Tooltip';
 import Stepper                from '@material-ui/core/Stepper';
 import Step                   from '@material-ui/core/Step';
 import StepLabel              from '@material-ui/core/StepLabel';
-import InfoOutlineIcon        from '@material-ui/icons/InfoOutline';
 import FlowTemplate           from './components/FlowTemplate';
 import FlowSettings           from './components/FlowSettings';
 import FlowSummary            from './components/FlowSummary';
 import InflowIcon             from 'components/SvgIcons/Inflow';
 import OutflowIcon            from 'components/SvgIcons/Outflow';
+import HelpIcon               from 'components/HelpIcon';
 
 const styles = theme => ({
   buttonProgress: {
@@ -257,11 +256,15 @@ class FlowModal extends React.Component {
   };
 
   getPredefinedFlowTitle = (node, isLeaf) => {
-    const {infoTip, toolTip} = this.props.classes;
     if (!isLeaf) return node.model.title;
     return !node.model.description ?
       node.model.title :
-      (<React.Fragment>{node.model.title} <Tooltip classes={{popper: toolTip}} id={`tooltip-${node.model.id}`} placement="top" title={node.model.description}><InfoOutlineIcon className={infoTip}/></Tooltip></React.Fragment>);
+      (
+        <React.Fragment>
+          {node.model.title}
+          {node.model.description && <HelpIcon key={`tooltip-${node.model.id}`} text={node.model.description} /> }
+        </React.Fragment>
+      );
   };
 
   filterTree = (keyword) => {
