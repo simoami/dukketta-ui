@@ -12,7 +12,9 @@ export default class FlowModel {
   // @serializable @observable selectedPreset = null;
   @serializable @observable cashFlow = 'operating';
   @serializable @observable profitLoss = 'indirect';
+  @serializable @observable profitLossSubcategory = null;
   @serializable @observable balanceSheet = 'retained-earnings';
+  @serializable @observable balanceSheetSubcategory = null;
   @serializable @observable type = 'inflow';
   @serializable @observable unitPrice = 0;
   @serializable @observable initialQuantity = 0;
