@@ -19,4 +19,5 @@ export default class FlowModel {
   @serializable @observable unitPrice = 0;
   @serializable @observable initialQuantity = 0;
   @serializable @observable assetUsefulLife = 0;
+  @serializable @observable source = null;
 }

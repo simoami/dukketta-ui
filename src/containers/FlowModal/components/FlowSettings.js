@@ -91,12 +91,13 @@ class FlowSettings extends React.Component {
       assemblies,
       data,
       assemblyId,
-      template,
       onChange,
       viewStore,
       flowStore,
       intl
     } = this.props;
+
+    const disableEdit = data.source === 'preset';
 
     const plOptions = flowStore.profitLossOptions.filter(this.filterPLCategories);
     const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(this.filterProfitLossSubcategories);
@@ -141,8 +142,8 @@ class FlowSettings extends React.Component {
               value={data.type}
               onChange={onChange('type')}
             >
-              <FormControlLabel value="inflow" disabled={template === 'predefined'} control={<Radio />} label={<FlowLabel type="inflow"/>} />
-              <FormControlLabel value="outflow" disabled={template === 'predefined'} control={<Radio />} label={<FlowLabel type="outflow"/>} />
+              <FormControlLabel value="inflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="inflow"/>} />
+              <FormControlLabel value="outflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="outflow"/>} />
             </RadioGroup>
           </FormControl>
         </Grid>
@@ -210,7 +211,7 @@ class FlowSettings extends React.Component {
                 label={<FormattedMessage id="flows.common.category.label" />}
                 placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                 InputLabelProps={{ shrink: true }}
-                disabled={template === 'predefined'}
+                disabled={disableEdit}
                 value={ data.cashFlow || '' }
                 onChange={onChange('cashFlow')}
               >
@@ -245,7 +246,7 @@ class FlowSettings extends React.Component {
                 label={<FormattedMessage id="flows.common.category.label" />}
                 placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                 InputLabelProps={{ shrink: true }}
-                disabled={template === 'predefined'}
+                disabled={disableEdit}
                 value={ data.balanceSheet || '' }
                 onChange={onChange('balanceSheet')}
               >
@@ -265,7 +266,7 @@ class FlowSettings extends React.Component {
             label={<FormattedMessage id="flows.common.subcategory.label" />}
             placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
-            disabled={template === 'predefined'}
+            disabled={disableEdit || !bsSubOptions.length }
             value={ data.balanceSheetSubcategory || 'none' }
             onChange={onChange('balanceSheetSubcategory')}
           >
@@ -304,7 +305,7 @@ class FlowSettings extends React.Component {
                 label={<FormattedMessage id="flows.common.category.label" />}
                 placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                 InputLabelProps={{ shrink: true }}
-                disabled={template === 'predefined'}
+                disabled={disableEdit}
                 value={ data.profitLoss || '' }
                 onChange={onChange('profitLoss')}
               >
@@ -324,7 +325,7 @@ class FlowSettings extends React.Component {
             label={<FormattedMessage id="flows.common.subcategory.label" />}
             placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
             InputLabelProps={{ shrink: true }}
-            disabled={template === 'predefined'}
+            disabled={disableEdit || !plSubOptions.length }
             value={ data.profitLossSubcategory || 'none' }
             onChange={onChange('profitLossSubcategory')}
           >

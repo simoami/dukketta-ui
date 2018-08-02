@@ -89,7 +89,26 @@ class FlowProperties extends React.Component {
 
   onChange = name => event => {
     let { target: { value } } = event;
-    this.props.properties[name] = value;
+    const model = this.props.properties;
+    model[name] = value;
+
+    // reset fs mapping if any relevant parameters are changed
+    if (['type','cashFlow'].includes(name)) {
+      model.profitLoss = 'none';
+      model.profitLossSubcategory = '';
+      model.balanceSheet = 'retained-earnings';
+      model.balanceSheetSubcategory = '';
+    }
+    if (['profitLoss'].includes(name)) {
+      model.profitLossSubcategory = '';
+      model.balanceSheetSubcategory = '';
+    }
+    if (['balanceSheet'].includes(name)) {
+      model.profitLoss = 'none';
+      model.profitLossSubcategory = '';
+      model.balanceSheetSubcategory = '';
+    }
+
   };
 
   onSave = () => {
@@ -129,6 +148,7 @@ class FlowProperties extends React.Component {
 
     const { classes, properties, updating, intl, flowStore } = this.props;
 
+    const disableEdit = properties.source === 'preset';
     const plOptions = flowStore.profitLossOptions.filter(this.filterPLCategories);
     const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(this.filterProfitLossSubcategories);
     const bsSubOptions = flowStore.balanceSheetSubcategoryOptions.filter(this.filterBSSubcategories);
@@ -201,7 +221,7 @@ class FlowProperties extends React.Component {
                         label={<FormattedMessage id="flows.common.category.label" />}
                         placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                         InputLabelProps={{ shrink: true }}
-                        disabled={true}
+                        disabled={disableEdit}
                         value={ properties.cashFlow || '' }
                         onChange={this.onChange('cashFlow')}
                       >
@@ -236,7 +256,7 @@ class FlowProperties extends React.Component {
                         label={<FormattedMessage id="flows.common.category.label" />}
                         placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                         InputLabelProps={{ shrink: true }}
-                        disabled={true}
+                        disabled={disableEdit}
                         value={ properties.balanceSheet || '' }
                         onChange={this.onChange('balanceSheet')}
                       >
@@ -256,7 +276,7 @@ class FlowProperties extends React.Component {
                     label={<FormattedMessage id="flows.common.subcategory.label" />}
                     placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                     InputLabelProps={{ shrink: true }}
-                    disabled={true}
+                    disabled={disableEdit || !bsSubOptions.length }
                     value={ properties.balanceSheetSubcategory || 'none' }
                     onChange={this.onChange('balanceSheetSubcategory')}
                   >
@@ -295,7 +315,7 @@ class FlowProperties extends React.Component {
                         label={<FormattedMessage id="flows.common.category.label" />}
                         placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                         InputLabelProps={{ shrink: true }}
-                        disabled={true}
+                        disabled={disableEdit}
                         value={ properties.profitLoss || '' }
                         onChange={this.onChange('profitLoss')}
                       >
@@ -315,7 +335,7 @@ class FlowProperties extends React.Component {
                     label={<FormattedMessage id="flows.common.subcategory.label" />}
                     placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
                     InputLabelProps={{ shrink: true }}
-                    disabled={true}
+                    disabled={disableEdit || !plSubOptions.length}
                     value={ properties.profitLossSubcategory || 'none' }
                     onChange={this.onChange('profitLossSubcategory')}
                   >

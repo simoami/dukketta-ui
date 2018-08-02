@@ -75,7 +75,6 @@ class FlowSummary extends React.Component {
       </Grid>
     )
   }
-
 }
 
 FlowSummary.propTypes = {

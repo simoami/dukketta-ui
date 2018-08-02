@@ -159,6 +159,7 @@ class FlowModal extends React.Component {
     }
     if (['balanceSheet'].includes(name)) {
       flowState.profitLoss = 'none';
+      flowState.profitLossSubcategory = '';
       flowState.balanceSheetSubcategory = '';
     }
     this.setState({ flow: flowState });
@@ -200,6 +201,9 @@ class FlowModal extends React.Component {
         Object.assign(newState.flow, copy(selectedPreset.model, ['cashFlow', 'profitLoss', 'balanceSheet']));
         newState.flow.name = selectedPreset.model.title;
         newState.flow.type = selectedPreset.model.type;
+        newState.flow.source = 'preset';
+      } else {
+        newState.flow.source = 'custom';
       }
     }
     this.setState(newState);
