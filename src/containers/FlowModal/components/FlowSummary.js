@@ -39,7 +39,7 @@ class FlowSummary extends React.Component {
         {template === 'predefined' &&
           <React.Fragment>
             <Grid item xs={12}>
-              <FormLabel>From Predefined Flow</FormLabel>
+              <FormLabel>From Preset</FormLabel>
               <Typography className={classes.predefinedFlow}>
                 {selected.getPath().map(n => n.model.title).slice(1, -1).join(' > ')} >
                 <FlowLabel type={selected.model.type}>{selected.model.title}</FlowLabel>
