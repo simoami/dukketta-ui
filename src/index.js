@@ -8,6 +8,7 @@ import theme                            from './theme'
 import * as stores                      from 'core/stores';
 import * as common                      from 'core/helpers/common';
 import { configureBackendMock }         from 'core/helpers/backend-mock';
+import * as serviceWorker               from './serviceWorker';
 
 // if (process.env.NODE_ENV !== 'production') {
 //   const { whyDidYouUpdate } = require('why-did-you-update');
@@ -87,3 +88,8 @@ renderApp(<App />);
 //     renderApp(<NextApp />);
 //   });
 // }
+
+// If you want your app to work offline and load faster, you can change
+// unregister() to register() below. Note this comes with some pitfalls.
+// Learn more about service workers: http://bit.ly/CRA-PWA
+serviceWorker.register();

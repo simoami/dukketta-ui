@@ -20,9 +20,12 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   process.env.NODE_ENV = production ? 'production' : 'development';
 
   const envConfig = require(production ? paths.prodConfig : paths.devConfig);
+  process.env.PUBLIC_URL = envConfig.publicUrl;
+
   const envPluginConfig = {
     __CONFIG__: packinize(envConfig),
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
+    'process.env.PUBLIC_URL': JSON.stringify(process.env.PUBLIC_URL),
     __DEVELOPMENT__: !production
   };
 
