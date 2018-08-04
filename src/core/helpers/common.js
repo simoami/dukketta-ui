@@ -65,7 +65,7 @@ function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   return (language || browserLanguage || userLanguage || defaultLocale).split(
     '-'
   )[0];
-};
+}
 
 export {
   isLocal,
