@@ -1,6 +1,7 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
+import { compose }            from 'recompose';
 import { withStyles }         from '@material-ui/core/styles';
 import { copy }               from 'core/helpers/common';
 
@@ -16,6 +17,7 @@ import CircularProgress       from '@material-ui/core/CircularProgress';
 import Stepper                from '@material-ui/core/Stepper';
 import Step                   from '@material-ui/core/Step';
 import StepLabel              from '@material-ui/core/StepLabel';
+import withMobileDialog       from '@material-ui/core/withMobileDialog';
 import FlowTemplate           from './components/FlowTemplate';
 import FlowSettings           from './components/FlowSettings';
 import FlowSummary            from './components/FlowSummary';
@@ -374,4 +376,7 @@ FlowModal.propTypes = {
   onConfirm: PropTypes.func.isRequired
 };
 
-export default withStyles(styles)(FlowModal);
+export default compose(
+  withStyles(styles),
+  withMobileDialog()
+)(FlowModal);

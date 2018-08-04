@@ -67,7 +67,7 @@ const formats = {
 function renderApp(app) {
   return ReactDOM.render(
     <Provider {...stores}>
-      <IntlProvider locale={navigator.language} formats={formats} messages={messages[navigator.language]}>
+      <IntlProvider locale={common.resolveBrowserLocale()} formats={formats} messages={messages[navigator.language]}>
         <MuiThemeProvider theme={theme}>
           {app}
         </MuiThemeProvider>
