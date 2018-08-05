@@ -27,7 +27,7 @@ export default class UserStore {
             this.registering = false;
             this.registered = true;
             this.user = user;
-            this.notificationStore.info('You have successfully registered.');
+            this.notificationStore.info('You have successfully registered');
           });
         },
         error => {
@@ -50,7 +50,7 @@ export default class UserStore {
         () => {
           runInAction(() => {
             this.processing = false;
-            this.notificationStore.info('An email was sent to you with details to reset your password.');
+            this.notificationStore.info('A recovery email was sent');
           });
         },
         error => {
@@ -72,7 +72,7 @@ export default class UserStore {
         user => {
           runInAction(() => {
             this.user = user;
-            this.notificationStore.info('Your password was successfully updated.');
+            this.notificationStore.info('Your password was successfully updated');
           });
         },
         error => {
