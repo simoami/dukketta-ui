@@ -5,11 +5,12 @@ import { Link, Redirect } from 'react-router-dom';
 import { withStyles } from '@material-ui/core/styles';
 
 // Components
-import Paper from '@material-ui/core/Paper';
-import Button from '@material-ui/core/Button';
-import TextField from '@material-ui/core/TextField';
+import Paper            from '@material-ui/core/Paper';
+import Button           from '@material-ui/core/Button';
+import TextField        from '@material-ui/core/TextField';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import Logo from 'components/Logo';
+import Logo             from 'components/Logo';
+import NotificationBar  from 'components/NotificationBar'
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -25,18 +26,39 @@ const styles1 = theme => ({
   }
 });
 
-@inject('viewStore', 'userStore', 'notificationStore')
-@observer
+const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
+  userStore: stores.userStore,
+  notificationStore: stores.notificationStore,
+  processing: stores.userStore.processing,
+  error: stores.userStore.error
+});
+
+@inject(mapStateToProps) @observer
 class RecoverPassword extends Component {
 
   state = {
     email: '',
     emailError: '',
-    submitted: false
+    submitted: false,
+    processing: false,
+    processed: false
   };
 
-  componentDidMount() {
+  static getDerivedStateFromProps(nextProps, prevState) {
 
+    if (prevState.processing && !nextProps.processing && !nextProps.error) {
+      // transfer a `processing` transition sequence over to a `processed` state
+      return {
+        processed: true
+      };
+    }
+    return {
+      processing: nextProps.processing
+    };
+  }
+
+  componentDidMount() {
     this.props.viewStore.hideLoadingMask();
   }
 
@@ -65,27 +87,28 @@ class RecoverPassword extends Component {
 
   handleSubmit = (e) => {
     e.preventDefault();
-    this.setState({
-      submitted: true
-    });
     const {
       email
     } = this.state;
     if (this.isValid('email')) {
-      this.props.userStore.recoverPassword(email);
+      this.props.userStore.recoverPassword(email, __CONFIG__.publicUrl);
+      this.setState({
+        submitted: true
+      });
     }
   };
 
   render() {
 
-    const { classes, userStore } = this.props;
+    const { classes, userStore, error } = this.props;
     const { loading, loggedIn } = userStore;
-    const { email, emailError, submitted } = this.state;
+    const { email, emailError, submitted, processed } = this.state;
 
     if (loggedIn) {
       // registration successful. now take user to login
       return <Redirect to="/" />
     }
+
 
     return (
       <div className={styles}>
@@ -93,12 +116,25 @@ class RecoverPassword extends Component {
         <header>
           <Logo/>
         </header>
-        <form
-            ref={ form => (this.loginForm = form) }
-            onSubmit={ this.handleSubmit }
-          >
-          <div className="content">
+        { error &&
+        <NotificationBar type="error" message={'User not found'} effect="scale" />
+        }
 
+        { processed &&
+        <div className="content">
+          <h2>Email sent!</h2>
+          <br/>
+          <h3>An email was sent to you with details to reset your password.</h3>
+        </div>
+        }
+
+        {!processed &&
+
+          <div className="content">
+            <form
+              ref={ form => (this.loginForm = form) }
+              onSubmit={ this.handleSubmit }
+            >
             <h2>Type the email you used to sign up for a Dukketta account
               in order to recover your password.</h2>
 
@@ -114,24 +150,28 @@ class RecoverPassword extends Component {
               fullWidth
               error={submitted && !!emailError}
               onChange={this.handleChange('email')}
-            />
-            <Button type="submit"
+              />
+              <Button type="submit"
               variant="contained"
               color="primary"
               size="large"
               disabled={loading}
               className="action-button mt20"
               fullWidth
-            >
-              {!loading ? 'Recover Password' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-            </Button>
+              >
+              {!loading ? 'Recover Password' :
+                <CircularProgress color="inherit" size={24} className={classes.buttonProgress}/>}
+              </Button>
+            </form>
           </div>
-        </form>
+        }
         <footer>
+          {!processed &&
           <div>
             <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
             <span><Link to="/login">Log in instead</Link></span>
           </div>
+          }
         </footer>
       </Paper>
       </div>

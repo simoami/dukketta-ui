@@ -6,6 +6,7 @@ export default class UserStore {
   @observable error = null;
   @observable registering = false;
   @observable registered = false;
+  @observable processing = false;
 
   constructor(service, notificationStore) {
     this.service = service;
@@ -16,6 +17,7 @@ export default class UserStore {
   register(user) {
 
     this.registering = true;
+    this.registered = false;
     this.error = null;
 
     this.service.register(user)
@@ -38,22 +40,23 @@ export default class UserStore {
   }
 
   @action
-  recoverPassword(user) {
+  recoverPassword(email, targetUrl) {
 
     this.error = null;
+    this.processing = true;
 
-    this.service.recoverPassword(user)
+    this.service.recoverPassword(email, targetUrl)
       .then(
-        user => {
+        () => {
           runInAction(() => {
-            this.user = user;
-            this.notificationStore.info('A valid email was sent to you with details to reset your password.');
+            this.processing = false;
+            this.notificationStore.info('An email was sent to you with details to reset your password.');
           });
         },
         error => {
           runInAction(() => {
+            this.processing = false;
             this.error = error;
-            this.notificationStore.error(error);
           });
         }
       );

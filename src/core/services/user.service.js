@@ -98,14 +98,14 @@ function update(user) {
   return fetch(`${serverUrl}/users/${user.id}`, requestOptions).then(handleResponse);
 }
 
-function recoverPassword(email) {
+function recoverPassword(email, targetUrl) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email })
+    body: JSON.stringify({ email, targetUrl })
   };
 
-  return fetch(`${serverUrl}/users/recoverPassword`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/reset`, requestOptions).then(handleResponse);
 }
 
 function resetPassword(password) {
@@ -115,7 +115,7 @@ function resetPassword(password) {
     body: JSON.stringify({ password })
   };
 
-  return fetch(`${serverUrl}/users/resetPassword`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/reset-password`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {
