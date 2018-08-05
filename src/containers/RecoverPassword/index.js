@@ -91,7 +91,7 @@ class RecoverPassword extends Component {
       email
     } = this.state;
     if (this.isValid('email')) {
-      this.props.userStore.recoverPassword(email, __CONFIG__.publicUrl);
+      this.props.userStore.recoverPassword(email);
       this.setState({
         submitted: true
       });

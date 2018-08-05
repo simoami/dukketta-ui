@@ -98,11 +98,11 @@ function update(user) {
   return fetch(`${serverUrl}/users/${user.id}`, requestOptions).then(handleResponse);
 }
 
-function recoverPassword(email, targetUrl) {
+function recoverPassword(email) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, targetUrl })
+    body: JSON.stringify({ email })
   };
 
   return fetch(`${serverUrl}/users/reset`, requestOptions).then(handleResponse);

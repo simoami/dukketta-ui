@@ -40,12 +40,12 @@ export default class UserStore {
   }
 
   @action
-  recoverPassword(email, targetUrl) {
+  recoverPassword(email) {
 
     this.error = null;
     this.processing = true;
 
-    this.service.recoverPassword(email, targetUrl)
+    this.service.recoverPassword(email)
       .then(
         () => {
           runInAction(() => {
