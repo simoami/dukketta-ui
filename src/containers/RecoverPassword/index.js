@@ -33,7 +33,6 @@ const mapStateToProps = stores => ({
   processing: stores.userStore.processing,
   error: stores.userStore.error
 });
-
 @inject(mapStateToProps) @observer
 class RecoverPassword extends Component {
 
@@ -135,8 +134,8 @@ class RecoverPassword extends Component {
               ref={ form => (this.loginForm = form) }
               onSubmit={ this.handleSubmit }
             >
-            <h2>Type the email you used to sign up for a Dukketta account
-              in order to recover your password.</h2>
+            <h3>Type the email you used to sign up for a Dukketta account
+              in order to recover your password.</h3>
 
             <TextField
               id="email"

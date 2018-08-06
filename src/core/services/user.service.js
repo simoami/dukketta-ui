@@ -108,14 +108,14 @@ function recoverPassword(email) {
   return fetch(`${serverUrl}/users/reset`, requestOptions).then(handleResponse);
 }
 
-function resetPassword(password) {
+function resetPassword(password, token) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password })
+    body: JSON.stringify({ newPassword: password })
   };
 
-  return fetch(`${serverUrl}/users/reset-password`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/reset-password?access_token=${token}`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {

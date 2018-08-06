@@ -63,20 +63,22 @@ export default class UserStore {
   }
 
   @action
-  resetPassword(password) {
+  resetPassword(password, token) {
 
     this.error = null;
+    this.processing = true;
 
-    this.service.resetPassword(password)
+    this.service.resetPassword(password, token)
       .then(
-        user => {
+        () => {
           runInAction(() => {
-            this.user = user;
+            this.processing = false;
             this.notificationStore.info('Your password was successfully updated');
           });
         },
         error => {
           runInAction(() => {
+            this.processing = false;
             this.error = error;
             this.notificationStore.error(error);
           });
