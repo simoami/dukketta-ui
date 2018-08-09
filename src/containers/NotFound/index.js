@@ -1,23 +1,69 @@
-import React, { Component } from 'react';
-
-/* component styles */
-import { styles } from './styles.scss';
+import React, {Component} from 'react';
+import {inject, observer} from 'mobx-react';
+import { withStyles }     from '@material-ui/core/styles';
 
 import Header     from 'containers/Header';
+import Content    from 'components/Content';
+import EmptyIcon  from './components/EmptyIcon';
 
-export default class NotFound extends Component {
-  constructor(props) {
-    super(props);
+const styles = theme => ({
+  root: {
+    flexGrow: 1,
+    height: '100%',
+    zIndex: 1,
+    overflow: 'hidden',
+    position: 'relative',
+    display: 'flex'
+  },
+  appBar: {
+    zIndex: theme.zIndex.drawer + 1
+  },
+  toolbar: {
+    background: 'white',
+    boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
+    minHeight: theme.mixins.toolbar.minHeight,
+    paddingRight: theme.spacing.unit * 2
+  },
+  content: {
+    position: 'relative',
+    top: '30%',
+    textAlign: 'center'
+  },
+  title: {
+    marginBottom: theme.spacing.unit * 3
+  },
+  icon: {
+    width: 128,
+    height: 128,
+    marginBottom: theme.spacing.unit * 3
+  }
+});
+
+@inject('viewStore') @observer
+class NotFound extends Component {
+
+  componentDidMount() {
+
+    this.props.viewStore.hideLoadingMask();
   }
 
   render() {
-    const { location } = this.props;
+    let {classes, location} = this.props;
     return (
-      <div className={['container', styles].join(' ')}>
-        <Header/>
-        <h1>404 - Page Not Found</h1>
-        <h3>No match for <code>{location.pathname}</code></h3>
+      <div className={classes.root}>
+
+        <Header position="absolute" className={classes.appBar} noDrawer />
+
+        <Content>
+          <div className={classes.content}>
+            <EmptyIcon className={classes.icon} />
+            <h1 className={classes.title}>404 - Page Not Found</h1>
+            <h3>No match for <code>{location.pathname}</code></h3>
+          </div>
+        </Content>
       </div>
     );
   }
 }
+
+export default withStyles(styles)(NotFound);

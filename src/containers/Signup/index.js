@@ -35,7 +35,6 @@ const mapStateToProps = stores => ({
   error: stores.entityStore.error
 });
 @inject(mapStateToProps)
-@inject('viewStore', 'userStore', 'notificationStore')
 @observer
 class SignupPage extends Component {
 
