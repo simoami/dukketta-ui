@@ -1,9 +1,9 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
+import { FormattedMessage }   from 'react-intl';
 import { withStyles }         from '@material-ui/core/styles';
 import { copy }               from 'core/helpers/common';
-import { FormattedMessage }   from 'react-intl';
 
 // Components
 import Dialog                 from '@material-ui/core/Dialog'
@@ -15,15 +15,25 @@ import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import MenuItem               from '@material-ui/core/MenuItem';
 import CircularProgress       from '@material-ui/core/CircularProgress';
+import Checkbox               from '@material-ui/core/Checkbox';
+import FormControlLabel       from '@material-ui/core/FormControlLabel';
+import Typography             from '@material-ui/core/Typography';
 import NotificationBar        from 'components/NotificationBar'
 
-const styles = () => ({
+const styles = theme => ({
   buttonProgress: {
     position: 'absolute',
     top: '50%',
     left: '50%',
     marginTop: -12,
     marginLeft: -12
+  },
+  radioRow: {
+    marginTop: theme.spacing.unit,
+    marginBottom: theme.spacing.unit / 2
+  },
+  sectionTitle: {
+    marginTop: theme.spacing.unit * 2
   }
 });
 
@@ -40,7 +50,7 @@ const mapStateToProps = stores => ({
 class EntityModal extends React.Component {
 
   state = {
-    entity: {},
+    entity: { createDefaultAssembly: true },
     creating: false,
     updating: false,
     open: false
@@ -58,7 +68,7 @@ class EntityModal extends React.Component {
     const open = !!(prevState && prevState.open);
     if (nextProps.open && !open) {
       // just opening dialog, so copy attributes from passed external prop
-      const entity = Object.assign({type: 'product'},
+      const entity = Object.assign({type: 'product', createDefaultAssembly: true},
         copy(nextProps.entity, ['id', 'name', 'description', 'projectId', 'userId'])
       );
       return {
@@ -87,9 +97,13 @@ class EntityModal extends React.Component {
   }
 
 
-  onChange = name => ({ target: { value } }) => {
+  onChange = name => ({ target: { value } }, checked) => {
     const newState = Object.assign({}, this.state);
-    newState.entity[name] = value;
+    if (name === 'createDefaultAssembly') {
+      newState.entity[name] = checked;
+    } else {
+      newState.entity[name] = value;
+    }
     this.setState(newState);
   };
 
@@ -119,7 +133,7 @@ class EntityModal extends React.Component {
       viewStore,
       ...props
     } = this.props;
-    const { entity: { id, name, description, projectId } } = this.state;
+    const { entity: { id, name, description, projectId, createDefaultAssembly} } = this.state;
     const projects = projectStore.items;
 
     return (
@@ -181,6 +195,21 @@ class EntityModal extends React.Component {
               </TextField>
             </Grid>
           </Grid>
+          {!id &&
+          <Typography variant="display1" className={classes.sectionTitle}>
+            <FormattedMessage id="common.labels.options" />
+          </Typography>
+          }
+          {!id &&
+            <Grid container spacing={24}>
+              <Grid item xs={12} md={6}>
+                <FormControlLabel className={classes.radioRow} value="true" control={<Checkbox
+                  checked={createDefaultAssembly}
+                  onChange={this.onChange('createDefaultAssembly')}
+                />} label={<FormattedMessage id="projects.addEntity.defaultAssembly" />} />
+              </Grid>
+            </Grid>
+          }
         </DialogContent>
         <DialogActions>
           <Button color="primary" onClick={this.onClose}>

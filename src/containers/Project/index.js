@@ -120,6 +120,7 @@ class Project extends React.Component {
   onConfirmCreateEditEntity = (entity) => {
 
     if (entity.id) {
+      // todo Delete createDefaultAssembly from object on Edit
       this.props.entityStore.update(entity);
     } else {
       this.props.entityStore.create(entity);

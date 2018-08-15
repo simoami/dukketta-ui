@@ -1,10 +1,14 @@
 {
   "projects.title": "Dukketta",
 
+  "navigation.projects": "Projects",
+  "navigation.reports": "Reports",
+
   "common.actions.cancel": "Cancel",
   "common.actions.back": "Back",
   "common.actions.next": "Next",
   "common.actions.create": "Create",
+  "common.actions.resend": "Resend",
   "common.actions.reset": "Reset",
   "common.actions.save": "Save",
   "common.actions.saveContinue": "Save & Continue",
@@ -12,9 +16,12 @@
   "common.labels.description": "Description",
   "common.labels.flow": "Flow",
   "common.labels.assembly": "Assembly",
+  "common.labels.options": "Options",
   "common.instructions.selectOption": "Select an option",
   "common.instructions.provideName": "Provide a name",
   "common.instructions.provideDescription": "Provide a description",
+
+  "projects.addEntity.defaultAssembly": "Initialize with default assembly",
 
   "flows.common.type.label": "Type",
   "flows.common.type.inflow": "Income",
@@ -77,5 +84,30 @@
   "flows.forecasting.priceTrend.title": "Price Trend",
   "flows.forecasting.quantityTrend.title": "Quantity Trend",
 
-  "flows.output.title": "Output"
+  "flows.output.title": "Output",
+
+  "account.navigation.title": "Account",
+  "account.navigation.profile": "Profile",
+  "account.navigation.settings": "Settings",
+  "account.navigation.password": "Password",
+  "account.navigation.logout": "Logout",
+
+  "account.profile.section.aboutMe": "About Me",
+  "account.profile.section.myPreferences": "My Preferences",
+  "account.profile.section.verifyAccount": "Account Verification",
+  "account.profile.section.verifyAccount.description": "To guard against spam, we limit communication and features for all unverified accounts. Complete these steps to verify your account",
+  "account.profile.firstName": "First Name",
+  "account.profile.lastName": "Last Name",
+  "account.profile.title": "Title",
+  "account.profile.company": "Company",
+  "account.profile.phone": "Phone",
+  "account.profile.email": "Email Address",
+  "account.profile.language": "Language",
+  "account.profile.language.auto": "Auto-Detect",
+  "account.profile.language.en": "English",
+  "account.profile.language.fr": "Français",
+  "account.profile.verifyAccount.label": "Confirm Your Email Address",
+  "account.profile.verifyAccount.instructions": "Click the link in the email we sent you to verify your email address.",
+  "account.profile.verifyAccount.verified": "Your email address is verified."
+
 }
