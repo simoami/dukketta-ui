@@ -1,8 +1,21 @@
 import { observable, action, runInAction } from 'mobx';
+import { createViewModel }  from 'mobx-utils';
+
+const initialProfile = {
+  id: null,
+  firstName: null,
+  lastName: null,
+  title: null,
+  company: null,
+  email: null,
+  phone: null,
+  language: null
+};
 
 export default class UserStore {
 
-  @observable user = null;
+  @observable profile = Object.assign({}, initialProfile);
+  @observable _profileVM;
   @observable error = null;
   @observable registering = false;
   @observable registered = false;
@@ -13,20 +26,72 @@ export default class UserStore {
     this.notificationStore = notificationStore;
   }
 
+  get profileVM() {
+    if (!this._profileVM) {
+      this._profileVM = createViewModel(this.profile);
+    }
+    return this._profileVM;
+  }
+
+
   @action
-  register(user) {
+  getProfile() {
+    this.processing = true;
+    this.error = null;
+
+    this.service.getById('me')
+      .then(
+        profile => {
+          runInAction(() => {
+            this.processing = false;
+            this.setProfile(profile);
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.processing = false;
+            this.error = error;
+          });
+        }
+      );
+  }
+
+  @action
+  updateProfile(data) {
+    this.processing = true;
+    this.error = null;
+
+    this.service.updateById('me', data)
+      .then(
+        profile => {
+          runInAction(() => {
+            this.processing = false;
+            this.setProfile(profile);
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.processing = false;
+            this.error = error;
+          });
+        }
+      );
+  }
+
+  @action
+  register(data) {
 
     this.registering = true;
     this.registered = false;
     this.error = null;
 
-    this.service.register(user)
+    this.service.register(data)
       .then(
-        user => {
+        profile => {
           runInAction(() => {
             this.registering = false;
             this.registered = true;
-            this.user = user;
+            this.setProfile(profile);
             this.notificationStore.info('You have successfully registered');
           });
         },
@@ -84,6 +149,38 @@ export default class UserStore {
           });
         }
       );
+  }
+
+  @action
+  verifyEmail() {
+
+    this.error = null;
+    this.processing = true;
+
+    this.service.verifyEmail()
+      .then(
+        () => {
+          runInAction(() => {
+            this.processing = false;
+            this.notificationStore.info('A verification email was sent');
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.processing = false;
+            this.error = error;
+          });
+        }
+      );
+  }
+
+
+
+  // private
+  @action.bound
+  setProfile(profile) {
+    this.profile = Object.assign(Object.assign({}, initialProfile), profile);
+    this._profileVM = createViewModel(this.profile);
   }
 
 }

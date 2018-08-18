@@ -5,9 +5,10 @@ export const userService = {
   logout,
   register,
   getById,
-  update,
+  updateById,
   recoverPassword,
-  resetPassword
+  resetPassword,
+  verifyEmail
 };
 
 const apiServer = __CONFIG__.apiServer;
@@ -57,7 +58,7 @@ function logout() {
   return fetch(`${serverUrl}/users/logout`, requestOptions)
     .then(() => {
       return true;
-    })
+    });
 }
 
 function getById(id) {
@@ -88,14 +89,14 @@ function register(user) {
     });
 }
 
-function update(user) {
+function updateById(id, user) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify(user)
   };
 
-  return fetch(`${serverUrl}/users/${user.id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/${id}`, requestOptions).then(handleResponse);
 }
 
 function recoverPassword(email) {
@@ -116,6 +117,14 @@ function resetPassword(password, token) {
   };
 
   return fetch(`${serverUrl}/users/reset-password?access_token=${token}`, requestOptions).then(handleResponse);
+}
+
+function verifyEmail() {
+  const requestOptions = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' }
+  };
+  return fetch(`${serverUrl}/users/confirm`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {
