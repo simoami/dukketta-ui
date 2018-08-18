@@ -21,12 +21,12 @@ export default class EntityStore {
     return this.item && this.item.name;
   }
 
-  @action
+  @action.bound
   setActive(item) {
     this.item = item;
   }
 
-  @action
+  @action.bound
   getAllByProjectId(id) {
 
     this.loading = true;
@@ -55,7 +55,7 @@ export default class EntityStore {
       );
   }
 
-  @action
+  @action.bound
   getById(id) {
 
     this.loading = true;
@@ -84,7 +84,7 @@ export default class EntityStore {
       );
   }
 
-  @action
+  @action.bound
   create(item) {
 
     this.creating = true;
@@ -114,7 +114,7 @@ export default class EntityStore {
       );
   }
 
-  @action
+  @action.bound
   update(item) {
 
     this.updating = true;
@@ -145,7 +145,7 @@ export default class EntityStore {
       );
   }
 
-  @action
+  @action.bound
   destroy(item) {
 
     this.deleting = true;
@@ -177,7 +177,7 @@ export default class EntityStore {
       );
   }
 
-  @action
+  @action.bound
   clear() {
     this.item = null;
     this.loading = false;

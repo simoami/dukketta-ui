@@ -21,12 +21,12 @@ export default class ProjectStore {
     return this.item && this.item.name;
   }
 
-  @action
+  @action.bound
   setActive(item) {
     this.item = item;
   }
 
-  @action
+  @action.bound
   getAll() {
 
     this.loading = true;
@@ -54,7 +54,7 @@ export default class ProjectStore {
       );
   }
 
-  @action
+  @action.bound
   getById(id) {
 
     this.loading = true;
@@ -85,7 +85,7 @@ export default class ProjectStore {
       );
   }
 
-  @action
+  @action.bound
   create(item) {
 
     this.creating = true;
@@ -115,7 +115,7 @@ export default class ProjectStore {
       );
   }
 
-  @action
+  @action.bound
   update(item) {
 
     this.updating = true;
@@ -146,7 +146,7 @@ export default class ProjectStore {
       );
   }
 
-  @action
+  @action.bound
   destroy(item) {
 
     this.deleting = true;
@@ -176,7 +176,7 @@ export default class ProjectStore {
       );
   }
 
-  @action
+  @action.bound
   deleteProjectEntity(item) {
 
     this.deleting = true;
@@ -205,7 +205,7 @@ export default class ProjectStore {
       );
   }
 
-  @action
+  @action.bound
   addEntityToProjects(item) {
 
     const projectId = item.projectId;
@@ -215,7 +215,7 @@ export default class ProjectStore {
     }
   }
 
-  @action
+  @action.bound
   updateEntityInProjects(item) {
 
     const projectId = item.projectId;

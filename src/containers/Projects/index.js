@@ -66,7 +66,20 @@ const styles1 = theme => ({
   }
 });
 
-@inject('viewStore', 'projectStore', 'entityStore') @observer
+
+const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
+  projectStore: stores.projectStore,
+  createProject: stores.entityStore.create,
+  updateProject: stores.entityStore.update,
+  getAllProjects: stores.projectStore.getAll,
+  projects: stores.projectStore.items,
+  loading: stores.projectStore.loading,
+  createEntity: stores.entityStore.create,
+  updateEntity: stores.entityStore.update
+});
+
+@inject(mapStateToProps) @observer
 class Projects extends React.Component {
 
   componentDidMount() {
@@ -94,24 +107,24 @@ class Projects extends React.Component {
 
   loadData = () => {
 
-    this.props.projectStore.getAll();
+    this.props.getAllProjects();
   };
 
   onConfirmCreateEditProject = (project) => {
 
     if (project.id) {
-      this.props.projectStore.update(project);
+      this.props.updateProject(project);
     } else {
-      this.props.projectStore.create(project);
+      this.props.createProject(project);
     }
   };
 
   onConfirmCreateEditEntity = (entity) => {
 
     if (entity.id) {
-      this.props.entityStore.update(entity);
+      this.props.updateEntity(entity);
     } else {
-      this.props.entityStore.create(entity);
+      this.props.createEntity(entity);
     }
   };
 
@@ -119,7 +132,9 @@ class Projects extends React.Component {
 
     const {
       classes,
-      projectStore
+      projectStore,
+      loading,
+      projects
     } = this.props;
 
     const primaryAction = (
@@ -153,7 +168,6 @@ class Projects extends React.Component {
 
 
     // const { showCreateProject } = this.state;
-    const projects = projectStore.items.toJS();
 
     return (
       <div className={classes.root}>
@@ -172,7 +186,7 @@ class Projects extends React.Component {
             <ProjectList
               projects={projects}
             />
-            {!projects.length &&
+            {!projects.length && !loading &&
             <EmptyState {...emptyStateProps} />
             }
           </div>
@@ -249,7 +263,13 @@ class Projects extends React.Component {
 }
 
 Projects.propTypes = {
-  classes: PropTypes.object.isRequired
+  classes: PropTypes.object.isRequired,
+  loading: PropTypes.bool,
+  getAllProjects: PropTypes.func,
+  createProject: PropTypes.func,
+  updateProject: PropTypes.func,
+  createEntity: PropTypes.func,
+  updateEntity: PropTypes.func
 };
 
 export default withStyles(styles1)(Projects);
