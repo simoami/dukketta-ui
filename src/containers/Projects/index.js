@@ -11,19 +11,21 @@ import CircularProgress       from '@material-ui/core/CircularProgress';
 import Divider                from '@material-ui/core/Divider';
 import Menu                   from '@material-ui/core/Menu';
 import MenuItem               from '@material-ui/core/MenuItem';
-import ProjectModal           from 'containers/ProjectModal';
-import EntityModal            from 'containers/EntityModal';
 import ReportIcon             from '@material-ui/icons/Equalizer';
 import EditIcon               from '@material-ui/icons/Edit';
 import DeleteIcon             from '@material-ui/icons/Delete';
+import AddIcon                from '@material-ui/icons/AddCircle';
+import BusinessIcon           from '@material-ui/icons/Business';
+import NavigateNextIcon       from '@material-ui/icons/NavigateNext';
+import ProjectModal           from 'containers/ProjectModal';
+import EntityModal            from 'containers/EntityModal';
 import Header                 from 'containers/Header';
 import Content                from 'components/Content';
-import ProjectList            from './components/ProjectList';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
-import AddIcon                from '@material-ui/icons/AddCircle';
+import ProjectList            from './components/ProjectList';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
-import BusinessIcon               from '@material-ui/icons/Business';
-import NavigateNextIcon           from '@material-ui/icons/NavigateNext';
+import EmptyState             from 'components/EmptyState';
+import CalculatorIcon         from 'components/SvgIcons/Calculator';
 
 const styles1 = theme => ({
   root: {
@@ -120,7 +122,38 @@ class Projects extends React.Component {
       projectStore
     } = this.props;
 
+    const primaryAction = (
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={this.onShowCreateProject}
+      >
+        Create A Project
+      </Button>
+    );
+    const secondaryAction = (
+      <Button
+        variant="outlined"
+        color="primary"
+        onClick={this.onShowCreateProject}
+      >
+        Sample Project
+      </Button>
+    );
+
+    const emptyStateProps = {
+      header: 'Create your first project',
+      description: 'To start building your financial model, you\'ll need to create a new project. All your projects will be listed here.',
+      image: <CalculatorIcon />,
+      imageWidth: 80,
+      imageHeight: 80,
+      primaryAction,
+      secondaryAction
+    };
+
+
     // const { showCreateProject } = this.state;
+    const projects = projectStore.items.toJS();
 
     return (
       <div className={classes.root}>
@@ -137,8 +170,11 @@ class Projects extends React.Component {
         )}>
           <div className={classes.content}>
             <ProjectList
-              projects={projectStore.items.toJS()}
+              projects={projects}
             />
+            {!projects.length &&
+            <EmptyState {...emptyStateProps} />
+            }
           </div>
         </Content>
 

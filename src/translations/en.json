@@ -108,6 +108,6 @@
   "account.profile.language.fr": "Français",
   "account.profile.verifyAccount.label": "Confirm Your Email Address",
   "account.profile.verifyAccount.instructions": "Click the link in the email we sent you to verify your email address.",
-  "account.profile.verifyAccount.verified": "Your email address is verified."
+  "account.profile.verifyAccount.verified": "Your account is successfully verified."
 
 }

@@ -57,11 +57,21 @@ let theme = createMuiTheme({
   typography: {
     fontSize: 13,
     display4: {},
-    display3: {},
-    display2: {},
+    display3: {
+      fontWeight: fontWeightRegular,
+      fontSize: '1.6rem',
+      color: 'inherit',
+      lineHeight: 2
+    },
+    display2: {
+      fontWeight: fontWeightRegular,
+      fontSize: '1.4rem',
+      color: 'inherit',
+      lineHeight: 2
+    },
     display1: {
       fontWeight: fontWeightRegular,
-      fontSize: '1rem',
+      fontSize: '1.2rem',
       color: 'inherit',
       lineHeight: 2
     },

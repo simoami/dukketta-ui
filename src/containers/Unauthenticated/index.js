@@ -14,7 +14,7 @@ class Unauthenticated extends React.Component {
       <Route {...rest} render={(props) => {
         return !loggedIn ?
           (React.createElement(component, {...props, loggedIn: false})) :
-          (<Redirect to={targetUrl} />);
+          (<Redirect to={targetUrl || '/'} />);
       }}/>
     );
   }

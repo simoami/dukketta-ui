@@ -4,7 +4,7 @@ import { withStyles }     from '@material-ui/core/styles';
 
 import Header     from 'containers/Header';
 import Content    from 'components/Content';
-import EmptyIcon  from './components/EmptyIcon';
+import EmptyIcon  from 'components/SvgIcons/Empty';
 
 const styles = theme => ({
   root: {
