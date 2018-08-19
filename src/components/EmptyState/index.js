@@ -1,8 +1,9 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
-import Typography             from '@material-ui/core/Typography';
-import { withStyles }         from '@material-ui/core/styles';
 import classNames             from 'classnames';
+import { withStyles }         from '@material-ui/core/styles';
+import Typography             from '@material-ui/core/Typography';
+import CircularProgress       from '@material-ui/core/CircularProgress';
 
 const styles = (theme) => {
 
@@ -19,7 +20,7 @@ const styles = (theme) => {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      paddingLeft: 5 * theme.spacing.unit,
+      // paddingLeft: 5 * theme.spacing.unit,
       marginBottom: theme.spacing.unit,
       '& > *:not(:last-child)': {
         marginRight: theme.spacing.unit
@@ -50,7 +51,7 @@ const styles = (theme) => {
       display: 'block'
     },
     spinnerContainer: {
-      marginLeft: unit * 2,
+      // marginLeft: unit * 2,
       width: unit * 3
     }
   };
@@ -116,7 +117,7 @@ class EmptyState extends React.Component {
         <div className={classes.actionsContainer}>
           {primaryAction}
           {secondaryAction}
-          <div className={classes.spinnerContainer}>{isLoading && <Spinner />}</div>
+          <div className={classes.spinnerContainer}>{isLoading && <CircularProgress color="inherit" size={24} />}</div>
         </div>
       ) : null;
 
