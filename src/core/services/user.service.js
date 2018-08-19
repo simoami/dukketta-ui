@@ -6,6 +6,7 @@ export const userService = {
   register,
   getById,
   updateById,
+  changePassword,
   recoverPassword,
   resetPassword,
   verifyEmail
@@ -37,12 +38,13 @@ function login(email, password) {
       // store user details and jwt token in local storage to keep user logged in between page refreshes
       token.expires = new Date(new Date().getTime() + (token.ttl * 1000)).toISOString();
       localStorage.setItem('token', JSON.stringify(token));
-      return getById(token.userId);
-    })
-    .then((user) => {
-      localStorage.setItem('user', JSON.stringify(user));
-      return user;
+      return token.userId;
     });
+    // .then(userId => getById(userId))
+    // .then((user) => {
+    //   localStorage.setItem('user', JSON.stringify(user));
+    //   return user;
+    // });
 }
 
 function logout() {
@@ -99,6 +101,16 @@ function updateById(id, user) {
   return fetch(`${serverUrl}/users/${id}`, requestOptions).then(handleResponse);
 }
 
+function changePassword(oldPassword, newPassword) {
+  const requestOptions = {
+    method: 'POST',
+    headers: { ...authHeader(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ oldPassword, newPassword })
+  };
+
+  return fetch(`${serverUrl}/users/change-password`, requestOptions).then(handleResponse);
+}
+
 function recoverPassword(email) {
   const requestOptions = {
     method: 'POST',
@@ -122,9 +134,9 @@ function resetPassword(password, token) {
 function verifyEmail() {
   const requestOptions = {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' }
+    headers: { ...authHeader(), 'Content-Type': 'application/json' }
   };
-  return fetch(`${serverUrl}/users/confirm`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/verify`, requestOptions).then(handleResponse);
 }
 
 function handleResponse(response) {

@@ -19,6 +19,7 @@ export default class UserStore {
   @observable error = null;
   @observable registering = false;
   @observable registered = false;
+  @observable loading = false;
   @observable processing = false;
 
   constructor(service, notificationStore) {
@@ -36,20 +37,20 @@ export default class UserStore {
 
   @action
   getProfile() {
-    this.processing = true;
+    this.loading = true;
     this.error = null;
 
     this.service.getById('me')
       .then(
         profile => {
           runInAction(() => {
-            this.processing = false;
+            this.loading = false;
             this.setProfile(profile);
           });
         },
         error => {
           runInAction(() => {
-            this.processing = false;
+            this.loading = false;
             this.error = error;
           });
         }
@@ -99,6 +100,30 @@ export default class UserStore {
           runInAction(() => {
             this.registering = false;
             this.error = error;
+          });
+        }
+      );
+  }
+
+  @action
+  changePassword(currentPassword, newPassword) {
+
+    this.error = null;
+    this.processing = true;
+
+    this.service.changePassword(currentPassword, newPassword)
+      .then(
+        () => {
+          runInAction(() => {
+            this.processing = false;
+            this.notificationStore.info('Your password was successfully updated');
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.processing = false;
+            this.error = error;
+            this.notificationStore.error(error);
           });
         }
       );
@@ -162,7 +187,7 @@ export default class UserStore {
         () => {
           runInAction(() => {
             this.processing = false;
-            this.notificationStore.info('A verification email was sent');
+            this.notificationStore.info('A link to verify your identity was sent to your email address');
           });
         },
         error => {
@@ -174,6 +199,11 @@ export default class UserStore {
       );
   }
 
+  // invoked by the logout function
+  @action.bound
+  clearProfile() {
+    this.profile = null;
+  }
 
 
   // private

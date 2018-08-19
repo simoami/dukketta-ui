@@ -72,7 +72,7 @@ DrawerSectionPresentation.propTypes = {
    * If `true`, disables gutter padding.
    */
   disableGutters: PropTypes.bool,
-  title: PropTypes.string
+  title: PropTypes.node
 };
 
 DrawerSectionPresentation.defaultProps = {

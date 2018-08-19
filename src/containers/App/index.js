@@ -3,6 +3,7 @@ import PropTypes              from 'prop-types';
 import { HashRouter as Router, Switch, Route, Redirect } from 'react-router-dom'
 import Helmet                 from 'react-helmet';
 import Loadable               from 'react-loadable';
+import { inject, observer }   from 'mobx-react';
 import ComponentLoader        from 'components/ComponentLoader';
 
 // global styles for entire app
@@ -12,7 +13,6 @@ import './styles/app.scss';
 import Authenticated          from 'containers/Authenticated';
 import Unauthenticated        from 'containers/Unauthenticated';
 import Notifications          from 'components/Notifications';
-
 
 const Projects = Loadable({
   loader: () => import(/* webpackChunkName: "projects" */ 'containers/Projects'),
@@ -59,12 +59,36 @@ const NotFound = Loadable({
   loading: ComponentLoader
 });
 
-class App extends React.PureComponent {
+const Account = Loadable({
+  loader: () => import(/* webpackChunkName: "account" */ 'containers/Account'),
+  loading: ComponentLoader
+});
+
+const ProfileVerified = Loadable({
+  loader: () => import(/* webpackChunkName: "profile-verified" */ 'containers/ProfileVerified'),
+  loading: ComponentLoader
+});
+
+const mapStateToProps = stores => ({
+  userStore: stores.userStore,
+  profile: stores.userStore.profile
+});
+
+@inject(mapStateToProps) @observer
+class App extends React.Component {
 
   static propTypes = {
     loggingIn: PropTypes.bool,
     loggedIn: PropTypes.bool
   };
+
+  componentDidMount() {
+
+    const { profile, userStore } = this.props;
+    if (!profile.id) {
+      userStore.getProfile();
+    }
+  }
 
   render() {
 
@@ -83,10 +107,12 @@ class App extends React.PureComponent {
             <Authenticated exact path="/projects/:projectId" component={Project} />
             <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} />
             <Authenticated path="/reports" component={Reports} />
+            <Authenticated path="/account" component={Account} />
             <Unauthenticated path="/login" component={Login} />
             <Unauthenticated path="/signup" component={Signup} />
             <Route path="/recover-password" component={RecoverPassword}/>
             <Route path="/reset-password" component={ResetPassword}/>
+            <Route path="/verified" component={ProfileVerified}/>
             <Route component={NotFound}/>
           </Switch>
           <Helmet title={String(title)} />

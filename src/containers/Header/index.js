@@ -1,27 +1,27 @@
 import React                      from 'react';
 import PropTypes                  from 'prop-types';
+import { inject, observer }       from 'mobx-react';
+import { NavLink }                from 'react-router-dom';
+import { FormattedMessage }       from 'react-intl';
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core/styles';
 import { fade, darken }           from '@material-ui/core/styles/colorManipulator';
 import { withStyles }             from '@material-ui/core/styles';
-import { inject, observer }       from 'mobx-react';
 import blueGrey                   from '@material-ui/core/colors/blueGrey';
 import blue                       from '@material-ui/core/colors/blue';
-import pink                       from '@material-ui/core/colors/pink';
 
 // Components
 import Toolbar                    from '@material-ui/core/Toolbar';
 import AppBar                     from '@material-ui/core/AppBar';
-import Logo                       from 'components/Logo';
-import TopRightBar                from './components/TopRightBar';
-import PageNavigation             from './components/PageNavigation';
 import IconButton                 from '@material-ui/core/IconButton';
 import MenuIcon                   from '@material-ui/icons/Menu';
-import Drawer, { DrawerSection }  from 'components/Drawer';
 import Hidden                     from '@material-ui/core/Hidden';
 import List                       from '@material-ui/core/List';
 import ListItem                   from '@material-ui/core/ListItem';
 import ListItemText               from '@material-ui/core/ListItemText';
-import { NavLink }                from 'react-router-dom';
+import Logo                       from 'components/Logo';
+import Drawer, { DrawerSection }  from 'components/Drawer';
+import ProfileMenuIcon            from './components/ProfileMenuIcon';
+import PageNavigation             from './components/PageNavigation';
 
 const baseTextColor = blueGrey[200]; //emphasize(baseBGColor, 0.75);
 
@@ -30,13 +30,14 @@ const darkTheme = theme => createMuiTheme({
     type: 'dark',
     // background: { paper: baseBGColor, default: baseBGColor },
     primary: { main: blue[500] },
-    secondary: { main: pink[500] },
+    secondary: theme.palette.secondary,
     action: {
       disabled: fade(baseTextColor, 0.3),
       hover: darken(theme.standards.colors.gray[1000], 0.3)
     },
     text: {
-      primary: baseTextColor
+      primary: baseTextColor,
+      secondary: fade(baseTextColor, 0.6)
     }
   },
   overrides: {
@@ -59,7 +60,12 @@ const darkTheme = theme => createMuiTheme({
       }
     },
     MuiMenuItem: {
-      root: { paddingTop: 8, paddingBottom: 8, fontWeight: 300 }
+      root: {
+        paddingTop: 8,
+        paddingBottom: 8,
+        fontSize: 'inherit'
+        //fontWeight: 300
+      }
     },
     MuiButton: {
       root: { fontWeight: 400 }
@@ -133,17 +139,12 @@ class NavigationSection extends React.PureComponent {
             button
             dense
             className={classes.listItem}
-            classes={{
-              button: classes.assembly,
-              gutters: classes.assemblyGutters
-            }}
             component={NavLink}
             to="/projects"
             onClick={this.onClick}
           >
             <ListItemText
               disableTypography
-              className={`label-primary ${classes.secondary}`}
               primary="PROJECTS"
             />
           </ListItem>
@@ -151,17 +152,12 @@ class NavigationSection extends React.PureComponent {
             button
             dense
             className={classes.listItem}
-            classes={{
-              button: classes.assembly,
-              gutters: classes.assemblyGutters
-            }}
             component={NavLink}
             to="/reports"
             onClick={this.onClick}
           >
             <ListItemText
               disableTypography
-              className={classes.primary}
               primary="REPORTS"
             />
           </ListItem>
@@ -197,51 +193,24 @@ class MoreSection extends React.PureComponent {
             button
             dense
             className={classes.listItem}
-            classes={{
-              button: classes.assembly,
-              gutters: classes.assemblyGutters
-            }}
             component={NavLink}
+            exact
             to="/account"
             onClick={this.onClick}
           >
             <ListItemText
               disableTypography
-              className={`label-primary ${classes.secondary}`}
-              primary="My Account"
+              primary={<FormattedMessage id="account.navigation.title" />}
             />
           </ListItem>
           <ListItem
             button
             dense
             className={classes.listItem}
-            classes={{
-              button: classes.assembly,
-              gutters: classes.assemblyGutters
-            }}
-            component={NavLink}
-            to="/settings"
-            onClick={this.onClick}
-          >
-            <ListItemText
-              disableTypography
-              className={classes.primary}
-              primary="Settings"
-            />
-          </ListItem>
-          <ListItem
-            button
-            dense
-            className={classes.listItem}
-            classes={{
-              button: classes.assembly,
-              gutters: classes.assemblyGutters
-            }}
             onClick={this.onLogout}
           >
             <ListItemText
               disableTypography
-              className={classes.primary}
               primary="Logout"
             />
           </ListItem>
@@ -252,7 +221,6 @@ class MoreSection extends React.PureComponent {
 }
 
 const DrawerMoreSection = withStyles(styles)(MoreSection);
-
 
 @inject('viewStore') @observer
 class Header extends React.Component {
@@ -282,7 +250,7 @@ class Header extends React.Component {
               <Logo className={classes.logo}/>
             </div>
             <PageNavigation className={classes.navigation}/>
-            <TopRightBar className={classes.topRightBar}/>
+            <ProfileMenuIcon className={classes.topRightBar}/>
           </Toolbar>
         </MuiThemeProvider>
         {children}

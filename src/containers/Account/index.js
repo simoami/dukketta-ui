@@ -1,0 +1,122 @@
+import React                  from 'react';
+import { inject }             from 'mobx-react';
+import { withStyles }         from '@material-ui/core/styles';
+import { NavLink, Route }     from 'react-router-dom';
+import Loadable               from 'react-loadable';
+import { FormattedMessage }   from 'react-intl';
+
+// Components
+import List                   from '@material-ui/core/List';
+import ListItem               from '@material-ui/core/ListItem';
+import ListItemText           from '@material-ui/core/ListItemText';
+import ComponentLoader        from 'components/ComponentLoader';
+import Header                 from 'containers/Header';
+import { DrawerSection }      from 'components/Drawer';
+import Content                from 'components/Content';
+
+const styles = theme => ({
+  root: {
+    height: '100%',
+    zIndex: 1,
+    overflow: 'hidden',
+    position: 'relative',
+    display: 'flex'
+  },
+  content: theme.mixins.gutters({
+    paddingTop: 25,
+    paddingBottom: 25
+  }),
+  appBar: {
+    zIndex: theme.zIndex.drawer + 1
+  },
+  listItem: {
+    fontWeight: theme.typography.fontWeightRegular,
+    textTransform: 'uppercase',
+    '&.active': {
+      background: theme.palette.primary.main,
+      color: theme.palette.common.white
+    }
+  }
+
+});
+
+const Profile = Loadable({
+  loader: () => import(/* webpackChunkName: "account-profile" */ 'containers/Account/Components/Profile'),
+  loading: ComponentLoader
+});
+
+const Password = Loadable({
+  loader: () => import(/* webpackChunkName: "account-password" */ 'containers/Account/Components/Password'),
+  loading: ComponentLoader
+});
+
+@inject('viewStore')
+class Account extends React.Component {
+
+  componentDidMount() {
+
+    this.props.viewStore.hideLoadingMask();
+  }
+
+  render() {
+
+    const { classes, match }  = this.props;
+
+    <Header position="absolute" className={classes.appBar} />
+
+    return (
+      <div className={classes.root}>
+        <Header position="absolute" className={classes.appBar} drawerContent={
+          <DrawerSection title={<FormattedMessage id="account.navigation.title" />}>
+            <List disablePadding>
+              <ListItem
+                button
+                dense
+                className={classes.listItem}
+                component={NavLink}
+                exact
+                to="/account"
+                onClick={this.onClick}
+              >
+                <ListItemText disableTypography primary={<FormattedMessage id="account.navigation.profile"/>} />
+              </ListItem>
+
+              <ListItem
+                button
+                dense
+                className={classes.listItem}
+                component={NavLink}
+                to="/account/settings"
+                onClick={this.onClick}
+              >
+                <ListItemText disableTypography primary={<FormattedMessage id="account.navigation.settings"/>} />
+              </ListItem>
+
+              <ListItem
+                button
+                dense
+                className={classes.listItem}
+                component={NavLink}
+                to="/account/password"
+                onClick={this.onClick}
+              >
+                <ListItemText disableTypography primary={<FormattedMessage id="account.navigation.password"/>} />
+              </ListItem>
+
+            </List>
+          </DrawerSection>
+        }/>
+
+        <Content>
+          <div className={classes.content}>
+            <Route exact path={`${match.path}`} component={Profile}/>
+            <Route path={`${match.path}/password`} component={Password}/>
+          </div>
+        </Content>
+
+      </div>
+    );
+  }
+}
+
+export default withStyles(styles)(Account);

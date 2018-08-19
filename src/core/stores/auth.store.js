@@ -1,20 +1,21 @@
 import { observable, action, runInAction } from 'mobx';
 
-let user = JSON.parse(localStorage.getItem('user'));
+// let user = JSON.parse(localStorage.getItem('user'));
 let token = JSON.parse(localStorage.getItem('token'));
 
 const loggedIn = token && token.expires ? new Date(token.expires) > new Date() : false;
-const initialState = { loggedIn, user };
+const initialState = { loggedIn, token };
 
 export default class AuthStore {
 
   @observable loggingIn = false;
   @observable loggedIn = initialState.loggedIn;
   @observable targetUrl = '';
-  @observable me = initialState.user;
+  @observable me = initialState.token && initialState.token.userId;
 
-  constructor(service, notificationStore) {
+  constructor(service, userStore, notificationStore) {
     this.service = service;
+    this.userStore = userStore;
     this.notificationStore = notificationStore;
   }
 
@@ -24,25 +25,39 @@ export default class AuthStore {
     this.loggingIn = true;
     this.error = null;
 
-    return this.service.login(email, password)
+    this.userStore.clearProfile();
+
+    this.service.login(email, password)
       .then(
-        user => {
+        (userId) => {
           runInAction(() => {
-            this.me = user;
+            this.me = userId;
             this.loggedIn = true;
             this.loggingIn = false;
             this.targetUrl = localStorage.getItem('targetUrl');
             localStorage.removeItem('targetUrl');
-            this.notificationStore.info(`Welcome back ${user.firstName}`);
           });
-        },
-        error => {
+        })
+      .then(() => {
+        const profile = this.userStore.profile;
+        if (profile) {
+          this.notificationStore.info(`Welcome back ${profile.firstName}`);
+          return;
+        }
+        return this.service.getById('me')
+          .then((profile) => {
+            this.userStore.setProfile(profile);
+            this.notificationStore.info(`Welcome back ${profile.firstName}`);
+          });
+      })
+      .catch(
+        (error) => {
           runInAction(() => {
             this.loggingIn = false;
             this.error = error;
           });
-        }
-      );
+        });
+
   };
 
   @action
@@ -52,6 +67,7 @@ export default class AuthStore {
     this.loggedIn = false;
     this.me = null;
     this.targetUrl = '';
+    this.userStore.clearProfile();
     return this.service.logout();
   };
 

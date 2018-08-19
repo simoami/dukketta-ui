@@ -1,8 +1,9 @@
 /**
- * AppBar
+ * PageNavigation
  */
 
 import React                  from 'react';
+import { FormattedMessage } from 'react-intl';
 
 import Button                 from '@material-ui/core/Button';
 import { NavLink }            from 'react-router-dom';
@@ -44,10 +45,10 @@ function PageNavigation({ className, classes, ...rest }) {
   return (
     <div className={classnames(classes.root, className)} {...rest}>
       <Button component={NavLink} to="/projects" classes={{root: classes.button, label: classes.label}}>
-        Projects
+        <FormattedMessage id="navigation.projects" />
       </Button>
       <Button component={NavLink} to="/reports" classes={{root: classes.button, label: classes.label}}>
-        Reports
+        <FormattedMessage id="navigation.reports" />
       </Button>
     </div>
   );
