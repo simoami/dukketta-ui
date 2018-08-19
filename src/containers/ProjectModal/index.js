@@ -14,6 +14,7 @@ import Button                 from '@material-ui/core/Button';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
+import MenuItem               from '@material-ui/core/MenuItem';
 import NotificationBar        from 'components/NotificationBar'
 
 const styles = () => ({
@@ -58,8 +59,12 @@ class ProjectModal extends React.Component {
     if (nextProps.open && !open) {
       // just opening dialog, so copy attributes from passed external prop
       const project = Object.assign({},
-        copy(nextProps.project, ['id', 'name', 'description', 'userId'])
+        copy(nextProps.project, ['id', 'name', 'description', 'year', 'currency', 'userId'])
       );
+      if (!project.id) {
+        project.year = (new Date).getFullYear() + 1; // default to next year
+        project.currency = 'usd';
+      }
       return {
         project,
         open: nextProps.open
@@ -84,7 +89,6 @@ class ProjectModal extends React.Component {
     }
     return null;
   }
-
 
   onChange = name => ({ target: { value } }) => {
     const newState = Object.assign({}, this.state);
@@ -118,8 +122,8 @@ class ProjectModal extends React.Component {
       viewStore,
       ...props
     } = this.props;
-    const { project: { id, name, description } } = this.state;
-    const projects = projectStore.items;
+
+    const { project: { id, name, description, year, currency } } = this.state;
 
     return (
       <Dialog
@@ -158,6 +162,29 @@ class ProjectModal extends React.Component {
                 value={ description || '' }
                 onChange={this.onChange('description')}
               />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                type="number"
+                margin="none"
+                label="Starting Year"
+                value={ year || '' }
+                onChange={this.onChange('year')}
+              />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <TextField
+                select
+                fullWidth
+                margin="none"
+                label="Currency"
+                value={ currency || '' }
+                onChange={this.onChange('currency')}
+              >
+                <MenuItem value="usd">US Dollars</MenuItem>
+                <MenuItem value="eur">Euro</MenuItem>
+              </TextField>
             </Grid>
           </Grid>
         </DialogContent>

@@ -70,8 +70,8 @@ const styles1 = theme => ({
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   projectStore: stores.projectStore,
-  createProject: stores.entityStore.create,
-  updateProject: stores.entityStore.update,
+  createProject: stores.projectStore.create,
+  updateProject: stores.projectStore.update,
   getAllProjects: stores.projectStore.getAll,
   projects: stores.projectStore.items,
   loading: stores.projectStore.loading,
