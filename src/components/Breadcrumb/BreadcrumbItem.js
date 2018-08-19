@@ -38,7 +38,7 @@ const styles = theme => ({
     height: height / 1.2,
     color:
       theme.palette.type === 'light'
-        ? theme.palette.grey[700]
+        ? theme.palette.grey[500]
         : theme.palette.grey[300]
   }
 });
