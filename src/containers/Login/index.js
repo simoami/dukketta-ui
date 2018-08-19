@@ -116,7 +116,7 @@ class LoginPage extends Component {
           <Logo/>
         </header>
         { authStore.error &&
-          <NotificationBar type="error" message={ authStore.error.message } effect="scale" />
+          <NotificationBar type="error" message={ 'Login Failed. Please try again' } effect="scale" />
         }
         <form
             onSubmit={ this.handleSubmit }

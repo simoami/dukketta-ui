@@ -10,6 +10,7 @@ import Info from '@material-ui/icons/Info';
 import Success from '@material-ui/icons/CheckCircle';
 import Warning from '@material-ui/icons/Warning';
 import Danger from '@material-ui/icons/Error';
+import Typography from '@material-ui/core/Typography';
 
 /* component styles */
 import {
@@ -77,7 +78,7 @@ class NotificationBar extends React.PureComponent {
         { type === 'success' && <Success className="icon" /> }
         { type === 'warning' && <Warning className="icon" /> }
         { type === 'error' && <Danger color="error" className="icon" /> }
-        <div style={{flex: 1}}>{ wrappedMessage }</div>
+        <Typography variant="body1" style={{flex: 1}}>{ wrappedMessage }</Typography>
         { closeable &&
           <div className="action">
             <Button color="primary" size="small" onClick={handleClose}>Dismiss</Button>
