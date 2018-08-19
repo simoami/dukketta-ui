@@ -8,7 +8,7 @@ import Grid               from '@material-ui/core/Grid';
 import TextField          from '@material-ui/core/TextField';
 import Button             from '@material-ui/core/Button';
 import CircularProgress   from '@material-ui/core/CircularProgress';
-
+import { strengthIndicator, strengthAvatar } from 'components/PasswordStrength';
 const styles = theme => ({
   sectionTitle: {
     marginBottom: theme.spacing.unit * 2,
@@ -37,6 +37,16 @@ const styles = theme => ({
     borderRadius: '50%',
     width: 26,
     height: 26
+  },
+  fieldWrapper: {
+    position: 'relative'
+  },
+  strengthIndicator: {
+    fontSize: 20,
+    marginTop: 15,
+    right: 0,
+    display: 'inline-block',
+    position: 'absolute'
   }
 });
 
@@ -88,7 +98,8 @@ class Password extends React.Component {
   isValid = () => {
 
     const { currentPassword, newPassword, verifyNewPassword } = this.state;
-    return !!currentPassword && !!newPassword && newPassword === verifyNewPassword;
+    const strength = strengthIndicator(newPassword);
+    return !!currentPassword && newPassword === verifyNewPassword && strength >= 3;
   };
 
   render() {
@@ -97,6 +108,9 @@ class Password extends React.Component {
     const { currentPassword, newPassword, verifyNewPassword, dirty } = this.state;
 
     const valid = this.isValid();
+
+    const strength = strengthIndicator(newPassword);
+    const symbol = strengthAvatar(strength);
 
     return (
       <div>
@@ -120,14 +134,18 @@ class Password extends React.Component {
               </Grid>
 
               <Grid item xs={12}>
-                <TextField
-                  fullWidth
-                  margin="none"
-                  type="password"
-                  label={<FormattedMessage id="account.password.newPassword" />}
-                  value={ newPassword }
-                  onChange={this.onChange('newPassword')}
-                />
+                <div className={classes.fieldWrapper}>
+                  <TextField
+                    fullWidth
+                    margin="none"
+                    type="password"
+                    label={<FormattedMessage id="account.password.newPassword" />}
+                    value={ newPassword }
+                    onChange={this.onChange('newPassword')}
+                  />
+                  <div className={classes.strengthIndicator}>{newPassword && symbol}</div>
+
+                </div>
               </Grid>
 
               <Grid item xs={12}>
