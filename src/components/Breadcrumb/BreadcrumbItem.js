@@ -26,7 +26,7 @@ const styles = theme => ({
     }
   },
   active: {
-    fontWeight: theme.typography.fontWeightMedium
+    fontWeight: theme.typography.fontWeightRegular
   },
   gutters: {
     paddingLeft: theme.spacing.unit,
