@@ -1,12 +1,13 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import TextField from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import Dialog                           from '@material-ui/core/Dialog'
-import DialogContent                    from '@material-ui/core/DialogContent';
-import DialogContentText                from '@material-ui/core/DialogContentText';
-import DialogActions                    from '@material-ui/core/DialogActions';
-import DialogTitle                      from '@material-ui/core/DialogTitle';
+import React                from 'react';
+import PropTypes            from 'prop-types';
+import TextField            from '@material-ui/core/TextField';
+import Button               from '@material-ui/core/Button';
+import Dialog               from '@material-ui/core/Dialog'
+import DialogContent        from '@material-ui/core/DialogContent';
+import DialogContentText    from '@material-ui/core/DialogContentText';
+import DialogActions        from '@material-ui/core/DialogActions';
+import DialogTitle          from '@material-ui/core/DialogTitle';
+import { FormattedMessage } from 'react-intl';
 
 class FieldDialog extends React.PureComponent {
 
@@ -58,8 +59,8 @@ class FieldDialog extends React.PureComponent {
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={this.onClose} color="primary">Cancel</Button>
-          <Button onClick={this.onConfirm} color="primary" autoFocus>{confirmLabel}</Button>
+          <Button onClick={this.onClose} color="primary"><FormattedMessage id="common.actions.cancel" /></Button>
+          <Button onClick={this.onConfirm} variant="contained" color="primary" autoFocus>{confirmLabel}</Button>
         </DialogActions>
       </Dialog>
     );
@@ -82,7 +83,7 @@ FieldDialog.defaultProps = {
   open: false,
   fieldTitle: '',
   fieldType: 'text',
-  confirmLabel: 'Confirm',
+  confirmLabel: <FormattedMessage id="common.actions.confirm" />,
   fieldValue: 'Untitled'
 };
 
