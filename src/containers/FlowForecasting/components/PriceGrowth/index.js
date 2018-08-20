@@ -54,6 +54,7 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
+  entity: stores.entityStore.item,
   forecasting: stores.flowForecastingStore.viewModel,
   viewStore: stores.viewStore,
   properties: stores.flowStore.viewModel,
@@ -78,7 +79,8 @@ class GrowthProfile extends React.Component {
   getColumns() {
 
     const columns = [];
-    const { classes, viewType, forecasting } = this.props;
+    const { classes, entity, viewType, forecasting } = this.props;
+    const startYear = entity && entity.project && entity.project.year || 0;
 
     columns.push(<TableColumn key="name"
                               headerName=" "
@@ -88,7 +90,8 @@ class GrowthProfile extends React.Component {
                               suppressSelection />);
     { (forecasting.priceGrowthValues || []).forEach((v, index) => {
       const key = `p${index + 1}`;
-      const name = `${viewType === 'monthly' ? 'M' : 'Y'}${index + 1}`;
+      const yearlyName = startYear > 0 ? startYear + index : `Y${index + 1}`;
+      const name = viewType === 'monthly' ? `M${index + 1}` : yearlyName;
       const component = React.createElement(TableColumn, {
         key,
         headerName: name,
@@ -185,7 +188,7 @@ class GrowthProfile extends React.Component {
 
     const { classes, viewType } = this.props;
     if (viewType === 'yearly') {
-      return <span>Y{index + 1}</span>
+      return <span>{column.headerName}</span>
     }
     const year = Math.ceil((index + 1) / 12);
     const month = (index % 12) + 1;

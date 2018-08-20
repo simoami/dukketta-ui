@@ -25,56 +25,8 @@ const styles = theme => ({
   button: {
     marginRight: theme.spacing.unit
   },
-  headerYear: {
-    color: theme.palette.common.white,
-    display: 'inline-block',
-    background: theme.standards.colors.gray[500],
-    padding: `0 ${theme.spacing.unit}px`,
-    borderRadius: '2px 0 0 2px',
-    lineHeight: 1.875
-  },
-  headerMonth: {
-    display: 'inline-block',
-    background: theme.palette.common.white,
-    padding: `0 ${theme.spacing.unit}px`,
-    borderRadius: '0 2px 2px 0',
-    lineHeight: 1.7
-  },
-  growthValue: {
-    boxSizing: 'border-box',
-    padding: `0 ${theme.spacing.unit / 2}px`,
-    color: theme.palette.text.secondary,
-    lineHeight: 1.5,
-    fontWeight: theme.typography.fontWeightMedium,
-    fontSize: 'smaller',
-    position: 'absolute',
-    bottom: theme.spacing.unit / 4,
-    minWidth: 40,
-    borderRadius: 2,
-    background: theme.standards.colors.gray[200],
-    '& svg': {
-      width: 8,
-      height: 8,
-      '&.up': {
-        color: 'mediumseagreen'
-      },
-      '&.down': {
-        color: theme.standards.colors.natural.lightRed
-      }
-    }
-  },
   tableToolbar: {
     background: theme.standards.colors.gray[200]
-  },
-  cellClass: {
-    fontSize: '90%',
-    fontWeight: theme.typography.fontWeightRegular,
-    '& .table-cell-value': {
-      height: '100%',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center'
-    }
   }
 });
 

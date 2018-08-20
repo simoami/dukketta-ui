@@ -118,6 +118,7 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
+  entity: stores.entityStore.item,
   pricing: stores.flowPricingStore.viewModel,
   years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
@@ -178,12 +179,13 @@ class FlowPricing extends React.Component {
 
   periodHeaderRenderer = (column, index) => {
 
-    const { classes } = this.props;
+    const { classes, entity } = this.props;
+    const startYear = entity.project && entity.project.year || 0;
     const year = Math.ceil((index + 1) / 12);
     const month = (index % 12) + 1;
     return month === 1 ?
       (<span>
-        <span className={classes.headerYear}>Y{year}</span>
+        <span className={classes.headerYear}>{ startYear > 0 ? startYear + year - 1 : `Y${year}`}</span>
         <span className={classes.headerMonth}>M{month}</span>
       </span>) :
       <span>M{month}</span>;
