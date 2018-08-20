@@ -105,7 +105,8 @@
     "react-router-dom": "4.2.2",
     "recompose": "^0.27.1",
     "serializr": "1.1.14",
-    "tree-model": "1.0.6"
+    "tree-model": "1.0.6",
+    "zxcvbn": "4.4.2"
   },
   "jest": {
     "setupTestFrameworkScriptFile": "<rootDir>/test/setupTests.js",

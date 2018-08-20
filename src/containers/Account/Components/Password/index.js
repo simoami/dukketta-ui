@@ -9,6 +9,8 @@ import TextField          from '@material-ui/core/TextField';
 import Button             from '@material-ui/core/Button';
 import CircularProgress   from '@material-ui/core/CircularProgress';
 import { strengthIndicator, StrengthCaption } from 'components/PasswordStrength';
+import InputAdornment     from '@material-ui/core/InputAdornment';
+
 const styles = theme => ({
   sectionTitle: {
     marginBottom: theme.spacing.unit * 2,
@@ -40,11 +42,6 @@ const styles = theme => ({
   },
   fieldWrapper: {
     position: 'relative'
-  },
-  strengthIndicator: {
-    marginTop: 21,
-    right: 2,
-    position: 'absolute'
   }
 });
 
@@ -97,7 +94,7 @@ class Password extends React.Component {
 
     const { currentPassword, newPassword, verifyNewPassword } = this.state;
     const strength = strengthIndicator(newPassword);
-    return !!currentPassword && newPassword === verifyNewPassword && strength >= 4;
+    return !!currentPassword && newPassword === verifyNewPassword && strength >= 2;
   };
 
   render() {
@@ -131,19 +128,20 @@ class Password extends React.Component {
               </Grid>
 
               <Grid item xs={12}>
-                <div className={classes.fieldWrapper}>
-                  <TextField
-                    fullWidth
-                    margin="none"
-                    type="password"
-                    label={<FormattedMessage id="account.password.newPassword" />}
-                    helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters"}
-                    value={ newPassword }
-                    onChange={this.onChange('newPassword')}
-                  />
-                  {newPassword && <StrengthCaption className={classes.strengthIndicator} strength={strength}/>}
-
-                </div>
+                <TextField
+                  fullWidth
+                  margin="none"
+                  type="password"
+                  label={<FormattedMessage id="account.password.newPassword" />}
+                  helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end" disableTypography>
+                      {newPassword && <StrengthCaption strength={strength}/>}
+                    </InputAdornment>
+                  }}
+                  value={ newPassword }
+                  onChange={this.onChange('newPassword')}
+                />
               </Grid>
 
               <Grid item xs={12}>

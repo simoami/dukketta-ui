@@ -1,79 +1,26 @@
 import React          from 'react';
+import zxcvbn         from 'zxcvbn';
 import { withStyles } from '@material-ui/core/styles';
 import { classnames } from 'core/helpers/common';
 import green          from '@material-ui/core/colors/green';
 import lime           from '@material-ui/core/colors/lime';
 import amber          from '@material-ui/core/colors/amber';
 
-const hasNumber = value => {
-  return new RegExp(/[0-9]/).test(value);
-};
-
-const hasMixed = value => {
-  return new RegExp(/[a-z]/).test(value) &&
-    new RegExp(/[A-Z]/).test(value);
-};
-
-const hasSpecial = value => {
-  return new RegExp(/[!#@$%^&*)(+=._-]/).test(value);
-};
-
-export const strengthColor = count => {
-  if (count < 2)
-    return 'red';
-  if (count < 3)
-    return 'yellow';
-  if (count < 4)
-    return 'orange';
-  if (count < 5)
-    return 'lightgreen';
-  if (count < 6)
-    return 'green';
-};
-
-export const strengthAvatar = count => {
-
-  if (count < 2)
-    return '☹️';
-  if (count < 3)
-    return '😐';
-  if (count < 4)
-    return '🙂';
-  if (count < 5)
-    return '😀';
-  if (count < 6)
-    return '😁';
-};
-
-export const scoreWords = ['weak', 'weak', 'okay', 'good', 'strong'];
+const scoreWords = ['weak', 'okay', 'good', 'strong', 'very strong'];
 
 export const strengthLabel = count => {
 
-  if (count < 2)
-    return scoreWords[0];
-  if (count < 3)
-    return scoreWords[1];
-  if (count < 4)
-    return scoreWords[2];
-  if (count < 5)
-    return scoreWords[3];
-  if (count < 6)
-    return scoreWords[4];
+  return scoreWords[count];
 };
 
-export const strengthIndicator = value => {
-  let strengths = 0;
-  if (value.length >= 6)
-    strengths++;
-  if (value.length >= 8)
-    strengths++;
-  if (hasNumber(value))
-    strengths++;
-  if (hasSpecial(value))
-    strengths++;
-  if (hasMixed(value))
-    strengths++;
-  return strengths;
+export const strengthIndicator = input => {
+
+  const thresholdLength = 6;
+  if (input.length < thresholdLength) {
+    // Password is short
+    return 0;
+  }
+  return zxcvbn(input).score;
 };
 
 const styles = theme => ({
@@ -95,15 +42,12 @@ const styles = theme => ({
     background: amber[700]
   },
   level2: {
-    background: amber[700]
-  },
-  level3: {
     background: lime[700]
   },
-  level4: {
+  level3: {
     background: green[600]
   },
-  level5: {
+  level4: {
     background: green[600]
   }
 });

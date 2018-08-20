@@ -5,11 +5,13 @@ import { Link, Redirect} from 'react-router-dom';
 import { withStyles } from '@material-ui/core/styles';
 
 // Components
-import Paper from '@material-ui/core/Paper';
-import Button from '@material-ui/core/Button';
-import TextField from '@material-ui/core/TextField';
+import Paper            from '@material-ui/core/Paper';
+import Button           from '@material-ui/core/Button';
+import TextField        from '@material-ui/core/TextField';
+import InputAdornment   from '@material-ui/core/InputAdornment';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import Logo from 'components/Logo';
+import { strengthIndicator, StrengthCaption } from 'components/PasswordStrength';
+import Logo             from 'components/Logo';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -76,7 +78,7 @@ class ResetPassword extends Component {
     if (name === 'password') {
       if (!value) {
         passwordError = 'Password is required';
-      } else if (!/(?=^.{8,}$)(?=.*\d)(?=.*[!@#$%^&*]+)(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/i.test(value)) {
+      } else if (!this.isValidPassword(value)) {
         passwordError = 'Weak password. Must contain at least 8 characters, \
           one or more uppercase, one or more lowercase, one or more numeric, \
           one or more special characters';
@@ -94,6 +96,12 @@ class ResetPassword extends Component {
       repeatPasswordError
     });
     return !(passwordError || repeatPasswordError);
+  };
+
+  isValidPassword = (value) => {
+
+    const strength = strengthIndicator(value);
+    return strength >= 2;
   };
 
   getToken() {
@@ -128,6 +136,8 @@ class ResetPassword extends Component {
       // registration successful. now take user to login
       return <Redirect to="/" />
     }
+
+    const strength = strengthIndicator(password);
 
     return (
       <div className={styles}>
@@ -165,14 +175,19 @@ class ResetPassword extends Component {
               name="password"
               label="New Password"
               type="password"
-              value={password}
               autoComplete="new-password"
               autoFocus
               className="text-md"
               margin="normal"
               placeholder="Enter your password"
-              helperText={submitted && passwordError}
+              helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
               fullWidth
+              InputProps={{
+                endAdornment: <InputAdornment position="end" disableTypography>
+                  {password && <StrengthCaption strength={strength}/>}
+                </InputAdornment>
+              }}
+              value={password}
               error={Boolean(submitted && passwordError)}
               onChange={this.handleChange('password')}
             />
@@ -195,7 +210,7 @@ class ResetPassword extends Component {
                     color="primary"
                     size="large"
                     disabled={loggingIn}
-                    className="action-button mt20"
+                    className="mt20"
                     fullWidth
             >
               {!loggingIn ? 'Reset Password' :

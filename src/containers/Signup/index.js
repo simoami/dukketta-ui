@@ -11,6 +11,8 @@ import TextField from '@material-ui/core/TextField';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Logo from 'components/Logo';
 import NotificationBar from 'components/NotificationBar'
+import InputAdornment from '@material-ui/core/InputAdornment';
+import { strengthIndicator, StrengthCaption } from 'components/PasswordStrength';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -79,7 +81,7 @@ class SignupPage extends Component {
     if (name === 'password') {
       if (!value) {
         passwordError = 'Password is required';
-      } else if (!/(?=^.{6,}$)(?=.*\d)(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/i.test(value)) {
+      } else if (!this.isValidPassword(value)) {
         passwordError = 'Weak password. Must contain at least 6 characters, \
           one or more uppercase, one or more lowercase, one or more numeric';
       }
@@ -122,6 +124,12 @@ class SignupPage extends Component {
     }
   };
 
+  isValidPassword = (value) => {
+
+    const strength = strengthIndicator(value);
+    return strength >= 2;
+  };
+
   render() {
 
     const { registering, registered, userStore, classes } = this.props;
@@ -129,6 +137,8 @@ class SignupPage extends Component {
 
     // if registration is successful, take user to login
     if (registered) { return <Redirect to="/login" /> }
+
+    const strength = strengthIndicator(user.password);
 
     return (
       <div className={styles}>
@@ -188,13 +198,18 @@ class SignupPage extends Component {
             <TextField
               id="password"
               autoComplete="new-password"
-              label="Password (min 6 chars)"
+              label="Password"
               type="password"
-              value={user.password}
               className="text-md"
               margin="normal"
-              helperText={submitted && passwordError}
+              helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
               fullWidth
+              InputProps={{
+                endAdornment: <InputAdornment position="end" disableTypography>
+                  {user.password && <StrengthCaption strength={strength}/>}
+                </InputAdornment>
+              }}
+              value={user.password}
               error={submitted && !!passwordError}
               onChange={this.handleChange('password')}
             />
