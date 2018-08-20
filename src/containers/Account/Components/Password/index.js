@@ -43,7 +43,7 @@ const styles = theme => ({
   },
   strengthIndicator: {
     marginTop: 21,
-    right: 0,
+    right: 2,
     position: 'absolute'
   }
 });

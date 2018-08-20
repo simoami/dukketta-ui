@@ -89,13 +89,13 @@ const styles = theme => ({
     transition: '0.5s background linear'
   },
   level0: {
-    background: amber[500]
+    background: amber[700]
   },
   level1: {
-    background: amber[500]
+    background: amber[700]
   },
   level2: {
-    background: amber[500]
+    background: amber[700]
   },
   level3: {
     background: lime[700]
