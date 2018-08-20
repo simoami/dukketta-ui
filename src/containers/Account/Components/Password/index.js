@@ -8,7 +8,7 @@ import Grid               from '@material-ui/core/Grid';
 import TextField          from '@material-ui/core/TextField';
 import Button             from '@material-ui/core/Button';
 import CircularProgress   from '@material-ui/core/CircularProgress';
-import { strengthIndicator, strengthAvatar } from 'components/PasswordStrength';
+import { strengthIndicator, StrengthCaption } from 'components/PasswordStrength';
 const styles = theme => ({
   sectionTitle: {
     marginBottom: theme.spacing.unit * 2,
@@ -42,10 +42,8 @@ const styles = theme => ({
     position: 'relative'
   },
   strengthIndicator: {
-    fontSize: 20,
-    marginTop: 15,
+    marginTop: 21,
     right: 0,
-    display: 'inline-block',
     position: 'absolute'
   }
 });
@@ -99,7 +97,7 @@ class Password extends React.Component {
 
     const { currentPassword, newPassword, verifyNewPassword } = this.state;
     const strength = strengthIndicator(newPassword);
-    return !!currentPassword && newPassword === verifyNewPassword && strength >= 3;
+    return !!currentPassword && newPassword === verifyNewPassword && strength >= 4;
   };
 
   render() {
@@ -110,7 +108,6 @@ class Password extends React.Component {
     const valid = this.isValid();
 
     const strength = strengthIndicator(newPassword);
-    const symbol = strengthAvatar(strength);
 
     return (
       <div>
@@ -140,10 +137,11 @@ class Password extends React.Component {
                     margin="none"
                     type="password"
                     label={<FormattedMessage id="account.password.newPassword" />}
+                    helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters"}
                     value={ newPassword }
                     onChange={this.onChange('newPassword')}
                   />
-                  <div className={classes.strengthIndicator}>{newPassword && symbol}</div>
+                  {newPassword && <StrengthCaption className={classes.strengthIndicator} strength={strength}/>}
 
                 </div>
               </Grid>
