@@ -109,7 +109,7 @@ class Password extends React.Component {
     if (!newPassword) {
       newState.newPasswordError = <FormattedMessage id="common.instructions.valueRequired"/>;
     }
-    if (this.strength < 2) {
+    if (!this.validStrength) {
       newState.newPasswordError = <FormattedMessage id="weakPassword"/>;
     }
     if (newPassword !== repeatNewPassword) {
@@ -150,8 +150,8 @@ class Password extends React.Component {
               <Grid item xs={12}>
                 <PasswordStrength
                   value={ newPassword }
-                  onStrengthCheck={strength => {
-                    this.strength = strength;
+                  onStrengthCheck={({valid}) => {
+                    this.validPassword = valid;
                   }}
                   render={({value, StrengthCaption}) => (
                     <TextField

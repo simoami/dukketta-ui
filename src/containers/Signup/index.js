@@ -82,7 +82,7 @@ class SignupPage extends React.Component {
     }
     if (!user.password) {
       newState.passwordError = <FormattedMessage id="common.instructions.valueRequired"/>;
-    } else if (this.strength < 2) {
+    } else if (!this.validPassword) {
       newState.passwordError = 'Weak password. Must contain at least 6 characters, \
         one or more uppercase, one or more lowercase, one or more numeric';
     }
@@ -169,8 +169,8 @@ class SignupPage extends React.Component {
             </div>
             <PasswordStrength
               value={ user.password }
-              onStrengthCheck={strength => {
-                this.strength = strength;
+              onStrengthCheck={({valid}) => {
+                this.validPassword = valid;
               }}
               render={({value, StrengthCaption}) => (
                 <TextField

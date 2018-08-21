@@ -52,10 +52,11 @@ class PasswordStrength extends Component {
 
   render() {
 
-    let {classes, className, value, onStrengthCheck} = this.props;
+    let {classes, className, value, onStrengthCheck, minStrength} = this.props;
     const strength = this.checkStrength(value);
+    const valid = strength >= minStrength;
     if (onStrengthCheck) {
-      onStrengthCheck(strength);
+      onStrengthCheck({ strength, valid });
     }
     const label = this.props.scoreWords[strength];
     const StrengthCaption = (
@@ -68,7 +69,8 @@ class PasswordStrength extends Component {
       StrengthCaption,
       label,
       strength,
-      value
+      value,
+      valid
     });
   }
 }
@@ -80,12 +82,14 @@ PasswordStrength.propTypes = {
   render: PropTypes.func.isRequired,
   onStrengthCheck: PropTypes.func,
   scoreWords: PropTypes.arrayOf(PropTypes.string),
-  thresholdLength: PropTypes.number
+  thresholdLength: PropTypes.number,
+  minStrength: PropTypes.number
 };
 
 PasswordStrength.defaultProps = {
   scoreWords: ['weak', 'okay', 'good', 'strong', 'very strong'],
-  thresholdLength: 6
+  thresholdLength: 6,
+  minStrength: 2
 };
 
 export default withStyles(styles)(PasswordStrength);

@@ -81,7 +81,7 @@ class ResetPassword extends Component {
     if (!newPassword) {
       newState.newPasswordError = <FormattedMessage id="common.instructions.valueRequired"/>;
     }
-    if (this.strength < 2) {
+    if (!this.validPassword) {
       newState.newPasswordError = <FormattedMessage id="weakPassword"/>;
     }
     if (newPassword !== repeatNewPassword) {
@@ -156,8 +156,8 @@ class ResetPassword extends Component {
 
             <PasswordStrength
               value={ newPassword }
-              onStrengthCheck={strength => {
-                this.strength = strength;
+              onStrengthCheck={({valid}) => {
+                this.validPassword = valid;
               }}
               render={({value, StrengthCaption}) => (
                 <TextField
