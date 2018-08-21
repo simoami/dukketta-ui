@@ -924,7 +924,10 @@ function getAll() {
 
 // function handleResponse(response) {
 //   if (!response.ok) {
-//     return Promise.reject(response.statusText);
+// return response.json()
+//   .then((res) => {
+//     return Promise.reject(res && res.error ? res.error.message : response.statusText)
+//   });
 //   }
 //   if (response.status === 204 || response.status === 205) {
 //     return null;
