@@ -71,6 +71,7 @@ const ProfileVerified = Loadable({
 
 const mapStateToProps = stores => ({
   userStore: stores.userStore,
+  authStore: stores.authStore,
   profile: stores.userStore.profile
 });
 
@@ -84,8 +85,8 @@ class App extends React.Component {
 
   componentDidMount() {
 
-    const { profile, userStore } = this.props;
-    if (!profile.id) {
+    const { profile, userStore, authStore } = this.props;
+    if (authStore.loggedIn && !profile.id) {
       userStore.getProfile();
     }
   }
@@ -99,7 +100,7 @@ class App extends React.Component {
     return (
       <Router>
         <React.Fragment>
-        <Switch>
+          <Switch>
             <Route exact path="/" render={() => (
               <Redirect to="/projects" />
             )}/>

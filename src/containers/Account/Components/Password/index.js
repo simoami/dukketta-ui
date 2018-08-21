@@ -8,7 +8,7 @@ import Grid               from '@material-ui/core/Grid';
 import TextField          from '@material-ui/core/TextField';
 import Button             from '@material-ui/core/Button';
 import CircularProgress   from '@material-ui/core/CircularProgress';
-import { strengthIndicator, StrengthCaption } from 'components/PasswordStrength';
+import PasswordStrength from 'components/PasswordStrength';
 import InputAdornment     from '@material-ui/core/InputAdornment';
 
 const styles = theme => ({
@@ -56,8 +56,11 @@ class Password extends React.Component {
 
   state = {
     currentPassword: '',
+    currentPasswordError: null,
     newPassword: '',
-    verifyNewPassword: '',
+    newPasswordError: null,
+    repeatNewPassword: '',
+    repeatNewPasswordError: null,
     dirty: false
   };
 
@@ -66,15 +69,17 @@ class Password extends React.Component {
     let { target: { value } } = event;
 
     this.setState({ [name]: value, dirty: true });
-    //this.isValid(name, value)
   };
 
   onReset = () => {
 
     this.setState({
       currentPassword: '',
+      currentPasswordError: null,
       newPassword: '',
-      verifyNewPassword: '',
+      newPasswordError: null,
+      repeatNewPassword: '',
+      repeatNewPasswordError: null,
       dirty: false
     });
   };
@@ -82,29 +87,42 @@ class Password extends React.Component {
   onSave = () => {
 
     const { currentPassword, newPassword } = this.state;
-
-    if (this.isValid()) {
+    this.setState({ submitted: true });
+    if (this.validate()) {
 
       this.props.userStore.changePassword(currentPassword, newPassword);
       this.onReset();
     }
   };
 
-  isValid = () => {
+  validate = () => {
 
-    const { currentPassword, newPassword, verifyNewPassword } = this.state;
-    const strength = strengthIndicator(newPassword);
-    return !!currentPassword && newPassword === verifyNewPassword && strength >= 2;
+    const { currentPassword, newPassword, repeatNewPassword } = this.state;
+    const newState = {
+      currentPasswordError: null,
+      newPasswordError: null,
+      repeatNewPasswordError: null
+    };
+    if (!currentPassword) {
+      newState.currentPasswordError = <FormattedMessage id="common.instructions.valueRequired"/>;
+    }
+    if (!newPassword) {
+      newState.newPasswordError = <FormattedMessage id="common.instructions.valueRequired"/>;
+    }
+    if (this.strength < 2) {
+      newState.newPasswordError = <FormattedMessage id="weakPassword"/>;
+    }
+    if (newPassword !== repeatNewPassword) {
+      newState.repeatNewPasswordError = <FormattedMessage id="Repeat password should match new password"/>;
+    }
+    this.setState(newState);
+    return !newState.currentPasswordError && !newState.newPasswordError && !newState.repeatNewPasswordError;
   };
 
   render() {
 
     const { classes, processing } = this.props;
-    const { currentPassword, newPassword, verifyNewPassword, dirty } = this.state;
-
-    const valid = this.isValid();
-
-    const strength = strengthIndicator(newPassword);
+    const { currentPassword, currentPasswordError, newPassword, newPasswordError, repeatNewPassword, repeatNewPasswordError, dirty } = this.state;
 
     return (
       <div>
@@ -122,26 +140,37 @@ class Password extends React.Component {
                   margin="none"
                   type="password"
                   label={<FormattedMessage id="account.password.currentPassword" />}
+                  helperText={currentPasswordError}
+                  error={Boolean(currentPasswordError)}
                   value={ currentPassword }
                   onChange={this.onChange('currentPassword')}
                 />
               </Grid>
 
               <Grid item xs={12}>
-                <TextField
-                  fullWidth
-                  margin="none"
-                  type="password"
-                  label={<FormattedMessage id="account.password.newPassword" />}
-                  helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end" disableTypography>
-                      {newPassword && <StrengthCaption strength={strength}/>}
-                    </InputAdornment>
-                  }}
+                <PasswordStrength
                   value={ newPassword }
-                  onChange={this.onChange('newPassword')}
-                />
+                  onStrengthCheck={strength => {
+                    this.strength = strength;
+                  }}
+                  render={({value, StrengthCaption}) => (
+                    <TextField
+                      fullWidth
+                      margin="none"
+                      type="password"
+                      label={<FormattedMessage id="account.password.newPassword" />}
+                      helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
+                      error={Boolean(newPasswordError)}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end" disableTypography>
+                          {value && StrengthCaption}
+                        </InputAdornment>
+                      }}
+                      value={ value }
+                      onChange={this.onChange('newPassword')}
+                    />
+                  )
+                } />
               </Grid>
 
               <Grid item xs={12}>
@@ -149,9 +178,11 @@ class Password extends React.Component {
                   fullWidth
                   margin="none"
                   type="password"
-                  label={<FormattedMessage id="account.password.verifyNewPassword" />}
-                  value={ verifyNewPassword }
-                  onChange={this.onChange('verifyNewPassword')}
+                  label={<FormattedMessage id="account.password.repeatNewPassword" />}
+                  helperText={repeatNewPasswordError}
+                  error={Boolean(repeatNewPasswordError)}
+                  value={ repeatNewPassword }
+                  onChange={this.onChange('repeatNewPassword')}
                 />
               </Grid>
 
@@ -166,7 +197,7 @@ class Password extends React.Component {
             <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!dirty}>
               <FormattedMessage id="common.actions.reset" />
             </Button>
-            <Button variant="contained" color="primary" onClick={this.onSave} className={classes.button} disabled={!valid}>
+            <Button variant="contained" color="primary" onClick={this.onSave} className={classes.button} disabled={processing || !dirty}>
               {processing ? <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> : <FormattedMessage id="account.password.updatePassword" />}
             </Button>
           </Grid>

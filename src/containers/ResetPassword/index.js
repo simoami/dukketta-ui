@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { inject, observer } from 'mobx-react';
 import { Link, Redirect} from 'react-router-dom';
+import { FormattedMessage } from 'react-intl';
 import { withStyles } from '@material-ui/core/styles';
 
 // Components
@@ -10,7 +11,7 @@ import Button           from '@material-ui/core/Button';
 import TextField        from '@material-ui/core/TextField';
 import InputAdornment   from '@material-ui/core/InputAdornment';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import { strengthIndicator, StrengthCaption } from 'components/PasswordStrength';
+import PasswordStrength from 'components/PasswordStrength';
 import Logo             from 'components/Logo';
 
 /* component styles */
@@ -38,11 +39,10 @@ const mapStateToProps = stores => ({
 class ResetPassword extends Component {
 
   state = {
-    password: '',
-    repeatPassword: '',
-    passwordError: '',
-    repeatPasswordError: '',
-    submitted: false,
+    newPassword: '',
+    repeatNewPassword: '',
+    newPasswordError: null,
+    repeatNewPasswordError: null,
     processing: false,
     processed: false
   };
@@ -69,40 +69,28 @@ class ResetPassword extends Component {
     this.setState({
       [name]: target.value
     });
-    this.isValid(name);
   };
 
-  isValid = (name) => {
-    let passwordError, repeatPasswordError;
-    const value = this.state[name];
-    if (name === 'password') {
-      if (!value) {
-        passwordError = 'Password is required';
-      } else if (!this.isValidPassword(value)) {
-        passwordError = 'Weak password. Must contain at least 8 characters, \
-          one or more uppercase, one or more lowercase, one or more numeric, \
-          one or more special characters';
-      }
+  validate = () => {
+
+    const { newPassword, repeatNewPassword } = this.state;
+    const newState = {
+      newPasswordError: null,
+      repeatNewPasswordError: null
+    };
+    if (!newPassword) {
+      newState.newPasswordError = <FormattedMessage id="common.instructions.valueRequired"/>;
     }
-    if (name === 'repeatPassword') {
-      if (!value) {
-        repeatPasswordError = 'Password is required';
-      } else if (value !== this.state.password) {
-        repeatPasswordError = 'Passwords do not match';
-      }
+    if (this.strength < 2) {
+      newState.newPasswordError = <FormattedMessage id="weakPassword"/>;
     }
-    this.setState({
-      passwordError,
-      repeatPasswordError
-    });
-    return !(passwordError || repeatPasswordError);
+    if (newPassword !== repeatNewPassword) {
+      newState.repeatNewPasswordError = <FormattedMessage id="Repeat password should match new password"/>;
+    }
+    this.setState(newState);
+    return !newState.newPasswordError && !newState.repeatNewPasswordError;
   };
 
-  isValidPassword = (value) => {
-
-    const strength = strengthIndicator(value);
-    return strength >= 2;
-  };
 
   getToken() {
     const parts = this.props.location.search.substr(1).split(/[&=]/);
@@ -116,28 +104,23 @@ class ResetPassword extends Component {
     if (!token) {
       return;
     }
-    this.setState({
-      submitted: true
-    });
     const {
-      password
+      newPassword
     } = this.state;
-    if (this.isValid('password') && this.isValid('repeatPassword')) {
-      this.props.userStore.resetPassword(password, token);
+    if (this.validate()) {
+      this.props.userStore.resetPassword(newPassword, token);
     }
   };
 
   render() {
 
     const { loggingIn, loggedIn, classes } = this.props;
-    const { password, repeatPassword, passwordError, repeatPasswordError, submitted, processed } = this.state;
+    const { newPassword, repeatNewPassword, newPasswordError, repeatNewPasswordError, processed } = this.state;
 
     if (loggedIn) {
       // registration successful. now take user to login
       return <Redirect to="/" />
     }
-
-    const strength = strengthIndicator(password);
 
     return (
       <div className={styles}>
@@ -171,39 +154,48 @@ class ResetPassword extends Component {
             <h3>To reset your password, enter a new one below. You will be logged in
               with your new password.</h3>
 
-            <TextField
-              name="password"
-              label="New Password"
-              type="password"
-              autoComplete="new-password"
-              autoFocus
-              className="text-md"
-              margin="normal"
-              placeholder="Enter your password"
-              helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
-              fullWidth
-              InputProps={{
-                endAdornment: <InputAdornment position="end" disableTypography>
-                  {password && <StrengthCaption strength={strength}/>}
-                </InputAdornment>
+            <PasswordStrength
+              value={ newPassword }
+              onStrengthCheck={strength => {
+                this.strength = strength;
               }}
-              value={password}
-              error={Boolean(submitted && passwordError)}
-              onChange={this.handleChange('password')}
+              render={({value, StrengthCaption}) => (
+                <TextField
+                  name="newPassword"
+                  label="New Password"
+                  type="password"
+                  autoComplete="new-password"
+                  autoFocus
+                  className="text-md"
+                  margin="normal"
+                  placeholder="Enter your password"
+                  helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
+                  fullWidth
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end" disableTypography>
+                      {value && StrengthCaption}
+                    </InputAdornment>
+                  }}
+                  error={Boolean(newPasswordError)}
+                  value={value}
+                  onChange={this.handleChange('newPassword')}
+                />
+              )}
             />
+
             <TextField
-              name="repeatPassword"
+              fullWidth
+              name="repeatNewPassword"
               label="Repeat New Password"
               type="password"
-              value={repeatPassword}
               autoComplete="new-password"
               className="text-md"
               margin="normal"
               placeholder="Enter your password again"
-              helperText={submitted && repeatPasswordError}
-              fullWidth
-              error={Boolean(submitted && repeatPasswordError)}
-              onChange={this.handleChange('repeatPassword')}
+              helperText={repeatNewPasswordError}
+              error={Boolean(repeatNewPasswordError)}
+              value={repeatNewPassword}
+              onChange={this.handleChange('repeatNewPassword')}
             />
             <Button type="submit"
                     variant="contained"

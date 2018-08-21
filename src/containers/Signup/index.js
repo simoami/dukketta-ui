@@ -1,18 +1,19 @@
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { inject, observer } from 'mobx-react';
 import { Link, Redirect } from 'react-router-dom';
 import { withStyles } from '@material-ui/core/styles';
+import { FormattedMessage } from 'react-intl';
 
 // Components
 import Paper from '@material-ui/core/Paper';
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import Logo from 'components/Logo';
-import NotificationBar from 'components/NotificationBar'
 import InputAdornment from '@material-ui/core/InputAdornment';
-import { strengthIndicator, StrengthCaption } from 'components/PasswordStrength';
+import NotificationBar from 'components/NotificationBar'
+import PasswordStrength from 'components/PasswordStrength';
+import Logo from 'components/Logo';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -38,7 +39,7 @@ const mapStateToProps = stores => ({
 });
 @inject(mapStateToProps)
 @observer
-class SignupPage extends Component {
+class SignupPage extends React.Component {
 
   state = {
     user: {
@@ -46,8 +47,7 @@ class SignupPage extends Component {
       password: '',
       firstName: '',
       lastName: ''
-    },
-    submitted: false
+    }
   };
 
   componentDidMount() {
@@ -65,80 +65,55 @@ class SignupPage extends Component {
         [name]: target.value
       }
     });
-    this.isValid(name);
   };
 
-  isValid = (name) => {
-    let emailError, passwordError, firstNameError, lastNameError;
-    const value = this.state.user[name];
-    if (name === 'email') {
-      if (!value) {
-        emailError = 'Email is required';
-      } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(value)) {
-        emailError = 'Invalid email address';
-      }
+  validate = () => {
+    const { user } = this.state;
+    const newState = {
+      emailError: null,
+      passwordError: null,
+      firstNameError: null,
+      lastNameError: null
+    };
+    if (!user.email) {
+      newState.emailError = <FormattedMessage id="common.instructions.valueRequired"/>;
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(user.email)) {
+      newState.emailError = 'Invalid email address';
     }
-    if (name === 'password') {
-      if (!value) {
-        passwordError = 'Password is required';
-      } else if (!this.isValidPassword(value)) {
-        passwordError = 'Weak password. Must contain at least 6 characters, \
-          one or more uppercase, one or more lowercase, one or more numeric';
-      }
-      // } else if (!/(?=^.{8,}$)(?=.*\d)(?=.*[!@#$%^&*]+)(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/i.test(value)) {
-      //   passwordError = 'Weak password. Must contain at least 8 characters, \
-      //     one or more uppercase, one or more lowercase, one or more numeric, \
-      //     one or more special characters';
-      // }
+    if (!user.password) {
+      newState.passwordError = <FormattedMessage id="common.instructions.valueRequired"/>;
+    } else if (this.strength < 2) {
+      newState.passwordError = 'Weak password. Must contain at least 6 characters, \
+        one or more uppercase, one or more lowercase, one or more numeric';
     }
-    if (name === 'firstName') {
-      if (!value) {
-        firstNameError = 'First name is required';
-      }
+    if (!user.firstName) {
+      newState.firstNameError = <FormattedMessage id="common.instructions.valueRequired"/>;
     }
-    if (name === 'lastName') {
-      if (!value) {
-        lastNameError = 'Last name is required';
-      }
+    if (!user.lastName) {
+      newState.lastNameError = <FormattedMessage id="common.instructions.valueRequired"/>;
     }
-    this.setState({
-      emailError,
-      passwordError,
-      firstNameError,
-      lastNameError
-    });
-    return !emailError && !passwordError && !firstNameError && !lastNameError;
+    this.setState(newState);
+    return !newState.emailError && !newState.passwordError && !newState.firstNameError && !newState.lastNameError;
   };
 
   handleSubmit = e => {
     e.preventDefault();
-    this.setState({
-      submitted: true
-    });
+
     const {
       user
     } = this.state;
-    if (this.isValid('email') && this.isValid('firstName')
-        && this.isValid('lastName') && this.isValid('password')) {
+    if (this.validate()) {
       this.props.userStore.register(user);
     }
-  };
-
-  isValidPassword = (value) => {
-
-    const strength = strengthIndicator(value);
-    return strength >= 2;
   };
 
   render() {
 
     const { registering, registered, userStore, classes } = this.props;
-    const { user, emailError, passwordError, firstNameError, lastNameError, submitted } = this.state;
+    const { user, emailError, passwordError, firstNameError, lastNameError } = this.state;
 
     // if registration is successful, take user to login
     if (registered) { return <Redirect to="/login" /> }
-
-    const strength = strengthIndicator(user.password);
 
     return (
       <div className={styles}>
@@ -158,61 +133,66 @@ class SignupPage extends Component {
             <h1>Create an account</h1>
 
             <TextField
-              id="email"
               autoComplete="username"
               label="Email"
               value={user.email}
               autoFocus
               className="text-md"
               margin="normal"
-              helperText={submitted && emailError}
+              helperText={emailError}
               fullWidth
-              error={submitted && !!emailError}
+              error={Boolean(emailError)}
               onChange={this.handleChange('email')}
             />
             <div className="row">
             <TextField
-              id="firstName"
               autoComplete="given-name"
               label="First"
               value={user.firstName}
               className="text-md"
               margin="normal"
-              helperText={submitted && firstNameError}
-              error={submitted && !!firstNameError}
+              helperText={firstNameError}
+              error={Boolean(firstNameError)}
               onChange={this.handleChange('firstName')}
             />
             <span className="spacer"/>
             <TextField
-              id="lastName"
               autoComplete="family-name"
               label="Last"
               value={user.lastName}
               className="text-md"
               margin="normal"
-              helperText={submitted && lastNameError}
-              error={submitted && !!lastNameError}
+              helperText={lastNameError}
+              error={Boolean(lastNameError)}
               onChange={this.handleChange('lastName')}
             />
             </div>
-            <TextField
-              id="password"
-              autoComplete="new-password"
-              label="Password"
-              type="password"
-              className="text-md"
-              margin="normal"
-              helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
-              fullWidth
-              InputProps={{
-                endAdornment: <InputAdornment position="end" disableTypography>
-                  {user.password && <StrengthCaption strength={strength}/>}
-                </InputAdornment>
+            <PasswordStrength
+              value={ user.password }
+              onStrengthCheck={strength => {
+                this.strength = strength;
               }}
-              value={user.password}
-              error={submitted && !!passwordError}
-              onChange={this.handleChange('password')}
+              render={({value, StrengthCaption}) => (
+                <TextField
+                  autoComplete="new-password"
+                  label="Password"
+                  type="password"
+                  className="text-md"
+                  margin="normal"
+                  helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
+                  fullWidth
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end" disableTypography>
+                      {value && StrengthCaption}
+                    </InputAdornment>
+                  }}
+                  value={value}
+                  error={Boolean(passwordError)}
+                  onChange={this.handleChange('password')}
+                />
+              )}
             />
+
             <Button
               type="submit"
               variant="contained"

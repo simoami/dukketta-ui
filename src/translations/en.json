@@ -17,6 +17,7 @@
   "common.labels.flow": "Flow",
   "common.labels.assembly": "Assembly",
   "common.labels.options": "Options",
+  "common.instructions.valueRequired": "Must specify a value",
   "common.instructions.selectOption": "Select an option",
   "common.instructions.provideName": "Provide a name",
   "common.instructions.provideDescription": "Provide a description",
