@@ -476,7 +476,6 @@ class FlowPricing extends React.Component {
               <Typography variant="display1"><FormattedMessage id="flows.common.unitPrice.label" /></Typography>
               <Typography variant="body1">How much will it cost?</Typography>
               <TextField
-                autoFocus
                 type="number"
                 margin="none"
                 helperText={unitPriceError}
@@ -490,7 +489,6 @@ class FlowPricing extends React.Component {
               <Typography variant="display1"><FormattedMessage id="flows.common.assetUsefulLife.label"/></Typography>
               <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>
               <TextField
-                autoFocus
                 type="number"
                 margin="none"
                 helperText={assetUsefulLifeError}

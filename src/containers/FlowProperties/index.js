@@ -170,7 +170,6 @@ class FlowProperties extends React.Component {
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
-                autoFocus
                 margin="none"
                 label={<FormattedMessage id="common.labels.name" />}
                 placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
