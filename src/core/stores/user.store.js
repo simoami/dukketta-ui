@@ -123,7 +123,7 @@ export default class UserStore {
           runInAction(() => {
             this.processing = false;
             this.error = error;
-            this.notificationStore.error(error);
+            this.notificationStore.error(error.message);
           });
         }
       );
@@ -170,7 +170,8 @@ export default class UserStore {
           runInAction(() => {
             this.processing = false;
             this.error = error;
-            this.notificationStore.error(error);
+            const message = error.statusCode === 401 ? 'Invalid token' : error.message;
+            this.notificationStore.error(message);
           });
         }
       );

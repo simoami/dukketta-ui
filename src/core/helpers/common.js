@@ -67,6 +67,25 @@ function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   )[0];
 }
 
+function handleResponse(response) {
+  if (!response.ok) {
+    return response.json()
+      .then((res) => {
+        if (res && res.error) {
+          return Promise.reject(res.error);
+        }
+        const error = new Error(response.statusText);
+        error.statusCode = response.status;
+        return Promise.reject(error)
+      });
+  }
+  if (response.status === 204 || response.status === 205) {
+    return null;
+  }
+  return response.json();
+}
+
+
 export {
   isLocal,
   copy,
@@ -75,5 +94,6 @@ export {
   isKeyPrintable,
   isCtrlKeyHeldDown,
   toJson,
-  resolveBrowserLocale
+  resolveBrowserLocale,
+  handleResponse
 };

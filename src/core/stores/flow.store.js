@@ -57,11 +57,11 @@ export default class FlowStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            if (this.error === 'Unauthorized') {
+            if (error.statusCode === 401) {
               this.authStore.requireLogin();
               return;
             }
-            this.notificationStore.error(error);
+            this.notificationStore.error(error.message);
           });
         }
       );
@@ -85,11 +85,11 @@ export default class FlowStore {
           runInAction(() => {
             this.loading = false;
             this.error = error;
-            if (this.error === 'Unauthorized') {
+            if (error.statusCode === 401) {
               this.authStore.requireLogin();
               return;
             }
-            this.notificationStore.error(error);
+            this.notificationStore.error(error.message);
           });
         }
       );
@@ -117,11 +117,11 @@ export default class FlowStore {
           runInAction(() => {
             this.creating = false;
             this.error = error;
-            if (this.error === 'Unauthorized') {
+            if (error.statusCode === 401) {
               this.authStore.requireLogin();
               return;
             }
-            this.notificationStore.error(error);
+            this.notificationStore.error(error.message);
           });
         }
       );
@@ -149,11 +149,11 @@ export default class FlowStore {
           runInAction(() => {
             this.updating = false;
             this.error = error;
-            if (this.error === 'Unauthorized') {
+            if (error.statusCode === 401) {
               this.authStore.requireLogin();
               return;
             }
-            this.notificationStore.error(error);
+            this.notificationStore.error(error.message);
           });
         }
       );
@@ -183,11 +183,11 @@ export default class FlowStore {
           runInAction(() => {
             this.deleting = false;
             this.error = error;
-            if (this.error === 'Unauthorized') {
+            if (error.statusCode === 401) {
               this.authStore.requireLogin();
               return;
             }
-            this.notificationStore.error(error);
+            this.notificationStore.error(error.message);
           });
         }
       );

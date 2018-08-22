@@ -921,16 +921,3 @@ function getAll() {
   // return fetch(`${serverUrl}/assembly/${id}/flows`, requestOptions).then(handleResponse);
   return Promise.resolve(data);
 }
-
-// function handleResponse(response) {
-//   if (!response.ok) {
-// return response.json()
-//   .then((res) => {
-//     return Promise.reject(res && res.error ? res.error.message : response.statusText)
-//   });
-//   }
-//   if (response.status === 204 || response.status === 205) {
-//     return null;
-//   }
-//   return response.json();
-// }

@@ -1,4 +1,5 @@
 import { authHeader } from 'core/helpers/auth-header';
+import { handleResponse } from 'core/helpers/common';
 
 export const flowService = {
   getAllByAssemblyId,
@@ -56,20 +57,4 @@ function deleteById(id) {
   };
 
   return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
-}
-
-function handleResponse(response) {
-  if (!response.ok) {
-    return response.json()
-      .then((res) => {
-        return Promise.reject(res && res.error ? res.error.message : response.statusText)
-      });
-  }
-  if (response.status === 401) {
-    return Promise.reject('Unauthorized');
-  }
-  if (response.status === 204 || response.status === 205) {
-    return null;
-  }
-  return response.json();
 }
