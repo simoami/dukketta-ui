@@ -6,7 +6,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import { copy, classnames }         from 'core/helpers/common';
 
 // Components
-import { FormattedMessage, injectIntl } from 'react-intl';
+import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl';
 import CircularProgress                 from '@material-ui/core/CircularProgress';
 import Fade                             from '@material-ui/core/Fade';
 import Divider                          from '@material-ui/core/Divider';
@@ -181,14 +181,16 @@ class FlowPricing extends React.Component {
 
     const { classes, entity } = this.props;
     const startYear = entity.project && entity.project.year || 0;
+    const hasYear = startYear > 0;
     const year = Math.ceil((index + 1) / 12);
     const month = (index % 12) + 1;
+    const monthLabel = hasYear ? <FormattedDate value={ new Date(year, month - 1, 1) } month="short"/> : `M${month}`;
     return month === 1 ?
       (<span>
-        <span className={classes.headerYear}>{ startYear > 0 ? startYear + year - 1 : `Y${year}`}</span>
-        <span className={classes.headerMonth}>M{month}</span>
+        <span className={classes.headerYear}>{ hasYear ? startYear + year - 1 : `Y${year}`}</span>
+        <span className={classes.headerMonth}>{ monthLabel }</span>
       </span>) :
-      <span>M{month}</span>;
+      <span>{monthLabel}</span>;
   };
 
   yearsHeaderRenderer = () => {
