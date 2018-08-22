@@ -194,9 +194,9 @@ class Profile extends React.Component {
           <FormattedMessage id="account.profile.section.verifyAccount"/>
         </Typography>
 
-        {/*<Typography variant="subheading">*/}
-          {/*<FormattedMessage id="account.profile.section.verifyAccount.description"/>*/}
-        {/*</Typography>*/}
+        <Typography variant="subheading">
+          <FormattedMessage id="account.profile.section.verifyAccount.description"/>
+        </Typography>
 
         <Grid container spacing={24}>
           {profile && profile.emailVerified &&
@@ -214,7 +214,7 @@ class Profile extends React.Component {
               <FormattedMessage id="account.profile.verifyAccount.instructions"/>
             </div>
             <Button variant="outlined" color="secondary" onClick={this.onResend} className={classes.button}>
-              {processing && action === 'resend' ? <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> : <FormattedMessage id="common.actions.resend" />}
+              {processing && action === 'resend' ? <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> : <FormattedMessage id="account.profile.verifyAccount.resendLink" />}
             </Button>
           </Grid>
           }
