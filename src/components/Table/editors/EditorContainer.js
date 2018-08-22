@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import SimpleTextEditor from './SimpleTextEditor';
+import SimpleNumericEditor from './SimpleNumericEditor';
 import { classnames, isFunction, isKeyPrintable, isCtrlKeyHeldDown } from 'core/helpers/common';
 
 class EditorContainer extends React.Component {
@@ -95,6 +96,9 @@ class EditorContainer extends React.Component {
     }
     if (isFunction(CustomEditor)) {
       return <CustomEditor ref={editorRef} {...editorProps} />;
+    }
+    if (CustomEditor === 'numeric') {
+      return <SimpleNumericEditor ref={editorRef} column={this.props.column} value={this.getInitialValue()} onBlur={this.commit} rowMetaData={this.getRowMetaData()} onKeyDown={() => {}} commit={() => {}}/>;
     }
 
     return <SimpleTextEditor ref={editorRef} column={this.props.column} value={this.getInitialValue()} onBlur={this.commit} rowMetaData={this.getRowMetaData()} onKeyDown={() => {}} commit={() => {}}/>;
