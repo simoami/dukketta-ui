@@ -402,10 +402,7 @@ theme = {
         padding: `${theme.spacing.unit}px ${theme.spacing.unit * 1.5}px`
       },
       popper: {
-        pointerEvents: 'none',
-        '&$open': {
-          pointerEvents: 'none'
-        }
+        pointerEvents: 'none'
       }
     },
     MuiMenuItem: {
