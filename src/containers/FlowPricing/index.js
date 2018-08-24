@@ -3,7 +3,7 @@ import PropTypes              from 'prop-types';
 import { compose }            from 'recompose';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
-import { copy, classnames }         from 'core/helpers/common';
+import { copy, classnames }   from 'core/helpers/common';
 
 // Components
 import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl';
@@ -25,6 +25,7 @@ import ArrowIcon                        from '@material-ui/icons/PlayArrow';
 import Table, { TableColumn }           from 'components/Table';
 import HelpIcon                         from 'components/HelpIcon';
 import AutofillPricingDialog            from './components/AutofillPricingDialog'
+import Currency                         from 'components/Currency';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -119,6 +120,7 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   entity: stores.entityStore.item,
+  project: stores.entityStore.item && stores.entityStore.item.project,
   pricing: stores.flowPricingStore.viewModel,
   years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
@@ -179,8 +181,8 @@ class FlowPricing extends React.Component {
 
   periodHeaderRenderer = (column, index) => {
 
-    const { classes, entity } = this.props;
-    const startYear = entity.project && entity.project.year || 0;
+    const { classes, project } = this.props;
+    const startYear = project && project.year || 0;
     const hasYear = startYear > 0;
     const year = Math.ceil((index + 1) / 12);
     const month = (index % 12) + 1;
@@ -456,7 +458,7 @@ class FlowPricing extends React.Component {
   render() {
 
     const { unitPriceError, assetUsefulLifeError } = this.state;
-    const { classes, pricing, properties, loadingProperties, loadingPricing, updatingProperties, updatingPricing, flowStore } = this.props;
+    const { classes, pricing, properties, project, loadingProperties, loadingPricing, updatingProperties, updatingPricing, flowStore } = this.props;
     const rowCount = this.getRowCount();
     if (rowCount) {
       this.generateRows();
@@ -465,6 +467,7 @@ class FlowPricing extends React.Component {
     const updating = updatingProperties || updatingPricing;
     const loading = loadingProperties || loadingPricing;
     const intraAsset = flowStore.isIntraAsset(properties);
+    const currency = project && project.currency;
 
     return (
       <React.Fragment>
@@ -481,6 +484,10 @@ class FlowPricing extends React.Component {
                 type="number"
                 margin="none"
                 helperText={unitPriceError}
+                InputLabelProps={{ shrink: true }}
+                InputProps={{
+                  startAdornment: <InputAdornment position="start" disableTypography><Currency currency={currency} /></InputAdornment>
+                }}
                 error={!!unitPriceError}
                 value={String(properties.unitPrice) || ''}
                 onChange={this.onChange('unitPrice')}
@@ -494,11 +501,11 @@ class FlowPricing extends React.Component {
                 type="number"
                 margin="none"
                 helperText={assetUsefulLifeError}
-                error={!!assetUsefulLifeError}
                 InputLabelProps={{ shrink: true }}
                 InputProps={{
                   endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption"><FormattedMessage id="flows.pricing.years.label"/></Typography></InputAdornment>
                 }}
+                error={!!assetUsefulLifeError}
                 value={String(properties.assetUsefulLife) || ''}
                 onChange={this.onChange('assetUsefulLife')}
               />

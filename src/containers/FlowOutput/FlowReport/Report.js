@@ -18,12 +18,12 @@ const styles = theme => ({
 class Report extends React.PureComponent {
 
   render() {
-    const {classes, children, columns, period} = this.props;
+    const {classes, children, columns, period, startYear} = this.props;
 
     return (
       <div className={classes.root}>
         <div className={classes.wrapper}>
-          <ReportHeaderRow columns={columns} period={period}/>
+          <ReportHeaderRow columns={columns} period={period} startYear={startYear}/>
           {children}
         </div>
       </div>
@@ -38,6 +38,7 @@ Report.propTypes = {
     PropTypes.node
   ]),
   columns: PropTypes.number,
+  startYear: PropTypes.number,
   period: PropTypes.oneOf(['year', 'month'])
 };
 

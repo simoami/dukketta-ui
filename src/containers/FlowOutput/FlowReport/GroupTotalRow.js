@@ -4,7 +4,7 @@ import { withStyles }         from '@material-ui/core/styles';
 
 import Typography             from '@material-ui/core/Typography';
 import HelpIcon               from 'components/HelpIcon';
-import { FormattedNumber }    from 'react-intl';
+import Currency               from 'components/Currency';
 
 const styles = theme => ({
   root: {
@@ -44,9 +44,9 @@ const styles = theme => ({
 class GroupTotalRow extends React.PureComponent {
 
   getCells() {
-    const {classes, data} = this.props;
+    const {classes, data, currency} = this.props;
     return data.map((value, index) => <div key={`data-cell-${index}`} className={classes.column}>
-      <FormattedNumber format="currency-report" value={value} />
+      <Currency currency={currency} value={value} />
     </div>);
   }
 
@@ -76,11 +76,13 @@ GroupTotalRow.propTypes = {
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
-  data: PropTypes.arrayOf(PropTypes.number)
+  data: PropTypes.arrayOf(PropTypes.number),
+  currency: PropTypes.oneOf(['usd', 'eur'])
 };
 
 GroupTotalRow.defaultProps = {
   titleWidth: 200,
+  currency: 'usd',
   data: []
 };
 

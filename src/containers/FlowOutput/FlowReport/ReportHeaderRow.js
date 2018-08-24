@@ -31,7 +31,7 @@ const styles = theme => ({
     display: 'inline-block',
     textAlign: 'center',
     fontWeight: theme.typography.fontWeightRegular,
-    fontSize: '80%',
+    fontSize: '90%',
     width: 70
   }
 
@@ -40,11 +40,11 @@ const styles = theme => ({
 class ReportHeaderRow extends React.PureComponent {
 
   getCells() {
-    const {classes, columns, period} = this.props;
+    const {classes, columns, period, startYear} = this.props;
     const cells = [];
     const prefix = period === 'year' ? 'Y' : 'M';
     for(let i=0; i < columns; i++) {
-      cells.push(<div key={`data-cell-${i}`} className={classes.column}>{`${prefix}${i+1}`}</div>);
+      cells.push(<div key={`data-cell-${i}`} className={classes.column}>{startYear > 0 ? startYear + i : `${prefix}${i+1}`}</div>);
     }
     return cells;
   }
@@ -78,6 +78,7 @@ ReportHeaderRow.propTypes = {
   titleWidth: PropTypes.number,
   description: PropTypes.string,
   columns: PropTypes.number,
+  startYear: PropTypes.number,
   period: PropTypes.oneOf(['year', 'month'])
 };
 

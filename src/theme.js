@@ -334,6 +334,9 @@ theme = {
       input: {
         padding: '6px 0'
       },
+      inputType: {
+        height: 'inherit'
+      },
       multiline: {
         padding: '6px 0'
       }
