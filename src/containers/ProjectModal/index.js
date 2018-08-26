@@ -132,6 +132,13 @@ class ProjectModal extends React.Component {
       monthPickerAnchorEl: null
     });
   };
+  onMonthFieldKeyDown = event => {
+    // 'space', 'up', 'down'
+    if ([32, 38, 40].indexOf(event.keyCode) !== -1) {
+      event.preventDefault();
+      this.onMonthPickerClick(event)
+    }
+  };
 
 
 
@@ -201,12 +208,13 @@ class ProjectModal extends React.Component {
                 value={ formattedPeriod }
                 InputLabelProps={{shrink: true}}
                 InputProps={{
-                  readOnly: true,
+                  //readOnly: true,
                   endAdornment: <InputAdornment position="end"><DateRangeIcon className={classes.pickerIcon} /></InputAdornment>
                 }}
                 aria-owns={monthPickerAnchorEl ? 'month-picker' : null}
                 aria-haspopup="true"
                 onClick={this.onMonthPickerClick}
+                onKeyDown={this.onMonthFieldKeyDown}
               />
             </Grid>
             <Grid item xs={12} md={6}>

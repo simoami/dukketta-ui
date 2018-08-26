@@ -8,6 +8,7 @@ module.exports = {
   PauseBreak: 19,
   CapsLock: 20,
   Escape: 27,
+  Spacebar: 32,
   PageUp: 33,
   PageDown: 34,
   End: 35,
