@@ -13,8 +13,6 @@ const paths = require('./paths');
 // const OfflinePlugin = require('offline-plugin');
 // const pkg = require('../package.json');
 
-//require('babel-polyfill');
-
 module.exports = ({production = false, ssr = false, lite = false} = {}) => {
 
   process.env.NODE_ENV = production ? 'production' : 'development';
@@ -51,10 +49,6 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   };
 
   const webpackConfig = {
-    // entry: [
-    //   'babel-polyfill',
-    //   paths.appSrc
-    // ],
     entry: {
       app: [paths.appIndexJs]
       // vendors: (lite ? [] : [paths.stdLibJs]).concat(['react', 'react-dom'])
@@ -200,11 +194,17 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
     // DEVELOPMENT
     devtool: sourceMap,
     devServer: {
-      inline: true,
+      inline: false,
       progress: true,
       contentBase: './public',
       host: 'localhost',
-      port: 3000
+      port: 3000,
+      proxy: {
+        '/api': {
+          target: 'http://localhost:5000',
+          secure: false
+        }
+      }
     }
   };
 

@@ -1,5 +1,17 @@
 {
-  "presets": [["env", {"modules": false}], "react-app"],
+  "presets": [
+    [
+      "env",
+      {
+        "targets": {
+          "safari": 10
+        },
+        "modules": false,
+        "useBuiltIns": true
+      }
+    ],
+    "react-app"
+  ],
   "plugins": [
     "transform-decorators-legacy",
     "syntax-dynamic-import",

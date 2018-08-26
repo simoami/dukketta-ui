@@ -138,7 +138,7 @@ class FlowProperties extends React.Component {
 
   filterBSSubcategories = (option) => {
     const { properties } = this.props;
-    return option.flowType.split(',').includes(properties.type)
+    return option.selectable && option.flowType.split(',').includes(properties.type)
       && (!option.cashFlow || option.cashFlow.split(',').includes(properties.cashFlow))
       && (!option.profitLoss || option.profitLoss.split(',').includes(properties.profitLoss))
       && option.balanceSheet === properties.balanceSheet;

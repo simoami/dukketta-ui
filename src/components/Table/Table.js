@@ -135,20 +135,21 @@ class Table extends React.Component {
 
     this.hStickies = this.gridRef.current.querySelectorAll('[data-sticky-horizontal]');
     this.vStickies = this.gridRef.current.querySelectorAll('[data-sticky-vertical]');
+    this.onScroll = this.onScroll.bind(this);
   }
 
-  onScroll = (params) => {
+  onScroll(params) {
 
     if (this.hStickies) {
-      this.hStickies.forEach((el) => el.style.left = `${-params.scrollLeft}px`);
+      Array.prototype.forEach.call(this.hStickies, (el) => el.style.left = `${-params.scrollLeft}px`);
     }
     if (this.vStickies) {
-      this.vStickies.forEach((el) => el.style.top = `${params.scrollLeft}px`);
+      Array.prototype.forEach.call(this.vStickies, (el) => el.style.top = `${params.scrollLeft}px`);
     }
     if (this.props.onScroll) {
       this.props.onScroll(params);
     }
-  };
+  }
 
   getColumn = (idx) => {
     return getColumn(this.gridOptions.columns, idx);

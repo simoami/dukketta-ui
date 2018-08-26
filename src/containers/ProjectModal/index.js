@@ -6,7 +6,7 @@ import { copy }               from 'core/helpers/common';
 import { FormattedMessage }   from 'react-intl';
 
 // Components
-import Dialog                 from '@material-ui/core/Dialog'
+import Dialog                 from '@material-ui/core/Dialog';
 import DialogContent          from '@material-ui/core/DialogContent';
 import DialogActions          from '@material-ui/core/DialogActions';
 import DialogTitle            from '@material-ui/core/DialogTitle';
@@ -15,7 +15,7 @@ import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 import MenuItem               from '@material-ui/core/MenuItem';
-import NotificationBar        from 'components/NotificationBar'
+import NotificationBar        from 'components/NotificationBar';
 
 const styles = () => ({
   buttonProgress: {

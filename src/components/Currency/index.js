@@ -7,7 +7,7 @@ const currencies = {
   eur: { symbol: '€', code: 'EUR', name: 'Euros'}
 };
 const Currency = ({ currency, display, value }) => {
-  const unit = currencies[currency];
+  const unit = currencies[currency || 'usd'];
   if (typeof value === 'undefined') {
     return (<span>{unit[display]}</span>);
   }

@@ -33,8 +33,38 @@ function renderApp(app) {
   );
 }
 
-renderApp(<App />);
+ensureFetch()
+  .then(ensureIntl)
+  .then(() => renderApp(<App />));
 
+function ensureFetch() {
+  if ('fetch' in window) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    require.ensure([
+      'whatwg-fetch'
+    ], (require) => {
+      require('whatwg-fetch');
+      resolve();
+    }, 'fetch');
+  });
+}
+function ensureIntl() {
+  if ('Intl' in window) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    require.ensure([
+      'intl',
+      'intl/locale-data/jsonp/en.js'
+    ], (require) => {
+      require('intl');
+      require('intl/locale-data/jsonp/en.js');
+      resolve();
+    }, 'intl');
+  });
+}
 
 // if (module.hot) {
 //   module.hot.accept('containers/App', () => {
