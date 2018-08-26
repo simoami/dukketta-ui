@@ -1,9 +1,11 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
 import { copy }               from 'core/helpers/common';
-import { FormattedMessage }   from 'react-intl';
+import {FormattedMessage, injectIntl} from 'react-intl';
+import {compose}              from 'recompose';
+import { withStyles }         from '@material-ui/core/styles';
+import withMobileDialog       from '@material-ui/core/withMobileDialog';
 
 // Components
 import Dialog                 from '@material-ui/core/Dialog';
@@ -14,16 +16,22 @@ import Button                 from '@material-ui/core/Button';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
+import InputAdornment         from '@material-ui/core/InputAdornment';
 import MenuItem               from '@material-ui/core/MenuItem';
 import NotificationBar        from 'components/NotificationBar';
+import MonthPicker            from 'components/MonthPicker';
+import DateRangeIcon          from '@material-ui/icons/DateRange';
 
-const styles = () => ({
+const styles = theme => ({
   buttonProgress: {
     position: 'absolute',
     top: '50%',
     left: '50%',
     marginTop: -12,
     marginLeft: -12
+  },
+  pickerIcon: {
+    color: theme.standards.colors.gray[500]
   }
 });
 
@@ -43,7 +51,8 @@ class ProjectModal extends React.Component {
     project: {},
     creating: false,
     updating: false,
-    open: false
+    open: false,
+    monthPickerAnchorEl: null
   };
 
   componentDidUpdate() {
@@ -59,10 +68,10 @@ class ProjectModal extends React.Component {
     if (nextProps.open && !open) {
       // just opening dialog, so copy attributes from passed external prop
       const project = Object.assign({},
-        copy(nextProps.project, ['id', 'name', 'description', 'year', 'currency', 'userId'])
+        copy(nextProps.project, ['id', 'name', 'description', 'period', 'currency', 'userId'])
       );
       if (!project.id) {
-        project.year = (new Date).getFullYear() + 1; // default to next year
+        project.period = `${new Date().getFullYear()+1}-01-01`; // default to next year
         project.currency = 'usd';
       }
       return {
@@ -92,7 +101,12 @@ class ProjectModal extends React.Component {
 
   onChange = name => ({ target: { value } }) => {
     const newState = Object.assign({}, this.state);
-    newState.project[name] = value;
+    if (name === 'period') {
+      const dateString = value ? new Date(value.year, value.month, 1).toISOString() : '';
+      newState.project.period = dateString.split('T')[0];
+    } else {
+      newState.project[name] = value;
+    }
     this.setState(newState);
   };
 
@@ -106,6 +120,20 @@ class ProjectModal extends React.Component {
     this.state = { project: {}, open: false };
   };
 
+  onMonthPickerClick = event => {
+    this.setState({
+      monthPickerAnchorEl: event.currentTarget
+    });
+  };
+
+  onMonthPickerClose = () => {
+    this.setState({
+      monthPickerAnchorEl: null
+    });
+  };
+
+
+
   render() {
 
     /* eslint-disable no-unused-vars */
@@ -116,6 +144,7 @@ class ProjectModal extends React.Component {
       creating,
       updating,
       error,
+      intl,
       onClose,
       onConfirm,
       projectStore,
@@ -123,8 +152,8 @@ class ProjectModal extends React.Component {
       ...props
     } = this.props;
 
-    const { project: { id, name, description, year, currency } } = this.state;
-
+    const { project: { id, name, description, period, currency }, monthPickerAnchorEl } = this.state;
+    const formattedPeriod = period ? intl.formatDate(new Date(period), {year: 'numeric', month: 'short'}) : '';
     return (
       <Dialog
         open={open}
@@ -166,11 +195,17 @@ class ProjectModal extends React.Component {
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
-                type="number"
                 margin="none"
-                label="Starting Year"
-                value={ year || '' }
-                onChange={this.onChange('year')}
+                label="Starting Period"
+                value={ formattedPeriod }
+                InputLabelProps={{shrink: true}}
+                InputProps={{
+                  readOnly: true,
+                  endAdornment: <InputAdornment position="end"><DateRangeIcon className={classes.pickerIcon} /></InputAdornment>
+                }}
+                aria-owns={monthPickerAnchorEl ? 'month-picker' : null}
+                aria-haspopup="true"
+                onClick={this.onMonthPickerClick}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -182,8 +217,8 @@ class ProjectModal extends React.Component {
                 value={ currency || '' }
                 onChange={this.onChange('currency')}
               >
-                <MenuItem value="usd">US Dollars</MenuItem>
-                <MenuItem value="eur">Euro</MenuItem>
+                <MenuItem value="usd">USD - US Dollars</MenuItem>
+                <MenuItem value="eur">EUR - Euros</MenuItem>
               </TextField>
             </Grid>
           </Grid>
@@ -199,6 +234,27 @@ class ProjectModal extends React.Component {
             }
           </Button>
         </DialogActions>
+        <MonthPicker
+          id="month-picker"
+          open={Boolean(monthPickerAnchorEl)}
+          anchorEl={monthPickerAnchorEl}
+          year={new Date(period).getFullYear()}
+          month={new Date(period).getMonth() + 1}
+          onClose={this.onMonthPickerClose}
+          onSet={value => {
+            this.onChange('period')({ target: { value }});
+            this.onMonthPickerClose();
+          }}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'center'
+          }}
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: 'center'
+          }}
+        />
+
       </Dialog>
     );
   }
@@ -211,4 +267,8 @@ ProjectModal.propTypes = {
   onConfirm: PropTypes.func.isRequired
 };
 
-export default withStyles(styles)(ProjectModal);
+export default compose(
+  withStyles(styles),
+  injectIntl,
+  withMobileDialog()
+)(ProjectModal);

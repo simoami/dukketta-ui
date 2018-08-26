@@ -5,6 +5,7 @@
   "navigation.reports": "Reports",
 
   "common.actions.cancel": "Cancel",
+  "common.actions.clear": "Clear",
   "common.actions.back": "Back",
   "common.actions.next": "Next",
   "common.actions.create": "Create",
@@ -21,6 +22,7 @@
   "common.instructions.selectOption": "Select an option",
   "common.instructions.provideName": "Provide a name",
   "common.instructions.provideDescription": "Provide a description",
+  "common.calendar.months.short": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 
   "projects.addEntity.defaultAssembly": "Initialize with default assembly",
 
