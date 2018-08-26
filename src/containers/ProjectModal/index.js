@@ -71,7 +71,8 @@ class ProjectModal extends React.Component {
         copy(nextProps.project, ['id', 'name', 'description', 'period', 'currency', 'userId'])
       );
       if (!project.id) {
-        project.period = `${new Date().getFullYear()+1}-01-01`; // default to next year
+        // project.period = `${new Date().getFullYear()+1}-01-01`; // default to next year
+        project.period = '';
         project.currency = 'usd';
       }
       return {
