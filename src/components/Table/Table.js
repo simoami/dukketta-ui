@@ -229,23 +229,26 @@ class Table extends React.Component {
   };
 
   onCellClick = (cell, e) => {
+    if (this.isSelected(cell)) {
+      this.onCellDoubleClick(cell, e);
+      return;
+    }
     this.onSelect(cell);
 
     if (this.props.onRowClick && typeof this.props.onRowClick === 'function') {
       this.props.onRowClick(cell.rowIdx, this.props.rowGetter(cell.rowIdx), this.getColumn(cell.absoluteIdx));
     }
-
     if (e) {
       e.stopPropagation();
     }
   };
 
-  onCellFocus = (cell) => {
-    this.onSelect(cell);
+  onCellFocus = (/*cell*/) => {
+    //this.onSelect(cell);
   };
 
   onCellDoubleClick = (cell, e) => {
-    this.onSelect(cell);
+    // this.onSelect(cell);
     if (this.props.onRowDoubleClick && typeof this.props.onRowDoubleClick === 'function') {
       this.props.onRowDoubleClick(cell.rowIdx, this.props.rowGetter(cell.rowIdx), this.getColumn(cell.absoluteIdx));
     }
@@ -428,6 +431,11 @@ class Table extends React.Component {
 
   isActive = () => {
     return this.state.selected.active === true;
+  };
+
+  isSelected = (cell) => {
+    const { absoluteIdx, rowIdx } = this.state.selected;
+    return absoluteIdx === cell.absoluteIdx && rowIdx === cell.rowIdx;
   };
 
 

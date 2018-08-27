@@ -176,7 +176,7 @@ class TableCell extends React.Component {
   //   return shouldUpdate;
   // }
 
-  onCellFocus = () => {
+  onCellFocus = (e) => {
     let meta = this.props.cellMetaData;
     if (meta != null && isFunction(meta.onCellFocus)) {
       meta.onCellFocus({
@@ -184,7 +184,7 @@ class TableCell extends React.Component {
         idx: this.props.idx,
         absoluteIdx: this.props.absoluteIdx,
         pinned: this.props.column.pinned || false
-      });
+      }, e);
     }
   };
 
