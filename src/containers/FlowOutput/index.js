@@ -17,6 +17,7 @@ import DataRow                from './FlowReport/DataRow';
 import SectionSubtotalRow     from './FlowReport/SectionSubtotalRow';
 import GroupTotalRow          from './FlowReport/GroupTotalRow';
 
+import BSReport from './BSReport';
 
 function TabContainer({ classes, children }) {
   return (
@@ -55,7 +56,7 @@ const mapStateToProps = stores => ({
 class FlowOutput extends React.Component {
 
   state = {
-    value: 0
+    tab: 0
   };
 
   componentDidMount() {
@@ -75,25 +76,25 @@ class FlowOutput extends React.Component {
     // this.props.flowOutputStore.getByFlowId(id);
   };
 
-  handleChange = (event, value) => {
-    this.setState({ value });
+  handleChange = (event, tab) => {
+    this.setState({ tab });
   };
 
   render() {
 
     const { classes, project } = this.props;
-    const { value } = this.state;
+    const { tab } = this.state;
     const currency = project && project.currency;
     const startYear = project && project.year;
     const data = [0, 120, 140, 160, 180, 200, 220, 240, 260, 280];
-
+    const flowId = this.props.flowId;
     return (
       <React.Fragment>
         <div className={classes.root}>
           <Grid container>
             <Grid item xs>
               <Tabs
-                value={this.state.value}
+                value={this.state.tab}
                 onChange={this.handleChange}
                 indicatorColor="primary"
                 textColor="primary"
@@ -104,7 +105,7 @@ class FlowOutput extends React.Component {
                 <Tab label="Balance Sheet" />
               </Tabs>
 
-              {value === 0 &&
+              {tab === 0 &&
               <WrappedTabContainer>
                 <Report columns={data.length} startYear={startYear}>
                   <Group>
@@ -171,7 +172,7 @@ class FlowOutput extends React.Component {
                 </Report>
               </WrappedTabContainer>
               }
-              {value === 1 &&
+              {tab === 1 &&
               <WrappedTabContainer>
                 <Report columns={data.length}>
                   <Group>
@@ -183,29 +184,9 @@ class FlowOutput extends React.Component {
                 </Report>
               </WrappedTabContainer>
               }
-              {value === 2 &&
+              {tab === 2 &&
               <WrappedTabContainer>
-                <Report columns={data.length}>
-                  <Group>
-                    <SectionRow title="Assets">
-                      <DataRow title="Cash" data={data} description={"This is a description"} />
-                      <DataRow title="Prepaid Expenses" data={data} />
-                    </SectionRow>
-                    <GroupTotalRow title="Total Assets" data={data} currency={currency} />
-                  </Group>
-                  <Group>
-                    <SectionRow title="Liabilities">
-                      <DataRow title="Accrued Expenses" data={data} />
-                      <DataRow title="Payables" data={data} />
-                      <SectionSubtotalRow title="Total Liabilities" data={data} currency={currency} />
-                    </SectionRow>
-                    <SectionRow title="Owner's Equity">
-                      <DataRow title="Retained Earnings" data={data} />
-                      <SectionSubtotalRow title="Total Equity" data={data} currency={currency} />
-                    </SectionRow>
-                    <GroupTotalRow title="Liabilities & Equity Total" data={data} currency={currency} />
-                  </Group>
-                </Report>
+                <BSReport flowId={flowId} />
               </WrappedTabContainer>
               }
 

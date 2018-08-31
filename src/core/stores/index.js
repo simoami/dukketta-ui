@@ -10,6 +10,7 @@ import FlowStore  from './flow.store';
 import FlowPresetStore  from './flow-preset.store';
 import FlowPricingStore  from './flow-pricing.store';
 import FlowForecastingStore  from './flow-forecasting.store';
+import ReportStore  from './report.store';
 import {
   projectService,
   entityService,
@@ -20,7 +21,6 @@ import {
   flowForecastingService,
   userService
 } from 'core/services';
-
 
 // Force strict mode so mutations are only allowed within actions.
 configure({ enforceActions: true });
@@ -36,7 +36,8 @@ export const flowStore = new FlowStore(flowService, assemblyStore, notificationS
 export const flowPresetStore = new FlowPresetStore(flowPresetService);
 export const flowPricingStore = new FlowPricingStore(flowPricingService, notificationStore, authStore);
 export const flowForecastingStore = new FlowForecastingStore(flowForecastingService, notificationStore, authStore);
+export const reportStore = new ReportStore(notificationStore, authStore);
 
 window.viewStore = viewStore;
 window.notificationStore = notificationStore;
-
+window.reportStore = reportStore;
