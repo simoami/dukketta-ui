@@ -13,11 +13,12 @@ import GroupTotalRow          from './FlowReport/GroupTotalRow';
 
 const styles = () => ({
   root: {
-    position: 'relative'
+    position: 'relative',
+    minHeight: 300
   },
   loading: {
     position: 'absolute',
-    top: 100,
+    top: '45%',
     left: 'calc(50% - 12px)'
 
   }
