@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {inject, observer} from 'mobx-react';
+import { withStyles }         from '@material-ui/core/styles';
+import CircularProgress       from '@material-ui/core/CircularProgress';
 
 import Report                 from './FlowReport/Report';
 import Group                  from './FlowReport/Group';
@@ -9,6 +11,17 @@ import DataRow                from './FlowReport/DataRow';
 import SectionSubtotalRow     from './FlowReport/SectionSubtotalRow';
 import GroupTotalRow          from './FlowReport/GroupTotalRow';
 
+const styles = () => ({
+  root: {
+    position: 'relative'
+  },
+  loading: {
+    position: 'absolute',
+    top: 100,
+    left: 'calc(50% - 12px)'
+
+  }
+});
 const mapStateToProps = stores => ({
   report: stores.reportStore.bsReport,
   bsReportLoading: stores.reportStore.bsReportLoading,
@@ -17,7 +30,6 @@ const mapStateToProps = stores => ({
 
 @inject(mapStateToProps)
 @observer
-
 class BSReport extends React.Component {
 
   componentDidMount() {
@@ -40,11 +52,6 @@ class BSReport extends React.Component {
   getReport = (report) => {
 
     const currency = 'usd';
-
-    if (!report) {
-      return (<div>Nothing to display</div>);
-    }
-
     const columns = report.assets.total.length;
     const assets = report.assets;
     const liabilitiesEquity = report.liabilitiesEquity;
@@ -82,17 +89,20 @@ class BSReport extends React.Component {
 
   render() {
 
-    const report = this.props.report;
+    const { classes, report, bsReportLoading } = this.props;
+
     return (
-      <div>
-        { this.getReport(report) }
+      <div className={classes.root}>
+        { bsReportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} /> }
+        { report && this.getReport(report) }
       </div>
     );
   }
 }
 
 BSReport.propTypes = {
+  classes: PropTypes.object.isRequired,
   flowId: PropTypes.string
 };
 
-export default BSReport;
+export default withStyles(styles)(BSReport);
