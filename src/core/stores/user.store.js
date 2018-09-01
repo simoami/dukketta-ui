@@ -1,5 +1,6 @@
 import { observable, action, runInAction } from 'mobx';
 import { createViewModel }  from 'mobx-utils';
+import { UserService } from 'core/services';
 
 const initialProfile = {
   id: null,
@@ -22,8 +23,7 @@ export default class UserStore {
   @observable loading = false;
   @observable processing = false;
 
-  constructor(service, notificationStore) {
-    this.service = service;
+  constructor(notificationStore) {
     this.notificationStore = notificationStore;
   }
 
@@ -40,7 +40,7 @@ export default class UserStore {
     this.loading = true;
     this.error = null;
 
-    this.service.getById('me')
+    UserService.getById('me')
       .then(
         profile => {
           runInAction(() => {
@@ -62,7 +62,7 @@ export default class UserStore {
     this.processing = true;
     this.error = null;
 
-    this.service.updateById('me', data)
+    UserService.updateById('me', data)
       .then(
         profile => {
           runInAction(() => {
@@ -86,7 +86,7 @@ export default class UserStore {
     this.registered = false;
     this.error = null;
 
-    this.service.register(data)
+    UserService.register(data)
       .then(
         profile => {
           runInAction(() => {
@@ -111,7 +111,7 @@ export default class UserStore {
     this.error = null;
     this.processing = true;
 
-    this.service.changePassword(currentPassword, newPassword)
+    UserService.changePassword(currentPassword, newPassword)
       .then(
         () => {
           runInAction(() => {
@@ -135,7 +135,7 @@ export default class UserStore {
     this.error = null;
     this.processing = true;
 
-    this.service.recoverPassword(email)
+    UserService.recoverPassword(email)
       .then(
         () => {
           runInAction(() => {
@@ -158,7 +158,7 @@ export default class UserStore {
     this.error = null;
     this.processing = true;
 
-    this.service.resetPassword(password, token)
+    UserService.resetPassword(password, token)
       .then(
         () => {
           runInAction(() => {
@@ -183,7 +183,7 @@ export default class UserStore {
     this.error = null;
     this.processing = true;
 
-    this.service.verifyEmail()
+    UserService.verifyEmail()
       .then(
         () => {
           runInAction(() => {

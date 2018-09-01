@@ -1,4 +1,5 @@
 import { observable, action, computed, runInAction } from 'mobx';
+import { EntityService } from 'core/services';
 
 export default class EntityStore {
 
@@ -10,8 +11,7 @@ export default class EntityStore {
   @observable deleting = false;
   @observable error = null;
 
-  constructor(service, projectStore, notificationStore, authStore) {
-    this.service = service;
+  constructor(projectStore, notificationStore, authStore) {
     this.projectStore = projectStore;
     this.notificationStore = notificationStore;
     this.authStore = authStore;
@@ -33,7 +33,7 @@ export default class EntityStore {
     this.items = [];
     this.error = null;
 
-    return this.service.getAllByProjectId(id)
+    return EntityService.getAllByProjectId(id)
       .then(
         items => {
           runInAction(() => {
@@ -62,7 +62,7 @@ export default class EntityStore {
     this.item = null;
     this.error = null;
 
-    this.service.getById(id)
+    EntityService.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -91,7 +91,7 @@ export default class EntityStore {
     this.item = null;
     this.error = null;
 
-    this.service.create(item)
+    EntityService.create(item)
       .then(
         item => {
           runInAction(() => {
@@ -121,7 +121,7 @@ export default class EntityStore {
     this.item = null;
     this.error = null;
 
-    this.service.update(item)
+    EntityService.update(item)
       .then(
         item => {
           runInAction(() => {
@@ -152,7 +152,7 @@ export default class EntityStore {
     this.item = null;
     this.error = null;
 
-    return this.service.deleteById(item.id)
+    return EntityService.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {

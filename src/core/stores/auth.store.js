@@ -1,4 +1,5 @@
 import { observable, action, runInAction } from 'mobx';
+import { UserService } from 'core/services';
 
 // let user = JSON.parse(localStorage.getItem('user'));
 let token = JSON.parse(localStorage.getItem('token'));
@@ -13,8 +14,7 @@ export default class AuthStore {
   @observable targetUrl = '';
   @observable me = initialState.token && initialState.token.userId;
 
-  constructor(service, userStore, notificationStore) {
-    this.service = service;
+  constructor(userStore, notificationStore) {
     this.userStore = userStore;
     this.notificationStore = notificationStore;
   }
@@ -27,7 +27,7 @@ export default class AuthStore {
 
     this.userStore.clearProfile();
 
-    this.service.login(email, password)
+    UserService.login(email, password)
       .then(
         (userId) => {
           runInAction(() => {
@@ -44,7 +44,7 @@ export default class AuthStore {
           this.notificationStore.info(`Welcome back ${profile.firstName}`);
           return;
         }
-        return this.service.getById('me')
+        return UserService.getById('me')
           .then((profile) => {
             this.userStore.setProfile(profile);
             this.notificationStore.info(`Welcome back ${profile.firstName}`);
@@ -68,7 +68,7 @@ export default class AuthStore {
     this.me = null;
     this.targetUrl = '';
     this.userStore.clearProfile();
-    return this.service.logout();
+    return UserService.logout();
   };
 
   @action

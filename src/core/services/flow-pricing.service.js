@@ -1,26 +1,10 @@
 import { authHeader } from 'core/helpers/auth-header';
 import { handleResponse } from 'core/helpers/common';
 
-export const flowPricingService = {
-  getByFlowId,
-  updateByFlowId
-};
-
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function getByFlowId(id) {
-
-  // const cashValues = [0,120,0,0,0,0,0,0,0,0,0,0];
-  // const recognitionValues = [0,0,120,0,0,0,0,0,0,0,0,0];
-  // const invoiceValues = [120,0,0,0,0,0,0,0,0,0,0,0];
-
-  // const data = {
-  //   cash: cashValues,
-  //   recognition: recognitionValues,
-  //   invoice: invoiceValues
-  // };
-  // return Promise.resolve(data);
+export function getByFlowId(id) {
 
   const requestOptions = {
     method: 'GET',
@@ -29,7 +13,7 @@ function getByFlowId(id) {
   return fetch(`${serverUrl}/flows/${id}/pricing`, requestOptions).then(handleResponse);
 }
 
-function updateByFlowId(id, data) {
+export function updateByFlowId(id, data) {
 
   const requestOptions = {
     method: 'PUT',

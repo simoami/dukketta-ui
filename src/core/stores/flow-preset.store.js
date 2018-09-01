@@ -1,6 +1,7 @@
 import { observable, action, runInAction } from 'mobx';
 import FlatToNested from 'flat-to-nested';
 import TreeModel from 'tree-model';
+import { FlowPresetService } from 'core/services';
 
 export default class FlowPresetStore {
 
@@ -9,8 +10,7 @@ export default class FlowPresetStore {
   @observable loading = false;
   @observable error = null;
 
-  constructor(service) {
-    this.service = service;
+  constructor() {
     this.flatToNested = new FlatToNested({
       parent: 'parentId'
     });
@@ -23,7 +23,7 @@ export default class FlowPresetStore {
     this.loading = true;
     this.error = null;
 
-    return this.service.getAll()
+    return FlowPresetService.getAll()
       .then(
         items => {
           runInAction(() => {

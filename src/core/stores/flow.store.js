@@ -1,8 +1,9 @@
 import { observable, action, computed, runInAction } from 'mobx';
 import { deserialize }      from 'serializr';
-import FlowModel            from './models/flow.model';
 import { createViewModel }  from 'mobx-utils';
 import { toJson }           from 'core/helpers/common';
+import { FlowService }      from 'core/services';
+import FlowModel            from './models/flow.model';
 
 export default class FlowStore {
 
@@ -16,8 +17,7 @@ export default class FlowStore {
   @observable error = null;
   @observable _viewModel;
 
-  constructor(service, assemblyStore, notificationStore, authStore) {
-    this.service = service;
+  constructor(assemblyStore, notificationStore, authStore) {
     this.assemblyStore = assemblyStore;
     this.notificationStore = notificationStore;
     this.authStore = authStore;
@@ -45,7 +45,7 @@ export default class FlowStore {
     this.loading = true;
     this.error = null;
 
-    return this.service.getAllByAssemblyId(id)
+    return FlowService.getAllByAssemblyId(id)
       .then(
         items => {
           runInAction(() => {
@@ -73,7 +73,7 @@ export default class FlowStore {
     this.loading = true;
     this.error = null;
 
-    this.service.getById(id)
+    FlowService.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -101,7 +101,7 @@ export default class FlowStore {
     this.creating = true;
     this.error = null;
 
-    this.service.create(toJson(item))
+    FlowService.create(toJson(item))
       .then(
         item => {
           runInAction(() => {
@@ -133,7 +133,7 @@ export default class FlowStore {
     this.updating = true;
     this.error = null;
 
-    this.service.updateById(id, toJson(attributes))
+    FlowService.updateById(id, toJson(attributes))
       .then(
         item => {
           runInAction(() => {
@@ -165,7 +165,7 @@ export default class FlowStore {
     this.deleting = true;
     this.error = null;
 
-    return this.service.deleteById(item.id)
+    return FlowService.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {

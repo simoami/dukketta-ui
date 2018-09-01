@@ -1,18 +1,10 @@
 import { authHeader } from 'core/helpers/auth-header';
 import { handleResponse } from 'core/helpers/common';
 
-export const projectService = {
-  getAll,
-  getById,
-  create,
-  update,
-  deleteById
-};
-
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function getAll() {
+export function getAll() {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
@@ -21,7 +13,7 @@ function getAll() {
   return fetch(`${serverUrl}/users/me/projects`, requestOptions).then(handleResponse);
 }
 
-function getById(id) {
+export function getById(id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
@@ -30,7 +22,7 @@ function getById(id) {
   return fetch(`${serverUrl}/users/me/projects/${id}`, requestOptions).then(handleResponse);
 }
 
-function create(project) {
+export function create(project) {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -40,7 +32,7 @@ function create(project) {
   return fetch(`${serverUrl}/users/me/projects`, requestOptions).then(handleResponse);
 }
 
-function update(project) {
+export function update(project) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -50,7 +42,7 @@ function update(project) {
   return fetch(`${serverUrl}/users/me/projects/${project.id}`, requestOptions).then(handleResponse);
 }
 
-function deleteById(id) {
+export function deleteById(id) {
   const requestOptions = {
     method: 'DELETE',
     headers: authHeader()

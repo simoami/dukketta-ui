@@ -1,4 +1,5 @@
 import { observable, action, computed, runInAction } from 'mobx';
+import { AssemblyService, FlowService } from 'core/services';
 
 export default class AssemblyStore {
 
@@ -10,9 +11,7 @@ export default class AssemblyStore {
   @observable deleting = false;
   @observable error = null;
 
-  constructor(service, flowService, notificationStore, authStore) {
-    this.service = service;
-    this.flowService = flowService;
+  constructor(notificationStore, authStore) {
     this.notificationStore = notificationStore;
     this.authStore = authStore;
   }
@@ -33,7 +32,7 @@ export default class AssemblyStore {
     this.items = [];
     this.error = null;
 
-    return this.service.getAll(id)
+    return AssemblyService.getAll(id)
       .then(
         items => {
           runInAction(() => {
@@ -62,7 +61,7 @@ export default class AssemblyStore {
     this.item = null;
     this.error = null;
 
-    this.service.getById(entityId, id)
+    AssemblyService.getById(entityId, id)
       .then(
         item => {
           runInAction(() => {
@@ -90,7 +89,7 @@ export default class AssemblyStore {
     this.creating = true;
     this.error = null;
 
-    this.service.create(entityId, item)
+    AssemblyService.create(entityId, item)
       .then(
         item => {
           runInAction(() => {
@@ -120,7 +119,7 @@ export default class AssemblyStore {
     this.updating = true;
     this.error = null;
 
-    this.service.updateById(entityId, item.id, attributes)
+    AssemblyService.updateById(entityId, item.id, attributes)
       .then(
         item => {
           runInAction(() => {
@@ -151,7 +150,7 @@ export default class AssemblyStore {
     this.deleting = true;
     this.error = null;
 
-    return this.service.deleteById(entityId, item.id)
+    return AssemblyService.deleteById(entityId, item.id)
       .then(
         () => {
           runInAction(() => {
@@ -181,7 +180,7 @@ export default class AssemblyStore {
     this.deleting = true;
     this.error = null;
 
-    return this.flowService.deleteById(item.id)
+    return FlowService.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {

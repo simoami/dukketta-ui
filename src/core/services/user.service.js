@@ -1,22 +1,10 @@
 import { authHeader } from 'core/helpers/auth-header';
 import { handleResponse } from 'core/helpers/common';
 
-export const userService = {
-  login,
-  logout,
-  register,
-  getById,
-  updateById,
-  changePassword,
-  recoverPassword,
-  resetPassword,
-  verifyEmail
-};
-
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function login(email, password) {
+export function login(email, password) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -48,7 +36,7 @@ function login(email, password) {
     // });
 }
 
-function logout() {
+export function logout() {
   const requestOptions = {
     method: 'POST',
     headers: authHeader()
@@ -64,7 +52,7 @@ function logout() {
     });
 }
 
-function getById(id) {
+export function getById(id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
@@ -73,7 +61,7 @@ function getById(id) {
   return fetch(`${serverUrl}/users/${id}`, requestOptions).then(handleResponse);
 }
 
-function register(user) {
+export function register(user) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -92,7 +80,7 @@ function register(user) {
     });
 }
 
-function updateById(id, user) {
+export function updateById(id, user) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -102,7 +90,7 @@ function updateById(id, user) {
   return fetch(`${serverUrl}/users/${id}`, requestOptions).then(handleResponse);
 }
 
-function changePassword(oldPassword, newPassword) {
+export function changePassword(oldPassword, newPassword) {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -112,7 +100,7 @@ function changePassword(oldPassword, newPassword) {
   return fetch(`${serverUrl}/users/change-password`, requestOptions).then(handleResponse);
 }
 
-function recoverPassword(email) {
+export function recoverPassword(email) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -122,7 +110,7 @@ function recoverPassword(email) {
   return fetch(`${serverUrl}/users/reset`, requestOptions).then(handleResponse);
 }
 
-function resetPassword(password, token) {
+export function resetPassword(password, token) {
   const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -132,7 +120,7 @@ function resetPassword(password, token) {
   return fetch(`${serverUrl}/users/reset-password?access_token=${token}`, requestOptions).then(handleResponse);
 }
 
-function verifyEmail() {
+export function verifyEmail() {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' }

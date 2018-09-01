@@ -906,14 +906,10 @@ const data = [
 
 ];
 
-export const flowPresetService = {
-  getAll
-};
-
 // const apiServer = __CONFIG__.apiServer;
 // const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function getAll() {
+export function getAll() {
   // const requestOptions = {
   //   method: 'GET',
   //   headers: authHeader()

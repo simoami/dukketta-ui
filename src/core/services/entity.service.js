@@ -1,18 +1,10 @@
 import { authHeader } from 'core/helpers/auth-header';
 import { handleResponse } from 'core/helpers/common';
 
-export const entityService = {
-  getAllByProjectId,
-  getById,
-  create,
-  update,
-  deleteById
-};
-
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function getAllByProjectId(id) {
+export function getAllByProjectId(id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
@@ -21,7 +13,7 @@ function getAllByProjectId(id) {
   return fetch(`${serverUrl}/projects/${id}/entities`, requestOptions).then(handleResponse);
 }
 
-function getById(id) {
+export function getById(id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
@@ -30,7 +22,7 @@ function getById(id) {
   return fetch(`${serverUrl}/entities/${id}`, requestOptions).then(handleResponse);
 }
 
-function create(entity) {
+export function create(entity) {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -40,7 +32,7 @@ function create(entity) {
   return fetch(`${serverUrl}/entities`, requestOptions).then(handleResponse);
 }
 
-function update(entity) {
+export function update(entity) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -50,7 +42,7 @@ function update(entity) {
   return fetch(`${serverUrl}/entities/${entity.id}`, requestOptions).then(handleResponse);
 }
 
-function deleteById(id) {
+export function deleteById(id) {
   const requestOptions = {
     method: 'DELETE',
     headers: authHeader()

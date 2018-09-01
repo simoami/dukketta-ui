@@ -1,6 +1,7 @@
 import { observable, action, computed, runInAction } from 'mobx';
 import { createViewModel } from 'mobx-utils';
 import { toJson }          from 'core/helpers/common';
+import { FlowPricingService } from 'core/services';
 
 const initialPricing = {
   cash: [0,0,0,0,0,0,0,0,0,0,0,0],
@@ -17,8 +18,7 @@ export default class FlowPricingStore {
   @observable error = null;
   @observable _viewModel;
 
-  constructor(service, notificationStore, authStore) {
-    this.service = service;
+  constructor(notificationStore, authStore) {
     this.notificationStore = notificationStore;
     this.authStore = authStore;
   }
@@ -70,7 +70,7 @@ export default class FlowPricingStore {
 
     this.setPricing(Object.assign({}, initialPricing));
 
-    return this.service.getByFlowId(id)
+    return FlowPricingService.getByFlowId(id)
       .then(
         pricing => {
           runInAction(() => {
@@ -98,7 +98,7 @@ export default class FlowPricingStore {
     this.updating = true;
     this.error = null;
 
-    this.service.updateByFlowId(id, toJson(attributes))
+    FlowPricingService.updateByFlowId(id, toJson(attributes))
       .then(
         pricing => {
           runInAction(() => {

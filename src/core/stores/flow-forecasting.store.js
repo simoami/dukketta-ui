@@ -1,5 +1,6 @@
 import { observable, action, computed, runInAction } from 'mobx';
 import { createViewModel } from 'mobx-utils';
+import { FlowForecastingService } from 'core/services';
 
 export default class FlowForecastingStore {
 
@@ -17,8 +18,7 @@ export default class FlowForecastingStore {
   @observable error = null;
   @observable _viewModel;
 
-  constructor(service, notificationStore, authStore) {
-    this.service = service;
+  constructor(notificationStore, authStore) {
     this.notificationStore = notificationStore;
     this.authStore = authStore;
   }
@@ -49,7 +49,7 @@ export default class FlowForecastingStore {
     this.loading = true;
     this.error = null;
 
-    return this.service.getByFlowId(id)
+    return FlowForecastingService.getByFlowId(id)
       .then(
         forecasting => {
           runInAction(() => {
@@ -77,7 +77,7 @@ export default class FlowForecastingStore {
     this.updating = true;
     this.error = null;
 
-    this.service.updateByFlowId(id, attributes)
+    FlowForecastingService.updateByFlowId(id, attributes)
       .then(
         forecasting => {
           runInAction(() => {

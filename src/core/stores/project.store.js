@@ -1,4 +1,5 @@
 import { observable, action, computed, runInAction } from 'mobx';
+import { ProjectService, EntityService } from 'core/services';
 
 export default class ProjectStore {
 
@@ -10,9 +11,7 @@ export default class ProjectStore {
   @observable deleting = false;
   @observable error = null;
 
-  constructor(service, entityService, notificationStore, authStore) {
-    this.service = service;
-    this.entityService = entityService;
+  constructor(notificationStore, authStore) {
     this.notificationStore = notificationStore;
     this.authStore = authStore;
   }
@@ -32,7 +31,7 @@ export default class ProjectStore {
     this.loading = true;
     this.error = null;
 
-    return this.service.getAll()
+    return ProjectService.getAll()
       .then(
         items => {
           runInAction(() => {
@@ -61,7 +60,7 @@ export default class ProjectStore {
     this.item = null;
     this.error = null;
 
-    this.service.getById(id)
+    ProjectService.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -91,7 +90,7 @@ export default class ProjectStore {
     this.creating = true;
     this.error = null;
 
-    this.service.create(item)
+    ProjectService.create(item)
       .then(
         item => {
           runInAction(() => {
@@ -121,7 +120,7 @@ export default class ProjectStore {
     this.updating = true;
     this.error = null;
 
-    this.service.update(item)
+    ProjectService.update(item)
       .then(
         item => {
           runInAction(() => {
@@ -152,7 +151,7 @@ export default class ProjectStore {
     this.deleting = true;
     this.error = null;
 
-    return this.service.deleteById(item.id)
+    return ProjectService.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {
@@ -182,7 +181,7 @@ export default class ProjectStore {
     this.deleting = true;
     this.error = null;
 
-    return this.entityService.deleteById(item.id)
+    return EntityService.deleteById(item.id)
       .then(
         () => {
           runInAction(() => {

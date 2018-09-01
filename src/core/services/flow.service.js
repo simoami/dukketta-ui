@@ -1,18 +1,10 @@
 import { authHeader } from 'core/helpers/auth-header';
 import { handleResponse } from 'core/helpers/common';
 
-export const flowService = {
-  getAllByAssemblyId,
-  getById,
-  create,
-  updateById,
-  deleteById
-};
-
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-function getAllByAssemblyId(id) {
+export function getAllByAssemblyId(id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
@@ -21,7 +13,7 @@ function getAllByAssemblyId(id) {
   return fetch(`${serverUrl}/assembly/${id}/flows`, requestOptions).then(handleResponse);
 }
 
-function getById(id) {
+export function getById(id) {
 
   const requestOptions = {
     method: 'GET',
@@ -30,7 +22,7 @@ function getById(id) {
   return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
 }
 
-function create(attributes) {
+export function create(attributes) {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -40,7 +32,7 @@ function create(attributes) {
   return fetch(`${serverUrl}/flows`, requestOptions).then(handleResponse);
 }
 
-function updateById(id, attributes) {
+export function updateById(id, attributes) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
@@ -50,7 +42,7 @@ function updateById(id, attributes) {
   return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
 }
 
-function deleteById(id) {
+export function deleteById(id) {
   const requestOptions = {
     method: 'DELETE',
     headers: authHeader()
