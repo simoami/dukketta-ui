@@ -68,7 +68,7 @@ class ProjectModal extends React.Component {
     if (nextProps.open && !open) {
       // just opening dialog, so copy attributes from passed external prop
       const project = Object.assign({},
-        copy(nextProps.project, ['id', 'name', 'description', 'period', 'currency', 'userId'])
+        copy(nextProps.project, ['id', 'name', 'description', 'startPeriod', 'currency', 'userId'])
       );
       if (!project.id) {
         // project.startPeriod = `${new Date().getFullYear()+1}-01-01`; // default to next year
@@ -102,7 +102,7 @@ class ProjectModal extends React.Component {
 
   onChange = name => ({ target: { value } }) => {
     const newState = Object.assign({}, this.state);
-    if (name === 'period') {
+    if (name === 'startPeriod') {
       const dateString = value ? new Date(value.year, value.month, 1).toISOString() : '';
       newState.project.startPeriod = dateString.split('T')[0];
     } else {
@@ -160,8 +160,8 @@ class ProjectModal extends React.Component {
       ...props
     } = this.props;
 
-    const { project: { id, name, description, period, currency }, monthPickerAnchorEl } = this.state;
-    const formattedPeriod = period ? intl.formatDate(new Date(period), {year: 'numeric', month: 'short'}) : '';
+    const { project: { id, name, description, startPeriod, currency }, monthPickerAnchorEl } = this.state;
+    const formattedPeriod = startPeriod ? intl.formatDate(new Date(startPeriod), {year: 'numeric', month: 'short'}) : '';
     return (
       <Dialog
         open={open}
@@ -247,11 +247,11 @@ class ProjectModal extends React.Component {
           id="month-picker"
           open={Boolean(monthPickerAnchorEl)}
           anchorEl={monthPickerAnchorEl}
-          year={new Date(period).getFullYear()}
-          month={new Date(period).getMonth() + 1}
+          year={new Date(startPeriod).getFullYear()}
+          month={new Date(startPeriod).getMonth() + 1}
           onClose={this.onMonthPickerClose}
           onSet={value => {
-            this.onChange('period')({ target: { value }});
+            this.onChange('startPeriod')({ target: { value }});
             this.onMonthPickerClose();
           }}
           anchorOrigin={{

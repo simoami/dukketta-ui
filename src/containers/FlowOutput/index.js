@@ -85,7 +85,7 @@ class FlowOutput extends React.Component {
     const { classes, project } = this.props;
     const { tab } = this.state;
     const currency = project && project.currency;
-    const startYear = project && project.year;
+    const startPeriod = project && project.startPeriod;
     const data = [0, 120, 140, 160, 180, 200, 220, 240, 260, 280];
     const flowId = this.props.flowId;
     return (
@@ -107,7 +107,7 @@ class FlowOutput extends React.Component {
 
               {tab === 0 &&
               <WrappedTabContainer>
-                <Report columns={data.length} startYear={startYear}>
+                <Report columns={data.length} startPeriod={startPeriod}>
                   <Group>
                     <SectionRow title="Revenue">
                       <DataRow title="Revenue" data={data} />
@@ -174,7 +174,7 @@ class FlowOutput extends React.Component {
               }
               {tab === 1 &&
               <WrappedTabContainer>
-                <Report columns={data.length}>
+                <Report columns={data.length} startPeriod={startPeriod}>
                   <Group>
                     <SectionRow title="Operating / Indirect">
                       <DataRow title="SG&A" data={data} />
