@@ -37,8 +37,7 @@ const mapStateToProps = stores => ({
   updatingProperties: stores.flowStore.updating,
   updatingForecasting: stores.flowForecastingStore.updating,
   flowStore: stores.flowStore,
-  flowForecastingStore: stores.flowForecastingStore,
-  error: stores.flowForecastingStore.error
+  flowForecastingStore: stores.flowForecastingStore
 });
 
 @inject(mapStateToProps)

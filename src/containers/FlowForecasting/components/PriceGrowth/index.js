@@ -54,8 +54,9 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  entity: stores.entityStore.item,
+  project: stores.entityStore.item && stores.entityStore.item.project,
   forecasting: stores.flowForecastingStore.viewModel,
+  projectStore: stores.projectStore,
   viewStore: stores.viewStore,
   properties: stores.flowStore.viewModel,
   updatingProperties: stores.flowStore.updating,
@@ -79,8 +80,9 @@ class GrowthProfile extends React.Component {
   getColumns() {
 
     const columns = [];
-    const { classes, entity, viewType, forecasting } = this.props;
-    const startYear = entity && entity.project && entity.project.year || 0;
+    const { classes, project, viewType, forecasting } = this.props;
+    const startPeriod = project && project.startPeriod || '';
+    const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
 
     columns.push(<TableColumn key="name"
                               headerName=" "

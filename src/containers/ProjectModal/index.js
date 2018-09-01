@@ -71,8 +71,8 @@ class ProjectModal extends React.Component {
         copy(nextProps.project, ['id', 'name', 'description', 'period', 'currency', 'userId'])
       );
       if (!project.id) {
-        // project.period = `${new Date().getFullYear()+1}-01-01`; // default to next year
-        project.period = '';
+        // project.startPeriod = `${new Date().getFullYear()+1}-01-01`; // default to next year
+        project.startPeriod = '';
         project.currency = 'usd';
       }
       return {
@@ -104,7 +104,7 @@ class ProjectModal extends React.Component {
     const newState = Object.assign({}, this.state);
     if (name === 'period') {
       const dateString = value ? new Date(value.year, value.month, 1).toISOString() : '';
-      newState.project.period = dateString.split('T')[0];
+      newState.project.startPeriod = dateString.split('T')[0];
     } else {
       newState.project[name] = value;
     }

@@ -119,7 +119,6 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  entity: stores.entityStore.item,
   pricing: stores.flowPricingStore.viewModel,
   years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
@@ -129,8 +128,7 @@ const mapStateToProps = stores => ({
   updatingProperties: stores.flowStore.updating,
   updatingPricing: stores.flowPricingStore.updating,
   flowStore: stores.flowStore,
-  flowPricingStore: stores.flowPricingStore,
-  error: stores.flowPricingStore.error
+  flowPricingStore: stores.flowPricingStore
 });
 
 @inject(mapStateToProps)
