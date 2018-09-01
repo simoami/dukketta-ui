@@ -1,6 +1,6 @@
 import { isObservableObject, toJS } from 'mobx';
 
-function isLocal() {
+export function isLocal() {
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
     return true;
   }
@@ -8,7 +8,7 @@ function isLocal() {
   return false;
 }
 
-function copy(obj, include=[], exclude=[]) {
+export function copy(obj, include=[], exclude=[]) {
 
   return Object.keys(obj || {}).reduce((target, k) => {
 
@@ -19,7 +19,7 @@ function copy(obj, include=[], exclude=[]) {
   }, {});
 }
 
-function classnames(...args) {
+export function classnames(...args) {
 
   if (args && typeof args[0] === 'object') {
     const classes = args[0];
@@ -28,12 +28,12 @@ function classnames(...args) {
   return args.join(' ');
 }
 
-function isFunction(functionToCheck) {
+export function isFunction(functionToCheck) {
   let getType = {};
   return functionToCheck && getType.toString.call(functionToCheck) === '[object Function]';
 }
 
-function isKeyPrintable(keycode) {
+export function isKeyPrintable(keycode) {
   const valid =
     (keycode > 47 && keycode < 58) || // number keys
     keycode === 32 || keycode === 13 || // spacebar & return key(s) (if you want to allow carriage returns)
@@ -45,11 +45,11 @@ function isKeyPrintable(keycode) {
   return valid;
 }
 
-function isCtrlKeyHeldDown(e) {
+export function isCtrlKeyHeldDown(e) {
   return (e.ctrlKey === true || e.metaKey === true) && e.key !== 'Control';
 }
 
-function toJson(value) {
+export function toJson(value) {
   if (isObservableObject(value)) {
     return toJS(value);
   }
@@ -58,7 +58,7 @@ function toJson(value) {
 
 const DEFAULT_LOCALE = 'en';
 
-function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
+export function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   // from http://blog.ksol.fr/user-locale-detection-browser-javascript/
   // Rely on the window.navigator object to determine user locale
   const { language, browserLanguage, userLanguage } = window.navigator;
@@ -67,7 +67,7 @@ function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   )[0];
 }
 
-function handleResponse(response) {
+export function handleResponse(response) {
   if (!response.ok) {
     return response.json()
       .then((res) => {
@@ -85,15 +85,29 @@ function handleResponse(response) {
   return response.json();
 }
 
+/**
+ * Helper to get the document object.
+ *
+ * @public
+ */
+export function getDocument(rootElement) {
+  return rootElement && rootElement.ownerDocument ? rootElement.ownerDocument : document;
+}
 
-export {
-  isLocal,
-  copy,
-  classnames,
-  isFunction,
-  isKeyPrintable,
-  isCtrlKeyHeldDown,
-  toJson,
-  resolveBrowserLocale,
-  handleResponse
-};
+/**
+ * Gets the rtl state of the page (returns true if in rtl.)
+ */
+
+// Default to undefined so that we initialize on first read.
+let _isRTL;
+
+export function getRTL() {
+  if (_isRTL === undefined) {
+
+    let doc = getDocument();
+    if (_isRTL === undefined && doc) {
+      _isRTL = doc.documentElement.getAttribute('dir') === 'rtl';
+    }
+  }
+  return !!_isRTL;
+}
