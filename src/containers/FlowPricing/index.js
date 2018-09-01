@@ -6,7 +6,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import { copy, classnames }   from 'core/helpers/common';
 
 // Components
-import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl';
+import { FormattedMessage, injectIntl } from 'react-intl';
 import CircularProgress                 from '@material-ui/core/CircularProgress';
 import Fade                             from '@material-ui/core/Fade';
 import Divider                          from '@material-ui/core/Divider';
@@ -120,7 +120,6 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   entity: stores.entityStore.item,
-  project: stores.entityStore.item && stores.entityStore.item.project,
   pricing: stores.flowPricingStore.viewModel,
   years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
@@ -181,16 +180,14 @@ class FlowPricing extends React.Component {
 
   periodHeaderRenderer = (column, index) => {
 
-    const { classes, project } = this.props;
-    const startYear = project && project.year || 0;
-    const hasYear = startYear > 0;
+    const { classes } = this.props;
     const year = Math.ceil((index + 1) / 12);
     const month = (index % 12) + 1;
-    const monthLabel = hasYear ? <FormattedDate value={ new Date(year, month - 1, 1) } month="short"/> : `M${month}`;
+    const monthLabel = `P${month}`;
     return month === 1 ?
       (<span>
-        <span className={classes.headerYear}>{ hasYear ? startYear + year - 1 : `Y${year}`}</span>
-        <span className={classes.headerMonth}>{ monthLabel }</span>
+        <span className={classes.headerYear}>{`Y${year}`}</span>
+        <span className={classes.headerMonth}>{monthLabel}</span>
       </span>) :
       <span>{monthLabel}</span>;
   };
