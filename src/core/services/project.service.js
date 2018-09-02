@@ -1,4 +1,5 @@
 import { authHeader } from 'core/helpers/auth-header';
+import { cachingFetch } from 'core/helpers/cached-fetch';
 import { handleResponse } from 'core/helpers/common';
 
 const apiServer = __CONFIG__.apiServer;
@@ -10,7 +11,7 @@ export function getAll() {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/users/me/projects`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/users/me/projects`, requestOptions).then(handleResponse);
 }
 
 export function getById(id) {
@@ -19,7 +20,7 @@ export function getById(id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/users/me/projects/${id}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/users/me/projects/${id}`, requestOptions).then(handleResponse);
 }
 
 export function create(project) {

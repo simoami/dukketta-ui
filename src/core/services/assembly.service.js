@@ -1,4 +1,5 @@
 import { authHeader } from 'core/helpers/auth-header';
+import { cachingFetch } from 'core/helpers/cached-fetch';
 import { handleResponse } from 'core/helpers/common';
 
 const apiServer = __CONFIG__.apiServer;
@@ -10,7 +11,7 @@ export function getAll(entityId) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/entities/${entityId}/assemblies`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/entities/${entityId}/assemblies`, requestOptions).then(handleResponse);
 }
 
 export function getById(entityId, id) {
@@ -19,7 +20,7 @@ export function getById(entityId, id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
 }
 
 export function create(entityId, attributes) {

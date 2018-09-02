@@ -1,4 +1,5 @@
 import { authHeader } from 'core/helpers/auth-header';
+import { cachingFetch } from 'core/helpers/cached-fetch';
 import { handleResponse } from 'core/helpers/common';
 
 const apiServer = __CONFIG__.apiServer;
@@ -10,7 +11,7 @@ export function getByFlowId(id) {
     method: 'GET',
     headers: authHeader()
   };
-  return fetch(`${serverUrl}/flows/${id}/pricing`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/flows/${id}/pricing`, requestOptions).then(handleResponse);
 }
 
 export function updateByFlowId(id, data) {

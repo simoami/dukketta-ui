@@ -1,4 +1,5 @@
 import { authHeader } from 'core/helpers/auth-header';
+import { cachingFetch } from 'core/helpers/cached-fetch';
 import { handleResponse } from 'core/helpers/common';
 
 const apiServer = __CONFIG__.apiServer;
@@ -9,5 +10,5 @@ export function getBalanceSheetReport(model, id, period) {
     method: 'GET',
     headers: authHeader()
   };
-  return fetch(`${serverUrl}/reports/balanceSheet/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/reports/balanceSheet/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
 }
