@@ -73,7 +73,7 @@ class GrowthProfile extends React.Component {
   growthRows = [];
 
   growthKeys = {
-    0: 'priceGrowthValues',
+    0: 'priceGrowth',
     1: 'total'
   };
 
@@ -212,7 +212,7 @@ class GrowthProfile extends React.Component {
     const forecasting = this.props.forecasting;
     const dataIndex = cellKey.substr(1) - 1;
     const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
-    const rowData = [...forecasting[growthKey]]; // copy existing row data
+    const rowData = [...forecasting[`${growthKey}Values`]]; // copy existing row data
     const value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
     const oldValue = parseFloat(rowData[dataIndex]) || 0;
     if (value !== oldValue && typeof this.props.onRowUpdated === 'function') {

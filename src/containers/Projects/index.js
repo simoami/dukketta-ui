@@ -183,12 +183,15 @@ class Projects extends React.Component {
           </Toolbar>
         )}>
           <div className={classes.content}>
+
             <ProjectList
               projects={projects}
             />
+
             {!projects.length && !loading &&
             <EmptyState {...emptyStateProps} />
             }
+
           </div>
         </Content>
 

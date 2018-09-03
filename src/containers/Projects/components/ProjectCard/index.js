@@ -43,8 +43,8 @@ const styles1 = theme => ({
     backgroundColor: green[500]
   },
   icon: {
-    width: 40,
-    height: 40
+    width: '90%',
+    height: '90%'
   }
 });
 
