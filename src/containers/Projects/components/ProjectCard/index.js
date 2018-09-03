@@ -40,7 +40,7 @@ const styles1 = theme => ({
     right: '1em'
   },
   avatar: {
-    backgroundColor: green[500]
+    backgroundColor: green[400]
   },
   icon: {
     width: '90%',

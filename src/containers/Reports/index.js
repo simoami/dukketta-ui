@@ -1,5 +1,5 @@
 import React                  from 'react';
-import { inject }             from 'mobx-react';
+import {inject, observer} from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 
 // Components
@@ -8,9 +8,11 @@ import EmptyState             from 'components/EmptyState';
 import Toolbar                from '@material-ui/core/Toolbar';
 import NavigateNextIcon       from '@material-ui/icons/NavigateNext';
 import ReportIcon             from '@material-ui/icons/Equalizer';
+import CircularProgress       from '@material-ui/core/CircularProgress';
 import Content                from 'components/Content';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import ReportImage            from 'components/SvgIcons/Report';
+import ReportList            from './components/ReportList';
 
 const styles = theme => ({
   root: {
@@ -36,20 +38,40 @@ const styles = theme => ({
     minHeight: theme.mixins.toolbar.minHeight,
     paddingLeft: theme.spacing.unit * 2,
     paddingRight: theme.spacing.unit * 2
+  },
+  loadingIcon: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    marginTop: -12,
+    marginLeft: -12
   }
 });
 
-@inject('viewStore')
+const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
+  getAllProjects: stores.projectStore.getAll,
+  projects: stores.projectStore.items,
+  loading: stores.projectStore.loading
+});
+
+@inject(mapStateToProps) @observer
 class Reports extends React.Component {
 
   componentDidMount() {
 
+    this.loadData();
     this.props.viewStore.hideLoadingMask();
   }
 
+  loadData = () => {
+
+    this.props.getAllProjects();
+  };
+
   render() {
 
-    const { classes }  = this.props;
+    const { classes, projects, loading }  = this.props;
 
     const emptyStateProps = {
       header: 'No reports to display yet',
@@ -74,9 +96,20 @@ class Reports extends React.Component {
           </Toolbar>
         )}>
           <div className={classes.content}>
+
+            <ReportList
+              projects={projects}
+            />
+
+            {!projects.length && !loading &&
             <EmptyState {...emptyStateProps} />
+            }
+
           </div>
         </Content>
+
+        { loading && <CircularProgress color="inherit" className={classes.loadingIcon} /> }
+
       </div>
     );
   }
