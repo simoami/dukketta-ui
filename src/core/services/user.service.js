@@ -14,10 +14,9 @@ export function login(email, password) {
 
   return fetch(`${serverUrl}/users/login`, requestOptions)
     .then(response => {
-      if (!response.ok) {
-        return Promise.reject(response.statusText);
-      }
-
+      // if (!response.ok) {
+      //   return Promise.reject(response.statusText);
+      // }
       return response.json();
     })
     .then(token => {
@@ -74,9 +73,9 @@ export function register(user) {
       if (response.status === 422) {
         return Promise.reject('Email already exists');
       }
-      if (!response.ok) {
-        return Promise.reject(response.statusText);
-      }
+      // if (!response.ok) {
+      //   return Promise.reject(response.statusText);
+      // }
       return response.json();
     });
 }
