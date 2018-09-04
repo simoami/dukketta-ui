@@ -17,6 +17,8 @@ const styles = theme => ({
     lineHeight: `${height}px`,
     color: theme.palette.grey[800],
     borderRadius: 2,
+    flexWrap: 'nowrap',
+    whiteSpace: 'nowrap',
     '&:hover, &:focus': {
       backgroundColor: theme.palette.grey[100]
     },

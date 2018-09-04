@@ -66,10 +66,6 @@ const styles = theme => ({
   },
   leftIcon: {
     marginRight: theme.spacing.unit
-  },
-  separator: {
-    marginLeft: -theme.spacing.unit / 2,
-    marginRight: -theme.spacing.unit / 2
   }
 });
 
@@ -190,7 +186,7 @@ class Entity extends React.Component {
             <Breadcrumb
               style={{ flex: 1 }}
               maxItems={2}
-              separator={<NavigateNextIcon className={classes.separator} />}>
+              separator={NavigateNextIcon}>
               <BreadcrumbItem icon={<BusinessIcon/>} label="Projects" component={Link} to="/projects">Projects</BreadcrumbItem>
               <BreadcrumbItem icon={<BusinessIcon/>} label={entity ? entity.project.name : 'Home'} component={Link} to={`/projects/${projectId}`} />
               <BreadcrumbItem icon={<MonetizationOnIcon/>} label={entity ? entity.name : ''} onClick={this.onBCEntityClick(entity)} active />

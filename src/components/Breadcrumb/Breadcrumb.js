@@ -10,19 +10,18 @@ const defaultMaxItems = 8;
 const styles = theme => ({
   root: {
     display: 'flex',
-    flexWrap: 'wrap',
-    alignItems: 'center'
+    alignItems: 'center',
+    overflow: 'hidden'
   },
   separator: {
     userSelect: 'none',
     display: 'inline-block',
     height: height,
     lineHeight: `${height}px`,
-    color: theme.palette.grey[400],
-    marginLeft: theme.spacing.unit / 2,
-    marginRight: theme.spacing.unit / 2,
-    paddingLeft: theme.spacing.unit / 4,
-    paddingRight: theme.spacing.unit / 4
+    color: theme.palette.grey[400]
+  },
+  textSeparator: {
+    fontWeight: 400
   }
 });
 
@@ -97,7 +96,7 @@ class Breadcrumb extends React.PureComponent {
             className: classes.separator
           } : {
             key: `separator-${i}`,
-            className: classes.separator,
+            className: classNames(classes.separator, classes.textSeparator),
             separatorText
           })
         )

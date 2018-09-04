@@ -231,8 +231,9 @@ theme = {
         }
       },
       sizeSmall: {
-        fontSize: '0.6rem',
-        padding: '0.5rem 1rem',
+        fontSize: '0.65rem',
+        padding: '0.5rem 0.6rem',
+        minWidth: 48,
         minHeight: 26,
         '& svg': {
           height: 19,
