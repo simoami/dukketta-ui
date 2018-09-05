@@ -6,14 +6,20 @@ const currencies = {
   usd: { symbol: '$', code: 'USD', name: 'US Dollars'},
   eur: { symbol: '€', code: 'EUR', name: 'Euros'}
 };
-const Currency = ({ currency, display, value }) => {
+const Currency = ({ currency, display, value, noDecimals, minDecimals, maxDecimals }) => {
   const unit = currencies[currency || 'usd'];
   if (typeof value === 'undefined') {
     return (<span>{unit[display]}</span>);
   }
+  let newMinDecimals = minDecimals;
+  let newMaxDecimals = maxDecimals;
+  if (noDecimals) {
+    newMinDecimals = 0;
+    newMaxDecimals = 0;
+  }
   return (
     <span>
-      <FormattedNumber value={value} style="currency" currency={currency} currencyDisplay="symbol" />
+      <FormattedNumber value={value} style="currency" minimumFractionDigits={newMinDecimals} maximumFractionDigits={newMaxDecimals} currency={currency} currencyDisplay="symbol" />
     </span>
   );
 };
@@ -21,12 +27,16 @@ const Currency = ({ currency, display, value }) => {
 Currency.propTypes = {
   currency: PropTypes.oneOf(['usd', 'eur']),
   display: PropTypes.oneOf(['symbol', 'code', 'name']),
-  value: PropTypes.number
+  value: PropTypes.number,
+  noDecimals: PropTypes.bool,
+  minDecimals: PropTypes.number,
+  maxDecimals: PropTypes.number
 };
 
 Currency.defaultProps = {
   currency: 'usd',
-  display: 'symbol'
+  display: 'symbol',
+  noDecimals: false
 };
 
 export default Currency;

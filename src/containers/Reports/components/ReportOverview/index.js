@@ -8,18 +8,20 @@ import Content                  from 'components/Content';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import NavigateNextIcon         from '@material-ui/icons/NavigateNext';
 import BusinessIcon             from '@material-ui/icons/Business';
-import Typography from '@material-ui/core/Typography';
-import Grid from '@material-ui/core/Grid';
-import Card from '@material-ui/core/Card';
-import CardContent from '@material-ui/core/CardContent';
-import Button from '@material-ui/core/Button';
-import { Link } from 'react-router-dom';
+import Typography               from '@material-ui/core/Typography';
+import Grid                     from '@material-ui/core/Grid';
+import Card                     from '@material-ui/core/Card';
+import CardContent              from '@material-ui/core/CardContent';
+import Button                   from '@material-ui/core/Button';
+import { Link }                 from 'react-router-dom';
 import Avatar                   from '@material-ui/core/Avatar';
-import ShowChartIcon from '@material-ui/icons/ShowChart';
-import ListItemIcon from '@material-ui/core/ListItemIcon';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
-import green from '@material-ui/core/colors/green';
+import ShowChartIcon            from '@material-ui/icons/ShowChart';
+import ListItemIcon             from '@material-ui/core/ListItemIcon';
+import ListItem                 from '@material-ui/core/ListItem';
+import ListItemText             from '@material-ui/core/ListItemText';
+import green                    from '@material-ui/core/colors/green';
+import Counter                  from 'components/Counter';
+import Currency                 from 'components/Currency';
 
 const styles = theme => ({
   content: theme.mixins.gutters({
@@ -56,6 +58,23 @@ const styles = theme => ({
   },
   summaryHeader: {
     marginBottom: theme.spacing.unit * 2
+  },
+  metricsBlock: {
+    display: 'flex',
+    justifyContent: 'flex-end'
+  },
+  metricWidget: {
+    marginTop: theme.spacing.unit,
+    marginRight: theme.spacing.unit * 5,
+    minWidth: 100
+  },
+  metricWidgetLabel: {
+    textTransform: 'uppercase',
+    fontSize: theme.typography.pxToRem(10),
+    fontWeight: 500
+  },
+  metricWidgetValue: {
+    lineHeight: 1.5
   }
 });
 
@@ -90,46 +109,72 @@ class ReportOverview extends Component {
 
     const { classes, match, project } = this.props;
 
+    const currency = 'usd';
+
     return (
       <Content topToolbar={(
         <Toolbar className={classes.toolbar}>
           <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-            <BreadcrumbItem icon={<ReportIcon/>} label="Reports" active />
+            <BreadcrumbItem icon={<ReportIcon/>} label="Reports" component={Link} to="/reports"/>
             <BreadcrumbItem icon={<BusinessIcon/>} label={project ? project.name : ''} active />
           </Breadcrumb>
         </Toolbar>
       )}>
         <div className={classes.content}>
 
-          <div className={classes.summaryHeader}>
-            <ListItem dense disableGutters>
-              <ListItemIcon>
-                <Avatar aria-label="Entity" className={classes.avatar}>
-                  <ShowChartIcon/>
-                </Avatar>
-              </ListItemIcon>
-              <ListItemText
-                className={classes.listItem}
-                disableTypography
-                primary={
-                  <div>
-                    <Typography variant="caption">Project</Typography>
-                    <Typography variant="title">{project && project.name}</Typography>
-                  </div>
-                }
-              />
-            </ListItem>
-          </div>
+          <Grid container spacing={24} className={classes.summaryHeader}>
+            <Grid item xs={12} sm={6}>
+              <ListItem dense disableGutters>
+                <ListItemIcon>
+                  <Avatar aria-label="Entity" className={classes.avatar}>
+                    <ShowChartIcon/>
+                  </Avatar>
+                </ListItemIcon>
+                <ListItemText
+                  className={classes.listItem}
+                  disableTypography
+                  primary={
+                    <div>
+                      <Typography variant="caption">Project</Typography>
+                      <Typography variant="title">{project && project.name}</Typography>
+                    </div>
+                  }
+                />
+              </ListItem>
+            </Grid>
+            <Grid item xs={12} sm={6} className={classes.metricsBlock}>
+              <div className={classes.metricWidget}>
+                <Typography variant="caption" className={classes.metricWidgetLabel}>Projected Value</Typography>
+                <Typography variant="display2" className={classes.metricWidgetValue}>
+                  <Counter end={4900216} duration={1.5}>
+                    {({ value }) => (
+                      <Currency currency={currency} noDecimals={true} value={value} />
+                    )}
+                  </Counter>
+                </Typography>
+              </div>
+              <div className={classes.metricWidget}>
+                <Typography variant="caption" className={classes.metricWidgetLabel}>Net Income</Typography>
+                <Typography variant="display2" className={classes.metricWidgetValue}>
+                  <Counter end={1234000} duration={1.5}>
+                    {({ value }) => (
+                      <Currency currency={currency} noDecimals={true} value={value} />
+                    )}
+                  </Counter>
+                </Typography>
+              </div>
+            </Grid>
+          </Grid>
 
           <Card>
             <CardContent>
-              <Typography variant="subheading" className={classes.headerText}>Select a Report</Typography>
+              <Typography variant="title" className={classes.headerText}>Available Reports</Typography>
 
               <Grid container spacing={24}>
                 <Grid item xs={12} sm={6} md={4}>
                   <div className={classes.cardContent}>
                     <Typography variant="display1" component="h2">Profit & Loss</Typography>
-                    <Typography component="p">Shows money your earner (income) and money you spent (expenses) so you can see how profitable you are. Also called an income statement.</Typography>
+                    <Typography component="p">Shows money you earned (income) and money you spent (expenses) so you can see how profitable you are. Also called an income statement.</Typography>
                   </div>
                   <div className={classes.cardActions}>
                     <Button component={Link} to={`${match.url}/report/pl`} color="secondary">Run</Button>
