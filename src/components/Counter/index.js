@@ -10,11 +10,11 @@ class Counter extends React.Component {
 
   componentDidMount() {
 
-    const { duration } = this.props;
+    const { duration, start, end } = this.props;
 
     tween({
-      from: 0,
-      to: this.props.end,
+      from: start || 0,
+      to: end || 0,
       duration: duration ? duration * 1000 : 1000,
       ease: easing.cubicBezier(0.3, 1, 0, 1)
       // elapsed: 500,
