@@ -168,7 +168,7 @@ class ReportOverview extends Component {
                 <div>
                   <Typography variant="caption" className={classes.metricWidgetLabel}>Projected Value</Typography>
                   <Typography variant="display2" className={classes.metricWidgetValue}>
-                    <Counter end={4900216} duration={1.5}>
+                    <Counter end={49002} duration={1.8}>
                       {({ value }) => (
                         <Currency currency={currency} noDecimals={true} value={value} />
                       )}
@@ -181,7 +181,7 @@ class ReportOverview extends Component {
                 <div>
                   <Typography variant="caption" className={classes.metricWidgetLabel}>Net Income</Typography>
                   <Typography variant="display2" className={classes.metricWidgetValue}>
-                    <Counter end={1234000} duration={1.5}>
+                    <Counter end={12340} duration={2}>
                       {({ value }) => (
                         <Currency currency={currency} noDecimals={true} value={value} />
                       )}
