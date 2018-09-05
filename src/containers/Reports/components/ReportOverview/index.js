@@ -68,10 +68,9 @@ const styles = theme => ({
   metricWidget: {
     display: 'flex',
     alignItems: 'center',
-    marginTop: theme.spacing.unit,
     marginLeft: theme.spacing.unit * 2,
     minWidth: 100,
-    padding: '8px 16px',
+    padding: '10px 16px',
     borderRadius: 4,
     boxShadow: '0 0px 2px rgba(0,0,0,0.1)',
     backgroundColor: theme.palette.common.white
@@ -137,7 +136,7 @@ class ReportOverview extends Component {
         <div className={classes.content}>
 
           <Grid container spacing={24} className={classes.summaryHeader}>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={5}>
               <ListItem dense disableGutters>
                 <ListItemIcon>
                   <Avatar aria-label="Entity" className={classes.avatar}>
@@ -156,7 +155,7 @@ class ReportOverview extends Component {
                 />
               </ListItem>
             </Grid>
-            <Grid item xs={12} sm={6} className={classes.metricsBlock}>
+            <Grid item xs={12} sm={7} className={classes.metricsBlock}>
               <div className={classes.metricWidget}>
                 <TrendingUpIcon className={classes.widgetIcon} />
                 <div>
