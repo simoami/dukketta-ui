@@ -69,11 +69,17 @@ const styles = theme => ({
     display: 'flex',
     alignItems: 'center',
     marginLeft: theme.spacing.unit * 2,
-    minWidth: 100,
+    minWidth: 135,
     padding: '10px 16px',
     borderRadius: 4,
     boxShadow: '0 0px 2px rgba(0,0,0,0.1)',
-    backgroundColor: theme.palette.common.white
+    backgroundColor: theme.palette.common.white,
+    '&:first-child': {
+      marginLeft: 0
+    },
+    [theme.breakpoints.down('xs')]: {
+      width: '50%'
+    }
   },
   metricWidgetLabel: {
     textTransform: 'uppercase',
@@ -85,6 +91,7 @@ const styles = theme => ({
   },
   widgetIcon: {
     color: fade(theme.palette.text.secondary, 0.2),
+    marginLeft: -theme.spacing.unit,
     marginRight: theme.spacing.unit,
     width: 32,
     height: 32
