@@ -65,8 +65,12 @@ const styles = theme => ({
   },
   metricWidget: {
     marginTop: theme.spacing.unit,
-    marginRight: theme.spacing.unit * 5,
-    minWidth: 100
+    marginRight: theme.spacing.unit * 2,
+    minWidth: 100,
+    padding: '8px 16px',
+    borderRadius: 4,
+    boxShadow: '0 0px 2px rgba(0,0,0,0.1)',
+    backgroundColor: theme.palette.common.white,
   },
   metricWidgetLabel: {
     textTransform: 'uppercase',
