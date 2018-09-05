@@ -1,6 +1,6 @@
 import React from 'react';
 import * as PropTypes from 'prop-types';
-import CounterAnim from './CounterAnim';
+import { easing, tween } from 'popmotion';
 
 class Counter extends React.Component {
 
@@ -11,13 +11,14 @@ class Counter extends React.Component {
   componentDidMount() {
 
     const { duration } = this.props;
-    this.counter = new CounterAnim({
-      start: 0,
-      end: this.props.end,
+
+    tween({
+      from: 0,
+      to: this.props.end,
       duration: duration ? duration * 1000 : 1000,
-      cb: this.onAnim
-    });
-    this.counter.start();
+      ease: easing.cubicBezier(0.3, 1, 0, 1)
+      // elapsed: 500,
+    }).start(this.onAnim);
   }
 
   onAnim = (value) => {
