@@ -56,7 +56,7 @@ const styles = theme => ({
     height: 40
   },
   listItem: {
-    padding: '0 24px 4px 8px'
+    padding: '0 0 4px 4px'
   },
   summaryHeader: {
     marginBottom: theme.spacing.unit * 2
