@@ -4,6 +4,7 @@ import { withStyles } from '@material-ui/core/styles';
 import { inject, observer } from 'mobx-react';
 import Toolbar                  from '@material-ui/core/Toolbar';
 import ReportIcon               from '@material-ui/icons/Equalizer';
+import TrendingUpIcon           from '@material-ui/icons/TrendingUp';
 import Content                  from 'components/Content';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import NavigateNextIcon         from '@material-ui/icons/NavigateNext';
@@ -22,6 +23,7 @@ import ListItemText             from '@material-ui/core/ListItemText';
 import green                    from '@material-ui/core/colors/green';
 import Counter                  from 'components/Counter';
 import Currency                 from 'components/Currency';
+import { fade }                 from '@material-ui/core/styles/colorManipulator';
 
 const styles = theme => ({
   content: theme.mixins.gutters({
@@ -64,6 +66,8 @@ const styles = theme => ({
     justifyContent: 'flex-end'
   },
   metricWidget: {
+    display: 'flex',
+    alignItems: 'center',
     marginTop: theme.spacing.unit,
     marginLeft: theme.spacing.unit * 2,
     minWidth: 100,
@@ -79,6 +83,12 @@ const styles = theme => ({
   },
   metricWidgetValue: {
     lineHeight: 1.5
+  },
+  widgetIcon: {
+    color: fade(theme.palette.text.secondary, 0.2),
+    marginRight: theme.spacing.unit,
+    width: 32,
+    height: 32
   }
 });
 
@@ -148,24 +158,30 @@ class ReportOverview extends Component {
             </Grid>
             <Grid item xs={12} sm={6} className={classes.metricsBlock}>
               <div className={classes.metricWidget}>
-                <Typography variant="caption" className={classes.metricWidgetLabel}>Projected Value</Typography>
-                <Typography variant="display2" className={classes.metricWidgetValue}>
-                  <Counter end={4900216} duration={1.5}>
-                    {({ value }) => (
-                      <Currency currency={currency} noDecimals={true} value={value} />
-                    )}
-                  </Counter>
-                </Typography>
+                <TrendingUpIcon className={classes.widgetIcon} />
+                <div>
+                  <Typography variant="caption" className={classes.metricWidgetLabel}>Projected Value</Typography>
+                  <Typography variant="display2" className={classes.metricWidgetValue}>
+                    <Counter end={4900216} duration={1.5}>
+                      {({ value }) => (
+                        <Currency currency={currency} noDecimals={true} value={value} />
+                      )}
+                    </Counter>
+                  </Typography>
+                </div>
               </div>
               <div className={classes.metricWidget}>
-                <Typography variant="caption" className={classes.metricWidgetLabel}>Net Income</Typography>
-                <Typography variant="display2" className={classes.metricWidgetValue}>
-                  <Counter end={1234000} duration={1.5}>
-                    {({ value }) => (
-                      <Currency currency={currency} noDecimals={true} value={value} />
-                    )}
-                  </Counter>
-                </Typography>
+                <TrendingUpIcon className={classes.widgetIcon} />
+                <div>
+                  <Typography variant="caption" className={classes.metricWidgetLabel}>Net Income</Typography>
+                  <Typography variant="display2" className={classes.metricWidgetValue}>
+                    <Counter end={1234000} duration={1.5}>
+                      {({ value }) => (
+                        <Currency currency={currency} noDecimals={true} value={value} />
+                      )}
+                    </Counter>
+                  </Typography>
+                </div>
               </div>
             </Grid>
           </Grid>
