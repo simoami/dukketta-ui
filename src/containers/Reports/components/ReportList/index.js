@@ -113,7 +113,6 @@ class ReportList extends Component {
           { projects.map((project) => (
             <Card className={classes.card} key={project.id}>
               <ListItem
-                dense
                 button
                 component={Link}
                 to={`/reports/project/${project.id}`}

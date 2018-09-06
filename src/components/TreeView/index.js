@@ -20,7 +20,9 @@ const styles = theme => ({
     paddingLeft: theme.spacing.unit * 2
   },
   listItem: {
-    paddingLeft: theme.spacing.unit
+    paddingLeft: theme.spacing.unit,
+    paddingTop: theme.spacing.unit / 2,
+    paddingBottom: theme.spacing.unit / 2
   },
   listItemText: {
     paddingLeft: 0,
@@ -106,6 +108,7 @@ class TreeView extends React.PureComponent {
       <div key={nodeId}>
         <ListItem
           button
+          dense
           disableGutters
           className={this.isSelected(node) ? `${classes.listItem} ${classes.selected}` : classes.listItem}
           onClick={() => this.handleClick(node)}

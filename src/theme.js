@@ -269,10 +269,6 @@ theme = {
       gutters,
       root: {
         height: 'auto'
-      },
-      default: {
-        paddingTop: theme.spacing.unit / 2,
-        paddingBottom: theme.spacing.unit / 2
       }
     },
     MuiListItemIcon: {
