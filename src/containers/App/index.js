@@ -70,9 +70,8 @@ const ProfileVerified = Loadable({
 });
 
 const mapStateToProps = stores => ({
-  userStore: stores.userStore,
-  authStore: stores.authStore,
-  profile: stores.userStore.profile
+  getProfile: stores.userStore.getProfile,
+  loggedIn: stores.authStore.loggedIn
 });
 
 @inject(mapStateToProps) @observer
@@ -85,9 +84,9 @@ class App extends React.Component {
 
   componentDidMount() {
 
-    const { profile, userStore, authStore } = this.props;
-    if (authStore.loggedIn && !profile.id) {
-      userStore.getProfile();
+    const { getProfile, loggedIn } = this.props;
+    if (loggedIn) {
+      getProfile();
     }
   }
 

@@ -8,6 +8,7 @@ describe('App', () => {
 
   let notificationStore;
   let userStore;
+  let authStore;
 
   beforeEach(() => {
     //turn off strict mode when testing with mock store
@@ -27,6 +28,10 @@ describe('App', () => {
       profile: { id: '1'}
     });
 
+    authStore = observable({
+      loggedIn: true
+    });
+
   });
 
   // it('shallow renders App without crashing', () => {
@@ -37,7 +42,7 @@ describe('App', () => {
   it('renders App without crashing', () => {
     const render = createRender({ untilSelector: true });
     const rendered = render(
-      <Provider notificationStore={notificationStore} userStore={userStore}>
+      <Provider notificationStore={notificationStore} userStore={userStore} authStore={authStore}>
         <App />
       </Provider>
     );

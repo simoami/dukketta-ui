@@ -4,12 +4,12 @@ import {inject, observer} from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 
-import Report                 from './FlowReport/Report';
-import Group                  from './FlowReport/Group';
-import SectionRow             from './FlowReport/SectionRow';
-import DataRow                from './FlowReport/DataRow';
-import SectionSubtotalRow     from './FlowReport/SectionSubtotalRow';
-import GroupTotalRow          from './FlowReport/GroupTotalRow';
+import Report                 from 'components/ReportComponents/Report';
+import Group                  from 'components/ReportComponents/Group';
+import SectionRow             from 'components/ReportComponents/SectionRow';
+import DataRow                from 'components/ReportComponents/DataRow';
+import SectionSubtotalRow     from 'components/ReportComponents/SectionSubtotalRow';
+import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 
 const styles = () => ({
   root: {

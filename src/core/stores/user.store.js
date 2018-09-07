@@ -36,7 +36,7 @@ export default class UserStore {
 
 
   @action
-  getProfile() {
+  getProfile = () => {
     this.loading = true;
     this.error = null;
 

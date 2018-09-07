@@ -4,12 +4,11 @@ import { withStyles }         from '@material-ui/core/styles';
 
 import ReportHeaderRow        from './ReportHeaderRow';
 
-const styles = theme => ({
+const styles = () => ({
   root: {
     overflow: 'auto'
   },
   wrapper: {
-    backgroundColor: theme.palette.common.white,
     display: 'table',
     margin: 'auto'
   }

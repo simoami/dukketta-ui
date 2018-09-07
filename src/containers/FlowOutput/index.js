@@ -10,12 +10,12 @@ import Tab                    from '@material-ui/core/Tab';
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 
-import Report                 from './FlowReport/Report';
-import Group                  from './FlowReport/Group';
-import SectionRow             from './FlowReport/SectionRow';
-import DataRow                from './FlowReport/DataRow';
-import SectionSubtotalRow     from './FlowReport/SectionSubtotalRow';
-import GroupTotalRow          from './FlowReport/GroupTotalRow';
+import Report                 from 'components/ReportComponents/Report';
+import Group                  from 'components/ReportComponents/Group';
+import SectionRow             from 'components/ReportComponents/SectionRow';
+import DataRow                from 'components/ReportComponents/DataRow';
+import SectionSubtotalRow     from 'components/ReportComponents/SectionSubtotalRow';
+import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 
 import BSReport from './BSReport';
 

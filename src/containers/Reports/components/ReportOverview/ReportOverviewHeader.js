@@ -1,0 +1,140 @@
+import React from 'react';
+import PropTypes              from 'prop-types';
+import { inject, observer }   from 'mobx-react';
+import { withStyles }         from '@material-ui/core/styles';
+import Grid from '@material-ui/core/Grid';
+import ListItem from '@material-ui/core/ListItem';
+import ListItemIcon from '@material-ui/core/ListItemIcon';
+import Avatar from '@material-ui/core/Avatar';
+import ShowChartIcon from '@material-ui/icons/ShowChart';
+import ListItemText from '@material-ui/core/ListItemText';
+import Typography from '@material-ui/core/Typography';
+import TrendingUpIcon from '@material-ui/icons/TrendingUp';
+import {fade} from '@material-ui/core/styles/colorManipulator';
+import Counter from 'components/Counter';
+import Currency from 'components/Currency';
+import green from '@material-ui/core/colors/green';
+
+const styles = theme => ({
+  avatar: {
+    backgroundColor: green[400],
+    width: 40,
+    height: 40
+  },
+  listItem: {
+    padding: '0 0 4px 4px'
+  },
+  summaryHeader: {
+    marginBottom: theme.spacing.unit * 2
+  },
+  metricsBlock: {
+    display: 'flex',
+    justifyContent: 'flex-end'
+  },
+  metricWidget: {
+    display: 'flex',
+    alignItems: 'center',
+    marginLeft: theme.spacing.unit * 2,
+    minWidth: 135,
+    padding: '10px 16px',
+    borderRadius: 4,
+    boxShadow: '0 0px 2px rgba(0,0,0,0.1)',
+    backgroundColor: theme.palette.common.white,
+    '&:first-child': {
+      marginLeft: 0
+    },
+    [theme.breakpoints.down('xs')]: {
+      width: '50%'
+    }
+  },
+  metricWidgetLabel: {
+    textTransform: 'uppercase',
+    fontSize: theme.typography.pxToRem(10),
+    fontWeight: 500
+  },
+  metricWidgetValue: {
+    lineHeight: 1.5
+  },
+  widgetIcon: {
+    color: fade(theme.palette.text.secondary, 0.2),
+    marginLeft: -theme.spacing.unit,
+    marginRight: theme.spacing.unit,
+    width: 32,
+    height: 32
+  }
+});
+
+const mapStateToProps = stores => ({
+  project: stores.projectStore.item
+});
+
+@inject(mapStateToProps) @observer
+class ReportOverviewHeader extends React.Component {
+
+
+  render() {
+
+    const { classes, project } = this.props;
+
+    const currency = 'usd';
+
+    return (
+      <Grid container spacing={24} className={classes.summaryHeader}>
+        <Grid item xs={12} sm={5}>
+          <ListItem dense disableGutters>
+            <ListItemIcon>
+              <Avatar aria-label="Entity" className={classes.avatar}>
+                <ShowChartIcon/>
+              </Avatar>
+            </ListItemIcon>
+            <ListItemText
+              className={classes.listItem}
+              disableTypography
+              primary={
+                <div>
+                  <Typography variant="caption">Project</Typography>
+                  <Typography variant="title">{project && project.name}</Typography>
+                </div>
+              }
+            />
+          </ListItem>
+        </Grid>
+        <Grid item xs={12} sm={7} className={classes.metricsBlock}>
+          <div className={classes.metricWidget}>
+            <TrendingUpIcon className={classes.widgetIcon} />
+            <div>
+              <Typography variant="caption" className={classes.metricWidgetLabel}>Projected Value</Typography>
+              <Typography variant="display2" className={classes.metricWidgetValue}>
+                <Counter end={4902} duration={1.5}>
+                  {({ value }) => (
+                    <Currency currency={currency} noDecimals={true} value={value} />
+                  )}
+                </Counter>
+              </Typography>
+            </div>
+          </div>
+          <div className={classes.metricWidget}>
+            <TrendingUpIcon className={classes.widgetIcon} />
+            <div>
+              <Typography variant="caption" className={classes.metricWidgetLabel}>Net Income</Typography>
+              <Typography variant="display2" className={classes.metricWidgetValue}>
+                <Counter end={1234} duration={1.5}>
+                  {({ value }) => (
+                    <Currency currency={currency} noDecimals={true} value={value} />
+                  )}
+                </Counter>
+              </Typography>
+            </div>
+          </div>
+        </Grid>
+      </Grid>
+    );
+  }
+}
+
+ReportOverviewHeader.propTypes = {
+  classes: PropTypes.object.isRequired,
+  project: PropTypes.object
+};
+
+export default withStyles(styles)(ReportOverviewHeader);
