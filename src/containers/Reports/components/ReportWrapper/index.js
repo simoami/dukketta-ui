@@ -22,6 +22,10 @@ const styles = theme => ({
   },
   toolbar: {
     minHeight: theme.mixins.toolbar.minHeight
+  },
+  reportView: {
+    maxWidth: 768,
+    margin: 'auto'
   }
 });
 
@@ -38,7 +42,7 @@ const ReportWrapper = ({ classes, match }) => {
         <div style={{flex: 1}} />
         {/*<Button variant="contained" color="secondary">Configure</Button>*/}
       </Toolbar>
-      <Card>
+      <Card className={classes.reportView}>
         <Toolbar className={classes.toolbar}>
           <div style={{ flex: 1 }}></div>
           <IconButton
