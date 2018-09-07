@@ -169,7 +169,7 @@ class Entity extends React.Component {
       <div className={classes.root}>
 
         <Header position="absolute" className={classes.appBar} drawerContent={
-          <DrawerSection title="Assemblies">
+          <DrawerSection title="Flows">
             <Assemblies entityBasePath={match.url} entityId={entityId} />
           </DrawerSection>
         }>
@@ -195,7 +195,7 @@ class Entity extends React.Component {
           </Toolbar>
         )}>
 
-            <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Assemblies section.</Typography>}/>
+            <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Groups section.</Typography>}/>
 
             <Route path={`${match.path}/flow/:flowId`} render={ props => (
               <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>

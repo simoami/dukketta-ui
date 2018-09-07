@@ -8,24 +8,40 @@ import Divider from '@material-ui/core/Divider';
 const styles = theme => ({
   root: {
     display: 'flex',
-    justifyContent: 'center',
-    marginBottom: theme.spacing.unit * 4
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    marginBottom: theme.spacing.unit * 3
   },
-  title: {
+  title: {},
+  subtitle: {
+    marginTop: theme.spacing.unit * 2,
     fontWeight: theme.typography.fontWeightRegular,
-    display: 'inline',
-    verticalAlign: 'middle'
+    textTransform: 'uppercase'
   },
-  subtitle: {}
+  meta: {
+    color: theme.palette.text.secondary
+  },
+  divider: {
+    marginTop: theme.spacing.unit * 2,
+    width: '15%',
+    height: 2
+  }
 });
 
-function ReportHeader({classes, title, subtitle}) {
+const alignment = {
+  left: 'flex-start',
+  center: 'center',
+  right: 'flex-end'
+};
+
+function ReportHeader({classes, title, subtitle, meta, noDivider, align }) {
 
   return (
-    <div className={classes.root}>
-      <Typography variant="title" className={classes.title}>{title}</Typography>
-      <Typography variant="subheading" className={classes.subtitle}>{subtitle}</Typography>
-      <Divider/>
+    <div className={classes.root} style={{ alignItems: alignment[align] }}>
+      { title && <Typography className={classes.title} variant="headline">{title}</Typography> }
+      { subtitle && <Typography className={classes.subtitle} variant="body1">{subtitle}</Typography> }
+      { meta && <Typography className={classes.meta} variant="caption">{meta}</Typography> }
+      { (noDivider !== true && align === 'center') && <Divider className={classes.divider}/> }
     </div>
   );
 }
@@ -33,7 +49,14 @@ function ReportHeader({classes, title, subtitle}) {
 ReportHeader.propTypes = {
   classes: PropTypes.object.isRequired,
   title: PropTypes.string,
-  subtitle: PropTypes.string
+  subtitle: PropTypes.string,
+  noDivider: PropTypes.bool,
+  align: PropTypes.oneOf(['left', 'center', 'right'])
+};
+
+ReportHeader.defaultProps = {
+  align: 'center',
+  noDivider: false
 };
 
 export default withStyles(styles)(ReportHeader);

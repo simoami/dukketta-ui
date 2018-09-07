@@ -12,13 +12,19 @@ class Counter extends React.Component {
 
     const { duration, start, end } = this.props;
 
-    tween({
+    this.playback = tween({
       from: start || 0,
       to: end || 0,
       duration: duration ? duration * 1000 : 1000,
       // elapsed: 500,
       ease: easing.cubicBezier(0.3, 1, 0, 1)
     }).start(this.onAnim);
+  }
+
+  componentWillUnmount() {
+    if (this.playback) {
+      this.playback.stop();
+    }
   }
 
   onAnim = (value) => {

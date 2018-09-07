@@ -2,6 +2,7 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
+import {Link}                 from 'react-router-dom';
 
 // Components
 import Fade                   from '@material-ui/core/Fade';
@@ -22,10 +23,10 @@ import EntityModal            from 'containers/EntityModal';
 import Header                 from 'containers/Header';
 import Content                from 'components/Content';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
-import ProjectList            from './components/ProjectList';
-import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import EmptyState             from 'components/EmptyState';
 import CalculatorIcon         from 'components/SvgIcons/Calculator';
+import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
+import ProjectList            from './components/ProjectList';
 
 const styles1 = theme => ({
   root: {
@@ -134,7 +135,8 @@ class Projects extends React.Component {
       classes,
       projectStore,
       loading,
-      projects
+      projects,
+      viewStore: { selected: selectedItem }
     } = this.props;
 
     const primaryAction = (
@@ -165,9 +167,6 @@ class Projects extends React.Component {
       primaryAction,
       secondaryAction
     };
-
-
-    // const { showCreateProject } = this.state;
 
     return (
       <div className={classes.root}>
@@ -208,7 +207,11 @@ class Projects extends React.Component {
           open={this.props.viewStore.isProjectContextMenuShown}
           onClose={() => this.props.viewStore.toggleProjectContextMenu()}
         >
-          <MenuItem onClick={() => this.props.viewStore.toggleProjectContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
+          <MenuItem
+            onClick={() => this.props.viewStore.toggleProjectContextMenu()}
+            component={Link}
+            to={`/reports/project/${selectedItem && selectedItem.id}`}>
+            <ReportIcon className={classes.leftIcon}/>View Reports</MenuItem>
           <MenuItem onClick={this.onShowEditProject}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
           <Divider/>
           <MenuItem onClick={() => this.props.viewStore.toggleDeleteProjectPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
@@ -223,7 +226,6 @@ class Projects extends React.Component {
           open={this.props.viewStore.isEntityContextMenuShown}
           onClose={() => this.props.viewStore.toggleEntityContextMenu()}
         >
-          <MenuItem onClick={() => this.props.viewStore.toggleEntityContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
           <MenuItem onClick={this.onShowEditEntity}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
           <Divider/>
           <MenuItem onClick={() => this.props.viewStore.toggleDeleteEntityPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>

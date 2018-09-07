@@ -96,7 +96,7 @@ export default class AssemblyStore {
             this.creating = false;
             this.item = Object.assign({ flows: [] }, item);
             this.items.push(this.item);
-            this.notificationStore.info(`Assembly "${this.item.name}" successfully created`);
+            this.notificationStore.info(`Group "${this.item.name}" successfully created`);
           });
         },
         error => {
@@ -127,7 +127,7 @@ export default class AssemblyStore {
             this.item = item;
             const idx = this.items.findIndex(i => i.id === item.id);
             this.items[idx] = Object.assign({ flows: this.items[idx].flows }, item);
-            this.notificationStore.info(`Assembly "${item.name}" successfully updated`);
+            this.notificationStore.info(`Group "${item.name}" successfully updated`);
           });
         },
         error => {
@@ -157,7 +157,7 @@ export default class AssemblyStore {
             this.deleting = false;
             this.item = item;
             this.items = this.items.filter(i => i.id !== item.id);
-            this.notificationStore.info(`Assembly "${item.name}" successfully removed`);
+            this.notificationStore.info(`Group "${item.name}" successfully removed`);
           });
         },
         error => {

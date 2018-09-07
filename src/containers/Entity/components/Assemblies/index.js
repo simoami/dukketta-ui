@@ -273,7 +273,7 @@ class Assemblies extends Component {
                     <ListItem dense disableGutters>
                       <ListItemText
                         className="empty-list"
-                        secondary={'This assembly is empty.'} />
+                        secondary={'This group is empty.'} />
                     </ListItem>
                   )}
                 </List>
@@ -284,7 +284,7 @@ class Assemblies extends Component {
             <ListItem dense disableGutters>
               <ListItemText
                 className="empty-list"
-                secondary={'No assemblies to display'} />
+                secondary={'No groups to display'} />
             </ListItem>
           )}
         </List>
@@ -292,12 +292,12 @@ class Assemblies extends Component {
         <div className="icon-button">
           <Button color="inherit" size="small" fullWidth onClick={viewStore.toggleCreateAssemblyDialog}>
             <CreateNewFolderIcon className={classes.leftIcon}/>
-            New Assembly</Button>
+            New Group</Button>
         </div>
         <div className="icon-button">
           <Button color="inherit" size="small" fullWidth onClick={viewStore.toggleCreateAssemblyDialog}>
             <FlareIcon className={classes.leftIcon}/>
-            Package Assemblies</Button>
+            Predefined Groups</Button>
         </div>
 
         <Menu
@@ -347,8 +347,8 @@ class Assemblies extends Component {
 
         <FieldDialog
           open={viewStore.isCreateAssemblyDialogShown}
-          title="Create New Assembly"
-          subheading="Please enter a name for the assembly"
+          title="Create New Group"
+          subheading="Please enter a name for the group"
           confirmLabel="Create"
           fullWidth
           maxWidth="xs"
