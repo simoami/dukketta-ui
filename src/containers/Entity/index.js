@@ -99,7 +99,8 @@ const mapStateToProps = stores => ({
   entityStore: stores.entityStore,
   flowStore: stores.flowStore,
   loading: stores.entityStore.loading,
-  entity: stores.entityStore.item
+  entity: stores.entityStore.item,
+  selectedItem: stores.viewStore.selected
 });
 
 @inject(mapStateToProps)
@@ -160,7 +161,8 @@ class Entity extends React.Component {
       match,
       entityStore,
       viewStore,
-      flowStore
+      flowStore,
+      selectedItem
     } = this.props;
 
     const projectId = entity && entity.project.id;
@@ -170,7 +172,7 @@ class Entity extends React.Component {
 
         <Header position="absolute" className={classes.appBar} drawerContent={
           <DrawerSection title="Flows">
-            <Assemblies entityBasePath={match.url} entityId={entityId} />
+            <Assemblies entityBasePath={match.url} entityId={entityId} projectId={projectId} />
           </DrawerSection>
         }>
 
@@ -214,7 +216,9 @@ class Entity extends React.Component {
 
         <FlowModal
           fullWidth
-          assemblyId={viewStore.selected ? viewStore.selected.id : null}
+          projectId={projectId}
+          entityId={entityId}
+          assemblyId={selectedItem && selectedItem.id}
           open={viewStore.isCreateFlowDialogShown}
           onClose={() => viewStore.toggleCreateFlowDialog()}
           onConfirm={(item) => flowStore.create(item)}
@@ -224,9 +228,9 @@ class Entity extends React.Component {
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
           transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-          anchorEl={this.props.viewStore.breadcrumbEntitiesContextMenuEl}
-          open={this.props.viewStore.isBreadcrumbEntitiesContextMenuShown}
-          onClose={this.props.viewStore.toggleBreadcrumbEntitiesContextMenu}
+          anchorEl={viewStore.breadcrumbEntitiesContextMenuEl}
+          open={viewStore.isBreadcrumbEntitiesContextMenuShown}
+          onClose={viewStore.toggleBreadcrumbEntitiesContextMenu}
         >
           { entityStore.items.map((e, index) => (
             <MenuItem key={`bc-menu-entities-${index}`}

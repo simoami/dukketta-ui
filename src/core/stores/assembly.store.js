@@ -55,13 +55,13 @@ export default class AssemblyStore {
   }
 
   @action
-  getById(entityId, id) {
+  getById(id) {
 
     this.loading = true;
     this.item = null;
     this.error = null;
 
-    AssemblyService.getById(entityId, id)
+    AssemblyService.getById(id)
       .then(
         item => {
           runInAction(() => {
@@ -84,12 +84,12 @@ export default class AssemblyStore {
   }
 
   @action
-  create(entityId, item) {
+  create(item) {
 
     this.creating = true;
     this.error = null;
 
-    AssemblyService.create(entityId, item)
+    AssemblyService.create(item)
       .then(
         item => {
           runInAction(() => {
@@ -114,12 +114,12 @@ export default class AssemblyStore {
   }
 
   @action
-  updateById(entityId, item, attributes) {
+  updateById(item) {
 
     this.updating = true;
     this.error = null;
 
-    AssemblyService.updateById(entityId, item.id, attributes)
+    AssemblyService.update(item)
       .then(
         item => {
           runInAction(() => {
@@ -145,12 +145,12 @@ export default class AssemblyStore {
   }
 
   @action
-  destroy(entityId, item) {
+  destroy(item) {
 
     this.deleting = true;
     this.error = null;
 
-    return AssemblyService.deleteById(entityId, item.id)
+    return AssemblyService.deleteById(item)
       .then(
         () => {
           runInAction(() => {

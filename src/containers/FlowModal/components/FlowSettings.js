@@ -90,7 +90,6 @@ class FlowSettings extends React.Component {
       classes,
       assemblies,
       data,
-      assemblyId,
       onChange,
       viewStore,
       flowStore,
@@ -152,12 +151,13 @@ class FlowSettings extends React.Component {
           <TextField
             fullWidth
             width={150}
-            select
             margin="none"
+            select
+            SelectProps={{ displayEmpty: true }}
             disabled={!assemblies.length}
             label={<FormattedMessage id="common.labels.assembly" />}
             InputLabelProps={{shrink: true}}
-            value={ assemblies.length > 0 ? assemblyId || '' : 'none' }
+            value={ assemblies.length > 0 ? data.assemblyId : '' }
             onChange={onChange('assemblyId')}
           >
             {assemblies.map(option => (
@@ -166,7 +166,7 @@ class FlowSettings extends React.Component {
               </MenuItem>
             ))}
             {!assemblies.length &&
-            <MenuItem value="none">
+            <MenuItem value="">
               <em><FormattedMessage id="flows.addFlow.settings.noAssemblies" /></em>
             </MenuItem>
             }
@@ -265,9 +265,10 @@ class FlowSettings extends React.Component {
             margin="none"
             label={<FormattedMessage id="flows.common.subcategory.label" />}
             placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+            SelectProps={{ displayEmpty: true }}
             InputLabelProps={{ shrink: true }}
             disabled={disableEdit || !bsSubOptions.length }
-            value={ data.balanceSheetSubcategory || 'none' }
+            value={ data.balanceSheetSubcategory || '' }
             onChange={onChange('balanceSheetSubcategory')}
           >
             { bsSubOptions.length > 0 &&
@@ -276,7 +277,7 @@ class FlowSettings extends React.Component {
             ))}
 
             { !bsSubOptions.length &&
-            <MenuItem value="none">
+            <MenuItem value="">
               <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
             </MenuItem>
             }
@@ -324,9 +325,10 @@ class FlowSettings extends React.Component {
             margin="none"
             label={<FormattedMessage id="flows.common.subcategory.label" />}
             placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+            SelectProps={{ displayEmpty: true }}
             InputLabelProps={{ shrink: true }}
             disabled={disableEdit || !plSubOptions.length }
-            value={ data.profitLossSubcategory || 'none' }
+            value={ data.profitLossSubcategory || '' }
             onChange={onChange('profitLossSubcategory')}
           >
             { plSubOptions.length > 0 &&
@@ -334,7 +336,7 @@ class FlowSettings extends React.Component {
               <MenuItem key={`profit-loss-cat-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
             ))}
             { !plSubOptions.length &&
-            <MenuItem value="none">
+            <MenuItem value="">
               <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
             </MenuItem>
             }
@@ -349,7 +351,6 @@ class FlowSettings extends React.Component {
 
 FlowSettings.propTypes = {
   data: PropTypes.object.isRequired,
-  assemblyId: PropTypes.string,
   template: PropTypes.string,
   selected: PropTypes.object,
   assemblies: PropTypes.arrayOf(PropTypes.object).isRequired,

@@ -110,7 +110,7 @@ const mapStateToProps = stores => ({
   flowStore: stores.flowStore,
   loading: stores.assemblyStore.loading,
   assemblies: stores.assemblyStore.items,
-  flow: stores.flowStore.item
+  selectedItem: stores.viewStore.selected
 });
 
 @inject(mapStateToProps)
@@ -146,9 +146,11 @@ class Assemblies extends Component {
   };
 
   onFlowSelect = flow => {
-    const { flowStore } = this.props;
-    if (flowStore.item.id !== flow.id) {
+    const { flowStore, viewStore, selectedItem } = this.props;
+    if (!selectedItem || selectedItem.id !== flow.id) {
+      // save a call to load the flow. simulate a loaded flow for other view / tabs to reference.
       flowStore.setItem(flow);
+      viewStore.setSelected(flow);
     }
   };
 
@@ -171,28 +173,35 @@ class Assemblies extends Component {
 
   onConfirmCreateAssembly = name => {
 
-    const { entityId } = this.props;
-    this.props.assemblyStore.create(entityId, {
+    const { entityId, projectId } = this.props;
+    this.props.assemblyStore.create({
       name,
-      entityId
+      entityId,
+      projectId
     });
   };
 
   onConfirmRenameAssembly = name => {
 
-    const { entityId, assemblyStore, viewStore } = this.props;
-    assemblyStore.updateById(entityId, viewStore.selected, { name });
+    const { assemblyStore, selectedItem, projectId, entityId } = this.props;
+    const item = {
+      ...selectedItem,
+      name,
+      projectId,
+      entityId
+    };
+    assemblyStore.updateById(item);
   };
 
   onConfirmDeleteAssembly = () => {
 
-    const { entityId, assemblyStore, viewStore } = this.props;
-    assemblyStore.destroy(entityId, viewStore.selected);
+    const { assemblyStore, selectedItem } = this.props;
+    assemblyStore.destroy(selectedItem);
   };
 
   onConfirmDeleteFlow = () => {
 
-    this.props.flowStore.destroy(this.props.viewStore.selected);
+    this.props.flowStore.destroy(this.props.selectedItem);
   };
 
   render() {
@@ -201,8 +210,11 @@ class Assemblies extends Component {
       classes,
       entityBasePath,
       assemblies,
-      viewStore
+      viewStore,
+      selectedItem
     } = this.props;
+
+    const selectedName = selectedItem ? selectedItem.name : '';
 
     return (
       <div className={styles}>
@@ -332,14 +344,14 @@ class Assemblies extends Component {
 
         <ConfirmationDialog
           open={viewStore.isDeleteAssemblyPromptShown}
-          title={`Remove '${viewStore.selectedName}'?`}
+          title={`Remove '${selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           onConfirm={this.onConfirmDeleteAssembly}
           onClose={viewStore.toggleDeleteAssemblyPrompt}
         />
         <ConfirmationDialog
           open={viewStore.isDeleteFlowPromptShown}
-          title={`Remove '${viewStore.selectedName}'?`}
+          title={`Remove '${selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           onConfirm={this.onConfirmDeleteFlow}
           onClose={viewStore.toggleDeleteFlowPrompt}
@@ -362,7 +374,7 @@ class Assemblies extends Component {
           confirmLabel="Rename"
           fullWidth
           maxWidth="xs"
-          fieldValue={viewStore.selectedName}
+          fieldValue={selectedName}
           onConfirm={this.onConfirmRenameAssembly}
           onClose={viewStore.toggleRenameAssemblyDialog}
         />
@@ -377,6 +389,8 @@ Assemblies.propTypes = {
   entity: PropTypes.object,
   assemblies: PropTypes.arrayOf(PropTypes.object),
   entityId: PropTypes.string,
+  projectId: PropTypes.string,
+  selectedItem: PropTypes.string,
   entityBasePath: PropTypes.string
 };
 
