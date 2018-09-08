@@ -14,39 +14,39 @@ export function getAll(entityId) {
   return cachingFetch(`${serverUrl}/entities/${entityId}/assemblies`, requestOptions).then(handleResponse);
 }
 
-export function getById(entityId, id) {
+export function getById(id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/assemblies/${id}`, requestOptions).then(handleResponse);
 }
 
-export function create(entityId, attributes) {
+export function create(attributes) {
   const requestOptions = {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify(attributes)
   };
-  return fetch(`${serverUrl}/entities/${entityId}/assemblies`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/assemblies`, requestOptions).then(handleResponse);
 }
 
-export function updateById(entityId, id, attributes) {
+export function update(item) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(attributes)
+    body: JSON.stringify(item)
   };
 
-  return fetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/assemblies/${item.id}`, requestOptions).then(handleResponse);
 }
 
-export function deleteById(entityId, id) {
+export function deleteById(item) {
+
   const requestOptions = {
     method: 'DELETE',
     headers: authHeader()
   };
-
-  return fetch(`${serverUrl}/entities/${entityId}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/assemblies/${item.id}`, requestOptions).then(handleResponse);
 }
