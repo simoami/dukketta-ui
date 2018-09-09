@@ -1,11 +1,11 @@
 import React, { Component }     from 'react';
 import { inject, observer }     from 'mobx-react';
 import { withStyles }           from '@material-ui/core/styles';
+import { Link, Redirect }       from 'react-router-dom';
 
 // Components
 import Card                     from '@material-ui/core/Card';
 import ListItem                 from '@material-ui/core/ListItem';
-import {Link}                   from 'react-router-dom';
 import ListItemIcon             from '@material-ui/core/ListItemIcon';
 import Avatar                   from '@material-ui/core/Avatar';
 import ListItemText             from '@material-ui/core/ListItemText';
@@ -15,10 +15,10 @@ import green                    from '@material-ui/core/colors/green';
 import ShowChartIcon            from '@material-ui/icons/ShowChart';
 import NavigateNextIcon         from '@material-ui/icons/NavigateNext';
 import CircularProgress         from '@material-ui/core/CircularProgress';
-import EmptyState               from 'components/EmptyState';
-import ReportImage              from 'components/SvgIcons/Report';
 import Toolbar                  from '@material-ui/core/Toolbar';
 import ReportIcon               from '@material-ui/icons/Equalizer';
+import EmptyState               from 'components/EmptyState';
+import ReportImage              from 'components/SvgIcons/Report';
 import Content                  from 'components/Content';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 
@@ -89,6 +89,8 @@ class ReportList extends Component {
       loading
     } = this.props;
 
+    const [firstProject] = projects;
+
     const emptyStateProps = {
       header: 'No reports to display yet',
       description: 'Before we can display any reports, ' +
@@ -97,6 +99,10 @@ class ReportList extends Component {
       imageWidth: 80,
       imageHeight: 80
     };
+
+    if (projects.length === 1) {
+      return <Redirect to={`/reports/project/${firstProject.id}`} />
+    }
 
     return (
       <div style={{flex: 1}}>
