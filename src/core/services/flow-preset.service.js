@@ -1,909 +1,1116 @@
 const data = [
-  // Root categories
+  // ROOT CATEGORIES
   {
-    id: 10,
-    title: 'Revenue'
+    'id': 10,
+    'parentId': null,
+    'title': 'Sales',
+    'description': ''
   },
   {
-    id: 20,
-    title: 'Expense'
+    'id': 11,
+    'parentId': null,
+    'title': 'SG&A',
+    'description': ''
   },
   {
-    id: 30,
-    title: 'Income'
+    'id': 12,
+    'parentId': null,
+    'title': 'Other P&L',
+    'description': ''
   },
-  // Sub categories
   {
-    id: 40,
-    title: 'Salaries & Wages',
-    parentId: 20
-  }, {
-    id: 50,
-    title: 'Benefits',
-    parentId: 20
-  }, {
-    id: 60,
-    title: 'Travel, Living & Entertainment',
-    parentId: 20
-  }, {
-    id: 70,
-    title: 'Other Miscellaneous Expenses',
-    parentId: 20
-  }, {
-    id: 80,
-    title: 'Outside Services',
-    parentId: 20
-  }, {
-    id: 90,
-    title: 'Rentals & Leases',
-    parentId: 20
-  }, {
-    id: 100,
-    title: 'Facilities',
-    parentId: 20
-  }, {
-    id: 110,
-    title: 'Research & Development',
-    parentId: 20
-  }, {
-    id: 120,
-    title: 'Interest Expense - Net Operating',
-    parentId: 20
-  }, {
-    id: 130,
-    title: 'Interest Income - Net Operating',
-    parentId: 30
-  }, {
-    id: 140,
-    title: 'Unusual Expense',
-    parentId: 20
-  }, {
-    id: 150,
-    title: 'Unusual Income',
-    parentId: 30
-  }, {
-    id: 160,
-    title: 'Other Operating Expenses',
-    parentId: 20
-  }, {
-    id: 170,
-    title: 'Other Operating Income',
-    parentId: 30
-  }, {
-    id: 180,
-    title: 'Depreciation/Amortization',
-    parentId: 20
-  }, {
-    id: 190,
-    title: 'Interest Expense, Net Non-Operating',
-    parentId: 20
-  }, {
-    id: 200,
-    title: 'Interest Income, Net Non-Operating',
-    parentId: 30
-  }, {
-    id: 210,
-    title: 'Loss on Sale of Assets',
-    parentId: 20
-  }, {
-    id: 220,
-    title: 'Gain on Sale of Assets',
-    parentId: 20
-  }, {
-    id: 230,
-    title: 'Other Expense',
-    parentId: 20
-  }, {
-    id: 240,
-    title: 'Other Income',
-    parentId: 30
-  }, {
-    id: 250,
-    title: 'Taxes',
-    parentId: 20
-  }, {
-    id: 260,
-    title: 'Minority Interest',
-    parentId: 30
-  }, {
-    id: 270,
-    title: 'Discontinued Ops',
-    parentId: 30
-  }, {
-    id: 280,
-    title: 'Extraordinary Items',
-    parentId: 30
-  }, {
-    id: 290,
-    title: 'Account Change',
-    parentId: 30
-  }, {
-    id: 300,
-    title: 'Other',
-    parentId: 30
-  }, {
-    id: 310,
-    title: 'Dividends',
-    parentId: 20
+    'id': 13,
+    'parentId': null,
+    'title': 'Taxes',
+    'description': ''
   },
-
+  {
+    'id': 14,
+    'parentId': null,
+    'title': 'Debt',
+    'description': ''
+  },
+  {
+    'id': 15,
+    'parentId': null,
+    'title': 'Securities',
+    'description': ''
+  },
+  {
+    'id': 16,
+    'parentId': null,
+    'title': 'Funding',
+    'description': ''
+  },
+  {
+    'id': 17,
+    'parentId': null,
+    'title': 'Fixed Assets',
+    'description': ''
+  },
+  {
+    'id': 18,
+    'parentId': null,
+    'title': 'Other Assets',
+    'description': ''
+  },
+  {
+    'id': 19,
+    'parentId': null,
+    'title': 'Other Liabilities',
+    'description': ''
+  },
+  {
+    'id': 20,
+    'parentId': null,
+    'title': 'Other Equity',
+    'description': ''
+  },
   // CHILDREN
   {
-    id: 1000,
-    parentId: 10,
-    title: 'Revenue',
-    description: 'Money that comes in from the sale of your product. This is a direct cost.  Example would be if you sold lemonade, the sale of the iPhone would be recorded here.',
-    type: 'inflow',
-    profitLoss: 'direct',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1100,
-    parentId: 20,
-    title: 'Cost of Goods Sold',
-    description: 'Cost of a product you have sold. This is the direct cost. So if you sold lemonade, the cost of a glass of lemonade, (sugar, water, lemons) would be recorded here.',
-    type: 'outflow',
-    profitLoss: 'direct',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1200,
-    parentId: 40,
-    title: 'Exempt',
-    description: 'A cost to run your business.  This one is for employees that are salaried.  You have several lemonade stands and you need someone to help with management',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },{
-    id: 1201,
-    parentId: 40,
-    title: 'Non-Exempt',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },{
-    id: 1202,
-    parentId: 40,
-    title: 'Officers',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },{
-    id: 1203,
-    parentId: 40,
-    title: 'Incentives',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },{
-    id: 1204,
-    parentId: 40,
-    title: 'Commissions',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },{
-    id: 1205,
-    parentId: 40,
-    title: 'Overtime',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1206,
-    parentId: 40,
-    title: 'Severence',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1300,
-    parentId: 50,
-    title: '401K Match',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1301,
-    parentId: 50,
-    title: 'Allocations to Other Departments',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1302,
-    parentId: 50,
-    title: 'Education Assistance / Training & Educ',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1303,
-    parentId: 50,
-    title: 'Workers Comp',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1304,
-    parentId: 50,
-    title: 'Medical & Dental',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1305,
-    parentId: 50,
-    title: 'Group Life',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1306,
-    parentId: 50,
-    title: 'Employee Benefits',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1307,
-    parentId: 50,
-    title: 'FICA',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1308,
-    parentId: 50,
-    title: 'Unemployment',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 1400,
-    parentId: 60,
-    title: 'Airfares',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1401,
-    parentId: 60,
-    title: 'Lodging',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1402,
-    parentId: 60,
-    title: 'Meals',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1403,
-    parentId: 60,
-    title: 'Entertainment',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1404,
-    parentId: 60,
-    title: 'Auto Leasing',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1405,
-    parentId: 60,
-    title: 'Auto Expense',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1406,
-    parentId: 60,
-    title: 'Conventions & Seminars',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1407,
-    parentId: 60,
-    title: 'Miscellaneous',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1408,
-    parentId: 60,
-    title: 'Cellphones & Pagers',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 1500,
-    parentId: 70,
-    title: 'Bad Debts',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1501,
-    parentId: 70,
-    title: 'Bank Charges',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1502,
-    parentId: 70,
-    title: 'Computer & Software Related',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1503,
-    parentId: 70,
-    title: 'Contributions / Donations',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1504,
-    parentId: 70,
-    title: 'Dues & Subscriptions',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1505,
-    parentId: 70,
-    title: '',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1506,
-    parentId: 70,
-    title: 'Auto & General',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1507,
-    parentId: 70,
-    title: 'Office Supplies & Expense',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1508,
-    parentId: 70,
-    title: 'Postage',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1509,
-    parentId: 70,
-    title: 'Misc. Taxes & Licenses',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-
-  {
-    id: 1600,
-    parentId: 80,
-    title: 'Advertising Expense',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1601,
-    parentId: 80,
-    title: 'Legal Fees',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1602,
-    parentId: 80,
-    title: 'Accounting',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1603,
-    parentId: 80,
-    title: 'Consultant Fees',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1604,
-    parentId: 80,
-    title: 'Promotional Expense',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1605,
-    parentId: 80,
-    title: 'Recruiting Fees',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1606,
-    parentId: 80,
-    title: 'Contract Labor',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1607,
-    parentId: 80,
-    title: 'Janitorial Service',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1608,
-    parentId: 80,
-    title: 'Security',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 1700,
-    parentId: 90,
-    title: 'Office Rent',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1701,
-    parentId: 90,
-    title: 'Equipment Rental',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1702,
-    parentId: 90,
-    title: 'Office Equipment',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1703,
-    parentId: 90,
-    title: 'Vehicle Leases',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 1800,
-    parentId: 100,
-    title: 'Telephone & Fax',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1801,
-    parentId: 100,
-    title: 'Utilities',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1802,
-    parentId: 100,
-    title: 'Electricity',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1803,
-    parentId: 100,
-    title: 'Water',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1804,
-    parentId: 100,
-    title: 'Building',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1805,
-    parentId: 100,
-    title: 'Office Equipment',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1806,
-    parentId: 100,
-    title: 'Real Estate Taxes',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 1807,
-    parentId: 100,
-    title: 'Internet',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 1900,
-    parentId: 110,
-    title: 'Research & Development',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 2000,
-    parentId: 120,
-    title: 'Interest Expense - Net Operating',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 2100,
-    parentId: 130,
-    title: 'Interest Income - Net Operating',
-    description: '',
-    type: 'inflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 2200,
-    parentId: 140,
-    title: 'Unusual Expense',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 2300,
-    parentId: 150,
-    title: 'Unusual Income',
-    description: '',
-    type: 'inflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 2400,
-    parentId: 160,
-    title: 'Other Operating Expenses',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 2500,
-    parentId: 170,
-    title: 'Other Operating Income',
-    description: '',
-    type: 'inflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 2600,
-    parentId: 180,
-    title: 'Depreciation / Amortization',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 2700,
-    parentId: 190,
-    title: 'Interest Expense, Net Non-Operating',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 2800,
-    parentId: 200,
-    title: 'Interest Income, Net Non-Operating',
-    description: '',
-    type: 'inflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-
-  {
-    id: 2900,
-    parentId: 210,
-    title: 'Taxes',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
-  },
-  {
-    id: 3000,
-    parentId: 220,
-    title: 'Dividends',
-    description: '',
-    type: 'outflow',
-    profitLoss: 'indirect',
-    cashFlow: 'operating',
-    balanceSheet: 'retained-earnings',
-    frequency: 'recurring'
+    'id': 500,
+    'parentId': 10,
+    'title': 'Revenue',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'direct',
+    'profitLossSubcategory': '1',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 501,
+    'parentId': 10,
+    'title': 'COGS',
+    'description': 'Cost of sales',
+    'type': 'outflow',
+    'profitLoss': 'direct',
+    'profitLossSubcategory': '2',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 502,
+    'parentId': 11,
+    'title': 'Owner\'s Compensation',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 503,
+    'parentId': 11,
+    'title': 'Salaries',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 504,
+    'parentId': 11,
+    'title': 'Wages Full-Time Employees',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 505,
+    'parentId': 11,
+    'title': 'Wages Part-Time Employees',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 506,
+    'parentId': 11,
+    'title': 'Independent Contractors',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 507,
+    'parentId': 11,
+    'title': 'Payroll Taxes Social Security',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 508,
+    'parentId': 11,
+    'title': 'Payroll Taxes Medicare',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 509,
+    'parentId': 11,
+    'title': 'Payroll Taxes Federal Unemployment Tax (FUTA)',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 510,
+    'parentId': 11,
+    'title': 'Payroll Taxes State Unemployment Tax (SUTA)',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 511,
+    'parentId': 11,
+    'title': 'Benefits - Employee Pension Programs',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 512,
+    'parentId': 11,
+    'title': 'Benefits - Worker\'s Compensation',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 513,
+    'parentId': 11,
+    'title': 'Benefits - Employee Health Insurance',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 514,
+    'parentId': 11,
+    'title': 'Benefits - Other Programs',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 515,
+    'parentId': 11,
+    'title': 'Advertising',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 516,
+    'parentId': 11,
+    'title': 'Car and Truck Expenses',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 517,
+    'parentId': 11,
+    'title': 'Bank & Merchant Fees',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 518,
+    'parentId': 11,
+    'title': 'Contract Labor',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 519,
+    'parentId': 11,
+    'title': 'Conferences & Seminars',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 520,
+    'parentId': 11,
+    'title': 'Customer Discounts and Refunds',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 521,
+    'parentId': 11,
+    'title': 'Dues and Subscriptions',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 522,
+    'parentId': 11,
+    'title': 'Miscellaneous',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 523,
+    'parentId': 11,
+    'title': 'Insurance (Liability and Property)',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 524,
+    'parentId': 11,
+    'title': 'Licenses/Fees/Permits',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 525,
+    'parentId': 11,
+    'title': 'Legal and Professional Fees',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 526,
+    'parentId': 11,
+    'title': 'Office Expenses & Supplies',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 527,
+    'parentId': 11,
+    'title': 'Postage and Delivery',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 528,
+    'parentId': 11,
+    'title': 'Rent (on business property)',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 529,
+    'parentId': 11,
+    'title': 'Rent of Vehicles and Equipment',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 530,
+    'parentId': 11,
+    'title': 'Sales & Marketing',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 531,
+    'parentId': 11,
+    'title': 'Taxes - Other',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 532,
+    'parentId': 11,
+    'title': 'Telephone and Communications',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 533,
+    'parentId': 11,
+    'title': 'Travel',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 534,
+    'parentId': 11,
+    'title': 'Utilities',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '3',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 535,
+    'parentId': 12,
+    'title': 'Unusual income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '4',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 536,
+    'parentId': 12,
+    'title': 'Unusual expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '5',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 537,
+    'parentId': 12,
+    'title': 'Other indirect income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '6',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 538,
+    'parentId': 12,
+    'title': 'Other indirect expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '7',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 539,
+    'parentId': 13,
+    'title': 'Operating taxes',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'taxes',
+    'profitLossSubcategory': '',
+    'cashFlow': 'operating',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 540,
+    'parentId': 12,
+    'title': 'Interest income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '8',
+    'cashFlow': 'investing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 541,
+    'parentId': 14,
+    'title': 'Interest expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '9',
+    'cashFlow': 'financing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 542,
+    'parentId': 12,
+    'title': 'Non-operating income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '10',
+    'cashFlow': 'financing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 543,
+    'parentId': 12,
+    'title': 'Non-operating income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '10',
+    'cashFlow': 'investing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 544,
+    'parentId': 12,
+    'title': 'Non-operating expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '11',
+    'cashFlow': 'financing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 545,
+    'parentId': 12,
+    'title': 'Non-operating expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': '11',
+    'cashFlow': 'investing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 546,
+    'parentId': 13,
+    'title': 'Investing taxes',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'taxes',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 547,
+    'parentId': 13,
+    'title': 'Financing taxes',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'taxes',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 548,
+    'parentId': 12,
+    'title': 'Dividends',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'dividends',
+    'profitLossSubcategory': '14',
+    'cashFlow': 'financing',
+    'balanceSheet': 'retained-earnings',
+    'balanceSheetSubcategory': ''
+  },
+  {
+    'id': 549,
+    'parentId': 10,
+    'title': 'Inventory',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'operating',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'inventory'
+  },
+  {
+    'id': 550,
+    'parentId': 15,
+    'title': 'Buy securities',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'securities'
+  },
+  {
+    'id': 551,
+    'parentId': 16,
+    'title': 'Owner\'s Equity',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'funding'
+  },
+  {
+    'id': 552,
+    'parentId': 16,
+    'title': 'Outside Investors',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'funding'
+  },
+  {
+    'id': 553,
+    'parentId': 14,
+    'title': 'Commercial Loan',
+    'description': 'Getting a loan',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 554,
+    'parentId': 14,
+    'title': 'Commercial Mortgage',
+    'description': 'Getting a loan',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 555,
+    'parentId': 14,
+    'title': 'Credit Card Debt',
+    'description': 'Getting a loan',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 556,
+    'parentId': 14,
+    'title': 'Vehicle Loans',
+    'description': 'Getting a loan',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 557,
+    'parentId': 14,
+    'title': 'Other Bank Debt',
+    'description': 'Getting a loan',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 558,
+    'parentId': 17,
+    'title': 'Real Estate-Land',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'fixed-assets'
+  },
+  {
+    'id': 559,
+    'parentId': 17,
+    'title': 'Buildings',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'fixed-assets'
+  },
+  {
+    'id': 560,
+    'parentId': 17,
+    'title': 'Leasehold Improvements',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'fixed-assets'
+  },
+  {
+    'id': 561,
+    'parentId': 17,
+    'title': 'Equipment',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'fixed-assets'
+  },
+  {
+    'id': 562,
+    'parentId': 17,
+    'title': 'Furniture and Fixtures',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'fixed-assets'
+  },
+  {
+    'id': 563,
+    'parentId': 17,
+    'title': 'Vehicles',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'fixed-assets'
+  },
+  {
+    'id': 564,
+    'parentId': 17,
+    'title': 'Other Fixed Assets',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'fixed-assets'
+  },
+  {
+    'id': 565,
+    'parentId': 18,
+    'title': 'Sell financing asset',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'other-assets'
+  },
+  {
+    'id': 566,
+    'parentId': 19,
+    'title': 'Liability financing income',
+    'description': 'Getting a loan',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'other-liabilities'
+  },
+  {
+    'id': 567,
+    'parentId': 18,
+    'title': 'Sell investing asset',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'other-assets'
+  },
+  {
+    'id': 568,
+    'parentId': 19,
+    'title': 'Liability investing income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'other-liabilities'
+  },
+  {
+    'id': 569,
+    'parentId': 18,
+    'title': 'Sell operating asset',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'operating',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'other-assets'
+  },
+  {
+    'id': 570,
+    'parentId': 19,
+    'title': 'Liability operating income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'operating',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'other-liabilities'
+  },
+  {
+    'id': 571,
+    'parentId': 15,
+    'title': 'Sell securities',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'securities'
+  },
+  {
+    'id': 572,
+    'parentId': 18,
+    'title': 'Buy financing asset',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'other-assets'
+  },
+  {
+    'id': 573,
+    'parentId': 18,
+    'title': 'Buy investing asset',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'other-assets'
+  },
+  {
+    'id': 574,
+    'parentId': 18,
+    'title': 'Buy operating asset',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'operating',
+    'balanceSheet': 'assets',
+    'balanceSheetSubcategory': 'other-assets'
+  },
+  {
+    'id': 575,
+    'parentId': 19,
+    'title': 'Liability financing expense',
+    'description': 'Paying back loan',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'other-liabilities'
+  },
+  {
+    'id': 576,
+    'parentId': 19,
+    'title': 'Liability investing expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'other-liabilities'
+  },
+  {
+    'id': 577,
+    'parentId': 19,
+    'title': 'Liability operating expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'operating',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'other-liabilities'
+  },
+  {
+    'id': 578,
+    'parentId': 20,
+    'title': 'Equity financing income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'other-equities'
+  },
+  {
+    'id': 579,
+    'parentId': 20,
+    'title': 'Equity financing expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'other-equities'
+  },
+  {
+    'id': 580,
+    'parentId': 20,
+    'title': 'Equity investing income',
+    'description': '',
+    'type': 'inflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'other-equities'
+  },
+  {
+    'id': 581,
+    'parentId': 20,
+    'title': 'Equity investing expense',
+    'description': '',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'investing',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'other-equities'
+  },
+  {
+    'id': 582,
+    'parentId': 14,
+    'title': 'Commercial Loan',
+    'description': 'Paying back loan',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 583,
+    'parentId': 14,
+    'title': 'Commercial Mortgage',
+    'description': 'Paying back loan',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 584,
+    'parentId': 14,
+    'title': 'Credit Card Debt',
+    'description': 'Paying back loan',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 585,
+    'parentId': 14,
+    'title': 'Vehicle Loans',
+    'description': 'Paying back loan',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
+  },
+  {
+    'id': 586,
+    'parentId': 14,
+    'title': 'Other Bank Debt',
+    'description': 'Paying back loan',
+    'type': 'outflow',
+    'profitLoss': 'none',
+    'profitLossSubcategory': '',
+    'cashFlow': 'financing',
+    'balanceSheet': 'liabilities',
+    'balanceSheetSubcategory': 'debt'
   }
-
 ];
 
 // const apiServer = __CONFIG__.apiServer;
