@@ -274,9 +274,10 @@ class FlowProperties extends React.Component {
                     margin="none"
                     label={<FormattedMessage id="flows.common.subcategory.label" />}
                     placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                    SelectProps={{ displayEmpty: true }}
                     InputLabelProps={{ shrink: true }}
                     disabled={disableEdit || !bsSubOptions.length }
-                    value={ properties.balanceSheetSubcategory || 'none' }
+                    value={ properties.balanceSheetSubcategory || '' }
                     onChange={this.onChange('balanceSheetSubcategory')}
                   >
                     { bsSubOptions.length > 0 &&
@@ -285,7 +286,7 @@ class FlowProperties extends React.Component {
                     ))}
 
                     { !bsSubOptions.length &&
-                    <MenuItem value="none">
+                    <MenuItem value="">
                       <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
                     </MenuItem>
                     }
@@ -333,9 +334,10 @@ class FlowProperties extends React.Component {
                     margin="none"
                     label={<FormattedMessage id="flows.common.subcategory.label" />}
                     placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                    SelectProps={{ displayEmpty: true }}
                     InputLabelProps={{ shrink: true }}
                     disabled={disableEdit || !plSubOptions.length}
-                    value={ properties.profitLossSubcategory || 'none' }
+                    value={ properties.profitLossSubcategory || '' }
                     onChange={this.onChange('profitLossSubcategory')}
                   >
                     { plSubOptions.length > 0 &&
@@ -343,7 +345,7 @@ class FlowProperties extends React.Component {
                       <MenuItem key={`profit-loss-cat-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
                     ))}
                     { !plSubOptions.length &&
-                    <MenuItem value="none">
+                    <MenuItem value="">
                       <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
                     </MenuItem>
                     }

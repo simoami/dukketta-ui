@@ -245,8 +245,8 @@ export default class FlowStore {
       { id: '5', name: 'Unusual Expense',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 5 },
       { id: '6', name: 'Other Indirect Income',	flowType: 'inflow', cashFlow: 'operating', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 6 },
       { id: '7', name: 'Other Indirect Expense', flowType: 'outflow', cashFlow: 'operating',	profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 7 },
-      { id: '8', name: 'Interest Income',	flowType: 'inflow', cashFlow: 'investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 8 },
-      { id: '9', name: 'Interest Expense', flowType: 'outflow', cashFlow: 'financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 9 },
+      { id: '8', name: 'Interest Income',	flowType: 'inflow', cashFlow: 'operating,investing,financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 8 },
+      { id: '9', name: 'Interest Expense', flowType: 'outflow', cashFlow: 'operating,investing,financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 9 },
       { id: '10', name: 'Non-operating Income', flowType: 'inflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 10 },
       { id: '11', name: 'Non-operating Expense',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 11 },
       { id: '12', name: 'Operating',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 12 },
@@ -261,23 +261,23 @@ export default class FlowStore {
 
   get balanceSheetSubcategoryOptions() {
     return [
-      { id: '1', name: 'Cash', selectable: false, flowType: 'inflow,outflow', cashFlow: '', profitLoss: 'none', balanceSheet: '', sortOrder: 1},
-      { id: '2', name: 'Receivables', selectable: false, flowType: 'inflow', cashFlow: '', profitLoss: 'none', balanceSheet: '', sortOrder: 1},
-      { id: '3', name: 'Prepaid Expenses', selectable: false, flowType: 'outflow', cashFlow: '', profitLoss: 'none', balanceSheet: '', sortOrder: 1},
-      { id: '4', name: 'Fixed Asset', selectable: true, flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets', sortOrder: 1},
-      { id: '5', name: 'Work in process', selectable: false, flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets', sortOrder: 1},
-      { id: '6', name: 'Accumulated Depreciation', selectable: false, flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets', sortOrder: 1},
-      { id: '7', name: 'Inventory', selectable: true, flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets', sortOrder: 2},
-      { id: '8', name: 'Securities', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets', sortOrder: 3},
-      { id: '9', name: 'Other Assets', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets', sortOrder: 4},
-      { id: '10', name: 'Accrued Expense', selectable: true, flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: '', sortOrder: 5},
-      { id: '10', name: 'Payables', selectable: true, flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
-      { id: '10', name: 'Unearned Income', selectable: true, flowType: 'inflow', cashFlow: '', profitLoss: '', balanceSheet: '', sortOrder: 5},
-      { id: '10', name: 'Debt', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
-      { id: '11', name: 'Other Liabilities', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 6},
-      { id: '12', name: 'Retained Earnings', selectable: false, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 7},
-      { id: '12', name: 'Other Equity', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 7},
-      { id: '13', name: 'Funding', selectable: true, flowType: 'inflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 8}
+      { id: 'cash', name: 'Cash', selectable: false, flowType: 'inflow,outflow', cashFlow: '', profitLoss: 'none', balanceSheet: '', sortOrder: 1},
+      { id: 'receivables', name: 'Receivables', selectable: false, flowType: 'inflow', cashFlow: '', profitLoss: 'none', balanceSheet: '', sortOrder: 1},
+      { id: 'prepaid-expenses', name: 'Prepaid Expenses', selectable: false, flowType: 'outflow', cashFlow: '', profitLoss: 'none', balanceSheet: '', sortOrder: 1},
+      { id: 'fixed-assets', name: 'Fixed Assets', selectable: true, flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets', sortOrder: 1},
+      { id: 'work-process', name: 'Work in process', selectable: false, flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets', sortOrder: 1},
+      { id: 'accumulated-depreciation', name: 'Accumulated Depreciation', selectable: false, flowType: 'outflow', cashFlow: 'investing', profitLoss: 'none', balanceSheet: 'assets', sortOrder: 1},
+      { id: 'inventory', name: 'Inventory', selectable: true, flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets', sortOrder: 2},
+      { id: 'securities', name: 'Securities', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets', sortOrder: 3},
+      { id: 'other-assets', name: 'Other Assets', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'assets', sortOrder: 4},
+      { id: 'accrued-expenses', name: 'Accrued Expenses', selectable: true, flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: '', sortOrder: 5},
+      { id: 'payables', name: 'Payables', selectable: true, flowType: 'outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
+      { id: 'unearned-income', name: 'Unearned Income', selectable: true, flowType: 'inflow', cashFlow: '', profitLoss: '', balanceSheet: '', sortOrder: 5},
+      { id: 'debt', name: 'Debt', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
+      { id: 'other-liabilities', name: 'Other Liabilities', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 6},
+      { id: 'retained-earnings', name: 'Retained Earnings', selectable: false, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 7},
+      { id: 'other-equity', name: 'Other Equity', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 7},
+      { id: 'funding', name: 'Funding', selectable: true, flowType: 'inflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 8}
     ];
   }
 }
