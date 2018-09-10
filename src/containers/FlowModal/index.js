@@ -217,9 +217,15 @@ class FlowModal extends React.Component {
 
       if (template === 'predefined') {
         // apply selected predefined setting to flow
-        Object.assign(newState.flow, copy(selectedPreset.model, ['cashFlow', 'profitLoss', 'balanceSheet']));
+        Object.assign(newState.flow, copy(selectedPreset.model, [
+          'type',
+          'cashFlow',
+          'profitLoss',
+          'balanceSheet',
+          'profitLossSubcategory',
+          'balanceSheetSubcategory'
+        ]));
         newState.flow.name = selectedPreset.model.title;
-        newState.flow.type = selectedPreset.model.type;
         newState.flow.source = 'preset';
       } else {
         newState.flow.source = 'custom';
