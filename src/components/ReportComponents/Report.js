@@ -3,6 +3,7 @@ import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
 
 import ReportHeaderRow        from './ReportHeaderRow';
+import { Provider }           from './ReportConfigContext';
 
 const styles = () => ({
   root: {
@@ -17,15 +18,19 @@ const styles = () => ({
 class Report extends React.PureComponent {
 
   render() {
-    const {classes, children, columns, period, startPeriod} = this.props;
-
+    const {classes, children, columns, period, startPeriod, currency, columnWidth} = this.props;
+    const config = {
+      columns, columnWidth, startPeriod, currency
+    };
     return (
-      <div className={classes.root}>
-        <div className={classes.wrapper}>
-          <ReportHeaderRow columns={columns} period={period} startPeriod={startPeriod}/>
-          {children}
+      <Provider value={config}>
+        <div className={classes.root}>
+          <div className={classes.wrapper}>
+            <ReportHeaderRow columns={columns} period={period} startPeriod={startPeriod}/>
+            {children}
+          </div>
         </div>
-      </div>
+      </Provider>
     );
   }
 }
@@ -38,12 +43,16 @@ Report.propTypes = {
   ]),
   columns: PropTypes.number,
   startPeriod: PropTypes.string,
-  period: PropTypes.oneOf(['year', 'month'])
+  currency: PropTypes.oneOf(['usd', 'eur']),
+  period: PropTypes.oneOf(['year', 'month']),
+  columnWidth: PropTypes.number
 };
 
 Report.defaultProps = {
   titleWidth: 250,
-  columns: 0
+  columns: 0,
+  columnWidth: 100,
+  currency: 'usd'
 };
 
 export default withStyles(styles)(Report);

@@ -6,6 +6,7 @@ import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
 import { FormattedNumber }    from 'react-intl';
+import { Consumer }           from './ReportConfigContext';
 
 const styles = theme => ({
   root: {
@@ -36,17 +37,23 @@ const styles = theme => ({
   column: {
     display: 'inline-block',
     textAlign: 'center',
-    width: 70
+    minWidth: 70
   }
 });
 
 class SectionRow extends React.PureComponent {
 
-  getCells() {
+  getCells(config) {
     const {classes, data} = this.props;
-    return data.map((value, index) => <div key={`data-cell-${index}`} className={classes.column}>
-      <FormattedNumber format="currency-report-no-symbol" value={value} />
-    </div>);
+    return data.map((value, index) =>
+      <div
+        key={`data-cell-${index}`}
+        className={classes.column}
+        style={{
+          width: config.columnWidth
+        }}>
+          <FormattedNumber format="currency-report-no-symbol" value={value} />
+      </div>);
   }
 
   render() {
@@ -54,19 +61,23 @@ class SectionRow extends React.PureComponent {
     const {classes, children, title, description, titleWidth} = this.props;
 
     return (
-      <div className={classes.root}>
-        <div className={classes.content}>
-          <div className={classes.titleColumn} style={{width: titleWidth}}>
-            <Typography variant="subheading" className={classes.title}>
-              {title}
-              {description && <HelpIcon text={description} />}
-              </Typography>
+      <Consumer>
+        {config =>
+          <div className={classes.root}>
+            <div className={classes.content}>
+              <div className={classes.titleColumn} style={{width: titleWidth}}>
+                <Typography variant="subheading" className={classes.title}>
+                  {title}
+                  {description && <HelpIcon text={description}/>}
+                </Typography>
+              </div>
+              {this.getCells(config)}
+            </div>
+            <Divider/>
+            {children}
           </div>
-          {this.getCells()}
-        </div>
-        <Divider/>
-        {children}
-      </div>
+        }
+        </Consumer>
     );
   }
 }

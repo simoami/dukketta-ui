@@ -6,6 +6,7 @@ import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
 import Currency               from 'components/Currency';
+import { Consumer }           from './ReportConfigContext';
 
 const styles = theme => ({
   root: {
@@ -35,18 +36,23 @@ const styles = theme => ({
     display: 'inline-block',
     textAlign: 'center',
     fontWeight: theme.typography.fontWeightRegular,
-    width: 70
+    minWidth: 70
   }
-
 });
 
 class SectionSubtotalRow extends React.PureComponent {
 
-  getCells() {
-    const {classes, data, currency} = this.props;
-    return data.map((value, index) => <div key={`data-cell-${index}`} className={classes.column}>
-      <Currency currency={currency} value={value} />
-    </div>);
+  getCells(config) {
+    const {classes, data} = this.props;
+    return data.map((value, index) =>
+      <div
+        key={`data-cell-${index}`}
+        className={classes.column}
+        style={{
+          width: config.columnWidth
+        }}>
+          <Currency currency={config.currency} value={value} />
+      </div>);
   }
 
   render() {
@@ -54,16 +60,20 @@ class SectionSubtotalRow extends React.PureComponent {
     const {classes, title, description, titleWidth} = this.props;
 
     return (
-      <div className={classes.root}>
-        <div className={classes.content}>
-          <div className={classes.titleColumn} style={{width: titleWidth}}>
-            <Typography variant="body1" className={classes.title}>{title}</Typography>
-            {description && <HelpIcon text={description} />}
+      <Consumer>
+        {config =>
+          <div className={classes.root}>
+            <div className={classes.content}>
+              <div className={classes.titleColumn} style={{width: titleWidth}}>
+                <Typography variant="body1" className={classes.title}>{title}</Typography>
+                {description && <HelpIcon text={description}/>}
+              </div>
+              {this.getCells(config)}
+            </div>
+            <Divider/>
           </div>
-          {this.getCells()}
-        </div>
-        <Divider/>
-      </div>
+        }
+      </Consumer>
     );
   }
 }
@@ -77,13 +87,11 @@ SectionSubtotalRow.propTypes = {
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
-  data: PropTypes.arrayOf(PropTypes.number),
-  currency: PropTypes.oneOf(['usd', 'eur'])
+  data: PropTypes.arrayOf(PropTypes.number)
 };
 
 SectionSubtotalRow.defaultProps = {
   titleWidth: 200,
-  currency: 'usd',
   data: []
 };
 

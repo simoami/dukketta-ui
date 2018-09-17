@@ -5,6 +5,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import Typography             from '@material-ui/core/Typography';
 import HelpIcon               from 'components/HelpIcon';
 import Currency               from 'components/Currency';
+import { Consumer }           from './ReportConfigContext';
 
 const styles = theme => ({
   root: {
@@ -35,7 +36,7 @@ const styles = theme => ({
   column: {
     display: 'inline-block',
     textAlign: 'center',
-    width: 70,
+    minWidth: 70,
     fontWeight: theme.typography.fontWeightRegular,
     color: theme.palette.common.white
   }
@@ -43,26 +44,36 @@ const styles = theme => ({
 
 class GroupTotalRow extends React.PureComponent {
 
-  getCells() {
-    const {classes, data, currency} = this.props;
-    return data.map((value, index) => <div key={`data-cell-${index}`} className={classes.column}>
-      <Currency currency={currency} value={value} />
-    </div>);
+  getCells(config) {
+    const {classes, data} = this.props;
+    return data.map((value, index) =>
+      <div
+        key={`data-cell-${index}`}
+        className={classes.column}
+        style={{
+          width: config.columnWidth
+        }}>
+        <Currency currency={config.currency} value={value} />
+      </div>);
   }
 
   render() {
 
     const {classes, title, description, titleWidth} = this.props;
     return (
-      <div className={classes.root}>
-        <div className={classes.content}>
-          <div className={classes.titleColumn} style={{width: titleWidth}}>
-            <Typography variant="body1" className={classes.title}>{title}</Typography>
-            {description && <HelpIcon text={description} />}
+      <Consumer>
+        {config =>
+          <div className={classes.root}>
+            <div className={classes.content}>
+              <div className={classes.titleColumn} style={{width: titleWidth}}>
+                <Typography variant="body1" className={classes.title}>{title}</Typography>
+                {description && <HelpIcon text={description}/>}
+              </div>
+              {this.getCells(config)}
+            </div>
           </div>
-          {this.getCells()}
-        </div>
-      </div>
+        }
+      </Consumer>
     );
   }
 }
@@ -76,13 +87,11 @@ GroupTotalRow.propTypes = {
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
-  data: PropTypes.arrayOf(PropTypes.number),
-  currency: PropTypes.oneOf(['usd', 'eur'])
+  data: PropTypes.arrayOf(PropTypes.number)
 };
 
 GroupTotalRow.defaultProps = {
   titleWidth: 200,
-  currency: 'usd',
   data: []
 };
 

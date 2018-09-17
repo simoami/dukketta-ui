@@ -5,6 +5,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
+import { Consumer }           from './ReportConfigContext';
 
 const styles = theme => ({
   root: {
@@ -32,20 +33,26 @@ const styles = theme => ({
     textAlign: 'center',
     fontWeight: theme.typography.fontWeightRegular,
     fontSize: '90%',
-    width: 70
+    minWidth: 70
   }
-
 });
 
 class ReportHeaderRow extends React.PureComponent {
 
-  getCells() {
-    const {classes, columns, period, startPeriod } = this.props;
+  getCells(config) {
+    const { classes, columns, period, startPeriod } = this.props;
     const cells = [];
     const prefix = period === 'year' ? 'Y' : 'M';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
     for(let i=0; i < columns; i++) {
-      cells.push(<div key={`data-cell-${i}`} className={classes.column}>{startYear > 0 ? startYear + i : `${prefix}${i+1}`}</div>);
+      cells.push(<div
+        key={`data-cell-${i}`}
+        className={classes.column}
+        style={{
+          width: config.columnWidth
+        }}>
+          {startYear > 0 ? startYear + i : `${prefix}${i+1}`}
+        </div>);
     }
     return cells;
   }
@@ -55,16 +62,20 @@ class ReportHeaderRow extends React.PureComponent {
     const {classes, title, description, titleWidth} = this.props;
 
     return (
-      <div className={classes.root}>
-        <div className={classes.content}>
-          <div className={classes.titleColumn} style={{width: titleWidth}}>
-            <Typography variant="body1" className={classes.title}>{title}</Typography>
-            {description && <HelpIcon text={description} />}
+      <Consumer>
+        {config =>
+          <div className={classes.root}>
+            <div className={classes.content}>
+              <div className={classes.titleColumn} style={{width: titleWidth}}>
+                <Typography variant="body1" className={classes.title}>{title}</Typography>
+                {description && <HelpIcon text={description}/>}
+              </div>
+              {this.getCells(config)}
+            </div>
+            <Divider/>
           </div>
-          {this.getCells()}
-        </div>
-        <Divider/>
-      </div>
+        }
+      </Consumer>
     );
   }
 }

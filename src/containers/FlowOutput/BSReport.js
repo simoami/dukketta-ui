@@ -25,8 +25,8 @@ const styles = () => ({
 });
 const mapStateToProps = stores => ({
   report: stores.reportStore.bsReport,
-  bsReportLoading: stores.reportStore.bsReportLoading,
-  getFlowBSReport: stores.reportStore.getFlowBSReport
+  reportLoading: stores.reportStore.bsReportLoading,
+  getReport: stores.reportStore.getFlowBSReport
 });
 
 @inject(mapStateToProps)
@@ -47,42 +47,47 @@ class BSReport extends React.Component {
 
   loadData = (id) => {
 
-    this.props.getFlowBSReport(id);
+    this.props.getReport(id);
   };
 
   getReport = (report) => {
 
-    const currency = 'usd';
-    const columns = report.assets.total.length;
+    const { startPeriod, currency } = this.props;
     const assets = report.assets;
     const liabilitiesEquity = report.liabilitiesEquity;
     const liabilities = liabilitiesEquity.liabilities;
     const equity = liabilitiesEquity.equity;
+    const columns = Math.max(
+      (liabilitiesEquity.total || []).length,
+      (liabilities.total || []).length,
+      (equity.total || []).length
+    );
+
 
     return (
-      <Report columns={columns}>
+      <Report columns={columns} startPeriod={startPeriod} currency={currency}>
         <Group>
           <SectionRow title={assets.title}>
             { assets.items.map((row) => {
               return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
             })}
           </SectionRow>
-          <GroupTotalRow title={assets.totalLabel} data={assets.total.toJS()} currency={currency} />
+          <GroupTotalRow title={assets.totalLabel} data={assets.total.toJS()} />
         </Group>
         <Group>
           <SectionRow title="Liabilities">
             { liabilities.items.map((row) => {
               return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
             })}
-            <SectionSubtotalRow title={liabilities.totalLabel} data={liabilities.total.toJS()} currency={currency} />
+            <SectionSubtotalRow title={liabilities.totalLabel} data={liabilities.total.toJS()} />
           </SectionRow>
           <SectionRow title="Owner's Equity">
             { equity.items.map((row) => {
               return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
             })}
-            <SectionSubtotalRow title={equity.totalLabel} data={equity.total.toJS()} currency={currency} />
+            <SectionSubtotalRow title={equity.totalLabel} data={equity.total.toJS()} />
           </SectionRow>
-          <GroupTotalRow title={liabilitiesEquity.totalLabel} data={liabilitiesEquity.total.toJS()} currency={currency} />
+          <GroupTotalRow title={liabilitiesEquity.totalLabel} data={liabilitiesEquity.total.toJS()} />
         </Group>
       </Report>
     );
@@ -90,11 +95,11 @@ class BSReport extends React.Component {
 
   render() {
 
-    const { classes, report, bsReportLoading } = this.props;
+    const { classes, report, reportLoading } = this.props;
 
     return (
       <div className={classes.root}>
-        { bsReportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} /> }
+        { reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} /> }
         { report && this.getReport(report) }
       </div>
     );
@@ -103,7 +108,9 @@ class BSReport extends React.Component {
 
 BSReport.propTypes = {
   classes: PropTypes.object.isRequired,
-  flowId: PropTypes.string
+  flowId: PropTypes.string,
+  startPeriod: PropTypes.string,
+  currency: PropTypes.oneOf(['usd', 'eur'])
 };
 
 export default withStyles(styles)(BSReport);

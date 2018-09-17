@@ -185,7 +185,7 @@ class Assemblies extends Component {
 
     const { assemblyStore, selectedItem, projectId, entityId } = this.props;
     const item = {
-      ...selectedItem,
+      id: selectedItem.id,
       name,
       projectId,
       entityId

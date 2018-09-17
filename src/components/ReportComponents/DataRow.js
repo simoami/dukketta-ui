@@ -6,6 +6,7 @@ import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
 import { FormattedNumber }    from 'react-intl';
+import { Consumer }           from './ReportConfigContext';
 
 const styles = theme => ({
   root: {
@@ -32,7 +33,7 @@ const styles = theme => ({
   column: {
     display: 'inline-block',
     textAlign: 'center',
-    width: 70
+    minWidth: 70
   }
 });
 
@@ -40,11 +41,17 @@ const indentSpacing = 16;
 
 class DataRow extends React.PureComponent {
 
-  getCells() {
+  getCells(config) {
     const {classes, data} = this.props;
-    return data.map((value, index) => <div key={`data-cell-${index}`} className={classes.column}>
-      <FormattedNumber format="currency-report-no-symbol" value={value} />
-    </div>);
+    return data.map((value, index) =>
+      <div
+        key={`data-cell-${index}`}
+        className={classes.column}
+        style={{
+          width: config.columnWidth
+        }}>
+        <FormattedNumber format="currency-report-no-symbol" value={value} />
+      </div>);
   }
 
   render() {
@@ -52,16 +59,20 @@ class DataRow extends React.PureComponent {
     const { classes, title, description, titleWidth, indent } = this.props;
 
     return (
-      <div className={classes.root}>
-        <div className={classes.content}>
-          <div className={classes.titleColumn} style={{paddingLeft: indent * indentSpacing, width: titleWidth}}>
-            <Typography variant="body1" className={classes.title}>{title}</Typography>
-            {description && <HelpIcon text={description} />}
+      <Consumer>
+        {config =>
+          <div className={classes.root}>
+            <div className={classes.content}>
+              <div className={classes.titleColumn} style={{paddingLeft: indent * indentSpacing, width: titleWidth}}>
+                <Typography variant="body1" className={classes.title}>{title}</Typography>
+                {description && <HelpIcon text={description} />}
+              </div>
+              {this.getCells(config)}
+            </div>
+            <Divider/>
           </div>
-          {this.getCells()}
-        </div>
-        <Divider/>
-      </div>
+        }
+      </Consumer>
     );
   }
 }
