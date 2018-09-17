@@ -96,7 +96,7 @@ class FlowOutput extends React.Component {
                 centered
               >
                 <Tab label="Profit & Loss" />
-                <Tab label="Cash Flow" />
+                <Tab label="Statement of Cash Flows" />
                 <Tab label="Balance Sheet" />
               </Tabs>
 

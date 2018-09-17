@@ -63,12 +63,13 @@ class BSReport extends React.Component {
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency}>
         <Group>
-          <SectionRow title={financing.title} data={financing.total.toJS()}>
-            { financing.items.map((row) => {
+          <SectionRow title={operating.title} data={operating.total.toJS()} >
+            { operating.items.map((row) => {
               return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
             })}
+            <SectionSubtotalRow title={operating.totalLabel} data={operating.total.toJS()} />
           </SectionRow>
-          <GroupTotalRow title={financing.totalLabel} data={financing.total.toJS()} />
+          <GroupTotalRow title={operating.totalLabel} data={operating.total.toJS()} />
         </Group>
         <Group>
           <SectionRow title={investing.title} data={investing.total.toJS()} >
@@ -80,13 +81,12 @@ class BSReport extends React.Component {
           <GroupTotalRow title={investing.totalLabel} data={investing.total.toJS()} />
         </Group>
         <Group>
-          <SectionRow title={operating.title} data={operating.total.toJS()} >
-            { operating.items.map((row) => {
+          <SectionRow title={financing.title} data={financing.total.toJS()}>
+            { financing.items.map((row) => {
               return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
             })}
-            <SectionSubtotalRow title={operating.totalLabel} data={operating.total.toJS()} />
           </SectionRow>
-          <GroupTotalRow title={operating.totalLabel} data={operating.total.toJS()} />
+          <GroupTotalRow title={financing.totalLabel} data={financing.total.toJS()} />
         </Group>
       </Report>
     );
