@@ -9,6 +9,8 @@ export default class FlowModel {
   @serializable @observable name = 'Untitled';
   @serializable @observable description = '';
   @serializable @observable assemblyId = '';
+  @serializable @observable entityId = '';
+  @serializable @observable projectId = '';
   // @serializable @observable selectedPreset = null;
   @serializable @observable cashFlow = 'operating';
   @serializable @observable profitLoss = 'indirect';

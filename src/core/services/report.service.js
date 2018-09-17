@@ -12,3 +12,19 @@ export function getBalanceSheetReport(model, id, period) {
   };
   return cachingFetch(`${serverUrl}/reports/balanceSheet/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
 }
+
+export function getCashFlowReport(model, id, period) {
+  const requestOptions = {
+    method: 'GET',
+    headers: authHeader()
+  };
+  return cachingFetch(`${serverUrl}/reports/cashFlow/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
+}
+
+export function getProfitLossReport(model, id, period) {
+  const requestOptions = {
+    method: 'GET',
+    headers: authHeader()
+  };
+  return cachingFetch(`${serverUrl}/reports/profitLoss/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
+}

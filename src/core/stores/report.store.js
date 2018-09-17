@@ -4,8 +4,12 @@ import { ReportService } from 'core/services';
 export default class ReportStore {
 
   @observable bsReport = null;
-  @observable error = null;
   @observable bsReportLoading = false;
+  @observable cfReport = null;
+  @observable cfReportLoading = false;
+  @observable plReport = null;
+  @observable plReportLoading = false;
+  @observable error = null;
 
   constructor(notificationStore, authStore) {
     this.notificationStore = notificationStore;
@@ -30,6 +34,64 @@ export default class ReportStore {
         error => {
           runInAction(() => {
             this.bsReportLoading = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+  }
+
+  @action.bound
+  getFlowCFReport(id, period) {
+
+    this.cfReportLoading = true;
+    this.cfReport = null;
+    this.error = null;
+
+    return ReportService.getCashFlowReport('flow', id, period)
+      .then(
+        report => {
+          runInAction(() => {
+            this.cfReportLoading = false;
+            this.cfReport = report;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.cfReportLoading = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+  }
+
+  @action.bound
+  getFlowPLReport(id, period) {
+
+    this.plReportLoading = true;
+    this.plReport = null;
+    this.error = null;
+
+    return ReportService.getProfitLossReport('flow', id, period)
+      .then(
+        report => {
+          runInAction(() => {
+            this.plReportLoading = false;
+            this.plReport = report;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.plReportLoading = false;
             this.error = error;
             if (error.statusCode === 401) {
               this.authStore.requireLogin();
