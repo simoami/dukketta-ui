@@ -126,6 +126,5 @@ Drawer.defaultProps = {
   width: 240
 };
 
-const DrawerSection = withStyles(styles, { name: 'DrawerSection'})(DrawerSectionPresentation);
-export { DrawerSection };
+export const DrawerSection = withStyles(styles, { name: 'DrawerSection'})(DrawerSectionPresentation);
 export default withStyles(styles, { name: 'Drawer'})(Drawer);

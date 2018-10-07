@@ -18,6 +18,7 @@
     "type": "git",
     "url": ""
   },
+  "private": true,
   "devDependencies": {
     "autoprefixer": "6.6.1",
     "babel-core": "6.26.0",
@@ -83,8 +84,8 @@
     "why-did-you-update": "0.1.1"
   },
   "dependencies": {
-    "@material-ui/core": "1.4.0",
-    "@material-ui/icons": "1.1.0",
+    "@material-ui/core": "3.1.2",
+    "@material-ui/icons": "3.0.1",
     "axios": "0.17.1",
     "flat-to-nested": "1.1.0",
     "history": "4.7.2",

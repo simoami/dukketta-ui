@@ -6,9 +6,7 @@ import { classnames }         from 'core/helpers/common';
 
 const styles = theme => ({
   button: {
-    width: theme.spacing.unit * 4,
-    height: theme.spacing.unit * 4
-    //marginRight: -theme.spacing.unit * 3/2
+    padding: theme.spacing.unit / 2
   },
   action: {
     float: 'right',

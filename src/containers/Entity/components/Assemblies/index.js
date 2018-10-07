@@ -25,7 +25,7 @@ import FlareIcon from '@material-ui/icons/Flare';
 import EditIcon from '@material-ui/icons/BorderColor';
 import DeleteIcon from '@material-ui/icons/Delete';
 import ReportIcon from '@material-ui/icons/Equalizer';
-import ContentCopyIcon from '@material-ui/icons/ContentCopy';
+import FileCopyIcon from '@material-ui/icons/FileCopy';
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
 import ExpandMore             from '@material-ui/icons/ExpandMore';
 import Collapse               from '@material-ui/core/Collapse';
@@ -97,10 +97,6 @@ const styles1 = theme => ({
   flowGutters: {
     paddingLeft: theme.spacing.unit * 2,
     paddingRight: theme.spacing.unit
-  },
-  optionIcon: {
-    width: theme.spacing.unit * 4,
-    height: theme.spacing.unit * 4
   }
 });
 
@@ -241,7 +237,6 @@ class Assemblies extends Component {
                   <IconButton
                     aria-label="Options"
                     aria-haspopup="true"
-                    className={classes.optionIcon}
                     onClick={this.onShowAssemblyMenu(assembly)}
                   ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
                 </ListItemSecondaryAction>
@@ -323,7 +318,7 @@ class Assemblies extends Component {
           <MenuItem onClick={this.onShowCreateFlowDialog}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
           <Divider/>
           <MenuItem onClick={viewStore.toggleRenameAssemblyDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
-          <MenuItem onClick={viewStore.toggleAssemblyContextMenu}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <MenuItem onClick={viewStore.toggleAssemblyContextMenu}><FileCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
           <Divider/>
           <MenuItem onClick={viewStore.toggleDeleteAssemblyPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
@@ -337,7 +332,7 @@ class Assemblies extends Component {
           onClose={viewStore.toggleFlowContextMenu}
         >
           <MenuItem onClick={viewStore.toggleFlowContextMenu}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
-          <MenuItem onClick={viewStore.toggleFlowContextMenu}><ContentCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <MenuItem onClick={viewStore.toggleFlowContextMenu}><FileCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
           <Divider/>
           <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>

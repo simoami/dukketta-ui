@@ -1,7 +1,7 @@
 import React              from 'react';
 import PropTypes          from 'prop-types';
 import Tooltip            from '@material-ui/core/Tooltip';
-import InfoOutlineIcon    from '@material-ui/icons/InfoOutline';
+import HelpOutlineIcon    from '@material-ui/icons/HelpOutline';
 import { withStyles }     from '@material-ui/core/styles';
 import classNames         from 'classnames';
 
@@ -25,7 +25,7 @@ function HelpIcon({ classes, className, placement, text }) {
 
   return (
     <Tooltip classes={{ popper: classes.tooltip}} placement={placement} title={text}>
-      <InfoOutlineIcon className={classNames(classes.infoTip, className)}/>
+      <HelpOutlineIcon className={classNames(classes.infoTip, className)}/>
     </Tooltip>
   );
 }

@@ -119,6 +119,9 @@ const styles = theme => ({
       background: theme.palette.primary.main,
       color: theme.palette.common.white
     }
+  },
+  hiddenHeightFix: {
+    display: 'flex'
   }
 });
 
@@ -255,7 +258,7 @@ class Header extends React.Component {
         </MuiThemeProvider>
         {children}
       </AppBar>
-      <Hidden mdUp implementation="css">
+      <Hidden mdUp implementation="css" className={classes.hiddenHeightFix}>
         <Drawer
           variant="temporary"
           open={viewStore.isMobileDrawerOpen}
@@ -274,7 +277,7 @@ class Header extends React.Component {
       </Hidden>
 
         {!noDrawer &&
-        <Hidden smDown implementation="css">
+        <Hidden smDown implementation="css" className={classes.hiddenHeightFix}>
           <Drawer
             open
             variant="permanent"

@@ -247,8 +247,7 @@ theme = {
     },
     MuiIconButton: {
       root: {
-        width: theme.spacing.unit * 5,
-        height: theme.spacing.unit * 5
+        padding: theme.spacing.unit
       }
     },
     MuiToolbar: {
@@ -392,6 +391,11 @@ theme = {
         '&$completed': {
           fontWeight: theme.typography.fontWeightRegular
         }
+      }
+    },
+    MuiStepIcon: {
+      text: {
+        fontWeight: 400
       }
     },
     MuiTooltip: {
