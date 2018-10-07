@@ -1,5 +1,5 @@
 import { createMuiTheme } from '@material-ui/core/styles'
-import { fade, darken, lighten } from '@material-ui/core/styles/colorManipulator';
+import { fade, darken, lighten, emphasize } from '@material-ui/core/styles/colorManipulator';
 import { gray, natural }           from './colors'
 
 const shadowKeyUmbraOpacity = 0.2 - 0.1;
@@ -412,6 +412,23 @@ theme = {
     MuiMenuItem: {
       selected: {
         color: theme.palette.common.white
+      }
+    },
+    MuiChip: {
+      root: {
+        backgroundColor: gray[200]
+      },
+      clickable: {
+        '&:hover, &:focus': {
+          backgroundColor: emphasize(gray[200], 0.08)
+        },
+        '&:active': {
+          backgroundColor: emphasize(gray[200], 0.12)
+        }
+      },
+      deleteIcon: {
+        color: 'inherit',
+        opacity: 0.26
       }
     }
   }

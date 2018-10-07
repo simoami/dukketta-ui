@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import PropTypes      from 'prop-types';
 import zxcvbn         from 'zxcvbn';
 import { withStyles } from '@material-ui/core/styles';
-import { classnames } from 'core/helpers/common';
+import classnames     from 'classnames';
 import green          from '@material-ui/core/colors/green';
 import lime           from '@material-ui/core/colors/lime';
 import amber          from '@material-ui/core/colors/amber';

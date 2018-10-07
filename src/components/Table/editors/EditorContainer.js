@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import SimpleTextEditor from './SimpleTextEditor';
 import SimpleNumericEditor from './SimpleNumericEditor';
-import { classnames, isFunction, isKeyPrintable, isCtrlKeyHeldDown } from 'core/helpers/common';
-
+import { isFunction, isKeyPrintable, isCtrlKeyHeldDown } from 'core/helpers/common';
+import classnames       from 'classnames';
 class EditorContainer extends React.Component {
 
   // static displayName = 'EditorContainer';

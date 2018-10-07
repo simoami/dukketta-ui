@@ -5,7 +5,7 @@
 import React                    from 'react';
 import { withStyles }           from '@material-ui/core/styles';
 import { Link }                 from 'react-router-dom';
-import { classnames }           from 'core/helpers/common';
+import classnames               from 'classnames';
 import logo                     from './logo-light.png';
 
 /* component styles */

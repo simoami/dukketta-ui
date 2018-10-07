@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import IconButton                       from '@material-ui/core/IconButton';
+import IconButton             from '@material-ui/core/IconButton';
 import { withStyles }         from '@material-ui/core/styles';
-import { classnames }         from 'core/helpers/common';
-
+import classnames             from 'classnames';
 const styles = theme => ({
   button: {
     padding: theme.spacing.unit / 2

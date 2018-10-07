@@ -19,15 +19,6 @@ export function copy(obj, include=[], exclude=[]) {
   }, {});
 }
 
-export function classnames(...args) {
-
-  if (args && typeof args[0] === 'object') {
-    const classes = args[0];
-    return Object.keys(classes).filter(c => classes[c]).join(' ');
-  }
-  return args.join(' ');
-}
-
 export function isFunction(functionToCheck) {
   let getType = {};
   return functionToCheck && getType.toString.call(functionToCheck) === '[object Function]';

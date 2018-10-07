@@ -5,7 +5,8 @@ import { withStyles }         from '@material-ui/core/styles';
 import { injectIntl }         from 'react-intl';
 import isEqual                from 'lodash.isequal';
 
-import { classnames, copy, isFunction }   from 'core/helpers/common';
+import classnames             from 'classnames';
+import { copy, isFunction }   from 'core/helpers/common';
 import { isColPinnedToSide, isColPinned } from './utils/ColumnUtils';
 import SimpleCellRenderer     from './renderers/SimpleCellRenderer';
 import EditorContainer        from './editors/EditorContainer';

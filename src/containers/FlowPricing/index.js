@@ -3,8 +3,8 @@ import PropTypes              from 'prop-types';
 import { compose }            from 'recompose';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
-import { copy, classnames }   from 'core/helpers/common';
-
+import { copy }               from 'core/helpers/common';
+import classnames             from 'classnames';
 // Components
 import { FormattedMessage, injectIntl } from 'react-intl';
 import CircularProgress                 from '@material-ui/core/CircularProgress';

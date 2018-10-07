@@ -5,7 +5,7 @@ import { MuiThemeProvider }             from '@material-ui/core/styles';
 import App                              from 'containers/App';
 import theme                            from './theme'
 import * as stores                      from 'core/stores';
-import * as common                      from 'core/helpers/common';
+import { isLocal }                      from 'core/helpers/common';
 import { configureBackendMock }         from 'core/helpers/backend-mock';
 import * as serviceWorker               from './serviceWorker';
 import ConnectedIntlProvider            from 'components/ConnectedIntlProvider';
@@ -16,7 +16,7 @@ import ConnectedIntlProvider            from 'components/ConnectedIntlProvider';
 // }
 
 // setup fake backend
-if (common.isLocal() && __CONFIG__.mockServer !== false) {
+if (isLocal() && __CONFIG__.mockServer !== false) {
   configureBackendMock();
 }
 

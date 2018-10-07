@@ -1,7 +1,7 @@
 import React            from 'react'
 import PropTypes        from 'prop-types'
 import { findDOMNode }  from 'react-dom'
-import { classnames }   from 'core/helpers/common';
+import classnames       from 'classnames';
 
 /**
  * Scrollable Container

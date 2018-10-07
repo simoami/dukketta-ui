@@ -1,7 +1,7 @@
 import React                            from 'react';
 import PropTypes                        from 'prop-types';
 import { compose }                      from 'recompose';
-import { classnames }                   from 'core/helpers/common';
+import classnames                       from 'classnames';
 import { inject }                       from 'mobx-react';
 import { injectIntl }                   from 'react-intl';
 import { withStyles }                   from '@material-ui/core/styles';

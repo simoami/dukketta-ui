@@ -9,8 +9,7 @@ import Button                 from '@material-ui/core/Button';
 import { NavLink }            from 'react-router-dom';
 import { withStyles }         from '@material-ui/core/styles';
 import { lighten }            from '@material-ui/core/styles/colorManipulator';
-import { classnames }         from 'core/helpers/common';
-
+import classnames             from 'classnames';
 /* component styles */
 
 const styles = theme => ({
