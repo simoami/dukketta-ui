@@ -42,7 +42,7 @@ class ReportHeaderRow extends React.PureComponent {
   getCells(config) {
     const { classes, columns, period, startPeriod } = this.props;
     const cells = [];
-    const prefix = period === 'year' ? 'Y' : 'M';
+    const prefix = (!period || period === 'yearly') ? 'Y' : 'M';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
     for(let i=0; i < columns; i++) {
       cells.push(<div
@@ -91,13 +91,13 @@ ReportHeaderRow.propTypes = {
   description: PropTypes.string,
   columns: PropTypes.number,
   startPeriod: PropTypes.string,
-  period: PropTypes.oneOf(['year', 'month'])
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
 
 ReportHeaderRow.defaultProps = {
   titleWidth: 200,
   columns: 0,
-  period: 'year'
+  period: 'yearly'
 };
 
 export default withStyles(styles)(ReportHeaderRow);

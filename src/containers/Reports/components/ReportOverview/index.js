@@ -15,9 +15,12 @@ import ReportOverviewList       from './ReportOverviewList';
 
 const styles = theme => ({
   content: theme.mixins.gutters({
-    paddingTop: 25,
+    paddingTop: 10,
     paddingBottom: 25
   }),
+  overviewHeader: {
+    marginTop: 15
+  },
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
@@ -71,7 +74,7 @@ class ReportOverview extends Component {
 
 
           <Route exact path={`${match.path}`} render={ () => (
-            <div>
+            <div className={classes.overviewHeader}>
               <ReportOverviewHeader />
               <ReportOverviewList parentUrl={match.url} />
             </div>

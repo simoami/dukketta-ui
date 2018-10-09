@@ -107,7 +107,7 @@ class ReportOverviewHeader extends React.Component {
               <Typography variant="display2" className={classes.metricWidgetValue}>
                 <Counter end={4902} duration={1.5}>
                   {({ value }) => (
-                    <Currency currency={currency} noDecimals={true} value={value} />
+                    <Currency currency={currency} noDecimals={true} value={value} noDecimals />
                   )}
                 </Counter>
               </Typography>
@@ -120,7 +120,7 @@ class ReportOverviewHeader extends React.Component {
               <Typography variant="display2" className={classes.metricWidgetValue}>
                 <Counter end={1234} duration={1.5}>
                   {({ value }) => (
-                    <Currency currency={currency} noDecimals={true} value={value} />
+                    <Currency currency={currency} noDecimals={true} value={value} noDecimals />
                   )}
                 </Counter>
               </Typography>

@@ -6,10 +6,10 @@ import {Link}                 from 'react-router-dom';
 import Card                   from '@material-ui/core/Card';
 import CardContent            from '@material-ui/core/CardContent';
 import Toolbar                from '@material-ui/core/Toolbar';
-import IconButton             from '@material-ui/core/IconButton';
-import PrintIcon              from '@material-ui/icons/Print';
 import Button                 from '@material-ui/core/Button';
-import ExportIcon             from 'components/SvgIcons/Export';
+import Chip                   from '@material-ui/core/Chip';
+import ExpandMoreIcon         from '@material-ui/icons/ExpandMore';
+import NavigateBeforeIcon     from '@material-ui/icons/NavigateBefore';
 import Report                 from 'components/ReportComponents/Report';
 import ReportHeader           from 'components/ReportComponents/ReportHeader';
 import ReportFooter           from 'components/ReportComponents/ReportFooter';
@@ -17,13 +17,19 @@ import Group                  from 'components/ReportComponents/Group';
 import SectionRow             from 'components/ReportComponents/SectionRow';
 import DataRow                from 'components/ReportComponents/DataRow';
 import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
+import PeriodButton           from 'components/PeriodButton';
 
 const styles = theme => ({
-  actionbar: {
-    marginBottom: theme.spacing.unit
-  },
   toolbar: {
-    minHeight: theme.mixins.toolbar.minHeight
+    padding: `0 ${theme.spacing.unit}px`,
+    marginBottom: theme.spacing.unit,
+    borderBottom: `1px solid ${theme.standards.colors.gray[200]}`
+  },
+  toolbarIcon: {
+    border: 0,
+    '&:not(:last-child)': {
+      marginRight: theme.spacing.unit
+    }
   },
   reportView: {
     maxWidth: 768,
@@ -38,42 +44,43 @@ const mapStateToProps = stores => ({
 @inject(mapStateToProps) @observer
 class ReportWrapper extends React.Component {
 
+  state = {
+    period: 'yearly'
+  };
+
   reportNames = {
     cf: 'Statement of Cash Flows',
     pl: 'Profit & Loss',
     bs: 'Balance Sheet'
   };
 
+  onSetPeriod = period => {
+    this.setState({ period });
+  };
+
   render() {
     const { classes, match: { params: { projectId, reportType } }, project } = this.props;
+    const { period } = this.state;
 
     const reportName = this.reportNames[reportType];
 
     // const { projectId, reportType } = match.params;
     const data = [100, 120, 130, 140, 150, 160];
-    const startPeriod = '2019-01-01';
+    const startPeriod = project && project.startPeriod || '';
+    const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
     const currency = 'usd';
     return (
       <div>
-        <Toolbar disableGutters className={classes.actionbar}>
-          <Button variant="outlined" component={Link} to={`/reports/project/${projectId}`}>Back</Button>
-          <div style={{flex: 1}}/>
-          {/*<Button variant="contained" color="secondary">Configure</Button>*/}
-        </Toolbar>
         <Card className={classes.reportView}>
-          <Toolbar className={classes.toolbar}>
-            <div style={{flex: 1}}></div>
-            <IconButton
-              aria-label="Export"
-            >
-              <ExportIcon/>
-            </IconButton>
-            <IconButton
-              aria-label="Print"
-            >
-              <PrintIcon/>
-            </IconButton>
+
+          <Toolbar disableGutters className={classes.toolbar}>
+            <Button size="small" component={Link} to={`/reports/project/${projectId}`}><NavigateBeforeIcon />Back</Button>
+            <div style={{flex: 1}}/>
+            <PeriodButton className={classes.toolbarIcon} onSet={this.onSetPeriod} value={period} years={10} startYear={startYear} />
+            <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />
+            <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />
           </Toolbar>
+
           <CardContent>
             <ReportHeader
               title={project && project.name}

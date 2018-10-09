@@ -44,7 +44,7 @@ Report.propTypes = {
   columns: PropTypes.number,
   startPeriod: PropTypes.string,
   currency: PropTypes.oneOf(['usd', 'eur']),
-  period: PropTypes.oneOf(['year', 'month']),
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   columnWidth: PropTypes.number
 };
 

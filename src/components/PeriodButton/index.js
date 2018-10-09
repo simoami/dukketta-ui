@@ -1,0 +1,144 @@
+import React from 'react';
+import classNames from 'classnames';
+// import { FormattedMessage } from 'react-intl';
+import { withStyles } from '@material-ui/core/styles';
+import Chip from '@material-ui/core/Chip';
+import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
+import PropTypes from 'prop-types';
+import Fade from '@material-ui/core/Fade';
+import Popover from '@material-ui/core/Popover';
+import Typography from '@material-ui/core/Typography';
+
+const styles = theme => ({
+  root: {
+    '&.active': {
+      background: theme.palette.primary.main[500],
+      color: theme.palette.common.white,
+      '& svg': {
+        fill: theme.palette.common.white
+      }
+    }
+  },
+  container: {
+    margin: `${theme.spacing.unit}px 0`,
+    minWidth: 100
+  },
+  options: {
+    overflow: 'auto',
+    maxHeight: 300
+  },
+  button: {
+    display: 'flex',
+    border: 0,
+    margin: `${theme.spacing.unit / 2}px ${theme.spacing.unit * 2}px`
+  },
+  label: {
+    lineHeight: '32px',
+    padding: `0 ${theme.spacing.unit}px`
+  }
+});
+
+class PeriodButton extends React.Component {
+
+  state = {
+    anchorEl: null
+  };
+
+  onClick = event => {
+    this.setState({ anchorEl: event.currentTarget })
+  };
+
+  onClose = () => {
+    this.setState({ anchorEl: null })
+  };
+
+  onSet = period => () => {
+    this.onClose();
+    if (this.props.onSet) {
+      this.props.onSet(period);
+    }
+  };
+
+  getValues() {
+    const periods = [
+      { value: 'yearly', label: 'All'}
+    ];
+
+    const { startYear, years } = this.props;
+
+    for (let i = 0; i < years; i++) {
+      periods.push(
+        { value: i + 1, label: startYear > 0 ? startYear + i : `Y${i + 1}`},
+      );
+    }
+    return periods;
+  }
+
+  render() {
+
+    const { classes, className, value } = this.props;
+    const { anchorEl } = this.state;
+
+    const values = this.getValues();
+    const selected = values.find(v => v.value === value);
+
+    return (
+      <React.Fragment>
+        <Chip
+          label={selected ? `Period: ${selected.label}` : 'Select Period'}
+          variant={anchorEl ? 'default' : 'outlined'}
+          color={anchorEl ? 'primary' : 'default'}
+          className={classNames(classes.root, { active: anchorEl }, className)}
+          deleteIcon={<ExpandMoreIcon />}
+          onClick={this.onClick}
+          onDelete={this.onClick}
+        />
+        <Popover
+          open={Boolean(anchorEl)}
+          anchorEl={anchorEl}
+          onClose={this.onClose}
+          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+          TransitionComponent={Fade}
+        >
+          <div className={classes.container}>
+            <Typography variant="caption" className={classes.label}>Select Period</Typography>
+            <div className={classes.options}>
+            {values.map((data, index) => {
+              const selected = data.value === value;
+              return (
+                <Chip
+                  key={`period-button-${index}`}
+                  label={data.label}
+                  className={classes.button}
+                  variant={selected ? 'default' : 'outlined'}
+                  color={selected ? 'primary' : 'default'}
+                  size="small"
+                  onClick={this.onSet(data.value)}
+                />
+              );
+            })}
+            </div>
+          </div>
+        </Popover>
+      </React.Fragment>
+    );
+  }
+}
+
+PeriodButton.propTypes = {
+  classes: PropTypes.object.isRequired,
+  className: PropTypes.string,
+  label: PropTypes.string,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  years: PropTypes.number,
+  startYear: PropTypes.number,
+  onClose: PropTypes.func,
+  onSet: PropTypes.func
+};
+
+PeriodButton.defaultProps = {
+  years: 3
+};
+
+export default withStyles(styles)(PeriodButton);

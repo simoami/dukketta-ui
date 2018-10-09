@@ -12,6 +12,12 @@ import CircularProgress           from '@material-ui/core/CircularProgress';
 import Toolbar                    from '@material-ui/core/Toolbar';
 import Typography                 from '@material-ui/core/Typography';
 import AddIcon                    from '@material-ui/icons/AddCircle';
+import BusinessIcon               from '@material-ui/icons/Business';
+import MonetizationOnIcon         from '@material-ui/icons/MonetizationOn';
+import Menu                       from '@material-ui/core/Menu';
+import MenuItem                   from '@material-ui/core/MenuItem';
+import { NavLink }                from 'react-router-dom';
+import NavigateNextIcon           from '@material-ui/icons/NavigateNext';
 import Header                     from 'containers/Header';
 import FlowContainer              from 'containers/Flow/FlowContainer';
 import FlowHeader                 from 'containers/Flow/components/FlowHeader';
@@ -21,12 +27,7 @@ import ComponentLoader            from 'components/ComponentLoader';
 import { DrawerSection }          from 'components/Drawer';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import Assemblies                 from './components/Assemblies';
-import BusinessIcon               from '@material-ui/icons/Business';
-import MonetizationOnIcon         from '@material-ui/icons/MonetizationOn';
-import Menu                       from '@material-ui/core/Menu';
-import MenuItem                   from '@material-ui/core/MenuItem';
-import { NavLink }                from 'react-router-dom';
-import NavigateNextIcon           from '@material-ui/icons/NavigateNext';
+import ErrorBoundary              from 'components/ErrorBoundary';
 
 // import BusinessIcon from '@material-ui/icons/Business';
 
@@ -200,13 +201,15 @@ class Entity extends React.Component {
             <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Groups section.</Typography>}/>
 
             <Route path={`${match.path}/flow/:flowId`} render={ props => (
-              <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
-                { this.getFlowHeader(props, classes) }
-                <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing flowId={props.match.params.flowId} {...props} />) } />
-                <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting flowId={props.match.params.flowId} {...props} />) } />
-                <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput flowId={props.match.params.flowId} {...props} />) } />
-                <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties flowId={props.match.params.flowId} {...props} />) } />
-              </FlowContainer>
+              <ErrorBoundary>
+                <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
+                  { this.getFlowHeader(props, classes) }
+                  <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing flowId={props.match.params.flowId} {...props} />) } />
+                  <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting flowId={props.match.params.flowId} {...props} />) } />
+                  <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput flowId={props.match.params.flowId} {...props} />) } />
+                  <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties flowId={props.match.params.flowId} {...props} />) } />
+                </FlowContainer>
+              </ErrorBoundary>
             )}/>
         </Content>
 

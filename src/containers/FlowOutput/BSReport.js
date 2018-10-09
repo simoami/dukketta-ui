@@ -3,7 +3,8 @@ import PropTypes from 'prop-types';
 import {inject, observer} from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import CircularProgress       from '@material-ui/core/CircularProgress';
-
+import EmptyState             from 'components/EmptyState';
+import BrokenReportImage      from 'components/SvgIcons/BrokenReport';
 import Report                 from 'components/ReportComponents/Report';
 import Group                  from 'components/ReportComponents/Group';
 import SectionRow             from 'components/ReportComponents/SectionRow';
@@ -14,7 +15,7 @@ import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 const styles = () => ({
   root: {
     position: 'relative',
-    minHeight: 300
+    minHeight: 250
   },
   loading: {
     position: 'absolute',
@@ -26,6 +27,7 @@ const styles = () => ({
 const mapStateToProps = stores => ({
   report: stores.reportStore.bsReport,
   reportLoading: stores.reportStore.bsReportLoading,
+  error: stores.reportStore.error,
   getReport: stores.reportStore.getFlowBSReport
 });
 
@@ -40,19 +42,21 @@ class BSReport extends React.Component {
 
   componentDidUpdate(prevProps) {
 
-    if (this.props.flowId !== prevProps.flowId) {
+    const { flowId: prevFlowId, period: prevPeriod } = prevProps;
+    const { flowId, period } = this.props;
+    if (flowId !== prevFlowId || period !== prevPeriod) {
       this.loadData(this.props.flowId);
     }
   }
 
   loadData = (id) => {
 
-    this.props.getReport(id);
+    this.props.getReport(id, this.props.period);
   };
 
   getReport = (report) => {
 
-    const { startPeriod, currency } = this.props;
+    const { startPeriod, currency, period } = this.props;
     const assets = report.assets;
     const liabilitiesEquity = report.liabilitiesEquity;
     const liabilities = liabilitiesEquity.liabilities;
@@ -65,7 +69,7 @@ class BSReport extends React.Component {
 
 
     return (
-      <Report columns={columns} startPeriod={startPeriod} currency={currency}>
+      <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
         <Group>
           <SectionRow title={assets.title}>
             { assets.items.map((row) => {
@@ -95,11 +99,22 @@ class BSReport extends React.Component {
 
   render() {
 
-    const { classes, report, reportLoading } = this.props;
+    const { classes, report, reportLoading, error } = this.props;
+
+    const emptyStateProps = {
+      header: 'Something went wrong :(',
+      description: 'Please try again.',
+      image: <BrokenReportImage />,
+      imageWidth: 80,
+      imageHeight: 80
+    };
 
     return (
       <div className={classes.root}>
         { reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} /> }
+        {!reportLoading && error &&
+          <EmptyState {...emptyStateProps} />
+        }
         { report && this.getReport(report) }
       </div>
     );
@@ -110,7 +125,8 @@ BSReport.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string,
   startPeriod: PropTypes.string,
-  currency: PropTypes.oneOf(['usd', 'eur'])
+  currency: PropTypes.oneOf(['usd', 'eur']),
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
 
 export default withStyles(styles)(BSReport);
