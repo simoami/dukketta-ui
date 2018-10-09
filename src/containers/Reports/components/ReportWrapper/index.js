@@ -2,13 +2,17 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
 import {inject, observer}     from 'mobx-react';
+import classNames             from 'classnames';
 import {Link}                 from 'react-router-dom';
 import Card                   from '@material-ui/core/Card';
 import CardContent            from '@material-ui/core/CardContent';
 import Toolbar                from '@material-ui/core/Toolbar';
 import Button                 from '@material-ui/core/Button';
-import Chip                   from '@material-ui/core/Chip';
-import ExpandMoreIcon         from '@material-ui/icons/ExpandMore';
+import IconButton             from '@material-ui/core/IconButton';
+// import Chip                   from '@material-ui/core/Chip';
+// import ExpandMoreIcon         from '@material-ui/icons/ExpandMore';
+import FullscreenIcon         from '@material-ui/icons/Fullscreen';
+import FullscreenExitIcon     from '@material-ui/icons/FullscreenExit';
 import NavigateBeforeIcon     from '@material-ui/icons/NavigateBefore';
 import Report                 from 'components/ReportComponents/Report';
 import ReportHeader           from 'components/ReportComponents/ReportHeader';
@@ -22,7 +26,6 @@ import PeriodButton           from 'components/PeriodButton';
 const styles = theme => ({
   toolbar: {
     padding: `0 ${theme.spacing.unit}px`,
-    marginBottom: theme.spacing.unit,
     borderBottom: `1px solid ${theme.standards.colors.gray[200]}`
   },
   toolbarIcon: {
@@ -34,6 +37,31 @@ const styles = theme => ({
   reportView: {
     maxWidth: 768,
     margin: 'auto'
+  },
+  reportBody: {
+    paddingTop: theme.spacing.unit * 3,
+    position: 'relative',
+    boxSizing: 'border-box',
+    '& $fullscreenButton': {
+      display: 'none'
+    },
+    '&:hover $fullscreenButton': {
+      display: 'block'
+    }
+  },
+  fullscreen: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    background: theme.palette.common.white,
+    zIndex: theme.zIndex.drawer + 10
+  },
+  fullscreenButton: {
+    position: 'absolute',
+    top: theme.spacing.unit,
+    right: theme.spacing.unit
   }
 });
 
@@ -45,7 +73,8 @@ const mapStateToProps = stores => ({
 class ReportWrapper extends React.Component {
 
   state = {
-    period: 'yearly'
+    period: 'yearly',
+    fullscreen: false
   };
 
   reportNames = {
@@ -58,9 +87,14 @@ class ReportWrapper extends React.Component {
     this.setState({ period });
   };
 
+  onToggleFullScreen = () => {
+
+    this.setState({ fullscreen: !this.state.fullscreen });
+  };
+
   render() {
     const { classes, match: { params: { projectId, reportType } }, project } = this.props;
-    const { period } = this.state;
+    const { period, fullscreen } = this.state;
 
     const reportName = this.reportNames[reportType];
 
@@ -77,11 +111,13 @@ class ReportWrapper extends React.Component {
             <Button size="small" component={Link} to={`/reports/project/${projectId}`}><NavigateBeforeIcon />Back</Button>
             <div style={{flex: 1}}/>
             <PeriodButton className={classes.toolbarIcon} onSet={this.onSetPeriod} value={period} years={10} startYear={startYear} />
-            <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />
-            <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />
+            {/*<Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />*/}
+            {/*<Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />*/}
           </Toolbar>
-
-          <CardContent>
+          <CardContent className={classNames(classes.reportBody, { [classes.fullscreen]: fullscreen })}>
+            <IconButton className={classes.fullscreenButton} onClick={this.onToggleFullScreen}>
+              { fullscreen ? <FullscreenExitIcon/> : <FullscreenIcon/> }
+            </IconButton>
             <ReportHeader
               title={project && project.name}
               subtitle={reportName}
