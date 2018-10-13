@@ -50,7 +50,7 @@ const styles = theme => ({
     margin: `${theme.spacing.unit}px 0`
   },
   fsLabel: {
-    marginBottom: -theme.spacing.unit
+    marginBottom: -theme.spacing.unit * 2
   }
 });
 

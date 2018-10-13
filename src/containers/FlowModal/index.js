@@ -92,6 +92,7 @@ const mapStateToProps = stores => ({
 class FlowModal extends React.Component {
 
   state = {};
+  customPreset = null;
 
   componentDidUpdate() {
 
@@ -198,6 +199,49 @@ class FlowModal extends React.Component {
     this.setState({ selectedPreset: node });
   };
 
+  onCustomFlowSelect = type => () => {
+    if (type === 'inflow') {
+
+      this.customPreset = {
+        name: '',
+        description: '',
+        assemblyId: null,
+        cashFlow: 'operating',
+        profitLoss: 'direct',
+        profitLossSubcategory: null,
+        balanceSheet: 'retained-earnings',
+        balanceSheetSubcategory: '',
+        type: 'inflow'
+      };
+    } else if (type === 'outflow') {
+
+      this.customPreset = {
+        name: '',
+        description: '',
+        assemblyId: null,
+        cashFlow: 'operating',
+        profitLoss: 'indirect',
+        profitLossSubcategory: '',
+        balanceSheet: 'retained-earnings',
+        balanceSheetSubcategory: '',
+        type: 'outflow'
+      };
+    } else if (type === 'fixed') {
+
+      this.customPreset = {
+        name: '',
+        description: '',
+        assemblyId: null,
+        cashFlow: 'investing',
+        profitLoss: 'none',
+        balanceSheet: 'assets',
+        balanceSheetSubcategory: 'fixed-assets',
+        type: 'outflow'
+      };
+    }
+    this.onNext();
+  };
+
   getFirstAssembly = () => {
     const items = this.props.assemblies;
     return items.length ? items[0].id : '';
@@ -228,6 +272,7 @@ class FlowModal extends React.Component {
         newState.flow.name = selectedPreset.model.title;
         newState.flow.source = 'preset';
       } else {
+        Object.assign(newState.flow, this.customPreset);
         newState.flow.source = 'custom';
       }
     }
@@ -296,7 +341,13 @@ class FlowModal extends React.Component {
   };
 
   filterTree = (keyword) => {
-    return this.props.flowPresetStore.filterTree(n => !!n.model.type && n.model.title.toLowerCase().includes(keyword.toLowerCase()));
+    return this.props.flowPresetStore.filterTree(n =>
+      !!n.model.type &&
+      (
+        n.model.title.toLowerCase().includes(keyword.toLowerCase()) ||
+        String(n.model.tags).toLowerCase().includes(keyword.toLowerCase())
+      )
+    );
   };
 
   render() {
@@ -348,6 +399,7 @@ class FlowModal extends React.Component {
               getPredefinedFlowIcon={this.getPredefinedFlowIcon}
               getPredefinedFlowTitle={this.getPredefinedFlowTitle}
               filterTree={this.filterTree}
+              onCustomFlowSelect={this.onCustomFlowSelect}
             />
           }
           {activeStep === 1 &&

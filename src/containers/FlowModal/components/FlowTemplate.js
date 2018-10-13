@@ -10,6 +10,7 @@ import ExpansionPanelDetails  from '@material-ui/core/ExpansionPanelDetails';
 import Typography             from '@material-ui/core/Typography';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
+import Chip                   from '@material-ui/core/Chip';
 import CheckCircleIcon        from '@material-ui/icons/CheckCircle';
 import FlowLabel              from 'components/FlowLabel';
 import TreeView               from 'components/TreeView';
@@ -32,7 +33,9 @@ const styles = theme => ({
     minHeight: 0
   },
   expansionDetails: {
-    paddingTop: 0
+    display: 'block',
+    paddingTop: 0,
+    paddingBottom: theme.spacing.unit * 2
   },
   checkIcon: {
     //color: theme.palette.success.dark,
@@ -67,6 +70,12 @@ const styles = theme => ({
     marginBottom: theme.spacing.unit / 2,
     paddingRight: theme.spacing.unit * 2,
     boxSizing: 'border-box'
+  },
+  flowCTA: {
+    paddingTop: theme.spacing.unit * 2,
+    '& .cta': {
+      marginRight: theme.spacing.unit
+    }
   }
 });
 
@@ -94,7 +103,7 @@ class FlowTemplate extends React.Component {
   };
 
   render() {
-    const { classes, template, selected, filterTree, onChange } = this.props;
+    const { classes, template, selected, filterTree, onChange, onCustomFlowSelect } = this.props;
     const tree = filterTree(this.state.search);
 
     return (
@@ -161,6 +170,11 @@ class FlowTemplate extends React.Component {
             <Typography variant="caption">
               <FormattedMessage id="flows.addFlow.customFlow.description" />
             </Typography>
+            <div className={classes.flowCTA}>
+              <Chip className="cta" label={<FormattedMessage id="flows.common.type.inflow"/>} icon={<FlowLabel noLabel type="inflow"/>} variant="outlined" onClick={onCustomFlowSelect('inflow')} />
+              <Chip className="cta" label={<FormattedMessage id="flows.common.type.outflow"/>} icon={<FlowLabel noLabel type="outflow"/>} variant="outlined" onClick={onCustomFlowSelect('outflow')} />
+              <Chip className="cta" label={<FormattedMessage id="flows.common.type.fixedAsset"/>} icon={<FlowLabel noLabel type="outflow"/>} variant="outlined" onClick={onCustomFlowSelect('fixed')} />
+            </div>
           </ExpansionPanelDetails>
         </ExpansionPanel>
       </div>
@@ -177,7 +191,8 @@ FlowTemplate.propTypes = {
   onPredefinedFlowSelect: PropTypes.func.isRequired,
   getPredefinedFlowIcon: PropTypes.func,
   getPredefinedFlowTitle: PropTypes.func,
-  filterTree: PropTypes.func
+  filterTree: PropTypes.func,
+  onCustomFlowSelect: PropTypes.func
 };
 
 export default withStyles(styles)(FlowTemplate);

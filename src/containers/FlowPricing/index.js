@@ -461,7 +461,7 @@ class FlowPricing extends React.Component {
     const isDirty = pricing.isDirty || properties.isDirty;
     const updating = updatingProperties || updatingPricing;
     const loading = loadingProperties || loadingPricing;
-    const intraAsset = flowStore.isIntraAsset(properties);
+    const fixedAsset = flowStore.isFixedAsset(properties);
     const currency = project && project.currency;
 
     return (
@@ -488,7 +488,7 @@ class FlowPricing extends React.Component {
                 onChange={this.onChange('unitPrice')}
               />
             </Grid>
-            {intraAsset &&
+            {fixedAsset &&
             <Grid item xs={12}>
               <Typography variant="display1"><FormattedMessage id="flows.common.assetUsefulLife.label"/></Typography>
               <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>

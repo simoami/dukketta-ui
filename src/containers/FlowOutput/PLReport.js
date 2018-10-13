@@ -31,7 +31,7 @@ const mapStateToProps = stores => ({
 
 @inject(mapStateToProps)
 @observer
-class BSReport extends React.Component {
+class PLReport extends React.Component {
 
   componentDidMount() {
 
@@ -156,7 +156,7 @@ class BSReport extends React.Component {
   }
 }
 
-BSReport.propTypes = {
+PLReport.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string,
   startPeriod: PropTypes.string,
@@ -164,4 +164,4 @@ BSReport.propTypes = {
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
 
-export default withStyles(styles)(BSReport);
+export default withStyles(styles)(PLReport);

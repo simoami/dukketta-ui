@@ -212,14 +212,15 @@ export default class FlowStore {
     this.items = data.map(flow => deserialize(FlowModel, flow));
   }
 
-  isIntraAsset(flow) {
+  isFixedAsset(flow) {
     if (!flow) {
       return false;
     }
     return flow.type === 'outflow'
       && flow.balanceSheet === 'assets'
       && flow.cashFlow === 'investing'
-      && flow.profitLoss === 'none';
+      && flow.profitLoss === 'none'
+      && flow.balanceSheetSubcategory === 'fixed-assets';
   }
 
   get cashFlowOptions() {
