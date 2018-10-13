@@ -334,7 +334,7 @@ theme = {
         height: 'inherit'
       },
       multiline: {
-        padding: '6px 0'
+        padding: 0
       }
     },
     MuiInputLabel: {

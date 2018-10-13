@@ -10,12 +10,12 @@ const styles = theme => ({
     maxWidth: 300
   },
   infoTip: {
-    color: theme.palette.text.secondary,
+    color: theme.standards.colors.gray[500],
     marginTop: -1,
     marginLeft: theme.spacing.unit / 2,
     marginRight: theme.spacing.unit / 2,
-    width: 14,
-    height: 14,
+    width: 12,
+    height: 12,
     verticalAlign: 'middle'
   }
 });
