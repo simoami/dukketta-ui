@@ -18,6 +18,8 @@ const styles = theme => ({
     display: 'inline-block',
     height: height,
     lineHeight: `${height}px`,
+    marginLeft: theme.spacing.unit / 2,
+    marginRight: theme.spacing.unit / 2,
     color: theme.palette.grey[400]
   },
   textSeparator: {
