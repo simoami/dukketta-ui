@@ -246,12 +246,12 @@ export default class FlowStore {
       { id: '5', name: 'Unusual Expense',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 5 },
       { id: '6', name: 'Other Indirect Income',	flowType: 'inflow', cashFlow: 'operating', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 6 },
       { id: '7', name: 'Other Indirect Expense', flowType: 'outflow', cashFlow: 'operating',	profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 7 },
-      { id: '8', name: 'Interest Income',	flowType: 'inflow', cashFlow: 'operating,investing,financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 8 },
-      { id: '9', name: 'Interest Expense', flowType: 'outflow', cashFlow: 'operating,investing,financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 9 },
+      { id: '8', name: 'Interest Income',	flowType: 'inflow', cashFlow: 'investing,financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 8 },
+      { id: '9', name: 'Interest Expense', flowType: 'outflow', cashFlow: 'investing,financing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 9 },
       { id: '10', name: 'Non-operating Income', flowType: 'inflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 10 },
       { id: '11', name: 'Non-operating Expense',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 11 },
-      { id: '12', name: 'Operating',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 12 },
-      { id: '13', name: 'Non Operating',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 13 },
+      { id: '12', name: 'Taxes - Operating',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 12 },
+      { id: '13', name: 'Taxes - Non Operating',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 13 },
       { id: '14', name: 'Dividends',	flowType: 'outflow', cashFlow: 'financing', profitLoss: 'dividends', balanceSheet: 'retained-earnings', sortOrder: 14 }
     ];
   }
