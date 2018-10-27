@@ -198,7 +198,7 @@ class Entity extends React.Component {
           </Toolbar>
         )}>
 
-            <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Groups section.</Typography>}/>
+            <Route exact path={match.path} render={() => <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Flows section.</Typography>}/>
 
             <Route path={`${match.path}/flow/:flowId`} render={ props => (
               <ErrorBoundary>
