@@ -11,7 +11,7 @@ import { lighten }            from '@material-ui/core/styles/colorManipulator';
 
 const styles = theme => ({
   bodyRow: {
-    display: 'block',
+    display: 'flex',
     boxSizing: 'border-box',
     transition: 'background-color 0.1s',
     minWidth: '100%'
