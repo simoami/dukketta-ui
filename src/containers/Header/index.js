@@ -121,7 +121,9 @@ const styles = theme => ({
     }
   },
   hiddenHeightFix: {
-    display: 'flex'
+    '& > *': {
+      height: '100%'
+    }
   }
 });
 
