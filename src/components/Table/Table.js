@@ -274,6 +274,14 @@ class Table extends React.Component {
     this.moveSelectedCell(e, 0, 1);
   };
 
+  onPressTab = (e) => {
+    if (e.shiftKey) {
+      this.moveSelectedCell(e, 0, -1);
+    } else {
+      this.moveSelectedCell(e, 0, 1);
+    }
+  };
+
   onPressEnter = (e) => {
     this.setActive(e.key);
   };
