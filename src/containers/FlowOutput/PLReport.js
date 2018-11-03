@@ -126,7 +126,7 @@ class PLReport extends React.Component {
         <Group>
           <SectionRow title={plAmount.title} data={plAmount.total.toJS()}>
           </SectionRow>
-          <GroupTotalRow title={plAmount.totalLabel} data={plAmount.total.toJS()} />
+          <GroupTotalRow title={report.pl.totalLabel} data={plAmount.total.toJS()} />
         </Group>
       </Report>
     );
