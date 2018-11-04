@@ -182,9 +182,10 @@ class FlowPricing extends React.Component {
     const year = Math.ceil((index + 1) / 12);
     const month = (index % 12) + 1;
     const monthLabel = `P${month}`;
+    const yearLabel = `Y${year}`;
     return month === 1 ?
       (<span>
-        <span className={classes.headerYear}>{`Y${year}`}</span>
+        <span className={classes.headerYear}>{yearLabel}</span>
         <span className={classes.headerMonth}>{monthLabel}</span>
       </span>) :
       <span>{monthLabel}</span>;
@@ -211,10 +212,12 @@ class FlowPricing extends React.Component {
   nameCellRenderer = (params) => {
 
     const { rowData } = params.dependentValues;
+    const id = `flows.pricing.${rowData.key}.outflow.description`;
+    const key = `tooltip-flow-pricing-${rowData.key}`;
     return (
       <React.Fragment>
         { params.value }
-        <HelpIcon key={`tooltip-flow-pricing${rowData.key}`} placement="right" text={<FormattedMessage id={`flows.pricing.${rowData.key}.outflow.description`}/>} />
+        <HelpIcon key={key} placement="right" text={<FormattedMessage id={id}/>} />
       </React.Fragment>
     );
   };
@@ -311,7 +314,7 @@ class FlowPricing extends React.Component {
     const pricingKey = this.pricingKeys[rowIdx]; // map row index to pricing key (cash, recognition, invoice
     const rowData = [...pricing[pricingKey]]; // copy existing row data
     const oldValue = parseFloat(rowData[dataIndex]) || 0;
-    let value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    let value = parseFloat(updated) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
     // round the value to 2 decimal digits
     value = Math.round(value * 100) / 100;
     if (value !== oldValue) {
@@ -587,7 +590,7 @@ class FlowPricing extends React.Component {
 
           <AutofillPricingDialog
             open={this.props.viewStore.isAutofillPricingDialogShown}
-            totalAmount={properties.unitPrice}
+            totalAmount={properties.unitPrice || 0}
             onClose={this.props.viewStore.toggleAutofillPricingDialog}
             onConfirm={this.onApplyPricingSchedule}
           />

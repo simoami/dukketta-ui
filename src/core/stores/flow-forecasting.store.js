@@ -6,10 +6,10 @@ export default class FlowForecastingStore {
 
   @observable forecasting = {
     priceGrowthValues: [0,0,0,0,0,0,0,0,0,0],
-    priceGrowthType: ['none','none','none','none','none','none','none','none','none','none'],
+    priceGrowthType: ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'],
     priceValues: [0,0,0,0,0,0,0,0,0,0],
     quantityGrowthValues: [0,0,0,0,0,0,0,0,0,0],
-    quantityGrowthType: ['none','none','none','none','none','none','none','none','none','none'],
+    quantityGrowthType: ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'],
     quantityValues: [0,0,0,0,0,0,0,0,0,0]
   };
   @observable key = null;
@@ -159,13 +159,13 @@ export default class FlowForecastingStore {
 
       const priceGrowth = forecasting.priceGrowthValues[index];
       const quantityGrowth = forecasting.quantityGrowthValues[index];
-      // const priceGrowthType = forecasting.priceGrowthType[index];
-      // const quantityGrowthType = forecasting.quantityGrowthType[index];
+      const priceGrowthType = forecasting.priceGrowthType[index];
+      const quantityGrowthType = forecasting.quantityGrowthType[index];
 
       const priorPrice = index === 0 ? (unitPrice || 0) : priceArray[index - 1];
       const priorQuantity = index === 0 ? (initialQuantity || 0) : quantityArray[index - 1];
-      const price = Math.round(priorPrice * (100 + priceGrowth)) / 100;
-      const quantity = Math.round(priorQuantity * (100 + quantityGrowth)) / 100;
+      const price = priceGrowthType === 'percent' ? Math.round(priorPrice * (100 + priceGrowth)) / 100 : priorPrice + priceGrowth;
+      const quantity = quantityGrowthType === 'percent' ? Math.round(priorQuantity * (100 + quantityGrowth)) / 100 : priorQuantity + quantityGrowth;
 
       priceArray.push(price);
       quantityArray.push(quantity);

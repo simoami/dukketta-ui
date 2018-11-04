@@ -39,8 +39,6 @@ const styles = theme => ({
     '& .editor-main': {
       boxSizing: 'border-box',
       outline: 'none',
-      paddingLeft: theme.spacing.unit,
-      paddingRight: theme.spacing.unit,
       display: 'block',
       width: '100%',
       fontFamily: 'inherit',

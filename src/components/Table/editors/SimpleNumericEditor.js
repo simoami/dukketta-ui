@@ -1,37 +1,70 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
 import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+// import ReactDOM from 'react-dom';
+
+const styles = theme => ({
+  input: {
+    paddingLeft: theme.spacing.unit,
+    paddingRight: theme.spacing.unit
+  }
+});
 
 class SimpleNumericEditor extends React.Component {
 
-  getValue() {
+  inputRef = React.createRef();
 
-    let updated = {
-      [this.props.column.key]: this.getInputNode().value
-    };
-    return updated;
+  componentDidMount() {
+    this.props.setInputNode(this.inputRef.current);
   }
 
-  getInputNode() {
+  // getValue() {
+  //
+  //   let updated = {
+  //     [this.props.column.key]: this.getInputNode().value
+  //   };
+  //   return updated;
+  // }
 
-    let domNode = ReactDOM.findDOMNode(this);
-    if (domNode.tagName === 'INPUT') {
-      return domNode;
+  onChange = () => {
+    const { value } = this.inputRef.current;
+    if (value !== this.props.value) {
+      this.props.setValue(value);
     }
-    return domNode.querySelector('input:not([type=hidden])');
-  }
+  };
+
+  // getInputNode() {
+  //
+  //   let domNode = ReactDOM.findDOMNode(this);
+  //   if (domNode.tagName === 'INPUT') {
+  //     return domNode;
+  //   }
+  //   return domNode.querySelector('input:not([type=hidden])');
+  // }
 
   render() {
-    return (<input ref={(node) => this.input = node} type="number" onBlur={this.props.onBlur} defaultValue={this.props.value} />);
+    const { classes } = this.props;
+    return (<input
+      ref={this.inputRef}
+      type="number"
+      onBlur={this.onChange}
+      defaultValue={this.props.value}
+      className={classes.input}
+      onChange={this.onChange}
+    />);
   }
 }
 
 SimpleNumericEditor.propTypes = {
+  classes: PropTypes.object.isRequired,
   onKeyDown: PropTypes.func.isRequired,
   value: PropTypes.any.isRequired,
   onBlur: PropTypes.func.isRequired,
   column: PropTypes.object.isRequired,
-  commit: PropTypes.func.isRequired
+  commit: PropTypes.func.isRequired,
+  setInputNode: PropTypes.func.isRequired,
+  setValue: PropTypes.func.isRequired
 };
 
-export default SimpleNumericEditor;
+// export default GrowthEditor;
+export default withStyles(styles)(SimpleNumericEditor);

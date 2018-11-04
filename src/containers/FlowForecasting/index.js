@@ -105,15 +105,15 @@ class FlowForecasting extends React.Component {
 
   }
 
-  onGrowthUpdated = (value, growthKey, dataIndex) => {
+  onGrowthUpdated = (data, growthKey, dataIndex) => {
 
     const { forecasting, flowForecastingStore, properties: { unitPrice, initialQuantity } } = this.props;
-    const rowData = [...forecasting[`${growthKey}Values`]]; // copy existing row data
-    const rowTypes = [...forecasting[`${growthKey}Type`]]; // copy existing row data
-    rowData[dataIndex] = value; // change cell data in row.
-    rowTypes[dataIndex] = 'percent';
+    const rowValues = forecasting[`${growthKey}Values`].toJSON(); // copy existing row data
+    const rowTypes = forecasting[`${growthKey}Type`].toJSON(); // copy existing row data
+    rowValues[dataIndex] = data.value; // change cell data in row.
+    rowTypes[dataIndex] = data.type;
     // replace entire row for record to be marked as dirty
-    forecasting[`${growthKey}Values`] = rowData;
+    forecasting[`${growthKey}Values`] = rowValues;
     forecasting[`${growthKey}Type`] = rowTypes;
     flowForecastingStore.regenerateValues(unitPrice, initialQuantity);
   };

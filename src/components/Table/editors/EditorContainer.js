@@ -4,6 +4,7 @@ import SimpleTextEditor from './SimpleTextEditor';
 import SimpleNumericEditor from './SimpleNumericEditor';
 import { isFunction, isKeyPrintable, isCtrlKeyHeldDown } from 'core/helpers/common';
 import classnames       from 'classnames';
+
 class EditorContainer extends React.Component {
 
   // static displayName = 'EditorContainer';
@@ -27,6 +28,14 @@ class EditorContainer extends React.Component {
   state = {isInvalid: false};
   changeCommitted = false;
   changeCanceled = false;
+  editorRef = React.createRef();
+  value = null;
+
+  shouldComponentUpdate(nextProps) {
+    return nextProps.rowData !== this.props.rowData ||
+      nextProps.rowIdx !== this.props.rowIdx ||
+      nextProps.value !== this.props.value;
+  }
 
   componentDidMount() {
     let inputNode = this.getInputNode();
@@ -75,18 +84,24 @@ class EditorContainer extends React.Component {
   };
 
   createEditor = () => {
-    let editorRef = (c) => this.editor = c;
+
+    this.value = this.getInitialValue();
+
     let editorProps = {
-      ref: editorRef,
+      ref: this.editorRef,
       column: this.props.column,
-      value: this.getInitialValue(),
+      value: this.value,
       onCommit: this.commit,
       onCommitCancel: this.commitCancel,
       rowMetaData: this.getRowMetaData(),
       rowData: this.props.rowData,
       height: this.props.height,
       onBlur: this.commit,
-      onOverrideKeyDown: this.onKeyDown
+      onOverrideKeyDown: this.onKeyDown,
+      setInputNode: this.setInputNode,
+      setValue: this.setValue,
+      onKeyDown: () => {},
+      commit: () => {}
     };
 
     let CustomEditor = this.props.column.editor;
@@ -95,13 +110,20 @@ class EditorContainer extends React.Component {
       return React.cloneElement(CustomEditor, editorProps);
     }
     if (isFunction(CustomEditor)) {
-      return <CustomEditor ref={editorRef} {...editorProps} />;
+      return <CustomEditor {...editorProps} />;
     }
     if (CustomEditor === 'numeric') {
-      return <SimpleNumericEditor ref={editorRef} column={this.props.column} value={this.getInitialValue()} onBlur={this.commit} rowMetaData={this.getRowMetaData()} onKeyDown={() => {}} commit={() => {}}/>;
+      return <SimpleNumericEditor
+        onKeyDown={() => {}}
+        commit={() => {}}
+        {...editorProps}
+      />;
     }
-
-    return <SimpleTextEditor ref={editorRef} column={this.props.column} value={this.getInitialValue()} onBlur={this.commit} rowMetaData={this.getRowMetaData()} onKeyDown={() => {}} commit={() => {}}/>;
+    return <SimpleTextEditor
+      onKeyDown={() => {}}
+      commit={() => {}}
+      {...editorProps}
+    />;
   };
 
   onPressEnter = () => {
@@ -182,11 +204,19 @@ class EditorContainer extends React.Component {
   };
 
   getEditor = () => {
-    return this.editor;
+    return this.editorRef.current;
   };
 
   getInputNode = () => {
-    return this.getEditor().getInputNode();
+    return this.inputNode; //this.getEditor().getInputNode();
+  };
+
+  setInputNode = (node) => {
+    this.inputNode = node;
+  };
+
+  setValue = value => {
+    this.value = value;
   };
 
   getInitialValue = () => {
@@ -210,11 +240,12 @@ class EditorContainer extends React.Component {
 
   commit = (args) => {
     let opts = args || {};
-    let updated = this.getEditor().getValue();
+    let updated = this.value;
+
     if (this.isNewValueValid(updated)) {
       this.changeCommitted = true;
       let cellKey = this.props.column.key;
-      this.props.cellMetaData.onCommit({cellKey: cellKey, rowIdx: this.props.rowIdx, updated: updated, key: opts.key});
+      this.props.cellMetaData.onCommit({ cellKey, rowIdx: this.props.rowIdx, updated, key: opts.key });
     }
   };
 

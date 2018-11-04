@@ -2,12 +2,11 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
+import GrowthEditor           from '../editors/GrowthEditor';
 
 // Components
 import { FormattedNumber } from 'react-intl';
 import Table, { TableColumn }           from 'components/Table';
-import ArrowUpIcon                      from '@material-ui/icons/ArrowDropUp';
-import ArrowDownIcon                    from '@material-ui/icons/ArrowDropDown';
 
 const styles = theme => ({
   headerYear: {
@@ -102,7 +101,7 @@ class GrowthProfile extends React.Component {
         cellRenderer: this.cellRenderer,
         headerRenderer: this.periodHeaderRenderer,
         editable: this.checkCellEditable,
-        editor: index > 0 ? 'numeric' : null
+        editor: index > 0 ? GrowthEditor : null
       });
       columns.push(component);
     })}
@@ -129,18 +128,18 @@ class GrowthProfile extends React.Component {
     ];
     forecasting.quantityGrowthValues.forEach((v, index) => {
 
-      const quantityGrowth = v;
+      const quantityGrowth = v || 0;
       const quantityGrowthType = forecasting.quantityGrowthType[index];
-      const total = forecasting.quantityValues[index];
+      const total = forecasting.quantityValues[index] || 0;
       const colValues = {
         quantityGrowth,
         quantityGrowthType,
         total
       };
       rows[0][`data${index+1}`] = colValues;
-      rows[0][`p${index+1}`] = colValues.quantityGrowth;
+      rows[0][`p${index+1}`] = quantityGrowth;
       rows[1][`data${index+1}`] = colValues;
-      rows[1][`p${index+1}`] = colValues.total;
+      rows[1][`p${index+1}`] = total;
     });
     this.growthRows = rows;
     return rows;
@@ -160,21 +159,19 @@ class GrowthProfile extends React.Component {
     const { classes } = this.props;
     const { column, rowData } = params.dependentValues;
     const data = rowData[`data${column.colIdx}`];
-    const dataIndex = column.colIdx - 1;
     const growthType = data.quantityGrowthType;
-    const oldValue = parseFloat(rowData[`p${dataIndex}`]) || 0;
     const isFirst = column.colIdx === 1;
 
-    const growthIcon = value > oldValue ?
-      <ArrowUpIcon className="up" viewBox="7 6 10 10"/> :
-      value < oldValue ?
-      <ArrowDownIcon className="down" viewBox="7 7 10 10"/> :
-      null;
+    const valueSign = value > 0 ? '+' : '';
 
+    const percentValue = <FormattedNumber format="percent" value={value / 100} />;
+    const flatValue =  <span>{valueSign}<FormattedNumber format="decimal" value={value} /></span>;
+
+    const valueElement = growthType === 'percent' ? percentValue : flatValue;
     return (
       <div className={classes.growthValue}>
-        { !isFirst && growthType === 'percent' && growthIcon }
-        { isFirst ? '–' : <FormattedNumber format="percent" value={value / 100} /> }
+        {/*{ !isFirst && growthType === 'percent' && growthIcon }*/}
+        { isFirst ? '–' : valueElement }
       </div>
     );
   };
@@ -193,12 +190,14 @@ class GrowthProfile extends React.Component {
     }
     const year = Math.ceil((index + 1) / 12);
     const month = (index % 12) + 1;
+    const monthLabel = `P${month}`;
+    const yearLabel = `Y${year}`;
     return month === 1 ?
       (<span>
-        <span className={classes.headerYear}>Y{year}</span>
-        <span className={classes.headerMonth}>M{month}</span>
+        <span className={classes.headerYear}>{yearLabel}</span>
+        <span className={classes.headerMonth}>{monthLabel}</span>
       </span>) :
-      <span>M{month}</span>;
+      <span>{monthLabel}</span>;
   };
 
   checkCellEditable = (col, rowData) => {
@@ -211,11 +210,14 @@ class GrowthProfile extends React.Component {
     const forecasting = this.props.forecasting;
     const dataIndex = cellKey.substr(1) - 1;
     const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
-    const rowData = [...forecasting[`${growthKey}Values`]]; // copy existing row data
-    const value = parseFloat(updated[cellKey]) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
-    const oldValue = parseFloat(rowData[dataIndex]) || 0;
-    if (value !== oldValue && typeof this.props.onRowUpdated === 'function') {
-      this.props.onRowUpdated(value, growthKey, dataIndex);
+    const rowValues = [...forecasting[`${growthKey}Values`]]; // copy existing row data
+    const rowTypes = [...forecasting[`${growthKey}Type`]]; // copy existing row data
+    const value = parseFloat(updated.value) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    const type = updated.type; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    const oldValue = parseFloat(rowValues[dataIndex]) || 0;
+    const oldType = rowTypes[dataIndex];
+    if ((value !== oldValue || type != oldType) && typeof this.props.onRowUpdated === 'function') {
+      this.props.onRowUpdated({ value, type }, growthKey, dataIndex);
     }
   };
 
