@@ -846,7 +846,7 @@ const data = [
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
     'balanceSheetSubcategory': 'fixed-assets',
-    'tags': 'fixed,asset,depreciation,depreciable,useful,life,depletable,depletion, reduction,devaluation,vehicule,car,computer,laptop'
+    'tags': 'fixed,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 565,

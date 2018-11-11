@@ -6,6 +6,7 @@ import * as FlowService from './flow.service';
 import * as FlowPresetService from './flow-preset.service';
 import * as FlowPricingService from './flow-pricing.service';
 import * as FlowForecastingService from './flow-forecasting.service';
+import * as FlowSeasonalityService from './flow-seasonality.service';
 import * as ReportService from './report.service';
 export {
   UserService,
@@ -16,5 +17,6 @@ export {
   FlowPresetService,
   FlowPricingService,
   FlowForecastingService,
+  FlowSeasonalityService,
   ReportService
 };
