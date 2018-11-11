@@ -201,7 +201,7 @@ class FlowPricing extends React.Component {
           [classes.yearTwisty]: true,
           active: isFlowPricingYearsMenuShown
         })}
-             onClick={this.onShowYearsMenu}>
+        onClick={this.onShowYearsMenu}>
           <FormattedMessage id="flows.pricing.years.unit" values={{ count: years }}/>
           <ArrowIcon viewBox="-4 -4 32 32"/>
         </div>
@@ -446,8 +446,8 @@ class FlowPricing extends React.Component {
       const key = `m${index + 1}`;
       const name = `M${index + 1}`;
       columns.push(<TableColumn key={key} headerName={name} width={70} align="center"
-                          cellClass={classes.cellClass} cellRenderer={this.cellRenderer} headerRenderer={this.periodHeaderRenderer} editable
-                          editor="numeric"/>);
+        cellClass={classes.cellClass} cellRenderer={this.cellRenderer} headerRenderer={this.periodHeaderRenderer} editable
+        editor="numeric"/>);
     })}
     columns.push(<TableColumn key="total" headerName="Total" width={90} pinned="right" align="right" cellRenderer={this.totalRenderer} getRowMetaData={this.getPricingTotal} />);
     return columns;

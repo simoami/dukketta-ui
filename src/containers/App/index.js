@@ -93,8 +93,8 @@ class App extends React.Component {
   render() {
 
     const title = 'Dukketta'; //this.props.routing.title
-      // ? `${this.props.routing.title} | Dukketta`
-      // : 'App name';
+    // ? `${this.props.routing.title} | Dukketta`
+    // : 'App name';
 
     return (
       <Router>

@@ -152,21 +152,21 @@ export function configureBackendMock() {
   let realFetch = window.fetch;
   window.fetch = (url, opts) => {
     return new Promise((resolve, reject) => {
-            // wrap in timeout to simulate server api call
+      // wrap in timeout to simulate server api call
       setTimeout(() => {
 
         // authenticate
         if (url.endsWith('/users/login') && opts.method === 'POST') {
-                    // get parameters from post request
+          // get parameters from post request
           let params = JSON.parse(opts.body);
 
-                    // find if any user matches login credentials
+          // find if any user matches login credentials
           let filteredUsers = users.filter(user => {
             return user.username === params.username && user.password === params.password;
           });
 
           if (filteredUsers.length) {
-                        // if login details are valid return user details and fake jwt token
+            // if login details are valid return user details and fake jwt token
             let user = filteredUsers[0];
             let responseJson = {
               // fake-token
@@ -187,7 +187,7 @@ export function configureBackendMock() {
               json: () => responseJson
             });
           } else {
-                        // else return error
+            // else return error
             reject('Username or password is incorrect');
           }
 
@@ -201,16 +201,16 @@ export function configureBackendMock() {
           return;
         }
 
-          // get users
+        // get users
         if (url.endsWith('/users') && opts.method === 'GET') {
-                    // check for fake auth token in header and return users if valid, this security is implemented server side in a real application
+          // check for fake auth token in header and return users if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             resolve({
               ok: true,
               json: () => users
             });
           } else {
-                        // return 401 not authorised if token is null or invalid
+            // return 401 not authorised if token is null or invalid
             reject('Unauthorized');
           }
 
@@ -219,9 +219,9 @@ export function configureBackendMock() {
 
         // get user by id
         if (url.match(/\/users\/\d+$/) && opts.method === 'GET') {
-                    // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
+          // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
-                        // find user by id in users array
+            // find user by id in users array
             let urlParts = url.split('/');
             let id = parseInt(urlParts[urlParts.length - 1]);
             let matchedUsers = users.filter(user => {
@@ -229,13 +229,13 @@ export function configureBackendMock() {
             });
             let user = matchedUsers.length ? matchedUsers[0] : null;
 
-                        // respond 200 OK with user
+            // respond 200 OK with user
             resolve({
               ok: true,
               json: () => user
             });
           } else {
-                        // return 401 not authorised if token is null or invalid
+            // return 401 not authorised if token is null or invalid
             reject('Unauthorized');
           }
 
@@ -244,10 +244,10 @@ export function configureBackendMock() {
 
         // register user
         if (url.endsWith('/users') && opts.method === 'POST') {
-                    // get new user object from post body
+          // get new user object from post body
           let newUser = JSON.parse(opts.body);
 
-                    // validation
+          // validation
           let duplicateUser = users.filter(user => {
             return user.email === newUser.email;
           }).length;
@@ -261,7 +261,7 @@ export function configureBackendMock() {
           users.push(newUser);
           localStorage.setItem('users', JSON.stringify(users));
 
-                    // respond 200 OK
+          // respond 200 OK
           resolve({
             ok: true,
             json: () => newUser
@@ -284,9 +284,9 @@ export function configureBackendMock() {
 
         // delete user
         if (url.match(/\/users\/\d+$/) && opts.method === 'DELETE') {
-                    // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
+          // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
-                        // find user by id in users array
+            // find user by id in users array
             let urlParts = url.split('/');
             let id = parseInt(urlParts[urlParts.length - 1]);
             for (let i = 0; i < users.length; i++) {
@@ -299,13 +299,13 @@ export function configureBackendMock() {
               }
             }
 
-                        // respond 200 OK
+            // respond 200 OK
             resolve({
               ok: true,
               json: () => ({})
             });
           } else {
-                        // return 401 not authorised if token is null or invalid
+            // return 401 not authorised if token is null or invalid
             reject('Unauthorized');
           }
 

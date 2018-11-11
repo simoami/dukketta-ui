@@ -116,39 +116,39 @@ class ReportList extends Component {
           <div className={classes.content}>
 
             <Typography variant="subheading" className={classes.headerText}>Select a Project</Typography>
-          { projects.map((project) => (
-            <Card className={classes.card} key={project.id}>
-              <ListItem
-                button
-                component={Link}
-                to={`/reports/project/${project.id}`}
-              >
-                <ListItemIcon>
-                  <Avatar aria-label="Entity" className={classes.avatar}>
-                    <ShowChartIcon/>
-                  </Avatar>
-                </ListItemIcon>
-                <ListItemText
-                  className={classes.listItem}
-                  disableTypography
-                  primary={
-                    <div>
-                      <Typography variant="caption">Project</Typography>
-                      <Typography variant="title">{project.name}</Typography>
-                    </div>
-                  }
-                  secondary={<Typography variant="caption">{project.description || null}</Typography>}
-                />
-                <ListItemSecondaryAction className={classes.optionsAction}>
-                  <NavigateNextIcon />
-                </ListItemSecondaryAction>
-              </ListItem>
-            </Card>
-          )) }
-          {!projects.length && !loading &&
+            { projects.map((project) => (
+              <Card className={classes.card} key={project.id}>
+                <ListItem
+                  button
+                  component={Link}
+                  to={`/reports/project/${project.id}`}
+                >
+                  <ListItemIcon>
+                    <Avatar aria-label="Entity" className={classes.avatar}>
+                      <ShowChartIcon/>
+                    </Avatar>
+                  </ListItemIcon>
+                  <ListItemText
+                    className={classes.listItem}
+                    disableTypography
+                    primary={
+                      <div>
+                        <Typography variant="caption">Project</Typography>
+                        <Typography variant="title">{project.name}</Typography>
+                      </div>
+                    }
+                    secondary={<Typography variant="caption">{project.description || null}</Typography>}
+                  />
+                  <ListItemSecondaryAction className={classes.optionsAction}>
+                    <NavigateNextIcon />
+                  </ListItemSecondaryAction>
+                </ListItem>
+              </Card>
+            )) }
+            {!projects.length && !loading &&
             <EmptyState {...emptyStateProps} />
-          }
-          { loading && <CircularProgress color="inherit" className={classes.loadingIcon} /> }
+            }
+            { loading && <CircularProgress color="inherit" className={classes.loadingIcon} /> }
           </div>
         </Content>
       </div>

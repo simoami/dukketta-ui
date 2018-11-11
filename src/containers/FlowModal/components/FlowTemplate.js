@@ -132,10 +132,10 @@ class FlowTemplate extends React.Component {
               </Grid>
               <Grid item xs={5} className={classes.helper}>
                 <div>
-                <Typography variant="caption">
-                  { selected ? null : <FormattedMessage id="flows.addFlow.predefinedFlow.description" /> }
-                </Typography>
-                {selected &&
+                  <Typography variant="caption">
+                    { selected ? null : <FormattedMessage id="flows.addFlow.predefinedFlow.description" /> }
+                  </Typography>
+                  {selected &&
                 <Grid container spacing={8}>
                   <Grid item xs={12}>
                     <Typography variant="caption"><FormattedMessage id="common.labels.name" /></Typography>
@@ -154,7 +154,7 @@ class FlowTemplate extends React.Component {
                     {<FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', selected.model.balanceSheet)} /> || '–'}
                   </Grid>
                 </Grid>
-                }
+                  }
                 </div>
               </Grid>
             </Grid>

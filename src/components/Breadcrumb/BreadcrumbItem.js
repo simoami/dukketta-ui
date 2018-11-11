@@ -46,14 +46,14 @@ const styles = theme => ({
 });
 
 function DefaultComponent({
-                            className,
-                            label,
-                            icon,
-                            active,
-                            tabIndex,
-                            onClick,
-                            ...rest
-                          }) {
+  className,
+  label,
+  icon,
+  active,
+  tabIndex,
+  onClick,
+  ...rest
+}) {
   return (
     <ButtonBase
       variant="default"

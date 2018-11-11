@@ -74,7 +74,7 @@ class FlowHeader extends React.Component {
               <Typography variant="title">{flow.name}</Typography>
             </div>
           }
-          </div>
+        </div>
       </div>
     );
   }

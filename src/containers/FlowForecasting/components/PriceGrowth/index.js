@@ -84,11 +84,11 @@ class GrowthProfile extends React.Component {
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
 
     columns.push(<TableColumn key="name"
-                              headerName=" "
-                              width={140}
-                              headerClass={classes.yearHeader}
-                              pinned
-                              suppressSelection />);
+      headerName=" "
+      width={140}
+      headerClass={classes.yearHeader}
+      pinned
+      suppressSelection />);
     { (forecasting.priceGrowthValues || []).forEach((v, index) => {
       const key = `p${index + 1}`;
       const yearlyName = startYear > 0 ? startYear + index : `Y${index + 1}`;

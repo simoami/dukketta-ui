@@ -159,7 +159,7 @@ class Password extends React.Component {
                       margin="none"
                       type="password"
                       label={<FormattedMessage id="account.password.newPassword" />}
-                      helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
+                      helperText={'We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words'}
                       error={Boolean(newPasswordError)}
                       InputProps={{
                         endAdornment: <InputAdornment position="end" disableTypography>
@@ -170,7 +170,7 @@ class Password extends React.Component {
                       onChange={this.onChange('newPassword')}
                     />
                   )
-                } />
+                  } />
               </Grid>
 
               <Grid item xs={12}>

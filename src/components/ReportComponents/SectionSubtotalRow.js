@@ -51,7 +51,7 @@ class SectionSubtotalRow extends React.PureComponent {
         style={{
           width: config.columnWidth
         }}>
-          <Currency currency={config.currency} value={value} noDecimals />
+        <Currency currency={config.currency} value={value} noDecimals />
       </div>);
   }
 

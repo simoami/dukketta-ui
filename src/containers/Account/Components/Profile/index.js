@@ -156,13 +156,13 @@ class Profile extends React.Component {
           </Grid>
 
           {/*<Grid item xs={12} sm={6}>*/}
-            {/*<TextField*/}
-              {/*fullWidth*/}
-              {/*margin="none"*/}
-              {/*label={<FormattedMessage id="account.profile.email" />}*/}
-              {/*value={ profile.email || '' }*/}
-              {/*onChange={this.onChange('email')}*/}
-            {/*/>*/}
+          {/*<TextField*/}
+          {/*fullWidth*/}
+          {/*margin="none"*/}
+          {/*label={<FormattedMessage id="account.profile.email" />}*/}
+          {/*value={ profile.email || '' }*/}
+          {/*onChange={this.onChange('email')}*/}
+          {/*/>*/}
           {/*</Grid>*/}
 
         </Grid>

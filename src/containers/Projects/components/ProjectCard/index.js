@@ -109,35 +109,35 @@ class ProjectCard extends Component {
           <CardContent className={classes.cardContent}>
             <div className="row-details">
               <List subheader={<ListSubheader className="subheader">Entities</ListSubheader>}>
-              {project.entities.map(entity => (
-                <ListItem
-                  key={entity.id}
-                  dense
-                  button
-                  className="entity"
-                  component={Link}
-                  to={`/projects/${project.id}/entity/${entity.id}`}
-                >
-                  <ListItemIcon className="icon">
-                    <Avatar aria-label="Project" className={classes.avatar}>
-                      <img src={EntityIcon} className={classes.icon}/>
-                    </Avatar>
-                  </ListItemIcon>
-                  <ListItemText
-                    className={classes.listItem}
-                    primary={entity.name}
-                    secondary={entity.description || null}
-                  />
-                  <ListItemSecondaryAction className={classes.optionsAction}>
-                    <IconButton
-                      aria-label="Options"
-                      aria-owns={open ? 'menu-appbar' : null}
-                      aria-haspopup="true"
-                      onClick={(e) => this.onShowEntityMenu(entity)(e)}
-                    ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
+                {project.entities.map(entity => (
+                  <ListItem
+                    key={entity.id}
+                    dense
+                    button
+                    className="entity"
+                    component={Link}
+                    to={`/projects/${project.id}/entity/${entity.id}`}
+                  >
+                    <ListItemIcon className="icon">
+                      <Avatar aria-label="Project" className={classes.avatar}>
+                        <img src={EntityIcon} className={classes.icon}/>
+                      </Avatar>
+                    </ListItemIcon>
+                    <ListItemText
+                      className={classes.listItem}
+                      primary={entity.name}
+                      secondary={entity.description || null}
+                    />
+                    <ListItemSecondaryAction className={classes.optionsAction}>
+                      <IconButton
+                        aria-label="Options"
+                        aria-owns={open ? 'menu-appbar' : null}
+                        aria-haspopup="true"
+                        onClick={(e) => this.onShowEntityMenu(entity)(e)}
+                      ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
 
-                  </ListItemSecondaryAction>
-                </ListItem>
+                    </ListItemSecondaryAction>
+                  </ListItem>
                 ))}
                 { project.entities.length === 0 && (
                   <ListItem

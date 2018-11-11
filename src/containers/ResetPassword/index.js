@@ -124,27 +124,27 @@ class ResetPassword extends Component {
 
     return (
       <div className={styles}>
-      <Paper className="frame" elevation={10}>
-        <header>
-          <Logo/>
-        </header>
-        { processed &&
+        <Paper className="frame" elevation={10}>
+          <header>
+            <Logo/>
+          </header>
+          { processed &&
           <div className="content">
             <h2>Password changed!</h2>
             <br/>
             <h3>Your password has been successfully updated. You can now log in with your new password.</h3>
             <Button component={Link}
-                    to="/login"
-                    variant="contained"
-                    color="primary"
-                    size="large"
-                    className="action-button mt20"
-                    fullWidth
+              to="/login"
+              variant="contained"
+              color="primary"
+              size="large"
+              className="action-button mt20"
+              fullWidth
             >Return to Login</Button>
           </div>
 
-        }
-        {!processed &&
+          }
+          {!processed &&
         <div className="content">
           <form
             ref={form => (this.loginForm = form)}
@@ -169,7 +169,7 @@ class ResetPassword extends Component {
                   className="text-md"
                   margin="normal"
                   placeholder="Enter your password"
-                  helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
+                  helperText={'We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words'}
                   fullWidth
                   InputProps={{
                     endAdornment: <InputAdornment position="end" disableTypography>
@@ -198,28 +198,28 @@ class ResetPassword extends Component {
               onChange={this.handleChange('repeatNewPassword')}
             />
             <Button type="submit"
-                    variant="contained"
-                    color="primary"
-                    size="large"
-                    disabled={loggingIn}
-                    className="mt20"
-                    fullWidth
+              variant="contained"
+              color="primary"
+              size="large"
+              disabled={loggingIn}
+              className="mt20"
+              fullWidth
             >
               {!loggingIn ? 'Reset Password' :
                 <CircularProgress color="inherit" size={24} className={classes.buttonProgress}/>}
             </Button>
           </form>
         </div>
-        }
-        <footer>
-          {!processed &&
+          }
+          <footer>
+            {!processed &&
           <div>
             <span><Link to="/recover-password">Forgot Password?</Link></span>
             <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
           </div>
-          }
-        </footer>
-      </Paper>
+            }
+          </footer>
+        </Paper>
       </div>
     );
   }

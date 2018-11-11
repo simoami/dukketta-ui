@@ -159,12 +159,12 @@ class FlowProperties extends React.Component {
           <Grid container spacing={24} className={classes.content}>
 
             {/*<Grid item xs={12}>*/}
-              {/*<FormControl>*/}
-                {/*<InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>*/}
-                {/*<FlowLabel type={properties.type} className={classes.labelControl}>*/}
-                  {/*<FormattedMessage id={`flows.common.type.${properties.type}`} />*/}
-                {/*</FlowLabel>*/}
-              {/*</FormControl>*/}
+            {/*<FormControl>*/}
+            {/*<InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>*/}
+            {/*<FlowLabel type={properties.type} className={classes.labelControl}>*/}
+            {/*<FormattedMessage id={`flows.common.type.${properties.type}`} />*/}
+            {/*</FlowLabel>*/}
+            {/*</FormControl>*/}
             {/*</Grid>*/}
 
             <Grid item xs={12} md={6}>
@@ -363,7 +363,7 @@ class FlowProperties extends React.Component {
                 {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
               </Button>
               {/*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!properties.isDirty}>*/}
-                {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
+              {/*{!updating ? (<FormattedMessage id="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*/}
               {/*</Button>*/}
             </Grid>
 

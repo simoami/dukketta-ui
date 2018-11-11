@@ -192,7 +192,7 @@ class FlowForecasting extends React.Component {
               </Typography>
 
               {/*<div className={classes.tableToolbar}>*/}
-                {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
+              {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
               {/*</div>*/}
 
               <QuantityGrowth
@@ -221,7 +221,7 @@ class FlowForecasting extends React.Component {
     );
   }
 
-      }
+}
 FlowForecasting.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string

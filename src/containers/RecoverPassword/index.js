@@ -111,68 +111,68 @@ class RecoverPassword extends Component {
 
     return (
       <div className={styles}>
-      <Paper className="frame" elevation={10}>
-        <header>
-          <Logo/>
-        </header>
-        { error &&
+        <Paper className="frame" elevation={10}>
+          <header>
+            <Logo/>
+          </header>
+          { error &&
         <NotificationBar type="error" message={'User not found'} effect="scale" />
-        }
+          }
 
-        { processed &&
+          { processed &&
         <div className="content">
           <h2>Email sent!</h2>
           <br/>
           <h3>An email was sent to you with details to reset your password.</h3>
         </div>
-        }
+          }
 
-        {!processed &&
+          {!processed &&
 
           <div className="content">
             <form
               ref={ form => (this.loginForm = form) }
               onSubmit={ this.handleSubmit }
             >
-            <h3>Type the email you used to sign up for a Dukketta account
+              <h3>Type the email you used to sign up for a Dukketta account
               in order to recover your password.</h3>
 
-            <TextField
-              id="email"
-              label="Email"
-              value={email}
-              autoComplete="username"
-              autoFocus
-              className="text-md"
-              margin="normal"
-              helperText={submitted && emailError}
-              fullWidth
-              error={submitted && !!emailError}
-              onChange={this.handleChange('email')}
+              <TextField
+                id="email"
+                label="Email"
+                value={email}
+                autoComplete="username"
+                autoFocus
+                className="text-md"
+                margin="normal"
+                helperText={submitted && emailError}
+                fullWidth
+                error={submitted && !!emailError}
+                onChange={this.handleChange('email')}
               />
               <Button type="submit"
-              variant="contained"
-              color="primary"
-              size="large"
-              disabled={loading}
-              className="action-button mt20"
-              fullWidth
+                variant="contained"
+                color="primary"
+                size="large"
+                disabled={loading}
+                className="action-button mt20"
+                fullWidth
               >
-              {!loading ? 'Recover Password' :
-                <CircularProgress color="inherit" size={24} className={classes.buttonProgress}/>}
+                {!loading ? 'Recover Password' :
+                  <CircularProgress color="inherit" size={24} className={classes.buttonProgress}/>}
               </Button>
             </form>
           </div>
-        }
-        <footer>
-          {!processed &&
+          }
+          <footer>
+            {!processed &&
           <div>
             <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
             <span><Link to="/login">Log in instead</Link></span>
           </div>
-          }
-        </footer>
-      </Paper>
+            }
+          </footer>
+        </Paper>
       </div>
     );
   }

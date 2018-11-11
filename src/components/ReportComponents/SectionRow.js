@@ -52,7 +52,7 @@ class SectionRow extends React.PureComponent {
         style={{
           width: config.columnWidth
         }}>
-          <FormattedNumber format="currency-report-no-symbol" value={value} />
+        <FormattedNumber format="currency-report-no-symbol" value={value} />
       </div>);
   }
 
@@ -77,7 +77,7 @@ class SectionRow extends React.PureComponent {
             {children}
           </div>
         }
-        </Consumer>
+      </Consumer>
     );
   }
 }

@@ -111,79 +111,79 @@ class LoginPage extends Component {
 
     return (
       <div className={styles}>
-      <Paper className="frame" elevation={10}>
-        <header>
-          <Logo/>
-        </header>
-        { authStore.error &&
+        <Paper className="frame" elevation={10}>
+          <header>
+            <Logo/>
+          </header>
+          { authStore.error &&
           <NotificationBar type="error" message={ 'Login Failed. Please try again' } effect="scale" />
-        }
-        <form
+          }
+          <form
             onSubmit={ this.handleSubmit }
           >
-          <div className="content">
+            <div className="content">
 
-            <h1>Log in to Dukketta</h1>
+              <h1>Log in to Dukketta</h1>
 
-            <TextField
-              id="email"
-              label="Email"
-              value={email}
-              autoComplete="username"
-              autoFocus
-              className="text-md"
-              margin="normal"
-              helperText={submitted && emailError}
-              fullWidth
-              error={submitted && !!emailError}
-              onChange={this.handleChange('email')}
-            />
-            <TextField
-              id="password"
-              label="Password"
-              type={showPassword ? 'text' : 'password'}
-              value={password}
-              autoComplete="current-password"
-              className="text-md"
-              margin="normal"
-              helperText={submitted && passwordError}
-              fullWidth
-              error={submitted && !!passwordError}
-              onChange={this.handleChange('password')}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                    aria-label="Toggle password visibility"
-                    onClick={this.onShowPasssword}
-                    onMouseDown={this.onMouseDownPassword}
-                    >
-                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                    </IconButton>
-                  </InputAdornment>
-                )
-              }}
-            />
-            <Button
-              type="submit"
-              variant="contained"
-              color="primary"
-              size="large"
-              disabled={authStore.loggingIn}
-              className="action-button mt20"
-              fullWidth
-            >
-              {!authStore.loggingIn ? 'Log in' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-            </Button>
-          </div>
-        </form>
-        <footer>
-          <div>
-            <span><Link to="/recover-password">Forgot you password?</Link></span>
-            <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
-          </div>
-        </footer>
-      </Paper>
+              <TextField
+                id="email"
+                label="Email"
+                value={email}
+                autoComplete="username"
+                autoFocus
+                className="text-md"
+                margin="normal"
+                helperText={submitted && emailError}
+                fullWidth
+                error={submitted && !!emailError}
+                onChange={this.handleChange('email')}
+              />
+              <TextField
+                id="password"
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                autoComplete="current-password"
+                className="text-md"
+                margin="normal"
+                helperText={submitted && passwordError}
+                fullWidth
+                error={submitted && !!passwordError}
+                onChange={this.handleChange('password')}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label="Toggle password visibility"
+                        onClick={this.onShowPasssword}
+                        onMouseDown={this.onMouseDownPassword}
+                      >
+                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                      </IconButton>
+                    </InputAdornment>
+                  )
+                }}
+              />
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                size="large"
+                disabled={authStore.loggingIn}
+                className="action-button mt20"
+                fullWidth
+              >
+                {!authStore.loggingIn ? 'Log in' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+              </Button>
+            </div>
+          </form>
+          <footer>
+            <div>
+              <span><Link to="/recover-password">Forgot you password?</Link></span>
+              <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
+            </div>
+          </footer>
+        </Paper>
       </div>
     );
   }

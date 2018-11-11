@@ -35,62 +35,62 @@ function createButton(props) {
 
   if(props.floating) {
     buttonElem = <FloatingActionButton
-                  label={label}
-                  onTouchTap={onTouchTap}
-                  className={className}
-                  icon={icon}
-                  disabled={disabled}
-                  secondary={true}>
-                  {props.icon}
-                 </FloatingActionButton>
+      label={label}
+      onTouchTap={onTouchTap}
+      className={className}
+      icon={icon}
+      disabled={disabled}
+      secondary={true}>
+      {props.icon}
+    </FloatingActionButton>
 
   } else if(props.floating && props.secondary) {
     buttonElem = <FloatingActionButton
-                  label={label}
-                  onTouchTap={onTouchTap}
-                  className={className}
-                  icon={icon}
-                  disabled={disabled}
-                  secondary={true} />
+      label={label}
+      onTouchTap={onTouchTap}
+      className={className}
+      icon={icon}
+      disabled={disabled}
+      secondary={true} />
 
   } else if(props.iconOnly){
     buttonElem= <IconButton
-                  label={label}
-                  onTouchTap={onTouchTap}
-                  className={className}
-                  disabled={disabled}
-                  icon={icon}>{props.icon}</IconButton>;
+      label={label}
+      onTouchTap={onTouchTap}
+      className={className}
+      disabled={disabled}
+      icon={icon}>{props.icon}</IconButton>;
 
   } else if(props.raised && props.secondary) {
     buttonElem = <RaisedButton
-                  label={label}
-                  onTouchTap={onTouchTap}
-                  className={className}
-                  icon={icon}
-                  disabled={disabled}
-                  secondary={true} />
+      label={label}
+      onTouchTap={onTouchTap}
+      className={className}
+      icon={icon}
+      disabled={disabled}
+      secondary={true} />
 
   } else if(props.raised) {
     buttonElem = <RaisedButton
-                  label={label}
-                  className={className}
-                  onTouchTap={onTouchTap}
-                  primary={primary}
-                  secondary={secondary}
-                  disabled={disabled} />
+      label={label}
+      className={className}
+      onTouchTap={onTouchTap}
+      primary={primary}
+      secondary={secondary}
+      disabled={disabled} />
   } else if(props.flat) {
     buttonElem = <FlatButton
-                  onTouchTap={onTouchTap}
-                  className={className}
-                  icon={icon}
-                  disabled={disabled} />
+      onTouchTap={onTouchTap}
+      className={className}
+      icon={icon}
+      disabled={disabled} />
   } else {
     buttonElem = <FlatButton
-                  onTouchTap={onTouchTap}
-                  className={className}
-                  icon={icon}
-                  label={label}
-                  disabled={disabled} />
+      onTouchTap={onTouchTap}
+      className={className}
+      icon={icon}
+      label={label}
+      disabled={disabled} />
   }
 
   return buttonElem;

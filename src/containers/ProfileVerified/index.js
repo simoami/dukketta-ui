@@ -87,13 +87,13 @@ class ProfileVerified extends Component {
             <h3>Your email has been confirmed and your account is now verified. To continue click the link below</h3>
 
             <Button type="submit"
-                    variant="contained"
-                    color="primary"
-                    size="large"
-                    className="mt20"
-                    fullWidth
-                    component={Link}
-                    to="/login"
+              variant="contained"
+              color="primary"
+              size="large"
+              className="mt20"
+              fullWidth
+              component={Link}
+              to="/login"
             >Continue</Button>
 
           </div>

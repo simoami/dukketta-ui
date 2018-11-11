@@ -117,104 +117,104 @@ class SignupPage extends React.Component {
 
     return (
       <div className={styles}>
-      <Paper className="frame" elevation={10}>
-        <header>
-          <Logo/>
-        </header>
-        { userStore.error &&
+        <Paper className="frame" elevation={10}>
+          <header>
+            <Logo/>
+          </header>
+          { userStore.error &&
           <NotificationBar type="error" message={ userStore.error } effect="scale" />
-        }
-        <form
+          }
+          <form
             ref={ form => (this.loginForm = form) }
             onSubmit={ this.handleSubmit }
           >
-          <div className="content">
+            <div className="content">
 
-            <h1>Create an account</h1>
+              <h1>Create an account</h1>
 
-            <TextField
-              autoComplete="username"
-              label="Email"
-              value={user.email}
-              autoFocus
-              className="text-md"
-              margin="normal"
-              helperText={emailError}
-              fullWidth
-              error={Boolean(emailError)}
-              onChange={this.handleChange('email')}
-            />
-            <div className="row">
-            <TextField
-              autoComplete="given-name"
-              label="First"
-              value={user.firstName}
-              className="text-md"
-              margin="normal"
-              helperText={firstNameError}
-              error={Boolean(firstNameError)}
-              onChange={this.handleChange('firstName')}
-            />
-            <span className="spacer"/>
-            <TextField
-              autoComplete="family-name"
-              label="Last"
-              value={user.lastName}
-              className="text-md"
-              margin="normal"
-              helperText={lastNameError}
-              error={Boolean(lastNameError)}
-              onChange={this.handleChange('lastName')}
-            />
-            </div>
-            <PasswordStrength
-              value={ user.password }
-              onStrengthCheck={({valid}) => {
-                this.validPassword = valid;
-              }}
-              render={({value, StrengthCaption}) => (
+              <TextField
+                autoComplete="username"
+                label="Email"
+                value={user.email}
+                autoFocus
+                className="text-md"
+                margin="normal"
+                helperText={emailError}
+                fullWidth
+                error={Boolean(emailError)}
+                onChange={this.handleChange('email')}
+              />
+              <div className="row">
                 <TextField
-                  autoComplete="new-password"
-                  label="Password"
-                  type="password"
+                  autoComplete="given-name"
+                  label="First"
+                  value={user.firstName}
                   className="text-md"
                   margin="normal"
-                  helperText={"We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"}
-                  fullWidth
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end" disableTypography>
-                      {value && StrengthCaption}
-                    </InputAdornment>
-                  }}
-                  value={value}
-                  error={Boolean(passwordError)}
-                  onChange={this.handleChange('password')}
+                  helperText={firstNameError}
+                  error={Boolean(firstNameError)}
+                  onChange={this.handleChange('firstName')}
                 />
-              )}
-            />
+                <span className="spacer"/>
+                <TextField
+                  autoComplete="family-name"
+                  label="Last"
+                  value={user.lastName}
+                  className="text-md"
+                  margin="normal"
+                  helperText={lastNameError}
+                  error={Boolean(lastNameError)}
+                  onChange={this.handleChange('lastName')}
+                />
+              </div>
+              <PasswordStrength
+                value={ user.password }
+                onStrengthCheck={({valid}) => {
+                  this.validPassword = valid;
+                }}
+                render={({value, StrengthCaption}) => (
+                  <TextField
+                    autoComplete="new-password"
+                    label="Password"
+                    type="password"
+                    className="text-md"
+                    margin="normal"
+                    helperText={'We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words'}
+                    fullWidth
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end" disableTypography>
+                        {value && StrengthCaption}
+                      </InputAdornment>
+                    }}
+                    value={value}
+                    error={Boolean(passwordError)}
+                    onChange={this.handleChange('password')}
+                  />
+                )}
+              />
 
-            <Button
-              type="submit"
-              variant="contained"
-              color="primary"
-              size="large"
-              disabled={registering}
-              className="action-button mt20"
-              fullWidth
-            >
-              {!registering ? 'Sign Up' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-            </Button>
-          </div>
-        </form>
-        <footer>
-          <div>
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                size="large"
+                disabled={registering}
+                className="action-button mt20"
+                fullWidth
+              >
+                {!registering ? 'Sign Up' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+              </Button>
+            </div>
+          </form>
+          <footer>
+            <div>
             Already have an account? <Link to="/login">Login here</Link>
-          </div>
-          <div>
+            </div>
+            <div>
             By clicking ‘Sign up’, I agree to Dukketta’s <Link to="/terms">Terms of Service</Link>
-          </div>
-        </footer>
-      </Paper>
+            </div>
+          </footer>
+        </Paper>
       </div>
     );
   }

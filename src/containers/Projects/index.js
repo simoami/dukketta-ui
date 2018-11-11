@@ -178,7 +178,7 @@ class Projects extends React.Component {
             <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
               <BreadcrumbItem icon={<BusinessIcon/>} label="Projects" active />
             </Breadcrumb>
-              <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
+            <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
           </Toolbar>
         )}>
           <div className={classes.content}>

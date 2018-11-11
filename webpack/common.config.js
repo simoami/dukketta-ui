@@ -1,5 +1,5 @@
 const path = require('path');
-const { LoaderOptionsPlugin, DefinePlugin, optimize } = require('webpack');
+const { LoaderOptionsPlugin, DefinePlugin } = require('webpack');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 // const PreloadWebpackPlugin = require('preload-webpack-plugin');
@@ -15,7 +15,8 @@ const paths = require('./paths');
 
 module.exports = ({production = false, ssr = false, lite = false} = {}) => {
 
-  process.env.NODE_ENV = production ? 'production' : 'development';
+  const mode = production ? 'production' : 'development';
+  process.env.NODE_ENV = mode;
 
   const envConfig = require(production ? paths.prodConfig : paths.devConfig);
   process.env.PUBLIC_URL = envConfig.publicUrl;
@@ -49,6 +50,9 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   };
 
   const webpackConfig = {
+
+    mode,
+
     entry: {
       app: [paths.appIndexJs]
       // vendors: (lite ? [] : [paths.stdLibJs]).concat(['react', 'react-dom'])
@@ -112,29 +116,27 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
       ]
     },
     resolve,
-    plugins: [
-      new optimize.CommonsChunkPlugin({
-        // name: 'app', // <---- same as entry point
-        async: 'common',
-        children: true,
-        minChunks: (module, count) => {
-          return module.context && module.context.includes('node_modules') && count > 1;
+    optimization: {
+      runtimeChunk: false,
+      splitChunks: {
+        chunks: 'async',
+        minSize: 0,
+        minChunks: 2,
+        cacheGroups: {
+          default: {
+            test: /[\\/]node_modules[\\/]/,
+            chunks: 'all',
+            priority: -20,
+            name: 'vendors',
+            reuseExistingChunk: true
+          },
+          vendors: false
         }
-      }),
-
-      // extract the webpack bootstrap logic into a separate file, using a name which is not defined as entry
-      new optimize.CommonsChunkPlugin({
-        name: 'manifest', // something that's not an entry
-        minChunks: Infinity
-      }),
-
-      // new optimize.CommonsChunkPlugin({
-      //   name: 'commons',
-      //   //chunks: ['projects', 'reports'],
-      //   children: true,
-      //   async: true,
-      //   minChunks: 2
-      // }),
+      }
+    },
+    plugins: [
+      // ensure that we get a production build of any dependencies
+      // this is primarily for React, where this removes 179KB from the bundle
       new DefinePlugin(envPluginConfig),
       new LoaderOptionsPlugin({
         options: {
@@ -212,26 +214,6 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   // webpack additional build for production ready version
   if (production) {
     webpackConfig.plugins = webpackConfig.plugins.concat([
-      // https://webpack.js.org/plugins/uglifyjs-webpack-plugin/
-      new optimize.UglifyJsPlugin({
-        sourceMap,
-        mangle: true,
-        beautify: false,
-        comments: false,
-        // http://lisperator.net/uglifyjs/compress
-        compress: {
-          unused: true,
-          dead_code: true,
-          warnings: false,
-          drop_debugger: true,
-          conditionals: true,
-          evaluate: true,
-          drop_console: true,
-          sequences: true,
-          booleans: true
-        },
-        extractComments: true
-      }),
       new LoaderOptionsPlugin({
         minimize: true,
         debug: false

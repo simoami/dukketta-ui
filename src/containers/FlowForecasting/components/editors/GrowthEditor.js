@@ -113,10 +113,10 @@ class GrowthEditor extends React.Component {
     return (
       <div className={classes.root}>
         <input ref={this.inputRef} type="number"
-               onBlur={this.onChange}
-               defaultValue={value}
-               className={classes.input}
-               onChange={this.onChange}
+          onBlur={this.onChange}
+          defaultValue={value}
+          className={classes.input}
+          onChange={this.onChange}
         />
         <div className={classes.controls}>
           <div

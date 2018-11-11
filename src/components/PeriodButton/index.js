@@ -104,20 +104,20 @@ class PeriodButton extends React.Component {
           <div className={classes.container}>
             <Typography variant="caption" className={classes.label}>Select Period</Typography>
             <div className={classes.options}>
-            {values.map((data, index) => {
-              const selected = data.value === value;
-              return (
-                <Chip
-                  key={`period-button-${index}`}
-                  label={data.label}
-                  className={classes.button}
-                  variant={selected ? 'default' : 'outlined'}
-                  color={selected ? 'primary' : 'default'}
-                  size="small"
-                  onClick={this.onSet(data.value)}
-                />
-              );
-            })}
+              {values.map((data, index) => {
+                const selected = data.value === value;
+                return (
+                  <Chip
+                    key={`period-button-${index}`}
+                    label={data.label}
+                    className={classes.button}
+                    variant={selected ? 'default' : 'outlined'}
+                    color={selected ? 'primary' : 'default'}
+                    size="small"
+                    onClick={this.onSet(data.value)}
+                  />
+                );
+              })}
             </div>
           </div>
         </Popover>

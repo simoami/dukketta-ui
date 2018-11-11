@@ -240,43 +240,43 @@ class Header extends React.Component {
 
     return (
       <React.Fragment>
-      <AppBar classes={{root: className}} elevation={1} position={position} color="inherit" {...rest}>
-        <MuiThemeProvider theme={darkTheme}>
-          <Toolbar style={{alignItems: 'stretch'}} disableGutters variant="dense">
-            <div className={classes.logoWrapper}>
-              <IconButton
-                className={classes.menuButton}
-                color="inherit"
-                aria-label="Menu"
-                onClick={this.onMenuClick}
-              >
-                <MenuIcon/>
-              </IconButton>
-              <Logo className={classes.logo}/>
-            </div>
-            <PageNavigation className={classes.navigation}/>
-            <ProfileMenuIcon className={classes.topRightBar}/>
-          </Toolbar>
-        </MuiThemeProvider>
-        {children}
-      </AppBar>
-      <Hidden mdUp implementation="css" className={classes.hiddenHeightFix}>
-        <Drawer
-          variant="temporary"
-          open={viewStore.isMobileDrawerOpen}
-          onClose={viewStore.toggleMobileDrawer}
-          classes={{
-            drawerPaper: classes.drawerPaper
-          }}
-          ModalProps={{
-            keepMounted: true // Better open performance on mobile.
-          }}
-        >
-          <DrawerNavigationSection />
-          {drawerContent}
-          <DrawerMoreSection />
-        </Drawer>
-      </Hidden>
+        <AppBar classes={{root: className}} elevation={1} position={position} color="inherit" {...rest}>
+          <MuiThemeProvider theme={darkTheme}>
+            <Toolbar style={{alignItems: 'stretch'}} disableGutters variant="dense">
+              <div className={classes.logoWrapper}>
+                <IconButton
+                  className={classes.menuButton}
+                  color="inherit"
+                  aria-label="Menu"
+                  onClick={this.onMenuClick}
+                >
+                  <MenuIcon/>
+                </IconButton>
+                <Logo className={classes.logo}/>
+              </div>
+              <PageNavigation className={classes.navigation}/>
+              <ProfileMenuIcon className={classes.topRightBar}/>
+            </Toolbar>
+          </MuiThemeProvider>
+          {children}
+        </AppBar>
+        <Hidden mdUp implementation="css" className={classes.hiddenHeightFix}>
+          <Drawer
+            variant="temporary"
+            open={viewStore.isMobileDrawerOpen}
+            onClose={viewStore.toggleMobileDrawer}
+            classes={{
+              drawerPaper: classes.drawerPaper
+            }}
+            ModalProps={{
+              keepMounted: true // Better open performance on mobile.
+            }}
+          >
+            <DrawerNavigationSection />
+            {drawerContent}
+            <DrawerMoreSection />
+          </Drawer>
+        </Hidden>
 
         {!noDrawer &&
         <Hidden smDown implementation="css" className={classes.hiddenHeightFix}>
@@ -291,7 +291,7 @@ class Header extends React.Component {
           </Drawer>
         </Hidden>
         }
-    </React.Fragment>);
+      </React.Fragment>);
   }
 }
 

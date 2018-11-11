@@ -85,8 +85,8 @@ export default class ScrollView extends React.PureComponent {
     const { className, children } = props;
 
     return <div className={classnames('scroll', className)}
-                style={{ ...styles, ...props.style }}
-                onScroll={this._onScroll}>
+      style={{ ...styles, ...props.style }}
+      onScroll={this._onScroll}>
       {children}
     </div>;
   }

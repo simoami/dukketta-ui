@@ -213,9 +213,9 @@ class Project extends React.Component {
         >
           { projectStore.items.map((p, index) => (
             <MenuItem key={`bc-menu-projects-${index}`}
-                      component={NavLink}
-                      to={`/projects/${p.id}`}
-                      onClick={this.onBCProjectSelect}><BusinessIcon className={classes.leftIcon}/>{p.name}</MenuItem>
+              component={NavLink}
+              to={`/projects/${p.id}`}
+              onClick={this.onBCProjectSelect}><BusinessIcon className={classes.leftIcon}/>{p.name}</MenuItem>
           ))}
         </Menu>
 

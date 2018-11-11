@@ -29,11 +29,11 @@ export function login(email, password) {
       localStorage.setItem('token', JSON.stringify(token));
       return token.userId;
     });
-    // .then(userId => getById(userId))
-    // .then((user) => {
-    //   localStorage.setItem('user', JSON.stringify(user));
-    //   return user;
-    // });
+  // .then(userId => getById(userId))
+  // .then((user) => {
+  //   localStorage.setItem('user', JSON.stringify(user));
+  //   return user;
+  // });
 }
 
 export function logout() {

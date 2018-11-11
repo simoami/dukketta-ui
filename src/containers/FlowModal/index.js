@@ -382,9 +382,9 @@ class FlowModal extends React.Component {
         <DialogTitle>Add Flow</DialogTitle>
         <Stepper activeStep={activeStep} className={classes.stepper}>
           {steps.map((key) => (
-              <Step key={key}>
-                <StepLabel><FormattedMessage id={`flows.addFlow.steps.${key}`} /></StepLabel>
-              </Step>
+            <Step key={key}>
+              <StepLabel><FormattedMessage id={`flows.addFlow.steps.${key}`} /></StepLabel>
+            </Step>
           ))}
         </Stepper>
         <Divider/>

@@ -104,246 +104,246 @@ class FlowSettings extends React.Component {
 
     return (
       <React.Fragment>
-      <Grid container spacing={24}>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            fullWidth
-            autoFocus
-            margin="none"
-            label={<FormattedMessage id="common.labels.name" />}
-            placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
-            value={ data.name || '' }
-            onChange={onChange('name')}
-          />
-        </Grid>
+        <Grid container spacing={24}>
+          <Grid item xs={12} sm={6}>
+            <TextField
+              fullWidth
+              autoFocus
+              margin="none"
+              label={<FormattedMessage id="common.labels.name" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
+              value={ data.name || '' }
+              onChange={onChange('name')}
+            />
+          </Grid>
 
-        <Grid item xs={12} sm={6}>
-          <TextField
-            fullWidth
-            multiline
-            rowsMax={4}
-            margin="none"
-            label={<FormattedMessage id="common.labels.description" />}
+          <Grid item xs={12} sm={6}>
+            <TextField
+              fullWidth
+              multiline
+              rowsMax={4}
+              margin="none"
+              label={<FormattedMessage id="common.labels.description" />}
               placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
-            // InputLabelProps={{ shrink: true }}
-            value={ data.description || '' }
-            onChange={onChange('description')}
-          />
-        </Grid>
+              // InputLabelProps={{ shrink: true }}
+              value={ data.description || '' }
+              onChange={onChange('description')}
+            />
+          </Grid>
 
-        <Grid item xs={12} sm={6}>
-          <FormControl>
-            <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
-            <RadioGroup
-              aria-label="type"
-              name="type"
-              row={true}
-              value={data.type}
-              onChange={onChange('type')}
+          <Grid item xs={12} sm={6}>
+            <FormControl>
+              <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
+              <RadioGroup
+                aria-label="type"
+                name="type"
+                row={true}
+                value={data.type}
+                onChange={onChange('type')}
+              >
+                <FormControlLabel value="inflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="inflow"/>} />
+                <FormControlLabel value="outflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="outflow"/>} />
+              </RadioGroup>
+            </FormControl>
+          </Grid>
+
+          <Grid item xs={12} sm={6} className={classes.flexContainer}>
+            <TextField
+              fullWidth
+              width={150}
+              margin="none"
+              select
+              SelectProps={{ displayEmpty: true }}
+              disabled={!assemblies.length}
+              label={<FormattedMessage id="common.labels.assembly" />}
+              InputLabelProps={{shrink: true}}
+              value={ assemblies.length > 0 ? data.assemblyId : '' }
+              onChange={onChange('assemblyId')}
             >
-              <FormControlLabel value="inflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="inflow"/>} />
-              <FormControlLabel value="outflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="outflow"/>} />
-            </RadioGroup>
-          </FormControl>
-        </Grid>
-
-        <Grid item xs={12} sm={6} className={classes.flexContainer}>
-          <TextField
-            fullWidth
-            width={150}
-            margin="none"
-            select
-            SelectProps={{ displayEmpty: true }}
-            disabled={!assemblies.length}
-            label={<FormattedMessage id="common.labels.assembly" />}
-            InputLabelProps={{shrink: true}}
-            value={ assemblies.length > 0 ? data.assemblyId : '' }
-            onChange={onChange('assemblyId')}
-          >
-            {assemblies.map(option => (
-              <MenuItem key={option.id} value={option.id}>
-                {option.name}
-              </MenuItem>
-            ))}
-            {!assemblies.length &&
+              {assemblies.map(option => (
+                <MenuItem key={option.id} value={option.id}>
+                  {option.name}
+                </MenuItem>
+              ))}
+              {!assemblies.length &&
             <MenuItem value="">
               <em><FormattedMessage id="flows.addFlow.settings.noAssemblies" /></em>
             </MenuItem>
-            }
-          </TextField>
-          <IconButton
-            className={classes.actionButton}
-            color="inherit"
-            aria-label={intl.formatMessage({ id: 'flows.addFlow.settings.addAssembly'})}
-            onClick={viewStore.toggleCreateAssemblyDialog}
-          >
-            <Tooltip placement="top" title={<FormattedMessage id="flows.addFlow.settings.addAssembly" />}>
-              <CreateNewFolderIcon />
-            </Tooltip>
-          </IconButton>
+              }
+            </TextField>
+            <IconButton
+              className={classes.actionButton}
+              color="inherit"
+              aria-label={intl.formatMessage({ id: 'flows.addFlow.settings.addAssembly'})}
+              onClick={viewStore.toggleCreateAssemblyDialog}
+            >
+              <Tooltip placement="top" title={<FormattedMessage id="flows.addFlow.settings.addAssembly" />}>
+                <CreateNewFolderIcon />
+              </Tooltip>
+            </IconButton>
 
-        </Grid>
-      </Grid>
-
-      <div className={classes.divider}/>
-
-      <Grid container spacing={24} alignItems="flex-end">
-
-        {/*Row 1*/}
-        <Grid item xs={12} className={classes.fsLabel}>
-          <Typography variant="display1">
-            <FormattedMessage id="flows.common.cashFlow.label" />
-            <HelpIcon placement="right" text={<FormattedMessage id="flows.common.cashFlow.definition" />} />
-          </Typography>
-        </Grid>
-        <Grid item xs={12}>
-          <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
-            <Grid item>
-              <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
-                <img src={FSIcon} className={classes.icon}/>
-              </Avatar>
-            </Grid>
-            <Grid item xs={11} sm={5}>
-              <TextField
-                fullWidth
-                select
-                margin="none"
-                label={<FormattedMessage id="flows.common.category.label" />}
-                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-                InputLabelProps={{ shrink: true }}
-                disabled={disableEdit}
-                value={ data.cashFlow || '' }
-                onChange={onChange('cashFlow')}
-              >
-                {flowStore.cashFlowOptions.map((option) => (
-                  <MenuItem key={`cash-flow-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
-                ))}
-              </TextField>
-            </Grid>
           </Grid>
         </Grid>
 
-        {/*Row 3*/}
-        <Grid item xs={12} className={classes.fsLabel}>
-          <Typography variant="display1">
-            <FormattedMessage id="flows.common.balanceSheet.label" />
-            <HelpIcon placement="right" text={<FormattedMessage id="flows.common.balanceSheet.definition" />} />
-          </Typography>
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
-            <Grid item>
-              <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
-                <img src={FSIcon} className={classes.icon}/>
-              </Avatar>
-            </Grid>
-            <Grid item xs>
+        <div className={classes.divider}/>
 
-              <TextField
-                fullWidth
-                select
-                margin="none"
-                label={<FormattedMessage id="flows.common.category.label" />}
-                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-                InputLabelProps={{ shrink: true }}
-                disabled={disableEdit}
-                value={ data.balanceSheet || '' }
-                onChange={onChange('balanceSheet')}
-              >
-                {flowStore.balanceSheetOptions.map((option) => (
-                  <MenuItem key={`bs-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
-                ))}
-              </TextField>
+        <Grid container spacing={24} alignItems="flex-end">
+
+          {/*Row 1*/}
+          <Grid item xs={12} className={classes.fsLabel}>
+            <Typography variant="display1">
+              <FormattedMessage id="flows.common.cashFlow.label" />
+              <HelpIcon placement="right" text={<FormattedMessage id="flows.common.cashFlow.definition" />} />
+            </Typography>
+          </Grid>
+          <Grid item xs={12}>
+            <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
+              <Grid item>
+                <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
+                  <img src={FSIcon} className={classes.icon}/>
+                </Avatar>
+              </Grid>
+              <Grid item xs={11} sm={5}>
+                <TextField
+                  fullWidth
+                  select
+                  margin="none"
+                  label={<FormattedMessage id="flows.common.category.label" />}
+                  placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                  InputLabelProps={{ shrink: true }}
+                  disabled={disableEdit}
+                  value={ data.cashFlow || '' }
+                  onChange={onChange('cashFlow')}
+                >
+                  {flowStore.cashFlowOptions.map((option) => (
+                    <MenuItem key={`cash-flow-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
+                  ))}
+                </TextField>
+              </Grid>
             </Grid>
           </Grid>
-        </Grid>
 
-        <Grid item xs={12} sm={6}>
-          <TextField
-            fullWidth
-            select
-            margin="none"
-            label={<FormattedMessage id="flows.common.subcategory.label" />}
-            placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-            SelectProps={{ displayEmpty: true }}
-            InputLabelProps={{ shrink: true }}
-            disabled={disableEdit || !bsSubOptions.length }
-            value={ data.balanceSheetSubcategory || '' }
-            onChange={onChange('balanceSheetSubcategory')}
-          >
-            { bsSubOptions.length > 0 &&
+          {/*Row 3*/}
+          <Grid item xs={12} className={classes.fsLabel}>
+            <Typography variant="display1">
+              <FormattedMessage id="flows.common.balanceSheet.label" />
+              <HelpIcon placement="right" text={<FormattedMessage id="flows.common.balanceSheet.definition" />} />
+            </Typography>
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
+              <Grid item>
+                <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
+                  <img src={FSIcon} className={classes.icon}/>
+                </Avatar>
+              </Grid>
+              <Grid item xs>
+
+                <TextField
+                  fullWidth
+                  select
+                  margin="none"
+                  label={<FormattedMessage id="flows.common.category.label" />}
+                  placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                  InputLabelProps={{ shrink: true }}
+                  disabled={disableEdit}
+                  value={ data.balanceSheet || '' }
+                  onChange={onChange('balanceSheet')}
+                >
+                  {flowStore.balanceSheetOptions.map((option) => (
+                    <MenuItem key={`bs-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
+                  ))}
+                </TextField>
+              </Grid>
+            </Grid>
+          </Grid>
+
+          <Grid item xs={12} sm={6}>
+            <TextField
+              fullWidth
+              select
+              margin="none"
+              label={<FormattedMessage id="flows.common.subcategory.label" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+              SelectProps={{ displayEmpty: true }}
+              InputLabelProps={{ shrink: true }}
+              disabled={disableEdit || !bsSubOptions.length }
+              value={ data.balanceSheetSubcategory || '' }
+              onChange={onChange('balanceSheetSubcategory')}
+            >
+              { bsSubOptions.length > 0 &&
             bsSubOptions.map((option) => (
               <MenuItem key={`bs-cat-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
             ))}
 
-            { !bsSubOptions.length &&
+              { !bsSubOptions.length &&
             <MenuItem value="">
               <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
             </MenuItem>
-            }
-          </TextField>
-        </Grid>
+              }
+            </TextField>
+          </Grid>
 
-        {/*Row 2*/}
-        <Grid item xs={12} className={classes.fsLabel}>
-          <Typography variant="display1">
-            <FormattedMessage id="flows.common.profitLoss.label" />
-            <HelpIcon placement="right" text={<FormattedMessage id="flows.common.profitLoss.definition" />} />
-          </Typography>
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
-            <Grid item>
-              <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
-                <img src={FSIcon} className={classes.icon}/>
-              </Avatar>
-            </Grid>
-            <Grid item xs>
-              <TextField
-                fullWidth
-                select
-                margin="none"
-                label={<FormattedMessage id="flows.common.category.label" />}
-                placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-                InputLabelProps={{ shrink: true }}
-                disabled={disableEdit}
-                value={ data.profitLoss || '' }
-                onChange={onChange('profitLoss')}
-              >
-                {plOptions.map((option) => (
-                  <MenuItem key={`profit-loss-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
-                ))}
-              </TextField>
+          {/*Row 2*/}
+          <Grid item xs={12} className={classes.fsLabel}>
+            <Typography variant="display1">
+              <FormattedMessage id="flows.common.profitLoss.label" />
+              <HelpIcon placement="right" text={<FormattedMessage id="flows.common.profitLoss.definition" />} />
+            </Typography>
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
+              <Grid item>
+                <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
+                  <img src={FSIcon} className={classes.icon}/>
+                </Avatar>
+              </Grid>
+              <Grid item xs>
+                <TextField
+                  fullWidth
+                  select
+                  margin="none"
+                  label={<FormattedMessage id="flows.common.category.label" />}
+                  placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+                  InputLabelProps={{ shrink: true }}
+                  disabled={disableEdit}
+                  value={ data.profitLoss || '' }
+                  onChange={onChange('profitLoss')}
+                >
+                  {plOptions.map((option) => (
+                    <MenuItem key={`profit-loss-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
+                  ))}
+                </TextField>
+              </Grid>
             </Grid>
           </Grid>
-        </Grid>
 
-        <Grid item xs={12} sm={6}>
-          <TextField
-            fullWidth
-            select
-            margin="none"
-            label={<FormattedMessage id="flows.common.subcategory.label" />}
-            placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-            SelectProps={{ displayEmpty: true }}
-            InputLabelProps={{ shrink: true }}
-            disabled={disableEdit || !plSubOptions.length }
-            value={ data.profitLossSubcategory || '' }
-            onChange={onChange('profitLossSubcategory')}
-          >
-            { plSubOptions.length > 0 &&
+          <Grid item xs={12} sm={6}>
+            <TextField
+              fullWidth
+              select
+              margin="none"
+              label={<FormattedMessage id="flows.common.subcategory.label" />}
+              placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
+              SelectProps={{ displayEmpty: true }}
+              InputLabelProps={{ shrink: true }}
+              disabled={disableEdit || !plSubOptions.length }
+              value={ data.profitLossSubcategory || '' }
+              onChange={onChange('profitLossSubcategory')}
+            >
+              { plSubOptions.length > 0 &&
             plSubOptions.map((option) => (
               <MenuItem key={`profit-loss-cat-option-${option.id}`} value={option.id}>{option.name}</MenuItem>
             ))}
-            { !plSubOptions.length &&
+              { !plSubOptions.length &&
             <MenuItem value="">
               <em><FormattedMessage id="flows.addFlow.settings.noOptions" /></em>
             </MenuItem>
-            }
-          </TextField>
-        </Grid>
+              }
+            </TextField>
+          </Grid>
 
-      </Grid>
+        </Grid>
       </React.Fragment>
     )
   }

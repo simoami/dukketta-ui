@@ -83,7 +83,7 @@ class CellAction extends React.Component {
 
     const actionButtonClasses = classnames({
       [this.props.classes.button]: true,
-      'rdg-cell-action-button': true,
+      'table-cell-action-button': true,
       'table-cell-action-button-toggled': this.state.isMenuOpen
     });
     // TODO make it a parameter
@@ -91,12 +91,12 @@ class CellAction extends React.Component {
 
     return (
       <div className={cellActionClasses} onMouseLeave={this.onActionButtonBlur}>
-          <IconButton
-            aria-label={tooltip}
-            aria-haspopup="true"
-            className={actionButtonClasses}
-            onClick={this.onActionIconClick}
-          >{this.props.action.icon}</IconButton>
+        <IconButton
+          aria-label={tooltip}
+          aria-haspopup="true"
+          className={actionButtonClasses}
+          onClick={this.onActionIconClick}
+        >{this.props.action.icon}</IconButton>
         {
           isActionMenu &&
           this.state.isMenuOpen &&
