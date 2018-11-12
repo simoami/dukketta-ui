@@ -364,7 +364,7 @@ class Seasonality extends React.Component {
 
   render() {
 
-    const { classes, data, open, updating } = this.props;
+    const { classes, data, open, fullScreen, updating } = this.props;
 
     const { rowCount } = this.state;
     const isDirty = data.isDirty;
@@ -376,11 +376,10 @@ class Seasonality extends React.Component {
     return (
       <Dialog
         open={!!open}
-        onClose={this.onClose}
+        fullScreen={fullScreen}
         maxWidth="lg"
-        disableAutoFocus={true}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
+        onClose={this.onClose}
+        aria-labelledby="seasonality-edit-dialog"
       >
         <DialogTitle>Seasonality</DialogTitle>
         <DialogContent>
