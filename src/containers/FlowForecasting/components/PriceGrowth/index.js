@@ -67,7 +67,7 @@ const mapStateToProps = stores => ({
 
 @inject(mapStateToProps)
 @observer
-class GrowthProfile extends React.Component {
+class PriceGrowth extends React.Component {
 
   growthRows = [];
 
@@ -86,7 +86,6 @@ class GrowthProfile extends React.Component {
     columns.push(<TableColumn key="name"
       headerName=" "
       width={140}
-      headerClass={classes.yearHeader}
       pinned
       suppressSelection />);
     { (forecasting.priceGrowthValues || []).forEach((v, index) => {
@@ -208,7 +207,7 @@ class GrowthProfile extends React.Component {
 
   onRowUpdated = ({ rowIdx, cellKey, updated }) => {
 
-    const forecasting = this.props.forecasting;
+    const { forecasting } = this.props;
     const dataIndex = cellKey.substr(1) - 1;
     const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
     const rowValues = [...forecasting[`${growthKey}Values`]]; // copy existing row data
@@ -244,10 +243,10 @@ class GrowthProfile extends React.Component {
   }
 }
 
-GrowthProfile.propTypes = {
+PriceGrowth.propTypes = {
   classes: PropTypes.object.isRequired,
   viewType: PropTypes.string.isRequired,
   onRowUpdated: PropTypes.func
 };
 
-export default withStyles(styles)(GrowthProfile);
+export default withStyles(styles)(PriceGrowth);

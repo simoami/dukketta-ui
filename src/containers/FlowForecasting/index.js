@@ -2,19 +2,22 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { compose }            from 'recompose';
 import { inject, observer }   from 'mobx-react';
+import { FormattedMessage, injectIntl } from 'react-intl';
 import { withStyles }         from '@material-ui/core/styles';
 
 // Components
-import { FormattedMessage, injectIntl } from 'react-intl';
 import Typography                       from '@material-ui/core/Typography';
 import Button                           from '@material-ui/core/Button';
 import CircularProgress                 from '@material-ui/core/CircularProgress';
 import Grid                             from '@material-ui/core/Grid';
 import TextField                        from '@material-ui/core/TextField';
 import Divider                          from '@material-ui/core/Divider';
+import Toolbar                          from '@material-ui/core/Toolbar';
+import Chip                             from '@material-ui/core/Chip';
 import HelpIcon                         from 'components/HelpIcon';
 import PriceGrowth                      from './components/PriceGrowth';
 import QuantityGrowth                   from './components/QuantityGrowth';
+import Seasonality                      from './components/Seasonality';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -22,11 +25,11 @@ const styles = theme => ({
     paddingBottom: theme.spacing.unit * 2,
     backgroundColor: theme.palette.common.white
   }),
-  button: {
-    marginRight: theme.spacing.unit
-  },
-  tableToolbar: {
-    background: theme.standards.colors.gray[200]
+  toolbarButton: {
+    //border: 0,
+    '&:not(:last-child)': {
+      marginRight: theme.spacing.unit
+    }
   }
 });
 
@@ -46,7 +49,8 @@ class FlowForecasting extends React.Component {
 
   state = {
     viewType: 'yearly',
-    initialQuantityError: null
+    initialQuantityError: null,
+    showSeasonality: false
   };
 
   componentDidMount() {
@@ -101,9 +105,11 @@ class FlowForecasting extends React.Component {
     return !initialQuantityError;
   };
 
-  onEditSeasonality() {
-
-  }
+  toggleEditSeasonality = () => {
+    this.setState(({ showSeasonality}) => {
+      return { showSeasonality: !showSeasonality};
+    })
+  };
 
   onGrowthUpdated = (data, growthKey, dataIndex) => {
 
@@ -144,8 +150,8 @@ class FlowForecasting extends React.Component {
 
   render() {
 
-    const { initialQuantityError, viewType } = this.state;
-    const { classes, forecasting, properties, updatingProperties, updatingPricing } = this.props;
+    const { initialQuantityError, viewType, showSeasonality } = this.state;
+    const { classes, flowId, forecasting, properties, updatingProperties, updatingPricing } = this.props;
 
     const isDirty = forecasting.isDirty || properties.isDirty;
     const updating = updatingProperties || updatingPricing;
@@ -172,10 +178,12 @@ class FlowForecasting extends React.Component {
               />
             </Grid>
             <Grid item xs={12}>
-              <Typography variant="display1">
-                <FormattedMessage id="flows.forecasting.priceTrend.title" />
-                <HelpIcon placement="right" text="Description tbd." />
-              </Typography>
+              <Toolbar disableGutters>
+                <Typography variant="display1">
+                  <FormattedMessage id="flows.forecasting.priceTrend.title" />
+                  <HelpIcon placement="right" text="Description tbd." />
+                </Typography>
+              </Toolbar>
 
               <PriceGrowth
                 viewType={viewType}
@@ -186,25 +194,34 @@ class FlowForecasting extends React.Component {
             </Grid>
 
             <Grid item xs={12}>
-              <Typography variant="display1">
-                <FormattedMessage id="flows.forecasting.quantityTrend.title" />
-                <HelpIcon placement="right" text="Description tbd." />
-              </Typography>
+              <Toolbar disableGutters>
+                <Typography variant="display1">
+                  <FormattedMessage id="flows.forecasting.quantityTrend.title" />
+                  <HelpIcon placement="right" text="Description tbd." />
+                </Typography>
+                <div style={{flex: 1}} />
+                <Chip
+                  label="Edit Seasonality"
+                  variant={'outlined'}
+                  color={'default'}
+                  className={classes.toolbarButton}
+                  onClick={this.toggleEditSeasonality} />
+              </Toolbar>
 
-              {/*<div className={classes.tableToolbar}>*/}
-              {/*<Button color="primary" onClick={this.onEditSeasonality} className={classes.button}>Edit Seasonality</Button>*/}
-              {/*</div>*/}
+              <Seasonality flowId={flowId} open={showSeasonality} onClose={this.toggleEditSeasonality} />
 
+              {!showSeasonality &&
               <QuantityGrowth
                 viewType={viewType}
                 onRowUpdated={this.onGrowthUpdated}
                 getCellActions={this.getCellActions}
               />
+              }
 
             </Grid>
 
 
-            <Grid item xs={12} className={classes.actionBar}>
+            <Grid item xs={12}>
               <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
                 <FormattedMessage id="common.actions.reset" />
               </Button>
@@ -222,6 +239,7 @@ class FlowForecasting extends React.Component {
   }
 
 }
+
 FlowForecasting.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string
