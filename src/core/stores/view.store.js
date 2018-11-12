@@ -12,6 +12,7 @@ export default class ViewStore {
   @observable flowPricingYearsMenuEl = null;
   @observable breadcrumbProjectsContextMenuEl = null;
   @observable breadcrumbEntitiesContextMenuEl = null;
+  @observable seasonalityOptionsContextMenuShownEl = null;
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
@@ -21,6 +22,7 @@ export default class ViewStore {
   @observable isFlowPricingYearsMenuShown = false;
   @observable isBreadcrumbProjectsContextMenuShown = false;
   @observable isBreadcrumbEntitiesContextMenuShown = false;
+  @observable isSeasonalityOptionsContextMenuShown = false;
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
@@ -110,6 +112,13 @@ export default class ViewStore {
     this.toggleContextMenus();
     this.isBreadcrumbEntitiesContextMenuShown = !state;
     this.breadcrumbEntitiesContextMenuEl = el;
+  };
+
+  @action toggleSeasonalityOptionsContextMenu = (el) => {
+    const state = this.isSeasonalityOptionsContextMenuShown;
+    this.toggleContextMenus();
+    this.isSeasonalityOptionsContextMenuShown = !state;
+    this.seasonalityOptionsContextMenuShownEl = el;
   };
 
   @action toggleDeleteProjectPrompt = () => {

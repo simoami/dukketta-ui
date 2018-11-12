@@ -51,7 +51,7 @@ const styles = theme => ({
   },
   totalIcon: {
     position: 'absolute',
-    top: 2,
+    top: 1,
     right: 0
   },
   checkIcon: {
@@ -115,6 +115,10 @@ const styles = theme => ({
     left: '50%',
     marginTop: -12,
     marginLeft: -12
+  },
+  cellActionIcon: {
+    width: 20,
+    height: 20
   }
 });
 
@@ -427,10 +431,11 @@ class FlowPricing extends React.Component {
 
   getCellActions = (column, rowData, rowIdx) => {
 
+    const { classes } = this.props;
     if (column.key === 'name') {
       return [
         {
-          icon: (<MoreVertIcon viewBox="-2 -2 28 28"/>),
+          icon: (<MoreVertIcon className={classes.cellActionIcon}/>),
           callback: this.onShowPricingMenu(rowIdx)
         }
       ];
@@ -561,7 +566,7 @@ class FlowPricing extends React.Component {
           >
             <MenuItem onClick={this.onShowAutofill}>Auto-fill...</MenuItem>
             <Divider/>
-            <MenuItem onClick={this.onClearRowValues}>Clear row</MenuItem>
+            <MenuItem onClick={this.onClearRowValues}>Clear values</MenuItem>
           </Menu>
 
           <Menu

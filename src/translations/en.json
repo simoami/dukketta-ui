@@ -4,6 +4,7 @@
   "navigation.projects": "Projects",
   "navigation.reports": "Reports",
 
+  "common.actions.close": "Close",
   "common.actions.cancel": "Cancel",
   "common.actions.clear": "Clear",
   "common.actions.back": "Back",
