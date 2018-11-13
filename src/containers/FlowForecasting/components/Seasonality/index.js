@@ -25,6 +25,7 @@ import MoreVertIcon           from '@material-ui/icons/MoreVert';
 import CheckCircleIcon        from '@material-ui/icons/CheckCircle';
 import WarningIcon            from '@material-ui/icons/Warning';
 import Table, { TableColumn } from 'components/Table';
+import red                    from '@material-ui/core/colors/red';
 
 const baseColor = green[400];
 
@@ -77,7 +78,7 @@ const styles = theme => ({
     height: 12
   },
   warningIcon: {
-    color: theme.palette.text.secondary,
+    color: red[500],
     marginLeft: theme.spacing.unit / 2,
     borderRadius: '50%',
     width: 12,
@@ -286,7 +287,7 @@ class Seasonality extends React.Component {
 
     const { data } = this.props;
     const dataIndex = (cellKey.substr(1) - 1) + rowIdx * 12;
-    let value = parseFloat(updated) / 100 || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    let value = Math.min(1, Math.max(0, parseFloat(updated) / 100 || 0)); // "or zero" prevents NaN from spreading to viewModel and breaking totals
     //value = Math.round(value * 1000000) / 1000000;
     const oldValue = parseFloat(data.seasonality[dataIndex]) || 0;
     if (value !== oldValue) {
@@ -330,9 +331,15 @@ class Seasonality extends React.Component {
     this.props.viewStore.toggleSeasonalityOptionsContextMenu(event.currentTarget);
   };
 
-  onSpreadEqually = () => {
+  onFillEqually = () => {
     const { selectedItem: { rowIdx }, flowSeasonalityStore, viewStore } = this.props;
-    flowSeasonalityStore.spreadEqually(rowIdx);
+    flowSeasonalityStore.fillEqually(rowIdx);
+    viewStore.toggleSeasonalityOptionsContextMenu();
+  };
+
+  onFillZerosEqually = () => {
+    const { selectedItem: { rowIdx }, flowSeasonalityStore, viewStore } = this.props;
+    flowSeasonalityStore.fillZerosEqually(rowIdx);
     viewStore.toggleSeasonalityOptionsContextMenu();
   };
 
@@ -421,7 +428,8 @@ class Seasonality extends React.Component {
           open={this.props.viewStore.isSeasonalityOptionsContextMenuShown}
           onClose={this.props.viewStore.toggleSeasonalityOptionsContextMenu}
         >
-          <MenuItem onClick={this.onSpreadEqually}>Spread equally</MenuItem>
+          <MenuItem onClick={this.onFillEqually}>Fill equally</MenuItem>
+          <MenuItem onClick={this.onFillZerosEqually}>Fill zeros equally</MenuItem>
           <Divider/>
           <MenuItem onClick={this.onClearRowValues}>Clear values</MenuItem>
         </Menu>

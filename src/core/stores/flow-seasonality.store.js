@@ -120,17 +120,47 @@ export default class FlowSeasonalityStore {
   }
 
   @action.bound
-  spreadEqually(rowIndex) {
+  fillEqually(rowIndex) {
     const offset = rowIndex * 12;
-    // round to 2 decimal digits
-    const monthValue = Math.round(1 / 12 * 10000) / 10000;
+    // round to 4 decimal digits
+    const monthValue = Math.round(1 / 12 * 1000000) / 1000000;
     let sum = 0;
     let i = offset;
     for (; i < offset + 11; i++) {
       sum = sum + monthValue;
       this.viewModel.seasonality[i] = monthValue;
     }
+    // fill the last value to tally up to 100%
     this.viewModel.seasonality[i] = 1 - sum;
+  }
+
+  @action.bound
+  fillZerosEqually(rowIndex) {
+    const offset = rowIndex * 12;
+    const values = this.viewModel.seasonality.slice(offset, offset + 12);
+    const zeroCount = values.filter(x => x === 0).length;
+    const total = this.getTotalByRow(rowIndex);
+    if (total >= 1) {
+      return;
+    }
+    // round to 4 decimal digits
+    const monthValue = Math.round((1 - total) / zeroCount * 1000000) / 1000000;
+    let sum = total;
+    const indexes = values.reduce((acc, curr, index) => {
+      if (curr === 0) {
+        acc.push(index);
+      }
+      return acc;
+    }, []);
+
+    let index;
+    for (let i = 0; i < indexes.length; i++) {
+      sum = sum + monthValue;
+      index = indexes[i] + offset;
+      this.viewModel.seasonality[index] = monthValue;
+    }
+    // fill the last value to tally up to 100%
+    this.viewModel.seasonality[index] = monthValue + 1 - sum;
   }
 
   @action.bound

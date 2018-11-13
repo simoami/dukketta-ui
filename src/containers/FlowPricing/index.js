@@ -22,6 +22,7 @@ import InputAdornment                   from '@material-ui/core/InputAdornment';
 import CheckCircleIcon                  from '@material-ui/icons/CheckCircle';
 import WarningIcon                      from '@material-ui/icons/Warning';
 import ArrowIcon                        from '@material-ui/icons/PlayArrow';
+import red                              from '@material-ui/core/colors/red';
 import Table, { TableColumn }           from 'components/Table';
 import HelpIcon                         from 'components/HelpIcon';
 import AutofillPricingDialog            from './components/AutofillPricingDialog'
@@ -63,7 +64,7 @@ const styles = theme => ({
     height: 12
   },
   warningIcon: {
-    color: theme.palette.text.secondary,
+    color: red[500],
     marginLeft: theme.spacing.unit / 2,
     borderRadius: '50%',
     width: 12,
