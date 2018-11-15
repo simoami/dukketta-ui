@@ -88,7 +88,9 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   flowSeasonalityStore: stores.flowSeasonalityStore,
+  notificationStore: stores.notificationStore,
   data: stores.flowSeasonalityStore.viewModel,
+  totalYears: stores.flowSeasonalityStore.totalYears,
   updating: stores.flowSeasonalityStore.updating,
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected
@@ -98,23 +100,7 @@ const mapStateToProps = stores => ({
 @observer
 class Seasonality extends React.Component {
 
-  state = {
-    rowCount: 0
-  };
-
   rows = [];
-
-  static getDerivedStateFromProps(nextProps) {
-
-    if (nextProps.data && nextProps.data.seasonality) {
-      return {
-        rowCount: Math.ceil(nextProps.data.seasonality.length / 12)
-      };
-    }
-    return {
-      rowCount: 0
-    };
-  }
 
   componentDidMount() {
 
@@ -145,12 +131,12 @@ class Seasonality extends React.Component {
   generateRows = () => {
 
     const { seasonality } = this.props.data;
-    const { rowCount } = this.state;
+    const { totalYears } = this.props;
     const rows = [];
 
-    for (let y = 0; y < rowCount; y++) {
+    for (let y = 0; y < totalYears; y++) {
       const year = y + 1;
-      const isLastYear = year === rowCount;
+      const isLastYear = year === totalYears;
       const row = {
         key: 'label',
         name: isLastYear ? `Years ${year}+` : `Year ${year}`,
@@ -229,31 +215,30 @@ class Seasonality extends React.Component {
     return params.value ? <div>
       <FormattedNumber format="percent" value={params.value / 100} />
       <div className={classes.percentIndicator} style={{ background: lighten(baseColor, 1 - value) }} />
-    </div> : '–';
+    </div> : '--';
   };
 
   totalRenderer = (params) => {
 
-    const { dependentValues } = params;
+    const { dependentValues: { rowIdx, total = 0 } } = params;
 
-    const { classes } = this.props;
-    const total = dependentValues.value || 0;
-    const value = total ? <FormattedNumber format="percent" value={ total } /> : '–';
+    const { classes, flowSeasonalityStore } = this.props;
+    const value = total ? <FormattedNumber format="percent" value={ total } /> : '--';
     let showWarning = false;
     let showValid = false;
     let message = '';
-    const diff = total - 1;
+
     if (total === 0) {
       showWarning = false;
       showValid = false;
-    } else if (Math.abs(diff) > 0.00001) { // ah the float type
+    } else if (!flowSeasonalityStore.isYearValid(rowIdx + 1)) { // ah the float type
       showWarning = true; // !isValid && unitPrice > 0 && total > 0;
       message = 'Monthly values should sum up to 100%';
     } else {
       showValid = true;
       message = ' Monthly values sum up to 100%';
     }
-    const id = `flow-seasonality-total-${dependentValues.rowIdx}`;
+    const id = `flow-seasonality-total-${rowIdx}`;
     return (
       <div className={classes.totalCell}>
         {value}
@@ -273,8 +258,8 @@ class Seasonality extends React.Component {
 
   getSeasonalityTotal = (rowData, column, rowIdx) => {
 
-    const value = this.props.flowSeasonalityStore.getTotalByRow(rowIdx);
-    return { column, value, rowIdx };
+    const total = this.props.flowSeasonalityStore.getTotalByRow(rowIdx);
+    return { column, total, rowIdx };
   };
 
 
@@ -351,13 +336,17 @@ class Seasonality extends React.Component {
 
   onSave = () => {
 
-    const { data, flowId, flowSeasonalityStore } = this.props;
-
-    if (data.isDirty) {
-
-      data.submit();
-      flowSeasonalityStore.updateByFlowId(flowId, data.model);
+    const { data, flowId, flowSeasonalityStore, notificationStore } = this.props;
+    if (!data.isDirty) {
+      return;
     }
+    if (!flowSeasonalityStore.isValid()) {
+      notificationStore.warning('Rows should sum up to 100% before you can save');
+      return;
+
+    }
+    data.submit();
+    flowSeasonalityStore.updateByFlowId(flowId, data.model);
   };
 
   onReset = () => {
@@ -371,12 +360,11 @@ class Seasonality extends React.Component {
 
   render() {
 
-    const { classes, data, open, fullScreen, updating } = this.props;
+    const { classes, data, open, fullScreen, updating, totalYears } = this.props;
 
-    const { rowCount } = this.state;
     const isDirty = data.isDirty;
 
-    if (rowCount) {
+    if (totalYears) {
       this.generateRows();
     }
 
@@ -391,14 +379,14 @@ class Seasonality extends React.Component {
         <DialogTitle>Seasonality</DialogTitle>
         <DialogContent>
 
-          <Typography variant="body1" className={classes.instructions}>
+          <Typography variant="body2" className={classes.instructions}>
             Configure the monthly seasonality for up to 5 years. Each row must sum up to 100%.
             The last year applies to subsequent years.
           </Typography>
 
           <Table
             rowGetter={this.rowGetter}
-            rowCount={rowCount}
+            rowCount={totalYears}
             rowHeight={40}
             headerHeight={26}
             enableCellSelect={true}
@@ -428,8 +416,8 @@ class Seasonality extends React.Component {
           open={this.props.viewStore.isSeasonalityOptionsContextMenuShown}
           onClose={this.props.viewStore.toggleSeasonalityOptionsContextMenu}
         >
-          <MenuItem onClick={this.onFillEqually}>Fill equally</MenuItem>
-          <MenuItem onClick={this.onFillZerosEqually}>Fill zeros equally</MenuItem>
+          <MenuItem onClick={this.onFillEqually}>Fill all periods equally</MenuItem>
+          <MenuItem onClick={this.onFillZerosEqually}>Fill empty periods equally</MenuItem>
           <Divider/>
           <MenuItem onClick={this.onClearRowValues}>Clear values</MenuItem>
         </Menu>

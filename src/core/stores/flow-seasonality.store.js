@@ -1,4 +1,4 @@
-import { observable, action, runInAction } from 'mobx';
+import { observable, action, computed, runInAction } from 'mobx';
 import { createViewModel } from 'mobx-utils';
 import { FlowSeasonalityService } from 'core/services';
 
@@ -23,6 +23,10 @@ export default class FlowSeasonalityStore {
       this._viewModel = createViewModel(this.data);
     }
     return this._viewModel;
+  }
+
+  @computed get totalYears() {
+    return Math.ceil(this.viewModel.seasonality.length / 12);
   }
 
   @action
@@ -103,9 +107,23 @@ export default class FlowSeasonalityStore {
     return values.reduce((a, b) => a + b, 0);
   }
 
+  isYearValid(year) {
+    return Math.abs(this.getTotalByRow(year - 1) - 1) < 0.00001;
+  }
+
+  isValid() {
+    const years = this.totalYears;
+    for (let i = 0; i < years; i++) {
+      if (!this.isYearValid(i + 1)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   @action.bound
   addRow() {
-    const lastRowIdx = Math.ceil(this.viewModel.seasonality.length / 12) - 1;
+    const lastRowIdx = this.totalYears - 1;
     const offset = lastRowIdx * 12;
     const values = this.viewModel.seasonality.slice(offset, offset + 12);
     this.viewModel.seasonality = this.viewModel.seasonality.concat(values);
