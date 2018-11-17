@@ -205,7 +205,6 @@ class FlowModal extends React.Component {
       this.customPreset = {
         name: '',
         description: '',
-        assemblyId: null,
         cashFlow: 'operating',
         profitLoss: 'direct',
         profitLossSubcategory: null,
@@ -218,7 +217,6 @@ class FlowModal extends React.Component {
       this.customPreset = {
         name: '',
         description: '',
-        assemblyId: null,
         cashFlow: 'operating',
         profitLoss: 'indirect',
         profitLossSubcategory: '',
@@ -231,7 +229,6 @@ class FlowModal extends React.Component {
       this.customPreset = {
         name: '',
         description: '',
-        assemblyId: null,
         cashFlow: 'investing',
         profitLoss: 'none',
         balanceSheet: 'assets',
