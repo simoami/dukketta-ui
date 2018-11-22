@@ -6,7 +6,7 @@ import { Link, Redirect }       from 'react-router-dom';
 // Components
 import Card                     from '@material-ui/core/Card';
 import ListItem                 from '@material-ui/core/ListItem';
-import ListItemIcon             from '@material-ui/core/ListItemIcon';
+import ListItemAvatar           from '@material-ui/core/ListItemAvatar';
 import Avatar                   from '@material-ui/core/Avatar';
 import ListItemText             from '@material-ui/core/ListItemText';
 import Typography               from '@material-ui/core/Typography';
@@ -115,7 +115,7 @@ class ReportList extends Component {
         )}>
           <div className={classes.content}>
 
-            <Typography variant="subheading" className={classes.headerText}>Select a Project</Typography>
+            <Typography variant="subtitle1" className={classes.headerText}>Select a Project</Typography>
             { projects.map((project) => (
               <Card className={classes.card} key={project.id}>
                 <ListItem
@@ -123,18 +123,18 @@ class ReportList extends Component {
                   component={Link}
                   to={`/reports/project/${project.id}`}
                 >
-                  <ListItemIcon>
+                  <ListItemAvatar>
                     <Avatar aria-label="Entity" className={classes.avatar}>
                       <ShowChartIcon/>
                     </Avatar>
-                  </ListItemIcon>
+                  </ListItemAvatar>
                   <ListItemText
                     className={classes.listItem}
                     disableTypography
                     primary={
                       <div>
                         <Typography variant="caption">Project</Typography>
-                        <Typography variant="title">{project.name}</Typography>
+                        <Typography variant="h6">{project.name}</Typography>
                       </div>
                     }
                     secondary={<Typography variant="caption">{project.description || null}</Typography>}

@@ -4,7 +4,7 @@ import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import Grid from '@material-ui/core/Grid';
 import ListItem from '@material-ui/core/ListItem';
-import ListItemIcon from '@material-ui/core/ListItemIcon';
+import ListItemAvatar from '@material-ui/core/ListItemAvatar';
 import Avatar from '@material-ui/core/Avatar';
 import ShowChartIcon from '@material-ui/icons/ShowChart';
 import ListItemText from '@material-ui/core/ListItemText';
@@ -26,6 +26,9 @@ const styles = theme => ({
   },
   summaryHeader: {
     marginBottom: theme.spacing.unit * 2
+  },
+  title: {
+    lineHeight: 1.2
   },
   metricsBlock: {
     display: 'flex',
@@ -82,18 +85,18 @@ class ReportOverviewHeader extends React.Component {
       <Grid container spacing={24} className={classes.summaryHeader}>
         <Grid item xs={12} sm={5}>
           <ListItem dense disableGutters>
-            <ListItemIcon>
+            <ListItemAvatar>
               <Avatar aria-label="Entity" className={classes.avatar}>
                 <ShowChartIcon/>
               </Avatar>
-            </ListItemIcon>
+            </ListItemAvatar>
             <ListItemText
               className={classes.listItem}
               disableTypography
               primary={
                 <div>
                   <Typography variant="caption">Project</Typography>
-                  <Typography variant="title">{project && project.name}</Typography>
+                  <Typography variant="h6" className={classes.title}>{project && project.name}</Typography>
                 </div>
               }
             />
@@ -104,7 +107,7 @@ class ReportOverviewHeader extends React.Component {
             <TrendingUpIcon className={classes.widgetIcon} />
             <div>
               <Typography variant="caption" className={classes.metricWidgetLabel}>Projected Value</Typography>
-              <Typography variant="display2" className={classes.metricWidgetValue}>
+              <Typography variant="h5" className={classes.metricWidgetValue}>
                 <Counter end={4902} duration={1.5}>
                   {({ value }) => (
                     <Currency currency={currency} noDecimals={true} value={value} noDecimals />
@@ -117,7 +120,7 @@ class ReportOverviewHeader extends React.Component {
             <TrendingUpIcon className={classes.widgetIcon} />
             <div>
               <Typography variant="caption" className={classes.metricWidgetLabel}>Net Income</Typography>
-              <Typography variant="display2" className={classes.metricWidgetValue}>
+              <Typography variant="h5" className={classes.metricWidgetValue}>
                 <Counter end={1234} duration={1.5}>
                   {({ value }) => (
                     <Currency currency={currency} noDecimals={true} value={value} noDecimals />

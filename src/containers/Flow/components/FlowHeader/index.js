@@ -69,9 +69,9 @@ class FlowHeader extends React.Component {
             <div className={classes.title}>
               <div className={classes.expandingIcon}>
                 <FlowLabel noTooltip noLabel type={flow.type} className={classes.icon} />
-                <Typography variant="caption" className={classes.iconLabel}><FormattedMessage id={`flows.common.type.${flow.type}`} /></Typography>
+                <Typography variant="body2" className={classes.iconLabel}><FormattedMessage id={`flows.common.type.${flow.type}`} /></Typography>
               </div>
-              <Typography variant="title">{flow.name}</Typography>
+              <Typography variant="h6">{flow.name}</Typography>
             </div>
           }
         </div>

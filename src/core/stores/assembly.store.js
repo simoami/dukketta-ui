@@ -234,4 +234,79 @@ export default class AssemblyStore {
       assembly.flows[idx] = item;
     }
   }
+
+  @action
+  rearrange(fromIndex, toIndex) {
+    const items = this.items.toJSON();
+    const assembly = items.splice(fromIndex, 1)[0];
+    items.splice(toIndex, 0, assembly);
+    this.items = items;
+
+    this.updating = true;
+    this.error = null;
+
+    AssemblyService.rearrange(assembly.id, fromIndex, toIndex)
+      .then(
+        (items) => {
+          runInAction(() => {
+            this.updating = false;
+            this.items = items
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.updating = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+
+  }
+
+  @action
+  rearrangeFlow(fromIndex, toIndex, fromAssemblyId, toAssemblyId) {
+    const items = this.items.toJSON();
+    const fromAssembly = items.find(p => p.id === fromAssemblyId);
+    const toAssembly = items.find(p => p.id === toAssemblyId);
+    if (fromAssembly && toAssembly) {
+      const fromFlows = fromAssembly.flows;
+      const toFlows = toAssembly.flows;
+      const flow = fromFlows.splice(fromIndex, 1)[0];
+      if (fromAssembly !== toAssembly) {
+        flow.assemblyId = toAssemblyId;
+      }
+      toFlows.splice(toIndex, 0, flow);
+      fromAssembly.flows = fromFlows;
+      toAssembly.flows = toFlows;
+      this.items = items;
+
+      FlowService.rearrange(flow.id, fromIndex, toIndex, toAssemblyId)
+        .then(
+          () => {
+            runInAction(() => {
+              this.updating = false;
+            });
+          },
+          error => {
+            runInAction(() => {
+              this.updating = false;
+              this.error = error;
+              if (error.statusCode === 401) {
+                this.authStore.requireLogin();
+                return;
+              }
+              this.notificationStore.error(error.message);
+            });
+          }
+        );
+    }
+
+
+  }
+
 }

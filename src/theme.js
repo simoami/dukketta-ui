@@ -7,9 +7,14 @@ const shadowKeyPenumbraOpacity = 0.14 - 0.1;
 const shadowAmbientShadowOpacity = 0.12 - 0.1;
 const tonalOffset = 0.1;
 const contrastThreshold = 2.5;
+const htmlFontSize = 16;
+const fontSize = 14;
 const fontWeightLight = 300;
 const fontWeightRegular = 400;
-// const fontWeightMedium = 500;
+const fontWeightMedium = 500;
+
+const coef = fontSize / 14;
+const pxToRem = size => `${(size / htmlFontSize) * coef}rem`;
 
 let theme = createMuiTheme({
   palette: {
@@ -55,48 +60,107 @@ let theme = createMuiTheme({
     contrastThreshold
   },
   typography: {
-    fontSize: 13,
-    display4: {
-      fontWeight: fontWeightRegular,
-      fontSize: '1.6rem',
-      color: 'inherit',
-      lineHeight: 2
-    },
-    display3: {
-      fontWeight: fontWeightRegular,
-      fontSize: '1.4rem',
-      color: 'inherit',
-      lineHeight: 2
-    },
-    display2: {
-      fontWeight: fontWeightRegular,
-      fontSize: '1.2rem',
-      color: 'inherit',
-      lineHeight: 2
-    },
-    display1: {
-      fontWeight: fontWeightRegular,
-      fontSize: '1rem',
-      color: 'inherit',
-      lineHeight: 2
-    },
-    headline: {},
-    title: {
-      fontWeight: fontWeightLight,
-      fontSize: '1.2rem'
-    },
-    subheading: {
-      fontWeight: fontWeightLight,
-      fontSize: '0.9rem'
-    },
-    body2: {
-      fontWeight: fontWeightRegular
-    },
-    body1: {
+    // Tell Material-UI what the font-size on the html element is.
+    htmlFontSize,
+    fontSize,
+    useNextVariants: true,
+    h1: {
+      fontSize: pxToRem(96),
       fontWeight: fontWeightLight
     },
-    caption: {},
-    button: {}
+    h2: {
+      fontSize: pxToRem(60),
+      fontWeight: fontWeightLight
+    },
+    h3: {
+      fontSize: pxToRem(48),
+      fontWeight: fontWeightRegular
+    },
+    h4: {
+      fontSize: pxToRem(34),
+      fontWeight: fontWeightRegular
+    },
+    h5: {
+      fontSize: pxToRem(24),
+      fontWeight: fontWeightRegular
+    },
+    h6: {
+      fontSize: pxToRem(20),
+      fontWeight: fontWeightRegular
+    },
+    subtitle1: {
+      fontSize: pxToRem(16),
+      fontWeight: fontWeightRegular
+    },
+    subtitle2: {
+      fontSize: pxToRem(14),
+      fontWeight: fontWeightMedium
+    },
+    body1: {
+      fontSize: pxToRem(16),
+      fontWeight: fontWeightLight
+    },
+    body2: {
+      fontSize: pxToRem(14),
+      fontWeight: fontWeightLight
+    },
+    button: {
+      fontSize: pxToRem(14),
+      fontWeight: fontWeightMedium
+    },
+    caption: {
+      color: gray[600],
+      fontSize: pxToRem(12),
+      fontWeight: fontWeightRegular
+    },
+    overline: {
+      fontSize: pxToRem(10),
+      fontWeight: fontWeightRegular
+    }
+
+
+    // display4: {
+    //   fontWeight: fontWeightRegular,
+    //   fontSize: '1.6rem',
+    //   color: 'inherit',
+    //   lineHeight: 2
+    // },
+    // display3: {
+    //   fontWeight: fontWeightRegular,
+    //   fontSize: '1.4rem',
+    //   color: 'inherit',
+    //   lineHeight: 2
+    // },
+    // display2: {
+    //   fontWeight: fontWeightRegular,
+    //   fontSize: '1.2rem',
+    //   color: 'inherit',
+    //   lineHeight: 2
+    // },
+    // display1: {
+    //   fontWeight: fontWeightRegular,
+    //   fontSize: '1rem',
+    //   color: 'inherit',
+    //   lineHeight: 2
+    // },
+    // headline: {},
+    // title: {
+    //   fontWeight: fontWeightLight,
+    //   fontSize: '1.2rem'
+    // },
+    // subheading: {
+    //   fontWeight: fontWeightLight,
+    //   fontSize: '0.9rem'
+    // },
+    // body2: {
+    //   fontWeight: fontWeightRegular
+    // },
+    // body1: {
+    //   fontWeight: fontWeightLight
+    // },
+
+    // caption: {},
+    // button: {}
   },
   spacing: {
     unit: 8

@@ -100,7 +100,7 @@ class Profile extends React.Component {
 
     return (
       <div>
-        <Typography variant="title" className={classes.sectionTitle}>
+        <Typography variant="h6" className={classes.sectionTitle}>
           <FormattedMessage id="account.profile.section.aboutMe"/>
         </Typography>
 
@@ -167,7 +167,7 @@ class Profile extends React.Component {
 
         </Grid>
 
-        <Typography variant="title" className={classes.sectionTitle}>
+        <Typography variant="h6" className={classes.sectionTitle}>
           <FormattedMessage id="account.profile.section.myPreferences"/>
         </Typography>
 
@@ -190,11 +190,11 @@ class Profile extends React.Component {
           </Grid>
         </Grid>
 
-        <Typography variant="title" className={classes.sectionTitle}>
+        <Typography variant="h6" className={classes.sectionTitle}>
           <FormattedMessage id="account.profile.section.verifyAccount"/>
         </Typography>
 
-        <Typography variant="subheading">
+        <Typography variant="subtitle1">
           <FormattedMessage id="account.profile.section.verifyAccount.description"/>
         </Typography>
 

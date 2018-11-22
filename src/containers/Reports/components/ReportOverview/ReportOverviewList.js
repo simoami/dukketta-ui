@@ -32,13 +32,13 @@ class ReportOverviewList extends React.Component {
     return (
       <Card>
         <CardContent>
-          <Typography variant="title" className={classes.headerText}>Available Reports</Typography>
+          <Typography variant="h6" className={classes.headerText}>Available Reports</Typography>
 
           <Grid container spacing={24}>
             <Grid item xs={12} sm={6} md={4}>
               <div className={classes.cardContent}>
-                <Typography variant="display1" component="h2">Profit & Loss</Typography>
-                <Typography component="p">Shows money you earned (income) and money you spent (expenses) so you can see how profitable you are. Also called an income statement.</Typography>
+                <Typography variant="subtitle1">Profit & Loss</Typography>
+                <Typography variant="body1">Shows money you earned (income) and money you spent (expenses) so you can see how profitable you are. Also called an income statement.</Typography>
               </div>
               <div className={classes.cardActions}>
                 <Button component={Link} to={`${parentUrl}/report/pl`} color="secondary">Run</Button>
@@ -47,8 +47,8 @@ class ReportOverviewList extends React.Component {
 
             <Grid item xs={12} sm={6} md={4}>
               <div className={classes.cardContent}>
-                <Typography variant="display1" component="h2">Statement of Cash Flows</Typography>
-                <Typography component="p">Measures the net amount of cash that the entity receives and disburses.</Typography>
+                <Typography variant="subtitle1" component="h2">Statement of Cash Flows</Typography>
+                <Typography variant="body1">Measures the net amount of cash that the entity receives and disburses.</Typography>
               </div>
               <div className={classes.cardActions}>
                 <Button component={Link} to={`${parentUrl}/report/cf`} color="secondary">Run</Button>
@@ -57,8 +57,8 @@ class ReportOverviewList extends React.Component {
 
             <Grid item xs={12} sm={6} md={4}>
               <div className={classes.cardContent}>
-                <Typography variant="display1" component="h2">Balance Sheet</Typography>
-                <Typography component="p">Lists what you own (assets), what your debts are (liabilities), and what you've invested in (equity).</Typography>
+                <Typography variant="subtitle1" component="h2">Balance Sheet</Typography>
+                <Typography variant="body1">Lists what you own (assets), what your debts are (liabilities), and what you've invested in (equity).</Typography>
               </div>
               <div className={classes.cardActions}>
                 <Button component={Link} to={`${parentUrl}/report/bs`} color="secondary">Run</Button>

@@ -53,7 +53,7 @@ const styles = theme => ({
 const yearSelector = ({ classes, year, onPrevious, onNext }) => {
   return (
     <div className={classes.yearContainer}>
-      <Typography variant="body2" className={classes.yearLabel}>{year}</Typography>
+      <Typography variant="body1" className={classes.yearLabel}>{year}</Typography>
       <div className={classes.yearLeftIcon}>
         <IconButton className={classes.yearButton} onClick={onPrevious}>
           <ArrowDownwardIcon />

@@ -10,7 +10,6 @@ export function getAllByAssemblyId(id) {
     method: 'GET',
     headers: authHeader()
   };
-
   return cachingFetch(`${serverUrl}/assembly/${id}/flows`, requestOptions).then(handleResponse);
 }
 
@@ -50,4 +49,16 @@ export function deleteById(id) {
   };
 
   return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
+}
+
+export function rearrange(id, fromIndex, toIndex, toAssemblyId) {
+  const requestOptions = {
+    method: 'PUT',
+    headers: { ...authHeader(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fromIndex, toIndex, toAssemblyId
+    })
+  };
+
+  return fetch(`${serverUrl}/flows/${id}/rearrange`, requestOptions).then(handleResponse);
 }

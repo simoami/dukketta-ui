@@ -126,7 +126,7 @@ class FlowPricing extends React.Component {
 
               <section className={classes.sectionWrapper}>
                 <div data-sticky-horizontal>
-                  <Typography variant="subheading">Cash</Typography>
+                  <Typography variant="subtitle1">Cash</Typography>
                   <Typography variant="caption">Identifies how the work gets paid according to the timeline below</Typography>
                 </div>
                 <div className={classes.tableWrapper}>
@@ -136,7 +136,7 @@ class FlowPricing extends React.Component {
 
               <section className={classes.sectionWrapper}>
                 <div data-sticky-horizontal>
-                  <Typography variant="subheading">Recognition</Typography>
+                  <Typography variant="subtitle1">Recognition</Typography>
                   <Typography variant="caption">Some description</Typography>
                 </div>
                 <div className={classes.tableWrapper}>
@@ -146,7 +146,7 @@ class FlowPricing extends React.Component {
 
               <section className={classes.sectionWrapper}>
                 <div data-sticky-horizontal>
-                  <Typography variant="subheading">Invoice</Typography>
+                  <Typography variant="subtitle1">Invoice</Typography>
                   <Typography variant="caption">some description</Typography>
                 </div>
                 <div className={classes.tableWrapper}>

@@ -379,7 +379,7 @@ class Seasonality extends React.Component {
         <DialogTitle>Seasonality</DialogTitle>
         <DialogContent>
 
-          <Typography variant="body2" className={classes.instructions}>
+          <Typography variant="body1" className={classes.instructions}>
             Configure the monthly seasonality for up to 5 years. Each row must sum up to 100%.
             The last year applies to subsequent years.
           </Typography>

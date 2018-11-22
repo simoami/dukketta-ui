@@ -22,7 +22,6 @@ const styles = theme => ({
   },
   title: {
     textTransform: 'uppercase',
-    fontSize: '90%',
     fontWeight: theme.typography.fontWeightRegular,
     textOverflow: 'ellipsis',
     overflow: 'hidden',
@@ -66,7 +65,7 @@ class SectionRow extends React.PureComponent {
           <div className={classes.root}>
             <div className={classes.content}>
               <div className={classes.titleColumn} style={{width: titleWidth}}>
-                <Typography variant="subheading" className={classes.title}>
+                <Typography variant="body2" className={classes.title}>
                   {title}
                   {description && <HelpIcon text={description}/>}
                 </Typography>

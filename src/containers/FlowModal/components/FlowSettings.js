@@ -191,7 +191,7 @@ class FlowSettings extends React.Component {
 
           {/*Row 1*/}
           <Grid item xs={12} className={classes.fsLabel}>
-            <Typography variant="display1">
+            <Typography variant="subtitle1">
               <FormattedMessage id="flows.common.cashFlow.label" />
               <HelpIcon placement="right" text={<FormattedMessage id="flows.common.cashFlow.definition" />} />
             </Typography>
@@ -225,7 +225,7 @@ class FlowSettings extends React.Component {
 
           {/*Row 3*/}
           <Grid item xs={12} className={classes.fsLabel}>
-            <Typography variant="display1">
+            <Typography variant="subtitle1">
               <FormattedMessage id="flows.common.balanceSheet.label" />
               <HelpIcon placement="right" text={<FormattedMessage id="flows.common.balanceSheet.definition" />} />
             </Typography>
@@ -286,7 +286,7 @@ class FlowSettings extends React.Component {
 
           {/*Row 2*/}
           <Grid item xs={12} className={classes.fsLabel}>
-            <Typography variant="display1">
+            <Typography variant="subtitle1">
               <FormattedMessage id="flows.common.profitLoss.label" />
               <HelpIcon placement="right" text={<FormattedMessage id="flows.common.profitLoss.definition" />} />
             </Typography>

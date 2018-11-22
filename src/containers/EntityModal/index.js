@@ -196,7 +196,7 @@ class EntityModal extends React.Component {
             </Grid>
           </Grid>
           {!id &&
-          <Typography variant="display1" className={classes.sectionTitle}>
+          <Typography variant="h6" className={classes.sectionTitle}>
             <FormattedMessage id="common.labels.options" />
           </Typography>
           }

@@ -129,7 +129,7 @@ class Password extends React.Component {
         <Grid container>
           <Grid item xs={12} md={6}>
 
-            <Typography variant="title" className={classes.sectionTitle}>
+            <Typography variant="h6" className={classes.sectionTitle}>
               <FormattedMessage id="account.password.section.changePassword"/>
             </Typography>
 

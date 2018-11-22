@@ -108,11 +108,11 @@ class FlowTemplate extends React.Component {
 
     return (
       <div className={classes.root}>
-        <Typography className={classes.instructions}>Select a setting:</Typography>
+        <Typography variant="body2" className={classes.instructions}>Select a setting:</Typography>
         <ExpansionPanel className={this.selectedClassName('predefined')} expanded={template === 'predefined'} onChange={onChange('predefined')}>
           { template === 'predefined' && <CheckCircleIcon className={classes.checkIcon}/> }
           <ExpansionPanelSummary classes={{expanded: classes.expansionExpanded }}>
-            <Typography className={classes.heading}><FormattedMessage id="flows.addFlow.predefinedFlow.label" /></Typography>
+            <Typography variant="subtitle1"><FormattedMessage id="flows.addFlow.predefinedFlow.label" /></Typography>
           </ExpansionPanelSummary>
           <ExpansionPanelDetails classes={{ root: classes.expansionDetails }}>
 
@@ -132,26 +132,34 @@ class FlowTemplate extends React.Component {
               </Grid>
               <Grid item xs={5} className={classes.helper}>
                 <div>
-                  <Typography variant="caption">
+                  <Typography variant="body2">
                     { selected ? null : <FormattedMessage id="flows.addFlow.predefinedFlow.description" /> }
                   </Typography>
                   {selected &&
                 <Grid container spacing={8}>
                   <Grid item xs={12}>
-                    <Typography variant="caption"><FormattedMessage id="common.labels.name" /></Typography>
-                    <FlowLabel type={selected.model.type}>{selected.model.title}</FlowLabel>
+                    <Typography variant="overline"><FormattedMessage id="common.labels.name" /></Typography>
+                    <Typography variant="body2">
+                      <FlowLabel type={selected.model.type}>{selected.model.title}</FlowLabel>
+                    </Typography>
                   </Grid>
                   <Grid item xs={12}>
-                    <Typography variant="caption"><FormattedMessage id="flows.common.cashFlow.label" /></Typography>
-                    {<FormattedMessage id={`flows.common.cashFlow.${selected.model.cashFlow}`} /> || '–'}
+                    <Typography variant="overline"><FormattedMessage id="flows.common.cashFlow.label" /></Typography>
+                    <Typography variant="body2">
+                      {<FormattedMessage id={`flows.common.cashFlow.${selected.model.cashFlow}`} /> || '–'}
+                    </Typography>
                   </Grid>
                   <Grid item xs={12}>
-                    <Typography variant="caption"><FormattedMessage id="flows.common.profitLoss.label" /></Typography>
-                    {<FormattedMessage id={`flows.common.profitLoss.${selected.model.profitLoss}`} /> || '–'}
+                    <Typography variant="overline"><FormattedMessage id="flows.common.profitLoss.label" /></Typography>
+                    <Typography variant="body2">
+                      {<FormattedMessage id={`flows.common.profitLoss.${selected.model.profitLoss}`} /> || '–'}
+                    </Typography>
                   </Grid>
                   <Grid item xs={12}>
-                    <Typography variant="caption"><FormattedMessage id="flows.common.balanceSheet.label" /></Typography>
-                    {<FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', selected.model.balanceSheet)} /> || '–'}
+                    <Typography variant="overline"><FormattedMessage id="flows.common.balanceSheet.label" /></Typography>
+                    <Typography variant="body2">
+                      {<FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', selected.model.balanceSheet)} /> || '–'}
+                    </Typography>
                   </Grid>
                 </Grid>
                   }
@@ -164,10 +172,10 @@ class FlowTemplate extends React.Component {
         <ExpansionPanel className={this.selectedClassName('custom')} expanded={template === 'custom'} onChange={onChange('custom')}>
           { template === 'custom' && <CheckCircleIcon className={classes.checkIcon}/> }
           <ExpansionPanelSummary classes={{expanded: classes.expansionExpanded }}>
-            <Typography className={classes.heading}><FormattedMessage id="flows.addFlow.customFlow.label" /></Typography>
+            <Typography variant="subtitle1"><FormattedMessage id="flows.addFlow.customFlow.label" /></Typography>
           </ExpansionPanelSummary>
           <ExpansionPanelDetails classes={{ root: classes.expansionDetails }}>
-            <Typography variant="caption">
+            <Typography variant="body2">
               <FormattedMessage id="flows.addFlow.customFlow.description" />
             </Typography>
             <div className={classes.flowCTA}>

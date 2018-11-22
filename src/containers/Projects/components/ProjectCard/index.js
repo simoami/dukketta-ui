@@ -12,7 +12,7 @@ import CardHeader               from '@material-ui/core/CardHeader';
 import CardContent              from '@material-ui/core/CardContent';
 import List                     from '@material-ui/core/List';
 import ListItem                 from '@material-ui/core/ListItem';
-import ListItemIcon             from '@material-ui/core/ListItemIcon';
+import ListItemAvatar             from '@material-ui/core/ListItemAvatar';
 import ListItemSecondaryAction  from '@material-ui/core/ListItemSecondaryAction';
 import ListItemText             from '@material-ui/core/ListItemText';
 import ListSubheader            from '@material-ui/core/ListSubheader';
@@ -118,11 +118,11 @@ class ProjectCard extends Component {
                     component={Link}
                     to={`/projects/${project.id}/entity/${entity.id}`}
                   >
-                    <ListItemIcon className="icon">
+                    <ListItemAvatar className="icon">
                       <Avatar aria-label="Project" className={classes.avatar}>
                         <img src={EntityIcon} className={classes.icon}/>
                       </Avatar>
-                    </ListItemIcon>
+                    </ListItemAvatar>
                     <ListItemText
                       className={classes.listItem}
                       primary={entity.name}

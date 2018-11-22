@@ -482,7 +482,7 @@ class FlowPricing extends React.Component {
               <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
             </Grid>
             <Grid item xs={12}>
-              <Typography variant="display1"><FormattedMessage id="flows.common.unitPrice.label" /></Typography>
+              <Typography variant="subtitle1"><FormattedMessage id="flows.common.unitPrice.label" /></Typography>
               <Typography variant="body1">How much will it cost?</Typography>
               <TextField
                 type="number"
@@ -499,7 +499,7 @@ class FlowPricing extends React.Component {
             </Grid>
             {fixedAsset &&
             <Grid item xs={12}>
-              <Typography variant="display1"><FormattedMessage id="flows.common.assetUsefulLife.label"/></Typography>
+              <Typography variant="subtitle1"><FormattedMessage id="flows.common.assetUsefulLife.label"/></Typography>
               <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>
               <TextField
                 type="number"
@@ -516,7 +516,7 @@ class FlowPricing extends React.Component {
             </Grid>
             }
             <Grid item xs={12}>
-              <Typography variant="display1">Pricing Structure</Typography>
+              <Typography variant="subtitle1">Pricing Structure</Typography>
               <Typography variant="body1">
                 For each row, input amounts totaling the unit price above according to how your business operates.
                 In most cases, be sure to start in month one.  The flow should be triggered by at least one of Cash, Recognition, Invoice.

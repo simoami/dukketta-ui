@@ -147,7 +147,7 @@ class EmptyState extends React.Component {
             maxHeight={maxImageHeight}
           />
         )}
-        <Typography variant="display1" className={classes.header}>{header}</Typography>
+        <Typography variant="h4" className={classes.header}>{header}</Typography>
         {description &&
           <Typography variant="body1" className={classes.description}>{description}</Typography>
         }

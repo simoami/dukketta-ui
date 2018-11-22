@@ -22,7 +22,7 @@ class ConfirmationDialog extends React.PureComponent {
 
   render() {
 
-    const { open, title, subheading } = this.props;
+    const { open, title, subheading, destructive } = this.props;
     return (
       <Dialog
         open={!!open}
@@ -38,7 +38,7 @@ class ConfirmationDialog extends React.PureComponent {
         </DialogContent>
         <DialogActions>
           <Button onClick={this.onClose} color="primary">No</Button>
-          <Button variant="contained" onClick={this.onConfirm} color="primary" autoFocus>Yes</Button>
+          <Button variant="contained" onClick={this.onConfirm} color={destructive ? 'secondary' : 'primary'} autoFocus>Yes</Button>
         </DialogActions>
       </Dialog>
     );
@@ -49,6 +49,7 @@ ConfirmationDialog.propTypes = {
   open: PropTypes.bool,
   title: PropTypes.string,
   subheading: PropTypes.string,
+  destructive: PropTypes.bool,
   onClose: PropTypes.func.isRequired,
   onConfirm: PropTypes.func.isRequired
 };

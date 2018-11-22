@@ -50,3 +50,16 @@ export function deleteById(item) {
   };
   return fetch(`${serverUrl}/assemblies/${item.id}`, requestOptions).then(handleResponse);
 }
+
+export function rearrange(id, fromIndex, toIndex) {
+  const requestOptions = {
+    method: 'PUT',
+    headers: { ...authHeader(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fromIndex, toIndex
+    })
+  };
+
+  return fetch(`${serverUrl}/assemblies/${id}/rearrange`, requestOptions).then(handleResponse);
+}
+

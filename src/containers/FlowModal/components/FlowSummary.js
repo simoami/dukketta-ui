@@ -40,7 +40,7 @@ class FlowSummary extends React.Component {
           <React.Fragment>
             <Grid item xs={12}>
               <FormLabel>From Preset</FormLabel>
-              <Typography className={classes.predefinedFlow}>
+              <Typography variant="body1" className={classes.predefinedFlow}>
                 {selected.getPath().map(n => n.model.title).slice(1, -1).join(' > ')} >
                 <FlowLabel type={selected.model.type}>{selected.model.title}</FlowLabel>
               </Typography>
@@ -50,27 +50,29 @@ class FlowSummary extends React.Component {
         }
         <Grid item xs={12} md={6}>
           <FormLabel>Name</FormLabel>
-          <FlowLabel type={data.type}>{data.name || '–'}</FlowLabel>
+          <Typography variant="body1">
+            <FlowLabel type={data.type}>{data.name || '–'}</FlowLabel>
+          </Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel>Description</FormLabel>
-          <Typography>{data.description || '–'}</Typography>
+          <Typography variant="body1">{data.description || '–'}</Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.cashFlow.label" /></FormLabel>
-          <Typography><FormattedMessage id={`flows.common.cashFlow.${data.cashFlow}`} /></Typography>
+          <Typography variant="body1"><FormattedMessage id={`flows.common.cashFlow.${data.cashFlow}`} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.profitLoss.label" /></FormLabel>
-          <Typography><FormattedMessage id={`flows.common.profitLoss.${data.profitLoss}`} /></Typography>
+          <Typography variant="body1"><FormattedMessage id={`flows.common.profitLoss.${data.profitLoss}`} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.balanceSheet.label" /></FormLabel>
-          <Typography><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', data.balanceSheet)} /></Typography>
+          <Typography variant="body1"><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', data.balanceSheet)} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel>Assembly</FormLabel>
-          <Typography>{assembly || '–'}</Typography>
+          <Typography variant="body1">{assembly || '–'}</Typography>
         </Grid>
       </Grid>
     )

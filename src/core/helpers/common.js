@@ -102,3 +102,18 @@ export function getRTL() {
   }
   return !!_isRTL;
 }
+
+
+/**
+ * Omit specific props from a props object. Useful when passing props to nested component
+ * Example:
+ *    <WrappedComponent
+ *      {...omit(this.props, 'excludeProp1', 'excludeProp2')}
+ *    />
+ */
+export function omit(obj, ...keysToOmit) {
+  return Object.keys(obj).reduce((acc, key) => {
+    if (keysToOmit.indexOf(key) === -1) acc[key] = obj[key];
+    return acc;
+  }, {});
+}

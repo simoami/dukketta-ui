@@ -5,7 +5,6 @@ import { inject, observer }   from 'mobx-react';
 
 // Components
 import Grid                   from '@material-ui/core/Grid';
-import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import Toolbar                from '@material-ui/core/Toolbar';
 import Chip                   from '@material-ui/core/Chip';
@@ -19,9 +18,7 @@ import BSReport from './BSReport';
 function TabContainer({ classes, children }) {
   return (
     <div className={classes.content}>
-      <Typography component="div">
-        {children}
-      </Typography>
+      {children}
     </div>
   );
 }

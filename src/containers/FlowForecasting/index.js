@@ -166,7 +166,7 @@ class FlowForecasting extends React.Component {
             </Grid>
 
             <Grid item xs={12}>
-              <Typography variant="display1"><FormattedMessage id="flows.common.initialQuantity.label" /></Typography>
+              <Typography variant="subtitle1"><FormattedMessage id="flows.common.initialQuantity.label" /></Typography>
               <Typography variant="body1">Specify the starting quantity on the first year.</Typography>
               <TextField
                 type="number"
@@ -179,7 +179,7 @@ class FlowForecasting extends React.Component {
             </Grid>
             <Grid item xs={12}>
               <Toolbar disableGutters>
-                <Typography variant="display1">
+                <Typography variant="subtitle1">
                   <FormattedMessage id="flows.forecasting.priceTrend.title" />
                   <HelpIcon placement="right" text="Description tbd." />
                 </Typography>
@@ -195,7 +195,7 @@ class FlowForecasting extends React.Component {
 
             <Grid item xs={12}>
               <Toolbar disableGutters>
-                <Typography variant="display1">
+                <Typography variant="subtitle1">
                   <FormattedMessage id="flows.forecasting.quantityTrend.title" />
                   <HelpIcon placement="right" text="Description tbd." />
                 </Typography>

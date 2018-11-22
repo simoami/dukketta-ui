@@ -38,7 +38,7 @@ function ReportHeader({classes, title, subtitle, meta, noDivider, align }) {
 
   return (
     <div className={classes.root} style={{ alignItems: alignment[align] }}>
-      { title && <Typography className={classes.title} variant="headline">{title}</Typography> }
+      { title && <Typography className={classes.title} variant="h5">{title}</Typography> }
       { subtitle && <Typography className={classes.subtitle} variant="body1">{subtitle}</Typography> }
       { meta && <Typography className={classes.meta} variant="caption">{meta}</Typography> }
       { (noDivider !== true && align === 'center') && <Divider className={classes.divider}/> }

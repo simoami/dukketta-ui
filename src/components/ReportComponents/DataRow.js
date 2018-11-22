@@ -64,7 +64,7 @@ class DataRow extends React.PureComponent {
           <div className={classes.root}>
             <div className={classes.content}>
               <div className={classes.titleColumn} style={{paddingLeft: indent * indentSpacing, width: titleWidth}}>
-                <Typography variant="body1" className={classes.title}>{title}</Typography>
+                <Typography variant="body2" className={classes.title}>{title}</Typography>
                 {description && <HelpIcon text={description} />}
               </div>
               {this.getCells(config)}

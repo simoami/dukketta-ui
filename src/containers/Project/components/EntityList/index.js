@@ -6,7 +6,7 @@ import { Link }                 from 'react-router-dom';
 
 import Card                     from '@material-ui/core/Card';
 import ListItem                 from '@material-ui/core/ListItem';
-import ListItemIcon             from '@material-ui/core/ListItemIcon';
+import ListItemAvatar             from '@material-ui/core/ListItemAvatar';
 import ListItemSecondaryAction  from '@material-ui/core/ListItemSecondaryAction';
 import ListItemText             from '@material-ui/core/ListItemText';
 import MoreVertIcon             from '@material-ui/icons/MoreVert';
@@ -67,15 +67,15 @@ class EntityList extends Component {
               component={Link}
               to={`/projects/${project.id}/entity/${item.id}`}
             >
-              <ListItemIcon className="icon">
+              <ListItemAvatar className="icon">
                 <Avatar aria-label="Entity" className={classes.avatar}>
                   <img src={EntityIcon} className={classes.icon}/>
                 </Avatar>
-              </ListItemIcon>
+              </ListItemAvatar>
               <ListItemText
                 className={classes.listItem}
                 disableTypography
-                primary={<Typography variant="title">{item.name}</Typography>}
+                primary={<Typography variant="h6">{item.name}</Typography>}
                 secondary={<Typography variant="caption">{item.description || null}</Typography>}
               />
               <ListItemSecondaryAction className={classes.optionsAction}>
