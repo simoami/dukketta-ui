@@ -279,6 +279,7 @@ theme = {
         padding: '0.6rem 1.2rem',
         minHeight: 34,
         borderRadius: 2,
+        lineHeight: 'initial',
         '&:hover': {
           backgroundColor: fade(natural.gray, 0.12)
         }
