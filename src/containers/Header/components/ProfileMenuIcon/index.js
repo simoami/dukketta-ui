@@ -63,8 +63,10 @@ const styles = theme => ({
     backgroundColor: fade(theme.palette.common.black, 0.2)
   },
   largeAvatar: {
-    width: 48,
-    height: 48,
+    '& svg': {
+      width: 48,
+      height: 48
+    },
     marginRight: 0,
     borderRadius: 3,
     color: theme.palette.common.white,
@@ -182,7 +184,7 @@ class ProfileMenuIcon extends Component {
 
         <Button
           className={classNames(classes.button, {
-            'active': !!anchorEl
+            active: !!anchorEl
           })}
           aria-owns={open ? 'menu-appbar' : null}
           aria-haspopup="true"

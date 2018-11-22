@@ -247,10 +247,10 @@ export default class AssemblyStore {
 
     AssemblyService.rearrange(assembly.id, fromIndex, toIndex)
       .then(
-        (items) => {
+        () => {
           runInAction(() => {
             this.updating = false;
-            this.items = items
+            //this.items = items
           });
         },
         error => {

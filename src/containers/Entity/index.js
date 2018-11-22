@@ -10,7 +10,6 @@ import Button                     from '@material-ui/core/Button';
 import Divider                    from '@material-ui/core/Divider';
 import CircularProgress           from '@material-ui/core/CircularProgress';
 import Toolbar                    from '@material-ui/core/Toolbar';
-import Typography                 from '@material-ui/core/Typography';
 import AddIcon                    from '@material-ui/icons/AddCircle';
 import BusinessIcon               from '@material-ui/icons/Business';
 import MonetizationOnIcon         from '@material-ui/icons/MonetizationOn';
@@ -28,6 +27,7 @@ import { DrawerSection }          from 'components/Drawer';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import Assemblies                 from './components/Assemblies';
 import ErrorBoundary              from 'components/ErrorBoundary';
+import EmptyState                 from 'components/EmptyState';
 
 // import BusinessIcon from '@material-ui/icons/Business';
 
@@ -151,7 +151,6 @@ class Entity extends React.Component {
     this.props.viewStore.toggleBreadcrumbEntitiesContextMenu(event.currentTarget);
   };
 
-
   render() {
 
     const {
@@ -167,6 +166,20 @@ class Entity extends React.Component {
     } = this.props;
 
     const projectId = entity && entity.project.id;
+
+    const primaryAction = (
+      <Button
+        variant="outlined"
+        color="primary"
+        onClick={this.onAddFlow}
+      >Add a Flow
+      </Button>
+    );
+
+    const emptyStateProps = {
+      description: 'Nothing to show. Select a flow from the left pane or add a new one.',
+      primaryAction
+    };
 
     return (
       <div className={classes.root}>
@@ -200,7 +213,8 @@ class Entity extends React.Component {
 
           <Route exact path={match.path} render={() => (
             <div>
-              <Typography variant="caption" align="center" className={classes.empty}>Nothing to show. Add or select a flow from the Flows section.</Typography>
+              <br/><br/><br/>
+              <EmptyState {...emptyStateProps} />
             </div>
           )}/>
 

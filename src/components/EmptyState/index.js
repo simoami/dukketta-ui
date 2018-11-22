@@ -29,12 +29,12 @@ const styles = (theme) => {
     wideContainer: {
       margin: `${verticalMarginSize}px auto`,
       textAlign: 'center',
-      width: wideContainerWidth
+      maxWidth: wideContainerWidth
     },
     narrowContainer: {
       margin: `${verticalMarginSize}px auto`,
       textAlign: 'center',
-      width: narrowContainerWidth
+      maxWidth: narrowContainerWidth
     },
     header: {
       marginTop: 0,
@@ -147,7 +147,7 @@ class EmptyState extends React.Component {
             maxHeight={maxImageHeight}
           />
         )}
-        <Typography variant="h4" className={classes.header}>{header}</Typography>
+        <Typography variant="h5" className={classes.header}>{header}</Typography>
         {description &&
           <Typography variant="body1" className={classes.description}>{description}</Typography>
         }

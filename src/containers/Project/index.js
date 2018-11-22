@@ -222,6 +222,7 @@ class Project extends React.Component {
         <ConfirmationDialog
           title={`Remove '${this.props.viewStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
+          destructive={true}
           open={this.props.viewStore.isDeleteProjectPromptShown}
           onClose={() => this.props.viewStore.toggleDeleteProjectPrompt()}
           onConfirm={() => this.props.projectStore.destroy(this.props.viewStore.selected)}
@@ -230,6 +231,7 @@ class Project extends React.Component {
         <ConfirmationDialog
           title={`Remove '${this.props.viewStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
+          destructive={true}
           open={this.props.viewStore.isDeleteEntityPromptShown}
           onClose={() => this.props.viewStore.toggleDeleteEntityPrompt()}
           onConfirm={() => this.props.projectStore.deleteProjectEntity(this.props.viewStore.selected)}

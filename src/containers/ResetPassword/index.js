@@ -11,6 +11,7 @@ import Button           from '@material-ui/core/Button';
 import TextField        from '@material-ui/core/TextField';
 import InputAdornment   from '@material-ui/core/InputAdornment';
 import CircularProgress from '@material-ui/core/CircularProgress';
+import Typography       from '@material-ui/core/Typography/Typography';
 import PasswordStrength from 'components/PasswordStrength';
 import Logo             from 'components/Logo';
 
@@ -130,9 +131,9 @@ class ResetPassword extends Component {
           </header>
           { processed &&
           <div className="content">
-            <h2>Password changed!</h2>
+            <Typography variant="h6">Password changed!</Typography>
             <br/>
-            <h3>Your password has been successfully updated. You can now log in with your new password.</h3>
+            <Typography variant="body1">Your password has been successfully updated. You can now log in with your new password.</Typography>
             <Button component={Link}
               to="/login"
               variant="contained"
@@ -144,15 +145,15 @@ class ResetPassword extends Component {
           </div>
 
           }
-          {!processed &&
+          { !processed &&
         <div className="content">
           <form
             ref={form => (this.loginForm = form)}
             onSubmit={this.handleSubmit}
           >
 
-            <h3>To reset your password, enter a new one below. You will be logged in
-              with your new password.</h3>
+            <Typography variant="body1">To reset your password, enter a new one below. You will be logged in
+              with your new password.</Typography>
 
             <PasswordStrength
               value={ newPassword }

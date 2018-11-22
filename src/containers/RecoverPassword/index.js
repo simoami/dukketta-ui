@@ -9,6 +9,7 @@ import Paper            from '@material-ui/core/Paper';
 import Button           from '@material-ui/core/Button';
 import TextField        from '@material-ui/core/TextField';
 import CircularProgress from '@material-ui/core/CircularProgress';
+import Typography       from '@material-ui/core/Typography/Typography';
 import Logo             from 'components/Logo';
 import NotificationBar  from 'components/NotificationBar'
 
@@ -121,9 +122,9 @@ class RecoverPassword extends Component {
 
           { processed &&
         <div className="content">
-          <h2>Email sent!</h2>
+          <Typography variant="h6">Email sent!</Typography>
           <br/>
-          <h3>An email was sent to you with details to reset your password.</h3>
+          <Typography variant="body1">An email was sent to you with details to reset your password.</Typography>
         </div>
           }
 
@@ -134,8 +135,8 @@ class RecoverPassword extends Component {
               ref={ form => (this.loginForm = form) }
               onSubmit={ this.handleSubmit }
             >
-              <h3>Type the email you used to sign up for a Dukketta account
-              in order to recover your password.</h3>
+              <Typography variant="body1">Type the email you used to sign up for a Dukketta account
+                in order to recover your password.</Typography>
 
               <TextField
                 id="email"

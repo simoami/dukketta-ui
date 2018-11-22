@@ -1,9 +1,9 @@
 import React from 'react';
 import {inject, observer} from 'mobx-react';
-import {NavLink} from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {withStyles} from '@material-ui/core';
+import { withStyles } from '@material-ui/core';
 import { Draggable, Droppable } from 'react-beautiful-dnd';
 import List from '@material-ui/core/List/List';
 import ListItem from '@material-ui/core/ListItem/ListItem';
@@ -12,11 +12,13 @@ import ListItemText from '@material-ui/core/ListItemText/ListItemText';
 import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction/ListItemSecondaryAction';
 import Collapse from '@material-ui/core/Collapse/Collapse';
 import IconButton from '@material-ui/core/IconButton/IconButton';
+import Typography from '@material-ui/core/Typography';
 import DragIndicatorIcon from '@material-ui/icons/DragHandle';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import MoreVertIcon                     from '@material-ui/icons/MoreVert';
-import InflowIcon               from 'components/SvgIcons/Inflow';
-import OutflowIcon              from 'components/SvgIcons/Outflow';
+import MoreVertIcon from '@material-ui/icons/MoreVert';
+import InflowIcon from 'components/SvgIcons/Inflow';
+import OutflowIcon from 'components/SvgIcons/Outflow';
+// import AddIcon from '@material-ui/icons/AddCircle';
 
 const assemblyStyles = theme => ({
   assemblyContainer: {
@@ -72,7 +74,6 @@ const assemblyStyles = theme => ({
     display: '-webkit-box',
     '-webkit-line-clamp': 2,
     '-webkit-box-orient': 'vertical'
-
   },
   assemblyGutters: {
     paddingLeft: theme.spacing.unit,
@@ -94,6 +95,13 @@ const assemblyStyles = theme => ({
     cursor: 'grabbing',
     boxShadow: theme.shadows[8],
     backgroundColor: theme.standards.colors.gray[300]
+  },
+  emptyGroup: {
+    textAlign: 'center'
+  },
+  addFlowButton: {
+    //background: theme.palette.text.secondary,
+    //color: theme.palette.common.white
   },
   containerInDrag: {
   }
@@ -127,6 +135,11 @@ class Assembly extends React.Component {
     this.props.viewStore.toggleFlowContextMenu(event.currentTarget);
   };
 
+  onAddFlow = assembly => () => {
+
+    this.props.viewStore.setSelected(assembly);
+    this.props.viewStore.toggleCreateFlowDialog();
+  };
 
   render() {
 
@@ -249,10 +262,20 @@ class Assembly extends React.Component {
                         </Draggable>
                       ))}
                       {(!assembly.flows || !assembly.flows.length) && (
-                        <ListItem dense disableGutters>
+                        <ListItem
+                          className={classes.flow}
+                          button
+                          dense
+                          classes={{
+                            gutters: classes.flowGutters
+                          }}
+                          onClick={this.onAddFlow(assembly)}
+                        >
                           <ListItemText
-                            className="empty-list"
-                            secondary={'This group is empty.'}/>
+                            disableTypography
+                            className={`label-primary ${classes.secondary}`}
+                            secondary={<Typography variant="caption" align="center">No flows in group</Typography>}
+                          />
                         </ListItem>
                       )}
                     </List>

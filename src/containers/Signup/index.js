@@ -11,6 +11,7 @@ import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import InputAdornment from '@material-ui/core/InputAdornment';
+import Typography from '@material-ui/core/Typography/Typography';
 import NotificationBar from 'components/NotificationBar'
 import PasswordStrength from 'components/PasswordStrength';
 import Logo from 'components/Logo';
@@ -130,7 +131,7 @@ class SignupPage extends React.Component {
           >
             <div className="content">
 
-              <h1>Create an account</h1>
+              <Typography variant="h5">Create an account</Typography>
 
               <TextField
                 autoComplete="username"

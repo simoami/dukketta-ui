@@ -15,6 +15,7 @@ import VisibilityOff from '@material-ui/icons/VisibilityOff';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Logo from 'components/Logo';
 import NotificationBar from 'components/NotificationBar'
+import Typography from '@material-ui/core/Typography';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -123,7 +124,7 @@ class LoginPage extends Component {
           >
             <div className="content">
 
-              <h1>Log in to Dukketta</h1>
+              <Typography variant="h5">Log in to Dukketta</Typography>
 
               <TextField
                 id="email"
