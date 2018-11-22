@@ -16,6 +16,7 @@ import ListItemAvatar             from '@material-ui/core/ListItemAvatar';
 import ListItemSecondaryAction  from '@material-ui/core/ListItemSecondaryAction';
 import ListItemText             from '@material-ui/core/ListItemText';
 import ListSubheader            from '@material-ui/core/ListSubheader';
+import Typography               from '@material-ui/core/Typography';
 import MoreVertIcon             from '@material-ui/icons/MoreVert';
 import BusinessIcon             from '@material-ui/icons/Business';
 import EntityIcon               from './icon-entity.png';
@@ -82,6 +83,7 @@ class ProjectCard extends Component {
       <div className={styles}>
         <Card className="card" key={project.id}>
           <CardHeader
+            disableTypography
             avatar={
               <BusinessIcon aria-label="Project" className="icon"/>
             }
@@ -100,11 +102,10 @@ class ProjectCard extends Component {
                   aria-haspopup="true"
                   onClick={(e) => this.onShowProjectMenu(project)(e)}
                 ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
-
               </div>
             }
-            title={project.name}
-            subheader={project.description}
+            title={<Typography variant="h6">{project.name}</Typography>}
+            subheader={<Typography variant="body2" color="textSecondary">{project.description}</Typography>}
           />
           <CardContent className={classes.cardContent}>
             <div className="row-details">
@@ -112,7 +113,6 @@ class ProjectCard extends Component {
                 {project.entities.map(entity => (
                   <ListItem
                     key={entity.id}
-                    dense
                     button
                     className="entity"
                     component={Link}

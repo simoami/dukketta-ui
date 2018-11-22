@@ -230,15 +230,15 @@ theme = {
         marginRight: '0.8rem'
       },
       title: {
-        fontWeight: theme.typography.fontWeightLight,
-        fontSize: '1.2rem',
-        lineHeight: '1.4em'
+        // fontWeight: theme.typography.fontWeightLight,
+        // fontSize: '1.2rem',
+        // lineHeight: '1.4em'
       },
       subheader: {
-        fontWeight: theme.typography.fontWeightRegular,
-        fontSize: '0.7rem',
-        lineHeight: '1.4em',
-        color: '#6C747D'
+        //fontWeight: theme.typography.fontWeightRegular,
+        //fontSize: '0.7rem',
+        //lineHeight: '1.4em',
+        //color: '#6C747D'
       }
     },
     MuiDialogTitle: {
@@ -330,9 +330,9 @@ theme = {
       }
     },
     MuiListItem: {
-      gutters,
+      //gutters,
       root: {
-        height: 'auto'
+        //height: 'auto'
       }
     },
     MuiListItemIcon: {
@@ -342,10 +342,10 @@ theme = {
     },
     MuiListItemText: {
       dense: {
-        fontSize: '0.75rem'
+        //fontSize: '0.75rem'
       },
       textDense: {
-        fontWeight: theme.typography.fontWeightRegular
+        //fontWeight: theme.typography.fontWeightRegular
       }
     },
     MuiListSubheader: {
@@ -355,8 +355,8 @@ theme = {
         // paddingRight: 0,
         paddingLeft: theme.spacing.unit * 2,
         paddingRight: theme.spacing.unit * 2,
-        fontWeight: theme.typography.fontWeightMedium,
-        fontSize: '0.75rem',
+        //fontWeight: theme.typography.fontWeightMedium,
+        //fontSize: '0.75rem',
         [theme.breakpoints.up('sm')]: {
           // paddingLeft: 0,
           // paddingRight: 0,
