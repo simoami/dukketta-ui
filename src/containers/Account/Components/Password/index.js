@@ -64,6 +64,8 @@ class Password extends React.Component {
     dirty: false
   };
 
+  validPassword = false;
+
   onChange = name => event => {
 
     let { target: { value } } = event;
@@ -190,7 +192,6 @@ class Password extends React.Component {
           </Grid>
           <Grid item xs={12} md={6} />
         </Grid>
-
 
         <Grid container spacing={24}>
           <Grid item xs={12} className={classes.actionBar}>
