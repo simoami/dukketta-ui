@@ -119,7 +119,7 @@
   "account.password.section.changePassword": "Change My Password",
   "account.password.currentPassword": "Current Password",
   "account.password.newPassword": "New Password",
-  "account.password.verifyNewPassword": "Verify New Password",
+  "account.password.repeatNewPassword": "Repeat New Password",
   "account.password.updatePassword": "Update Password"
 
 }

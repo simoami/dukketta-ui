@@ -26,7 +26,8 @@ const styles = theme => ({
   },
   verifyEmailRow: {
     display: 'flex',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginTop: theme.spacing.unit * 2
   },
   verifyEmailInstructions: {
     flex: 1,
@@ -194,7 +195,7 @@ class Profile extends React.Component {
           <FormattedMessage id="account.profile.section.verifyAccount"/>
         </Typography>
 
-        <Typography variant="subtitle1">
+        <Typography variant="body1">
           <FormattedMessage id="account.profile.section.verifyAccount.description"/>
         </Typography>
 
@@ -202,17 +203,17 @@ class Profile extends React.Component {
           {profile && profile.emailVerified &&
           <Grid item xs={12} className={classes.verifyEmailRow}>
             <CheckCircleIcon className={classes.checkIcon}/>
-            <div className={classes.verifyEmailInstructions}>
+            <Typography variant="body1" className={classes.verifyEmailInstructions}>
               <FormattedMessage id="account.profile.verifyAccount.verified"/>
-            </div>
+            </Typography>
           </Grid>
           }
 
           {profile && !profile.emailVerified &&
           <Grid item xs={12} className={classes.verifyEmailRow}>
-            <div className={classes.verifyEmailInstructions}>
+            <Typography variant="body1" className={classes.verifyEmailInstructions}>
               <FormattedMessage id="account.profile.verifyAccount.instructions"/>
-            </div>
+            </Typography>
             <Button variant="outlined" color="secondary" onClick={this.onResend} className={classes.button}>
               {processing && action === 'resend' ? <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> : <FormattedMessage id="account.profile.verifyAccount.resendLink" />}
             </Button>
