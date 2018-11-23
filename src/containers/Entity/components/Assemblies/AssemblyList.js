@@ -151,10 +151,10 @@ class AssemblyList extends React.Component {
         >
           <MenuItem onClick={this.onShowCreateFlowDialog}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
           <Divider/>
-          <MenuItem onClick={viewStore.toggleRenameAssemblyDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
-          <MenuItem onClick={viewStore.toggleAssemblyContextMenu}><FileCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <MenuItem onClick={viewStore.toggleRenameAssemblyDialog}><EditIcon className={classes.leftIcon}/>Rename Group</MenuItem>
+          <MenuItem onClick={viewStore.toggleAssemblyContextMenu}><FileCopyIcon className={classes.leftIcon}/>Duplicate Group</MenuItem>
           <Divider/>
-          <MenuItem onClick={viewStore.toggleDeleteAssemblyPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+          <MenuItem onClick={viewStore.toggleDeleteAssemblyPrompt}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
         </Menu>
 
         <Menu
@@ -165,23 +165,23 @@ class AssemblyList extends React.Component {
           open={viewStore.isFlowContextMenuShown}
           onClose={viewStore.toggleFlowContextMenu}
         >
-          <MenuItem onClick={viewStore.toggleFlowContextMenu}><FileCopyIcon className={classes.leftIcon}/>Make a Copy</MenuItem>
+          <MenuItem onClick={viewStore.toggleFlowContextMenu}><FileCopyIcon className={classes.leftIcon}/>Duplicate Flow</MenuItem>
           <Divider/>
-          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
         </Menu>
 
         <ConfirmationDialog
           open={viewStore.isDeleteAssemblyPromptShown}
-          title={`Remove '${selectedName}'?`}
-          subheading={'Are you sure you want to remove this item?'}
+          title={`Delete '${selectedName}'?`}
+          subheading={'Are you sure you want to delete this item?'}
           destructive={true}
           onConfirm={this.onConfirmDeleteAssembly}
           onClose={viewStore.toggleDeleteAssemblyPrompt}
         />
         <ConfirmationDialog
           open={viewStore.isDeleteFlowPromptShown}
-          title={`Remove '${selectedName}'?`}
-          subheading={'Are you sure you want to remove this item?'}
+          title={`Delete '${selectedName}'?`}
+          subheading={'Are you sure you want to delete this item?'}
           destructive={true}
           onConfirm={this.onConfirmDeleteFlow}
           onClose={viewStore.toggleDeleteFlowPrompt}
