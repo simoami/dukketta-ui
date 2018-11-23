@@ -95,7 +95,9 @@ export default class AssemblyStore {
           runInAction(() => {
             this.creating = false;
             this.item = Object.assign({ flows: [] }, item);
-            this.items.push(this.item);
+            const items = this.items.toJSON();
+            items.push(this.item);
+            this.items = items;
             this.notificationStore.info(`Group "${this.item.name}" successfully created`);
           });
         },
@@ -125,8 +127,10 @@ export default class AssemblyStore {
           runInAction(() => {
             this.updating = false;
             this.item = item;
-            const idx = this.items.findIndex(i => i.id === item.id);
-            this.items[idx] = Object.assign({ flows: this.items[idx].flows }, item);
+            const items = this.items.toJSON();
+            const idx = items.findIndex(i => i.id === item.id);
+            items[idx] = Object.assign({ flows: this.items[idx].flows }, item);
+            this.items = items;
             this.notificationStore.info(`Group "${item.name}" successfully updated`);
           });
         },
@@ -208,9 +212,11 @@ export default class AssemblyStore {
 
     const flowId = item.id;
     const assemblyId = item.assemblyId;
-    const assembly = this.items.find(p => p.id === assemblyId);
+    const items = this.items.toJSON();
+    const assembly = items.find(p => p.id === assemblyId);
     if (assembly) {
       assembly.flows.replace(assembly.flows.filter(e => e.id !== flowId));
+      this.items = items;
     }
   }
 
@@ -218,9 +224,11 @@ export default class AssemblyStore {
   addFlowToAssemblies(item) {
 
     const assemblyId = item.assemblyId;
-    const assembly = this.items.find(p => p.id === assemblyId);
+    const items = this.items.toJSON();
+    const assembly = items.find(p => p.id === assemblyId);
     if (assembly) {
       assembly.flows = (assembly.flows || []).concat(item);
+      this.items = items;
     }
   }
 
@@ -228,10 +236,12 @@ export default class AssemblyStore {
   updateFlowInAssemblies(item) {
 
     const assemblyId = item.assemblyId;
-    const assembly = this.items.find(p => p.id === assemblyId);
+    const items = this.items.toJSON();
+    const assembly = items.find(p => p.id === assemblyId);
     if (assembly) {
       const idx = assembly.flows.findIndex(i => i.id === item.id);
       assembly.flows[idx] = item;
+      this.items = items;
     }
   }
 
