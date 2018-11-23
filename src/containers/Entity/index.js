@@ -66,7 +66,7 @@ const styles = theme => ({
     marginBottom: -theme.spacing.unit
   },
   leftIcon: {
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing.unit * 2
   }
 });
 

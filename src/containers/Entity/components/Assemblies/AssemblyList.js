@@ -22,7 +22,7 @@ import Assembly               from './Assembly';
 
 const styles = (theme) => ({
   leftIcon: {
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing.unit * 2
   },
   containerInDrag: {
   }

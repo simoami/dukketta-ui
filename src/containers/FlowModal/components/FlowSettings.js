@@ -29,7 +29,7 @@ const localeMapping = {
 
 const styles = theme => ({
   leftIcon: {
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing.unit * 2
   },
   flexContainer: {
     display: 'flex'

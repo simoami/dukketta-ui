@@ -475,6 +475,11 @@ theme = {
       }
     },
     MuiMenuItem: {
+      root: {
+        ...theme.typography.body2,
+        fontWeight: theme.typography.fontWeightRegular,
+        height: 24
+      },
       selected: {
         color: theme.palette.common.white
       }
