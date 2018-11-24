@@ -135,8 +135,10 @@ class RecoverPassword extends Component {
               ref={ form => (this.loginForm = form) }
               onSubmit={ this.handleSubmit }
             >
-              <Typography variant="body1">Type the email you used to sign up for a Dukketta account
-                in order to recover your password.</Typography>
+              <Typography variant="h5" paragraph>Trouble signing in?</Typography>
+
+              <Typography variant="body1">Don't worry, we've got your back! Just enter your email address
+                and we'll send you a link with which you can reset your password.</Typography>
 
               <TextField
                 id="email"
