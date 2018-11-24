@@ -251,8 +251,9 @@ export default class FlowStore {
       { id: 'non-operating-income', name: 'Non-operating Income', flowType: 'inflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 10 },
       { id: 'non-operating-expense', name: 'Non-operating Expense',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'indirect',	balanceSheet: 'retained-earnings', sortOrder: 11 },
       { id: 'taxes-operating', name: 'Taxes - Operating',	flowType: 'outflow', cashFlow: 'operating', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 12 },
-      { id: 'taxes-non-operating', name: 'Taxes - Non Operating',	flowType: 'outflow', cashFlow: 'financing,investing', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 13 },
-      { id: 'dividends', name: 'Dividends',	flowType: 'outflow', cashFlow: 'financing', profitLoss: 'dividends', balanceSheet: 'retained-earnings', sortOrder: 14 }
+      { id: 'taxes-financing', name: 'Taxes - Financing',	flowType: 'outflow', cashFlow: 'financing', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 13 },
+      { id: 'taxes-investing', name: 'Taxes - Investing',	flowType: 'outflow', cashFlow: 'investing', profitLoss: 'taxes', balanceSheet: 'retained-earnings', sortOrder: 14 },
+      { id: 'dividends', name: 'Dividends',	flowType: 'outflow', cashFlow: 'financing', profitLoss: 'dividends', balanceSheet: 'retained-earnings', sortOrder: 15 }
     ];
   }
 
