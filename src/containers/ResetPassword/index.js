@@ -212,14 +212,6 @@ class ResetPassword extends Component {
           </form>
         </div>
           }
-          <footer>
-            {!processed &&
-          <div>
-            <span><Link to="/recover-password">Forgot Password?</Link></span>
-            <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
-          </div>
-            }
-          </footer>
         </Paper>
       </div>
     );

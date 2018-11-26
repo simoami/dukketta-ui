@@ -108,7 +108,7 @@ export default class FlowSeasonalityStore {
   }
 
   isYearValid(year) {
-    return Math.abs(this.getTotalByRow(year - 1) - 1) < 0.00001;
+    return Math.abs(this.getTotalByRow(year - 1) - 100) < 0.001;
   }
 
   isValid() {

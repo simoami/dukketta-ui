@@ -144,7 +144,7 @@ class Seasonality extends React.Component {
       };
       for (let p = 0; p < 12; p++) {
         const period = p + 1;
-        row[`p${period}`] = seasonality[p + y * 12] * 100; // scale up to percent rendering / editing
+        row[`p${period}`] = seasonality[p + y * 12]; // scale up to percent rendering / editing
       }
       rows.push(row);
     }
@@ -209,7 +209,7 @@ class Seasonality extends React.Component {
     const { classes } = this.props;
     const neutralValue = 0.1;
     // scale value to approach full color on small values
-    let value = Math.sqrt(params.value / 100);
+    let value = Math.sqrt(params.value);
     value = neutralValue + (1 - neutralValue) * value;
 
     return params.value ? <div>
@@ -223,7 +223,7 @@ class Seasonality extends React.Component {
     const { dependentValues: { rowIdx, total = 0 } } = params;
 
     const { classes, flowSeasonalityStore } = this.props;
-    const value = total ? <FormattedNumber format="percent" value={ total } /> : '--';
+    const value = total ? <FormattedNumber format="percent" value={ total / 100 } /> : '--';
     let showWarning = false;
     let showValid = false;
     let message = '';
@@ -272,7 +272,7 @@ class Seasonality extends React.Component {
 
     const { data } = this.props;
     const dataIndex = (cellKey.substr(1) - 1) + rowIdx * 12;
-    let value = Math.min(1, Math.max(0, parseFloat(updated) / 100 || 0)); // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    let value = Math.min(100, Math.max(0, parseFloat(updated) || 0)); // "or zero" prevents NaN from spreading to viewModel and breaking totals
     //value = Math.round(value * 1000000) / 1000000;
     const oldValue = parseFloat(data.seasonality[dataIndex]) || 0;
     if (value !== oldValue) {
