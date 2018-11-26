@@ -157,15 +157,16 @@ export default class FlowForecastingStore {
 
     forecasting.priceGrowthValues.forEach((v, index) => {
 
-      const priceGrowth = forecasting.priceGrowthValues[index];
-      const quantityGrowth = forecasting.quantityGrowthValues[index];
-      const priceGrowthType = forecasting.priceGrowthType[index];
-      const quantityGrowthType = forecasting.quantityGrowthType[index];
+      const isFirst = index === 0;
+      const priceGrowth = isFirst ? unitPrice : forecasting.priceGrowthValues[index];
+      const quantityGrowth = isFirst ? initialQuantity : forecasting.quantityGrowthValues[index];
+      const priceGrowthType = isFirst ? 'flat' : forecasting.priceGrowthType[index];
+      const quantityGrowthType = isFirst ? 'flat' : forecasting.quantityGrowthType[index];
 
       const priorPrice = index === 0 ? (unitPrice || 0) : priceArray[index - 1];
       const priorQuantity = index === 0 ? (initialQuantity || 0) : quantityArray[index - 1];
-      const price = priceGrowthType === 'percent' ? Math.round(priorPrice * (100 + priceGrowth)) / 100 : priceGrowth;
-      const quantity = quantityGrowthType === 'percent' ? Math.round(priorQuantity * (100 + quantityGrowth)) / 100 : quantityGrowth;
+      const price = isFirst ? unitPrice : priceGrowthType === 'percent' ? Math.round(priorPrice * (100 + priceGrowth)) / 100 : priceGrowth;
+      const quantity = isFirst ? initialQuantity : quantityGrowthType === 'percent' ? Math.round(priorQuantity * (100 + quantityGrowth)) / 100 : quantityGrowth;
 
       priceArray.push(price);
       quantityArray.push(quantity);
