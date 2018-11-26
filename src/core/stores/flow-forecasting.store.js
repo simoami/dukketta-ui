@@ -164,8 +164,8 @@ export default class FlowForecastingStore {
 
       const priorPrice = index === 0 ? (unitPrice || 0) : priceArray[index - 1];
       const priorQuantity = index === 0 ? (initialQuantity || 0) : quantityArray[index - 1];
-      const price = priceGrowthType === 'percent' ? Math.round(priorPrice * (100 + priceGrowth)) / 100 : priorPrice + priceGrowth;
-      const quantity = quantityGrowthType === 'percent' ? Math.round(priorQuantity * (100 + quantityGrowth)) / 100 : priorQuantity + quantityGrowth;
+      const price = priceGrowthType === 'percent' ? Math.round(priorPrice * (100 + priceGrowth)) / 100 : priceGrowth;
+      const quantity = quantityGrowthType === 'percent' ? Math.round(priorQuantity * (100 + quantityGrowth)) / 100 : quantityGrowth;
 
       priceArray.push(price);
       quantityArray.push(quantity);

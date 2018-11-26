@@ -162,7 +162,7 @@ class PriceGrowth extends React.Component {
     const growthType = data.priceGrowthType;
     const isFirst = column.colIdx === 1;
 
-    const valueSign = value > 0 ? '+' : '';
+    const valueSign = ''; //value > 0 ? '+' : '';
 
     const percentValue = <FormattedNumber format="percent" value={value / 100} />;
     const flatValue =  <span>{valueSign}<FormattedNumber format="decimal" value={value} /></span>;
@@ -202,7 +202,7 @@ class PriceGrowth extends React.Component {
 
   checkCellEditable = (col, rowData) => {
 
-    return col.key !== 'p1' && rowData.key !== 'total';
+    return rowData.key !== 'total';
   };
 
   onRowUpdated = ({ rowIdx, cellKey, updated }) => {
