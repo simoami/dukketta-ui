@@ -10,7 +10,6 @@ const styles = () => ({
     overflowX: 'auto',
     overflowY: 'hidden',
     '-webkit-overflow-scrolling': 'touch',
-    display: 'table',
     width: '100%',
     margin: 'auto'
   }
