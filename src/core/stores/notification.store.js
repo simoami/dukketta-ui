@@ -3,7 +3,7 @@ import { observable, action } from 'mobx';
 export default class NotificationStore {
 
   @observable messageInfo = null;
-  @observable duration = 2000;
+  @observable duration = 4000;
 
   @action
   info(message) {
@@ -12,7 +12,7 @@ export default class NotificationStore {
       type: 'info'
     };
     this.message = message;
-    this.duration = 4000;
+    this.duration = 6000;
   }
 
   @action
@@ -21,7 +21,7 @@ export default class NotificationStore {
       message,
       type: 'success'
     };
-    this.duration = 4000;
+    this.duration = 6000;
   }
 
   @action
@@ -30,7 +30,7 @@ export default class NotificationStore {
       message,
       type: 'warning'
     };
-    this.duration = 5000;
+    this.duration = 7000;
   }
 
   @action

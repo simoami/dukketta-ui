@@ -31,7 +31,9 @@ const styles = theme => ({
     zIndex: 1,
     overflow: 'hidden',
     position: 'relative',
-    display: 'flex'
+    display: 'flex',
+    alignItems: 'stretch',
+    boxSizing: 'border-box'
   },
   leftIcon: {
     marginRight: theme.spacing.unit * 2

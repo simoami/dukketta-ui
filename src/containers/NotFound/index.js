@@ -13,7 +13,9 @@ const styles = theme => ({
     zIndex: 1,
     overflow: 'hidden',
     position: 'relative',
-    display: 'flex'
+    display: 'flex',
+    alignItems: 'stretch',
+    boxSizing: 'border-box'
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1

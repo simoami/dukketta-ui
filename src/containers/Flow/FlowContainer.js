@@ -36,9 +36,7 @@ class FlowContainer extends React.Component {
     if (deletedRecord && flowId === deletedRecord.id) {
       return <Redirect to={parentUrl} />
     }
-    return (<div>
-      { children }
-    </div>);
+    return children;
   }
 }
 

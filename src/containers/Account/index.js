@@ -20,7 +20,9 @@ const styles = theme => ({
     zIndex: 1,
     overflow: 'hidden',
     position: 'relative',
-    display: 'flex'
+    display: 'flex',
+    alignItems: 'stretch',
+    boxSizing: 'border-box'
   },
   content: theme.mixins.gutters({
     paddingTop: 25,

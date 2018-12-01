@@ -9,8 +9,7 @@ const styles = theme => ({
   root: {
     flexGrow: 1,
     backgroundColor: theme.palette.background.default,
-    minWidth: 0, // So the Typography noWrap works
-    height: '100vh'
+    minWidth: 0 // So the Typography noWrap works
   },
   gutters: theme.mixins.gutters(),
   toolbar: {
@@ -18,7 +17,9 @@ const styles = theme => ({
     position: 'relative'
   },
   scrollView: {
-    height: `calc(100vh - ${theme.mixins.toolbar.minHeight * 2}px)`
+    height: `calc(100% - ${theme.mixins.toolbar.minHeight * 2}px)`,
+    boxSizing: 'border-box',
+    '-webkit-overflow-scrolling': 'touch'
   },
   shadow: {
     boxShadow: '0 2px 4px rgba(0,0,0,0.04)',

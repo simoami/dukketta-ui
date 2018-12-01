@@ -7,10 +7,11 @@ import { Provider }           from './ReportConfigContext';
 
 const styles = () => ({
   root: {
-    overflow: 'auto'
-  },
-  wrapper: {
+    overflowX: 'auto',
+    overflowY: 'hidden',
+    '-webkit-overflow-scrolling': 'touch',
     display: 'table',
+    width: '100%',
     margin: 'auto'
   }
 });
@@ -25,10 +26,8 @@ class Report extends React.PureComponent {
     return (
       <Provider value={config}>
         <div className={classes.root}>
-          <div className={classes.wrapper}>
-            <ReportHeaderRow columns={columns} period={period} startPeriod={startPeriod}/>
-            {children}
-          </div>
+          <ReportHeaderRow columns={columns} period={period} startPeriod={startPeriod}/>
+          {children}
         </div>
       </Provider>
     );

@@ -38,7 +38,9 @@ const styles = theme => ({
     zIndex: 1,
     overflow: 'hidden',
     position: 'relative',
-    display: 'flex'
+    display: 'flex',
+    alignItems: 'stretch',
+    boxSizing: 'border-box'
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1
@@ -114,6 +116,10 @@ class Entity extends React.Component {
     this.props.viewStore.hideLoadingMask();
   }
 
+  componentWillUnmount() {
+    // enableBodyScroll(this.targetRef.current);
+  }
+
   componentDidUpdate(prevProps) {
 
     if (this.props.entityId !== prevProps.entityId) {
@@ -130,14 +136,6 @@ class Entity extends React.Component {
     this.props.viewStore.setSelected(null); // prevent previously selected assembly from being used here.
     this.props.viewStore.toggleCreateFlowDialog();
   };
-
-  getFlowHeader(props, classes) {
-    return (<React.Fragment>
-      <FlowHeader {...props} />
-      <FlowTabs {...props} />
-      <div className={classes.divider}><Divider/></div>
-    </React.Fragment>)
-  }
 
   onBCEntityClick = entity => event => {
 
@@ -189,12 +187,6 @@ class Entity extends React.Component {
             <Assemblies entityBasePath={match.url} entityId={entityId} projectId={projectId} />
           </DrawerSection>
         }>
-
-          {/*<Panel square>*/}
-          {/*<PanelHeader title={entity ? entity.name : '-'} subtitle={() => (*/}
-          {/*<span><BusinessIcon aria-label="Project" className="icon"/>{entity ? entity.project.name : '-'}</span>*/}
-          {/*)} />*/}
-          {/*</Panel>*/}
         </Header>
 
         <Content topToolbar={(
@@ -221,7 +213,11 @@ class Entity extends React.Component {
           <Route path={`${match.path}/flow/:flowId`} render={ props => (
             <ErrorBoundary>
               <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
-                { this.getFlowHeader(props, classes) }
+
+                <FlowHeader {...props} />
+                <FlowTabs {...props} />
+                <Divider />
+
                 <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing flowId={props.match.params.flowId} {...props} />) } />
                 <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting flowId={props.match.params.flowId} {...props} />) } />
                 <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput flowId={props.match.params.flowId} {...props} />) } />
@@ -260,7 +256,6 @@ class Entity extends React.Component {
               onClick={this.onBCEntitySelect}><MonetizationOnIcon className={classes.leftIcon}/>{e.name}</MenuItem>
           ))}
         </Menu>
-
       </div>
     );
   }
