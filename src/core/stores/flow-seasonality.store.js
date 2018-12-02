@@ -140,22 +140,25 @@ export default class FlowSeasonalityStore {
   @action.bound
   fillEqually(rowIndex) {
     const offset = rowIndex * 12;
+    const seasonality = this.viewModel.seasonality.toJSON();
     // round to 4 decimal digits
     const monthValue = Math.round(100 / 12 * 10000) / 10000;
     let sum = 0;
     let i = offset;
     for (; i < offset + 11; i++) {
       sum = sum + monthValue;
-      this.viewModel.seasonality[i] = monthValue;
+      seasonality[i] = monthValue;
     }
     // fill the last value to tally up to 100%
-    this.viewModel.seasonality[i] = 100 - sum;
+    seasonality[i] = 100 - sum;
+    this.viewModel.seasonality = seasonality;
   }
 
   @action.bound
   fillZerosEqually(rowIndex) {
     const offset = rowIndex * 12;
-    const values = this.viewModel.seasonality.slice(offset, offset + 12);
+    const seasonality = this.viewModel.seasonality.toJSON();
+    const values = seasonality.slice(offset, offset + 12);
     const zeroCount = values.filter(x => x === 0).length;
     const total = this.getTotalByRow(rowIndex);
     if (total >= 100) {
@@ -175,18 +178,21 @@ export default class FlowSeasonalityStore {
     for (let i = 0; i < indexes.length; i++) {
       sum = sum + monthValue;
       index = indexes[i] + offset;
-      this.viewModel.seasonality[index] = monthValue;
+      seasonality[index] = monthValue;
     }
     // fill the last value to tally up to 100%
-    this.viewModel.seasonality[index] = monthValue + 100 - sum;
+    seasonality[index] = monthValue + 100 - sum;
+    this.viewModel.seasonality = seasonality;
   }
 
   @action.bound
   clearValues(rowIndex) {
     const offset = rowIndex * 12;
+    const seasonality = this.viewModel.seasonality.toJSON();
     for (let i = offset; i < offset + 12; i++) {
-      this.viewModel.seasonality[i] = 0;
+      seasonality[i] = 0;
     }
+    this.viewModel.seasonality = seasonality;
   }
 
 }
