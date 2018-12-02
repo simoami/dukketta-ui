@@ -310,7 +310,7 @@ class Seasonality extends React.Component {
     return actions;
   };
 
-  onShowOptionsMenu = (rowIdx) => event => {
+  onShowOptionsMenu = rowIdx => event => {
 
     this.props.viewStore.setSelected({ rowIdx });
     this.props.viewStore.toggleSeasonalityOptionsContextMenu(event.currentTarget);
