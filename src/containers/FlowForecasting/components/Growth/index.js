@@ -61,12 +61,17 @@ const styles = theme => ({
       justifyContent: 'center'
     }
   },
-  percentValue: {
+  percentContainer: {
     position: 'absolute',
-    bottom: 3,
-    width: 60,
+    left: 0,
+    right: 0
+  },
+  percentValue: {
+    display: 'inline-block',
+    minWidth: 50,
+    paddingLeft: theme.spacing.unit / 4,
+    paddingRight: theme.spacing.unit / 4,
     textAlign: 'center',
-    left: 'calc(50% - 30px)',
     borderRadius: 2,
     lineHeight: 1.5,
     background: theme.standards.colors.gray[100],
@@ -196,7 +201,7 @@ class Growth extends React.Component {
     return (
       <div className={classes.growthValue}>
         <Typography variant="body2" color={isFirst && rowData.key === 'priceGrowth' ? 'textSecondary' : 'textPrimary'}>{ value }</Typography>
-        { !isFirst && <Typography variant="overline" className={classes.percentValue}>{ formattedGrowth }</Typography> }
+        { !isFirst && <div className={classes.percentContainer}><Typography variant="overline" className={classes.percentValue}>{ formattedGrowth }</Typography></div> }
       </div>
     );
   };
