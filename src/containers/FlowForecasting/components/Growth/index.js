@@ -270,9 +270,9 @@ class Growth extends React.Component {
   }
 
   evaluateExpression(value, oldValue) {
-    const parsedExpression = String(value).replace(/[0-9.]+%/g, (v) => {
+    const parsedExpression = String(value).replace(/[+\-0-9.]+%/g, (v) => {
       const percent = parseFloat(v);
-      return percent * oldValue / 100;
+      return (100 + percent) * oldValue / 100;
     });
     return eval(parsedExpression);
   }
