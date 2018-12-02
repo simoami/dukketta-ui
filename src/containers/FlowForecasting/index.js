@@ -10,13 +10,11 @@ import Typography                       from '@material-ui/core/Typography';
 import Button                           from '@material-ui/core/Button';
 import CircularProgress                 from '@material-ui/core/CircularProgress';
 import Grid                             from '@material-ui/core/Grid';
-import TextField                        from '@material-ui/core/TextField';
 import Divider                          from '@material-ui/core/Divider';
 import Toolbar                          from '@material-ui/core/Toolbar';
 import Chip                             from '@material-ui/core/Chip';
 import HelpIcon                         from 'components/HelpIcon';
-import PriceGrowth                      from './components/PriceGrowth';
-import QuantityGrowth                   from './components/QuantityGrowth';
+import Growth                           from './components/Growth';
 import Seasonality                      from './components/Seasonality';
 
 const styles = theme => ({
@@ -49,7 +47,6 @@ class FlowForecasting extends React.Component {
 
   state = {
     viewType: 'yearly',
-    initialQuantityError: null,
     showSeasonality: false
   };
 
@@ -76,35 +73,6 @@ class FlowForecasting extends React.Component {
     this.props.flowForecastingStore.getByFlowId(id);
   };
 
-  onChange = name => event => {
-
-    let { target: { value } } = event;
-    const { flowForecastingStore, properties } = this.props;
-
-    if (name === 'initialQuantity') {
-      value = parseInt(value, 10) || value || '';
-      properties[name] = value;
-      flowForecastingStore.regenerateValues(properties.unitPrice, properties.initialQuantity);
-    }
-    this.isValid(name, value);
-  };
-
-  isValid = (name, value) => {
-
-    let initialQuantityError;
-
-    if (name === 'initialQuantity') {
-      if (!String(value).length) {
-        initialQuantityError = 'initial Quantity is required';
-      }
-      if (value < 0) {
-        initialQuantityError = 'Value must be positive';
-      }
-    }
-    this.setState({ initialQuantityError });
-    return !initialQuantityError;
-  };
-
   toggleEditSeasonality = () => {
     this.setState(({ showSeasonality}) => {
       return { showSeasonality: !showSeasonality};
@@ -115,13 +83,14 @@ class FlowForecasting extends React.Component {
 
     const { forecasting, flowForecastingStore, properties: { unitPrice, initialQuantity } } = this.props;
     const rowValues = forecasting[`${growthKey}Values`].toJSON(); // copy existing row data
-    const rowTypes = forecasting[`${growthKey}Type`].toJSON(); // copy existing row data
     rowValues[dataIndex] = data.value; // change cell data in row.
-    rowTypes[dataIndex] = data.type;
     // replace entire row for record to be marked as dirty
     forecasting[`${growthKey}Values`] = rowValues;
-    forecasting[`${growthKey}Type`] = rowTypes;
     flowForecastingStore.regenerateValues(unitPrice, initialQuantity);
+  };
+
+  getCellActions = () => {
+    return [];
   };
 
   onSave = () => {
@@ -150,7 +119,7 @@ class FlowForecasting extends React.Component {
 
   render() {
 
-    const { initialQuantityError, viewType, showSeasonality } = this.state;
+    const { viewType, showSeasonality } = this.state;
     const { classes, flowId, forecasting, properties, updatingProperties, updatingPricing } = this.props;
 
     const isDirty = forecasting.isDirty || properties.isDirty;
@@ -166,37 +135,9 @@ class FlowForecasting extends React.Component {
             </Grid>
 
             <Grid item xs={12}>
-              <Typography variant="subtitle1"><FormattedMessage id="flows.common.initialQuantity.label" /></Typography>
-              <Typography variant="body1">Specify the starting quantity on the first year.</Typography>
-              <TextField
-                type="number"
-                margin="none"
-                helperText={initialQuantityError}
-                error={!!initialQuantityError}
-                value={String(properties.initialQuantity) || ''}
-                onChange={this.onChange('initialQuantity')}
-              />
-            </Grid>
-            <Grid item xs={12}>
               <Toolbar disableGutters>
                 <Typography variant="subtitle1">
-                  <FormattedMessage id="flows.forecasting.priceTrend.title" />
-                  <HelpIcon placement="right" text="Description tbd." />
-                </Typography>
-              </Toolbar>
-
-              <PriceGrowth
-                viewType={viewType}
-                onRowUpdated={this.onGrowthUpdated}
-                getCellActions={this.getCellActions}
-              />
-
-            </Grid>
-
-            <Grid item xs={12}>
-              <Toolbar disableGutters>
-                <Typography variant="subtitle1">
-                  <FormattedMessage id="flows.forecasting.quantityTrend.title" />
+                  <FormattedMessage id="flows.forecasting.title" />
                   <HelpIcon placement="right" text="Description tbd." />
                 </Typography>
                 <div style={{flex: 1}} />
@@ -210,13 +151,11 @@ class FlowForecasting extends React.Component {
 
               <Seasonality flowId={flowId} open={showSeasonality} onClose={this.toggleEditSeasonality} />
 
-              {!showSeasonality &&
-              <QuantityGrowth
+              <Growth
                 viewType={viewType}
                 onRowUpdated={this.onGrowthUpdated}
                 getCellActions={this.getCellActions}
               />
-              }
 
             </Grid>
 

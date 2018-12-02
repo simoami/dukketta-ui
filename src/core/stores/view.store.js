@@ -10,6 +10,7 @@ export default class ViewStore {
   @observable flowContextMenuEl = null;
   @observable flowPricingContextMenuEl = null;
   @observable flowPricingYearsMenuEl = null;
+  @observable flowGrowthContextMenuEl = null;
   @observable breadcrumbProjectsContextMenuEl = null;
   @observable breadcrumbEntitiesContextMenuEl = null;
   @observable seasonalityOptionsContextMenuShownEl = null;
@@ -20,6 +21,7 @@ export default class ViewStore {
   @observable isFlowContextMenuShown = false;
   @observable isFlowPricingContextMenuShown = false;
   @observable isFlowPricingYearsMenuShown = false;
+  @observable isFlowGrowthContextMenuShown = false;
   @observable isBreadcrumbProjectsContextMenuShown = false;
   @observable isBreadcrumbEntitiesContextMenuShown = false;
   @observable isSeasonalityOptionsContextMenuShown = false;
@@ -35,6 +37,7 @@ export default class ViewStore {
   @observable isRenameAssemblyDialogShown = false;
   @observable isCreateFlowDialogShown = false;
   @observable isAutofillPricingDialogShown = false;
+  @observable isAutofillGrowthDialogShown = false;
 
   @observable isMobileDrawerOpen = false;
 
@@ -98,6 +101,13 @@ export default class ViewStore {
     this.toggleContextMenus();
     this.isFlowPricingYearsMenuShown = !state;
     this.flowPricingYearsMenuEl = el;
+  };
+
+  @action toggleFlowGrowthContextMenu = (el) => {
+    const state = this.isFlowGrowthContextMenuShown;
+    this.toggleContextMenus();
+    this.isFlowGrowthContextMenuShown = !state;
+    this.flowGrowthContextMenuEl = el;
   };
 
   @action toggleBreadcrumbProjectsContextMenu = (el) => {
@@ -169,6 +179,11 @@ export default class ViewStore {
   @action toggleAutofillPricingDialog = () => {
     this.toggleContextMenus();
     this.isAutofillPricingDialogShown = !this.isAutofillPricingDialogShown;
+  };
+
+  @action toggleAutofillGrowthDialog = () => {
+    this.toggleContextMenus();
+    this.isAutofillGrowthDialogShown = !this.isAutofillGrowthDialogShown;
   };
 
   @action toggleMobileDrawer = () => {

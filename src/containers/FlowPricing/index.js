@@ -178,7 +178,7 @@ class FlowPricing extends React.Component {
 
   cellRenderer = (params) => {
 
-    return params.value ? this.props.intl.formatNumber(params.value, { format: 'decimal'}) : '–';
+    return params.value ? this.props.intl.formatNumber(params.value, { format: 'decimal'}) : '--';
   };
 
   periodHeaderRenderer = (column, index) => {
@@ -232,7 +232,7 @@ class FlowPricing extends React.Component {
     const { classes, properties, intl } = this.props;
     const unitPrice = parseFloat(properties.unitPrice) || 0;
     const { total, key } = params.dependentValues;
-    const value = total ? intl.formatNumber(total, { format: 'decimal'}) : '–';
+    const value = total ? intl.formatNumber(total, { format: 'decimal'}) : '--';
     let showWarning = false;
     let showValid = false;
     let message = '';

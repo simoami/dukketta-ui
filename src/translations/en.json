@@ -86,8 +86,6 @@
   "flows.addFlow.settings.addAssembly": "Add new group",
 
   "flows.forecasting.title": "Trend",
-  "flows.forecasting.priceTrend.title": "Price Trend",
-  "flows.forecasting.quantityTrend.title": "Quantity Trend",
 
   "flows.output.title": "Output",
 

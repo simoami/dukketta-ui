@@ -161,6 +161,7 @@ class RowContainer extends React.PureComponent {
         hasFocus: this.state.focusRow === idx,
         isSelected: this.isRowSelected(idx, r.row),
         cellMetaData: this.props.cellMetaData,
+        extraClasses: this.props.extraClasses,
         isScrolling: this.props.isScrolling,
         pinned: pinned,
         onFocusRow: this.onFocusRow
