@@ -608,7 +608,7 @@ const data = [
   {
     'id': 540,
     'parentId': 13,
-    'title': 'Interest Income- Investing',
+    'title': 'Interest Income - Investing',
     'description': '',
     'type': 'inflow',
     'profitLoss': 'indirect',
@@ -825,7 +825,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'fixed-Assets',
+    'balanceSheetSubcategory': 'fixed-assets',
     'sortOrder': 54,
     'tags': ''
   },
@@ -839,7 +839,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'fixed-Assets',
+    'balanceSheetSubcategory': 'fixed-assets',
     'sortOrder': 55,
     'tags': ''
   },
@@ -853,7 +853,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'fixed-Assets',
+    'balanceSheetSubcategory': 'fixed-assets',
     'sortOrder': 56,
     'tags': ''
   },
@@ -867,7 +867,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'fixed-Assets',
+    'balanceSheetSubcategory': 'fixed-assets',
     'sortOrder': 57,
     'tags': ''
   },
@@ -881,7 +881,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'fixed-Assets',
+    'balanceSheetSubcategory': 'fixed-assets',
     'sortOrder': 58,
     'tags': ''
   },
@@ -895,7 +895,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'fixed-Assets',
+    'balanceSheetSubcategory': 'fixed-assets',
     'sortOrder': 59,
     'tags': ''
   },
@@ -909,7 +909,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'fixed-Assets',
+    'balanceSheetSubcategory': 'fixed-assets',
     'sortOrder': 60,
     'tags': 'fixed,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
@@ -993,7 +993,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'operating',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-Assets',
+    'balanceSheetSubcategory': 'other-assets',
     'sortOrder': 69,
     'tags': ''
   },
@@ -1007,7 +1007,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-Assets',
+    'balanceSheetSubcategory': 'other-assets',
     'sortOrder': 70,
     'tags': ''
   },
@@ -1021,7 +1021,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'financing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-Assets',
+    'balanceSheetSubcategory': 'other-assets',
     'sortOrder': 71,
     'tags': ''
   },
@@ -1035,7 +1035,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'operating',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-Assets',
+    'balanceSheetSubcategory': 'other-assets',
     'sortOrder': 72,
     'tags': ''
   },
@@ -1049,7 +1049,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'investing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-Assets',
+    'balanceSheetSubcategory': 'other-assets',
     'sortOrder': 73,
     'tags': ''
   },
@@ -1063,7 +1063,7 @@ const data = [
     'profitLossSubcategory': '',
     'cashFlow': 'financing',
     'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-Assets',
+    'balanceSheetSubcategory': 'other-assets',
     'sortOrder': 74,
     'tags': ''
   },
