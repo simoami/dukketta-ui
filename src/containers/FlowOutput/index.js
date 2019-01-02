@@ -125,17 +125,35 @@ class FlowOutput extends React.Component {
                     className={classes.reportToggle}
                     onClick={this.onTabChange(0)} />
                   <Chip
+                    label="P&L Categorized"
+                    variant={ tab === 3 ? 'default' : 'outlined'}
+                    color={ tab === 3 ? 'primary' : 'default'}
+                    className={classes.reportToggle}
+                    onClick={this.onTabChange(3)} />
+                  <Chip
                     label="Cash Flows"
                     variant={ tab === 1 ? 'default' : 'outlined'}
                     color={ tab === 1 ? 'primary' : 'default'}
                     className={classes.reportToggle}
                     onClick={this.onTabChange(1)} />
                   <Chip
+                    label="CF Categorized"
+                    variant={ tab === 4 ? 'default' : 'outlined'}
+                    color={ tab === 4 ? 'primary' : 'default'}
+                    className={classes.reportToggle}
+                    onClick={this.onTabChange(4)} />
+                  <Chip
                     label="Balance Sheet"
                     variant={ tab === 2 ? 'default' : 'outlined'}
                     color={ tab === 2 ? 'primary' : 'default'}
                     className={classes.reportToggle}
                     onClick={this.onTabChange(2)} />
+                  <Chip
+                    label="BS Categorized"
+                    variant={ tab === 5 ? 'default' : 'outlined'}
+                    color={ tab === 5 ? 'primary' : 'default'}
+                    className={classes.reportToggle}
+                    onClick={this.onTabChange(5)} />
                   <div style={{flex: 1}}/>
                   <PeriodButton className={classes.toolbarIcon} onSet={this.onSetPeriod} value={period} years={10} startYear={startYear} />
                 </Toolbar>
@@ -143,17 +161,32 @@ class FlowOutput extends React.Component {
                 <ErrorBoundary>
                   {tab === 0 &&
                   <WrappedTabContainer>
-                    <PLReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
+                    <PLReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={false} />
                   </WrappedTabContainer>
                   }
                   {tab === 1 &&
                   <WrappedTabContainer>
-                    <CFReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
+                    <CFReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={false} />
                   </WrappedTabContainer>
                   }
                   {tab === 2 &&
                   <WrappedTabContainer>
-                    <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
+                    <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={false} />
+                  </WrappedTabContainer>
+                  }
+                  {tab === 3 &&
+                  <WrappedTabContainer>
+                    <PLReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={true} />
+                  </WrappedTabContainer>
+                  }
+                  {tab === 4 &&
+                  <WrappedTabContainer>
+                    <CFReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={true} />
+                  </WrappedTabContainer>
+                  }
+                  {tab === 5 &&
+                  <WrappedTabContainer>
+                    <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={true} />
                   </WrappedTabContainer>
                   }
                 </ErrorBoundary>
