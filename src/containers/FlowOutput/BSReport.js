@@ -51,7 +51,7 @@ class BSReport extends React.Component {
 
   loadData = (id) => {
 
-    this.props.getReport(id, this.props.period);
+    this.props.getReport(id, this.props.period, this.props.cat);
   };
 
   getReport = (report) => {
@@ -126,7 +126,8 @@ BSReport.propTypes = {
   flowId: PropTypes.string,
   startPeriod: PropTypes.string,
   currency: PropTypes.oneOf(['usd', 'eur']),
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  cat: PropTypes.bool
 };
 
 export default withStyles(styles)(BSReport);

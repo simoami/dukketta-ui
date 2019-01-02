@@ -17,13 +17,13 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowBSReport(id, period) {
+  getFlowBSReport(id, period, cat) {
 
     this.bsReportLoading = true;
     this.bsReport = null;
     this.error = null;
 
-    return ReportService.getBalanceSheetReport('flow', id, period)
+    return ReportService.getBalanceSheetReport('flow', id, period, cat)
       .then(
         report => {
           runInAction(() => {
@@ -46,13 +46,13 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowCFReport(id, period) {
+  getFlowCFReport(id, period, cat) {
 
     this.cfReportLoading = true;
     this.cfReport = null;
     this.error = null;
 
-    return ReportService.getCashFlowReport('flow', id, period)
+    return ReportService.getCashFlowReport('flow', id, period, cat)
       .then(
         report => {
           runInAction(() => {
@@ -75,13 +75,13 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowPLReport(id, period) {
+  getFlowPLReport(id, period, cat) {
 
     this.plReportLoading = true;
     this.plReport = null;
     this.error = null;
 
-    return ReportService.getProfitLossReport('flow', id, period)
+    return ReportService.getProfitLossReport('flow', id, period, cat)
       .then(
         report => {
           runInAction(() => {
