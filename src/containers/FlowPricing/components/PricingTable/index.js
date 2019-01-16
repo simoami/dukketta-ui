@@ -144,7 +144,7 @@ class PricingTable extends React.Component {
         cellClass={classes.cellClass} cellRenderer={this.cellRenderer} headerRenderer={this.periodHeaderRenderer} editable
         editor="numeric"/>);
     })}
-    columns.push(<TableColumn key="total" headerName="Total" width={90} pinned="right" align="center" cellRenderer={this.totalRenderer} getRowMetaData={this.getRowTotal} />);
+    columns.push(<TableColumn key="total" headerName="Total" width={120} pinned="right" align="center" cellRenderer={this.totalRenderer} getRowMetaData={this.getRowTotal} />);
     return columns;
   }
 
