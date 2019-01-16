@@ -14,8 +14,8 @@ import Divider                          from '@material-ui/core/Divider';
 import Toolbar                          from '@material-ui/core/Toolbar';
 import Chip                             from '@material-ui/core/Chip';
 import HelpIcon                         from 'components/HelpIcon';
-import Growth                           from './components/Growth';
-import Seasonality                      from './components/Seasonality';
+import Growth                           from '../FlowPricing/components/GrowthTable';
+import Seasonality                      from '../FlowPricing/components/Seasonality';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -81,12 +81,11 @@ class FlowForecasting extends React.Component {
 
   onGrowthUpdated = (data, growthKey, dataIndex) => {
 
-    const { forecasting, flowForecastingStore, properties: { unitPrice, initialQuantity } } = this.props;
+    const { forecasting } = this.props;
     const rowValues = forecasting[`${growthKey}Values`].toJSON(); // copy existing row data
     rowValues[dataIndex] = data.value; // change cell data in row.
     // replace entire row for record to be marked as dirty
     forecasting[`${growthKey}Values`] = rowValues;
-    flowForecastingStore.regenerateValues(unitPrice, initialQuantity);
   };
 
   getCellActions = () => {
@@ -120,10 +119,10 @@ class FlowForecasting extends React.Component {
   render() {
 
     const { viewType, showSeasonality } = this.state;
-    const { classes, flowId, forecasting, properties, updatingProperties, updatingPricing } = this.props;
+    const { classes, flowId, pricing, forecasting, properties, updatingProperties, updatingPricing, updatingForecasting } = this.props;
 
-    const isDirty = forecasting.isDirty || properties.isDirty;
-    const updating = updatingProperties || updatingPricing;
+    const isDirty = pricing.isDirty || forecasting.isDirty || properties.isDirty;
+    const updating = updatingProperties || updatingPricing || updatingForecasting;
 
     return (
       <React.Fragment>

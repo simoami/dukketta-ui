@@ -14,7 +14,7 @@ import Menu                   from '@material-ui/core/Menu/Menu';
 import Fade                   from '@material-ui/core/Fade/Fade';
 import MenuItem               from '@material-ui/core/MenuItem/MenuItem';
 import Divider                from '@material-ui/core/Divider/Divider';
-import AutofillGrowthDialog   from '../AutofillGrowthDialog';
+import AutofillGrowthDialog   from '../AutofillGrowthDialog/index';
 
 const RE_UNSAFE_EXPRESSION = /[^0-9./*\-+()%\s]/;
 const RE_EXPRESSION = /^[0-9./*\-+()%\s]+$/;
@@ -86,6 +86,7 @@ const styles = theme => ({
 const mapStateToProps = stores => ({
   project: stores.entityStore.item && stores.entityStore.item.project,
   forecasting: stores.flowForecastingStore.viewModel,
+  cashTotal: stores.flowPricingStore.cashTotal,
   projectStore: stores.projectStore,
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
@@ -189,8 +190,6 @@ class Growth extends React.Component {
   cellRenderer = (params) => {
 
     const { classes } = this.props;
-
-
     const value =  <FormattedNumber format="decimal" value={params.value} />;
     // Determine growth
     const { column: { colIdx }, rowData } = params.dependentValues;
@@ -208,10 +207,8 @@ class Growth extends React.Component {
 
   renderGrowth = (currentValue, previousValue) => {
 
-    const type = previousValue === 0 ? 'decimal' : 'percent';
-    const value = type === 'percent' ?
-      currentValue / previousValue - 1 :
-      currentValue - previousValue;
+    const { type, value } = this.props.flowForecastingStore.getGrowthChange(currentValue, previousValue);
+    const format = type === 'percent' ? 'percent' : 'decimal';
 
     const valueSign = value > 0 ? '+' : '';
 
@@ -222,7 +219,7 @@ class Growth extends React.Component {
         null;
 
     return <React.Fragment>
-      {growthIcon}{valueSign}<FormattedNumber format={type} value={value} />
+      {growthIcon}{valueSign}<FormattedNumber format={format} value={value} />
     </React.Fragment>;
   };
 
@@ -250,14 +247,18 @@ class Growth extends React.Component {
     const dataIndex = cellKey.substr(1) - 1;
     const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
     const rowValues = forecasting[`${growthKey}Values`].toJSON(); // copy existing row data
+    // if (growthKey === 'priceGrowth') {
+    //   // first price value inherits from the pricing cash total
+    //   rowValues[0] = cashTotal;
+    // }
     const type = 'flat';
     const oldValue = parseFloat(rowValues[dataIndex]) || 0;
-    const previousValue = parseFloat(rowValues[dataIndex - 1]) || 0;
-    const evaluatedValue = this.isValidExpression(updated) ? this.evaluateExpression(updated, previousValue) : updated;
+    const priorPeriodValue = parseFloat(rowValues[dataIndex - 1]) || 0;
+    const evaluatedValue = this.isValidExpression(updated) ? this.evaluateExpression(updated, priorPeriodValue) : updated;
     let value = Math.max(0, parseFloat(evaluatedValue)); // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    value = Math.round(value * 1000) / 1000;
     if (this.isValidNumber(value) && value !== oldValue && typeof this.props.onRowUpdated === 'function') {
-      value = Math.round(value * 1000) / 1000;
-      this.props.onRowUpdated({ value, type }, growthKey, dataIndex);
+      this.props.onRowUpdated({ value, type, priorPeriodValue }, growthKey, dataIndex);
     }
   };
 
@@ -313,7 +314,7 @@ class Growth extends React.Component {
   onApplyGrowth = (schedule) => {
 
     const key = this.props.viewStore.selected.key;
-    this.props.flowForecastingStore.setForecastingElement(key, schedule);
+    this.props.flowForecastingStore.setGrowthValues(key, schedule);
   };
 
   onClearRowValues = () => {
@@ -371,6 +372,7 @@ class Growth extends React.Component {
 Growth.propTypes = {
   classes: PropTypes.object.isRequired,
   viewType: PropTypes.string.isRequired,
+  fixedGrowth: PropTypes.bool.isRequired,
   onRowUpdated: PropTypes.func
 };
 

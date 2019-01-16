@@ -7,7 +7,7 @@ import { getPinnedHeaderWidth, isColPinnedToSide } from './utils/ColumnUtils';
 const styles = theme => ({
   tableHeader: {
     boxSizing: 'border-box',
-    backgroundColor: theme.standards.colors.gray[200],
+    borderBottom: `1px solid ${theme.palette.divider}`,
     fontSize: '75%',
     fontWeight: theme.typography.fontWeightRegular,
     color: theme.palette.text.secondary,

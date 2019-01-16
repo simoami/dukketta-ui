@@ -281,7 +281,7 @@ class Header extends React.Component {
         {!noDrawer &&
         <Hidden smDown implementation="css" className={classes.hiddenHeightFix}>
           <Drawer
-            open
+
             variant="permanent"
             classes={{
               drawerPaper: classes.drawerPaper

@@ -54,7 +54,6 @@ export default class FlowPricingStore {
     const keys = Object.keys(pricing.model);
     const months = keys.reduce((x, k) => Math.max(x, pricing[k].length), 0);
     return Math.ceil(months / 12);
-
   }
 
   @action

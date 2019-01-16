@@ -63,7 +63,9 @@
 
   "flows.settings.title": "Settings",
 
-  "flows.pricing.title": "Pricing",
+  "flows.assumptions.title": "Assumptions",
+
+  "flows.pricing.title": "Price Structure",
   "flows.pricing.months.label": "Months",
   "flows.pricing.years.label": "Years",
   "flows.pricing.timespan.label": "Pricing Timespan",
@@ -85,7 +87,7 @@
   "flows.addFlow.settings.noAssemblies": "No flow groups. Add one?",
   "flows.addFlow.settings.addAssembly": "Add new group",
 
-  "flows.forecasting.title": "Trend",
+  "flows.forecasting.title": "Forecasting",
 
   "flows.output.title": "Output",
 

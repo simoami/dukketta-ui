@@ -166,10 +166,7 @@ class FlowTabs extends React.Component {
       <div className={classes.root}>
         <div className={classes.tabs}>
           <Button component={NavLink} to={`${match.url}`} exact className={classes.tab}>
-            <FormattedMessage id="flows.pricing.title" />
-          </Button>
-          <Button component={NavLink} to={`${match.url}/forecasting`} className={classes.tab}>
-            <FormattedMessage id="flows.forecasting.title" />
+            <FormattedMessage id="flows.assumptions.title" />
           </Button>
           <Button component={NavLink} to={`${match.url}/output`} className={classes.tab}>
             <FormattedMessage id="flows.output.title" />

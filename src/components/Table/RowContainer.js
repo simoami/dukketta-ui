@@ -5,7 +5,7 @@ import TableRow               from './TableRow';
 import { getPinnedHeaderWidth } from './utils/ColumnUtils';
 import { isRowSelected }      from './utils/RowUtils';
 
-const styles = theme => ({
+const styles = () => ({
   tableBody: {
     boxSizing: 'border-box',
     width: '100%',
@@ -22,8 +22,7 @@ const styles = theme => ({
   },
   pinnedRightColsViewport: {
     overflowX: 'hidden',
-    overflowY: 'auto',
-    backgroundColor: theme.standards.colors.gray[100]
+    overflowY: 'auto'
   },
   pinnedRightColsContainer: {
     display: 'inline-block',

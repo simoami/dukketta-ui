@@ -210,6 +210,11 @@ class AutofillPricingDialog extends React.PureComponent {
               <BulletLabel number={2}>Payment Breakdown</BulletLabel>
             </Grid>
             <Grid item xs={12} sm={7} className={classes.gridItem}>
+              <Typography variant="body2" component="div">
+                {'Make a payment '}
+                <TextField defaultValue="Hello world" className={classes.input} />
+                with:
+              </Typography>
               <div>
                 {'Make a payment '}
                 <TextField

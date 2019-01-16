@@ -6,11 +6,9 @@ export default class FlowForecastingStore {
 
   @observable forecasting = {
     priceGrowthValues: [0,0,0,0,0,0,0,0,0,0],
-    priceGrowthType: ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'],
-    priceValues: [0,0,0,0,0,0,0,0,0,0],
+    priceGrowthType: ['flat','flat','flat','flat','flat','flat','flat','flat','flat','flat'],
     quantityGrowthValues: [0,0,0,0,0,0,0,0,0,0],
-    quantityGrowthType: ['percent','percent','percent','percent','percent','percent','percent','percent','percent','percent'],
-    quantityValues: [0,0,0,0,0,0,0,0,0,0]
+    quantityGrowthType: ['flat','flat','flat','flat','flat','flat','flat','flat','flat','flat']
   };
   @observable key = null;
   @observable loading = false;
@@ -134,9 +132,18 @@ export default class FlowForecastingStore {
     return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
   }
 
+  getGrowthChange(currentValue, previousValue) {
+
+    const type = previousValue === 0 ? 'flat' : 'percent';
+    const value = type === 'percent' ?
+      currentValue / previousValue - 1 :
+      currentValue - previousValue;
+    return { type, value };
+  }
+
   @action.bound
-  setForecastingElement(key, schedule) {
-    this.viewModel[key] = schedule;
+  setGrowthValues(key, growth) {
+    this.viewModel[key] = growth;
     const keys = Object.keys(this.viewModel.model);
     const maxKeyIndex = keys.reduce((maxI,key,i,arr) => this.viewModel[key].length > this.viewModel[arr[maxI]].length ? i : maxI, 0);
     const maxSize = Math.floor((this.viewModel[keys[maxKeyIndex]].length - 1) / 12) + 1;
@@ -144,37 +151,40 @@ export default class FlowForecastingStore {
   }
 
   @action.bound
-  clearForecasting(key) {
-    this.viewModel[key] = this.getZeroArray(this.forecasting[key].length);
+  setGrowthValue(key, index, value, fixedGrowth) {
+
+    const growth = [...this.viewModel[key]]; // copy existing row data
+
+    function calculateNewValue(data, value) {
+      const newValue =  data.type === 'percent' ? value * (1 + data.value) : value + data.value;
+      // round to 3 decimal digits
+      return Math.round(newValue * 1000) / 1000;
+    }
+
+    if (fixedGrowth) {
+      const currentValue = growth[index];
+      // capture the existing growth ratios for p[index + 1] and up.
+      // note that p[index] is skipped because we already have the new value for it
+      const growthChangeProfile = growth.slice(index + 1) // capture
+        .map((v, i, arr) => (this.getGrowthChange(v, i === 0 ? currentValue : arr[i-1])));
+
+      const newGrowth = growth.slice(0, index).concat(growthChangeProfile.reduce(
+        (acc, curr, i) => {
+          const newValue = calculateNewValue(curr, acc[i]);
+          acc.push(newValue);
+          return acc;
+        }, [value])
+      );
+      this.setGrowthValues(key, newGrowth);
+      return;
+    }
+    growth[index] = value; // change cell data in row.
+    this.setGrowthValues(key, growth);
   }
 
   @action.bound
-  regenerateValues(unitPrice, initialQuantity) {
-
-    const forecasting = this.viewModel;
-    const priceArray = [];
-    const quantityArray = [];
-
-    forecasting.priceGrowthValues.forEach((v, index) => {
-
-      const isFirst = index === 0;
-      const priceGrowth = isFirst ? unitPrice : forecasting.priceGrowthValues[index];
-      const quantityGrowth = isFirst ? initialQuantity : forecasting.quantityGrowthValues[index];
-      const priceGrowthType = isFirst ? 'flat' : forecasting.priceGrowthType[index];
-      const quantityGrowthType = isFirst ? 'flat' : forecasting.quantityGrowthType[index];
-
-      const priorPrice = index === 0 ? (unitPrice || 0) : priceArray[index - 1];
-      const priorQuantity = index === 0 ? (initialQuantity || 0) : quantityArray[index - 1];
-      const price = isFirst ? unitPrice : priceGrowthType === 'percent' ? Math.round(priorPrice * (100 + priceGrowth)) / 100 : priceGrowth;
-      const quantity = isFirst ? initialQuantity : quantityGrowthType === 'percent' ? Math.round(priorQuantity * (100 + quantityGrowth)) / 100 : quantityGrowth;
-
-      priceArray.push(price);
-      quantityArray.push(quantity);
-    });
-    forecasting.priceValues = priceArray;
-    forecasting.quantityValues = quantityArray;
+  clearForecasting(key) {
+    this.viewModel[key] = this.getZeroArray(this.forecasting[key].length);
   }
-
-
 
 }
