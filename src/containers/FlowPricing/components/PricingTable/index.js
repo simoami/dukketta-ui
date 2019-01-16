@@ -140,7 +140,7 @@ class PricingTable extends React.Component {
     { (pricing.cash || []).forEach((v, index) => {
       const key = `m${index + 1}`;
       const name = `M${index + 1}`;
-      columns.push(<TableColumn key={key} headerName={name} width={70} align="center"
+      columns.push(<TableColumn key={key} headerName={name} width={100} align="center"
         cellClass={classes.cellClass} cellRenderer={this.cellRenderer} headerRenderer={this.periodHeaderRenderer} editable
         editor="numeric"/>);
     })}
