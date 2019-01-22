@@ -11,9 +11,10 @@ import Chip                   from '@material-ui/core/Chip';
 import Card                   from '@material-ui/core/Card';
 import PeriodButton           from 'components/PeriodButton';
 import ErrorBoundary          from 'components/ErrorBoundary';
-import PLReport from './PLReport';
-import CFReport from './CFReport';
-import BSReport from './BSReport';
+import PLReport               from './PLReport';
+import PLReportCat            from './PLReportCat';
+import CFReport               from './CFReport';
+import BSReport               from './BSReport';
 
 function TabContainer({ classes, children }) {
   return (
@@ -161,7 +162,7 @@ class FlowOutput extends React.Component {
                 <ErrorBoundary>
                   {tab === 0 &&
                   <WrappedTabContainer>
-                    <PLReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={false} />
+                    <PLReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                   {tab === 1 &&
@@ -176,7 +177,7 @@ class FlowOutput extends React.Component {
                   }
                   {tab === 3 &&
                   <WrappedTabContainer>
-                    <PLReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={true} />
+                    <PLReportCat flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                   {tab === 4 &&

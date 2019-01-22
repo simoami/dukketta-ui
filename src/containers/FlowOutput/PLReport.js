@@ -49,7 +49,7 @@ class PLReport extends React.Component {
 
   loadData = (id) => {
 
-    this.props.getReport(id, this.props.period, this.props.cat);
+    this.props.getReport(id, this.props.period, false);
   };
 
   getReport = (report) => {
@@ -161,8 +161,7 @@ PLReport.propTypes = {
   flowId: PropTypes.string,
   startPeriod: PropTypes.string,
   currency: PropTypes.oneOf(['usd', 'eur']),
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  cat: PropTypes.bool
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
 
 export default withStyles(styles)(PLReport);

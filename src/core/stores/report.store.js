@@ -8,6 +8,7 @@ export default class ReportStore {
   @observable cfReport = null;
   @observable cfReportLoading = false;
   @observable plReport = null;
+  @observable plReportCat = null;
   @observable plReportLoading = false;
   @observable error = null;
 
@@ -75,18 +76,47 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowPLReport(id, period, cat) {
+  getFlowPLReport(id, period) {
 
     this.plReportLoading = true;
     this.plReport = null;
     this.error = null;
 
-    return ReportService.getProfitLossReport('flow', id, period, cat)
+    return ReportService.getProfitLossReport('flow', id, period, false)
       .then(
         report => {
           runInAction(() => {
             this.plReportLoading = false;
             this.plReport = report;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.plReportLoading = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+  }
+
+  @action.bound
+  getFlowPLReportCat(id, period) {
+
+    this.plReportLoading = true;
+    this.plReportCat = null;
+    this.error = null;
+
+    return ReportService.getProfitLossReport('flow', id, period, true)
+      .then(
+        report => {
+          runInAction(() => {
+            this.plReportLoading = false;
+            this.plReportCat = report;
           });
         },
         error => {
