@@ -4,8 +4,10 @@ import { ReportService } from 'core/services';
 export default class ReportStore {
 
   @observable bsReport = null;
+  @observable bsReportCat = null;
   @observable bsReportLoading = false;
   @observable cfReport = null;
+  @observable cfReportCat = null;
   @observable cfReportLoading = false;
   @observable plReport = null;
   @observable plReportCat = null;
@@ -18,13 +20,13 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowBSReport(id, period, cat) {
+  getFlowBSReport(id, period) {
 
     this.bsReportLoading = true;
     this.bsReport = null;
     this.error = null;
 
-    return ReportService.getBalanceSheetReport('flow', id, period, cat)
+    return ReportService.getBalanceSheetReport('flow', id, period, false)
       .then(
         report => {
           runInAction(() => {
@@ -47,18 +49,76 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowCFReport(id, period, cat) {
+  getFlowBSReportCat(id, period) {
+
+    this.bsReportLoading = true;
+    this.bsReportCat = null;
+    this.error = null;
+
+    return ReportService.getBalanceSheetReport('flow', id, period, true)
+      .then(
+        report => {
+          runInAction(() => {
+            this.bsReportLoading = false;
+            this.bsReportCat = report;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.bsReportLoading = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+  }
+
+  @action.bound
+  getFlowCFReport(id, period) {
 
     this.cfReportLoading = true;
     this.cfReport = null;
     this.error = null;
 
-    return ReportService.getCashFlowReport('flow', id, period, cat)
+    return ReportService.getCashFlowReport('flow', id, period, false)
       .then(
         report => {
           runInAction(() => {
             this.cfReportLoading = false;
             this.cfReport = report;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.cfReportLoading = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+  }
+
+  @action.bound
+  getFlowCFReportCat(id, period) {
+
+    this.cfReportLoading = true;
+    this.cfReportCat = null;
+    this.error = null;
+
+    return ReportService.getCashFlowReport('flow', id, period, true)
+      .then(
+        report => {
+          runInAction(() => {
+            this.cfReportLoading = false;
+            this.cfReportCat = report;
           });
         },
         error => {

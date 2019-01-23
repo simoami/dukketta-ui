@@ -14,7 +14,9 @@ import ErrorBoundary          from 'components/ErrorBoundary';
 import PLReport               from './PLReport';
 import PLReportCat            from './PLReportCat';
 import CFReport               from './CFReport';
+import CFReportCat            from './CFReportCat';
 import BSReport               from './BSReport';
+import BSReportCat            from './BSReportCat';
 
 function TabContainer({ classes, children }) {
   return (
@@ -167,12 +169,12 @@ class FlowOutput extends React.Component {
                   }
                   {tab === 1 &&
                   <WrappedTabContainer>
-                    <CFReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={false} />
+                    <CFReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                   {tab === 2 &&
                   <WrappedTabContainer>
-                    <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={false} />
+                    <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                   {tab === 3 &&
@@ -182,12 +184,12 @@ class FlowOutput extends React.Component {
                   }
                   {tab === 4 &&
                   <WrappedTabContainer>
-                    <CFReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={true} />
+                    <CFReportCat flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                   {tab === 5 &&
                   <WrappedTabContainer>
-                    <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} cat={true} />
+                    <BSReportCat flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                 </ErrorBoundary>
