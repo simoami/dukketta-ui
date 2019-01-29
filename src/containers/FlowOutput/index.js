@@ -11,12 +11,9 @@ import Chip                   from '@material-ui/core/Chip';
 import Card                   from '@material-ui/core/Card';
 import PeriodButton           from 'components/PeriodButton';
 import ErrorBoundary          from 'components/ErrorBoundary';
-import PLReport               from './PLReport';
-import PLReportCat            from './PLReportCat';
-import CFReport               from './CFReport';
-import CFReportCat            from './CFReportCat';
-import BSReport               from './BSReport';
-import BSReportCat            from './BSReportCat';
+import PLReport               from './PLReportCat';
+import CFReport               from './CFReportCat';
+import BSReport               from './BSReportCat';
 
 function TabContainer({ classes, children }) {
   return (
@@ -128,35 +125,17 @@ class FlowOutput extends React.Component {
                     className={classes.reportToggle}
                     onClick={this.onTabChange(0)} />
                   <Chip
-                    label="P&L Categorized"
-                    variant={ tab === 3 ? 'default' : 'outlined'}
-                    color={ tab === 3 ? 'primary' : 'default'}
-                    className={classes.reportToggle}
-                    onClick={this.onTabChange(3)} />
-                  <Chip
                     label="Cash Flows"
                     variant={ tab === 1 ? 'default' : 'outlined'}
                     color={ tab === 1 ? 'primary' : 'default'}
                     className={classes.reportToggle}
                     onClick={this.onTabChange(1)} />
                   <Chip
-                    label="CF Categorized"
-                    variant={ tab === 4 ? 'default' : 'outlined'}
-                    color={ tab === 4 ? 'primary' : 'default'}
-                    className={classes.reportToggle}
-                    onClick={this.onTabChange(4)} />
-                  <Chip
                     label="Balance Sheet"
                     variant={ tab === 2 ? 'default' : 'outlined'}
                     color={ tab === 2 ? 'primary' : 'default'}
                     className={classes.reportToggle}
                     onClick={this.onTabChange(2)} />
-                  <Chip
-                    label="BS Categorized"
-                    variant={ tab === 5 ? 'default' : 'outlined'}
-                    color={ tab === 5 ? 'primary' : 'default'}
-                    className={classes.reportToggle}
-                    onClick={this.onTabChange(5)} />
                   <div style={{flex: 1}}/>
                   <PeriodButton className={classes.toolbarIcon} onSet={this.onSetPeriod} value={period} years={10} startYear={startYear} />
                 </Toolbar>
@@ -175,21 +154,6 @@ class FlowOutput extends React.Component {
                   {tab === 2 &&
                   <WrappedTabContainer>
                     <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
-                  </WrappedTabContainer>
-                  }
-                  {tab === 3 &&
-                  <WrappedTabContainer>
-                    <PLReportCat flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
-                  </WrappedTabContainer>
-                  }
-                  {tab === 4 &&
-                  <WrappedTabContainer>
-                    <CFReportCat flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
-                  </WrappedTabContainer>
-                  }
-                  {tab === 5 &&
-                  <WrappedTabContainer>
-                    <BSReportCat flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                 </ErrorBoundary>
