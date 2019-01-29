@@ -28,7 +28,7 @@ const mapStateToProps = stores => ({
   report: stores.reportStore.bsReportCat,
   reportLoading: stores.reportStore.bsReportLoading,
   error: stores.reportStore.error,
-  getReport: stores.reportStore.getFlowBSReportCat
+  getReport: stores.reportStore.getFlowBSReport
 });
 
 @inject(mapStateToProps)

@@ -27,12 +27,12 @@ const mapStateToProps = stores => ({
   report: stores.reportStore.plReportCat,
   reportLoading: stores.reportStore.plReportLoading,
   error: stores.reportStore.error,
-  getReport: stores.reportStore.getFlowPLReportCat
+  getReport: stores.reportStore.getFlowPLReport
 });
 
 @inject(mapStateToProps)
 @observer
-class PLReportCat extends React.Component {
+class PLReport extends React.Component {
 
   componentDidMount() {
 
@@ -50,7 +50,7 @@ class PLReportCat extends React.Component {
 
   loadData = (id) => {
 
-    this.props.getReport(id, this.props.period, true);
+    this.props.getReport(id, this.props.period);
   };
 
   getReport = (report) => {
@@ -167,7 +167,7 @@ class PLReportCat extends React.Component {
   }
 }
 
-PLReportCat.propTypes = {
+PLReport.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string,
   startPeriod: PropTypes.string,
@@ -175,4 +175,4 @@ PLReportCat.propTypes = {
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
 
-export default withStyles(styles)(PLReportCat);
+export default withStyles(styles)(PLReport);

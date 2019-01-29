@@ -11,9 +11,9 @@ import Chip                   from '@material-ui/core/Chip';
 import Card                   from '@material-ui/core/Card';
 import PeriodButton           from 'components/PeriodButton';
 import ErrorBoundary          from 'components/ErrorBoundary';
-import PLReport               from './PLReportCat';
-import CFReport               from './CFReportCat';
-import BSReport               from './BSReportCat';
+import PLReport               from './PLReport';
+import CFReport               from './CFReport';
+import BSReport               from './BSReport';
 
 function TabContainer({ classes, children }) {
   return (

@@ -23,39 +23,10 @@ export default class ReportStore {
   getFlowBSReport(id, period) {
 
     this.bsReportLoading = true;
-    this.bsReport = null;
-    this.error = null;
-
-    return ReportService.getBalanceSheetReport('flow', id, period, false)
-      .then(
-        report => {
-          runInAction(() => {
-            this.bsReportLoading = false;
-            this.bsReport = report;
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.bsReportLoading = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
-      );
-  }
-
-  @action.bound
-  getFlowBSReportCat(id, period) {
-
-    this.bsReportLoading = true;
     this.bsReportCat = null;
     this.error = null;
 
-    return ReportService.getBalanceSheetReport('flow', id, period, true)
+    return ReportService.getBalanceSheetReport('flow', id, period)
       .then(
         report => {
           runInAction(() => {
@@ -81,39 +52,10 @@ export default class ReportStore {
   getFlowCFReport(id, period) {
 
     this.cfReportLoading = true;
-    this.cfReport = null;
-    this.error = null;
-
-    return ReportService.getCashFlowReport('flow', id, period, false)
-      .then(
-        report => {
-          runInAction(() => {
-            this.cfReportLoading = false;
-            this.cfReport = report;
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.cfReportLoading = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
-      );
-  }
-
-  @action.bound
-  getFlowCFReportCat(id, period) {
-
-    this.cfReportLoading = true;
     this.cfReportCat = null;
     this.error = null;
 
-    return ReportService.getCashFlowReport('flow', id, period, true)
+    return ReportService.getCashFlowReport('flow', id, period)
       .then(
         report => {
           runInAction(() => {
@@ -139,39 +81,10 @@ export default class ReportStore {
   getFlowPLReport(id, period) {
 
     this.plReportLoading = true;
-    this.plReport = null;
-    this.error = null;
-
-    return ReportService.getProfitLossReport('flow', id, period, false)
-      .then(
-        report => {
-          runInAction(() => {
-            this.plReportLoading = false;
-            this.plReport = report;
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.plReportLoading = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
-      );
-  }
-
-  @action.bound
-  getFlowPLReportCat(id, period) {
-
-    this.plReportLoading = true;
     this.plReportCat = null;
     this.error = null;
 
-    return ReportService.getProfitLossReport('flow', id, period, true)
+    return ReportService.getProfitLossReport('flow', id, period)
       .then(
         report => {
           runInAction(() => {
