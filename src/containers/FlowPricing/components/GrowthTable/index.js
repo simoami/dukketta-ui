@@ -255,8 +255,10 @@ class Growth extends React.Component {
     const oldValue = parseFloat(rowValues[dataIndex]) || 0;
     const priorPeriodValue = parseFloat(rowValues[dataIndex - 1]) || 0;
     const evaluatedValue = this.isValidExpression(updated) ? this.evaluateExpression(updated, priorPeriodValue) : updated;
-    let value = Math.max(0, parseFloat(evaluatedValue)); // "or zero" prevents NaN from spreading to viewModel and breaking totals
-    value = Math.round(value * 1000) / 1000;
+    // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    let value = Math.max(0, parseFloat(evaluatedValue));
+    // round to 2 decimal digits
+    value = Math.round(value * 100) / 100;
     if (this.isValidNumber(value) && value !== oldValue && typeof this.props.onRowUpdated === 'function') {
       this.props.onRowUpdated({ value, type, priorPeriodValue }, growthKey, dataIndex);
     }
