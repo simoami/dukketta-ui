@@ -62,3 +62,14 @@ export function rearrange(id, fromIndex, toIndex, toAssemblyId) {
 
   return fetch(`${serverUrl}/flows/${id}/rearrange`, requestOptions).then(handleResponse);
 }
+
+export function duplicateById(id, attributes) {
+  const requestOptions = {
+    method: 'POST',
+    headers: { ...authHeader(), 'Content-Type': 'application/json' },
+    body: JSON.stringify(attributes)
+  };
+
+  return fetch(`${serverUrl}/flows/${id}/duplicate`, requestOptions).then(handleResponse);
+}
+

@@ -193,6 +193,35 @@ export default class FlowStore {
       );
   }
 
+  @action
+  duplicateById(id, attributes) {
+
+    this.creating = true;
+    this.error = null;
+
+    FlowService.duplicateById(id, toJson(attributes))
+      .then(
+        item => {
+          runInAction(() => {
+            this.creating = false;
+            this.assemblyStore.addFlowToAssemblies(item);
+            this.notificationStore.info(`Flow "${item.name}" successfully created`);
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.creating = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+  }
+
   @action.bound
   setItem(flow) {
     //this.viewModel.reset();
