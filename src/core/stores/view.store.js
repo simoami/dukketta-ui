@@ -37,6 +37,7 @@ export default class ViewStore {
   @observable isCreateAssemblyDialogShown = false;
   @observable isRenameAssemblyDialogShown = false;
   @observable isCreateFlowDialogShown = false;
+  @observable isRenameFlowDialogShown = false;
   @observable isAutofillPricingDialogShown = false;
   @observable isAutofillGrowthDialogShown = false;
   @observable isDuplicateFlowDialogShown = false;
@@ -181,6 +182,11 @@ export default class ViewStore {
   @action toggleCreateFlowDialog = () => {
     this.toggleContextMenus();
     this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown;
+  };
+
+  @action toggleRenameFlowDialog = () => {
+    this.toggleContextMenus();
+    this.isRenameFlowDialogShown = !this.isRenameFlowDialogShown;
   };
 
   @action toggleAutofillPricingDialog = () => {

@@ -72,6 +72,12 @@ class AssemblyList extends React.Component {
     assemblyStore.updateById(item);
   };
 
+  onConfirmRenameFlow = name => {
+
+    const { flowStore, selectedItem } = this.props;
+    flowStore.updateById(selectedItem.id, { name });
+  };
+
   onConfirmDeleteAssembly = () => {
 
     const { assemblyStore, selectedItem } = this.props;
@@ -171,6 +177,7 @@ class AssemblyList extends React.Component {
           open={viewStore.isFlowContextMenuShown}
           onClose={viewStore.toggleFlowContextMenu}
         >
+          <MenuItem onClick={viewStore.toggleRenameFlowDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
           <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}><FileCopyIcon className={classes.leftIcon}/>Duplicate</MenuItem>
           <Divider/>
           <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
@@ -202,6 +209,17 @@ class AssemblyList extends React.Component {
           fieldValue={selectedName}
           onConfirm={this.onConfirmRenameAssembly}
           onClose={viewStore.toggleRenameAssemblyDialog}
+        />
+
+        <FieldDialog
+          open={viewStore.isRenameFlowDialogShown}
+          title="Rename Flow"
+          confirmLabel="Rename"
+          fullWidth
+          maxWidth="xs"
+          fieldValue={selectedName}
+          onConfirm={this.onConfirmRenameFlow}
+          onClose={viewStore.toggleRenameFlowDialog}
         />
 
         <FieldDialog
