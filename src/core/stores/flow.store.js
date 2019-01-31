@@ -224,7 +224,7 @@ export default class FlowStore {
 
   @action.bound
   setItem(flow) {
-    //this.viewModel.reset();
+    // this.viewModel.reset();
     // Object.assign(this.item, flow);
 
     this.item = flow ? deserialize(FlowModel, flow) : new FlowModel();

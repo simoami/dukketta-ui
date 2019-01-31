@@ -158,10 +158,9 @@ class AssemblyList extends React.Component {
         >
           <MenuItem onClick={this.onShowCreateFlowDialog}><AddIcon className={classes.leftIcon}/>Add Flow</MenuItem>
           <Divider/>
-          <MenuItem onClick={viewStore.toggleRenameAssemblyDialog}><EditIcon className={classes.leftIcon}/>Rename Group</MenuItem>
-          <MenuItem onClick={viewStore.toggleAssemblyContextMenu}><FileCopyIcon className={classes.leftIcon}/>Duplicate Group</MenuItem>
+          <MenuItem onClick={viewStore.toggleRenameAssemblyDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
           <Divider/>
-          <MenuItem onClick={viewStore.toggleDeleteAssemblyPrompt}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
+          <MenuItem onClick={viewStore.toggleDeleteAssemblyPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
         <Menu
@@ -172,9 +171,9 @@ class AssemblyList extends React.Component {
           open={viewStore.isFlowContextMenuShown}
           onClose={viewStore.toggleFlowContextMenu}
         >
-          <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}><FileCopyIcon className={classes.leftIcon}/>Duplicate Flow</MenuItem>
+          <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}><FileCopyIcon className={classes.leftIcon}/>Duplicate</MenuItem>
           <Divider/>
-          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Delete</MenuItem>
+          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
         <ConfirmationDialog
