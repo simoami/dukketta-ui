@@ -69,6 +69,7 @@ const styles = theme => ({
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   projectStore: stores.projectStore,
+  entityStore: stores.entityStore,
   loading: stores.projectStore.loading,
   project: stores.projectStore.item
 });
@@ -91,18 +92,21 @@ class Project extends React.Component {
   }
 
   loadData = (id) => {
-    this.props.projectStore.getById(id);
+    const { projectStore } = this.props;
+    projectStore.getById(id);
+    projectStore.getAll();
+
   };
 
-  onShowCreateProject = () => {
+  onShowCreateEntity = () => {
 
     this.props.viewStore.setSelected(null);
-    this.props.viewStore.toggleCreateProjectDialog();
+    this.props.viewStore.toggleCreateEntityDialog();
   };
 
-  onShowEditProject = () => {
+  onShowEditEntity = () => {
 
-    this.props.viewStore.toggleCreateProjectDialog();
+    this.props.viewStore.toggleCreateEntityDialog();
   };
 
   onShowEditEntity = () => {
@@ -161,7 +165,7 @@ class Project extends React.Component {
             <Breadcrumb style={{ flex: 1 }}>
               <BreadcrumbItem icon={<BusinessIcon/>} label={project ? project.name : ''} active />
             </Breadcrumb>
-            <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Entity</Button>
+            <Button color="primary" onClick={this.onShowCreateEntity}><AddIcon className={classes.iconLeft}/>Add Entity</Button>
           </Toolbar>
         )}>
           <div className={classes.content}>
@@ -185,7 +189,7 @@ class Project extends React.Component {
           onClose={() => this.props.viewStore.toggleProjectContextMenu()}
         >
           <MenuItem onClick={() => this.props.viewStore.toggleProjectContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
-          <MenuItem onClick={this.onShowEditProject}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
+          <MenuItem onClick={this.onShowEditEntity}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
           <Divider/>
           <MenuItem onClick={() => this.props.viewStore.toggleDeleteProjectPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
