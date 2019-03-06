@@ -429,7 +429,7 @@ class PricingTable extends React.Component {
 
 PricingTable.propTypes = {
   classes: PropTypes.object.isRequired,
-  fixedGrowth: PropTypes.bool.isRequired,
+  preserveGrowth: PropTypes.bool.isRequired,
   onRowUpdated: PropTypes.func
 };
 

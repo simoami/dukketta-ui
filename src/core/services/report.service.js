@@ -5,26 +5,26 @@ import { handleResponse } from 'core/helpers/common';
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-export function getBalanceSheetReport(model, id, period) {
+export function getBalanceSheetReport(model, id, period, minYears) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
-  return cachingFetch(`${serverUrl}/reports/balanceSheet/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/reports/balanceSheet/${model}/${id}?period=${period}&minYears=${minYears}`, requestOptions).then(handleResponse);
 }
 
-export function getCashFlowReport(model, id, period) {
+export function getCashFlowReport(model, id, period, minYears) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
-  return cachingFetch(`${serverUrl}/reports/cashFlow/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/reports/cashFlow/${model}/${id}?period=${period}&minYears=${minYears}`, requestOptions).then(handleResponse);
 }
 
-export function getProfitLossReport(model, id, period) {
+export function getProfitLossReport(model, id, period, minYears) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
-  return cachingFetch(`${serverUrl}/reports/profitLoss/${model}/${id}?period=${period}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/reports/profitLoss/${model}/${id}?period=${period}&minYears=${minYears}`, requestOptions).then(handleResponse);
 }

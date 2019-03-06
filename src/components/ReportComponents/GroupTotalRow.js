@@ -1,6 +1,7 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
+import classnames             from 'classnames';
 
 import Typography             from '@material-ui/core/Typography';
 import HelpIcon               from 'components/HelpIcon';
@@ -18,7 +19,9 @@ const styles = theme => ({
     paddingBottom: theme.spacing.unit / 2,
     paddingLeft: theme.spacing.unit * 2,
     paddingRight: theme.spacing.unit,
-    whiteSpace: 'nowrap'
+    whiteSpace: 'nowrap',
+    display: 'flex',
+    alignItems: 'stretch'
   },
   title: {
     fontWeight: theme.typography.fontWeightRegular,
@@ -45,11 +48,11 @@ const styles = theme => ({
 class GroupTotalRow extends React.PureComponent {
 
   getCells(config) {
-    const {classes, data} = this.props;
+    const {classes, data, cellClass} = this.props;
     return data.map((value, index) =>
       <div
         key={`data-cell-${index}`}
-        className={classes.column}
+        className={classnames(classes.column, typeof cellClass === 'function' ? cellClass(index) : '') }
         style={{
           width: config.columnWidth
         }}>

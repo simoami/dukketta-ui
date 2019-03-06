@@ -56,7 +56,7 @@ class DataRow extends React.PureComponent {
 
   render() {
 
-    const { classes, title, description, titleWidth, indent } = this.props;
+    const { classes, title, description, titleWidth, indent, children } = this.props;
 
     return (
       <Consumer>
@@ -70,6 +70,7 @@ class DataRow extends React.PureComponent {
               {this.getCells(config)}
             </div>
             <Divider/>
+            {children}
           </div>
         }
       </Consumer>

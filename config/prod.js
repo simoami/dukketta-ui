@@ -1,8 +1,8 @@
 module.exports = {
   mockServer: false,
   apiServer: {
-    url: 'https://apitest.dukketta.com',
+    url: 'https://api.dev.dukketta.com',
     basePath: '/api/v1'
   },
-  publicUrl: 'https://testapp.dukketta.com'
+  publicUrl: 'https://app.dev.dukketta.com'
 };

@@ -65,7 +65,8 @@ class FlowSettings extends React.Component {
     const { data } = this.props;
     return option.flowType.split(',').includes(data.type)
       && (!option.cashFlow || option.cashFlow.split(',').includes(data.cashFlow))
-      && (!option.balanceSheet || option.balanceSheet.split(',').includes(data.balanceSheet));
+      && (!option.balanceSheet || option.balanceSheet.split(',').includes(data.balanceSheet))
+      && (!option.balanceSheetSubcategory || option.balanceSheetSubcategory.split(',').includes(data.balanceSheetSubcategory));
   };
 
   filterProfitLossSubcategories = (option) => {

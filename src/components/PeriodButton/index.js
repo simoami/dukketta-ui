@@ -8,6 +8,7 @@ import PropTypes from 'prop-types';
 import Fade from '@material-ui/core/Fade';
 import Popover from '@material-ui/core/Popover';
 import Typography from '@material-ui/core/Typography';
+import Divider from '@material-ui/core/Divider';
 
 const styles = theme => ({
   root: {
@@ -35,6 +36,10 @@ const styles = theme => ({
   label: {
     lineHeight: '32px',
     padding: `0 ${theme.spacing.unit}px`
+  },
+  divider: {
+    marginTop: theme.spacing.unit,
+    marginBottom: theme.spacing.unit
   }
 });
 
@@ -61,7 +66,10 @@ class PeriodButton extends React.Component {
 
   getValues() {
     const periods = [
-      { value: 'yearly', label: 'All'}
+      { value: 'yearly', label: 'Yearly'},
+      { value: 'quarterly', label: 'Quarterly'},
+      { value: 'monthly', label: 'Monthly'},
+      { value: '--'}
     ];
 
     const { startYear, years } = this.props;
@@ -105,6 +113,9 @@ class PeriodButton extends React.Component {
             <Typography variant="caption" className={classes.label}>Select Period</Typography>
             <div className={classes.options}>
               {values.map((data, index) => {
+                if (data.value === '--') {
+                  return (<Divider key={`period-button-${index}`} className={classes.divider} />)
+                }
                 const selected = data.value === value;
                 return (
                   <Chip

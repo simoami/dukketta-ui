@@ -15,7 +15,12 @@ import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 const styles = () => ({
   root: {
     position: 'relative',
-    minHeight: 250
+    overflowX: 'auto',
+    overflowY: 'hidden',
+    '-webkit-overflow-scrolling': 'touch',
+    maxWidth: '100%',
+    minHeight: 250,
+    display: 'inline-block'
   },
   loading: {
     position: 'absolute',
@@ -25,10 +30,10 @@ const styles = () => ({
   }
 });
 const mapStateToProps = stores => ({
-  report: stores.reportStore.cfReportCat,
+  report: stores.reportStore.cfReport,
   reportLoading: stores.reportStore.cfReportLoading,
   error: stores.reportStore.error,
-  getReport: stores.reportStore.getFlowCFReport
+  getReport: stores.reportStore.getCFReport
 });
 
 @inject(mapStateToProps)
@@ -51,16 +56,13 @@ class CFReport extends React.Component {
 
   loadData = (id) => {
 
-    this.props.getReport(id, this.props.period);
+    this.props.getReport('flow', id, this.props.period);
   };
 
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
-    const entries = Object
-      .keys(report)
-      .filter(k => k !== 'flows')
-      .map(id => ({id, ...report[id]}));
+    const entries = report.filter(k => k !== 'flows');
     const columns = entries[0].total.length;
 
     return (

@@ -7,11 +7,6 @@ import { Provider }           from './ReportConfigContext';
 
 const styles = () => ({
   root: {
-    overflowX: 'auto',
-    overflowY: 'hidden',
-    '-webkit-overflow-scrolling': 'touch',
-    width: '100%',
-    margin: 'auto'
   }
 });
 

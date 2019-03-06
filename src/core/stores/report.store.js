@@ -4,13 +4,11 @@ import { ReportService } from 'core/services';
 export default class ReportStore {
 
   @observable bsReport = null;
-  @observable bsReportCat = null;
+  @observable bsReport = null;
   @observable bsReportLoading = false;
   @observable cfReport = null;
-  @observable cfReportCat = null;
   @observable cfReportLoading = false;
   @observable plReport = null;
-  @observable plReportCat = null;
   @observable plReportLoading = false;
   @observable error = null;
 
@@ -20,18 +18,18 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowBSReport(id, period) {
+  getBSReport(type, id, period, minYears = 0) {
 
     this.bsReportLoading = true;
-    this.bsReportCat = null;
+    this.bsReport = null;
     this.error = null;
 
-    return ReportService.getBalanceSheetReport('flow', id, period)
+    return ReportService.getBalanceSheetReport(type, id, period, minYears)
       .then(
-        report => {
+        data => {
           runInAction(() => {
             this.bsReportLoading = false;
-            this.bsReportCat = report;
+            this.bsReport = data.report;
           });
         },
         error => {
@@ -49,18 +47,18 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowCFReport(id, period) {
+  getCFReport(type, id, period, minYears = 0) {
 
     this.cfReportLoading = true;
-    this.cfReportCat = null;
+    this.cfReport = null;
     this.error = null;
 
-    return ReportService.getCashFlowReport('flow', id, period)
+    return ReportService.getCashFlowReport(type, id, period, minYears)
       .then(
-        report => {
+        data => {
           runInAction(() => {
             this.cfReportLoading = false;
-            this.cfReportCat = report;
+            this.cfReport = data.report;
           });
         },
         error => {
@@ -78,18 +76,18 @@ export default class ReportStore {
   }
 
   @action.bound
-  getFlowPLReport(id, period) {
+  getPLReport(type, id, period, minYears = 0) {
 
     this.plReportLoading = true;
-    this.plReportCat = null;
+    this.plReport = null;
     this.error = null;
 
-    return ReportService.getProfitLossReport('flow', id, period)
+    return ReportService.getProfitLossReport(type, id, period, minYears)
       .then(
-        report => {
+        data => {
           runInAction(() => {
             this.plReportLoading = false;
-            this.plReportCat = report;
+            this.plReport = data.report;
           });
         },
         error => {

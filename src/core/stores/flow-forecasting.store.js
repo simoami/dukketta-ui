@@ -5,10 +5,8 @@ import { FlowForecastingService } from 'core/services';
 export default class FlowForecastingStore {
 
   @observable forecasting = {
-    priceGrowthValues: [0,0,0,0,0,0,0,0,0,0],
-    priceGrowthType: ['flat','flat','flat','flat','flat','flat','flat','flat','flat','flat'],
-    quantityGrowthValues: [0,0,0,0,0,0,0,0,0,0],
-    quantityGrowthType: ['flat','flat','flat','flat','flat','flat','flat','flat','flat','flat']
+    price: [0,0,0,0,0,0,0,0,0,0],
+    quantity: [0,0,0,0,0,0,0,0,0,0]
   };
   @observable key = null;
   @observable loading = false;
@@ -132,9 +130,9 @@ export default class FlowForecastingStore {
     return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
   }
 
-  getGrowthChange(currentValue, previousValue) {
+  getGrowthChange(currentValue = 0, previousValue = 0) {
 
-    const type = previousValue === 0 ? 'flat' : 'percent';
+    const type = previousValue > 0 ? 'percent' : 'flat';
     const value = type === 'percent' ?
       currentValue / previousValue - 1 :
       currentValue - previousValue;
@@ -151,7 +149,7 @@ export default class FlowForecastingStore {
   }
 
   @action.bound
-  setGrowthValue(key, index, value, fixedGrowth) {
+  setGrowthValue(key, index, value, preserveGrowth) {
 
     const growth = [...this.viewModel[key]]; // copy existing row data
 
@@ -161,7 +159,7 @@ export default class FlowForecastingStore {
       return Math.round(newValue * 1000) / 1000;
     }
 
-    if (fixedGrowth) {
+    if (preserveGrowth) {
       const currentValue = growth[index];
       // capture the existing growth ratios for p[index + 1] and up.
       // note that p[index] is skipped because we already have the new value for it

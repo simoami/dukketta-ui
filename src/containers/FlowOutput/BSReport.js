@@ -15,20 +15,36 @@ import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 const styles = () => ({
   root: {
     position: 'relative',
-    minHeight: 250
+    overflowX: 'auto',
+    overflowY: 'hidden',
+    '-webkit-overflow-scrolling': 'touch',
+    maxWidth: '100%',
+    minHeight: 250,
+    display: 'inline-block'
   },
   loading: {
     position: 'absolute',
     top: '45%',
     left: 'calc(50% - 12px)'
 
+  },
+  notMatching: {
+    padding: '0 2px',
+    boxSizing: 'border-box',
+    '& > span': {
+      background: 'rgba(255, 0, 0, 0.7)',
+      borderRadius: 2,
+      display: 'block',
+      fontWeight: 500,
+      height: '100%'
+    }
   }
 });
 const mapStateToProps = stores => ({
-  report: stores.reportStore.bsReportCat,
+  report: stores.reportStore.bsReport,
   reportLoading: stores.reportStore.bsReportLoading,
   error: stores.reportStore.error,
-  getReport: stores.reportStore.getFlowBSReport
+  getReport: stores.reportStore.getBSReport
 });
 
 @inject(mapStateToProps)
@@ -51,16 +67,27 @@ class BSReport extends React.Component {
 
   loadData = (id) => {
 
-    this.props.getReport(id, this.props.period);
+    this.props.getReport('flow', id, this.props.period);
+  };
+
+  cellChecks = (i) => {
+
+    const { classes, report } = this.props;
+    const assets = report[0];
+    const liabilitiesEquity = report[1];
+    return assets.total[i] === liabilitiesEquity.total[i] ? '' : classes.notMatching;
   };
 
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
-    const assets = report.assets;
-    const liabilitiesEquity = report.liabilitiesEquity;
-    const liabilities = liabilitiesEquity.liabilities;
-    const equity = liabilitiesEquity.equity;
+    // const entries = report.filter(k => k !== 'flows');
+    // const columns = entries[0].total.length;
+
+    const assets = report[0];
+    const liabilitiesEquity = report[1];
+    const liabilities = liabilitiesEquity.items[0];
+    const equity = liabilitiesEquity.items[1];
     const columns = Math.max(
       (liabilitiesEquity.total || []).length,
       (liabilities.total || []).length,
@@ -90,7 +117,7 @@ class BSReport extends React.Component {
             })}
             <SectionSubtotalRow title={equity.totalLabel} data={equity.total.toJS()} />
           </SectionRow>
-          <GroupTotalRow title={liabilitiesEquity.totalLabel} data={liabilitiesEquity.total.toJS()} />
+          <GroupTotalRow title={liabilitiesEquity.totalLabel} data={liabilitiesEquity.total.toJS()} cellClass={this.cellChecks} />
         </Group>
 
       </Report>

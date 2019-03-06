@@ -14,14 +14,13 @@ import IconButton             from '@material-ui/core/IconButton';
 import FullscreenIcon         from '@material-ui/icons/Fullscreen';
 import FullscreenExitIcon     from '@material-ui/icons/FullscreenExit';
 import NavigateBeforeIcon     from '@material-ui/icons/NavigateBefore';
-import Report                 from 'components/ReportComponents/Report';
 import ReportHeader           from 'components/ReportComponents/ReportHeader';
 import ReportFooter           from 'components/ReportComponents/ReportFooter';
-import Group                  from 'components/ReportComponents/Group';
-import SectionRow             from 'components/ReportComponents/SectionRow';
-import DataRow                from 'components/ReportComponents/DataRow';
-import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 import PeriodButton           from 'components/PeriodButton';
+import PLProjectReport        from '../reports/PLProjectReport';
+import CFProjectReport        from '../reports/CFProjectReport';
+import BSProjectReport        from '../reports/BSProjectReport';
+import ErrorBoundary          from 'components/ErrorBoundary';
 
 const styles = theme => ({
   toolbar: {
@@ -42,6 +41,9 @@ const styles = theme => ({
     paddingTop: theme.spacing.unit * 3,
     position: 'relative',
     boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
     '& $fullscreenButton': {
       display: 'none'
     },
@@ -97,12 +99,10 @@ class ReportWrapper extends React.Component {
     const { period, fullscreen } = this.state;
 
     const reportName = this.reportNames[reportType];
-
-    // const { projectId, reportType } = match.params;
-    const data = [100, 120, 130, 140, 150, 160];
+    const currency = project && project.currency;
     const startPeriod = project && project.startPeriod || '';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
-    const currency = 'usd';
+
     return (
       <div>
         <Card className={classes.reportView}>
@@ -123,14 +123,18 @@ class ReportWrapper extends React.Component {
               subtitle={reportName}
               meta={'2019 — 2024'}
             />
-            <Report columns={data.length} startPeriod={startPeriod}>
-              <Group>
-                <SectionRow title="Operating / Indirect">
-                  <DataRow title="SG&A" data={data}/>
-                </SectionRow>
-                <GroupTotalRow title="Total Cash" data={data} currency={currency}/>
-              </Group>
-            </Report>
+            <ErrorBoundary>
+              {reportType === 'pl' &&
+                <PLProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} />
+              }
+              {reportType === 'cf' &&
+                <CFProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} />
+              }
+              {reportType === 'bs' &&
+                <BSProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} />
+              }
+            </ErrorBoundary>
+
             <ReportFooter>{`Generated ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`}</ReportFooter>
           </CardContent>
 

@@ -35,7 +35,10 @@ const styles = theme => ({
     // maxWidth: 700,
   }),
   content: {
-    padding: theme.spacing.unit * 3
+    padding: theme.spacing.unit * 3,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center'
   },
   toolbar: {
     padding: `0 ${theme.spacing.unit}px`,

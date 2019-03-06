@@ -83,7 +83,7 @@ class FlowPricing extends React.Component {
 
   state = {
     viewType: 'yearly',
-    fixedGrowth: false,
+    preserveGrowth: false,
     showSeasonality: false,
     assetUsefulLife: null
   };
@@ -123,25 +123,24 @@ class FlowPricing extends React.Component {
   onPricingUpdated = (data, key, dataIndex) => {
 
     const { pricing, flowPricingStore, flowForecastingStore } = this.props;
-    const { fixedGrowth } = this.state;
+    const { preserveGrowth } = this.state;
     const rowData = [...pricing[key]]; // copy existing row data
     rowData[dataIndex] = data.value; // change cell data in row.
     // replace entire row for record to be marked as dirty
     flowPricingStore.setPricingElement(key, rowData);
     const unitPrice = flowPricingStore.cashTotal;
-    if (unitPrice > 0 || !fixedGrowth) {
+    if (unitPrice > 0 || !preserveGrowth) {
       // don't pass zero unit when growth is to be maintained
       // because it would reset everything to zero and lose the growth profile
-      flowForecastingStore.setGrowthValue('priceGrowthValues', 0, unitPrice, fixedGrowth);
+      flowForecastingStore.setGrowthValue('price', 0, unitPrice, preserveGrowth);
     }
   };
 
   onGrowthUpdated = (data, growthKey, dataIndex) => {
 
     const { flowForecastingStore } = this.props;
-    const growthFullKey = `${growthKey}Values`;
     // replace entire row for record to be marked as dirty
-    flowForecastingStore.setGrowthValue(growthFullKey, dataIndex, data.value, this.state.fixedGrowth);
+    flowForecastingStore.setGrowthValue(growthKey, dataIndex, data.value, this.state.preserveGrowth);
   };
 
   onChange = name => event => {
@@ -151,9 +150,9 @@ class FlowPricing extends React.Component {
       value = parseFloat(value) || value || '';
       this.props.properties[name] = value;
       this.isValid(name, value)
-    } else if(name === 'fixedGrowth') {
-      this.setState(({ fixedGrowth}) => {
-        return { fixedGrowth: !fixedGrowth };
+    } else if(name === 'preserveGrowth') {
+      this.setState(({ preserveGrowth}) => {
+        return { preserveGrowth: !preserveGrowth };
       });
     }
   };
@@ -209,7 +208,7 @@ class FlowPricing extends React.Component {
 
   render() {
 
-    const { viewType, showSeasonality, fixedGrowth, assetUsefulLifeError } = this.state;
+    const { viewType, showSeasonality, preserveGrowth, assetUsefulLifeError } = this.state;
 
     const {
       classes,
@@ -271,7 +270,7 @@ class FlowPricing extends React.Component {
                 <Grid item xs={12}>
 
                   <PricingTable
-                    fixedGrowth={fixedGrowth}
+                    preserveGrowth={preserveGrowth}
                     onRowUpdated={this.onPricingUpdated}
                   />
 
@@ -288,8 +287,8 @@ class FlowPricing extends React.Component {
                     <FormControlLabel
                       control={
                         <Switch
-                          checked={fixedGrowth}
-                          onChange={this.onChange('fixedGrowth')}
+                          checked={preserveGrowth}
+                          onChange={this.onChange('preserveGrowth')}
                           value={true}
                           // color="primary"
                         />
@@ -308,7 +307,7 @@ class FlowPricing extends React.Component {
 
                   <GrowthTable
                     viewType={viewType}
-                    fixedGrowth={fixedGrowth}
+                    preserveGrowth={preserveGrowth}
                     onRowUpdated={this.onGrowthUpdated}
                   />
 

@@ -105,14 +105,14 @@ class Growth extends React.Component {
   growthRows = [];
 
   growthKeys = {
-    0: 'priceGrowth',
-    1: 'quantityGrowth'
+    0: 'price',
+    1: 'quantity'
   };
 
   getColumns() {
 
     const columns = [];
-    const { classes, project, viewType, forecasting } = this.props;
+    const { classes, project, viewType, forecasting, flowForecastingStore } = this.props;
     const startPeriod = project && project.startPeriod || '';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
 
@@ -122,7 +122,10 @@ class Growth extends React.Component {
       pinned
       cellRenderer={this.nameRenderer}
       suppressSelection />);
-    { (forecasting.priceGrowthValues || []).forEach((v, index) => {
+
+    const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
+
+    zeroArray.forEach((v, index) => {
       const key = `p${index + 1}`;
       const yearlyName = startYear > 0 ? startYear + index : `Y${index + 1}`;
       const name = viewType === 'monthly' ? `M${index + 1}` : yearlyName;
@@ -137,7 +140,7 @@ class Growth extends React.Component {
         editable: this.checkCellEditable
       });
       columns.push(component);
-    })}
+    });
     return columns;
   }
 
@@ -156,28 +159,24 @@ class Growth extends React.Component {
 
     const { forecasting } = this.props;
     const rows = [
-      { key: 'priceGrowth', name: 'Price'},
-      { key: 'quantityGrowth', name: 'Quantity'}
+      { key: 'price', name: 'Price'},
+      { key: 'quantity', name: 'Quantity'}
     ];
-    forecasting.priceGrowthValues.forEach((v, index) => {
+    forecasting.price.forEach((v, index) => {
 
-      const priceGrowth = v || 0;
-      const priceGrowthType = 'flat';
+      const price = v || 0;
       rows[0][`data${index+1}`] = {
-        priceGrowth,
-        priceGrowthType
+        price
       };
-      rows[0][`p${index+1}`] = priceGrowth;
+      rows[0][`p${index+1}`] = price;
     });
-    forecasting.quantityGrowthValues.forEach((v, index) => {
+    forecasting.quantity.forEach((v, index) => {
 
-      const quantityGrowth = v || 0;
-      const quantityGrowthType = 'flat';
+      const quantity = v || 0;
       rows[1][`data${index+1}`] = {
-        quantityGrowth,
-        quantityGrowthType
+        quantity
       };
-      rows[1][`p${index+1}`] = quantityGrowth;
+      rows[1][`p${index+1}`] = quantity;
     });
     this.growthRows = rows;
     return rows;
@@ -199,7 +198,7 @@ class Growth extends React.Component {
 
     return (
       <div className={classes.growthValue}>
-        <Typography variant="body2" color={isFirst && rowData.key === 'priceGrowth' ? 'textSecondary' : 'textPrimary'}>{ value }</Typography>
+        <Typography variant="body2" color={isFirst && rowData.key === 'price' ? 'textSecondary' : 'textPrimary'}>{ value }</Typography>
         { !isFirst && <div className={classes.percentContainer}><Typography variant="overline" className={classes.percentValue}>{ formattedGrowth }</Typography></div> }
       </div>
     );
@@ -246,8 +245,8 @@ class Growth extends React.Component {
     const { forecasting } = this.props;
     const dataIndex = cellKey.substr(1) - 1;
     const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
-    const rowValues = forecasting[`${growthKey}Values`].toJSON(); // copy existing row data
-    // if (growthKey === 'priceGrowth') {
+    const rowValues = forecasting[growthKey].toJSON(); // copy existing row data
+    // if (growthKey === 'price') {
     //   // first price value inherits from the pricing cash total
     //   rowValues[0] = cashTotal;
     // }
@@ -265,7 +264,7 @@ class Growth extends React.Component {
   };
 
   checkCellEditable = (col, rowData) => {
-    return !(col.key === 'p1' && rowData.key === 'priceGrowth');
+    return !(col.key === 'p1' && rowData.key === 'price');
   };
 
   isValidNumber(value) {
@@ -321,7 +320,7 @@ class Growth extends React.Component {
 
   onClearRowValues = () => {
     const { selectedItem: { rowIdx }, flowForecastingStore, viewStore } = this.props;
-    flowForecastingStore.clearForecasting(rowIdx === 0 ? 'priceGrowthValues' : 'quantityGrowthValues');
+    flowForecastingStore.clearForecasting(rowIdx === 0 ? 'price' : 'quantity');
     viewStore.toggleFlowGrowthContextMenu();
   };
 
@@ -374,7 +373,7 @@ class Growth extends React.Component {
 Growth.propTypes = {
   classes: PropTypes.object.isRequired,
   viewType: PropTypes.string.isRequired,
-  fixedGrowth: PropTypes.bool.isRequired,
+  preserveGrowth: PropTypes.bool.isRequired,
   onRowUpdated: PropTypes.func
 };
 

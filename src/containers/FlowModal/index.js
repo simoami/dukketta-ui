@@ -64,8 +64,8 @@ const initialFlow = {
   cashFlow: 'operating',
   profitLoss: 'indirect',
   profitLossSubcategory: '',
-  balanceSheet: 'retained-earnings',
-  balanceSheetSubcategory: '',
+  balanceSheet: 'equity',
+  balanceSheetSubcategory: 'retained-earnings',
   type: 'outflow',
   unitPrice: 0,
   initialQuantity: 0,
@@ -170,17 +170,34 @@ class FlowModal extends React.Component {
     if (['type','cashFlow'].includes(name)) {
       flowState.profitLoss = 'none';
       flowState.profitLossSubcategory = '';
-      flowState.balanceSheet = 'retained-earnings';
-      flowState.balanceSheetSubcategory = '';
+      flowState.balanceSheet = 'equity';
+      flowState.balanceSheetSubcategory = 'retained-earnings';
     }
     if (['profitLoss'].includes(name)) {
       flowState.profitLossSubcategory = '';
-      flowState.balanceSheetSubcategory = '';
+      if (value === 'none') {
+        flowState.balanceSheetSubcategory = '';
+      } else {
+        flowState.balanceSheetSubcategory = 'retained-earnings';
+      }
     }
     if (['balanceSheet'].includes(name)) {
       flowState.profitLoss = 'none';
       flowState.profitLossSubcategory = '';
       flowState.balanceSheetSubcategory = '';
+    }
+    if (['balanceSheetSubcategory'].includes(name)) {
+      if (value === 'retained-earnings') {
+        if (flowState.profitLoss === 'none') {
+          flowState.profitLoss = '';
+          flowState.profitLossSubcategory = '';
+        }
+      } else {
+        if (flowState.profitLoss !== 'none') {
+          flowState.profitLoss = 'none';
+          flowState.profitLossSubcategory = '';
+        }
+      }
     }
     this.setState({ flow: flowState });
   };
@@ -208,8 +225,8 @@ class FlowModal extends React.Component {
         cashFlow: 'operating',
         profitLoss: 'direct',
         profitLossSubcategory: null,
-        balanceSheet: 'retained-earnings',
-        balanceSheetSubcategory: '',
+        balanceSheet: 'equity',
+        balanceSheetSubcategory: 'retained-earnings',
         type: 'inflow'
       };
     } else if (type === 'outflow') {
@@ -220,8 +237,8 @@ class FlowModal extends React.Component {
         cashFlow: 'operating',
         profitLoss: 'indirect',
         profitLossSubcategory: '',
-        balanceSheet: 'retained-earnings',
-        balanceSheetSubcategory: '',
+        balanceSheet: 'equity',
+        balanceSheetSubcategory: 'retained-earnings',
         type: 'outflow'
       };
     } else if (type === 'fixed') {

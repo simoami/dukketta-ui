@@ -51,8 +51,8 @@ jobs:
       - deploy:
           command: |
             if [ "${CIRCLE_BRANCH}" = "master" ] || [ "${CIRCLE_BRANCH}" = "develop" ]; then
-              S3BUCKETNAME="testapp.dukketta.com"
-              CDN_DISTRIBUTION_ID="E4WYWB9RB4SYT"
+              S3BUCKETNAME="app.dev.dukketta.com"
+              CDN_DISTRIBUTION_ID="E3P5VZT4NVUZ81"
               sudo apt-get update && sudo apt-get install -y python-dev
               sudo curl -O https://bootstrap.pypa.io/get-pip.py
               sudo python get-pip.py
