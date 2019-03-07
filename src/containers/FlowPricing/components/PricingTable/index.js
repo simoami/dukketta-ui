@@ -171,30 +171,22 @@ class PricingTable extends React.Component {
     if (Object.keys(this.props.pricing.model).length === 0) {
       return 0;
     }
-    return this.props.properties.type === 'inflow' ? 2 : 3;
+    return Object.keys(this.pricingKeys).length;
   };
 
   generateRows = () => {
 
-    const { pricing, properties } = this.props;
-    const rows = [
-      { key: 'cash', name: 'Cash'},
-      { key: 'recognition', name: 'Recognition'}
+    const { pricing } = this.props;
+    const builderFn = (arr, v, index) => {
+      arr[`m${index+1}`] = v;
+      return arr;
+    };
+    this.rows = [
+      pricing.cash.reduce(builderFn, {key: 'cash', name: 'Cash' }),
+      pricing.recognition.reduce(builderFn, {key: 'recognition', name: 'Recognition' }),
+      pricing.invoice.reduce(builderFn, {key: 'invoice', name: 'Invoice' })
     ];
-    pricing.cash.forEach((v, index) => {
-      rows[0][`m${index+1}`] = v;
-    });
-    pricing.recognition.forEach((v, index) => {
-      rows[1][`m${index+1}`] = v;
-    });
-    if (pricing.invoice && properties.type === 'outflow') {
-      rows.push({ key: 'invoice', name: 'Invoice' });
-      pricing.invoice.forEach((v, index) => {
-        rows[2][`m${index+1}`] = v;
-      });
-    }
-    this.rows = rows;
-    return rows;
+    return this.rows;
   };
 
 
