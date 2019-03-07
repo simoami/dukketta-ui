@@ -31,7 +31,7 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   // output filenames for main and chunks
   const output = {
     path: paths.appBuild,
-    // publicPath: production ? '' : '/',
+    publicPath: '/', // production ? '' : '/',
     filename: production ? '[name].[chunkhash].js' : '[name].js',
     chunkFilename: production ? '[name].[chunkhash].js' : '[name].js'
   };

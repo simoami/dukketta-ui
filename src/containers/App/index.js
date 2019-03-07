@@ -1,6 +1,6 @@
 import React                  from 'react'
 import PropTypes              from 'prop-types';
-import { HashRouter as Router, Switch, Route, Redirect } from 'react-router-dom'
+import { BrowserRouter as Router, Switch, Route, Redirect } from 'react-router-dom'
 import Helmet                 from 'react-helmet';
 import Loadable               from 'react-loadable';
 import { inject, observer }   from 'mobx-react';

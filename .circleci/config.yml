@@ -1,77 +1,85 @@
-# Javascript Node CircleCI 2.0 configuration file
-#
-# Check https://circleci.com/docs/2.0/language-javascript/ for more details
-#
 version: 2
 jobs:
-  build:
+  build_test:
     docker:
       # specify the version you desire here
-      - image: circleci/node:7.10
-
-      # Specify service dependencies here if necessary
-      # CircleCI maintains a library of pre-built images
-      # documented at https://circleci.com/docs/2.0/circleci-images/
-      # - image: circleci/mongo:3.4.4
-
-    working_directory: ~/repo
-
+      - image: circleci/node:10
+    working_directory: ~/app
     steps:
       - checkout
-      - run:
-          name: Check versions and env
-          command: |
-            npm --version
-            node --version
-            docker --version
-            env
-
       # Download and cache dependencies
       - restore_cache:
           keys:
           - v1-dependencies-{{ checksum "package.json" }}
           # fallback to using the latest cache if no exact match is found
           - v1-dependencies-
-
       - run:
-          name: Install js dependencies
-          command: npm install --no-progress
-
+          name: Install dependencies
+          command: yarn install
       - save_cache:
           paths:
             - node_modules
           key: v1-dependencies-{{ checksum "package.json" }}
-
-      # run tests!
       - run:
-          name: Run Tests
-          command: npm test
+          name: Run tests
+          command: yarn test
 
-      # build and deploy
-      - deploy:
+  deploy_to_dev:
+    docker:
+      - image: google/cloud-sdk
+    steps:
+      - checkout
+      - run:
+          name: Add Environment variables
           command: |
-            if [ "${CIRCLE_BRANCH}" = "master" ] || [ "${CIRCLE_BRANCH}" = "develop" ]; then
-              S3BUCKETNAME="app.dev.dukketta.com"
-              CDN_DISTRIBUTION_ID="E3P5VZT4NVUZ81"
-              sudo apt-get update && sudo apt-get install -y python-dev
-              sudo curl -O https://bootstrap.pypa.io/get-pip.py
-              sudo python get-pip.py
-              sudo pip install awscli --upgrade
-              aws --version
-              aws s3 ls
-              npm run build
-              aws s3 sync build/ s3://$S3BUCKETNAME --delete --metadata-directive REPLACE --cache-control max-age=31536000,public
-              # aws s3 cp s3://$S3BUCKETNAME/service-worker.js s3://$S3BUCKETNAME/service-worker.js --metadata-directive REPLACE --cache-control max-age=0,no-cache,no-store,must-revalidate --content-type application/javascript --acl public-read
-              aws s3 cp s3://$S3BUCKETNAME/index.html s3://$S3BUCKETNAME/index.html --metadata-directive REPLACE --cache-control max-age=0,no-cache,no-store,must-revalidate --content-type text/html --acl public-read
-              # Invalidate CDN cache
-              aws configure set preview.cloudfront true
-              aws cloudfront create-invalidation --distribution-id $CDN_DISTRIBUTION_ID --paths "/*"
-            fi
+            echo 'export GOOGLE_CLUSTER_NAME="dukketta-cluster"' >> $BASH_ENV
+            echo 'export GOOGLE_COMPUTE_ZONE="us-east1-b"' >> $BASH_ENV
+            echo 'export GOOGLE_PROJECT_ID="wide-hexagon-233522"' >> $BASH_ENV
+            echo 'export REGISTRY_URL="us.gcr.io"' >> $BASH_ENV
+            echo 'export APP_NAME="dukketta-ui"' >> $BASH_ENV
+            echo 'export ORG_NAME="dukketta"' >> $BASH_ENV
+            echo 'export REPO_NAME="$ORG_NAME/$APP_NAME"' >> $BASH_ENV
+            echo 'export IMAGE_NAME="$REPO_NAME:$CIRCLE_BRANCH"' >> $BASH_ENV
+            echo 'export REGISTRY_IMAGE_NAME="$REGISTRY_URL/$GOOGLE_PROJECT_ID/$APP_NAME"' >> $BASH_ENV
+
+      - run:
+          name: Setup Google Cloud SDK
+          command: |
+            apt-get install -qq -y gettext
+            echo $GCLOUD_SERVICE_KEY > ${HOME}/gcloud-service-key.json
+            gcloud auth activate-service-account --key-file=${HOME}/gcloud-service-key.json
+            gcloud config set project $GOOGLE_PROJECT_ID
+            gcloud --quiet config set container/cluster $GOOGLE_CLUSTER_NAME
+            gcloud config set compute/zone $GOOGLE_COMPUTE_ZONE
+            gcloud --quiet container clusters get-credentials $GOOGLE_CLUSTER_NAME
+
+      - setup_remote_docker
+      - run:
+          name: Build and push docker image
+          command: |
+            if [[ -e ~/docker/image.tar ]]; then docker load -i ~/docker/image.tar; fi
+            bin/build.sh $APP_NAME
+            mkdir -p ~/docker; docker save $IMAGE_NAME > ~/docker/image.tar
+
+      - run:
+          name: Deploying
+          command: bin/deploy.sh $APP_NAME
+
+#      - run:
+#          name: Deploy to Kubernetes
+#          command: |
+#            envsubst < ${HOME}/project/k8s.yml > ${HOME}/patched_k8s.yml
+#            kubectl apply -f ${HOME}/patched_k8s.yml
+#            kubectl rollout status deployment/${APP_NAME}
+
 workflows:
   version: 2
-  build:
+  build_test_deploy:
     jobs:
-      - build:
+      - build_test
+      - deploy_to_dev:
+          requires:
+            - build_test
           filters:
             branches:
               only:

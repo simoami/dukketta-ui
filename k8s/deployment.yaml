@@ -1,0 +1,58 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: __APPNAME__
+  labels:
+    app: __APPNAME__
+spec:
+  replicas: __REPLICA__
+  revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: __APPNAME__
+        env: production
+        tier: frontend
+    spec:
+      containers:
+      - name: __APPNAME__
+        image: __DOCKER_IMAGE__
+        envFrom:
+          - configMapRef:
+              name: service-config
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          timeoutSeconds: 10
+        resources:
+          requests:
+            cpu: 80m
+            memory: 100Mi
+          limits:
+            cpu: 100m
+            memory: 120Mi
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: __APPNAME__
+  labels:
+    app: __APPNAME__
+  annotations:
+    ingress.kubernetes.io/target-proxy: https-target
+spec:
+  type: NodePort
+  selector:
+    app: __APPNAME__
+    tier: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
