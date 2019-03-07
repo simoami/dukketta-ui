@@ -46,7 +46,7 @@ metadata:
   labels:
     app: __APPNAME__
   annotations:
-    ingress.kubernetes.io/target-proxy: https-target
+    ingress.kubernetes.io/target-proxy: app-dev-https-target
 spec:
   type: NodePort
   selector:
