@@ -157,13 +157,20 @@ class PLReport extends React.Component {
       imageHeight: 80
     };
 
+    const noDataProps = {
+      header: 'This flow has no profit or loss'
+    };
+
     return (
       <div className={classes.root}>
         { reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} /> }
-        {!reportLoading && error &&
+        { !reportLoading && error &&
           <EmptyState {...emptyStateProps} />
         }
-        { report && this.getReport(report) }
+        { !reportLoading && report && report.length === 0 &&
+          <EmptyState {...noDataProps} />
+        }
+        { !reportLoading && report && report.length > 0 && this.getReport(report) }
       </div>
     );
   }
