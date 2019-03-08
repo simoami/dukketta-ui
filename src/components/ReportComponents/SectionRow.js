@@ -5,7 +5,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
-import { FormattedNumber }    from 'react-intl';
+import Currency               from 'components/Currency';
 import { Consumer }           from './ReportConfigContext';
 
 const styles = theme => ({
@@ -51,7 +51,7 @@ class SectionRow extends React.PureComponent {
         style={{
           width: config.columnWidth
         }}>
-        <FormattedNumber format="currency-report-no-symbol" value={value} />
+        <Currency currency={config.currency} value={value} noDecimals />
       </div>);
   }
 

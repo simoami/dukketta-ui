@@ -59,6 +59,10 @@ class PLReport extends React.Component {
     this.props.getReport('flow', id, this.props.period);
   };
 
+  isCategory = (entry) => {
+    return 'items' in entry;
+  };
+
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
@@ -68,7 +72,7 @@ class PLReport extends React.Component {
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
         {
-          entries.map(entry => (
+          entries.map(entry => this.isCategory(entry) ? (
             <Group key={entry.id}>
               <SectionRow title={entry.title}>
                 { entry.items.map(row => (
@@ -76,6 +80,10 @@ class PLReport extends React.Component {
                 ))}
               </SectionRow>
               <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()} />
+            </Group>
+          ) : (
+            <Group key={entry.id}>
+              <SectionRow title={entry.title} data={entry.total.toJS()} />
             </Group>
           ))
         }

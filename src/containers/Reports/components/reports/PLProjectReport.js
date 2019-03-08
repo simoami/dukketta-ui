@@ -60,6 +60,10 @@ class PLProjectReport extends React.Component {
     this.props.getReport('project', id, this.props.period);
   };
 
+  isCategory = (entry) => {
+    return 'items' in entry;
+  };
+
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
@@ -69,16 +73,25 @@ class PLProjectReport extends React.Component {
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
         {
-          entries.map(entry => (
+          entries.map(entry => this.isCategory(entry) ? (
             <Group key={entry.id}>
               <SectionRow title={entry.title}>
-                { entry.items.map(row => (
+                {entry.items.map(row => (
                   <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                    { row.flows.map(flow => (<FlowRow key={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                    {row.flows.map(flow => (
+                      <FlowRow key={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2}/>))}
                   </DataRow>
                 ))}
               </SectionRow>
-              <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()} />
+              <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()}/>
+            </Group>
+          ) : (
+            <Group key={entry.id}>
+              <SectionRow title={entry.title} data={entry.total.toJS()}>
+                {entry.flows.map(flow => (
+                  <FlowRow key={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={1}/>)
+                )}
+              </SectionRow>
             </Group>
           ))
         }
