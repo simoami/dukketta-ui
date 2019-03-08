@@ -35,6 +35,7 @@ const styles = theme => ({
   },
   reportView: {
     maxWidth: 768,
+    minHeight: 250,
     margin: 'auto'
   },
   reportBody: {

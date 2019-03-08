@@ -18,6 +18,7 @@ const styles = () => ({
     overflowY: 'hidden',
     '-webkit-overflow-scrolling': 'touch',
     maxWidth: '100%',
+    minWidth: 40,
     minHeight: 250,
     display: 'inline-block'
   },
