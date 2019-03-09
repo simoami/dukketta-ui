@@ -14,8 +14,8 @@ import MenuItem               from '@material-ui/core/MenuItem/MenuItem';
 import Divider                from '@material-ui/core/Divider/Divider';
 import Tooltip                from '@material-ui/core/Tooltip/Tooltip';
 import ArrowIcon              from '@material-ui/icons/PlayArrow';
-import CheckCircleIcon        from '@material-ui/icons/CheckCircle';
-import WarningIcon            from '@material-ui/icons/Warning';
+// import CheckCircleIcon        from '@material-ui/icons/CheckCircle';
+// import WarningIcon            from '@material-ui/icons/Warning';
 import { red }                from '@material-ui/core/colors';
 import HelpIcon               from 'components/HelpIcon';
 import Table, { TableColumn } from 'components/Table';
@@ -246,31 +246,32 @@ class PricingTable extends React.Component {
 
   totalRenderer = (params) => {
 
-    const { classes, flowPricingStore } = this.props;
-    const unitPrice = parseFloat(flowPricingStore.cashTotal) || 0;
-    const { total, key } = params.dependentValues;
+    const { classes } = this.props;
+    // const unitPrice = parseFloat(flowPricingStore.cashTotal) || 0;
+    // const { total, key } = params.dependentValues;
+    const { total } = params.dependentValues;
     const value = total ? <FormattedNumber format="decimal" value={total} /> : '--';
-    let showWarning = false;
-    let showValid = false;
-    let message = '';
-    const diff = total - unitPrice;
-    if (Math.abs(diff) > 0.000000001) {
-      showWarning = true;
-      message = `Total should sum up to the Cash total of ${unitPrice}`;
-    } else if (key !== 'cash' && unitPrice > 0) {
-      showValid = true;
-      message = 'Total matches the Cash row';
-    }
-    const id = `flow-pricing-total-${key}`;
+    // let showWarning = false;
+    // let showValid = false;
+    // let message = '';
+    // const diff = total - unitPrice;
+    // if (Math.abs(diff) > 0.000000001) {
+    //   showWarning = true;
+    //   message = `Total should sum up to the Cash total of ${unitPrice}`;
+    // } else if (key !== 'cash' && unitPrice > 0) {
+    //   showValid = true;
+    //   message = 'Total matches the Cash row';
+    // }
+    // const id = `flow-pricing-total-${key}`;
     return (
       <div className={classes.totalCell}>
         <Typography variant="body2">{value}</Typography>
-        { showValid &&
-        <Tooltip id={id} title={message} placement="top-end"><CheckCircleIcon className={classnames(classes.totalIcon,classes.checkIcon)}/></Tooltip>
-        }
-        { showWarning &&
-        <Tooltip id={id} title={message} placement="top-end"><WarningIcon className={classnames(classes.totalIcon,classes.warningIcon)}/></Tooltip>
-        }
+        {/*{ showValid &&*/}
+        {/*<Tooltip id={id} title={message} placement="top-end"><CheckCircleIcon className={classnames(classes.totalIcon,classes.checkIcon)}/></Tooltip>*/}
+        {/*}*/}
+        {/*{ showWarning &&*/}
+        {/*<Tooltip id={id} title={message} placement="top-end"><WarningIcon className={classnames(classes.totalIcon,classes.warningIcon)}/></Tooltip>*/}
+        {/*}*/}
       </div>
     );
   };
