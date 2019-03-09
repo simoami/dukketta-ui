@@ -224,7 +224,7 @@ class FlowModal extends React.Component {
         description: '',
         cashFlow: 'operating',
         profitLoss: 'direct',
-        profitLossSubcategory: null,
+        profitLossSubcategory: '',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
         type: 'inflow'
