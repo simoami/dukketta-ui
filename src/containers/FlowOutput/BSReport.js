@@ -103,7 +103,7 @@ class BSReport extends React.Component {
             { assets.items.map((row) => {
               return (
                 <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                  { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                  { row.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
                 </DataRow>
               );
             })}
@@ -115,7 +115,7 @@ class BSReport extends React.Component {
             { liabilities.items.map((row) => {
               return (
                 <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                  { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                  { row.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
                 </DataRow>
               );
             })}
@@ -125,7 +125,7 @@ class BSReport extends React.Component {
             { equity.items.map((row) => {
               return (
                 <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                  { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                  { row.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
                 </DataRow>
               );
             })}

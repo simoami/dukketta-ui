@@ -58,7 +58,7 @@ class DataRow extends React.PureComponent {
 
   render() {
 
-    const { classes, id, name, description, type, titleWidth, indent, children } = this.props;
+    const { classes, flow, titleWidth, indent, children } = this.props;
 
     return (
       <Consumer>
@@ -67,9 +67,9 @@ class DataRow extends React.PureComponent {
             <div className={classes.content}>
               <div className={classes.titleColumn} style={{paddingLeft: indent * indentSpacing, width: titleWidth}}>
                 <Typography variant="body2" className={classes.title}>
-                  <Link to={`/flow/${id}`}><FlowLabel type={type}>{name || '–'}</FlowLabel></Link>
+                  <Link to={`/projects/${flow.projectId}/entity/${flow.entityId}/flow/${flow.id}`}><FlowLabel type={flow.type}>{flow.name || '–'}</FlowLabel></Link>
                 </Typography>
-                {description && <HelpIcon text={description} />}
+                {flow.description && <HelpIcon text={flow.description} />}
               </div>
               {this.getCells(config)}
             </div>
@@ -88,10 +88,8 @@ DataRow.propTypes = {
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node
   ]),
-  name: PropTypes.string.isRequired,
-  type: PropTypes.oneOf(['inflow', 'outflow']).isRequired,
+  flow: PropTypes.object.isRequired,
   titleWidth: PropTypes.number,
-  description: PropTypes.string,
   indent: PropTypes.number,
   data: PropTypes.arrayOf(PropTypes.number)
 };

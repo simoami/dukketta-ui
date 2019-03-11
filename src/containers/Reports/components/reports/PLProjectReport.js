@@ -79,7 +79,7 @@ class PLProjectReport extends React.Component {
                 {entry.items.map(row => (
                   <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
                     {row.flows.map(flow => (
-                      <FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2}/>))}
+                      <FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2}/>))}
                   </DataRow>
                 ))}
               </SectionRow>
@@ -89,7 +89,7 @@ class PLProjectReport extends React.Component {
             <Group key={entry.id}>
               <SectionRow title={entry.title} data={entry.total.toJS()}>
                 {entry.flows.map(flow => (
-                  <FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={1}/>)
+                  <FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={1}/>)
                 )}
               </SectionRow>
             </Group>

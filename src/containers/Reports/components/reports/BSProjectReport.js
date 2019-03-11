@@ -103,7 +103,7 @@ class BSProjectReport extends React.Component {
           <SectionRow title={assets.title}>
             { assets.items.map((row) => (
               <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                { row.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
               </DataRow>
             ))}
           </SectionRow>
@@ -113,7 +113,7 @@ class BSProjectReport extends React.Component {
           <SectionRow title={liabilities.title}>
             { liabilities.items.map((row) => (
               <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                { row.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
               </DataRow>
             ))}
             <SectionSubtotalRow title={liabilities.totalLabel} data={liabilities.total.toJS()} />
@@ -121,7 +121,7 @@ class BSProjectReport extends React.Component {
           <SectionRow title={equity.title}>
             { equity.items.map((row) => (
               <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                { row.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
               </DataRow>
             ))}
             <SectionSubtotalRow title={equity.totalLabel} data={equity.total.toJS()} />
