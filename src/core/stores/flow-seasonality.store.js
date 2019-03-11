@@ -63,12 +63,12 @@ export default class FlowSeasonalityStore {
   }
 
   @action
-  updateByFlowId(id, attributes) {
+  updateByFlowId(id, model) {
 
     this.updating = true;
     this.error = null;
 
-    FlowSeasonalityService.updateByFlowId(id, attributes)
+    FlowSeasonalityService.updateByFlowId(id, model.seasonality)
       .then(
         seasonality => {
           runInAction(() => {
