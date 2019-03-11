@@ -9,6 +9,7 @@ import Report                 from 'components/ReportComponents/Report';
 import Group                  from 'components/ReportComponents/Group';
 import SectionRow             from 'components/ReportComponents/SectionRow';
 import DataRow                from 'components/ReportComponents/DataRow';
+import FlowRow                from 'components/ReportComponents/FlowRow';
 import SectionSubtotalRow     from 'components/ReportComponents/SectionSubtotalRow';
 import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 
@@ -100,7 +101,11 @@ class BSReport extends React.Component {
         <Group>
           <SectionRow title={assets.title}>
             { assets.items.map((row) => {
-              return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
+              return (
+                <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
+                  { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                </DataRow>
+              );
             })}
           </SectionRow>
           <GroupTotalRow title={assets.totalLabel} data={assets.total.toJS()} />
@@ -108,13 +113,21 @@ class BSReport extends React.Component {
         <Group>
           <SectionRow title={liabilities.title}>
             { liabilities.items.map((row) => {
-              return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
+              return (
+                <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
+                  { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                </DataRow>
+              );
             })}
             <SectionSubtotalRow title={liabilities.totalLabel} data={liabilities.total.toJS()} />
           </SectionRow>
           <SectionRow title={equity.title}>
             { equity.items.map((row) => {
-              return (<DataRow key={row.id} title={row.title} data={row.total.toJS()} />);
+              return (
+                <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
+                  { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                </DataRow>
+              );
             })}
             <SectionSubtotalRow title={equity.totalLabel} data={equity.total.toJS()} />
           </SectionRow>

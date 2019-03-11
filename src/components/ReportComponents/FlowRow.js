@@ -8,6 +8,7 @@ import HelpIcon               from 'components/HelpIcon';
 import FlowLabel              from 'components/FlowLabel';
 import { FormattedNumber }    from 'react-intl';
 import { Consumer }           from './ReportConfigContext';
+import { Link }               from 'react-router-dom';
 
 const styles = theme => ({
   root: {
@@ -57,7 +58,7 @@ class DataRow extends React.PureComponent {
 
   render() {
 
-    const { classes, name, description, type, titleWidth, indent, children } = this.props;
+    const { classes, id, name, description, type, titleWidth, indent, children } = this.props;
 
     return (
       <Consumer>
@@ -66,7 +67,7 @@ class DataRow extends React.PureComponent {
             <div className={classes.content}>
               <div className={classes.titleColumn} style={{paddingLeft: indent * indentSpacing, width: titleWidth}}>
                 <Typography variant="body2" className={classes.title}>
-                  <FlowLabel type={type}>{name || '–'}</FlowLabel>
+                  <Link to={`/flow/${id}`}><FlowLabel type={type}>{name || '–'}</FlowLabel></Link>
                 </Typography>
                 {description && <HelpIcon text={description} />}
               </div>

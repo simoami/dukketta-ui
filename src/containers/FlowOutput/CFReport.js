@@ -9,6 +9,7 @@ import Report                 from 'components/ReportComponents/Report';
 import Group                  from 'components/ReportComponents/Group';
 import SectionRow             from 'components/ReportComponents/SectionRow';
 import DataRow                from 'components/ReportComponents/DataRow';
+import FlowRow                from 'components/ReportComponents/FlowRow';
 // import SectionSubtotalRow     from 'components/ReportComponents/SectionSubtotalRow';
 import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 
@@ -73,7 +74,9 @@ class CFReport extends React.Component {
             <Group key={entry.id}>
               <SectionRow title={entry.title}>
                 { entry.items.map(row => (
-                  <DataRow key={row.id} title={row.title} data={row.total.toJS()} />
+                  <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
+                    { row.flows.map(flow => (<FlowRow key={flow.id} id={flow.id} name={flow.name} type={flow.type} data={flow.total.toJS()} indent={2} />)) }
+                  </DataRow>
                 ))}
               </SectionRow>
               <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()} />
