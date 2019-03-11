@@ -11,7 +11,7 @@ export function getByFlowId(id) {
     method: 'GET',
     headers: authHeader()
   };
-  return cachingFetch(`${serverUrl}/flows/${id}/growth`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/flows/${id}/forecast`, requestOptions).then(handleResponse);
 }
 
 export function updateByFlowId(id, data) {
@@ -21,5 +21,5 @@ export function updateByFlowId(id, data) {
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
   };
-  return fetch(`${serverUrl}/flows/${id}/growth`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/flows/${id}/forecast`, requestOptions).then(handleResponse);
 }
