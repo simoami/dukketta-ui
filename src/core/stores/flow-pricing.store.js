@@ -6,7 +6,7 @@ import { FlowPricingService } from 'core/services';
 const initialPricing = {
   cash: [0,0,0,0,0,0,0,0,0,0,0,0],
   recognition: [0,0,0,0,0,0,0,0,0,0,0,0],
-  invoice: []
+  invoice: [0,0,0,0,0,0,0,0,0,0,0,0]
 };
 
 export default class FlowPricingStore {
