@@ -249,7 +249,7 @@ class FlowModal extends React.Component {
         cashFlow: 'investing',
         profitLoss: 'none',
         balanceSheet: 'assets',
-        balanceSheetSubcategory: 'fixed-assets',
+        balanceSheetSubcategory: 'other-assets',
         type: 'outflow'
       };
     }

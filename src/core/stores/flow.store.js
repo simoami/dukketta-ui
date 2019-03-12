@@ -249,7 +249,7 @@ export default class FlowStore {
       && flow.balanceSheet === 'assets'
       && flow.cashFlow === 'investing'
       && flow.profitLoss === 'none'
-      && flow.balanceSheetSubcategory === 'fixed-assets';
+      && flow.balanceSheetSubcategory === 'other-assets';
   }
 
   get cashFlowOptions() {
