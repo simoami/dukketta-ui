@@ -61,6 +61,10 @@ class CFProjectReport extends React.Component {
     this.props.getReport('project', id, this.props.period);
   };
 
+  hasNestedCategory = (entry) => {
+    return 'items' in entry && entry.items.length > 0 && !('type' in entry.items[0]);
+  };
+
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
@@ -70,16 +74,38 @@ class CFProjectReport extends React.Component {
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
         {
-          entries.map(entry => (
+          entries.map(entry => this.hasNestedCategory(entry) ? (
             <Group key={entry.id}>
               <SectionRow title={entry.title}>
-                { entry.items.map(row => (
+                {entry.items.map(row => (
                   <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                    { row.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
+                    { row.items.map(entity => (
+                      <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
+                        { entity.items.map(assembly => (
+                          <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
+                            { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
+                          </DataRow>
+                        )) }
+                      </DataRow>
+                    )) }
                   </DataRow>
                 ))}
               </SectionRow>
-              <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()} />
+              <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()}/>
+            </Group>
+          ) : (
+            <Group key={entry.id}>
+              <SectionRow title={entry.title} data={entry.total.toJS()}>
+                { entry.items.map(entity => (
+                  <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
+                    { entity.items.map(assembly => (
+                      <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
+                        { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
+                      </DataRow>
+                    )) }
+                  </DataRow>
+                )) }
+              </SectionRow>
             </Group>
           ))
         }

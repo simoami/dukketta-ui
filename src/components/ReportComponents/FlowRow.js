@@ -1,12 +1,15 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
-import { withStyles }         from '@material-ui/core/styles';
+import { compose }            from 'recompose';
+import { FormattedNumber }    from 'react-intl';
+import { withStyles, withTheme } from '@material-ui/core/styles';
+import { fade }               from '@material-ui/core/styles/colorManipulator';
 
+import Tooltip                from '@material-ui/core/Tooltip';
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
 import FlowLabel              from 'components/FlowLabel';
-import { FormattedNumber }    from 'react-intl';
 import { Consumer }           from './ReportConfigContext';
 import { Link }               from 'react-router-dom';
 
@@ -17,20 +20,24 @@ const styles = theme => ({
   content: {
     paddingTop: theme.spacing.unit / 2,
     paddingBottom: theme.spacing.unit / 2,
-    paddingLeft: theme.spacing.unit * 2,
+    paddingLeft: theme.spacing.unit,
     paddingRight: theme.spacing.unit,
     whiteSpace: 'nowrap'
   },
   title: {
     textOverflow: 'ellipsis',
     overflow: 'hidden',
-    width: 'calc(100% - 16px)',
+    width: '100%',
     display: 'inline-block',
     verticalAlign: 'middle'
   },
   titleColumn: {
     display: 'inline-block',
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
+    paddingLeft: theme.spacing.unit
+  },
+  indentBase: {
+    marginLeft: theme.spacing.unit * 2
   },
   column: {
     display: 'inline-block',
@@ -39,9 +46,9 @@ const styles = theme => ({
   }
 });
 
-const indentSpacing = 16;
+const indentSpacing = 24;
 
-class DataRow extends React.PureComponent {
+class FlowRow extends React.PureComponent {
 
   getCells(config) {
     const {classes, data} = this.props;
@@ -58,18 +65,26 @@ class DataRow extends React.PureComponent {
 
   render() {
 
-    const { classes, flow, titleWidth, indent, children } = this.props;
+    const { classes, flow, titleWidth, indent, theme, children } = this.props;
 
     return (
       <Consumer>
         {config =>
-          <div className={classes.root}>
+          <div className={classes.root} style={{
+            backgroundColor: fade(theme.standards.colors.gray[300],indent * 0.3)
+          }}>
             <div className={classes.content}>
-              <div className={classes.titleColumn} style={{paddingLeft: indent * indentSpacing, width: titleWidth}}>
-                <Typography variant="body2" className={classes.title}>
-                  <Link to={`/projects/${flow.projectId}/entity/${flow.entityId}/flow/${flow.id}`}><FlowLabel type={flow.type}>{flow.name || '–'}</FlowLabel></Link>
-                </Typography>
-                {flow.description && <HelpIcon text={flow.description} />}
+              <div className={classes.titleColumn} style={{width: titleWidth}}>
+                <div className={classes.indentBase} style={{paddingLeft: indent * indentSpacing}}>
+                  <Typography variant="body2" className={classes.title}>
+                    <Link to={`/projects/${flow.projectId}/entity/${flow.entityId}/flow/${flow.id}`}>
+                      <Tooltip placement="top" title={flow.name}>
+                        <FlowLabel type={flow.type}>{flow.name || '–'}</FlowLabel>
+                      </Tooltip>
+                    </Link>
+                  </Typography>
+                  {flow.description && <HelpIcon text={flow.description} />}
+                </div>
               </div>
               {this.getCells(config)}
             </div>
@@ -82,7 +97,7 @@ class DataRow extends React.PureComponent {
   }
 }
 
-DataRow.propTypes = {
+FlowRow.propTypes = {
   classes: PropTypes.object.isRequired,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
@@ -94,10 +109,13 @@ DataRow.propTypes = {
   data: PropTypes.arrayOf(PropTypes.number)
 };
 
-DataRow.defaultProps = {
-  indent: 1,
+FlowRow.defaultProps = {
+  indent: 0,
   titleWidth: 200,
   data: []
 };
 
-export default withStyles(styles)(DataRow);
+export default compose(
+  withTheme(),
+  withStyles(styles)
+)(FlowRow);

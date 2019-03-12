@@ -16,7 +16,7 @@ const styles = theme => ({
   content: {
     paddingTop: theme.spacing.unit / 2,
     paddingBottom: theme.spacing.unit / 2,
-    paddingLeft: theme.spacing.unit * 2,
+    paddingLeft: theme.spacing.unit,
     paddingRight: theme.spacing.unit,
     whiteSpace: 'nowrap'
   },
@@ -30,7 +30,8 @@ const styles = theme => ({
   },
   titleColumn: {
     display: 'inline-block',
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
+    paddingLeft: theme.spacing.unit * 3
   },
   column: {
     display: 'inline-block',
