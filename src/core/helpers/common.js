@@ -60,21 +60,31 @@ export function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
 
 export function handleResponse(response) {
   if (!response.ok) {
-    return response.json()
-      .then((res) => {
-        if (res && res.error) {
-          return Promise.reject(res.error);
-        }
-        const error = new Error(response.statusText);
-        error.statusCode = response.status;
-        return Promise.reject(error)
-      });
+    const error = new Error(response.statusText);
+    error.statusCode = response.status;
+    return Promise.reject(error);
   }
+
   if (response.status === 204 || response.status === 205) {
-    return null;
+    return Promise.resolve(null);
   }
-  return response.json();
+
+  return response.json()
+    .then((json) => {
+
+      if (json && json.error) {
+        return Promise.reject(json.error);
+      }
+      return json;
+    })
+    .catch( err => {
+      console.log(err);
+      const error = new Error(err.message);
+      error.statusCode = err.status || response.status;
+      return Promise.reject(error);
+    });
 }
+
 
 /**
  * Helper to get the document object.
