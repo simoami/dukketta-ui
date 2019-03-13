@@ -225,7 +225,7 @@ class FlowPricing extends React.Component {
     const isDirty = properties.isDirty || pricing.isDirty || forecasting.isDirty;
     const updating = updatingProperties || updatingPricing || updatingForecasting;
     const loading = loadingProperties || loadingPricing || loadingGrowth;
-    const fixedAsset = flowStore.isFixedAsset(properties);
+    const capitalizedAsset = flowStore.isCapitalizedAsset(properties);
 
     return (
       <React.Fragment>
@@ -237,7 +237,7 @@ class FlowPricing extends React.Component {
                   <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
                 </Grid>
 
-                {fixedAsset &&
+                {capitalizedAsset &&
                 <Grid item xs={12}>
                   <Typography variant="subtitle1"><FormattedMessage id="flows.common.assetUsefulLife.label"/></Typography>
                   <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>

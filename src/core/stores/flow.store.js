@@ -241,15 +241,15 @@ export default class FlowStore {
     this.items = data.map(flow => deserialize(FlowModel, flow));
   }
 
-  isFixedAsset(flow) {
+  isCapitalizedAsset(flow) {
     if (!flow) {
       return false;
     }
     return flow.type === 'outflow'
-      && flow.balanceSheet === 'assets'
+      && flow.balanceSheet === 'equity'
       && flow.cashFlow === 'investing'
-      && flow.profitLoss === 'none'
-      && flow.balanceSheetSubcategory === 'other-assets';
+      && flow.profitLoss === 'depreciation'
+      && flow.balanceSheetSubcategory === 'retained-earnings';
   }
 
   get cashFlowOptions() {
@@ -281,7 +281,7 @@ export default class FlowStore {
       { id: 'taxes-financing', name: 'Taxes - Financing',	flowType: 'outflow', cashFlow: 'financing', profitLoss: 'taxes', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings', sortOrder: 13 },
       { id: 'taxes-investing', name: 'Taxes - Investing',	flowType: 'outflow', cashFlow: 'investing', profitLoss: 'taxes', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings', sortOrder: 14 },
       { id: 'dividends', name: 'Dividends',	flowType: 'outflow', cashFlow: 'financing', profitLoss: 'dividends', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings', sortOrder: 15 },
-      { id: 'depreciation', name: 'Depreciation', flowType: 'outflow', cashFlow: 'investing', profitLoss: 'indirect', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings', sortOrder: 16 }
+      { id: 'depreciation', name: 'Depreciation & Amortization', flowType: 'outflow', cashFlow: 'investing', profitLoss: 'indirect', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings', sortOrder: 16 }
     ];
   }
 

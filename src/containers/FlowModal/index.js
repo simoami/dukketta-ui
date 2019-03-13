@@ -241,15 +241,16 @@ class FlowModal extends React.Component {
         balanceSheetSubcategory: 'retained-earnings',
         type: 'outflow'
       };
-    } else if (type === 'fixed') {
+    } else if (type === 'capitalized') {
 
       this.customPreset = {
         name: '',
         description: '',
+        profitLoss: 'indirect',
+        profitLossSubcategory: 'depreciation',
         cashFlow: 'investing',
-        profitLoss: 'none',
-        balanceSheet: 'assets',
-        balanceSheetSubcategory: 'other-assets',
+        balanceSheet: 'equity',
+        balanceSheetSubcategory: 'retained-earnings',
         type: 'outflow'
       };
     }

@@ -30,7 +30,7 @@
   "flows.common.type.label": "Type",
   "flows.common.type.inflow": "Income",
   "flows.common.type.outflow": "Expense",
-  "flows.common.type.fixedAsset": "Fixed Asset",
+  "flows.common.type.capitalizedAsset": "Capitalized Asset",
   "flows.common.balanceSheet.label": "Balance Sheet",
   "flows.common.balanceSheet.definition": "A Balance Sheet statement provides a snapshot of what a company owns `Assets` and owes `Liabilities`, as well as the amount invested by owners `Equity`",
   "flows.common.balanceSheet.altLabel": "BS",

@@ -33,7 +33,7 @@ const data = [
   {
     'id': 15,
     'parentId': null,
-    'title': 'Fixed Assets',
+    'title': 'Capitalized Assets',
     'description': ''
   },
   {
@@ -821,13 +821,13 @@ const data = [
     'title': 'Buildings',
     'description': '',
     'type': 'outflow',
-    'profitLoss': 'none',
-    'profitLossSubcategory': '',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': 'depreciation',
     'cashFlow': 'investing',
-    'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-assets',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'retained-earnings',
     'sortOrder': 54,
-    'tags': ''
+    'tags': 'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 561,
@@ -835,13 +835,13 @@ const data = [
     'title': 'Equipment',
     'description': '',
     'type': 'outflow',
-    'profitLoss': 'none',
-    'profitLossSubcategory': '',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': 'depreciation',
     'cashFlow': 'investing',
-    'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-assets',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'retained-earnings',
     'sortOrder': 55,
-    'tags': ''
+    'tags': 'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 562,
@@ -849,13 +849,13 @@ const data = [
     'title': 'Furniture and Fixtures',
     'description': '',
     'type': 'outflow',
-    'profitLoss': 'none',
-    'profitLossSubcategory': '',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': 'depreciation',
     'cashFlow': 'investing',
-    'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-assets',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'retained-earnings',
     'sortOrder': 56,
-    'tags': ''
+    'tags': 'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 560,
@@ -863,13 +863,13 @@ const data = [
     'title': 'Leasehold Improvements',
     'description': '',
     'type': 'outflow',
-    'profitLoss': 'none',
-    'profitLossSubcategory': '',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': 'depreciation',
     'cashFlow': 'investing',
-    'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-assets',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'retained-earnings',
     'sortOrder': 57,
-    'tags': ''
+    'tags': 'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 558,
@@ -877,13 +877,13 @@ const data = [
     'title': 'Real Estate-Land',
     'description': '',
     'type': 'outflow',
-    'profitLoss': 'none',
-    'profitLossSubcategory': '',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': 'depreciation',
     'cashFlow': 'investing',
-    'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-assets',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'retained-earnings',
     'sortOrder': 58,
-    'tags': ''
+    'tags': 'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 563,
@@ -891,27 +891,27 @@ const data = [
     'title': 'Vehicles',
     'description': '',
     'type': 'outflow',
-    'profitLoss': 'none',
-    'profitLossSubcategory': '',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': 'depreciation',
     'cashFlow': 'investing',
-    'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-assets',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'retained-earnings',
     'sortOrder': 59,
-    'tags': ''
+    'tags': 'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 564,
     'parentId': 15,
-    'title': 'Other Fixed Assets',
+    'title': 'Other Capitalized Assets',
     'description': '',
     'type': 'outflow',
-    'profitLoss': 'none',
-    'profitLossSubcategory': '',
+    'profitLoss': 'indirect',
+    'profitLossSubcategory': 'depreciation',
     'cashFlow': 'investing',
-    'balanceSheet': 'assets',
-    'balanceSheetSubcategory': 'other-assets',
+    'balanceSheet': 'equity',
+    'balanceSheetSubcategory': 'retained-earnings',
     'sortOrder': 60,
-    'tags': 'fixed,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+    'tags': 'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
   },
   {
     'id': 553,
