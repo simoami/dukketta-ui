@@ -91,6 +91,10 @@
 
   "flows.output.title": "Output",
 
+  "projects.addProject.title": "Add Project",
+  "projects.addProject.templates.title": "Templates",
+  "projects.addProject.properties.title": "Properties",
+
   "account.navigation.title": "Account",
   "account.navigation.profile": "Profile",
   "account.navigation.settings": "Settings",

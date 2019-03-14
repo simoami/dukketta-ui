@@ -17,9 +17,9 @@ import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 import MenuItem               from '@material-ui/core/MenuItem';
-import NotificationBar        from 'components/NotificationBar';
-import MonthPicker            from 'components/MonthPicker';
-import DateRangeIcon          from '@material-ui/icons/DateRange';
+import Typography             from '@material-ui/core/Typography';
+import MonthField             from 'components/MonthField';
+import TemplateList           from './components/TemplateList';
 
 const styles = () => ({
   buttonProgress: {
@@ -48,7 +48,7 @@ class ProjectModal extends React.Component {
     creating: false,
     updating: false,
     open: false,
-    monthPickerAnchorEl: null
+    template: null
   };
 
   componentDidUpdate() {
@@ -106,8 +106,10 @@ class ProjectModal extends React.Component {
   };
 
   onConfirm = () => {
-    this.props.onConfirm(this.state.project);
-    this.state = { project: {}, open: false };
+    const { project, template } = this.state;
+    const data = Object.assign({ templateId: template && template.id }, project);
+    this.props.onConfirm(data);
+    this.state = { project: {}, template: {}, open: false };
   };
 
   onClose = () => {
@@ -115,26 +117,19 @@ class ProjectModal extends React.Component {
     this.state = { project: {}, open: false };
   };
 
-  onMonthPickerClick = event => {
-    this.setState({
-      monthPickerAnchorEl: event.currentTarget
-    });
-  };
+  onSelectTemplate = template => {
 
-  onMonthPickerClose = () => {
-    this.setState({
-      monthPickerAnchorEl: null
-    });
-  };
-  onMonthFieldKeyDown = event => {
-    // 'space', 'up', 'down'
-    if ([32, 38, 40].indexOf(event.keyCode) !== -1) {
-      event.preventDefault();
-      this.onMonthPickerClick(event)
+    const newState = { template };
+    if (template && template.data) {
+      const { project } = this.state;
+      const data = JSON.parse(atob(template.data));
+      newState.project = Object.assign({}, project);
+      newState.project.name = data.name;
+      newState.project.description = data.description;
+      newState.project.currency = data.currency;
     }
+    this.setState(newState);
   };
-
-
 
   render() {
 
@@ -163,12 +158,27 @@ class ProjectModal extends React.Component {
         onClose={this.onClose}
         {...props}
       >
-        <DialogTitle>Add Project</DialogTitle>
-        { error &&
-        <NotificationBar type="error" message={ String(error) } effect="scale" />
-        }
+        <DialogTitle><FormattedMessage id="projects.addProject.title" /></DialogTitle>
+        {/*{ error &&*/}
+        {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
+        {/*}*/}
         <DialogContent>
           <Grid container spacing={24}>
+            {/*{!id &&*/}
+            {/*  <Grid item xs={12}>*/}
+            {/*    <Typography component="p" paragraph>*/}
+            {/*      Start from scratch or select a project template*/}
+            {/*    </Typography>*/}
+            {/*    <TemplateList onSelect={this.onSelectTemplate}/>*/}
+            {/*  </Grid>*/}
+            {/*}*/}
+            {/*{!id &&*/}
+            {/*  <Grid item xs={12}>*/}
+            {/*    <Typography variant="h6" className={classes.sectionTitle}>*/}
+            {/*      <FormattedMessage id="projects.addProject.properties.title"/>*/}
+            {/*    </Typography>*/}
+            {/*  </Grid>*/}
+            {/*}*/}
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
