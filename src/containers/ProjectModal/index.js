@@ -17,9 +17,9 @@ import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 import MenuItem               from '@material-ui/core/MenuItem';
-import Typography             from '@material-ui/core/Typography';
+// import Typography             from '@material-ui/core/Typography';
 import MonthField             from 'components/MonthField';
-import TemplateList           from './components/TemplateList';
+// import TemplateList           from './components/TemplateList';
 
 const styles = () => ({
   buttonProgress: {
