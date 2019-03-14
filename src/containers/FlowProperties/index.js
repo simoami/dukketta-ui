@@ -96,7 +96,7 @@ class FlowProperties extends React.Component {
     const { project: { startPeriod }, properties } = this.props;
 
     if (name === 'startPeriod') {
-      properties.startOffset = startPeriod ? monthsBetween(new Date(startPeriod), new Date(value.stringValue)) : 0;
+      properties.startPeriod = startPeriod ? monthsBetween(new Date(startPeriod), new Date(value.stringValue)) : 0;
     } else {
       properties[name] = value;
     }
@@ -168,7 +168,7 @@ class FlowProperties extends React.Component {
     const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(this.filterProfitLossSubcategories);
     const bsSubOptions = flowStore.balanceSheetSubcategoryOptions.filter(this.filterBSSubcategories);
 
-    const offset = properties.startOffset || 0;
+    const offset = properties.startPeriod || 0;
     const stringDate = project && project.startPeriod ? this.stringDateWithOffset(new Date(project.startPeriod), offset) : '';
 
     return (

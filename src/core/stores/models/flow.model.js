@@ -18,7 +18,7 @@ export default class FlowModel {
   @serializable @observable balanceSheet = 'retained-earnings';
   @serializable @observable balanceSheetSubcategory = null;
   @serializable @observable type = 'inflow';
-  @serializable @observable startOffset = 0;
+  @serializable @observable startPeriod = 0;
   @serializable @observable assetUsefulLife = 0;
   @serializable @observable source = null;
 }
