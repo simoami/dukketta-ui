@@ -232,7 +232,7 @@ class Seasonality extends React.Component {
       showWarning = false;
       showValid = false;
     } else if (!flowSeasonalityStore.isYearValid(rowIdx + 1)) { // ah the float type
-      showWarning = true; // !isValid && unitPrice > 0 && total > 0;
+      showWarning = true;
       message = 'Monthly values should sum up to 100%';
     } else {
       showValid = true;

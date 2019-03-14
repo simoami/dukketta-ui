@@ -3,6 +3,7 @@ import PropTypes              from 'prop-types';
 import { compose }            from 'recompose';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
+import { monthsBetween }      from 'core/helpers/common';
 
 // Components
 import Grid                             from '@material-ui/core/Grid';
@@ -16,6 +17,7 @@ import Typography                       from '@material-ui/core/Typography';
 import Avatar                           from '@material-ui/core/Avatar';
 import FSIcon                           from './icon-fs.png';
 import HelpIcon                         from 'components/HelpIcon';
+import MonthField                       from 'components/MonthField';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -68,6 +70,7 @@ const localeMapping = {
 
 const mapStateToProps = stores => ({
   properties: stores.flowStore.viewModel,
+  project: stores.entityStore.item && stores.entityStore.item.project,
   flowStore: stores.flowStore,
   updating: stores.flowStore.updating,
   error: stores.flowStore.error
@@ -88,33 +91,38 @@ class FlowProperties extends React.Component {
   }
 
   onChange = name => event => {
+
     let { target: { value } } = event;
-    const model = this.props.properties;
-    model[name] = value;
+    const { project: { startPeriod }, properties } = this.props;
+
+    if (name === 'startPeriod') {
+      properties.startOffset = startPeriod ? monthsBetween(new Date(startPeriod), new Date(value.stringValue)) : 0;
+    } else {
+      properties[name] = value;
+    }
 
     // reset fs mapping if any relevant parameters are changed
     if (['type','cashFlow'].includes(name)) {
-      model.profitLoss = 'none';
-      model.profitLossSubcategory = '';
-      model.balanceSheet = 'retained-earnings';
-      model.balanceSheetSubcategory = '';
+      properties.profitLoss = 'none';
+      properties.profitLossSubcategory = '';
+      properties.balanceSheet = 'retained-earnings';
+      properties.balanceSheetSubcategory = '';
     }
     if (['profitLoss'].includes(name)) {
-      model.profitLossSubcategory = '';
-      model.balanceSheetSubcategory = '';
+      properties.profitLossSubcategory = '';
+      properties.balanceSheetSubcategory = '';
     }
     if (['balanceSheet'].includes(name)) {
-      model.profitLoss = 'none';
-      model.profitLossSubcategory = '';
-      model.balanceSheetSubcategory = '';
+      properties.profitLoss = 'none';
+      properties.profitLossSubcategory = '';
+      properties.balanceSheetSubcategory = '';
     }
-
   };
 
   onSave = () => {
-    const { properties } = this.props;
+    const { flowStore, properties } = this.props;
     properties.submit();
-    this.props.flowStore.updateById(properties.id, properties.model);
+    flowStore.updateById(properties.id, properties.model);
   };
 
   onReset = () => {
@@ -144,14 +152,24 @@ class FlowProperties extends React.Component {
       && option.balanceSheet === properties.balanceSheet;
   };
 
+  stringDateWithOffset(date, offset = 0) {
+    date.setMonth(date.getMonth() + offset);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    return `${year}-${month > 9 ? month : '0' + month}-01`;
+  }
+
   render() {
 
-    const { classes, properties, updating, intl, flowStore } = this.props;
+    const { classes, properties, project, updating, intl, flowStore } = this.props;
 
     const disableEdit = properties.source === 'preset';
     const plOptions = flowStore.profitLossOptions.filter(this.filterPLCategories);
     const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(this.filterProfitLossSubcategories);
     const bsSubOptions = flowStore.balanceSheetSubcategoryOptions.filter(this.filterBSSubcategories);
+
+    const offset = properties.startOffset || 0;
+    const stringDate = project && project.startPeriod ? this.stringDateWithOffset(new Date(project.startPeriod), offset) : '';
 
     return (
       <React.Fragment>
@@ -191,6 +209,19 @@ class FlowProperties extends React.Component {
                 onChange={this.onChange('description')}
               />
             </Grid>
+
+            {stringDate &&
+              <Grid item xs={12} md={6}>
+                <MonthField
+                  fullWidth
+                  margin="none"
+                  label={<FormattedMessage id="common.labels.startPeriod"/>}
+                  placeholder={intl.formatMessage({id: 'common.instructions.provideStartPeriod'})}
+                  value={stringDate}
+                  onChange={this.onChange('startPeriod')}
+                />
+              </Grid>
+            }
 
             <Grid item>
 

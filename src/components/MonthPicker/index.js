@@ -153,7 +153,8 @@ class MonthPicker extends React.Component {
   onSet = month => {
     if (this.props.onSet) {
       const { year } = this.state;
-      this.props.onSet({ month, year });
+      const stringValue = `${year}-${month > 9 ? month : '0' + month}-01`;
+      this.props.onSet({ month, year, stringValue });
     }
   };
 

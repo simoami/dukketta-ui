@@ -104,24 +104,18 @@ if (flows === null) {
       id: 1,
       name: 'Flow 1',
       type: 'inflow',
-      unitPrice: 0,
-      initialQuantity: 0,
       assetUsefulLife: 0
     },
     {
       id: 2,
       name: 'Flow 2',
       type: 'outflow',
-      unitPrice: 0,
-      initialQuantity: 0,
       assetUsefulLife: 0
     },
     {
       id: 3,
       name: 'Flow 3',
       type: 'inflow',
-      unitPrice: 0,
-      initialQuantity: 0,
       assetUsefulLife: 0
     }
   ];

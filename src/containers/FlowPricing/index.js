@@ -146,7 +146,7 @@ class FlowPricing extends React.Component {
   onChange = name => event => {
 
     let { target: { value } } = event;
-    if (name === 'unitPrice' || name === 'assetUsefulLife') {
+    if (name === 'assetUsefulLife') {
       value = parseFloat(value) || value || '';
       this.props.properties[name] = value;
       this.isValid(name, value)

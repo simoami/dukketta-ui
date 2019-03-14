@@ -16,22 +16,18 @@ import Button                 from '@material-ui/core/Button';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
-import InputAdornment         from '@material-ui/core/InputAdornment';
 import MenuItem               from '@material-ui/core/MenuItem';
 import NotificationBar        from 'components/NotificationBar';
 import MonthPicker            from 'components/MonthPicker';
 import DateRangeIcon          from '@material-ui/icons/DateRange';
 
-const styles = theme => ({
+const styles = () => ({
   buttonProgress: {
     position: 'absolute',
     top: '50%',
     left: '50%',
     marginTop: -12,
     marginLeft: -12
-  },
-  pickerIcon: {
-    color: theme.standards.colors.gray[500]
   }
 });
 
@@ -72,7 +68,6 @@ class ProjectModal extends React.Component {
       );
       if (!project.id) {
         // project.startPeriod = `${new Date().getFullYear()+1}-01-01`; // default to next year
-        project.startPeriod = '';
         project.currency = 'usd';
       }
       return {
@@ -103,8 +98,7 @@ class ProjectModal extends React.Component {
   onChange = name => ({ target: { value } }) => {
     const newState = Object.assign({}, this.state);
     if (name === 'startPeriod') {
-      const dateString = value ? new Date(value.year, value.month, 1).toISOString() : '';
-      newState.project.startPeriod = dateString.split('T')[0];
+      newState.project.startPeriod = value.stringValue
     } else {
       newState.project[name] = value;
     }
@@ -160,8 +154,7 @@ class ProjectModal extends React.Component {
       ...props
     } = this.props;
 
-    const { project: { id, name, description, startPeriod, currency }, monthPickerAnchorEl } = this.state;
-    const formattedPeriod = startPeriod ? intl.formatDate(new Date(startPeriod), {year: 'numeric', month: 'short'}) : '';
+    const { project: { id, name, description, startPeriod, currency } } = this.state;
     return (
       <Dialog
         open={open}
@@ -201,20 +194,12 @@ class ProjectModal extends React.Component {
               />
             </Grid>
             <Grid item xs={12} md={6}>
-              <TextField
+              <MonthField
                 fullWidth
                 margin="none"
                 label="Starting Period"
-                value={ formattedPeriod }
-                InputLabelProps={{shrink: true}}
-                InputProps={{
-                  //readOnly: true,
-                  endAdornment: <InputAdornment position="end"><DateRangeIcon className={classes.pickerIcon} /></InputAdornment>
-                }}
-                aria-owns={monthPickerAnchorEl ? 'month-picker' : null}
-                aria-haspopup="true"
-                onClick={this.onMonthPickerClick}
-                onKeyDown={this.onMonthFieldKeyDown}
+                value={ startPeriod }
+                onChange={this.onChange('startPeriod')}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -243,27 +228,6 @@ class ProjectModal extends React.Component {
             }
           </Button>
         </DialogActions>
-        <MonthPicker
-          id="month-picker"
-          open={Boolean(monthPickerAnchorEl)}
-          anchorEl={monthPickerAnchorEl}
-          year={new Date(startPeriod).getFullYear()}
-          month={new Date(startPeriod).getMonth() + 1}
-          onClose={this.onMonthPickerClose}
-          onSet={value => {
-            this.onChange('startPeriod')({ target: { value }});
-            this.onMonthPickerClose();
-          }}
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'center'
-          }}
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: 'center'
-          }}
-        />
-
       </Dialog>
     );
   }

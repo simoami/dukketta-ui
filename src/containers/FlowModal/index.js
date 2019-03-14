@@ -67,8 +67,6 @@ const initialFlow = {
   balanceSheet: 'equity',
   balanceSheetSubcategory: 'retained-earnings',
   type: 'outflow',
-  unitPrice: 0,
-  initialQuantity: 0,
   assetUsefulLife: 0
 };
 
