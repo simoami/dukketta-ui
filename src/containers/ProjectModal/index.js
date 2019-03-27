@@ -19,7 +19,7 @@ import CircularProgress       from '@material-ui/core/CircularProgress';
 import MenuItem               from '@material-ui/core/MenuItem';
 import Typography             from '@material-ui/core/Typography';
 import MonthField             from 'components/MonthField';
-import TemplateList           from './components/TemplateList';
+// import TemplateList           from './components/TemplateList';
 
 const styles = () => ({
   buttonProgress: {
@@ -164,14 +164,14 @@ class ProjectModal extends React.Component {
         {/*}*/}
         <DialogContent>
           <Grid container spacing={24}>
-            {!id &&
-              <Grid item xs={12}>
-                <Typography component="p" paragraph>
-                  Start from scratch or select a project template
-                </Typography>
-                <TemplateList onSelect={this.onSelectTemplate}/>
-              </Grid>
-            }
+            {/*{!id &&*/}
+            {/*  <Grid item xs={12}>*/}
+            {/*    <Typography component="p" paragraph>*/}
+            {/*      Start from scratch or select a project template*/}
+            {/*    </Typography>*/}
+            {/*    <TemplateList onSelect={this.onSelectTemplate}/>*/}
+            {/*  </Grid>*/}
+            {/*}*/}
             {!id &&
               <Grid item xs={12}>
                 <Typography variant="h6" className={classes.sectionTitle}>
