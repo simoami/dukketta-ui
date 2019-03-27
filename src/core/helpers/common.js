@@ -25,15 +25,14 @@ export function isFunction(functionToCheck) {
 }
 
 export function isKeyPrintable(keycode) {
-  const valid =
+  return (
     (keycode > 47 && keycode < 58) || // number keys
     keycode === 32 || keycode === 13 || // spacebar & return key(s) (if you want to allow carriage returns)
     (keycode > 64 && keycode < 91) || // letter keys
     (keycode > 95 && keycode < 112) || // numpad keys
     (keycode > 185 && keycode < 193) || // ;=,-./` (in order)
-    (keycode > 218 && keycode < 223); // [\]' (in order)
-
-  return valid;
+    (keycode > 218 && keycode < 223) // [\]' (in order)
+  );
 }
 
 export function isCtrlKeyHeldDown(e) {
@@ -151,4 +150,17 @@ export function monthsBetween( date1, date2 ) {
 export function parseDate(value) {
   const d = value.split(/\D/);
   return new Date(d[0], d[1]-1, d[2]);
+}
+
+/**
+ * Return iso like date string without the time portion
+ * @param date
+ * @param offset
+ * @returns {string}
+ */
+export function stringDateWithOffset(date, offset = 0) {
+  date.setMonth(date.getMonth() + offset);
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  return `${year}-${month > 9 ? month : '0' + month}-01`;
 }

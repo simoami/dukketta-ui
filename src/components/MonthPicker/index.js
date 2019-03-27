@@ -126,11 +126,11 @@ class MonthPicker extends React.Component {
   }
 
   onPreviousYear = () => {
-    this.setState(({ year }) => this.setState({ year: year - 1 }));
+    this.setState(({ year }) => ({ year: year - 1 }));
   };
 
   onNextYear = () => {
-    this.setState(({ year }) => this.setState({ year: year + 1 }));
+    this.setState(({ year }) => ({ year: year + 1 }));
   };
 
   onSelectMonth = month => {

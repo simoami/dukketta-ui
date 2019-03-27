@@ -66,11 +66,10 @@ function addProperties(listOfProps, propType) {
 const ColDefUtil = {};
 
 ColDefUtil.STRING_PROPERTIES = [
+  'key',
   'headerName',
   'headerClass',
-  'key',
   'cellClass',
-  'headerClass',
   'cellRenderer',
   'editor',
   'pinned',

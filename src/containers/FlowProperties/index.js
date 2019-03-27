@@ -3,7 +3,7 @@ import PropTypes              from 'prop-types';
 import { compose }            from 'recompose';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
-import { monthsBetween }      from 'core/helpers/common';
+import { monthsBetween, parseDate, stringDateWithOffset } from 'core/helpers/common';
 
 // Components
 import Grid                             from '@material-ui/core/Grid';
@@ -86,7 +86,7 @@ class FlowProperties extends React.Component {
   }
 
 
-  toLocaleKey(prefix, key) {
+  static toLocaleKey(prefix, key) {
     return `${prefix}${localeMapping[key] || key}`;
   }
 
@@ -152,13 +152,6 @@ class FlowProperties extends React.Component {
       && option.balanceSheet === properties.balanceSheet;
   };
 
-  stringDateWithOffset(date, offset = 0) {
-    date.setMonth(date.getMonth() + offset);
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    return `${year}-${month > 9 ? month : '0' + month}-01`;
-  }
-
   render() {
 
     const { classes, properties, project, updating, intl, flowStore } = this.props;
@@ -169,7 +162,7 @@ class FlowProperties extends React.Component {
     const bsSubOptions = flowStore.balanceSheetSubcategoryOptions.filter(this.filterBSSubcategories);
 
     const offset = properties.startPeriod || 0;
-    const stringDate = project && project.startPeriod ? this.stringDateWithOffset(new Date(project.startPeriod), offset) : '';
+    const stringDate = project && project.startPeriod ? stringDateWithOffset(parseDate(project.startPeriod), offset) : '';
 
     return (
       <React.Fragment>
@@ -240,7 +233,7 @@ class FlowProperties extends React.Component {
                   <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
                     <Grid item>
                       <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
-                        <img src={FSIcon} className={classes.icon}/>
+                        <img src={FSIcon} className={classes.icon} alt=""/>
                       </Avatar>
                     </Grid>
                     <Grid item xs={11} sm={5}>
@@ -256,7 +249,7 @@ class FlowProperties extends React.Component {
                         onChange={this.onChange('cashFlow')}
                       >
                         {flowStore.cashFlowOptions.map((option) => (
-                          <MenuItem key={`cash-flow-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
+                          <MenuItem key={`cash-flow-option-${option}`} value={option}><FormattedMessage id={FlowProperties.toLocaleKey('flows.common.cashFlow.', option)} /></MenuItem>
                         ))}
                       </TextField>
                     </Grid>
@@ -274,7 +267,7 @@ class FlowProperties extends React.Component {
                   <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
                     <Grid item>
                       <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
-                        <img src={FSIcon} className={classes.icon}/>
+                        <img src={FSIcon} className={classes.icon} alt=""/>
                       </Avatar>
                     </Grid>
                     <Grid item xs>
@@ -291,7 +284,7 @@ class FlowProperties extends React.Component {
                         onChange={this.onChange('balanceSheet')}
                       >
                         {flowStore.balanceSheetOptions.map((option) => (
-                          <MenuItem key={`bs-option-${option}`} value={option}><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
+                          <MenuItem key={`bs-option-${option}`} value={option}><FormattedMessage id={FlowProperties.toLocaleKey('flows.common.balanceSheet.', option)} /></MenuItem>
                         ))}
                       </TextField>
                     </Grid>
@@ -335,7 +328,7 @@ class FlowProperties extends React.Component {
                   <Grid container spacing={8} alignItems="flex-end" wrap="nowrap">
                     <Grid item>
                       <Avatar aria-label="Financial Statement Configuration" className={classes.avatar}>
-                        <img src={FSIcon} className={classes.icon}/>
+                        <img src={FSIcon} className={classes.icon} alt=""/>
                       </Avatar>
                     </Grid>
                     <Grid item xs>

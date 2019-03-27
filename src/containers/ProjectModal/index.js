@@ -17,9 +17,9 @@ import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 import MenuItem               from '@material-ui/core/MenuItem';
-// import Typography             from '@material-ui/core/Typography';
+import Typography             from '@material-ui/core/Typography';
 import MonthField             from 'components/MonthField';
-// import TemplateList           from './components/TemplateList';
+import TemplateList           from './components/TemplateList';
 
 const styles = () => ({
   buttonProgress: {
@@ -84,7 +84,7 @@ class ProjectModal extends React.Component {
         updating: nextProps.updating
       };
     }
-    if (nextProps.open != open || nextProps.creating != prevState.creating || nextProps.updating != prevState.updating) {
+    if (nextProps.open !== open || nextProps.creating !== prevState.creating || nextProps.updating !== prevState.updating) {
       // case when open is set to false
       return {
         open: nextProps.open,
@@ -164,21 +164,21 @@ class ProjectModal extends React.Component {
         {/*}*/}
         <DialogContent>
           <Grid container spacing={24}>
-            {/*{!id &&*/}
-            {/*  <Grid item xs={12}>*/}
-            {/*    <Typography component="p" paragraph>*/}
-            {/*      Start from scratch or select a project template*/}
-            {/*    </Typography>*/}
-            {/*    <TemplateList onSelect={this.onSelectTemplate}/>*/}
-            {/*  </Grid>*/}
-            {/*}*/}
-            {/*{!id &&*/}
-            {/*  <Grid item xs={12}>*/}
-            {/*    <Typography variant="h6" className={classes.sectionTitle}>*/}
-            {/*      <FormattedMessage id="projects.addProject.properties.title"/>*/}
-            {/*    </Typography>*/}
-            {/*  </Grid>*/}
-            {/*}*/}
+            {!id &&
+              <Grid item xs={12}>
+                <Typography component="p" paragraph>
+                  Start from scratch or select a project template
+                </Typography>
+                <TemplateList onSelect={this.onSelectTemplate}/>
+              </Grid>
+            }
+            {!id &&
+              <Grid item xs={12}>
+                <Typography variant="h6" className={classes.sectionTitle}>
+                  <FormattedMessage id="projects.addProject.properties.title"/>
+                </Typography>
+              </Grid>
+            }
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth

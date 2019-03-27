@@ -7,6 +7,7 @@ import MonthPicker          from 'components/MonthPicker';
 import TextField            from '@material-ui/core/TextField';
 import InputAdornment       from '@material-ui/core/InputAdornment';
 import DateRangeIcon        from '@material-ui/icons/DateRange';
+import { parseDate }        from 'core/helpers/common';
 
 /* component styles */
 const styles = theme => ({
@@ -40,8 +41,8 @@ function MonthField({className, classes, intl, label, value, onChange, ...props}
     onChange && onChange({ target: { value }});
     onMonthPickerClose();
   }
-
-  const formattedPeriod = value ? intl.formatDate(new Date(value), {year: 'numeric', month: 'short'}) : '';
+  const parsedDate = value ? parseDate(value) : null;
+  const formattedPeriod = value ? intl.formatDate(parsedDate, {year: 'numeric', month: 'short'}) : '';
 
   return (
     <React.Fragment>
@@ -65,8 +66,8 @@ function MonthField({className, classes, intl, label, value, onChange, ...props}
         id="month-picker"
         open={Boolean(monthPickerAnchorEl)}
         anchorEl={monthPickerAnchorEl}
-        year={new Date(value).getFullYear()}
-        month={new Date(value).getMonth() + 1}
+        year={parsedDate && parsedDate.getFullYear()}
+        month={parsedDate && parsedDate.getMonth() + 1}
         onClose={onMonthPickerClose}
         onSet={onSet}
         anchorOrigin={{
