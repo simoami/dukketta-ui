@@ -142,3 +142,13 @@ export function monthsBetween( date1, date2 ) {
   // Convert back to days and return
   return Math.round(differenceMs / oneMonth);
 }
+
+/**
+ * Parses a date string in iso format to a date object
+ * @param value
+ * @returns {Date}
+ */
+export function parseDate(value) {
+  const d = value.split(/\D/);
+  return new Date(d[0], d[1]-1, d[2]);
+}
