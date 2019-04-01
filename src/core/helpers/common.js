@@ -155,7 +155,7 @@ export function parseDate(value) {
 /**
  * Return iso like date string without the time portion
  * @param date
- * @param offset
+ * @param offset in months
  * @returns {string}
  */
 export function stringDateWithOffset(date, offset = 0) {

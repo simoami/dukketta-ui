@@ -40,6 +40,9 @@ const darkTheme = theme => createMuiTheme({
       secondary: fade(baseTextColor, 0.6)
     }
   },
+  typography: {
+    useNextVariants: true
+  },
   overrides: {
     MuiAppBar: {
       root: {

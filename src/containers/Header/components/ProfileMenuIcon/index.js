@@ -5,7 +5,7 @@ import React, { Component }   from 'react';
 import { inject }             from 'mobx-react';
 import classNames             from 'classnames';
 import { withStyles }         from '@material-ui/core/styles';
-import PropTypes              from 'prop-types';
+import * as PropTypes         from 'prop-types';
 import { Link }               from 'react-router-dom';
 import { FormattedMessage }   from 'react-intl';
 

@@ -14,7 +14,7 @@ import FlowSeasonalityStore  from './flow-seasonality.store';
 import ReportStore  from './report.store';
 
 // Force strict mode so mutations are only allowed within actions.
-configure({ enforceActions: true });
+configure({ enforceActions: 'always' });
 
 export const viewStore = new ViewStore();
 export const notificationStore = new NotificationStore();

@@ -2,6 +2,7 @@ const path = require('path');
 const { LoaderOptionsPlugin, DefinePlugin } = require('webpack');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const ManifestPlugin = require('webpack-manifest-plugin');
 // const PreloadWebpackPlugin = require('preload-webpack-plugin');
 // const SWPrecacheWebpackPlugin = require('sw-precache-webpack-plugin-loader');
 const precss = require('precss');
@@ -12,6 +13,10 @@ const _ = require('lodash');
 const paths = require('./paths');
 // const OfflinePlugin = require('offline-plugin');
 // const pkg = require('../package.json');
+
+// Webpack uses `publicPath` to determine where the app is being served from.
+// In development, we always serve from the root. This makes config easier.
+const publicPath = '/';
 
 module.exports = ({production = false, ssr = false, lite = false} = {}) => {
 
@@ -31,7 +36,7 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   // output filenames for main and chunks
   const output = {
     path: paths.appBuild,
-    publicPath: '/', // production ? '' : '/',
+    publicPath: publicPath, // production ? '' : '/',
     filename: production ? '[name].[chunkhash].js' : '[name].js',
     chunkFilename: production ? '[name].[chunkhash].js' : '[name].js'
   };
@@ -148,7 +153,7 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
       }),
       new HtmlWebpackPlugin(Object.assign({
         filename: `index.${ssr ? 'ejs' : 'html'}`,
-        template: 'src/index.html',
+        template: paths.appHtml,
         //favicon: 'src/images/favicon.png',
         markup: `<div id="app">${ssr ? '<%- markup %>' : ''}</div>`,
         inject: false
@@ -174,11 +179,18 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
       // }),
 
       new CopyWebpackPlugin([
+        // {
+        //   from: 'src/manifest.json'
+        // },
         {
           from: 'src/assets',
           to  : 'assets'
         }
-      ])
+      ]),
+      new ManifestPlugin({
+        fileName: 'asset-manifest.json',
+        publicPath: publicPath
+      })
       // new SWPrecacheWebpackPlugin({
       //   cacheId: `${pkg.name}-${pkg.version}`,
       //   staticFileGlobs: [
