@@ -34,7 +34,7 @@ export default class FlowStore {
 
   get viewModel() {
     if (!this._viewModel) {
-      this._viewModel = createViewModel(this.item);
+      runInAction(() => this._viewModel = createViewModel(this.item));
     }
     return this._viewModel;
   }

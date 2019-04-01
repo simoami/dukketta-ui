@@ -20,7 +20,7 @@ export default class FlowSeasonalityStore {
 
   get viewModel() {
     if (!this._viewModel) {
-      this._viewModel = createViewModel(this.data);
+      runInAction(() => this._viewModel = createViewModel(this.data));
     }
     return this._viewModel;
   }

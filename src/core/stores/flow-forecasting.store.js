@@ -21,7 +21,7 @@ export default class FlowForecastingStore {
 
   get viewModel() {
     if (!this._viewModel) {
-      this._viewModel = createViewModel(this.forecasting);
+      runInAction(() => this._viewModel = createViewModel(this.forecasting));
     }
     return this._viewModel;
   }

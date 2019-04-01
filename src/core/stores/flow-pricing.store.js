@@ -23,9 +23,10 @@ export default class FlowPricingStore {
     this.authStore = authStore;
   }
 
+
   get viewModel() {
     if (!this._viewModel) {
-      this._viewModel = createViewModel(this.pricing);
+      runInAction(() => this._viewModel = createViewModel(this.pricing));
     }
     return this._viewModel;
   }
