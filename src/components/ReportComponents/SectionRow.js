@@ -1,6 +1,7 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
+import cn                     from 'classnames';
 
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
@@ -13,7 +14,6 @@ const styles = theme => ({
     display: 'table'
   },
   content: {
-    backgroundColor: theme.standards.colors.gray[200],
     paddingTop: theme.spacing.unit,
     paddingBottom: theme.spacing.unit,
     paddingLeft: theme.spacing.unit,
@@ -38,7 +38,14 @@ const styles = theme => ({
     display: 'inline-block',
     textAlign: 'center',
     minWidth: 70
-  }
+  },
+  marginBottom: {
+    marginTop: theme.spacing.unit * 2
+  },
+  primary: {
+    backgroundColor: theme.standards.colors.gray[200]
+  },
+  secondary: {}
 });
 
 class SectionRow extends React.PureComponent {
@@ -58,13 +65,20 @@ class SectionRow extends React.PureComponent {
 
   render() {
 
-    const {classes, children, title, description, titleWidth} = this.props;
+    const { classes, children, title, description, titleWidth, margin, variant } = this.props;
 
     return (
       <Consumer>
         {config =>
-          <div className={classes.root}>
-            <div className={classes.content}>
+          <div className={cn(classes.root, {
+            [classes.marginBottom]: margin
+          })
+          }>
+            <div className={cn(classes.content, {
+              [classes.primary]: variant === 'primary',
+              [classes.secondary]: variant === 'secondary'
+            })
+            }>
               <div className={classes.titleColumn} style={{width: titleWidth}}>
                 <Typography variant="body2" className={classes.title}>
                   {title}
@@ -91,12 +105,16 @@ SectionRow.propTypes = {
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
-  data: PropTypes.arrayOf(PropTypes.number)
+  data: PropTypes.arrayOf(PropTypes.number),
+  margin: PropTypes.bool,
+  variant: PropTypes.oneOf(['primary', 'secondary'])
 };
 
 SectionRow.defaultProps = {
   titleWidth: 200,
-  data: []
+  margin: false,
+  data: [],
+  variant: 'primary'
 };
 
 export default withStyles(styles)(SectionRow);

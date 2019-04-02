@@ -11,6 +11,7 @@ import SectionRow             from 'components/ReportComponents/SectionRow';
 import DataRow             from 'components/ReportComponents/DataRow';
 import FlowRow             from 'components/ReportComponents/FlowRow';
 import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
+import ReportItem             from 'components/ReportComponents/ReportItem';
 
 const styles = () => ({
   root: {
@@ -72,7 +73,9 @@ class PLProjectReport extends React.Component {
 
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-        {
+        { entries.map(entry => ReportItem(entry)) }
+
+        { false &&
           entries.map(entry => this.hasNestedCategory(entry) ? (
             <Group key={entry.id}>
               <SectionRow title={entry.title}>
@@ -108,69 +111,6 @@ class PLProjectReport extends React.Component {
             </Group>
           ))
         }
-        {/*<Report columns={data.length} startPeriod={startPeriod}>*/}
-        {/*<Group>*/}
-        {/*<SectionRow title="Revenue">*/}
-        {/*<DataRow title="Revenue" data={data} />*/}
-        {/*<DataRow title="Other Revenue" data={data} />*/}
-        {/*<SectionSubtotalRow title="Total Revenue" data={data} currency={currency}/>*/}
-        {/*</SectionRow>*/}
-        {/*<SectionRow title="Direct Cost">*/}
-        {/*<DataRow title="Cost of revenue" data={data} />*/}
-        {/*<DataRow title="Cost of other revenue" data={data} />*/}
-        {/*<SectionSubtotalRow title="Cost of Revenue, Total" data={data} currency={currency} />*/}
-        {/*</SectionRow>*/}
-        {/*<GroupTotalRow title="Gross Profit" data={data} currency={currency} />*/}
-        {/*</Group>*/}
-        {/*<Group>*/}
-        {/*<SectionRow title="Indirect cost">*/}
-        {/*<DataRow title="Selling/General/Admin. Expenses, Total" data={data} />*/}
-        {/*<DataRow title="Research & Development" data={data} />*/}
-        {/*<DataRow title="Depreciation/Amortization" data={data} />*/}
-        {/*<DataRow title="Interest Income" data={data} />*/}
-        {/*<DataRow title="Interest Expense" data={data} />*/}
-        {/*<DataRow title="Unusual Income" data={data} />*/}
-        {/*<DataRow title="Unusual Expense" data={data} />*/}
-        {/*<DataRow title="Other Operating Income" data={data} />*/}
-        {/*<DataRow title="Other Operating Expense" data={data} />*/}
-        {/*<SectionSubtotalRow title="Total Indirect Cost" data={data} currency={currency} />*/}
-        {/*</SectionRow>*/}
-        {/*<GroupTotalRow title="Total Operating Expense" data={data} currency={currency} />*/}
-        {/*<GroupTotalRow title="Operating Income" data={data} currency={currency} />*/}
-        {/*</Group>*/}
-        {/*<Group>*/}
-        {/*<SectionRow title="Other Income / Expenses">*/}
-        {/*<DataRow title="Interest Income Non-Operating" data={data} />*/}
-        {/*<DataRow title="Interest Expense Non-Operating" data={data} />*/}
-        {/*<DataRow title="Gain on Sale of Assets" data={data} />*/}
-        {/*<DataRow title="Loss on Sale of Assets" data={data} />*/}
-        {/*<DataRow title="Other Gain" data={data} />*/}
-        {/*<DataRow title="Other Loss" data={data} />*/}
-        {/*<SectionSubtotalRow title="Total Other Income / Expenses" data={data} currency={currency} />*/}
-        {/*</SectionRow>*/}
-        {/*<GroupTotalRow title="Income Before Tax" data={data} currency={currency} />*/}
-        {/*</Group>*/}
-        {/*<Group>*/}
-        {/*<SectionRow title="Taxes" data={data}>*/}
-        {/*<SectionSubtotalRow title="Total Taxes" data={data} currency={currency} />*/}
-        {/*</SectionRow>*/}
-        {/*<GroupTotalRow title="Income After Tax" data={data} currency={currency}/>*/}
-        {/*</Group>*/}
-        {/*<Group>*/}
-        {/*<SectionRow title="Extraordinary Items">*/}
-        {/*<DataRow title="Accounting Change" data={data} />*/}
-        {/*<DataRow title="Discontinued Operations" data={data} />*/}
-        {/*<DataRow title="Extraordinary Item" data={data} />*/}
-        {/*<SectionSubtotalRow title="Total Extraordinary Items" data={data} currency={currency} />*/}
-        {/*</SectionRow>*/}
-        {/*<GroupTotalRow title="Net Income" data={data} currency={currency} />*/}
-        {/*</Group>*/}
-        {/*<Group>*/}
-        {/*<SectionRow title="Dividends" data={data}>*/}
-        {/*<SectionSubtotalRow title="Total Dividends" data={data} currency={currency} />*/}
-        {/*</SectionRow>*/}
-        {/*</Group>*/}
-        {/*</Report>*/}
       </Report>
     );
   };

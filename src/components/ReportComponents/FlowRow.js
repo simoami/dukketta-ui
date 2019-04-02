@@ -37,7 +37,7 @@ const styles = theme => ({
     paddingLeft: theme.spacing.unit
   },
   indentBase: {
-    marginLeft: theme.spacing.unit * 2
+    marginLeft: - theme.spacing.unit * 3 / 2
   },
   column: {
     display: 'inline-block',
@@ -60,7 +60,8 @@ class FlowRow extends React.PureComponent {
           width: config.columnWidth
         }}>
         <FormattedNumber format="currency-report-no-symbol" value={value} />
-      </div>);
+      </div>
+    );
   }
 
   render() {

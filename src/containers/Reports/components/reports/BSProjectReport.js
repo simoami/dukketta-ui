@@ -6,12 +6,7 @@ import CircularProgress       from '@material-ui/core/CircularProgress';
 import EmptyState             from 'components/EmptyState';
 import BrokenReportImage      from 'components/SvgIcons/BrokenReport';
 import Report                 from 'components/ReportComponents/Report';
-import Group                  from 'components/ReportComponents/Group';
-import SectionRow             from 'components/ReportComponents/SectionRow';
-import DataRow                from 'components/ReportComponents/DataRow';
-import FlowRow                from 'components/ReportComponents/FlowRow';
-import SectionSubtotalRow     from 'components/ReportComponents/SectionSubtotalRow';
-import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
+import ReportItem             from 'components/ReportComponents/ReportItem';
 
 const styles = () => ({
   root: {
@@ -73,25 +68,12 @@ class BSProjectReport extends React.Component {
     this.props.getReport('project', id, this.props.period);
   };
 
-  hasNestedCategory = (entry) => {
-    return 'items' in entry && entry.items.length > 0 && !('type' in entry.items[0]);
-  };
-
-  cellChecks = (i) => {
-
-    const { classes, report } = this.props;
-    const assets = report[0];
-    const liabilitiesEquity = report[1];
-    return assets.total[i] === liabilitiesEquity.total[i] ? '' : classes.notMatching;
-  };
-
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
     // const entries = report.filter(k => k !== 'flows');
     // const columns = entries[0].total.length;
 
-    const assets = report[0];
     const liabilitiesEquity = report[1];
     const liabilities = liabilitiesEquity.items[0];
     const equity = liabilitiesEquity.items[1];
@@ -101,61 +83,11 @@ class BSProjectReport extends React.Component {
       (equity.total || []).length
     );
 
+    const entries = report.filter(k => k !== 'flows');
+
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-        <Group>
-          <SectionRow title={assets.title}>
-            {assets.items.map(row => (
-              <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                { row.items.map(entity => (
-                  <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
-                    { entity.items.map(assembly => (
-                      <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
-                        { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
-                      </DataRow>
-                    )) }
-                  </DataRow>
-                )) }
-              </DataRow>
-            ))}
-          </SectionRow>
-          <GroupTotalRow title={assets.totalLabel} data={assets.total.toJS()} />
-        </Group>
-        <Group>
-          <SectionRow title={liabilities.title}>
-            {liabilities.items.map(row => (
-              <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                { row.items.map(entity => (
-                  <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
-                    { entity.items.map(assembly => (
-                      <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
-                        { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
-                      </DataRow>
-                    )) }
-                  </DataRow>
-                )) }
-              </DataRow>
-            ))}
-            <SectionSubtotalRow title={liabilities.totalLabel} data={liabilities.total.toJS()} />
-          </SectionRow>
-          <SectionRow title={equity.title}>
-            {equity.items.map(row => (
-              <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                { row.items.map(entity => (
-                  <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
-                    { entity.items.map(assembly => (
-                      <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
-                        { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
-                      </DataRow>
-                    )) }
-                  </DataRow>
-                )) }
-              </DataRow>
-            ))}
-            <SectionSubtotalRow title={equity.totalLabel} data={equity.total.toJS()} />
-          </SectionRow>
-          <GroupTotalRow title={liabilitiesEquity.totalLabel} data={liabilitiesEquity.total.toJS()} cellClass={this.cellChecks} />
-        </Group>
+        { entries.map(entry => ReportItem(entry)) }
       </Report>
     );
   };

@@ -1,7 +1,7 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
-
+import SectionRow             from './SectionRow';
 const styles = theme => ({
   root: {
     marginBottom: theme.spacing.unit * 3,
@@ -12,11 +12,16 @@ const styles = theme => ({
   }
 });
 
-function Group({ classes, children }) {
+function Group({ classes, children, title, description, titleWidth, margin, data }) {
 
   return (
     <div className={classes.root}>
-      {children}
+      { title &&
+        <SectionRow title={title} description={description} titleWidth={titleWidth} margin={margin} data={data}>
+          {children}
+        </SectionRow>
+      }
+      { !title && children}
     </div>
   );
 }
@@ -26,7 +31,18 @@ Group.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node
-  ])
+  ]),
+  title: PropTypes.string,
+  titleWidth: PropTypes.number,
+  description: PropTypes.string,
+  data: PropTypes.arrayOf(PropTypes.number),
+  margin: PropTypes.bool
+};
+
+Group.defaultProps = {
+  titleWidth: 200,
+  margin: false,
+  data: []
 };
 
 

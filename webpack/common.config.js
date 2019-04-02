@@ -208,7 +208,6 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
     // DEVELOPMENT
     devtool: sourceMap,
     devServer: {
-      inline: false,
       progress: true,
       contentBase: './public',
       host: 'localhost',

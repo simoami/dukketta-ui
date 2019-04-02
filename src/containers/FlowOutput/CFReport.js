@@ -6,12 +6,7 @@ import CircularProgress       from '@material-ui/core/CircularProgress';
 import EmptyState             from 'components/EmptyState';
 import BrokenReportImage      from 'components/SvgIcons/BrokenReport';
 import Report                 from 'components/ReportComponents/Report';
-import Group                  from 'components/ReportComponents/Group';
-import SectionRow             from 'components/ReportComponents/SectionRow';
-import DataRow                from 'components/ReportComponents/DataRow';
-import FlowRow                from 'components/ReportComponents/FlowRow';
-// import SectionSubtotalRow     from 'components/ReportComponents/SectionSubtotalRow';
-import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
+import ReportItem          from 'components/ReportComponents/ReportItem';
 
 const styles = () => ({
   root: {
@@ -69,28 +64,7 @@ class CFReport extends React.Component {
 
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-        {
-          entries.map(entry => (
-            <Group key={entry.id}>
-              <SectionRow title={entry.title}>
-                { entry.items.map(row => (
-                  <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                    { row.items.map(entity => (
-                      <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
-                        { entity.items.map(assembly => (
-                          <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
-                            { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
-                          </DataRow>
-                        )) }
-                      </DataRow>
-                    )) }
-                  </DataRow>
-                ))}
-              </SectionRow>
-              <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()} />
-            </Group>
-          ))
-        }
+        { entries.map(entry => ReportItem(entry)) }
       </Report>
     );
   };
