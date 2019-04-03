@@ -7,6 +7,9 @@ import EmptyState             from 'components/EmptyState';
 import BrokenReportImage      from 'components/SvgIcons/BrokenReport';
 import Report                 from 'components/ReportComponents/Report';
 import ReportItem             from 'components/ReportComponents/ReportItem';
+import ReportHeader           from 'components/ReportComponents/ReportHeader';
+import ReportFooter           from 'components/ReportComponents/ReportFooter';
+import {FormattedDate} from 'react-intl';
 
 const styles = () => ({
   root: {
@@ -51,44 +54,43 @@ class BSProjectReport extends React.Component {
 
   componentDidMount() {
 
-    this.loadData(this.props.projectId);
+    this.loadData();
   }
 
   componentDidUpdate(prevProps) {
 
-    const { projectId: prevProjectId, period: prevPeriod } = prevProps;
-    const { projectId, period } = this.props;
-    if (projectId !== prevProjectId || period !== prevPeriod) {
-      this.loadData(this.props.projectId);
+    const { projectId: prevProjectId, period: prevPeriod, scope: prevScope } = prevProps;
+    const { projectId, period, scope } = this.props;
+    if (projectId !== prevProjectId || period !== prevPeriod || scope !== prevScope) {
+      this.loadData();
     }
   }
 
-  loadData = (id) => {
-
-    this.props.getReport('project', id, this.props.period);
+  loadData = () => {
+    const { projectId, period, scope } = this.props;
+    this.props.getReport('project', projectId, period, scope);
   };
 
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
-    // const entries = report.filter(k => k !== 'flows');
-    // const columns = entries[0].total.length;
-
-    const liabilitiesEquity = report[1];
-    const liabilities = liabilitiesEquity.items[0];
-    const equity = liabilitiesEquity.items[1];
-    const columns = Math.max(
-      (liabilitiesEquity.total || []).length,
-      (liabilities.total || []).length,
-      (equity.total || []).length
-    );
-
-    const entries = report.filter(k => k !== 'flows');
+    const entries = report.data;
+    const columns = entries[0].total.length;
+    const date = new Date(report.date);
+    const duration = report.duration / 1000;
 
     return (
-      <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-        { entries.map(entry => ReportItem(entry)) }
-      </Report>
+      <React.Fragment>
+        <ReportHeader
+          title={report.name}
+          subtitle="Balance Sheet"
+          meta={'2019 — 2024'}
+        />
+        <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
+          { entries.map(entry => ReportItem(entry)) }
+        </Report>
+        <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
+      </React.Fragment>
     );
   };
 
@@ -121,7 +123,8 @@ BSProjectReport.propTypes = {
   projectId: PropTypes.string,
   startPeriod: PropTypes.string,
   currency: PropTypes.oneOf(['usd', 'eur']),
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
 
 export default withStyles(styles)(BSProjectReport);

@@ -1,17 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {inject, observer} from 'mobx-react';
+import { FormattedDate } from 'react-intl';
 import { withStyles }         from '@material-ui/core/styles';
 import CircularProgress       from '@material-ui/core/CircularProgress';
 import EmptyState             from 'components/EmptyState';
 import BrokenReportImage      from 'components/SvgIcons/BrokenReport';
 import Report                 from 'components/ReportComponents/Report';
-import Group                  from 'components/ReportComponents/Group';
-import SectionRow             from 'components/ReportComponents/SectionRow';
-import DataRow             from 'components/ReportComponents/DataRow';
-import FlowRow             from 'components/ReportComponents/FlowRow';
-import GroupTotalRow          from 'components/ReportComponents/GroupTotalRow';
 import ReportItem             from 'components/ReportComponents/ReportItem';
+import ReportHeader           from 'components/ReportComponents/ReportHeader';
+import ReportFooter           from 'components/ReportComponents/ReportFooter';
 
 const styles = () => ({
   root: {
@@ -44,74 +42,43 @@ class PLProjectReport extends React.Component {
 
   componentDidMount() {
 
-    this.loadData(this.props.projectId);
+    this.loadData();
   }
 
   componentDidUpdate(prevProps) {
 
-    const { projectId: prevProjectId, period: prevPeriod } = prevProps;
-    const { projectId, period } = this.props;
-    if (projectId !== prevProjectId || period !== prevPeriod) {
-      this.loadData(this.props.projectId);
+    const { projectId: prevProjectId, period: prevPeriod, scope: prevScope } = prevProps;
+    const { projectId, period, scope } = this.props;
+    if (projectId !== prevProjectId || period !== prevPeriod || scope !== prevScope) {
+      this.loadData();
     }
   }
 
-  loadData = (id) => {
-
-    this.props.getReport('project', id, this.props.period);
-  };
-
-  hasNestedCategory = (entry) => {
-    return 'items' in entry && entry.items.length > 0 && !('type' in entry.items[0]);
+  loadData = () => {
+    const { projectId, period, scope } = this.props;
+    this.props.getReport('project', projectId, period, scope);
   };
 
   getReport = (report) => {
 
     const { startPeriod, currency, period } = this.props;
-    const entries = report.filter(k => k !== 'flows');
+    const entries = report.data;
     const columns = entries[0].total.length;
+    const date = new Date(report.date);
+    const duration = report.duration / 1000;
 
     return (
-      <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-        { entries.map(entry => ReportItem(entry)) }
-
-        { false &&
-          entries.map(entry => this.hasNestedCategory(entry) ? (
-            <Group key={entry.id}>
-              <SectionRow title={entry.title}>
-                {entry.items.map(row => (
-                  <DataRow key={row.id} title={row.title} data={row.total.toJS()}>
-                    { row.items.map(entity => (
-                      <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
-                        { entity.items.map(assembly => (
-                          <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
-                            { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
-                          </DataRow>
-                        )) }
-                      </DataRow>
-                    )) }
-                  </DataRow>
-                ))}
-              </SectionRow>
-              <GroupTotalRow title={entry.totalLabel} data={entry.total.toJS()}/>
-            </Group>
-          ) : (
-            <Group key={entry.id}>
-              <SectionRow title={entry.title} data={entry.total.toJS()}>
-                { entry.items.map(entity => (
-                  <DataRow key={entity.id} title={entity.title} data={entity.total.toJS()} indent={1}>
-                    { entity.items.map(assembly => (
-                      <DataRow key={assembly.id} title={assembly.title} data={assembly.total.toJS()} indent={2}>
-                        { assembly.flows.map(flow => (<FlowRow key={flow.id} flow={flow} data={flow.total.toJS()} indent={2} />)) }
-                      </DataRow>
-                    )) }
-                  </DataRow>
-                )) }
-              </SectionRow>
-            </Group>
-          ))
-        }
-      </Report>
+      <React.Fragment>
+        <ReportHeader
+          title={report.name}
+          subtitle="Profit & Loss"
+          meta={'2019 — 2024'}
+        />
+        <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
+          { entries.map(entry => ReportItem(entry)) }
+        </Report>
+        <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
+      </React.Fragment>
     );
   };
 
@@ -144,7 +111,8 @@ PLProjectReport.propTypes = {
   projectId: PropTypes.string,
   startPeriod: PropTypes.string,
   currency: PropTypes.oneOf(['usd', 'eur']),
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
 
 export default withStyles(styles)(PLProjectReport);

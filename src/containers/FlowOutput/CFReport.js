@@ -87,7 +87,7 @@ class CFReport extends React.Component {
         {!reportLoading && error &&
           <EmptyState {...emptyStateProps} />
         }
-        { report && this.getReport(report) }
+        { report && this.getReport(report.data) }
       </div>
     );
   }

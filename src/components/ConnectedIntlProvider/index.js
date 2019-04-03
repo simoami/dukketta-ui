@@ -46,6 +46,15 @@ const formats = {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     }
+  },
+  date: {
+    'report-date-time': {
+      year: 'numeric',
+      month: 'long',
+      day: '2-digit',
+      hour: 'numeric',
+      minute: 'numeric'
+    }
   }
 };
 

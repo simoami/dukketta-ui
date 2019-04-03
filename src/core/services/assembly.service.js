@@ -11,7 +11,7 @@ export function getAll(entityId) {
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/entities/${entityId}/assemblies`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/entities/${entityId}/assemblies?filter[include]=flows`, requestOptions).then(handleResponse);
 }
 
 export function getById(id) {

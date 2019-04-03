@@ -18,13 +18,13 @@ export default class ReportStore {
   }
 
   @action.bound
-  getBSReport(type, id, period, minYears = 0) {
+  getBSReport(type, id, period, scope, minYears = 0) {
 
     this.bsReportLoading = true;
     this.bsReport = null;
     this.error = null;
 
-    return ReportService.getBalanceSheetReport(type, id, period, minYears)
+    return ReportService.getBalanceSheetReport(type, id, period, scope, minYears)
       .then(
         data => {
           runInAction(() => {
@@ -47,13 +47,13 @@ export default class ReportStore {
   }
 
   @action.bound
-  getCFReport(type, id, period, minYears = 0) {
+  getCFReport(type, id, period, scope, minYears = 0) {
 
     this.cfReportLoading = true;
     this.cfReport = null;
     this.error = null;
 
-    return ReportService.getCashFlowReport(type, id, period, minYears)
+    return ReportService.getCashFlowReport(type, id, period, scope, minYears)
       .then(
         data => {
           runInAction(() => {
@@ -76,13 +76,13 @@ export default class ReportStore {
   }
 
   @action.bound
-  getPLReport(type, id, period, minYears = 0) {
+  getPLReport(type, id, period, scope, minYears = 0) {
 
     this.plReportLoading = true;
     this.plReport = null;
     this.error = null;
 
-    return ReportService.getProfitLossReport(type, id, period, minYears)
+    return ReportService.getProfitLossReport(type, id, period, scope, minYears)
       .then(
         data => {
           runInAction(() => {

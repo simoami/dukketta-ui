@@ -14,9 +14,8 @@ import IconButton             from '@material-ui/core/IconButton';
 import FullscreenIcon         from '@material-ui/icons/Fullscreen';
 import FullscreenExitIcon     from '@material-ui/icons/FullscreenExit';
 import NavigateBeforeIcon     from '@material-ui/icons/NavigateBefore';
-import ReportHeader           from 'components/ReportComponents/ReportHeader';
-import ReportFooter           from 'components/ReportComponents/ReportFooter';
 import PeriodButton           from 'components/PeriodButton';
+import ReportScopeButton      from 'components/ReportScopeButton';
 import PLProjectReport        from '../reports/PLProjectReport';
 import CFProjectReport        from '../reports/CFProjectReport';
 import BSProjectReport        from '../reports/BSProjectReport';
@@ -65,11 +64,23 @@ const styles = theme => ({
     position: 'absolute',
     top: theme.spacing.unit,
     right: theme.spacing.unit
+  },
+  separator: {
+    userSelect: 'none',
+    display: 'inline-block',
+    width: 1,
+    height: 16,
+    lineHeight: '16px',
+    marginLeft: theme.spacing.unit,
+    marginRight: theme.spacing.unit,
+    backgroundColor: theme.palette.grey[300]
   }
 });
 
 const mapStateToProps = stores => ({
-  project: stores.projectStore.item
+  project: stores.projectStore.item,
+  getEntities: stores.entityStore.getAllByProjectId,
+  entities: stores.entityStore.items
 });
 
 @inject(mapStateToProps) @observer
@@ -77,17 +88,21 @@ class ReportWrapper extends React.Component {
 
   state = {
     period: 'yearly',
+    reportScope: null,
     fullscreen: false
   };
 
-  reportNames = {
-    cf: 'Statement of Cash Flows',
-    pl: 'Profit & Loss',
-    bs: 'Balance Sheet'
-  };
+  componentDidMount() {
+    const { match: { params: { projectId } }, getEntities } = this.props;
+    getEntities(projectId);
+  }
 
   onSetPeriod = period => {
     this.setState({ period });
+  };
+
+  onSetReportScope = reportScope => {
+    this.setState({ reportScope });
   };
 
   onToggleFullScreen = () => {
@@ -96,10 +111,9 @@ class ReportWrapper extends React.Component {
   };
 
   render() {
-    const { classes, match: { params: { projectId, reportType } }, project } = this.props;
-    const { period, fullscreen } = this.state;
+    const { classes, match: { params: { projectId, reportType } }, project, entities } = this.props;
+    const { period, fullscreen, reportScope } = this.state;
 
-    const reportName = this.reportNames[reportType];
     const currency = project && project.currency;
     const startPeriod = project && project.startPeriod || '';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
@@ -110,7 +124,13 @@ class ReportWrapper extends React.Component {
 
           <Toolbar disableGutters className={classes.toolbar}>
             <Button size="small" component={Link} to={`/reports/project/${projectId}`}><NavigateBeforeIcon />Back</Button>
+
+            <span className={classes.separator} />
+
+            <ReportScopeButton className={classes.toolbarIcon} onSet={this.onSetReportScope} value={reportScope} values={entities} />
+
             <div style={{flex: 1}}/>
+
             <PeriodButton className={classes.toolbarIcon} onSet={this.onSetPeriod} value={period} years={10} startYear={startYear} />
             {/*<Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />*/}
             {/*<Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />*/}
@@ -119,24 +139,18 @@ class ReportWrapper extends React.Component {
             <IconButton className={classes.fullscreenButton} onClick={this.onToggleFullScreen}>
               { fullscreen ? <FullscreenExitIcon/> : <FullscreenIcon/> }
             </IconButton>
-            <ReportHeader
-              title={project && project.name}
-              subtitle={reportName}
-              meta={'2019 — 2024'}
-            />
             <ErrorBoundary>
               {reportType === 'pl' &&
-                <PLProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} />
+                <PLProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} scope={reportScope} />
               }
               {reportType === 'cf' &&
-                <CFProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} />
+                <CFProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} scope={reportScope} />
               }
               {reportType === 'bs' &&
-                <BSProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} />
+                <BSProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} scope={reportScope} />
               }
             </ErrorBoundary>
 
-            <ReportFooter>{`Generated ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`}</ReportFooter>
           </CardContent>
 
         </Card>
