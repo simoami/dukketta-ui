@@ -64,7 +64,7 @@ class CFReport extends React.Component {
 
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-        { entries.map(entry => ReportItem(entry)) }
+        { entries.map(entry => <ReportItem key={entry.id} report={entry} />) }
       </Report>
     );
   };

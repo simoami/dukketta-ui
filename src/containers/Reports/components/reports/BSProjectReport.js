@@ -76,8 +76,8 @@ class BSProjectReport extends React.Component {
     const { startPeriod, currency, period } = this.props;
     const entries = report.data;
     const columns = entries[0].total.length;
-    const date = new Date(report.date);
-    const duration = report.duration / 1000;
+    const date = new Date(report.date + '.000Z');
+    const duration = Math.round(report.duration / 10) / 100;
 
     return (
       <React.Fragment>
@@ -87,7 +87,7 @@ class BSProjectReport extends React.Component {
           meta={'2019 — 2024'}
         />
         <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-          { entries.map(entry => ReportItem(entry)) }
+          { entries.map(entry => <ReportItem key={entry.id} report={entry} />) }
         </Report>
         <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
       </React.Fragment>

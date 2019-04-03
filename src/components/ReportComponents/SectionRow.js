@@ -8,6 +8,8 @@ import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
 import Currency               from 'components/Currency';
 import { Consumer }           from './ReportConfigContext';
+import ExpandMore             from '@material-ui/icons/ExpandMore';
+import IconButton             from '@material-ui/core/IconButton';
 
 const styles = theme => ({
   root: {
@@ -45,10 +47,30 @@ const styles = theme => ({
   primary: {
     backgroundColor: theme.standards.colors.gray[200]
   },
-  secondary: {}
+  secondary: {},
+  indentBase: {
+    marginLeft: theme.spacing.unit * 2
+  },
+  expandButton: {
+    padding: theme.spacing.unit / 2,
+    marginLeft: -theme.spacing.unit * 7/2,
+    marginRight: theme.spacing.unit / 2
+  },
+  icon: {
+    transition: '.15s transform ease-in-out',
+    width: 16,
+    height: 16
+  },
+  iconCollapsed: {
+    transform: 'rotate(-90deg)'
+  }
 });
 
 class SectionRow extends React.PureComponent {
+
+  state = {
+    expanded: false
+  };
 
   getCells(config) {
     const {classes, data} = this.props;
@@ -63,9 +85,16 @@ class SectionRow extends React.PureComponent {
       </div>);
   }
 
+  onExpandToggle = () => {
+    this.setState({ expanded: !this.state.expanded });
+  };
+
   render() {
 
-    const { classes, children, title, description, titleWidth, margin, variant } = this.props;
+    const { classes, children, title, description, titleWidth, margin, variant, collapsible } = this.props;
+    const { expanded } = this.state;
+
+    const isLeaf = !children || children.length === 0;
 
     return (
       <Consumer>
@@ -80,10 +109,14 @@ class SectionRow extends React.PureComponent {
             })
             }>
               <div className={classes.titleColumn} style={{width: titleWidth}}>
-                <Typography variant="body2" className={classes.title}>
-                  {title}
-                  {description && <HelpIcon text={description}/>}
-                </Typography>
+                <div className={cn({ [classes.indentBase]: collapsible && !isLeaf })}>
+                  { collapsible && !isLeaf &&
+                  <IconButton className={classes.expandButton} onClick={this.onExpandToggle}>
+                    <ExpandMore className={cn(classes.icon, { [classes.iconCollapsed]: !expanded })} />
+                  </IconButton> }
+                  <Typography variant="body2" className={classes.title}>{title}</Typography>
+                  {description && <HelpIcon text={description} />}
+                </div>
               </div>
               {this.getCells(config)}
             </div>
@@ -107,7 +140,9 @@ SectionRow.propTypes = {
   description: PropTypes.string,
   data: PropTypes.arrayOf(PropTypes.number),
   margin: PropTypes.bool,
-  variant: PropTypes.oneOf(['primary', 'secondary'])
+  variant: PropTypes.oneOf(['primary', 'secondary']),
+  collapsible: PropTypes.bool,
+  collapsed: PropTypes.bool
 };
 
 SectionRow.defaultProps = {
