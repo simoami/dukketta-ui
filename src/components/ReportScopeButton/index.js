@@ -104,8 +104,8 @@ class ReportScopeButton extends React.Component {
           open={Boolean(anchorEl)}
           anchorEl={anchorEl}
           onClose={this.onClose}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+          transformOrigin={{ horizontal: 'left', vertical: 'top' }}
           TransitionComponent={Fade}
         >
           <div className={classes.container}>
@@ -120,8 +120,6 @@ class ReportScopeButton extends React.Component {
                 onClick={this.onSet(null)}
               />
               <Divider className={classes.divider} />
-              <Typography variant="caption" className={classes.label}>Entities</Typography>
-
               {values.map((data, index) => {
                 if (data.value === '--') {
                   return (<Divider key={`period-button-${index}`} className={classes.divider} />)
