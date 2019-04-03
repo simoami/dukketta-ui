@@ -52,7 +52,7 @@ class ReportHeaderRow extends React.PureComponent {
         style={{
           width: config.columnWidth
         }}>
-        { (prefix === 'M' || startYear === 0) ? `${prefix}${i+1}` : startYear + i }
+        { (prefix === 'M' || prefix === 'Q' || startYear === 0) ? `${prefix}${i+1}` : startYear + i }
       </div>);
     }
     return cells;
