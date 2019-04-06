@@ -26,8 +26,8 @@ export default class EntityStore {
     this.item = item;
   }
 
-  @action.bound
-  getAllByProjectId(id) {
+  @action
+  getAllByProjectId = (id) => {
 
     this.loading = true;
     this.items = [];
@@ -40,6 +40,7 @@ export default class EntityStore {
             this.loading = false;
             this.items = items;
           });
+          return items;
         },
         error => {
           runInAction(() => {
@@ -62,13 +63,14 @@ export default class EntityStore {
     this.item = null;
     this.error = null;
 
-    EntityService.getById(id)
+    return EntityService.getById(id)
       .then(
         item => {
           runInAction(() => {
             this.loading = false;
             this.item = item;
           });
+          return item;
         },
         error => {
           runInAction(() => {

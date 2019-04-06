@@ -64,6 +64,7 @@ function MonthField({className, classes, intl, label, value, onChange, ...props}
       />
       <MonthPicker
         id="month-picker"
+        key={value}
         open={Boolean(monthPickerAnchorEl)}
         anchorEl={monthPickerAnchorEl}
         year={parsedDate && parsedDate.getFullYear()}

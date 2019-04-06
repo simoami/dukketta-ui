@@ -5,7 +5,6 @@ import { Link }                 from 'react-router-dom';
 import { inject, observer }     from 'mobx-react';
 
 // Components
-import Button                   from '@material-ui/core/Button';
 import IconButton               from '@material-ui/core/IconButton';
 import Card                     from '@material-ui/core/Card';
 import CardHeader               from '@material-ui/core/CardHeader';
@@ -22,6 +21,7 @@ import BusinessIcon             from '@material-ui/icons/Business';
 import EntityIcon               from './icon-entity.png';
 import Avatar                   from '@material-ui/core/Avatar';
 import green                    from '@material-ui/core/colors/green';
+import ShortcutIcon             from '@material-ui/icons/CallMade';
 
 /* component styles */
 import { styles } from './styles.scss';
@@ -89,12 +89,12 @@ class ProjectCard extends Component {
             }
             action={
               <div className="options">
-                <Button
-                  color="primary"
-                  onClick={() => this.onShowCreateEntity(project)}
-                >
-                  Add Entity
-                </Button>
+                <IconButton
+                  color="inherit"
+                  aria-label="Open"
+                  component={Link}
+                  to={`/projects/${project && project.id}`}
+                ><ShortcutIcon /></IconButton>
                 <IconButton
                   color="inherit"
                   aria-label="Options"
@@ -110,13 +110,13 @@ class ProjectCard extends Component {
           <CardContent className={classes.cardContent}>
             <div className="row-details">
               <List subheader={<ListSubheader className="subheader">Entities</ListSubheader>}>
-                {project.entities.map(entity => (
+                {(project.entities || []).map(entity => (
                   <ListItem
                     key={entity.id}
                     button
                     className="entity"
                     component={Link}
-                    to={`/projects/${project.id}/entity/${entity.id}`}
+                    to={`/entity/${entity.id}`}
                   >
                     <ListItemAvatar className="icon">
                       <Avatar aria-label="Project" className={classes.avatar}>

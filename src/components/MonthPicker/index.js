@@ -101,29 +101,9 @@ const MonthSelector = withStyles(styles)(monthSelector);
 
 class MonthPicker extends React.Component {
   state = {
-    year: null,
-    month: null
+    year: this.props.year,
+    month: this.props.month
   };
-
-  static getDerivedStateFromProps(nextProps, prevState) {
-    const newState = {};
-
-    if (!prevState.month) {
-      if (nextProps.month) {
-        newState.month = nextProps.month;
-      } else {
-        newState.month = new Date().getMonth() + 1;
-      }
-    }
-    if (!prevState.year) {
-      if (nextProps.year) {
-        newState.year = nextProps.year;
-      } else {
-        newState.year = new Date().getFullYear();
-      }
-    }
-    return newState;
-  }
 
   onPreviousYear = () => {
     this.setState(({ year }) => ({ year: year - 1 }));

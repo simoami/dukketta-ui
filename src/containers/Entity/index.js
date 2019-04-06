@@ -23,9 +23,8 @@ import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
 import Content                    from 'components/Content';
 import ComponentLoader            from 'components/ComponentLoader';
-import { DrawerSection }          from 'components/Drawer';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
-import Assemblies                 from './components/Assemblies';
+import ProjectSidebar                 from 'components/ProjectSidebar';
 import ErrorBoundary              from 'components/ErrorBoundary';
 import EmptyState                 from 'components/EmptyState';
 
@@ -99,9 +98,12 @@ const FlowModal = Loadable({
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  entityStore: stores.entityStore,
+  getEntityById: stores.entityStore.getById,
+  findEntities: stores.entityStore.getAllByProjectId,
+  getProjectById: stores.projectStore.getById,
   flowStore: stores.flowStore,
   loading: stores.entityStore.loading,
+  entities: stores.entityStore.items,
   entity: stores.entityStore.item,
   selectedItem: stores.viewStore.selected
 });
@@ -128,7 +130,12 @@ class Entity extends React.Component {
   }
 
   loadData = (id) => {
-    this.props.entityStore.getById(id);
+    const { getEntityById, findEntities, getProjectById } = this.props;
+    getEntityById(id)
+      .then((item) => {
+        findEntities(item.projectId);
+        getProjectById(item.projectId);
+      });
   };
 
   onAddFlow = () => {
@@ -157,7 +164,7 @@ class Entity extends React.Component {
       entity,
       loading,
       match,
-      entityStore,
+      entities,
       viewStore,
       flowStore,
       selectedItem
@@ -182,10 +189,8 @@ class Entity extends React.Component {
     return (
       <div className={classes.root}>
 
-        <Header position="absolute" className={classes.appBar} drawerContent={
-          <DrawerSection title="Flows">
-            <Assemblies entityBasePath={match.url} entityId={entityId} projectId={projectId} />
-          </DrawerSection>
+        <Header position="absolute" className={classes.appBar} sidebar={
+          <ProjectSidebar entityId={entityId} projectId={projectId} />
         }>
         </Header>
 
@@ -249,10 +254,10 @@ class Entity extends React.Component {
           open={viewStore.isBreadcrumbEntitiesContextMenuShown}
           onClose={viewStore.toggleBreadcrumbEntitiesContextMenu}
         >
-          { entityStore.items.map((e, index) => (
+          { entities.map((e, index) => (
             <MenuItem key={`bc-menu-entities-${index}`}
               component={NavLink}
-              to={`/projects/${e.project.id}/entity/${e.id}`}
+              to={`/entity/${e.id}`}
               onClick={this.onBCEntitySelect}><MonetizationOnIcon className={classes.leftIcon}/>{e.name}</MenuItem>
           ))}
         </Menu>

@@ -19,7 +19,8 @@ import List                       from '@material-ui/core/List';
 import ListItem                   from '@material-ui/core/ListItem';
 import ListItemText               from '@material-ui/core/ListItemText';
 import Logo                       from 'components/Logo';
-import Drawer, { DrawerSection }  from 'components/Drawer';
+import Drawer                     from 'components/Drawer';
+import DrawerSection              from 'components/Drawer/DrawerSection';
 import ProfileMenuIcon            from './components/ProfileMenuIcon';
 import PageNavigation             from './components/PageNavigation';
 
@@ -239,7 +240,7 @@ class Header extends React.Component {
 
   render() {
 
-    const {className, classes, position, children, drawerContent, noDrawer, viewStore, ...rest} = this.props;
+    const {className, classes, position, children, sidebar, noDrawer, viewStore, ...rest} = this.props;
 
     return (
       <React.Fragment>
@@ -276,7 +277,7 @@ class Header extends React.Component {
             }}
           >
             <DrawerNavigationSection />
-            {drawerContent}
+            {sidebar}
             <DrawerMoreSection />
           </Drawer>
         </Hidden>
@@ -290,7 +291,7 @@ class Header extends React.Component {
               drawerPaper: classes.drawerPaper
             }}
           >
-            {drawerContent}
+            {sidebar}
           </Drawer>
         </Hidden>
         }
@@ -300,7 +301,7 @@ class Header extends React.Component {
 
 Header.propTypes = {
   classes: PropTypes.object.isRequired,
-  drawerContent: PropTypes.element,
+  sidebar: PropTypes.element,
   noDrawer: PropTypes.bool
 };
 export default withStyles(styles)(Header);

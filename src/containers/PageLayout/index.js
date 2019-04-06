@@ -18,7 +18,7 @@ class PageLayout extends React.Component {
     /* eslint-disable no-unused-vars */
     const { children, tagName, width, debug, fluid, alignItems, alignContent, justifyContent, ...rest } = this.props;
 
-    const newChildren = passOn(children, [Sidebar, Content], (child) => {
+    const newChildren = passOn(children, [ProjectSidebar, Content], (child) => {
       return {
         debug: typeof child.props.debug === 'undefined'
           ? debug
@@ -70,7 +70,7 @@ PageLayout.propTypes = {
   justifyContent: PropTypes.string
 };
 
-const Sidebar = ({children, style, ...props}) => {
+const ProjectSidebar = ({children, style, ...props}) => {
   const debugStyle = props.debug ? {
     backgroundColor: 'rgba(50, 50, 255, .1)',
     outline: '1px solid #fff'
@@ -103,5 +103,5 @@ const Content = ({children, style, ...props}) => {
 };
 
 
-export { PageLayout, Sidebar, Content };
+export { PageLayout, ProjectSidebar, Content };
 

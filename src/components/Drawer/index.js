@@ -9,14 +9,6 @@ import CloseIcon            from '@material-ui/icons/Close';
 
 /* component styles */
 const styles = theme => ({
-  title: {
-    textTransform: 'uppercase',
-    lineHeight: '3em',
-    listStyle: 'none',
-    color: theme.palette.text.secondary,
-    fontWeight: theme.typography.fontWeightMedium,
-    fontSize: theme.typography.pxToRem(14)
-  },
   drawerPaper: {
     backgroundColor: theme.standards.colors.gray[300],
     // padding: '0 15px',
@@ -54,30 +46,6 @@ const styles = theme => ({
     //fontSize: 20
   }
 });
-
-const DrawerSectionPresentation = ({ classes, disableGutters, title, children, ...props }) => {
-  const classNames = ['drawer-section'];
-  if (!disableGutters) {
-    classNames.push(classes.gutters);
-  }
-  return (
-    <section className={classNames.join(' ')} {...props}>
-      { title && <div className={classes.title}>{title}</div>}
-      {children}
-    </section>
-  );
-};
-DrawerSectionPresentation.propTypes = {
-  /**
-   * If `true`, disables gutter padding.
-   */
-  disableGutters: PropTypes.bool,
-  title: PropTypes.node
-};
-
-DrawerSectionPresentation.defaultProps = {
-  disableGutters: false
-};
 
 @inject('viewStore')
 class Drawer extends React.PureComponent {
@@ -126,5 +94,4 @@ Drawer.defaultProps = {
   width: 240
 };
 
-export const DrawerSection = withStyles(styles, { name: 'DrawerSection'})(DrawerSectionPresentation);
 export default withStyles(styles, { name: 'Drawer'})(Drawer);

@@ -164,3 +164,13 @@ export function stringDateWithOffset(date, offset = 0) {
   const month = date.getMonth() + 1;
   return `${year}-${month > 9 ? month : '0' + month}-01`;
 }
+
+/**
+ * retuns an array filled with [start, start+1,...start + length]
+ * @param start
+ * @param length
+ * @returns {*[]}
+ */
+export function numberRange(start, length) {
+  return Array.from({ length }, (v, k) => k + start);
+}

@@ -40,7 +40,7 @@ export default class FlowStore {
   }
 
   @action
-  getAllByAssemblyId(id) {
+  getAllByAssemblyId = (id) => {
 
     this.loading = true;
     this.error = null;
@@ -65,21 +65,22 @@ export default class FlowStore {
           });
         }
       );
-  }
+  };
 
   @action
-  getById(id) {
+  getById = (id) => {
 
     this.loading = true;
     this.error = null;
 
-    FlowService.getById(id)
+    return FlowService.getById(id)
       .then(
         item => {
           runInAction(() => {
             this.loading = false;
             this.setItem(item);
           });
+          return item;
         },
         error => {
           runInAction(() => {
@@ -93,15 +94,15 @@ export default class FlowStore {
           });
         }
       );
-  }
+  };
 
   @action
-  create(item) {
+  create = (item) => {
 
     this.creating = true;
     this.error = null;
 
-    FlowService.create(toJson(item))
+    return FlowService.create(toJson(item))
       .then(
         item => {
           runInAction(() => {
@@ -112,6 +113,7 @@ export default class FlowStore {
             //this.assemblyStore.getById(item.assemblyId);
             this.notificationStore.info(`Flow "${item.name}" successfully created`);
           });
+          return item;
         },
         error => {
           runInAction(() => {
@@ -125,15 +127,15 @@ export default class FlowStore {
           });
         }
       );
-  }
+  };
 
   @action
-  updateById(id, attributes) {
+  updateById = (id, attributes) => {
 
     this.updating = true;
     this.error = null;
 
-    FlowService.updateById(id, toJson(attributes))
+    return FlowService.updateById(id, toJson(attributes))
       .then(
         item => {
           runInAction(() => {
@@ -144,6 +146,7 @@ export default class FlowStore {
             this.assemblyStore.updateFlowInAssemblies(item);
             this.notificationStore.info(`Flow "${item.name}" successfully updated`);
           });
+          return item;
         },
         error => {
           runInAction(() => {
@@ -160,7 +163,7 @@ export default class FlowStore {
   }
 
   @action
-  destroy(item) {
+  destroy = (item) => {
 
     this.deleting = true;
     this.error = null;
@@ -194,12 +197,12 @@ export default class FlowStore {
   }
 
   @action
-  duplicateById(id, attributes) {
+  duplicateById = (id, attributes) => {
 
     this.creating = true;
     this.error = null;
 
-    FlowService.duplicateById(id, toJson(attributes))
+    return FlowService.duplicateById(id, toJson(attributes))
       .then(
         item => {
           runInAction(() => {
@@ -207,6 +210,7 @@ export default class FlowStore {
             this.assemblyStore.addFlowToAssemblies(item);
             this.notificationStore.info(`Flow "${item.name}" successfully created`);
           });
+          return item;
         },
         error => {
           runInAction(() => {

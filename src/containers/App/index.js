@@ -29,6 +29,11 @@ const Entity = Loadable({
   loading: ComponentLoader
 });
 
+const Flow = Loadable({
+  loader: () => import(/* webpackChunkName: "entity" */ 'containers/Flow'),
+  loading: ComponentLoader
+});
+
 const Reports = Loadable({
   loader: () => import(/* webpackChunkName: "reports" */ 'containers/Reports'),
   loading: ComponentLoader
@@ -103,7 +108,8 @@ class App extends React.Component {
             <Redirect exact from="/" to="/projects" />
             <Authenticated exact path="/projects" component={Projects} />
             <Authenticated exact path="/projects/:projectId" component={Project} />
-            <Authenticated path="/projects/:projectId/entity/:entityId" component={Entity} />
+            <Authenticated path="/entity/:entityId" component={Entity} />
+            <Authenticated path="/flow/:flowId" component={Flow} />
             <Authenticated path="/reports" component={Reports} />
             <Authenticated path="/account" component={Account} />
             <Unauthenticated path="/login" component={Login} />

@@ -11,7 +11,7 @@ import ListItem               from '@material-ui/core/ListItem';
 import ListItemText           from '@material-ui/core/ListItemText';
 import ComponentLoader        from 'components/ComponentLoader';
 import Header                 from 'containers/Header';
-import { DrawerSection }      from 'components/Drawer';
+import DrawerSection          from 'components/Drawer/DrawerSection';
 import Content                from 'components/Content';
 
 const styles = theme => ({
@@ -68,7 +68,7 @@ class Account extends React.Component {
 
     return (
       <div className={classes.root}>
-        <Header position="absolute" className={classes.appBar} drawerContent={
+        <Header position="absolute" className={classes.appBar} sidebar={
           <DrawerSection title={<FormattedMessage id="account.navigation.title" />}>
             <List disablePadding>
               <ListItem

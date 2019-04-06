@@ -6,8 +6,6 @@ import { DragDropContext, Droppable } from 'react-beautiful-dnd';
 
 // Components
 import List                   from '@material-ui/core/List';
-import ListItem               from '@material-ui/core/ListItem';
-import ListItemText           from '@material-ui/core/ListItemText';
 import Fade                   from '@material-ui/core/Fade';
 import Divider                from '@material-ui/core/Divider';
 import Menu                   from '@material-ui/core/Menu';
@@ -19,6 +17,8 @@ import EditIcon               from '@material-ui/icons/BorderColor';
 import DeleteIcon             from '@material-ui/icons/Delete';
 import FileCopyIcon           from '@material-ui/icons/FileCopy';
 import Assembly               from './Assembly';
+import Typography from '@material-ui/core/Typography';
+import DrawerRow from 'components/Drawer/DrawerRow';
 
 const styles = (theme) => ({
   leftIcon: {
@@ -113,7 +113,7 @@ class AssemblyList extends React.Component {
 
   render() {
 
-    let { classes, assemblies, viewStore, entityBasePath, projectId, entityId, selectedItem } = this.props;
+    let { classes, assemblies, viewStore, projectId, entityId, selectedItem, loading } = this.props;
     const selectedName = selectedItem ? selectedItem.name : '';
     const duplicateFlowName = selectedItem ? `${selectedItem.name} copy` : '';
 
@@ -131,19 +131,17 @@ class AssemblyList extends React.Component {
                       key={`assembly-${index}`}
                       index={index}
                       assembly={assembly}
-                      entityBasePath={entityBasePath}
                       collapsed={this.isCollapsed(assembly.id)}
                       projectId={projectId}
                       entityId={entityId}
                       onToggleAssembly={this.onToggleAssembly(assembly.id)}
                     />
                   ))}
-                  { assemblies.length === 0 && (
-                    <ListItem dense disableGutters>
-                      <ListItemText
-                        className="empty-list"
-                        secondary={'No groups to display'} />
-                    </ListItem>
+                  { assemblies.length === 0 && !loading && (
+                    <DrawerRow
+                      secondary={<Typography variant="caption" align="center">No flows added yet</Typography>}
+                      button
+                    />
                   )}
                 </List>
                 {provided.placeholder}

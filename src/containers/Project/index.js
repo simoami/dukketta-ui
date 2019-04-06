@@ -1,29 +1,28 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
+import {Field, Form, Formik}  from 'formik';
+import { FormattedMessage }   from 'react-intl';
 import { withStyles }         from '@material-ui/core/styles';
+import { fieldToTextField }   from 'core/helpers/form';
+import { ProjectSchema }      from 'core/helpers/validations';
 
 // Components
-import Fade                   from '@material-ui/core/Fade';
 import Button                 from '@material-ui/core/Button';
 import Toolbar                from '@material-ui/core/Toolbar';
 import CircularProgress       from '@material-ui/core/CircularProgress';
-import Divider                from '@material-ui/core/Divider';
-import Menu                   from '@material-ui/core/Menu';
 import MenuItem               from '@material-ui/core/MenuItem';
+import AddIcon                from '@material-ui/icons/AddCircle';
+import BusinessIcon           from '@material-ui/icons/Business';
+import Grid                   from '@material-ui/core/Grid';
+import TextField              from '@material-ui/core/TextField';
 import ProjectModal           from 'containers/ProjectModal';
-import EntityModal            from 'containers/EntityModal';
-import ReportIcon             from '@material-ui/icons/Equalizer';
-import EditIcon               from '@material-ui/icons/Edit';
-import DeleteIcon             from '@material-ui/icons/Delete';
 import Header                 from 'containers/Header';
 import Content                from 'components/Content';
-import EntityList             from './components/EntityList';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
-import AddIcon                from '@material-ui/icons/AddCircle';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
-import BusinessIcon           from '@material-ui/icons/Business';
-import { NavLink }            from 'react-router-dom';
+import ProjectSidebar         from 'components/ProjectSidebar';
+import MonthField             from 'components/MonthField';
 
 const styles = theme => ({
   root: {
@@ -35,16 +34,19 @@ const styles = theme => ({
     alignItems: 'stretch',
     boxSizing: 'border-box'
   },
+  content: theme.mixins.gutters({
+    paddingTop: 25,
+    paddingBottom: 25,
+    [theme.breakpoints.up('md')]: {
+      maxWidth: 700
+    }
+  }),
   leftIcon: {
     marginRight: theme.spacing.unit * 2
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1
   },
-  content: theme.mixins.gutters({
-    paddingTop: 25,
-    paddingBottom: 25
-  }),
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
@@ -63,12 +65,20 @@ const styles = theme => ({
     marginRight: theme.spacing.unit / 2,
     marginTop: -theme.spacing.unit,
     marginBottom: -theme.spacing.unit
+  },
+  actionBar: {
+    marginTop: theme.spacing.unit
+  },
+  button: {
+    marginRight: theme.spacing.unit
   }
 });
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  projectStore: stores.projectStore,
+  getProjectById: stores.projectStore.getById,
+  updateProject: stores.projectStore.update,
+  findEntities: stores.entityStore.getAllByProjectId,
   entityStore: stores.entityStore,
   loading: stores.projectStore.loading,
   project: stores.projectStore.item
@@ -92,10 +102,9 @@ class Project extends React.Component {
   }
 
   loadData = (id) => {
-    const { projectStore } = this.props;
-    projectStore.getById(id);
-    projectStore.getAll();
-
+    const { getProjectById, findEntities } = this.props;
+    getProjectById(id);
+    findEntities(id)
   };
 
   onShowCreateEntity = () => {
@@ -116,11 +125,7 @@ class Project extends React.Component {
 
   onConfirmCreateEditProject = (project) => {
 
-    if (project.id) {
-      this.props.projectStore.update(project);
-    } else {
-      this.props.projectStore.create(project);
-    }
+    this.props.updateProject(project);
   };
 
   onConfirmCreateEditEntity = (entity) => {
@@ -145,20 +150,36 @@ class Project extends React.Component {
     this.props.viewStore.toggleBreadcrumbProjectsContextMenu(event.currentTarget);
   };
 
+  onSubmit = (values, { setSubmitting }) => {
+    const { createProject, updateProject } = this.props;
+    (values.id ? updateProject : createProject)(values)
+      .finally(
+        () => {
+          setSubmitting(false);
+        }
+      );
+  };
+
   render() {
 
     const {
       classes,
       project,
-      projectStore
+      loading,
+      viewStore
     } = this.props;
 
-    // const { showCreateProject } = this.state;
+    const projectId = project && project.id;
+    const initialValues =  ProjectSchema.cast(project || {});
+    const yearCount = [1,3,5,10];
 
     return (
       <div className={classes.root}>
 
-        <Header position="absolute" className={classes.appBar} noDrawer />
+        <Header position="absolute" className={classes.appBar} sidebar={
+          <ProjectSidebar projectId={projectId} />
+        }>
+        </Header>
 
         <Content topToolbar={(
           <Toolbar className={classes.toolbar}>
@@ -169,94 +190,133 @@ class Project extends React.Component {
           </Toolbar>
         )}>
           <div className={classes.content}>
-            <EntityList
-              project={project}
-            />
+            { loading &&
+              <CircularProgress color="inherit" className={classes.buttonProgress} />
+            }
+
+            <Formik
+              initialValues={initialValues}
+              enableReinitialize
+              validationSchema={ProjectSchema}
+              onSubmit={this.onSubmit}
+            >
+              {({ dirty, isValid, isSubmitting, setFieldValue, handleReset }) => (
+                <Form>
+                  <Grid container spacing={24}>
+                    <Grid item xs={12} md={6}>
+                      <Field name="name">
+                        {props => (
+                          <TextField
+                            fullWidth
+                            autoFocus
+                            margin="none"
+                            label="Name"
+                            placeholder="Give the project a name"
+                            {...fieldToTextField(props)}
+                          />)
+                        }
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="description">
+                        {props => (
+                          <TextField
+                            fullWidth
+                            multiline
+                            rowsMax={4}
+                            margin="none"
+                            label="Description"
+                            placeholder="Optionally give a description"
+                            {...fieldToTextField(props)}
+                          />
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="forecastYears">
+                        {props => (
+                          <TextField
+                            type="number"
+                            select
+                            fullWidth
+                            margin="none"
+                            label="Years to forecast"
+                            placeholder=""
+                            {...fieldToTextField(props)}
+                          >
+                            {
+                              yearCount.map((year) => (
+                                <MenuItem key={'year-option-' + year} value={year}><FormattedMessage id="flows.pricing.years.unit" values={{ count: year }}/></MenuItem>
+                              ))
+                            }
+                          </TextField>
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="startPeriod">
+                        {props => (
+                          <MonthField
+                            fullWidth
+                            margin="none"
+                            label="Starting Period"
+                            {...fieldToTextField(props)}
+                            onChange={(e) => setFieldValue('startPeriod', e.target.value ? e.target.value.stringValue : null )}
+                          />
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="currency">
+                        {props => (
+                          <TextField
+                            select
+                            fullWidth
+                            margin="none"
+                            label="Currency"
+                            {...fieldToTextField(props)}
+                          >
+                            <MenuItem value="usd">USD - US Dollars</MenuItem>
+                            <MenuItem value="eur">EUR - Euros</MenuItem>
+                          </TextField>
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} className={classes.actionBar}>
+
+                      <Button className={classes.button} color="primary" onClick={handleReset} disabled={!dirty || isSubmitting}>
+                        <FormattedMessage id="common.actions.reset" />
+                      </Button>
+                      <Button className={classes.button} variant="contained" color="primary" type="submit" disabled={!isValid || !dirty || isSubmitting}>
+                        { isSubmitting ?
+                          <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> :
+                          <FormattedMessage id="common.actions.save" />
+                        }
+                      </Button>
+
+                    </Grid>
+                  </Grid>
+                </Form>
+              )}
+            </Formik>
           </div>
         </Content>
 
-        {(projectStore.loading || projectStore.creating || projectStore.updating || projectStore.deleting) &&
-          <CircularProgress color="inherit" className={classes.buttonProgress} />
-        }
-
-        <Menu
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          getContentAnchorEl={null}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          TransitionComponent={Fade}
-          anchorEl={this.props.viewStore.projectContextMenuEl}
-          open={this.props.viewStore.isProjectContextMenuShown}
-          onClose={() => this.props.viewStore.toggleProjectContextMenu()}
-        >
-          <MenuItem onClick={() => this.props.viewStore.toggleProjectContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
-          <MenuItem onClick={this.onShowEditEntity}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
-          <Divider/>
-          <MenuItem onClick={() => this.props.viewStore.toggleDeleteProjectPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
-        </Menu>
-
-        <Menu
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          getContentAnchorEl={null}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          TransitionComponent={Fade}
-          anchorEl={this.props.viewStore.entityContextMenuEl}
-          open={this.props.viewStore.isEntityContextMenuShown}
-          onClose={() => this.props.viewStore.toggleEntityContextMenu()}
-        >
-          <MenuItem onClick={() => this.props.viewStore.toggleEntityContextMenu()}><ReportIcon className={classes.leftIcon}/>View Report</MenuItem>
-          <MenuItem onClick={this.onShowEditEntity}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
-          <Divider/>
-          <MenuItem onClick={() => this.props.viewStore.toggleDeleteEntityPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
-        </Menu>
-
-        <Menu
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-          transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-          anchorEl={this.props.viewStore.breadcrumbProjectsContextMenuEl}
-          open={this.props.viewStore.isBreadcrumbProjectsContextMenuShown}
-          onClose={this.props.viewStore.toggleBreadcrumbProjectsContextMenu}
-        >
-          { projectStore.items.map((p, index) => (
-            <MenuItem key={`bc-menu-projects-${index}`}
-              component={NavLink}
-              to={`/projects/${p.id}`}
-              onClick={this.onBCProjectSelect}><BusinessIcon className={classes.leftIcon}/>{p.name}</MenuItem>
-          ))}
-        </Menu>
-
         <ConfirmationDialog
-          title={`Remove '${this.props.viewStore.selectedName}'?`}
+          title={`Remove '${viewStore.selectedName}'?`}
           subheading={'Are you sure you want to remove this item?'}
           destructive={true}
-          open={this.props.viewStore.isDeleteProjectPromptShown}
-          onClose={() => this.props.viewStore.toggleDeleteProjectPrompt()}
-          onConfirm={() => this.props.projectStore.destroy(this.props.viewStore.selected)}
-        />
-
-        <ConfirmationDialog
-          title={`Remove '${this.props.viewStore.selectedName}'?`}
-          subheading={'Are you sure you want to remove this item?'}
-          destructive={true}
-          open={this.props.viewStore.isDeleteEntityPromptShown}
-          onClose={() => this.props.viewStore.toggleDeleteEntityPrompt()}
-          onConfirm={() => this.props.projectStore.deleteProjectEntity(this.props.viewStore.selected)}
+          open={viewStore.isDeleteProjectPromptShown}
+          onClose={() => viewStore.toggleDeleteProjectPrompt()}
+          onConfirm={() => this.props.projectStore.destroy(viewStore.selected)}
         />
 
         <ProjectModal
           fullWidth
-          project={this.props.viewStore.selected}
-          open={this.props.viewStore.isCreateProjectDialogShown}
-          onClose={() => this.props.viewStore.toggleCreateProjectDialog()}
+          project={viewStore.selected}
+          open={viewStore.isCreateProjectDialogShown}
+          onClose={() => viewStore.toggleCreateProjectDialog()}
           onConfirm={this.onConfirmCreateEditProject}
-        />
-
-        <EntityModal
-          fullWidth
-          entity={this.props.viewStore.selected}
-          open={this.props.viewStore.isCreateEntityDialogShown}
-          onClose={() => this.props.viewStore.toggleCreateEntityDialog()}
-          onConfirm={this.onConfirmCreateEditEntity}
         />
       </div>
     );

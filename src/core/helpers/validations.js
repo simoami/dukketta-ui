@@ -1,14 +1,26 @@
 import * as Yup from 'yup';
+import { stringDateWithOffset } from 'core/helpers/common';
 
 export const ProjectSchema = Yup.object({
-  id: Yup.string().nullable(),
+  id: Yup.string()
+    .nullable(),
   name: Yup.string()
+    .default('')
     .required(),
-  description: Yup.string(),
+  description: Yup.string()
+    .default(''),
   startPeriod: Yup.string()
+    .nullable()
+    .default(() => stringDateWithOffset(new Date(), 1))
     .required(),
   currency: Yup.string()
     .oneOf(['usd', 'eur'])
+    .default('usd')
     .required(),
-  templateId: Yup.string().nullable()
-});
+  forecastYears: Yup.number()
+    .min(1)
+    .default(1)
+    .required(),
+  templateId: Yup.string()
+    .nullable()
+}).noUnknown();

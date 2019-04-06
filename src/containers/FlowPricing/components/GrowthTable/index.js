@@ -84,7 +84,7 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  project: stores.entityStore.item && stores.entityStore.item.project,
+  project: stores.projectStore.item,
   forecasting: stores.flowForecastingStore.viewModel,
   cashTotal: stores.flowPricingStore.cashTotal,
   projectStore: stores.projectStore,
@@ -112,7 +112,7 @@ class Growth extends React.Component {
   getColumns() {
 
     const columns = [];
-    const { classes, project, viewType, forecasting, flowForecastingStore } = this.props;
+    const { classes, project, viewType, flowForecastingStore } = this.props;
     const startPeriod = project && project.startPeriod || '';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
 
@@ -123,7 +123,8 @@ class Growth extends React.Component {
       cellRenderer={this.nameRenderer}
       suppressSelection />);
 
-    const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
+    // const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
+    const zeroArray = flowForecastingStore.getZeroArray((project && project.forecastYears) || 1);
 
     zeroArray.forEach((v, index) => {
       const key = `p${index + 1}`;

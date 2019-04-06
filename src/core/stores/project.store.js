@@ -36,7 +36,7 @@ export default class ProjectStore {
         items => {
           runInAction(() => {
             this.loading = false;
-            this.items = items;
+            this.items = items.map(p => Object.assign({ entities: []}, p));
           });
         },
         error => {
@@ -60,12 +60,12 @@ export default class ProjectStore {
     this.item = null;
     this.error = null;
 
-    ProjectService.getById(id)
+    return ProjectService.getById(id)
       .then(
         item => {
           runInAction(() => {
             this.loading = false;
-            this.item = item;
+            this.item = Object.assign({ entities: []}, item);
             // const idx = this.items.findIndex(i => i.id === item.id);
             // this.items[idx] = item;
           });
@@ -90,14 +90,15 @@ export default class ProjectStore {
     this.creating = true;
     this.error = null;
 
-    ProjectService.create(item)
+    return ProjectService.create(item)
       .then(
         item => {
           runInAction(() => {
             this.creating = false;
-            this.item = item;
-            this.items = this.items.concat(item);
-            this.notificationStore.info(`Project "${item.name}" successfully created`);
+            const project = Object.assign({ entities: []}, item);
+            this.item = project;
+            this.items = this.items.concat(project);
+            this.notificationStore.info(`Project "${project.name}" successfully created`);
           });
         },
         error => {
@@ -120,14 +121,15 @@ export default class ProjectStore {
     this.updating = true;
     this.error = null;
 
-    ProjectService.update(item)
+    return ProjectService.update(item)
       .then(
         item => {
           runInAction(() => {
             this.updating = false;
-            this.item = item;
+            const project = Object.assign({ entities: []}, this.item, item);
+            this.item = project;
             const idx = this.items.findIndex(i => i.id === item.id);
-            this.items[idx] = item;
+            this.items[idx] = project;
             this.notificationStore.info(`Project "${item.name}" successfully updated`);
           });
         },
