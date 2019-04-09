@@ -226,6 +226,24 @@ export default class FlowStore {
       );
   }
 
+
+  @action
+  setStatus = (flow, enabled) => {
+    flow.disabled = !enabled;
+    const items = this.items.toJSON();
+    const idx = items.findIndex(i => i.id === flow.id);
+    items[idx] = Object.assign({}, flow);
+    this.items = items;
+    this.assemblyStore.setAssemblyFlowStatus(flow, enabled);
+    return FlowService.updateById(flow.id, toJson(flow))
+      .then(
+        () => {},
+        error => {
+          this.notificationStore.error(error.message);
+        }
+      );
+  };
+
   @action.bound
   setItem(flow) {
     // this.viewModel.reset();

@@ -108,8 +108,8 @@ class App extends React.Component {
             <Redirect exact from="/" to="/projects" />
             <Authenticated exact path="/projects" component={Projects} />
             <Authenticated exact path="/projects/:projectId" component={Project} />
-            <Authenticated path="/entity/:entityId" component={Entity} />
-            <Authenticated path="/flow/:flowId" component={Flow} />
+            <Authenticated path="/entities/:entityId" component={Entity} />
+            <Authenticated path="/flows/:flowId" component={Flow} />
             <Authenticated path="/reports" component={Reports} />
             <Authenticated path="/account" component={Account} />
             <Unauthenticated path="/login" component={Login} />

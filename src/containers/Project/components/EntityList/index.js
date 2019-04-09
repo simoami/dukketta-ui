@@ -65,7 +65,7 @@ class EntityList extends Component {
               dense
               button
               component={Link}
-              to={`/entity/${item.id}`}
+              to={`/entities/${item.id}`}
             >
               <ListItemAvatar className="icon">
                 <Avatar aria-label="Entity" className={classes.avatar}>

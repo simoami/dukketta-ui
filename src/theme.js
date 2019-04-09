@@ -22,7 +22,7 @@ let theme = createMuiTheme({
       main: gray[1000]
     },
     secondary: {
-      main: natural.blue
+      main: natural.green
     },
     info: {
       light: lighten(natural.lightBlue, tonalOffset),

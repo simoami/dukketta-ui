@@ -26,7 +26,7 @@ const natural = {
   deepOrange: '#ff7043',
   lightRed: '#E85757',
   red: '#ff3547', // '#f55151',
-  green: '#00C851', // '#4caf6d',
+  green: '#09C199', // '#4caf6d',
   lightGreen: '#8bc34a',
   lightGreen1: '#2BBBAD',
   yellow: '#fbc02d', // '#ffcc4d',

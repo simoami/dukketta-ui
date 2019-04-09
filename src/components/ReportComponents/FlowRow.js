@@ -77,7 +77,7 @@ class FlowRow extends React.PureComponent {
             <div className={classes.content}>
               <div className={classes.titleColumn} style={{width: titleWidth}}>
                 <div className={classes.indentBase} style={{paddingLeft: indent * indentSpacing}}>
-                  <Link to={`/entity/${flow.entityId}/flow/${flow.id}`}>
+                  <Link to={`/flows/${flow.id}`}>
                     <Typography variant="body2" className={classes.title}>
                       <Tooltip placement="top" title={flow.name}>
                         <FlowLabel type={flow.type} noTooltip>{flow.name || '–'}</FlowLabel>

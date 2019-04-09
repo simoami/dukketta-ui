@@ -13,7 +13,8 @@ import MoreVertIcon             from '@material-ui/icons/MoreVert';
 /* component styles */
 const styles = theme => ({
   root: {
-    '&.active': {
+    minHeight: 32,
+    '&$selected, &$selected:hover, &.active': {
       background: theme.standards.colors.gray[1000],
       '& $typography, & $listItemIcon, & $actionIcon': {
         color: theme.palette.common.white,
@@ -24,6 +25,7 @@ const styles = theme => ({
       }
     }
   },
+  selected: {},
   title: {
     fontSize: theme.typography.pxToRem(12),
     fontWeight: theme.typography.fontWeightRegular,
@@ -61,25 +63,27 @@ const styles = theme => ({
     height: 20,
     color: theme.palette.text.secondary
   },
-  showOnHover: {
-    '& $actionIconButton': {
+  hoverDisplay: {
+    '&:not(:hover) .show-on-hover': {
       display: 'none'
     },
-    '&:hover $actionIconButton': {
-      display: 'block'
+    '&:hover .show-on-hover': {},
+    '& .hide-on-hover': {},
+    '&:hover .hide-on-hover': {
+      display: 'none'
     }
   }
 });
 
-const Action = ({classes, tooltip = 'Action', onClick, icon: Icon = MoreVertIcon, buttonProps}) => (
+const Action = ({classes, tooltip = 'Action', className, onClick, icon: Icon = MoreVertIcon, buttonProps}) => (
   <Tooltip placement="top" title={tooltip}>
-    <IconButton className={classes.actionIconButton} onClick={onClick} {...buttonProps}>
+    <IconButton className={cn(classes.actionIconButton, className)} onClick={onClick} {...buttonProps}>
       <Icon className={classes.actionIcon}/>
     </IconButton>
   </Tooltip>
 );
 
-const DrawerRow = ({ classes, className, primary, secondary, icon: iconProp, action, showActionOnHover, disableGutters, primaryTypographyProps, secondaryTypographyProps, ...props }) => {
+const DrawerRow = ({ classes, className, primary, secondary, icon: iconProp, action, disableGutters, primaryTypographyProps, secondaryTypographyProps, ...props }) => {
 
   let icon;
   if (iconProp) {
@@ -98,8 +102,9 @@ const DrawerRow = ({ classes, className, primary, secondary, icon: iconProp, act
       className={cn(classes.root, className)}
       dense
       classes={{
-        container: showActionOnHover ? classes.showOnHover : '',
-        gutters: disableGutters ? '' : classes.gutters
+        container: classes.hoverDisplay,
+        gutters: disableGutters ? '' : classes.gutters,
+        selected: classes.selected
       }}
       {...props}
     >
@@ -138,8 +143,7 @@ DrawerRow.propTypes = {
     icon: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
     onClick: PropTypes.func,
     buttonProps: PropTypes.object
-  }),
-  showActionOnHover: PropTypes.bool
+  })
 };
 
 DrawerRow.defaultProps = {

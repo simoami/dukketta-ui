@@ -108,10 +108,10 @@ class EntityList extends React.Component {
               icon={BusinessIcon}
               button
               component={NavLink}
-              to={`/entity/${entity.id}`}
+              to={`/entities/${entity.id}`}
               // onClick={() => this.onFlowSelect(flow)}
-              action={{ icon: MoreVertIcon, tooltip: 'Options', onClick: this.onShowEntityMenu(entity) }}
-              showActionOnHover />
+              action={{ icon: MoreVertIcon, className: 'show-on-hover', tooltip: 'Options', onClick: this.onShowEntityMenu(entity) }}
+            />
           ))}
           { entities.length === 0 && !loading && (
             <DrawerRow

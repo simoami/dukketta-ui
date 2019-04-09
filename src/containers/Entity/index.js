@@ -181,7 +181,7 @@ class Entity extends React.Component {
             </div>
           )}/>
 
-          <Route path={`${match.path}/flow/:flowId`} render={ props => (
+          <Route path={`${match.path}/flows/:flowId`} render={ props => (
             <ErrorBoundary>
               <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
 

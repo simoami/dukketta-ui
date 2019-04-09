@@ -1,5 +1,6 @@
 import { observable, action, computed, runInAction } from 'mobx';
 import { AssemblyService, FlowService } from 'core/services';
+import { toJson }           from 'core/helpers/common';
 
 export default class AssemblyStore {
 
@@ -177,6 +178,35 @@ export default class AssemblyStore {
         }
       );
   }
+
+  @action
+  setStatus = (assembly, enabled) => {
+    assembly.disabled = !enabled;
+    const items = this.items.toJSON();
+    const idx = items.findIndex(i => i.id === assembly.id);
+    items[idx] = Object.assign({ flows: this.items[idx].flows }, assembly);
+    this.items = items;
+    return AssemblyService.update(toJson(assembly))
+      .then(
+        () => {},
+        error => {
+          this.notificationStore.error(error.message);
+        }
+      );
+
+  };
+
+  @action
+  setAssemblyFlowStatus = (flow, enabled) => {
+    // flow.disabled = !enabled;
+    const items = this.items.toJSON();
+    const idx = items.findIndex(i => i.id === flow.assemblyId);
+    const assembly = toJson(items[idx]);
+    const oldFlow = assembly.flows.find(i => i.id === flow.id);
+    oldFlow.disabled = !enabled;
+    items[idx] = assembly;
+    this.items = items;
+  };
 
   @action
   deleteAssemblyFlow(item) {

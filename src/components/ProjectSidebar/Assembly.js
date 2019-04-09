@@ -1,9 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {inject, observer} from 'mobx-react';
-import { NavLink } from 'react-router-dom';
-import classNames from 'classnames';
+import {withRouter} from 'react-router-dom';
+import cn from 'classnames';
 import { withStyles } from '@material-ui/core';
+import { compose } from 'recompose';
 import { Draggable, Droppable } from 'react-beautiful-dnd';
 import List from '@material-ui/core/List/List';
 import Collapse from '@material-ui/core/Collapse/Collapse';
@@ -14,6 +15,7 @@ import FolderOpenIcon from '@material-ui/icons/FolderOpen';
 import InflowIcon from 'components/SvgIcons/Inflow';
 import OutflowIcon from 'components/SvgIcons/Outflow';
 import DrawerRow from 'components/Drawer/DrawerRow';
+import Switch from 'components/Switch';
 
 const assemblyStyles = theme => ({
   assemblyContainer: {
@@ -45,6 +47,10 @@ const assemblyStyles = theme => ({
     fontSize: theme.typography.overline.fontSize,
     fontWeight: theme.typography.fontWeightMedium
   },
+  activeSwitch: {},
+  disabled: {
+    opacity: 0.5
+  },
   elementInDrag: {
     zIndex: theme.zIndex.drawer + 1,
     cursor: 'grabbing',
@@ -66,17 +72,22 @@ const assemblyStyles = theme => ({
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  flowStore: stores.flowStore
+  flowStore: stores.flowStore,
+  flow: stores.flowStore.item,
+  setFlowGroupStatus: stores.assemblyStore.setStatus,
+  setAssemblyFlowStatus: stores.assemblyStore.setAssemblyFlowStatus,
+  setFlowStatus: stores.flowStore.setStatus
 });
 @inject(mapStateToProps) @observer
 class Assembly extends React.Component {
 
   onFlowSelect = flow => {
-    const { flowStore, viewStore, selectedItem } = this.props;
+    const { flowStore, viewStore, selectedItem, history } = this.props;
     if (!selectedItem || selectedItem.id !== flow.id) {
       // save a call to load the flow. simulate a loaded flow for other view / tabs to reference.
       flowStore.setItem(flow);
       viewStore.setSelected(flow);
+      history.push(`/flows/${flow.id}`);
     }
   };
 
@@ -98,11 +109,23 @@ class Assembly extends React.Component {
     this.props.viewStore.toggleCreateFlowDialog();
   };
 
+  // onChangeFlowGroupStatus = assembly => (event) => {
+  // const { target: { checked} } = event;
+  //   event.stopPropagation();
+  //   this.props.setFlowGroupStatus(assembly, value);
+  // };
+
+  onChangeFlowStatus = flow => (event) => {
+    const { target: { checked} } = event;
+    event.stopPropagation();
+    console.log(event, checked);
+    this.props.setFlowStatus(flow, checked);
+  };
+
   render() {
 
-    const { classes, index, assembly, collapsed, onToggleAssembly } = this.props;
+    const { classes, index, assembly, flow: selectedFlow, collapsed, onToggleAssembly } = this.props;
     const { flows = [] } = assembly;
-
     return (
       <Draggable key={'draggable-assembly-' + assembly.id} draggableId={assembly.id} index={index} type="FLOWGROUP">
         {(provided, snapshot) => (
@@ -111,7 +134,7 @@ class Assembly extends React.Component {
             {...provided.draggableProps}
             {...provided.dragHandleProps}
             className={
-              classNames(
+              cn(
                 'assembly',
                 classes.assemblyContainer,
                 provided.draggableProps.style,
@@ -124,15 +147,22 @@ class Assembly extends React.Component {
             <DrawerRow
               primary={
                 <div className={classes.titleBlock}>
-                  <div style={{ flex: 1 }}>{assembly.name}</div>
+                  <div className={cn({[classes.disabled]: assembly.disabled })} style={{ flex: 1 }}>{assembly.name}</div>
                   { collapsed && flows.length > 0 && <div className={classes.badge}>{flows.length}</div> }
+                  {/*<Switch*/}
+                  {/*  className={cn('show-on-hover', classes.activeSwitch)}*/}
+                  {/*  checked={!assembly.disabled}*/}
+                  {/*  onChange={this.onChangeFlowGroupStatus(assembly)}*/}
+                  {/*/>*/}
                 </div>
               }
-              icon={snapshot.isDragging ? DragIndicatorIcon : collapsed ? FolderIcon : FolderOpenIcon }
+              icon={snapshot.isDragging ? DragIndicatorIcon : collapsed ?
+                <FolderIcon className={cn({[classes.disabled]: assembly.disabled })} /> :
+                <FolderOpenIcon className={cn({[classes.disabled]: assembly.disabled })} />
+              }
               button
-              action={{ tooltip: 'options', onClick: this.onShowAssemblyMenu(assembly) }}
-              showActionOnHover
-              onMouseUp={onToggleAssembly}
+              action={{ tooltip: 'options', className: 'show-on-hover', onClick: this.onShowAssemblyMenu(assembly) }}
+              onClick={onToggleAssembly}
             />
             <Collapse in={!collapsed} timeout="auto" unmountOnExit>
               <Droppable key={'droppable-assembly-' + assembly.id} droppableId={assembly.id} type="FLOW">
@@ -141,7 +171,7 @@ class Assembly extends React.Component {
                     <List
                       component="div"
                       disablePadding
-                      className={classNames(classes.flowContainer, {
+                      className={cn(classes.flowContainer, {
                         [classes.containerInDrag]: snapshot.isDraggingOver
                       })}>
                       { flows.map((flow, index) => (
@@ -153,7 +183,7 @@ class Assembly extends React.Component {
                               {...provided.draggableProps}
                               {...provided.dragHandleProps}
                               className={
-                                classNames(
+                                cn(
                                   provided.draggableProps.style,
                                   {
                                     [classes.elementInDrag]: snapshot.isDragging
@@ -162,16 +192,22 @@ class Assembly extends React.Component {
                               }
                             >
                               <DrawerRow
-                                primary={flow.name}
-                                icon={flow.type === 'inflow' ?
-                                  <InflowIcon className={classNames(classes.inflow)}/> :
-                                  <OutflowIcon className={classNames(classes.outflow)}/>
+                                selected={flow.id === selectedFlow.id}
+                                primary={
+                                  <div className={classes.titleBlock}>
+                                    <div className={cn({[classes.disabled]: flow.disabled })} style={{ flex: 1 }}>{flow.name}</div>
+                                    <Switch
+                                      className={cn('show-on-hover', classes.activeSwitch)}
+                                      checked={!flow.disabled}
+                                      onClick={this.onChangeFlowStatus(flow)}
+                                    />
+                                  </div>
                                 }
-                                button
-                                action={{ tooltip: 'Options', onClick: this.onShowFlowMenu(flow) }}
-                                showActionOnHover
-                                component={NavLink}
-                                to={`/flow/${flow.id}`}
+                                icon={flow.type === 'inflow' ?
+                                  <InflowIcon className={cn({[classes.disabled]: flow.disabled }, classes.inflow)} /> :
+                                  <OutflowIcon className={cn({[classes.disabled]: flow.disabled }, classes.outflow)} />
+                                }
+                                action={{ tooltip: 'Options', className: 'show-on-hover', onClick: this.onShowFlowMenu(flow) }}
                                 onClick={() => this.onFlowSelect(flow)}
                               />
 
@@ -211,4 +247,7 @@ Assembly.propTypes = {
   entityId: PropTypes.string
 };
 
-export default withStyles(assemblyStyles)(Assembly);
+export default compose(
+  withStyles(assemblyStyles),
+  withRouter
+)(Assembly);

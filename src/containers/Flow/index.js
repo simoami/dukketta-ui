@@ -120,11 +120,13 @@ class Flow extends React.Component {
   }
 
   loadData = (id) => {
-    const { getFlowById, findEntities, getProjectById } = this.props;
+    const { getFlowById, findEntities, getProjectById, flow } = this.props;
     getFlowById(id)
       .then((item) => {
-        findEntities(item.projectId);
-        getProjectById(item.projectId);
+        if (flow.projectId !== item.projectId) {
+          getProjectById(item.projectId);
+          findEntities(item.projectId);
+        }
       });
   };
 
@@ -152,7 +154,7 @@ class Flow extends React.Component {
 
         <Content>
 
-          <Route path="/flow/:flowId" render={ props => (
+          <Route path="/flows/:flowId" render={ props => (
             <ErrorBoundary>
               <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
 
