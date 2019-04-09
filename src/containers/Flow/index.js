@@ -135,15 +135,12 @@ class Flow extends React.Component {
       flow,
       loading,
       match,
-      entities,
       viewStore,
       flowStore,
       selectedItem
     } = this.props;
 
     const { projectId, entityId } = flow;
-
-    const entity = entities.find(e => e.id === entityId);
 
     return (
       <div className={classes.root}>
