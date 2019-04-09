@@ -11,7 +11,7 @@ export function getAll() {
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/projects?filter[include]=entities`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/users/me/projects?filter[include]=entities`, requestOptions).then(handleResponse);
 }
 
 export function getById(id) {
