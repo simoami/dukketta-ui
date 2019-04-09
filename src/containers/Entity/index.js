@@ -2,28 +2,19 @@ import React                      from 'react';
 import PropTypes                  from 'prop-types';
 import { inject, observer }       from 'mobx-react';
 import { withStyles }             from '@material-ui/core/styles';
-import { Route, Link }            from 'react-router-dom';
+import { Route }            from 'react-router-dom';
 
 // Components
 import Loadable                   from 'react-loadable';
 import Button                     from '@material-ui/core/Button';
 import Divider                    from '@material-ui/core/Divider';
 import CircularProgress           from '@material-ui/core/CircularProgress';
-import Toolbar                    from '@material-ui/core/Toolbar';
-import AddIcon                    from '@material-ui/icons/AddCircle';
-import BusinessIcon               from '@material-ui/icons/Business';
-import MonetizationOnIcon         from '@material-ui/icons/MonetizationOn';
-import Menu                       from '@material-ui/core/Menu';
-import MenuItem                   from '@material-ui/core/MenuItem';
-import { NavLink }                from 'react-router-dom';
-import NavigateNextIcon           from '@material-ui/icons/NavigateNext';
 import Header                     from 'containers/Header';
 import FlowContainer              from 'containers/Flow/FlowContainer';
 import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
 import Content                    from 'components/Content';
 import ComponentLoader            from 'components/ComponentLoader';
-import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import ProjectSidebar                 from 'components/ProjectSidebar';
 import ErrorBoundary              from 'components/ErrorBoundary';
 import EmptyState                 from 'components/EmptyState';
@@ -144,18 +135,6 @@ class Entity extends React.Component {
     this.props.viewStore.toggleCreateFlowDialog();
   };
 
-  onBCEntityClick = entity => event => {
-
-    const { entityStore, viewStore } = this.props;
-    entityStore.getAllByProjectId(entity.project.id);
-    viewStore.toggleBreadcrumbEntitiesContextMenu(event.currentTarget);
-  };
-
-  onBCEntitySelect = () => {
-
-    this.props.viewStore.toggleBreadcrumbEntitiesContextMenu(event.currentTarget);
-  };
-
   render() {
 
     const {
@@ -164,7 +143,6 @@ class Entity extends React.Component {
       entity,
       loading,
       match,
-      entities,
       viewStore,
       flowStore,
       selectedItem
@@ -194,19 +172,7 @@ class Entity extends React.Component {
         }>
         </Header>
 
-        <Content topToolbar={(
-          <Toolbar className={classes.toolbar}>
-            <Breadcrumb
-              style={{ flex: 1 }}
-              maxItems={2}
-              separator={NavigateNextIcon}>
-              <BreadcrumbItem icon={<BusinessIcon/>} label="Projects" component={Link} to="/projects">Projects</BreadcrumbItem>
-              <BreadcrumbItem icon={<BusinessIcon/>} label={entity ? entity.project.name : 'Home'} component={Link} to={`/projects/${projectId}`} />
-              <BreadcrumbItem icon={<MonetizationOnIcon/>} label={entity ? entity.name : ''} onClick={this.onBCEntityClick(entity)} active />
-            </Breadcrumb>
-            <Button color="primary" onClick={this.onAddFlow}><AddIcon className={classes.addButtonIcon}/>Add Flow</Button>
-          </Toolbar>
-        )}>
+        <Content>
 
           <Route exact path={match.path} render={() => (
             <div>
@@ -245,22 +211,6 @@ class Entity extends React.Component {
           onClose={() => viewStore.toggleCreateFlowDialog()}
           onConfirm={(item) => flowStore.create(item)}
         />
-
-        <Menu
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-          transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-          anchorEl={viewStore.breadcrumbEntitiesContextMenuEl}
-          open={viewStore.isBreadcrumbEntitiesContextMenuShown}
-          onClose={viewStore.toggleBreadcrumbEntitiesContextMenu}
-        >
-          { entities.map((e, index) => (
-            <MenuItem key={`bc-menu-entities-${index}`}
-              component={NavLink}
-              to={`/entity/${e.id}`}
-              onClick={this.onBCEntitySelect}><MonetizationOnIcon className={classes.leftIcon}/>{e.name}</MenuItem>
-          ))}
-        </Menu>
       </div>
     );
   }
