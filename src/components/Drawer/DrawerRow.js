@@ -28,6 +28,7 @@ const styles = theme => ({
     fontSize: theme.typography.pxToRem(12),
     fontWeight: theme.typography.fontWeightRegular,
     paddingLeft: 0,
+    paddingRight: 22,
     maxHeight: '3em',
     overflow: 'hidden',
     textOverflow: 'ellipsis',

@@ -29,6 +29,22 @@ const assemblyStyles = theme => ({
     paddingLeft: 0,
     paddingRight: 24
   },
+  titleBlock: {
+    display: 'flex',
+    alignItems: 'center'
+  },
+  badge: {
+    background: theme.palette.text.secondary,
+    padding: `0 ${theme.spacing.unit / 2}px`,
+    lineHeight: 1.5,
+    borderRadius: 16,
+    boxSizing: 'border-box',
+    minWidth: 20,
+    textAlign: 'center',
+    color: theme.palette.common.white,
+    fontSize: theme.typography.overline.fontSize,
+    fontWeight: theme.typography.fontWeightMedium
+  },
   elementInDrag: {
     zIndex: theme.zIndex.drawer + 1,
     cursor: 'grabbing',
@@ -84,7 +100,8 @@ class Assembly extends React.Component {
 
   render() {
 
-    let {classes, index, assembly, collapsed, onToggleAssembly} = this.props;
+    const { classes, index, assembly, collapsed, onToggleAssembly } = this.props;
+    const { flows = [] } = assembly;
 
     return (
       <Draggable key={'draggable-assembly-' + assembly.id} draggableId={assembly.id} index={index} type="FLOWGROUP">
@@ -105,7 +122,12 @@ class Assembly extends React.Component {
             }
           >
             <DrawerRow
-              primary={assembly.name}
+              primary={
+                <div className={classes.titleBlock}>
+                  <div style={{ flex: 1 }}>{assembly.name}</div>
+                  { collapsed && flows.length > 0 && <div className={classes.badge}>{flows.length}</div> }
+                </div>
+              }
               icon={snapshot.isDragging ? DragIndicatorIcon : collapsed ? FolderIcon : FolderOpenIcon }
               button
               action={{ tooltip: 'options', onClick: this.onShowAssemblyMenu(assembly) }}
@@ -122,7 +144,7 @@ class Assembly extends React.Component {
                       className={classNames(classes.flowContainer, {
                         [classes.containerInDrag]: snapshot.isDraggingOver
                       })}>
-                      {(assembly.flows || []).map((flow, index) => (
+                      { flows.map((flow, index) => (
                         <Draggable key={'draggable-flow-' + flow.id} draggableId={flow.id} index={index} type="FLOW">
                           {(provided, snapshot) => (
                             <div
