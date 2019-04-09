@@ -16,7 +16,6 @@ import Button                 from '@material-ui/core/Button';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import CircularProgress       from '@material-ui/core/CircularProgress';
-import NotificationBar        from 'components/NotificationBar';
 import FormLabel              from '@material-ui/core/FormLabel/FormLabel';
 import Typography             from '@material-ui/core/Typography/Typography';
 import Divider                from '@material-ui/core/Divider/Divider';
@@ -139,9 +138,9 @@ class ProjectTemplateModal extends React.Component {
           'projectTemplateStore','viewStore','creating','updating','error')}
       >
         <DialogTitle>Add Project Template</DialogTitle>
-        { error &&
-        <NotificationBar type="error" message={ String(error) } effect="scale" />
-        }
+        {/*{ error &&*/}
+        {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
+        {/*}*/}
         <DialogContent>
           <Grid container spacing={24}>
             <React.Fragment>
