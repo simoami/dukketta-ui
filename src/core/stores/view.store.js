@@ -14,6 +14,7 @@ export default class ViewStore {
   @observable breadcrumbProjectsContextMenuEl = null;
   @observable breadcrumbEntitiesContextMenuEl = null;
   @observable seasonalityOptionsContextMenuShownEl = null;
+  @observable projectTemplateContextMenuShownEl = null;
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
@@ -25,11 +26,14 @@ export default class ViewStore {
   @observable isBreadcrumbProjectsContextMenuShown = false;
   @observable isBreadcrumbEntitiesContextMenuShown = false;
   @observable isSeasonalityOptionsContextMenuShown = false;
+  @observable isProjectTemplateContextMenuShown = false;
+
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
   @observable isDeleteAssemblyPromptShown = false;
   @observable isDeleteFlowPromptShown = false;
+  @observable isDeleteProjectTemplatePromptShown = false;
 
   @observable isCreateProjectDialogShown = false;
   @observable isCreateTemplateProjectDialogShown = false;
@@ -62,6 +66,8 @@ export default class ViewStore {
     this.isFlowPricingContextMenuShown = false;
     this.isBreadcrumbProjectsContextMenuShown = false;
     this.isBreadcrumbEntitiesContextMenuShown = false;
+    this.isSeasonalityOptionsContextMenuShown = false;
+    this.isProjectTemplateContextMenuShown = false;
   };
 
   @action toggleProjectContextMenu = (el) => {
@@ -134,6 +140,13 @@ export default class ViewStore {
     this.seasonalityOptionsContextMenuShownEl = el;
   };
 
+  @action toggleProjectTemplateContextMenu = (el) => {
+    const state = this.isProjectTemplateContextMenuShown;
+    this.toggleContextMenus();
+    this.isProjectTemplateContextMenuShown = !state;
+    this.projectTemplateContextMenuShownEl = el;
+  };
+
   @action toggleDeleteProjectPrompt = () => {
     this.toggleContextMenus();
     this.isDeleteProjectPromptShown = !this.isDeleteProjectPromptShown;
@@ -152,6 +165,11 @@ export default class ViewStore {
   @action toggleDeleteFlowPrompt = () => {
     this.toggleContextMenus();
     this.isDeleteFlowPromptShown = !this.isDeleteFlowPromptShown;
+  };
+
+  @action toggleDeleteProjectTemplatePrompt = () => {
+    this.toggleContextMenus();
+    this.isDeleteProjectTemplatePromptShown = !this.isDeleteProjectTemplatePromptShown;
   };
 
   @action toggleCreateProjectDialog = () => {

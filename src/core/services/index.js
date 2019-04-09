@@ -8,6 +8,7 @@ import * as FlowPricingService from './flow-pricing.service';
 import * as FlowForecastingService from './flow-forecasting.service';
 import * as FlowSeasonalityService from './flow-seasonality.service';
 import * as ReportService from './report.service';
+import * as ProjectTemplateService from './project-template.service';
 export {
   UserService,
   ProjectService,
@@ -18,5 +19,6 @@ export {
   FlowPricingService,
   FlowForecastingService,
   FlowSeasonalityService,
-  ReportService
+  ReportService,
+  ProjectTemplateService
 };

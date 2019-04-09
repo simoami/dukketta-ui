@@ -14,11 +14,13 @@ import Menu                   from '@material-ui/core/Menu';
 import MenuItem               from '@material-ui/core/MenuItem';
 import ReportIcon             from '@material-ui/icons/Equalizer';
 import EditIcon               from '@material-ui/icons/Edit';
+import NoteAddIcon            from '@material-ui/icons/NoteAdd';
 import DeleteIcon             from '@material-ui/icons/Delete';
 import AddIcon                from '@material-ui/icons/AddCircle';
 import BusinessIcon           from '@material-ui/icons/Business';
 import NavigateNextIcon       from '@material-ui/icons/NavigateNext';
 import ProjectModal           from 'containers/ProjectModal';
+import ProjectTemplateModal   from 'containers/ProjectTemplateModal';
 import EntityModal            from 'containers/EntityModal';
 import Header                 from 'containers/Header';
 import Content                from 'components/Content';
@@ -73,8 +75,7 @@ const styles1 = theme => ({
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   projectStore: stores.projectStore,
-  createProject: stores.projectStore.create,
-  updateProject: stores.projectStore.update,
+  createProjectTemplate: stores.projectTemplateStore.create,
   getAllProjects: stores.projectStore.getAll,
   projects: stores.projectStore.items,
   loading: stores.projectStore.loading,
@@ -101,6 +102,11 @@ class Projects extends React.Component {
   onShowEditProject = () => {
 
     this.props.viewStore.toggleCreateProjectDialog();
+  };
+
+  onShowCopyToTemplate = () => {
+
+    this.props.viewStore.toggleCreateProjectTemplateDialog();
   };
 
   onShowEditEntity = () => {
@@ -211,6 +217,7 @@ class Projects extends React.Component {
             to={`/reports/project/${viewStore.selected && viewStore.selected.id}`}>
             <ReportIcon className={classes.leftIcon}/>View Reports</MenuItem>
           <MenuItem onClick={this.onShowEditProject}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
+          <MenuItem onClick={this.onShowCopyToTemplate}><NoteAddIcon className={classes.leftIcon}/>Copy to Template...</MenuItem>
           <Divider/>
           <MenuItem onClick={() => viewStore.toggleDeleteProjectPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
@@ -255,6 +262,14 @@ class Projects extends React.Component {
           // onConfirm={this.onConfirmCreateEditProject}
         />
 
+        <ProjectTemplateModal
+          fullWidth
+          project={viewStore.selected}
+          open={viewStore.isCreateTemplateProjectDialogShown}
+          onClose={() => viewStore.toggleCreateProjectTemplateDialog()}
+          onConfirm={this.onConfirmCreateProjectTemplate}
+        />
+
         <EntityModal
           key={viewStore.selected && viewStore.selected.id}
           fullWidth
@@ -272,6 +287,7 @@ Projects.propTypes = {
   classes: PropTypes.object.isRequired,
   loading: PropTypes.bool,
   getAllProjects: PropTypes.func,
+  createProjectTemplate: PropTypes.func,
   createProject: PropTypes.func,
   updateProject: PropTypes.func,
   createEntity: PropTypes.func,
