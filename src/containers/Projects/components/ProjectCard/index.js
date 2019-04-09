@@ -116,7 +116,7 @@ class ProjectCard extends Component {
                     button
                     className="entity"
                     component={Link}
-                    to={`/entity/${entity.id}`}
+                    to={`/entities/${entity.id}`}
                   >
                     <ListItemAvatar className="icon">
                       <Avatar aria-label="Project" className={classes.avatar}>
