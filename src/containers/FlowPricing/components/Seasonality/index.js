@@ -409,6 +409,7 @@ class Seasonality extends React.Component {
         </DialogActions>
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           TransitionComponent={Fade}

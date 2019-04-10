@@ -372,6 +372,7 @@ class PricingTable extends React.Component {
         </Table>
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           TransitionComponent={Fade}
@@ -385,6 +386,7 @@ class PricingTable extends React.Component {
         </Menu>
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           TransitionComponent={Fade}

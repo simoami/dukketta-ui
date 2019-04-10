@@ -476,9 +476,12 @@ theme = {
     },
     MuiMenuItem: {
       root: {
-        ...theme.typography.body2,
-        fontWeight: theme.typography.fontWeightRegular,
-        height: 24
+        ...theme.typography.overline,
+        minHeight: 24
+      },
+      gutters: {
+        paddingLeft: theme.spacing.unit,
+        paddingRight: theme.spacing.unit * 2
       },
       selected: {
         color: theme.palette.common.white
@@ -499,6 +502,17 @@ theme = {
       deleteIcon: {
         color: 'inherit',
         opacity: 0.26
+      }
+    },
+    MuiPaper: {
+      rounded: {
+        borderRadius: theme.spacing.unit / 4
+      }
+    },
+    MuiSvgIcon: {
+      root: {
+        width: '0.65em',
+        height: '0.65em'
       }
     }
   }

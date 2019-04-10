@@ -194,6 +194,7 @@ class Projects extends React.Component {
         }
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
@@ -214,6 +215,7 @@ class Projects extends React.Component {
         </Menu>
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}

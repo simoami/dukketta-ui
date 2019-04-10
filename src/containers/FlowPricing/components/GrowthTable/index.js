@@ -348,6 +348,7 @@ class Growth extends React.Component {
         </Table>
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           TransitionComponent={Fade}

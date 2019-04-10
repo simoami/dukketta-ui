@@ -86,6 +86,7 @@ class EntityList extends React.Component {
         </List>
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           TransitionComponent={Fade}
@@ -99,6 +100,7 @@ class EntityList extends React.Component {
         </Menu>
 
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
           TransitionComponent={Fade}

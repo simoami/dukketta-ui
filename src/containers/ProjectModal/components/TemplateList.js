@@ -132,6 +132,7 @@ class TemplateList extends React.Component {
           }
         </List>
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
           getContentAnchorEl={null}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}

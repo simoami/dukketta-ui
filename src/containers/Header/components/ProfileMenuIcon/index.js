@@ -149,6 +149,7 @@ class ProfileMenuIcon extends Component {
     return (
       <div className={classNames(classes.root, this.props.className)}>
         <Menu
+          MenuListProps={{ disablePadding: true, dense: true }}
           classes={{ paper: classes.menu}}
           MenuListProps={{ className: classes.menuList }}
           anchorEl={anchorEl}
