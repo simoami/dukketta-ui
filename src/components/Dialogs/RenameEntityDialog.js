@@ -7,12 +7,12 @@ import FieldDialog            from 'components/FieldDialog';
 const RenameEntityDialog = ({viewStore, updateEntity, findEntities, id, ...props}) => {
 
   const onConfirm = name => {
-    const item = {
+    const data = {
       id,
       name
     };
-    updateEntity(item)
-      .then(() => findEntities(item.projectId))
+    updateEntity(data)
+      .then((item) => findEntities(item.projectId))
       .then(viewStore.toggleRenameEntityDialog);
   };
 

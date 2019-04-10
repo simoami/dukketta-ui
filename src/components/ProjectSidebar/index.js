@@ -123,7 +123,7 @@ class ProjectSidebar extends React.Component {
           />
         </DrawerSection>
 
-        <DrawerSection title="Flows" actions={flowActions} showActionsOnHover disableGutters>
+        <DrawerSection title="Flows" actions={entityId ? flowActions : []} showActionsOnHover disableGutters>
           {entityId &&
           <AssemblyList
             pressDelay={200}

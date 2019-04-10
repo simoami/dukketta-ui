@@ -16,14 +16,14 @@ import AddIcon                from '@material-ui/icons/AddCircle';
 import BusinessIcon           from '@material-ui/icons/Business';
 import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
-import ProjectModal           from 'containers/ProjectModal';
 import Header                 from 'containers/Header';
 import Content                from 'components/Content';
-import ConfirmationDialog     from 'components/ConfirmationDialog';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import ProjectSidebar         from 'components/ProjectSidebar';
 import MonthField             from 'components/MonthField';
 import Loadable from 'react-loadable';
+import RenameEntityDialog   from 'components/Dialogs/RenameEntityDialog';
+import DeleteEntityDialog   from 'components/Dialogs/DeleteEntityDialog';
 
 const EntityModal = Loadable({
   loader: () => import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
@@ -85,9 +85,9 @@ const mapStateToProps = stores => ({
   getProjectById: stores.projectStore.getById,
   updateProject: stores.projectStore.update,
   findEntities: stores.entityStore.getAllByProjectId,
-  entityStore: stores.entityStore,
   loading: stores.projectStore.loading,
-  project: stores.projectStore.item
+  project: stores.projectStore.item,
+  selectedItem: stores.viewStore.selected
 });
 
 @inject(mapStateToProps)
@@ -119,36 +119,9 @@ class Project extends React.Component {
     this.props.viewStore.toggleCreateEntityDialog();
   };
 
-  onConfirmCreateEditProject = (project) => {
-
-    this.props.updateProject(project);
-  };
-
-  onConfirmCreateEditEntity = (entity) => {
-
-    if (entity.id) {
-      // todo Delete createDefaultAssembly from object on Edit
-      this.props.entityStore.update(entity);
-    } else {
-      this.props.entityStore.create(entity);
-    }
-  };
-
-  onBCProjectClick = event => {
-
-    const { viewStore, projectStore } = this.props;
-    projectStore.getAll();
-    viewStore.toggleBreadcrumbProjectsContextMenu(event.currentTarget);
-  };
-
-  onBCProjectSelect = () => {
-
-    this.props.viewStore.toggleBreadcrumbProjectsContextMenu(event.currentTarget);
-  };
-
   onSubmit = (values, { setSubmitting }) => {
-    const { createProject, updateProject } = this.props;
-    (values.id ? updateProject : createProject)(values)
+    const { updateProject } = this.props;
+    updateProject(values)
       .finally(
         () => {
           setSubmitting(false);
@@ -162,7 +135,8 @@ class Project extends React.Component {
       classes,
       project,
       loading,
-      viewStore
+      viewStore,
+      selectedItem
     } = this.props;
 
     const projectId = project && project.id;
@@ -298,30 +272,19 @@ class Project extends React.Component {
           </div>
         </Content>
 
-        <ConfirmationDialog
-          title={`Remove '${viewStore.selectedName}'?`}
-          subheading={'Are you sure you want to remove this item?'}
-          destructive={true}
-          open={viewStore.isDeleteProjectPromptShown}
-          onClose={() => viewStore.toggleDeleteProjectPrompt()}
-          onConfirm={() => this.props.projectStore.destroy(viewStore.selected)}
+        <RenameEntityDialog
+          fieldValue={viewStore.selectedName}
+          id={selectedItem && selectedItem.id}
         />
-
-        <ProjectModal
-          fullWidth
-          project={viewStore.selected}
-          open={viewStore.isCreateProjectDialogShown}
-          onClose={() => viewStore.toggleCreateProjectDialog()}
-          onConfirm={this.onConfirmCreateEditProject}
+        <DeleteEntityDialog
+          item={selectedItem}
         />
 
         <EntityModal
-          key={`entity-modal-${viewStore.selected && viewStore.selected.id}`}
+          key={`entity-modal-${selectedItem && selectedItem.id}`}
           fullWidth
-          entity={viewStore.selected}
+          entity={selectedItem}
           projectId={projectId}
-          open={viewStore.isCreateEntityDialogShown}
-          onClose={() => viewStore.toggleCreateEntityDialog()}
         />
 
       </div>

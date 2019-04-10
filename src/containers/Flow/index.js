@@ -25,8 +25,6 @@ import DeleteEntityDialog   from 'components/Dialogs/DeleteEntityDialog';
 import DeleteFlowGroupDialog   from 'components/Dialogs/DeleteFlowGroupDialog';
 import DeleteFlowDialog   from 'components/Dialogs/DeleteFlowDialog';
 
-// import BusinessIcon from '@material-ui/icons/Business';
-
 const styles = theme => ({
   root: {
     flexGrow: 1,
@@ -103,7 +101,6 @@ const mapStateToProps = stores => ({
   getFlowById: stores.flowStore.getById,
   findEntities: stores.entityStore.getAllByProjectId,
   getProjectById: stores.projectStore.getById,
-  flowStore: stores.flowStore,
   loading: stores.entityStore.loading,
   flow: stores.flowStore.item,
   selectedItem: stores.viewStore.selected
@@ -145,7 +142,6 @@ class Flow extends React.Component {
       loading,
       match,
       viewStore,
-      flowStore,
       selectedItem
     } = this.props;
 
@@ -212,22 +208,18 @@ class Flow extends React.Component {
         />
 
         <EntityModal
-          key={viewStore.selected && viewStore.selected.id}
+          key={`entity-modal-${selectedItem && selectedItem.id}`}
           fullWidth
-          entity={viewStore.selected}
+          entity={selectedItem}
           projectId={projectId}
-          open={viewStore.isCreateEntityDialogShown}
-          onClose={() => viewStore.toggleCreateEntityDialog()}
         />
 
         <FlowModal
+          key={`flow-modal-${selectedItem && selectedItem.id}`}
           fullWidth
           projectId={projectId}
           entityId={entityId}
           assemblyId={selectedItem && selectedItem.id}
-          open={viewStore.isCreateFlowDialogShown}
-          onClose={() => viewStore.toggleCreateFlowDialog()}
-          onConfirm={(item) => flowStore.create(item)}
         />
       </div>
     );

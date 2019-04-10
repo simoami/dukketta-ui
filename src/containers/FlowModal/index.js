@@ -3,7 +3,7 @@ import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { compose }            from 'recompose';
 import { withStyles }         from '@material-ui/core/styles';
-import { copy }               from 'core/helpers/common';
+import { copy, omit }               from 'core/helpers/common';
 
 // Components
 import { FormattedMessage }   from 'react-intl';
@@ -79,8 +79,9 @@ const initialState = {
 };
 
 const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
   assemblies: stores.assemblyStore.items,
-  flowStore: stores.flowStore,
+  createFlow: stores.flowStore.create,
   flowPresetStore: stores.flowPresetStore,
   creating: stores.flowStore.creating
 });
@@ -93,10 +94,6 @@ class FlowModal extends React.Component {
   customPreset = null;
 
   componentDidUpdate() {
-
-    if (this.props.open && !this.state.open) {
-      this.onClose();
-    }
 
     const { flow = {} } = this.state;
 
@@ -112,22 +109,8 @@ class FlowModal extends React.Component {
 
   static getDerivedStateFromProps(nextProps, prevState) {
 
-    const open = !!(prevState && prevState.open);
     const { flow: prevFlow = {} } = prevState;
-    if (prevState.creating && !nextProps.creating) {
-      // transfer a change in creating or updating over to open
-      return {
-        open: false,
-        creating: nextProps.creating
-      };
-    }
-    if (nextProps.open != open || nextProps.creating != prevState.creating) {
-      // case when open is set to false
-      return {
-        open: nextProps.open,
-        creating: nextProps.creating
-      };
-    }
+
     if (!prevFlow.assemblyId && nextProps.assemblies.length > 0) {
       return {
         flow: {
@@ -299,22 +282,19 @@ class FlowModal extends React.Component {
     });
   };
 
-
   onConfirm = () => {
 
     const { flow } = this.state;
-    this.props.onConfirm(flow);
+    const { viewStore, createFlow } = this.props;
+    createFlow(flow)
+      .then(viewStore.toggleCreateFlowDialog);
+
     this.state = {
       initialState,
-      open: false,
       flow: {
         ...initialFlow
       }
     };
-  };
-
-  onClose = () => {
-    this.props.onClose();
   };
 
   isValidStep = () => {
@@ -367,16 +347,9 @@ class FlowModal extends React.Component {
 
     const {
       classes,
-      open,
+      viewStore,
       creating,
       assemblies,
-      projectId, // eslint-disable-line no-unused-vars
-      entityId, // eslint-disable-line no-unused-vars
-      assemblyId, // eslint-disable-line no-unused-vars
-      onClose, // eslint-disable-line no-unused-vars
-      onConfirm, // eslint-disable-line no-unused-vars
-      flowStore, // eslint-disable-line no-unused-vars
-      flowPresetStore, // eslint-disable-line no-unused-vars
       ...props
     } = this.props;
 
@@ -385,12 +358,12 @@ class FlowModal extends React.Component {
 
     return (
       <Dialog
-        open={Boolean(open)}
+        open={viewStore.isCreateFlowDialogShown}
         modal="true"
         aria-labelledby="add-flow-dialog"
-        onClose={this.onClose}
+        onClose={viewStore.toggleCreateFlowDialog}
         onEnter={this.onEnter}
-        {...props}
+        {...omit(props, 'projectId', 'entityId', 'assemblyId', 'flowPresetStore', 'createFlow')}
       >
         <DialogTitle>Add Flow</DialogTitle>
         <Stepper activeStep={activeStep} className={classes.stepper}>
@@ -434,7 +407,7 @@ class FlowModal extends React.Component {
           }
         </DialogContent>
         <DialogActions>
-          <Button color="primary" onClick={this.onClose}>
+          <Button color="primary" onClick={viewStore.toggleCreateFlowDialog}>
             <FormattedMessage id="common.actions.cancel" />
           </Button>
           <Button color="primary" disabled={activeStep === 0} onClick={this.onBack}>
@@ -457,12 +430,11 @@ class FlowModal extends React.Component {
 }
 
 FlowModal.propTypes = {
+  classes: PropTypes.object.isRequired,
+  viewStore: PropTypes.object,
   projectId: PropTypes.string,
   entityId: PropTypes.string,
-  assemblyId: PropTypes.string,
-  open: PropTypes.bool,
-  onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired
+  assemblyId: PropTypes.string
 };
 
 export default compose(

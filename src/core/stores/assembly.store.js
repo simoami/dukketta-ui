@@ -90,7 +90,7 @@ export default class AssemblyStore {
     this.creating = true;
     this.error = null;
 
-    AssemblyService.create(item)
+    return AssemblyService.create(item)
       .then(
         item => {
           runInAction(() => {
@@ -101,6 +101,7 @@ export default class AssemblyStore {
             this.items = items;
             this.notificationStore.info(`Group "${this.item.name}" successfully created`);
           });
+          return item;
         },
         error => {
           runInAction(() => {
@@ -122,7 +123,7 @@ export default class AssemblyStore {
     this.updating = true;
     this.error = null;
 
-    AssemblyService.update(item)
+    return AssemblyService.update(item)
       .then(
         item => {
           runInAction(() => {
@@ -134,6 +135,7 @@ export default class AssemblyStore {
             this.items = items;
             this.notificationStore.info(`Group "${item.name}" successfully updated`);
           });
+          return item;
         },
         error => {
           runInAction(() => {
@@ -260,7 +262,7 @@ export default class AssemblyStore {
       assembly.flows = (assembly.flows || []).concat(item);
       this.items = items;
     }
-  }
+  };
 
   @action
   updateFlowInAssemblies = (item) => {

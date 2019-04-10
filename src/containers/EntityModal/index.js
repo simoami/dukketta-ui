@@ -73,13 +73,13 @@ class EntityModal extends React.Component {
   };
 
   onSubmit = (values, { setSubmitting }) => {
-    const { createEntity, updateEntity, findEntities } = this.props;
+    const { createEntity, updateEntity, findEntities, viewStore } = this.props;
     (values.id ? updateEntity : createEntity)(values)
       .then(() => findEntities(values.projectId))
       .finally(
         () => {
           setSubmitting(false);
-          this.onClose();
+          viewStore.toggleCreateEntityDialog();
         }
       );
   };
@@ -111,10 +111,10 @@ class EntityModal extends React.Component {
 
     return (
       <Dialog
-        open={Boolean(open)}
+        open={viewStore.isCreateEntityDialogShown}
         modal="true"
         aria-labelledby="add-edit-entity-dialog"
-        onClose={this.onClose}
+        onClose={viewStore.toggleCreateEntityDialog}
         {...omit(props, 'getAllProjects', 'createEntity', 'updateEntity', 'findEntities')}
       >
         <DialogTitle>Add Entity</DialogTitle>
@@ -126,7 +126,7 @@ class EntityModal extends React.Component {
           validationSchema={EntitySchema}
           onSubmit={this.onSubmit}
         >
-          {({ dirty, isValid, isSubmitting, setFieldValue }) => (
+          {({ dirty, isValid, isSubmitting }) => (
             <Form>
               <DialogContent>
                 <Grid container spacing={24}>
@@ -205,7 +205,7 @@ class EntityModal extends React.Component {
                 }
               </DialogContent>
               <DialogActions>
-                <Button color="primary" onClick={this.onClose} disabled={isSubmitting}>
+                <Button color="primary" onClick={viewStore.toggleCreateEntityDialog} disabled={isSubmitting}>
                   <FormattedMessage id="common.actions.cancel" />
                 </Button>
                 <Button variant="contained" color="primary" type="submit" disabled={!isValid || !dirty || isSubmitting}>
@@ -225,9 +225,7 @@ class EntityModal extends React.Component {
 
 EntityModal.propTypes = {
   entity: PropTypes.object,
-  projectId: PropTypes.string,
-  open: PropTypes.bool,
-  onClose: PropTypes.func.isRequired
+  projectId: PropTypes.string
 };
 
 export default withStyles(styles)(EntityModal);

@@ -18,6 +18,14 @@ import ComponentLoader            from 'components/ComponentLoader';
 import ProjectSidebar                 from 'components/ProjectSidebar';
 import ErrorBoundary              from 'components/ErrorBoundary';
 import EmptyState                 from 'components/EmptyState';
+import CreateFlowGroupDialog      from 'components/Dialogs/CreateFlowGroupDialog';
+import DuplicateFlowDialog   from 'components/Dialogs/DuplicateFlowDialog';
+import RenameEntityDialog   from 'components/Dialogs/RenameEntityDialog';
+import RenameFlowGroupDialog   from 'components/Dialogs/RenameFlowGroupDialog';
+import RenameFlowDialog   from 'components/Dialogs/RenameFlowDialog';
+import DeleteEntityDialog   from 'components/Dialogs/DeleteEntityDialog';
+import DeleteFlowGroupDialog   from 'components/Dialogs/DeleteFlowGroupDialog';
+import DeleteFlowDialog   from 'components/Dialogs/DeleteFlowDialog';
 
 const styles = theme => ({
   root: {
@@ -97,7 +105,6 @@ const mapStateToProps = stores => ({
   getProjectById: stores.projectStore.getById,
   flowStore: stores.flowStore,
   loading: stores.entityStore.loading,
-  entities: stores.entityStore.items,
   entity: stores.entityStore.item,
   selectedItem: stores.viewStore.selected
 });
@@ -143,7 +150,6 @@ class Entity extends React.Component {
       loading,
       match,
       viewStore,
-      flowStore,
       selectedItem
     } = this.props;
 
@@ -201,23 +207,48 @@ class Entity extends React.Component {
         <CircularProgress className={classes.buttonProgress} />
         }
 
+        <CreateFlowGroupDialog
+          projectId={entity && entity.projectId}
+          entityId={entity && entity.id}
+        />
+        <DuplicateFlowDialog
+          flowId={selectedItem && selectedItem.id}
+        />
+        <RenameEntityDialog
+          fieldValue={viewStore.selectedName}
+          id={selectedItem && selectedItem.id}
+        />
+        <RenameFlowGroupDialog
+          fieldValue={viewStore.selectedName}
+          id={selectedItem && selectedItem.id}
+        />
+        <RenameFlowDialog
+          fieldValue={viewStore.selectedName}
+          id={selectedItem && selectedItem.id}
+        />
+        <DeleteEntityDialog
+          item={selectedItem}
+        />
+        <DeleteFlowGroupDialog
+          item={selectedItem}
+        />
+        <DeleteFlowDialog
+          item={selectedItem}
+        />
+
         <EntityModal
-          key={`entity-modal-${viewStore.selected && viewStore.selected.id}`}
+          key={`entity-modal-${selectedItem && selectedItem.id}`}
           fullWidth
-          entity={viewStore.selected}
+          entity={selectedItem}
           projectId={projectId}
-          open={viewStore.isCreateEntityDialogShown}
-          onClose={() => viewStore.toggleCreateEntityDialog()}
         />
 
         <FlowModal
+          key={`flow-modal-${selectedItem && selectedItem.id}`}
           fullWidth
           projectId={projectId}
           entityId={entityId}
           assemblyId={selectedItem && selectedItem.id}
-          open={viewStore.isCreateFlowDialogShown}
-          onClose={() => viewStore.toggleCreateFlowDialog()}
-          onConfirm={(item) => flowStore.create(item)}
         />
       </div>
     );
