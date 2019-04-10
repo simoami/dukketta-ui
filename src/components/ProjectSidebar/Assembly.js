@@ -206,6 +206,8 @@ class Assembly extends React.Component {
                                   <InflowIcon className={cn({[classes.disabled]: flow.disabled }, classes.inflow)} /> :
                                   <OutflowIcon className={cn({[classes.disabled]: flow.disabled }, classes.outflow)} />
                                 }
+                                button
+                                disableRipple
                                 action={{ tooltip: 'Options', className: 'show-on-hover', onClick: this.onShowFlowMenu(flow) }}
                                 onClick={() => this.onFlowSelect(flow)}
                               />

@@ -12,12 +12,13 @@ import { FormattedMessage } from 'react-intl';
 class FieldDialog extends React.PureComponent {
 
   onClose = () => {
-    this.props.onClose();
+    const { onClose } = this.props;
+    onClose && onClose();
   };
 
   onConfirm = () => {
-    this.props.onConfirm(this.field.value);
-    this.onClose();
+    const { onConfirm } = this.props;
+    onConfirm && onConfirm(this.field.value);
   };
 
   focusField = (f) => {

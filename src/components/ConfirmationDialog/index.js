@@ -24,12 +24,11 @@ class ConfirmationDialog extends React.PureComponent {
 
   onClose = () => {
     const { onClose } = this.props;
-    onClose();
+    onClose && onClose();
   };
   onConfirm = () => {
     const { onConfirm } = this.props;
-    onConfirm();
-    this.onClose();
+    onConfirm && onConfirm();
   };
 
   render() {

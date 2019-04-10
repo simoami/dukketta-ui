@@ -177,7 +177,7 @@ export default class AssemblyStore {
           });
         }
       );
-  }
+  };
 
   @action
   setStatus = (assembly, enabled) => {
