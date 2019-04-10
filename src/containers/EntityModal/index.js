@@ -41,6 +41,7 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   getAllProjects: stores.projectStore.getAll,
+  findEntities: stores.entityStore.getAllByProjectId,
   createEntity: stores.entityStore.create,
   updateEntity: stores.entityStore.update,
   projects: stores.projectStore.items,
@@ -72,8 +73,9 @@ class EntityModal extends React.Component {
   };
 
   onSubmit = (values, { setSubmitting }) => {
-    const { createEntity, updateEntity } = this.props;
+    const { createEntity, updateEntity, findEntities } = this.props;
     (values.id ? updateEntity : createEntity)(values)
+      .then(() => findEntities(values.projectId))
       .finally(
         () => {
           setSubmitting(false);
@@ -113,7 +115,7 @@ class EntityModal extends React.Component {
         modal="true"
         aria-labelledby="add-edit-entity-dialog"
         onClose={this.onClose}
-        {...omit(props, 'getAllProjects', 'createEntity', 'updateEntity')}
+        {...omit(props, 'getAllProjects', 'createEntity', 'updateEntity', 'findEntities')}
       >
         <DialogTitle>Add Entity</DialogTitle>
         {/*{ error &&*/}

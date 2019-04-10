@@ -87,13 +87,13 @@ export default class EntityStore {
   }
 
   @action
-  create = (item) => {
+  create = (data) => {
 
     this.creating = true;
     this.item = null;
     this.error = null;
 
-    return EntityService.create(item)
+    return EntityService.create(data)
       .then(
         item => {
           runInAction(() => {
