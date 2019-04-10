@@ -10,8 +10,6 @@ import Fade                   from '@material-ui/core/Fade';
 import Divider                from '@material-ui/core/Divider';
 import Menu                   from '@material-ui/core/Menu';
 import MenuItem               from '@material-ui/core/MenuItem';
-import ConfirmationDialog     from 'components/ConfirmationDialog';
-import FieldDialog            from 'components/FieldDialog';
 import AddIcon                from '@material-ui/icons/Add';
 import EditIcon               from '@material-ui/icons/BorderColor';
 import DeleteIcon             from '@material-ui/icons/Delete';
@@ -33,8 +31,7 @@ const mapStateToProps = stores => ({
   flowStore: stores.flowStore,
   assemblyStore: stores.assemblyStore,
   loading: stores.assemblyStore.loading,
-  assemblies: stores.assemblyStore.items,
-  selectedItem: stores.viewStore.selected
+  assemblies: stores.assemblyStore.items
 });
 
 @inject(mapStateToProps) @observer
@@ -60,36 +57,6 @@ class AssemblyList extends React.Component {
     return !!this.state.collapsedAssemblies[id];
   };
 
-  onConfirmRenameAssembly = name => {
-
-    const { assemblyStore, selectedItem, projectId, entityId } = this.props;
-    const item = {
-      id: selectedItem.id,
-      name,
-      projectId,
-      entityId
-    };
-    assemblyStore.updateById(item);
-  };
-
-  onConfirmRenameFlow = name => {
-
-    const { flowStore, selectedItem } = this.props;
-    flowStore.updateById(selectedItem.id, { name });
-  };
-
-  onConfirmDeleteAssembly = () => {
-
-    const { assemblyStore, selectedItem } = this.props;
-    assemblyStore.destroy(selectedItem);
-  };
-
-  onConfirmDeleteFlow = () => {
-
-    const { flowStore, selectedItem } = this.props;
-    flowStore.destroy(selectedItem);
-  };
-
   onDragEnd = (result) => {
     // dropped outside the list
     if (!result.destination) {
@@ -106,16 +73,9 @@ class AssemblyList extends React.Component {
     }
   };
 
-  onConfirmDuplicateFlow = (name) => {
-    const { flowStore, selectedItem } = this.props;
-    flowStore.duplicateById(selectedItem.id, { name });
-  };
-
   render() {
 
-    let { classes, assemblies, viewStore, projectId, entityId, selectedItem, loading } = this.props;
-    const selectedName = selectedItem ? selectedItem.name : '';
-    const duplicateFlowName = selectedItem ? `${selectedItem.name} copy` : '';
+    const { classes, assemblies, viewStore, projectId, entityId, loading } = this.props;
 
     return (
       <React.Fragment>
@@ -151,7 +111,6 @@ class AssemblyList extends React.Component {
 
         </DragDropContext>
 
-
         <Menu
           getContentAnchorEl={null}
           anchorOrigin={{ horizontal: 'right', vertical: -4 }}
@@ -181,56 +140,6 @@ class AssemblyList extends React.Component {
           <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
-        <ConfirmationDialog
-          open={viewStore.isDeleteAssemblyPromptShown}
-          title={`Delete '${selectedName}'?`}
-          subheading={'Are you sure you want to delete this item?'}
-          destructive={true}
-          onConfirm={this.onConfirmDeleteAssembly}
-          onClose={viewStore.toggleDeleteAssemblyPrompt}
-        />
-        <ConfirmationDialog
-          open={viewStore.isDeleteFlowPromptShown}
-          title={`Delete '${selectedName}'?`}
-          subheading={'Are you sure you want to delete this item?'}
-          destructive={true}
-          onConfirm={this.onConfirmDeleteFlow}
-          onClose={viewStore.toggleDeleteFlowPrompt}
-        />
-
-        <FieldDialog
-          open={viewStore.isRenameAssemblyDialogShown}
-          title="Rename Assembly"
-          confirmLabel="Rename"
-          fullWidth
-          maxWidth="xs"
-          fieldValue={selectedName}
-          onConfirm={this.onConfirmRenameAssembly}
-          onClose={viewStore.toggleRenameAssemblyDialog}
-        />
-
-        <FieldDialog
-          open={viewStore.isRenameFlowDialogShown}
-          title="Rename Flow"
-          confirmLabel="Rename"
-          fullWidth
-          maxWidth="xs"
-          fieldValue={selectedName}
-          onConfirm={this.onConfirmRenameFlow}
-          onClose={viewStore.toggleRenameFlowDialog}
-        />
-
-        <FieldDialog
-          open={viewStore.isDuplicateFlowDialogShown}
-          title="Duplicate Flow"
-          confirmLabel="Duplicate"
-          fullWidth
-          maxWidth="xs"
-          fieldValue={duplicateFlowName}
-          onConfirm={this.onConfirmDuplicateFlow}
-          onClose={viewStore.toggleDuplicateFlowDialog}
-        />
-
       </React.Fragment>
     );
   }
@@ -239,7 +148,6 @@ class AssemblyList extends React.Component {
 AssemblyList.propTypes = {
   classes: PropTypes.object.isRequired,
   assemblies: PropTypes.arrayOf(PropTypes.object),
-  selectedItem: PropTypes.string,
   loading: PropTypes.bool,
   viewStore: PropTypes.object,
   projectId: PropTypes.string,

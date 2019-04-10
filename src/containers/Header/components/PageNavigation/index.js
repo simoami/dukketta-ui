@@ -32,7 +32,7 @@ const styles = theme => ({
     }
   },
   label: {
-    borderBottom: '2px solid #4489d6'
+    borderBottom: `2px solid ${theme.palette.secondary.main}`
   },
   active: {
     backgroundColor: lighten(theme.palette.background.default, 0.08)//'rgba(255, 255, 255, 0.12)',

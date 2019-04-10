@@ -30,7 +30,7 @@ export default class EntityStore {
   getAllByProjectId = (id) => {
 
     this.loading = true;
-    this.items = [];
+    // this.items = [];
     this.error = null;
 
     return EntityService.getAllByProjectId(id)
@@ -54,13 +54,13 @@ export default class EntityStore {
           });
         }
       );
-  }
+  };
 
   @action.bound
   getById(id) {
 
     this.loading = true;
-    this.item = null;
+    // this.item = null;
     this.error = null;
 
     return EntityService.getById(id)
@@ -90,7 +90,7 @@ export default class EntityStore {
   create = (data) => {
 
     this.creating = true;
-    this.item = null;
+    // this.item = null;
     this.error = null;
 
     return EntityService.create(data)
@@ -115,13 +115,13 @@ export default class EntityStore {
           });
         }
       );
-  }
+  };
 
   @action
   update = (item) => {
 
     this.updating = true;
-    this.item = null;
+    // this.item = null;
     this.error = null;
 
     return EntityService.update(item)
@@ -147,7 +147,7 @@ export default class EntityStore {
           });
         }
       );
-  }
+  };
 
   @action
   destroy = (item) => {
@@ -179,7 +179,7 @@ export default class EntityStore {
           });
         }
       );
-  }
+  };
 
   @action.bound
   clear() {

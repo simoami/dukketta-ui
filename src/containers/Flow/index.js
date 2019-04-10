@@ -14,8 +14,10 @@ import FlowHeader                 from 'containers/Flow/components/FlowHeader';
 import FlowTabs                   from 'containers/Flow/components/FlowTabs';
 import Content                    from 'components/Content';
 import ComponentLoader            from 'components/ComponentLoader';
-import ProjectSidebar                 from 'components/ProjectSidebar';
+import ProjectSidebar             from 'components/ProjectSidebar';
 import ErrorBoundary              from 'components/ErrorBoundary';
+import ConfirmationDialog         from 'components/ConfirmationDialog';
+import FieldDialog                from 'components/FieldDialog';
 
 // import BusinessIcon from '@material-ui/icons/Business';
 
@@ -95,6 +97,8 @@ const mapStateToProps = stores => ({
   getFlowById: stores.flowStore.getById,
   findEntities: stores.entityStore.getAllByProjectId,
   getProjectById: stores.projectStore.getById,
+  updateEntityById: stores.entityStore.update,
+  destroyEntity: stores.entityStore.destroy,
   flowStore: stores.flowStore,
   loading: stores.entityStore.loading,
   entities: stores.entityStore.items,
@@ -129,6 +133,71 @@ class Flow extends React.Component {
           findEntities(item.projectId);
         }
       });
+  };
+
+  onConfirmRenameEntity = name => {
+
+    const { updateEntityById, findEntities, selectedItem, projectId, entityId } = this.props;
+    const item = {
+      id: selectedItem.id,
+      name,
+      projectId,
+      entityId
+    };
+    updateEntityById(item)
+      .then(item => findEntities(item.projectId));
+
+  };
+
+  onConfirmDeleteEntity = () => {
+
+    const { destroyEntity, selectedItem } = this.props;
+    destroyEntity(selectedItem);
+  };
+
+  onConfirmCreateEditEntity = (entity) => {
+
+    if (entity.id) {
+      // todo Delete createDefaultAssembly from object on Edit
+      this.props.entityStore.update(entity);
+    } else {
+      this.props.entityStore.create(entity);
+    }
+  };
+
+  onConfirmRenameAssembly = name => {
+
+    const { assemblyStore, selectedItem, projectId, entityId } = this.props;
+    const item = {
+      id: selectedItem.id,
+      name,
+      projectId,
+      entityId
+    };
+    assemblyStore.updateById(item);
+  };
+
+  onConfirmDeleteAssembly = () => {
+
+    const { assemblyStore, selectedItem } = this.props;
+    assemblyStore.destroy(selectedItem);
+  };
+
+  onConfirmRenameFlow = name => {
+
+    const { flowStore, selectedItem } = this.props;
+    flowStore.updateById(selectedItem.id, { name });
+  };
+
+  onConfirmDeleteFlow = () => {
+
+    const { flowStore, selectedItem } = this.props;
+    flowStore.destroy(selectedItem);
+  };
+
+  onConfirmDuplicateFlow = (name) => {
+    const { flowStore, selectedItem } = this.props;
+    flowStore.duplicateById(selectedItem.id, { name });
   };
 
   render() {
@@ -175,6 +244,74 @@ class Flow extends React.Component {
         { loading &&
         <CircularProgress className={classes.buttonProgress} />
         }
+
+        <ConfirmationDialog
+          open={viewStore.isDeleteEntityPromptShown}
+          title={`Delete '${viewStore.selectedName}'?`}
+          subheading={'Are you sure you want to delete this item?'}
+          destructive={true}
+          onConfirm={this.onConfirmDeleteEntity}
+          onClose={viewStore.toggleDeleteEntityPrompt}
+        />
+        <ConfirmationDialog
+          open={viewStore.isDeleteAssemblyPromptShown}
+          title={`Delete '${viewStore.selectedName}'?`}
+          subheading={'Are you sure you want to delete this item?'}
+          destructive={true}
+          onConfirm={this.onConfirmDeleteAssembly}
+          onClose={viewStore.toggleDeleteAssemblyPrompt}
+        />
+        <ConfirmationDialog
+          open={viewStore.isDeleteFlowPromptShown}
+          title={`Delete '${viewStore.selectedName}'?`}
+          subheading={'Are you sure you want to delete this item?'}
+          destructive={true}
+          onConfirm={this.onConfirmDeleteFlow}
+          onClose={viewStore.toggleDeleteFlowPrompt}
+        />
+
+        <FieldDialog
+          open={viewStore.isRenameEntityDialogShown}
+          title="Rename Entity"
+          confirmLabel="Rename"
+          fullWidth
+          maxWidth="xs"
+          fieldValue={viewStore.selectedName}
+          onConfirm={this.onConfirmRenameEntity}
+          onClose={viewStore.toggleRenameEntityDialog}
+        />
+        <FieldDialog
+          open={viewStore.isRenameAssemblyDialogShown}
+          title="Rename Assembly"
+          confirmLabel="Rename"
+          fullWidth
+          maxWidth="xs"
+          fieldValue={viewStore.selectedName}
+          onConfirm={this.onConfirmRenameAssembly}
+          onClose={viewStore.toggleRenameAssemblyDialog}
+        />
+
+        <FieldDialog
+          open={viewStore.isRenameFlowDialogShown}
+          title="Rename Flow"
+          confirmLabel="Rename"
+          fullWidth
+          maxWidth="xs"
+          fieldValue={viewStore.selectedName}
+          onConfirm={this.onConfirmRenameFlow}
+          onClose={viewStore.toggleRenameFlowDialog}
+        />
+
+        <FieldDialog
+          open={viewStore.isDuplicateFlowDialogShown}
+          title="Duplicate Flow"
+          confirmLabel="Duplicate"
+          fullWidth
+          maxWidth="xs"
+          fieldValue={`${viewStore.selectedName} copy`}
+          onConfirm={this.onConfirmDuplicateFlow}
+          onClose={viewStore.toggleDuplicateFlowDialog}
+        />
 
         <EntityModal
           key={viewStore.selected && viewStore.selected.id}

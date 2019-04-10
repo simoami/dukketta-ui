@@ -17,7 +17,6 @@ import DeleteIcon             from '@material-ui/icons/Delete';
 import FileCopyIcon           from '@material-ui/icons/FileCopy';
 import BusinessIcon           from '@material-ui/icons/Business';
 import DrawerRow              from 'components/Drawer/DrawerRow';
-import ConfirmationDialog     from 'components/ConfirmationDialog';
 
 const styles = (theme) => ({
   leftIcon: {
@@ -34,8 +33,7 @@ const mapStateToProps = stores => ({
   destroyEntity: stores.entityStore.destroy,
   project: stores.projectStore.item,
   loading: stores.entityStore.loading,
-  entities: stores.entityStore.items,
-  selectedItem: stores.viewStore.selected
+  entities: stores.entityStore.items
 });
 
 @inject(mapStateToProps) @observer
@@ -47,44 +45,8 @@ class EntityList extends React.Component {
 
   onAddEntity = () => {
     const { viewStore } = this.props;
-    // const project = { id: projectId };
-    // viewStore.setSelected(project);
     viewStore.setSelected(null);
     viewStore.toggleCreateEntityDialog();
-  };
-
-  onConfirmRenameEntity = name => {
-
-    const { updateEntityById, selectedItem, projectId, entityId } = this.props;
-    const item = {
-      id: selectedItem.id,
-      name,
-      projectId,
-      entityId
-    };
-    updateEntityById(item);
-  };
-
-  onConfirmDeleteEntity = () => {
-
-    const { destroyEntity, selectedItem } = this.props;
-    destroyEntity(selectedItem);
-  };
-
-  onConfirmDeleteFlow = () => {
-
-    const { flowStore, selectedItem } = this.props;
-    flowStore.destroy(selectedItem);
-  };
-
-  onConfirmCreateEditEntity = (entity) => {
-
-    if (entity.id) {
-      // todo Delete createDefaultAssembly from object on Edit
-      this.props.entityStore.update(entity);
-    } else {
-      this.props.entityStore.create(entity);
-    }
   };
 
   onShowEntityMenu = entity => event => {
@@ -95,8 +57,7 @@ class EntityList extends React.Component {
 
   render() {
 
-    let { classes, viewStore, entities, loading, selectedItem } = this.props;
-    const selectedName = selectedItem ? selectedItem.name : '';
+    const { classes, viewStore, entities, loading } = this.props;
 
     return (
       <React.Fragment>
@@ -151,34 +112,6 @@ class EntityList extends React.Component {
           <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
         </Menu>
 
-        <ConfirmationDialog
-          open={viewStore.isDeleteEntityPromptShown}
-          title={`Delete '${selectedName}'?`}
-          subheading={'Are you sure you want to delete this item?'}
-          destructive={true}
-          onConfirm={this.onConfirmDeleteEntity}
-          onClose={viewStore.toggleDeleteEntityPrompt}
-        />
-        <ConfirmationDialog
-          open={viewStore.isDeleteFlowPromptShown}
-          title={`Delete '${selectedName}'?`}
-          subheading={'Are you sure you want to delete this item?'}
-          destructive={true}
-          onConfirm={this.onConfirmDeleteFlow}
-          onClose={viewStore.toggleDeleteFlowPrompt}
-        />
-
-        {/*<FieldDialog*/}
-        {/*  open={viewStore.isRenameEntityDialogShown}*/}
-        {/*  title="Rename Entity"*/}
-        {/*  confirmLabel="Rename"*/}
-        {/*  fullWidth*/}
-        {/*  maxWidth="xs"*/}
-        {/*  fieldValue={selectedName}*/}
-        {/*  onConfirm={this.onConfirmRenameEntity}*/}
-        {/*  onClose={viewStore.toggleRenameEntityDialog}*/}
-        {/*/>*/}
-
       </React.Fragment>
     );
   }
@@ -187,7 +120,6 @@ class EntityList extends React.Component {
 EntityList.propTypes = {
   classes: PropTypes.object.isRequired,
   entities: PropTypes.arrayOf(PropTypes.object),
-  selectedItem: PropTypes.string,
   loading: PropTypes.bool,
   viewStore: PropTypes.object,
   projectId: PropTypes.string,

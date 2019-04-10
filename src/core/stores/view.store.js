@@ -39,6 +39,7 @@ export default class ViewStore {
   @observable isCreateTemplateProjectDialogShown = false;
   @observable isCreateEntityDialogShown = false;
   @observable isCreateAssemblyDialogShown = false;
+  @observable isRenameEntityDialogShown = false;
   @observable isRenameAssemblyDialogShown = false;
   @observable isCreateFlowDialogShown = false;
   @observable isRenameFlowDialogShown = false;
@@ -190,6 +191,11 @@ export default class ViewStore {
   @action toggleCreateAssemblyDialog = () => {
     this.toggleContextMenus();
     this.isCreateAssemblyDialogShown = !this.isCreateAssemblyDialogShown;
+  };
+
+  @action toggleRenameEntityDialog = () => {
+    this.toggleContextMenus();
+    this.isRenameEntityDialogShown = !this.isRenameEntityDialogShown;
   };
 
   @action toggleRenameAssemblyDialog = () => {
