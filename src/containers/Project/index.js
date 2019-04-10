@@ -141,7 +141,7 @@ class Project extends React.Component {
 
     const projectId = project && project.id;
     const initialValues =  ProjectSchema.cast(project || {});
-    const yearCount = [1,3,5,10];
+    const yearCount = [1,2,3,4,5,6,7,8,9,10];
 
     return (
       <div className={classes.root}>

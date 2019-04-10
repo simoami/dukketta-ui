@@ -79,7 +79,7 @@ class ProjectModal extends React.Component {
     } = this.props;
 
     const initialValues =  ProjectSchema.cast(project || {});
-    const yearCount = [1,3,5,10];
+    const yearCount = [1,2,3,4,5,6,7,8,9,10];
 
     const isNew = !project || !project.id;
 
