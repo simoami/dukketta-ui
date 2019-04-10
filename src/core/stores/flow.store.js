@@ -230,19 +230,22 @@ export default class FlowStore {
   @action
   setStatus = (flow, enabled) => {
     flow.disabled = !enabled;
-    this.setItem(flow);
     const idx = this.items.findIndex(i => i.id === flow.id);
-    this.items[idx] = this.item;
+    this.items[idx] = flow;
+    const isSelected = this.item && this.item.id === flow.id;
+    if (isSelected) {
+      this.setItem(flow);
+    }
     this.assemblyStore.setAssemblyFlowStatus(flow, enabled);
 
     return FlowService.updateById(flow.id, { disabled: !enabled })
       .then(
         item => {
-          runInAction(() => {
-            this.setItem(item);
-            const idx = this.items.findIndex(i => i.id === item.id);
-            this.items[idx] = this.item;
-          });
+          if (isSelected) {
+            this.setItem(flow);
+          }
+          const idx = this.items.findIndex(i => i.id === item.id);
+          runInAction(() => this.items[idx] = this.item);
         },
         error => {
           this.notificationStore.error(error.message);
