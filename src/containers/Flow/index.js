@@ -96,6 +96,8 @@ const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getFlowById: stores.flowStore.getById,
   createAssembly: stores.assemblyStore.create,
+  updateAssembly: stores.assemblyStore.updateById,
+  deleteAssembly: stores.assemblyStore.destroy,
   findEntities: stores.entityStore.getAllByProjectId,
   getProjectById: stores.projectStore.getById,
   updateEntityById: stores.entityStore.update,
@@ -157,8 +159,8 @@ class Flow extends React.Component {
   };
 
   onConfirmCreateAssembly = name => {
-    const { entityId, projectId } = this.props;
-    this.props.createAssembly({
+    const { flow: { entityId, projectId }, createAssembly } = this.props;
+    createAssembly({
       name,
       entityId,
       projectId
@@ -167,20 +169,20 @@ class Flow extends React.Component {
 
   onConfirmRenameAssembly = name => {
 
-    const { assemblyStore, selectedItem, projectId, entityId } = this.props;
+    const { selectedItem: { id, projectId, entityId }, updateAssembly } = this.props;
     const item = {
-      id: selectedItem.id,
+      id,
       name,
       projectId,
       entityId
     };
-    assemblyStore.updateById(item);
+    updateAssembly(item);
   };
 
   onConfirmDeleteAssembly = () => {
 
-    const { assemblyStore, selectedItem } = this.props;
-    assemblyStore.destroy(selectedItem);
+    const { selectedItem, deleteAssembly } = this.props;
+    deleteAssembly(selectedItem);
   };
 
   onConfirmRenameFlow = name => {
