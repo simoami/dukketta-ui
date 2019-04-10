@@ -7,7 +7,6 @@ import { NavLink, withRouter} from 'react-router-dom';
 
 // Components
 import Divider                from '@material-ui/core/Divider';
-import FieldDialog            from 'components/FieldDialog';
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
 import DrawerSection from 'components/Drawer/DrawerSection';
 import AssemblyList from './AssemblyList';
@@ -48,9 +47,7 @@ const mapStateToProps = stores => ({
   project: stores.projectStore.item,
   viewStore: stores.viewStore,
   assemblyStore: stores.assemblyStore,
-  flowStore: stores.flowStore,
-  loading: stores.assemblyStore.loading,
-  selectedItem: stores.viewStore.selected
+  loading: stores.assemblyStore.loading
 });
 
 @inject(mapStateToProps)
@@ -90,20 +87,10 @@ class ProjectSidebar extends React.Component {
     this.props.viewStore.toggleCreateAssemblyDialog();
   };
 
-  onConfirmCreateAssembly = name => {
-    const { entityId, projectId } = this.props;
-    this.props.assemblyStore.create({
-      name,
-      entityId,
-      projectId
-    });
-  };
-
   render() {
 
     const {
       classes,
-      viewStore,
       projectId,
       entityId,
       project
@@ -148,16 +135,6 @@ class ProjectSidebar extends React.Component {
 
           <Divider className={classes.separation} />
 
-          <FieldDialog
-            open={viewStore.isCreateAssemblyDialogShown}
-            title="Create New Group"
-            subheading="Please enter a name for the group"
-            confirmLabel="Create"
-            fullWidth
-            maxWidth="xs"
-            onConfirm={this.onConfirmCreateAssembly}
-            onClose={viewStore.toggleCreateAssemblyDialog}
-          />
         </DrawerSection>
       </React.Fragment>
     );

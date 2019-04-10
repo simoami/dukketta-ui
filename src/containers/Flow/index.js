@@ -95,6 +95,7 @@ const EntityModal = Loadable({
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getFlowById: stores.flowStore.getById,
+  createAssembly: stores.assemblyStore.create,
   findEntities: stores.entityStore.getAllByProjectId,
   getProjectById: stores.projectStore.getById,
   updateEntityById: stores.entityStore.update,
@@ -155,14 +156,13 @@ class Flow extends React.Component {
     destroyEntity(selectedItem);
   };
 
-  onConfirmCreateEditEntity = (entity) => {
-
-    if (entity.id) {
-      // todo Delete createDefaultAssembly from object on Edit
-      this.props.entityStore.update(entity);
-    } else {
-      this.props.entityStore.create(entity);
-    }
+  onConfirmCreateAssembly = name => {
+    const { entityId, projectId } = this.props;
+    this.props.createAssembly({
+      name,
+      entityId,
+      projectId
+    });
   };
 
   onConfirmRenameAssembly = name => {
@@ -282,7 +282,7 @@ class Flow extends React.Component {
         />
         <FieldDialog
           open={viewStore.isRenameAssemblyDialogShown}
-          title="Rename Assembly"
+          title="Rename Group"
           confirmLabel="Rename"
           fullWidth
           maxWidth="xs"
@@ -320,6 +320,17 @@ class Flow extends React.Component {
           projectId={projectId}
           open={viewStore.isCreateEntityDialogShown}
           onClose={() => viewStore.toggleCreateEntityDialog()}
+        />
+
+        <FieldDialog
+          open={viewStore.isCreateAssemblyDialogShown}
+          title="Create New Group"
+          subheading="Please enter a name for the group"
+          confirmLabel="Create"
+          fullWidth
+          maxWidth="xs"
+          onConfirm={this.onConfirmCreateAssembly}
+          onClose={viewStore.toggleCreateAssemblyDialog}
         />
 
         <FlowModal

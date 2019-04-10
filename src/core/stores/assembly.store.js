@@ -85,7 +85,7 @@ export default class AssemblyStore {
   }
 
   @action
-  create(item) {
+  create = (item) => {
 
     this.creating = true;
     this.error = null;
@@ -114,10 +114,10 @@ export default class AssemblyStore {
           });
         }
       );
-  }
+  };
 
   @action
-  updateById(item) {
+  updateById = (item) => {
 
     this.updating = true;
     this.error = null;
@@ -147,10 +147,10 @@ export default class AssemblyStore {
           });
         }
       );
-  }
+  };
 
   @action
-  destroy(item) {
+  destroy = (item) => {
 
     this.deleting = true;
     this.error = null;
@@ -209,7 +209,7 @@ export default class AssemblyStore {
   };
 
   @action
-  deleteAssemblyFlow(item) {
+  deleteAssemblyFlow = (item) => {
 
     this.deleting = true;
     this.error = null;
@@ -235,10 +235,10 @@ export default class AssemblyStore {
           });
         }
       );
-  }
+  };
 
   @action
-  removeFlowFromAssemblies(item) {
+  removeFlowFromAssemblies = (item) => {
 
     const flowId = item.id;
     const assemblyId = item.assemblyId;
@@ -248,10 +248,10 @@ export default class AssemblyStore {
       assembly.flows.replace(assembly.flows.filter(e => e.id !== flowId));
       this.items = items;
     }
-  }
+  };
 
   @action
-  addFlowToAssemblies(item) {
+  addFlowToAssemblies = (item) => {
 
     const assemblyId = item.assemblyId;
     const items = this.items.toJSON();
@@ -263,7 +263,7 @@ export default class AssemblyStore {
   }
 
   @action
-  updateFlowInAssemblies(item) {
+  updateFlowInAssemblies = (item) => {
 
     const assemblyId = item.assemblyId;
     const items = this.items.toJSON();
@@ -273,10 +273,10 @@ export default class AssemblyStore {
       assembly.flows[idx] = item;
       this.items = items;
     }
-  }
+  };
 
   @action
-  rearrange(fromIndex, toIndex) {
+  rearrange = (fromIndex, toIndex) => {
     const items = this.items.toJSON();
     const assembly = items.splice(fromIndex, 1)[0];
     items.splice(toIndex, 0, assembly);
@@ -305,11 +305,10 @@ export default class AssemblyStore {
           });
         }
       );
-
-  }
+  };
 
   @action
-  rearrangeFlow(fromIndex, toIndex, fromAssemblyId, toAssemblyId) {
+  rearrangeFlow = (fromIndex, toIndex, fromAssemblyId, toAssemblyId) => {
     const items = this.items.toJSON();
     const fromAssembly = items.find(p => p.id === fromAssemblyId);
     const toAssembly = items.find(p => p.id === toAssemblyId);

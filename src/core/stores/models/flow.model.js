@@ -20,5 +20,6 @@ export default class FlowModel {
   @serializable @observable type = 'inflow';
   @serializable @observable startPeriod = 0;
   @serializable @observable assetUsefulLife = 0;
+  @serializable @observable disabled = false;
   @serializable @observable source = null;
 }

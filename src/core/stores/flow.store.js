@@ -230,28 +230,34 @@ export default class FlowStore {
   @action
   setStatus = (flow, enabled) => {
     flow.disabled = !enabled;
-    const items = this.items.toJSON();
-    const idx = items.findIndex(i => i.id === flow.id);
-    items[idx] = Object.assign({}, flow);
-    this.items = items;
+    this.setItem(flow);
+    const idx = this.items.findIndex(i => i.id === flow.id);
+    this.items[idx] = this.item;
     this.assemblyStore.setAssemblyFlowStatus(flow, enabled);
-    return FlowService.updateById(flow.id, toJson(flow))
+
+    return FlowService.updateById(flow.id, { disabled: !enabled })
       .then(
-        () => {},
+        item => {
+          runInAction(() => {
+            this.setItem(item);
+            const idx = this.items.findIndex(i => i.id === item.id);
+            this.items[idx] = this.item;
+          });
+        },
         error => {
           this.notificationStore.error(error.message);
         }
       );
   };
 
-  @action.bound
-  setItem(flow) {
+  @action
+  setItem = (flow) => {
     // this.viewModel.reset();
     // Object.assign(this.item, flow);
 
     this.item = flow ? deserialize(FlowModel, flow) : new FlowModel();
     this._viewModel = createViewModel(this.item);
-  }
+  };
 
   @action.bound
   resetItem() {

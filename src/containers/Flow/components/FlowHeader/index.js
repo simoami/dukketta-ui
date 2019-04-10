@@ -46,6 +46,13 @@ const styles = theme => ({
   title: {
     display: 'flex',
     alignItems: 'center'
+  },
+  inactiveBadge: {
+    background: theme.palette.grey[300],
+    padding: `0 ${theme.spacing.unit}px`,
+    borderRadius: theme.spacing.unit / 2,
+    lineHeight: 1.9,
+    marginLeft: theme.spacing.unit
   }
 });
 
@@ -72,6 +79,7 @@ class FlowHeader extends React.Component {
                 <Typography variant="body2" className={classes.iconLabel}><FormattedMessage id={`flows.common.type.${flow.type}`} /></Typography>
               </div>
               <Typography variant="h6">{flow.name}</Typography>
+              { flow.disabled && <Typography variant="overline" className={classes.inactiveBadge}>Inactive</Typography>}
             </div>
           }
         </div>
