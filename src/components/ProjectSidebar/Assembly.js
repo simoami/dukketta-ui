@@ -118,7 +118,6 @@ class Assembly extends React.Component {
   onChangeFlowStatus = flow => (event) => {
     const { target: { checked} } = event;
     event.stopPropagation();
-    console.log(event, checked);
     this.props.setFlowStatus(flow, checked);
   };
 
