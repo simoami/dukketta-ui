@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
 import cn from 'classnames';
 import MuiSwitch from '@material-ui/core/Switch';
+import Tooltip from '@material-ui/core/Tooltip';
 
 const height = 20;
 
@@ -49,8 +50,9 @@ const styles = theme => ({
   }
 });
 
-const Switch = ({ classes, className, ...props }) => {
-  return (
+const Switch = ({ classes, className, tooltip, ...props }) => {
+
+  const tooltipComponent = (
     <MuiSwitch
       className={cn(classes.root, className)}
       classes={{
@@ -64,6 +66,13 @@ const Switch = ({ classes, className, ...props }) => {
       {...props}
     />
   );
+
+  return tooltip ?
+    (<Tooltip
+      title={tooltip}
+      enterDelay={500}
+    >{tooltipComponent}</Tooltip>) :
+    tooltipComponent;
 };
 
 Switch.propTypes = {

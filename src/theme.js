@@ -465,9 +465,12 @@ theme = {
     },
     MuiTooltip: {
       tooltip: {
-        backgroundColor: gray[800],
+        backgroundColor: theme.palette.common.white,
+        // backgroundColor: gray[800],
+        color: 'rgba(0, 0, 0, 0.87)',
+        boxShadow: theme.shadows[1],
         fontWeight: theme.typography.fontWeightRegular,
-        fontSize: theme.typography.pxToRem(11),
+        fontSize: theme.typography.pxToRem(12),
         padding: `${theme.spacing.unit}px ${theme.spacing.unit * 1.5}px`
       },
       popper: {

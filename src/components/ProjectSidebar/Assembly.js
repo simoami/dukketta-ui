@@ -196,6 +196,7 @@ class Assembly extends React.Component {
                                   <div className={classes.titleBlock}>
                                     <div className={cn({[classes.disabled]: flow.disabled })} style={{ flex: 1 }}>{flow.name}</div>
                                     <Switch
+                                      tooltip={flow.disabled ? 'Turn on this flow' : 'Turn off this flow'}
                                       className={cn('show-on-hover', classes.activeSwitch)}
                                       checked={!flow.disabled}
                                       onClick={this.onChangeFlowStatus(flow)}
