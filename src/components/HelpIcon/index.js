@@ -14,8 +14,8 @@ const styles = theme => ({
     marginTop: -1,
     marginLeft: theme.spacing.unit / 2,
     marginRight: theme.spacing.unit / 2,
-    width: 12,
-    height: 12,
+    width: 14,
+    height: 14,
     verticalAlign: 'middle'
   }
 });
@@ -25,7 +25,7 @@ function HelpIcon({ classes, className, placement, text }) {
 
   return (
     <Tooltip classes={{ popper: classes.tooltip}} placement={placement} title={text}>
-      <HelpOutlineIcon className={classNames(classes.infoTip, className)}/>
+      <HelpOutlineIcon tabIndex="0" className={classNames(classes.infoTip, className)}/>
     </Tooltip>
   );
 }
