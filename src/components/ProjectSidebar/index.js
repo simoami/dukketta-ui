@@ -10,7 +10,6 @@ import Divider                from '@material-ui/core/Divider';
 import FieldDialog            from 'components/FieldDialog';
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
 import DrawerSection from 'components/Drawer/DrawerSection';
-import EntityModal from 'containers/EntityModal';
 import AssemblyList from './AssemblyList';
 import EntityList from './EntityList';
 import DrawerRow from '../Drawer/DrawerRow';
@@ -78,8 +77,7 @@ class ProjectSidebar extends React.Component {
   };
 
   onAddEntity = () => {
-    const { project } = this.props;
-    this.props.viewStore.setSelected(project);
+    this.props.viewStore.setSelected(null);
     this.props.viewStore.toggleCreateEntityDialog();
   };
 
@@ -90,16 +88,6 @@ class ProjectSidebar extends React.Component {
 
   onAddGroup = () => {
     this.props.viewStore.toggleCreateAssemblyDialog();
-  };
-
-  onConfirmCreateEditEntity = (entity) => {
-
-    if (entity.id) {
-      // todo Delete createDefaultAssembly from object on Edit
-      this.props.entityStore.update(entity);
-    } else {
-      this.props.entityStore.create(entity);
-    }
   };
 
   onConfirmCreateAssembly = name => {
@@ -159,14 +147,6 @@ class ProjectSidebar extends React.Component {
           {!entityId && <DrawerRow secondary="Select an Entity to display flows" />}
 
           <Divider className={classes.separation} />
-
-          <EntityModal
-            fullWidth
-            entity={viewStore.selected}
-            open={viewStore.isCreateEntityDialogShown}
-            onClose={() => viewStore.toggleCreateEntityDialog()}
-            onConfirm={this.onConfirmCreateEditEntity}
-          />
 
           <FieldDialog
             open={viewStore.isCreateAssemblyDialogShown}

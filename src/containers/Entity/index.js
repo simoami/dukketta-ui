@@ -19,8 +19,6 @@ import ProjectSidebar                 from 'components/ProjectSidebar';
 import ErrorBoundary              from 'components/ErrorBoundary';
 import EmptyState                 from 'components/EmptyState';
 
-// import BusinessIcon from '@material-ui/icons/Business';
-
 const styles = theme => ({
   root: {
     flexGrow: 1,
@@ -87,6 +85,11 @@ const FlowModal = Loadable({
   loading: () => null
 });
 
+const EntityModal = Loadable({
+  loader: () => import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+  loading: () => null
+});
+
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getEntityById: stores.entityStore.getById,
@@ -107,10 +110,6 @@ class Entity extends React.Component {
 
     this.loadData(this.props.entityId);
     this.props.viewStore.hideLoadingMask();
-  }
-
-  componentWillUnmount() {
-    // enableBodyScroll(this.targetRef.current);
   }
 
   componentDidUpdate(prevProps) {
@@ -201,6 +200,15 @@ class Entity extends React.Component {
         { loading &&
         <CircularProgress className={classes.buttonProgress} />
         }
+
+        <EntityModal
+          key={`entity-modal-${viewStore.selected && viewStore.selected.id}`}
+          fullWidth
+          entity={viewStore.selected}
+          projectId={projectId}
+          open={viewStore.isCreateEntityDialogShown}
+          onClose={() => viewStore.toggleCreateEntityDialog()}
+        />
 
         <FlowModal
           fullWidth

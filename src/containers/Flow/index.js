@@ -85,6 +85,11 @@ const FlowModal = Loadable({
   loading: () => null
 });
 
+const EntityModal = Loadable({
+  loader: () => import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+  loading: () => null
+});
+
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getFlowById: stores.flowStore.getById,
@@ -106,10 +111,6 @@ class Flow extends React.Component {
 
     this.loadData(this.props.flowId);
     this.props.viewStore.hideLoadingMask();
-  }
-
-  componentWillUnmount() {
-    // enableBodyScroll(this.targetRef.current);
   }
 
   componentDidUpdate(prevProps) {
@@ -174,6 +175,15 @@ class Flow extends React.Component {
         { loading &&
         <CircularProgress className={classes.buttonProgress} />
         }
+
+        <EntityModal
+          key={viewStore.selected && viewStore.selected.id}
+          fullWidth
+          entity={viewStore.selected}
+          projectId={projectId}
+          open={viewStore.isCreateEntityDialogShown}
+          onClose={() => viewStore.toggleCreateEntityDialog()}
+        />
 
         <FlowModal
           fullWidth

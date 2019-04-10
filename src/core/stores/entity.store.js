@@ -86,14 +86,14 @@ export default class EntityStore {
       );
   }
 
-  @action.bound
-  create(item) {
+  @action
+  create = (item) => {
 
     this.creating = true;
     this.item = null;
     this.error = null;
 
-    EntityService.create(item)
+    return EntityService.create(item)
       .then(
         item => {
           runInAction(() => {
@@ -102,6 +102,7 @@ export default class EntityStore {
             this.projectStore.addEntityToProjects(item);
             this.notificationStore.info(`Entity "${item.name}" successfully created`);
           });
+          return item;
         },
         error => {
           runInAction(() => {
@@ -116,14 +117,14 @@ export default class EntityStore {
       );
   }
 
-  @action.bound
-  update(item) {
+  @action
+  update = (item) => {
 
     this.updating = true;
     this.item = null;
     this.error = null;
 
-    EntityService.update(item)
+    return EntityService.update(item)
       .then(
         item => {
           runInAction(() => {
@@ -132,6 +133,7 @@ export default class EntityStore {
             this.projectStore.updateEntityInProjects(item);
             this.notificationStore.info(`Entity "${item.name}" successfully updated`);
           });
+          return item;
         },
         error => {
           runInAction(() => {
@@ -147,8 +149,8 @@ export default class EntityStore {
       );
   }
 
-  @action.bound
-  destroy(item) {
+  @action
+  destroy = (item) => {
 
     this.deleting = true;
     this.item = null;

@@ -3,7 +3,10 @@ import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { FormattedMessage }   from 'react-intl';
 import { withStyles }         from '@material-ui/core/styles';
-import { copy }               from 'core/helpers/common';
+import {Field, Form, Formik}  from 'formik';
+import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form';
+import { EntitySchema }      from 'core/helpers/validations';
+import { omit } from 'core/helpers/common';
 
 // Components
 import Dialog                 from '@material-ui/core/Dialog'
@@ -18,7 +21,6 @@ import CircularProgress       from '@material-ui/core/CircularProgress';
 import Checkbox               from '@material-ui/core/Checkbox';
 import FormControlLabel       from '@material-ui/core/FormControlLabel';
 import Typography             from '@material-ui/core/Typography';
-import NotificationBar        from 'components/NotificationBar'
 
 const styles = theme => ({
   buttonProgress: {
@@ -38,7 +40,10 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  projectStore: stores.projectStore,
+  getAllProjects: stores.projectStore.getAll,
+  createEntity: stores.entityStore.create,
+  updateEntity: stores.entityStore.update,
+  projects: stores.projectStore.items,
   viewStore: stores.viewStore,
   creating: stores.entityStore.creating,
   updating: stores.entityStore.updating,
@@ -56,65 +61,29 @@ class EntityModal extends React.Component {
     open: false
   };
 
-  componentDidUpdate() {
+  componentDidMount() {
 
-    if (this.props.open && !this.state.open) {
-      this.onClose();
-    }
+    this.loadData();
   }
 
-  static getDerivedStateFromProps(nextProps, prevState) {
+  loadData = () => {
 
-    const open = !!(prevState && prevState.open);
-    if (nextProps.open && !open) {
-      // just opening dialog, so copy attributes from passed external prop
-      const entity = Object.assign({type: 'product', createDefaultAssembly: true},
-        copy(nextProps.entity, ['id', 'name', 'description', 'projectId', 'userId'])
-      );
-      return {
-        entity,
-        open: nextProps.open
-      };
-    }
-
-    if ((prevState.creating && !nextProps.creating) || (prevState.updating && !nextProps.updating)) {
-      // transfer a change in creating or updating over to open
-      return {
-        open: false,
-        creating: nextProps.creating,
-        updating: nextProps.updating
-      };
-    }
-    if (nextProps.open != open || nextProps.creating != prevState.creating || nextProps.updating != prevState.updating) {
-      // case when open is set to false
-      return {
-        open: nextProps.open,
-        creating: nextProps.creating,
-        updating: nextProps.updating
-      };
-    }
-    return null;
-  }
-
-
-  onChange = name => ({ target: { value } }, checked) => {
-    const newState = Object.assign({}, this.state);
-    if (name === 'createDefaultAssembly') {
-      newState.entity[name] = checked;
-    } else {
-      newState.entity[name] = value;
-    }
-    this.setState(newState);
+    this.props.getAllProjects();
   };
 
-  onConfirm = () => {
-    this.props.onConfirm(this.state.entity);
-    this.state = { entity: {}, open: false };
+  onSubmit = (values, { setSubmitting }) => {
+    const { createEntity, updateEntity } = this.props;
+    (values.id ? updateEntity : createEntity)(values)
+      .finally(
+        () => {
+          setSubmitting(false);
+          this.onClose();
+        }
+      );
   };
 
   onClose = () => {
     this.props.onClose();
-    this.state = { entity: {}, open: false };
   };
 
   render() {
@@ -123,18 +92,20 @@ class EntityModal extends React.Component {
     const {
       classes,
       entity,
+      projects,
+      projectId,
       open,
       creating,
       updating,
       error,
       onClose,
-      onConfirm,
       projectStore,
       viewStore,
       ...props
     } = this.props;
-    const { entity: { id, name, description, projectId, createDefaultAssembly} } = this.state;
-    const projects = projectStore.items;
+
+    const initialValues =  EntitySchema.cast(entity || { projectId: projectId || '' });
+    const isNew = !entity || !entity.id;
 
     return (
       <Dialog
@@ -142,86 +113,109 @@ class EntityModal extends React.Component {
         modal="true"
         aria-labelledby="add-edit-entity-dialog"
         onClose={this.onClose}
-        {...props}
+        {...omit(props, 'getAllProjects', 'createEntity', 'updateEntity')}
       >
         <DialogTitle>Add Entity</DialogTitle>
-        { error &&
-        <NotificationBar type="error" message={ error } effect="scale" />
-        }
-        <DialogContent>
-          <Grid container spacing={24}>
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                autoFocus
-                margin="none"
-                label="Name"
-                placeholder="Give the entity a name"
-                value={ name || '' }
-                onChange={this.onChange('name')}
-              />
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                multiline
-                rowsMax={4}
-                margin="none"
-                label="Description"
-                placeholder="Optionally give a description"
-                // InputLabelProps={{ shrink: true }}
-                value={ description || '' }
-                onChange={this.onChange('description')}
-              />
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                width={150}
-                select
-                margin="none"
-                label="Project"
-                placeholder="Select a project"
-                InputLabelProps={{shrink: true}}
-                value={projectId || ''}
-                disabled={!!id}
-                onChange={this.onChange('projectId')}
-              >
-                {projects.map(option => (
-                  <MenuItem key={option.id} value={option.id}>
-                    {option.name}
-                  </MenuItem>
-                ))}
-              </TextField>
-            </Grid>
-          </Grid>
-          {!id &&
-          <Typography variant="h6" className={classes.sectionTitle}>
-            <FormattedMessage id="common.labels.options" />
-          </Typography>
-          }
-          {!id &&
-            <Grid container spacing={24}>
-              <Grid item xs={12} md={6}>
-                <FormControlLabel className={classes.radioRow} value="true" control={<Checkbox
-                  checked={createDefaultAssembly}
-                  onChange={this.onChange('createDefaultAssembly')}
-                />} label={<FormattedMessage id="projects.addEntity.defaultAssembly" />} />
-              </Grid>
-            </Grid>
-          }
-        </DialogContent>
-        <DialogActions>
-          <Button color="primary" onClick={this.onClose}>
-            <FormattedMessage id="common.actions.cancel" />
-          </Button>
-          <Button variant="contained" color="primary" onClick={this.onConfirm} disabled={creating || updating}>
-            { creating || updating ?
-              <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> :
-              id ? <FormattedMessage id="common.actions.save" /> : <FormattedMessage id="common.actions.create" />
-            }
-          </Button>
-        </DialogActions>
+        {/*{ error &&*/}
+        {/*<NotificationBar type="error" message={ error } effect="scale" />*/}
+        {/*}*/}
+        <Formik
+          initialValues={initialValues}
+          validationSchema={EntitySchema}
+          onSubmit={this.onSubmit}
+        >
+          {({ dirty, isValid, isSubmitting, setFieldValue }) => (
+            <Form>
+              <DialogContent>
+                <Grid container spacing={24}>
+                  <Grid item xs={12} md={6}>
+                    <Field name="name">
+                      {props => (
+                        <TextField
+                          fullWidth
+                          autoFocus
+                          margin="none"
+                          label="Name"
+                          placeholder="Give the entity a name"
+                          {...fieldToTextField(props)}
+                        />)
+                      }
+                    </Field>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Field name="description">
+                      {props => (
+                        <TextField
+                          fullWidth
+                          multiline
+                          rowsMax={4}
+                          margin="none"
+                          label="Description"
+                          placeholder="Optionally give a description"
+                          {...fieldToTextField(props)}
+                        />
+                      )}
+                    </Field>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Field name="projectId">
+                      {props => (
+                        <TextField
+                          select
+                          fullWidth
+                          margin="none"
+                          label="Project"
+                          placeholder="Select a project"
+                          {...fieldToTextField(props)}
+                        >
+                          {projects.map(option => (
+                            <MenuItem key={'project-list-' + option.id} value={option.id}>
+                              {option.name}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      )}
+                    </Field>
+                  </Grid>
+                </Grid>
+                {isNew &&
+                <Typography variant="h6" className={classes.sectionTitle}>
+                  <FormattedMessage id="common.labels.options" />
+                </Typography>
+                }
+                {isNew &&
+                  <Grid container spacing={24}>
+                    <Grid item xs={12} md={6}>
+                      <Field name="createDefaultAssembly">
+                        {props => (
+
+                          <FormControlLabel
+                            className={classes.radioRow}
+                            value="true"
+                            control={
+                              <Checkbox {...fieldToCheckbox(props)} />
+                            }
+                            label={<FormattedMessage id="projects.addEntity.defaultAssembly" />} />
+                        )}
+                      </Field>
+                    </Grid>
+                  </Grid>
+                }
+              </DialogContent>
+              <DialogActions>
+                <Button color="primary" onClick={this.onClose} disabled={isSubmitting}>
+                  <FormattedMessage id="common.actions.cancel" />
+                </Button>
+                <Button variant="contained" color="primary" type="submit" disabled={!isValid || !dirty || isSubmitting}>
+                  { isSubmitting ?
+                    <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> :
+                    isNew ? <FormattedMessage id="common.actions.create" /> : <FormattedMessage id="common.actions.save" />
+                  }
+                </Button>
+              </DialogActions>
+            </Form>
+          )}
+        </Formik>
       </Dialog>
     );
   }
@@ -229,9 +223,9 @@ class EntityModal extends React.Component {
 
 EntityModal.propTypes = {
   entity: PropTypes.object,
+  projectId: PropTypes.string,
   open: PropTypes.bool,
-  onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired
+  onClose: PropTypes.func.isRequired
 };
 
 export default withStyles(styles)(EntityModal);

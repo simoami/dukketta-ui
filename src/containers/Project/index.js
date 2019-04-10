@@ -23,6 +23,12 @@ import ConfirmationDialog     from 'components/ConfirmationDialog';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import ProjectSidebar         from 'components/ProjectSidebar';
 import MonthField             from 'components/MonthField';
+import Loadable from 'react-loadable';
+
+const EntityModal = Loadable({
+  loader: () => import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+  loading: () => null
+});
 
 const styles = theme => ({
   root: {
@@ -110,16 +116,6 @@ class Project extends React.Component {
   onShowCreateEntity = () => {
 
     this.props.viewStore.setSelected(null);
-    this.props.viewStore.toggleCreateEntityDialog();
-  };
-
-  onShowEditEntity = () => {
-
-    this.props.viewStore.toggleCreateEntityDialog();
-  };
-
-  onShowEditEntity = () => {
-
     this.props.viewStore.toggleCreateEntityDialog();
   };
 
@@ -318,6 +314,16 @@ class Project extends React.Component {
           onClose={() => viewStore.toggleCreateProjectDialog()}
           onConfirm={this.onConfirmCreateEditProject}
         />
+
+        <EntityModal
+          key={`entity-modal-${viewStore.selected && viewStore.selected.id}`}
+          fullWidth
+          entity={viewStore.selected}
+          projectId={projectId}
+          open={viewStore.isCreateEntityDialogShown}
+          onClose={() => viewStore.toggleCreateEntityDialog()}
+        />
+
       </div>
     );
   }

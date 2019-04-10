@@ -67,14 +67,6 @@ class ProjectCard extends Component {
     this.props.viewStore.toggleEntityContextMenu(event.currentTarget)
   };
 
-  onShowCreateEntity = (project) => {
-
-    // we send an empty object with current project as prop, to simulate new entity object
-    this.props.viewStore.setSelected({ projectId: project.id });
-    this.props.viewStore.toggleCreateEntityDialog();
-  };
-
-
   render() {
 
     const { classes, project } = this.props;

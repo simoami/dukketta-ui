@@ -24,3 +24,18 @@ export const ProjectSchema = Yup.object({
   templateId: Yup.string()
     .nullable()
 }).noUnknown();
+
+export const EntitySchema = Yup.object({
+  id: Yup.string()
+    .nullable(),
+  name: Yup.string()
+    .default('')
+    .required(),
+  description: Yup.string()
+    .default(''),
+  projectId: Yup.string()
+    .nullable()
+    .required(),
+  createDefaultAssembly: Yup.bool()
+    .default(true)
+}).noUnknown();

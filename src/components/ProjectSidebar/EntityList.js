@@ -46,9 +46,10 @@ class EntityList extends React.Component {
   };
 
   onAddEntity = () => {
-    const { projectId, viewStore } = this.props;
-    const project = { id: projectId };
-    viewStore.setSelected(project);
+    const { viewStore } = this.props;
+    // const project = { id: projectId };
+    // viewStore.setSelected(project);
+    viewStore.setSelected(null);
     viewStore.toggleCreateEntityDialog();
   };
 

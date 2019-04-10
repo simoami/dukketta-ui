@@ -21,7 +21,7 @@ import BusinessIcon           from '@material-ui/icons/Business';
 import NavigateNextIcon       from '@material-ui/icons/NavigateNext';
 import ProjectModal           from 'containers/ProjectModal';
 import ProjectTemplateModal   from 'containers/ProjectTemplateModal';
-import EntityModal            from 'containers/EntityModal';
+// import EntityModal            from 'containers/EntityModal';
 import Header                 from 'containers/Header';
 import Content                from 'components/Content';
 import ConfirmationDialog     from 'components/ConfirmationDialog';
@@ -122,15 +122,6 @@ class Projects extends React.Component {
   onConfirmCreateProjectTemplate = (template) => {
 
     this.props.createProjectTemplate(template);
-  };
-
-  onConfirmCreateEditEntity = (entity) => {
-
-    if (entity.id) {
-      this.props.updateEntity(entity);
-    } else {
-      this.props.createEntity(entity);
-    }
   };
 
   render() {
@@ -270,14 +261,13 @@ class Projects extends React.Component {
           onConfirm={this.onConfirmCreateProjectTemplate}
         />
 
-        <EntityModal
-          key={viewStore.selected && viewStore.selected.id}
-          fullWidth
-          entity={viewStore.selected}
-          open={viewStore.isCreateEntityDialogShown}
-          onClose={() => viewStore.toggleCreateEntityDialog()}
-          onConfirm={this.onConfirmCreateEditEntity}
-        />
+        {/*<EntityModal*/}
+        {/*  key={viewStore.selected && viewStore.selected.id}*/}
+        {/*  fullWidth*/}
+        {/*  entity={viewStore.selected}*/}
+        {/*  open={viewStore.isCreateEntityDialogShown}*/}
+        {/*  onClose={() => viewStore.toggleCreateEntityDialog()}*/}
+        {/*/>*/}
       </div>
     );
   }
