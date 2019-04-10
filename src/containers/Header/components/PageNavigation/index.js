@@ -6,7 +6,7 @@ import React                  from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import Button                 from '@material-ui/core/Button';
-import { NavLink }            from 'react-router-dom';
+import {matchPath, NavLink} from 'react-router-dom';
 import { withStyles }         from '@material-ui/core/styles';
 import { lighten }            from '@material-ui/core/styles/colorManipulator';
 import classnames             from 'classnames';
@@ -41,9 +41,23 @@ const styles = theme => ({
 
 function PageNavigation({ className, classes, ...rest }) {
 
+  const isProjectsTabActive = (match, location) => {
+    const isEntity = matchPath(location.pathname, {
+      path: '/entities/:id',
+      exact: false,
+      strict: false
+    });
+    const isFlow = matchPath(location.pathname, {
+      path: '/flows/:id',
+      exact: false,
+      strict: false
+    });
+    return !!(match || isEntity || isFlow);
+  };
+
   return (
     <div className={classnames(classes.root, className)} {...rest}>
-      <Button component={NavLink} to="/projects" classes={{root: classes.button, label: classes.label}}>
+      <Button component={NavLink} to="/projects" isActive={isProjectsTabActive} classes={{root: classes.button, label: classes.label}}>
         <FormattedMessage id="navigation.projects" />
       </Button>
       <Button component={NavLink} to="/reports" classes={{root: classes.button, label: classes.label}}>

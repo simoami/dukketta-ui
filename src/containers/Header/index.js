@@ -1,7 +1,7 @@
 import React                      from 'react';
 import PropTypes                  from 'prop-types';
 import { inject, observer }       from 'mobx-react';
-import { NavLink }                from 'react-router-dom';
+import { NavLink, matchPath }                from 'react-router-dom';
 import { FormattedMessage }       from 'react-intl';
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core/styles';
 import { fade, darken }           from '@material-ui/core/styles/colorManipulator';
@@ -15,14 +15,12 @@ import AppBar                     from '@material-ui/core/AppBar';
 import IconButton                 from '@material-ui/core/IconButton';
 import MenuIcon                   from '@material-ui/icons/Menu';
 import Hidden                     from '@material-ui/core/Hidden';
-import List                       from '@material-ui/core/List';
-import ListItem                   from '@material-ui/core/ListItem';
-import ListItemText               from '@material-ui/core/ListItemText';
 import Logo                       from 'components/Logo';
 import Drawer                     from 'components/Drawer';
 import DrawerSection              from 'components/Drawer/DrawerSection';
 import ProfileMenuIcon            from './components/ProfileMenuIcon';
 import PageNavigation             from './components/PageNavigation';
+import DrawerRow from 'components/Drawer/DrawerRow';
 
 const baseTextColor = blueGrey[200]; //emphasize(baseBGColor, 0.75);
 
@@ -117,13 +115,6 @@ const styles = theme => ({
       position: 'relative'
     }
   },
-  listItem: {
-    fontWeight: theme.typography.fontWeightRegular,
-    '&.active': {
-      background: theme.palette.primary.main,
-      color: theme.palette.common.white
-    }
-  },
   hiddenHeightFix: {
     '& > *': {
       height: '100%'
@@ -132,54 +123,51 @@ const styles = theme => ({
 });
 
 @inject('viewStore')
-class NavigationSection extends React.PureComponent {
+class DrawerNavigationSection extends React.PureComponent {
 
   onClick = () => {
     this.props.viewStore.toggleMobileDrawer();
   };
 
-  render() {
-    const { classes } = this.props;
+  isProjectsTabActive = (match, location) => {
+    const isEntity = matchPath(location.pathname, {
+      path: '/entities/:id',
+      exact: false,
+      strict: false
+    });
+    const isFlow = matchPath(location.pathname, {
+      path: '/flows/:id',
+      exact: false,
+      strict: false
+    });
+    return !!(match || isEntity || isFlow);
+  };
 
+  render() {
     return (
-      <DrawerSection title="Navigation">
-        <List disablePadding>
-          <ListItem
-            button
-            dense
-            className={classes.listItem}
-            component={NavLink}
-            to="/projects"
-            onClick={this.onClick}
-          >
-            <ListItemText
-              disableTypography
-              primary="PROJECTS"
-            />
-          </ListItem>
-          <ListItem
-            button
-            dense
-            className={classes.listItem}
-            component={NavLink}
-            to="/reports"
-            onClick={this.onClick}
-          >
-            <ListItemText
-              disableTypography
-              primary="REPORTS"
-            />
-          </ListItem>
-        </List>
+      <DrawerSection title="Navigation" disableGutters>
+        <DrawerRow
+          primary={<FormattedMessage id="navigation.projects" />}
+          button
+          component={NavLink}
+          isActive={this.isProjectsTabActive}
+          to="/projects"
+          onClick={this.onClick}
+        />
+        <DrawerRow
+          primary={<FormattedMessage id="navigation.reports" />}
+          button
+          component={NavLink}
+          to="/reports"
+          onClick={this.onClick}
+        />
       </DrawerSection>
     );
   }
 }
 
-const DrawerNavigationSection = withStyles(styles)(NavigationSection);
-
 @inject('viewStore', 'authStore')
-class MoreSection extends React.PureComponent {
+class DrawerMoreSection extends React.PureComponent {
 
   onClick = () => {
     this.props.viewStore.toggleMobileDrawer();
@@ -193,43 +181,24 @@ class MoreSection extends React.PureComponent {
 
 
   render() {
-    const { classes } = this.props;
-
     return (
-      <DrawerSection title="More">
-        <List disablePadding>
-          <ListItem
-            button
-            dense
-            className={classes.listItem}
-            component={NavLink}
-            exact
-            to="/account"
-            onClick={this.onClick}
-          >
-            <ListItemText
-              disableTypography
-              primary={<FormattedMessage id="account.navigation.title" />}
-            />
-          </ListItem>
-          <ListItem
-            button
-            dense
-            className={classes.listItem}
-            onClick={this.onLogout}
-          >
-            <ListItemText
-              disableTypography
-              primary="Logout"
-            />
-          </ListItem>
-        </List>
+      <DrawerSection title="More" disableGutters>
+        <DrawerRow
+          primary={<FormattedMessage id="account.navigation.title" />}
+          button
+          component={NavLink}
+          to="/account"
+          onClick={this.onClick}
+        />
+        <DrawerRow
+          primary={<FormattedMessage id="account.navigation.logout" />}
+          button
+          onClick={this.onLogout}
+        />
       </DrawerSection>
     );
   }
 }
-
-const DrawerMoreSection = withStyles(styles)(MoreSection);
 
 @inject('viewStore') @observer
 class Header extends React.Component {
