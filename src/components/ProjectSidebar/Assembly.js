@@ -160,7 +160,7 @@ class Assembly extends React.Component {
                 <FolderOpenIcon className={cn({[classes.disabled]: assembly.disabled })} />
               }
               button
-              action={{ tooltip: 'options', className: 'show-on-hover', onClick: this.onShowAssemblyMenu(assembly) }}
+              action={{ tooltip: 'Options', className: 'show-on-hover', onClick: this.onShowAssemblyMenu(assembly) }}
               onClick={onToggleAssembly}
             />
             <Collapse in={!collapsed} timeout="auto" unmountOnExit>

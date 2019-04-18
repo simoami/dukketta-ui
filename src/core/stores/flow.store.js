@@ -1,5 +1,4 @@
 import { observable, action, computed, runInAction } from 'mobx';
-import { deserialize }      from 'serializr';
 import { createViewModel }  from 'mobx-utils';
 import { toJson }           from 'core/helpers/common';
 import { FlowService }      from 'core/services';
@@ -160,7 +159,7 @@ export default class FlowStore {
           });
         }
       );
-  }
+  };
 
   @action
   destroy = (item) => {
@@ -194,7 +193,7 @@ export default class FlowStore {
           });
         }
       );
-  }
+  };
 
   @action
   duplicateById = (id, attributes) => {
@@ -224,7 +223,7 @@ export default class FlowStore {
           });
         }
       );
-  }
+  };
 
 
   @action
@@ -255,21 +254,18 @@ export default class FlowStore {
 
   @action
   setItem = (flow) => {
-    // this.viewModel.reset();
-    // Object.assign(this.item, flow);
-
-    this.item = flow ? deserialize(FlowModel, flow) : new FlowModel();
+    this.item = flow;
     this._viewModel = createViewModel(this.item);
   };
 
-  @action.bound
-  resetItem() {
+  @action
+  resetItem = () => {
     this.setItem(new FlowModel());
   }
 
-  @action.bound
-  replaceItems(data) {
-    this.items = data.map(flow => deserialize(FlowModel, flow));
+  @action
+  replaceItems = (items) => {
+    this.items = items;
   }
 
   isCapitalizedAsset(flow) {

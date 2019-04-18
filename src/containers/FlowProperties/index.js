@@ -70,7 +70,7 @@ const localeMapping = {
 
 const mapStateToProps = stores => ({
   properties: stores.flowStore.viewModel,
-  project: stores.entityStore.item && stores.entityStore.item.project,
+  project: stores.flowStore.item && stores.flowStore.item.project,
   flowStore: stores.flowStore,
   updating: stores.flowStore.updating,
   error: stores.flowStore.error
@@ -155,7 +155,6 @@ class FlowProperties extends React.Component {
   render() {
 
     const { classes, properties, project, updating, intl, flowStore } = this.props;
-
     const disableEdit = properties.source === 'preset';
     const plOptions = flowStore.profitLossOptions.filter(this.filterPLCategories);
     const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(this.filterProfitLossSubcategories);
