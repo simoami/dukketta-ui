@@ -2,12 +2,11 @@ import { observable, action, computed, runInAction } from 'mobx';
 import { createViewModel }  from 'mobx-utils';
 import { toJson }           from 'core/helpers/common';
 import { FlowService }      from 'core/services';
-import FlowModel            from './models/flow.model';
 
 export default class FlowStore {
 
   @observable items = [];
-  @observable item = new FlowModel();
+  @observable item = null;
   @observable loading = false;
   @observable creating = false;
   @observable updating = false;
@@ -260,8 +259,8 @@ export default class FlowStore {
 
   @action
   resetItem = () => {
-    this.setItem(new FlowModel());
-  }
+    this.setItem(null);
+  };
 
   @action
   replaceItems = (items) => {

@@ -127,7 +127,7 @@ class Flow extends React.Component {
     const { getFlowById, findEntities, getProjectById, flow } = this.props;
     getFlowById(id)
       .then((item) => {
-        if (flow.projectId !== item.projectId) {
+        if (!flow || flow.projectId !== item.projectId) {
           getProjectById(item.projectId);
           findEntities(item.projectId);
         }
@@ -145,7 +145,7 @@ class Flow extends React.Component {
       selectedItem
     } = this.props;
 
-    const { projectId, entityId } = flow;
+    const { projectId, entityId } = flow || {};
 
     return (
       <div className={classes.root}>
