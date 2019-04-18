@@ -191,7 +191,7 @@ class Assembly extends React.Component {
                               }
                             >
                               <DrawerRow
-                                selected={flow.id === selectedFlow.id}
+                                selected={!!selectedFlow && flow.id === selectedFlow.id}
                                 primary={
                                   <div className={classes.titleBlock}>
                                     <div className={cn({[classes.disabled]: flow.disabled })} style={{ flex: 1 }}>{flow.name}</div>
