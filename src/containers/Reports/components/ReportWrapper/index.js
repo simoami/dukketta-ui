@@ -53,6 +53,7 @@ const styles = theme => ({
   },
   fullscreen: {
     position: 'absolute',
+    overflowY: 'auto',
     top: 0,
     left: 0,
     width: '100%',

@@ -14,8 +14,6 @@ import ReportFooter           from 'components/ReportComponents/ReportFooter';
 const styles = () => ({
   root: {
     position: 'relative',
-    overflowX: 'auto',
-    overflowY: 'hidden',
     '-webkit-overflow-scrolling': 'touch',
     maxWidth: '100%',
     minWidth: 40,

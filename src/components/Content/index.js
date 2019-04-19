@@ -7,7 +7,10 @@ import ScrollView           from 'components/ScrollView';
 /* component styles */
 const styles = theme => ({
   root: {
+    height: '100%',
     flexGrow: 1,
+    display: 'flex',
+    flexDirection: 'column',
     backgroundColor: theme.palette.background.default,
     minWidth: 0 // So the Typography noWrap works
   },
@@ -17,7 +20,7 @@ const styles = theme => ({
     position: 'relative'
   },
   scrollView: {
-    height: `calc(100% - ${theme.mixins.toolbar.minHeight * 2}px)`,
+    flex: 1,
     boxSizing: 'border-box',
     '-webkit-overflow-scrolling': 'touch'
   },
