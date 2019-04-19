@@ -15,7 +15,7 @@ const initialProfile = {
 
 export default class UserStore {
 
-  @observable profile = Object.assign({}, initialProfile);
+  @observable profile = {...initialProfile};
   @observable _profileVM;
   @observable error = null;
   @observable registering = false;

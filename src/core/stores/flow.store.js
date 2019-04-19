@@ -3,10 +3,16 @@ import { createViewModel }  from 'mobx-utils';
 import { toJson }           from 'core/helpers/common';
 import { FlowService }      from 'core/services';
 
+const initialFlow = {
+  id: null,
+  name: null,
+  description: null
+};
+
 export default class FlowStore {
 
   @observable items = [];
-  @observable item = null;
+  @observable item = {...initialFlow};
   @observable loading = false;
   @observable creating = false;
   @observable updating = false;
@@ -32,8 +38,7 @@ export default class FlowStore {
 
   get viewModel() {
     if (!this._viewModel) {
-      console.log('this.item', this.item);
-      runInAction(() => this._viewModel = createViewModel(this.item));
+      runInAction(() => this._viewModel = createViewModel(this.item || {}));
     }
     return this._viewModel;
   }
@@ -255,8 +260,7 @@ export default class FlowStore {
   @action
   setItem = (flow) => {
     this.item = flow;
-    console.log('this.item', this.item, flow);
-    this._viewModel = createViewModel(this.item);
+    this._viewModel = createViewModel(this.item || {});
   };
 
   @action
