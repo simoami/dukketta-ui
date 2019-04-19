@@ -42,7 +42,7 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   };
 
   // source map config
-  const sourceMap =  production ? 'cheap-module-source-map' : 'source-map';
+  const sourceMap =  production ? 'source-map' : 'eval-source-map';
 
   const resolve = {
     // redirect the request of importing react to react-lite

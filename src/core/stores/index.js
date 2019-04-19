@@ -34,4 +34,4 @@ export const reportStore = new ReportStore(notificationStore, authStore);
 
 window.viewStore = viewStore;
 window.notificationStore = notificationStore;
-window.reportStore = reportStore;
+window.flowStore = flowStore;

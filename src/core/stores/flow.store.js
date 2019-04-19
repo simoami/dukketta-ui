@@ -32,6 +32,7 @@ export default class FlowStore {
 
   get viewModel() {
     if (!this._viewModel) {
+      console.log('this.item', this.item);
       runInAction(() => this._viewModel = createViewModel(this.item));
     }
     return this._viewModel;
@@ -254,6 +255,7 @@ export default class FlowStore {
   @action
   setItem = (flow) => {
     this.item = flow;
+    console.log('this.item', this.item, flow);
     this._viewModel = createViewModel(this.item);
   };
 
