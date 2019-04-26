@@ -1,19 +1,20 @@
 import React                            from 'react';
 import PropTypes                        from 'prop-types';
-import { resolveBrowserLocale }         from 'core/helpers/common';
 import { IntlProvider, addLocaleData }  from 'react-intl';
 import { inject, observer }             from 'mobx-react';
+import { compose }                      from 'recompose';
 
 // Translation
 import en from 'react-intl/locale-data/en';
 import fr from 'react-intl/locale-data/fr';
-import enTranslations from 'translations/en.json';
-import frTranslations from 'translations/fr.json';
+import enLocales from 'locales/en.json';
+import frLocales from 'locales/fr.json';
 
+const DEFAULT_LOCALE = 'en';
 const messages = {
-  'en-US': enTranslations,
-  en: enTranslations,
-  fr: frTranslations
+  'en-US': enLocales,
+  en: enLocales,
+  fr: frLocales
 };
 
 addLocaleData([...en, ...fr]);
@@ -58,25 +59,40 @@ const formats = {
   }
 };
 
+function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
+  // from http://blog.ksol.fr/user-locale-detection-browser-javascript/
+  // Rely on the window.navigator object to determine user locale
+  const { language, browserLanguage, userLanguage } = window.navigator;
+  return (language || browserLanguage || userLanguage || defaultLocale).split(
+    '-'
+  )[0];
+}
+
+const ConnectedIntlProvider = ({ children, profile }) => {
+
+  let locale = (profile && profile.language) || resolveBrowserLocale();
+  if (!messages[locale]) {
+    locale = DEFAULT_LOCALE;
+  }
+  return (
+    <IntlProvider locale={locale} formats={formats} messages={messages[locale]} key={locale}>
+      {children}
+    </IntlProvider>
+  );
+};
+
+ConnectedIntlProvider.propTypes = {
+  children: PropTypes.any,
+  profile: PropTypes.shape({
+    language: PropTypes.string
+  })
+};
+
 const mapStateToProps = stores => ({
   profile: stores.userStore.profile
 });
 
-@inject(mapStateToProps) @observer
-class ConnectedIntlProvider extends React.Component {
-  render() {
-    let { children, profile } = this.props;
-    const locale = (profile && profile.language) || resolveBrowserLocale();
-    return (
-      <IntlProvider locale={locale} formats={formats} messages={messages[locale]} key={locale}>
-        {children}
-      </IntlProvider>
-    );
-  }
-}
-
-ConnectedIntlProvider.propTypes = {
-  children: PropTypes.any
-};
-
-export default ConnectedIntlProvider;
+export default compose(
+  inject(mapStateToProps),
+  observer
+)(ConnectedIntlProvider);
