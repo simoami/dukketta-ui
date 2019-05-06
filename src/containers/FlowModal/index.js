@@ -18,9 +18,9 @@ import Stepper                from '@material-ui/core/Stepper';
 import Step                   from '@material-ui/core/Step';
 import StepLabel              from '@material-ui/core/StepLabel';
 import withMobileDialog       from '@material-ui/core/withMobileDialog';
-import FlowTemplate           from './components/FlowTemplate';
-import FlowSettings           from './components/FlowSettings';
-import FlowSummary            from './components/FlowSummary';
+import FlowTemplate           from './steps/FlowTemplate';
+import FlowSettings           from './steps/FlowSettings';
+import FlowSummary            from './steps/FlowSummary';
 import InflowIcon             from 'components/SvgIcons/Inflow';
 import OutflowIcon            from 'components/SvgIcons/Outflow';
 import HelpIcon               from 'components/HelpIcon';
@@ -234,6 +234,29 @@ class FlowModal extends React.Component {
         balanceSheetSubcategory: 'retained-earnings',
         type: 'outflow'
       };
+    } else if (type === 'loan') {
+
+      this.customPreset = {
+        name: '',
+        description: '',
+        profitLoss: 'none',
+        profitLossSubcategory: '',
+        cashFlow: 'financing',
+        balanceSheet: 'liabilities',
+        balanceSheetSubcategory: 'debt',
+        type: 'loan',
+        loanData: {
+          loanType: 'simple',
+          loanAmount: 100000,
+          loanTerm: 12,
+          interestRate: 0.06,
+          paymentPeriods: 4,
+          compoundFrequency: 12,
+          extraPayment: 0,
+          finalAmount: 0,
+          interestOnlyPeriods: 0
+        }
+      };
     }
     this.onNext();
   };
@@ -302,7 +325,7 @@ class FlowModal extends React.Component {
 
     switch (activeStep) {
       case 0:
-        return template === 'custom' || (template === 'predefined' && !!selectedPreset);
+        return template === 'predefined' && !!selectedPreset;
       case 1:
         return !!(assemblyId && name && cashFlow && profitLoss && balanceSheet && type);
       default:

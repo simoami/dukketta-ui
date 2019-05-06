@@ -73,7 +73,7 @@ class PLProjectReport extends React.Component {
           meta={'2019 — 2024'}
         />
         <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-          { entries.map(entry => <ReportItem key={entry.id} report={entry} />) }
+          { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
         </Report>
         <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
       </React.Fragment>

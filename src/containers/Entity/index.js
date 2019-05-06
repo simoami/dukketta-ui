@@ -186,21 +186,23 @@ class Entity extends React.Component {
             </div>
           )}/>
 
-          <Route path={`${match.path}/flows/:flowId`} render={ props => (
-            <ErrorBoundary>
-              <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
+          <Route path={`${match.path}/flows/:flowId`} render={ props => {
+            console.log('Props', props);
+            return (
+              <ErrorBoundary>
+                <FlowContainer parentUrl={match.url} flowId={props.match.params.flowId} {...props}>
+                  <FlowHeader {...props} />
+                  <FlowTabs {...props} />
+                  <Divider />
 
-                <FlowHeader {...props} />
-                <FlowTabs {...props} />
-                <Divider />
-
-                <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing flowId={props.match.params.flowId} {...props} />) } />
-                <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting flowId={props.match.params.flowId} {...props} />) } />
-                <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput flowId={props.match.params.flowId} {...props} />) } />
-                <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties flowId={props.match.params.flowId} {...props} />) } />
-              </FlowContainer>
-            </ErrorBoundary>
-          )}/>
+                  <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing flowId={props.match.params.flowId} {...props} />) } />
+                  <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting flowId={props.match.params.flowId} {...props} />) } />
+                  <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput flowId={props.match.params.flowId} {...props} />) } />
+                  <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties flowId={props.match.params.flowId} {...props} />) } />
+                </FlowContainer>
+              </ErrorBoundary>
+            )
+          }}/>
         </Content>
 
         { loading &&

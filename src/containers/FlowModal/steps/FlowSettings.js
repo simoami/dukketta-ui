@@ -10,10 +10,7 @@ import Grid                   from '@material-ui/core/Grid';
 import TextField              from '@material-ui/core/TextField';
 import Typography             from '@material-ui/core/Typography';
 import MenuItem               from '@material-ui/core/MenuItem';
-import Radio                  from '@material-ui/core/Radio';
-import RadioGroup             from '@material-ui/core/RadioGroup';
 import FormControl            from '@material-ui/core/FormControl';
-import FormControlLabel       from '@material-ui/core/FormControlLabel';
 import InputLabel             from '@material-ui/core/InputLabel';
 import IconButton             from '@material-ui/core/IconButton';
 import CreateNewFolderIcon    from '@material-ui/icons/CreateNewFolder';
@@ -97,7 +94,7 @@ class FlowSettings extends React.Component {
       intl
     } = this.props;
 
-    const disableEdit = data.source === 'preset';
+    const disableEdit = data.source === 'preset' || data.type === 'loan';
 
     const plOptions = flowStore.profitLossOptions.filter(this.filterPLCategories);
     const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(this.filterProfitLossSubcategories);
@@ -135,17 +132,8 @@ class FlowSettings extends React.Component {
           <Grid item xs={12} sm={6}>
             <FormControl>
               <InputLabel shrink={true}><FormattedMessage id="flows.common.type.label" /></InputLabel>
-              <RadioGroup
-                aria-label="type"
-                name="type"
-                row={true}
-                value={data.type}
-                onChange={onChange('type')}
-              >
-                <FormControlLabel value="inflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="inflow"/>} />
-                <FormControlLabel value="outflow" disabled={disableEdit} control={<Radio />} label={<FlowLabel type="outflow"/>} />
-              </RadioGroup>
             </FormControl>
+            <FlowLabel type={data.type} />
           </Grid>
 
           <Grid item xs={12} sm={6} className={classes.flexContainer}>

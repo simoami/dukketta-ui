@@ -182,6 +182,7 @@ class FlowTemplate extends React.Component {
               <Chip className="cta" label={<FormattedMessage id="flows.common.type.inflow"/>} icon={<FlowLabel noLabel noTooltip type="inflow"/>} variant="outlined" onClick={onCustomFlowSelect('inflow')} />
               <Chip className="cta" label={<FormattedMessage id="flows.common.type.outflow"/>} icon={<FlowLabel noLabel noTooltip type="outflow"/>} variant="outlined" onClick={onCustomFlowSelect('outflow')} />
               <Chip className="cta" label={<FormattedMessage id="flows.common.type.capitalizedAsset"/>} icon={<FlowLabel noLabel noTooltip type="outflow"/>} variant="outlined" onClick={onCustomFlowSelect('capitalized')} />
+              <Chip className="cta" label={<FormattedMessage id="flows.common.type.loan"/>} icon={<FlowLabel noLabel noTooltip type="loan"/>} variant="outlined" onClick={onCustomFlowSelect('loan')} />
             </div>
           </ExpansionPanelDetails>
         </ExpansionPanel>

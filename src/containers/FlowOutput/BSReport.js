@@ -73,7 +73,7 @@ class BSReport extends React.Component {
 
     return (
       <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
-        { entries.map(entry => <ReportItem key={entry.id} report={entry} />) }
+        { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
       </Report>
     );
   };
