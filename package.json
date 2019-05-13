@@ -56,8 +56,8 @@
     "http-server": "0.11.1",
     "ignore-styles": "2.0.0",
     "imports-loader": "0.6.5",
-    "jest": "22.4.4",
-    "jest-cli": "22.4.4",
+    "jest": "24.8.0",
+    "jest-cli": "24.8.0",
     "morgan": "1.6.1",
     "node-sass": "4.7.2",
     "offline-plugin": "4.9.0",
@@ -114,7 +114,9 @@
     "zxcvbn": "4.4.2"
   },
   "jest": {
-    "setupFilesAfterEnv": ["<rootDir>/test/setupTests.js"],
+    "setupFilesAfterEnv": [
+      "<rootDir>/test/setupTests.js"
+    ],
     "moduleNameMapper": {
       "^core/(.*)$": "<rootDir>/src/core/$1",
       "^components/(.*)$": "<rootDir>/src/components/$1",
