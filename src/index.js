@@ -9,7 +9,6 @@ import { isLocal }                      from 'core/helpers/common';
 import { configureBackendMock }         from 'core/helpers/backend-mock';
 import * as serviceWorker               from './serviceWorker';
 import ConnectedIntlProvider            from 'components/ConnectedIntlProvider';
-// import { StoreProvider }                from 'core/contexts';
 
 // if (process.env.NODE_ENV !== 'production') {
 //   const { whyDidYouUpdate } = require('why-did-you-update');
