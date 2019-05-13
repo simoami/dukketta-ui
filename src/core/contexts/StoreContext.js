@@ -2,28 +2,25 @@ import React, { useState, useEffect, useContext } from 'react';
 import PropTypes from 'prop-types';
 import { reaction } from 'mobx';
 import { observer } from 'mobx-react';
-import * as stores from '../stores';
 
 export const StoreContext = React.createContext({});
 
 export const useStoreContext = () => useContext(StoreContext);
 
-export const StoreProvider = ({ store, children }) => {
-  const globalStore = store || stores; //observable(stores);
+export const StoreProvider = ({ children, ...stores }) => {
   return (
-    <StoreContext.Provider value={globalStore}>
+    <StoreContext.Provider value={stores}>
       {children}
     </StoreContext.Provider>
   )
 };
 
 StoreProvider.propTypes = {
-  children: PropTypes.node.isRequired,
-  store: PropTypes.object
+  children: PropTypes.node.isRequired
 };
 
 export function useStore(mapActions) {
-  const globalStore = useContext(StoreContext);
+  const globalStore = useStoreContext();
   let store;
   if (typeof mapActions === 'string') {
     store = globalStore[mapActions];
