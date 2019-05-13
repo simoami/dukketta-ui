@@ -1,24 +1,22 @@
-import React                            from 'react';
-import PropTypes                        from 'prop-types';
-import { IntlProvider, addLocaleData }  from 'react-intl';
-import { inject, observer }             from 'mobx-react';
-import { compose }                      from 'recompose';
+import React, { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
+import { IntlProvider, addLocaleData } from 'react-intl';
+import { inject, Observer } from 'mobx-react';
+import { compose } from 'recompose';
+// import { setLocale } from 'yup';
+// import { useStore, useObservable } from 'core/contexts';
+import ComponentLoader from 'components/ComponentLoader';
 
 // Translation
-import en from 'react-intl/locale-data/en';
-import fr from 'react-intl/locale-data/fr';
-import enLocales from 'locales/en.json';
-import frLocales from 'locales/fr.json';
+import intlEn from 'react-intl/locale-data/en';
+import intlFr from 'react-intl/locale-data/fr';
 
 const DEFAULT_LOCALE = 'en';
-const messages = {
-  'en-US': enLocales,
-  en: enLocales,
-  fr: frLocales
+const localeMapping = {
+  'en-US': 'en',
+  en: 'en',
+  fr: 'fr'
 };
-
-addLocaleData([...en, ...fr]);
-
 const formats = {
   number: {
     percent: {
@@ -59,6 +57,8 @@ const formats = {
   }
 };
 
+addLocaleData([...intlEn, ...intlFr]);
+
 function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   // from http://blog.ksol.fr/user-locale-detection-browser-javascript/
   // Rely on the window.navigator object to determine user locale
@@ -68,17 +68,66 @@ function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   )[0];
 }
 
-const ConnectedIntlProvider = ({ children, profile }) => {
+const getLocale = (value) => {
+  const locale = value || resolveBrowserLocale();
+  return localeMapping[locale] || DEFAULT_LOCALE;
+};
 
-  let locale = (profile && profile.language) || resolveBrowserLocale();
-  if (!messages[locale]) {
-    locale = DEFAULT_LOCALE;
-  }
-  return (
-    <IntlProvider locale={locale} formats={formats} messages={messages[locale]} key={locale}>
-      {children}
-    </IntlProvider>
-  );
+const useLocale = (locale) => {
+
+  const [messages, setMessages] = useState(null);
+
+  const setLocaleFn = (locale = 'en') => {
+    setMessages(null);
+
+    let intlBundle;
+    let messageBundle;
+    let validationBundle;
+
+    if (locale === 'fr') {
+      // intlBundle = import(/*webpackChunkName: "intl-fr"*/ 'react-intl/locale-data/fr');
+      messageBundle = import(/*webpackChunkName: "locales-fr"*/ 'locales/fr.json');
+      validationBundle = import(/*webpackChunkName: "validation-fr"*/ 'locales/validation/fr.js');
+    } else {
+      // intlBundle = import(/*webpackChunkName: "intl-en"*/ 'react-intl/locale-data/en');
+      messageBundle = import(/*webpackChunkName: "locales-en"*/ 'locales/en.json');
+      validationBundle = import(/*webpackChunkName: "validation-en"*/ 'locales/validation/en.js');
+    }
+    Promise.all([messageBundle, validationBundle, intlBundle]).then(res => {
+      // const intl = res[2]||[];
+      // addLocaleData([...intlEn, ...intlFr]);
+      // moment.locale(this.state.locale);
+      // setLocale(res[1]);
+      setMessages(res[0])
+    });
+  };
+
+  useEffect(() => {
+    setLocaleFn(locale);
+  }, [locale]);
+
+  return messages;
+};
+
+const ConnectedIntlProvider = ({ profile, children }) => {
+
+  // const userStore = useStore(stores => stores.userStore);
+  // const { profile } = userStore;
+
+  let locale = getLocale(profile && profile.language);
+  const messages = useLocale(locale);
+
+  return <Observer>
+    {() => {
+      return messages ? (
+        <IntlProvider key={locale} locale={locale} formats={formats} messages={messages}>
+          {children}
+        </IntlProvider>
+      ) : (
+        <ComponentLoader isLoading pastDelay />
+      )
+    }}
+  </Observer>
 };
 
 ConnectedIntlProvider.propTypes = {
@@ -93,6 +142,5 @@ const mapStateToProps = stores => ({
 });
 
 export default compose(
-  inject(mapStateToProps),
-  observer
+  inject(mapStateToProps)
 )(ConnectedIntlProvider);

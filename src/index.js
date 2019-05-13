@@ -1,6 +1,6 @@
 import React                            from 'react';
 import ReactDOM                         from 'react-dom';
-import { Provider }                     from 'mobx-react';
+import { Provider as MobxProvider }     from 'mobx-react';
 import { MuiThemeProvider }             from '@material-ui/core/styles';
 import App                              from 'containers/App';
 import theme                            from './theme'
@@ -9,6 +9,7 @@ import { isLocal }                      from 'core/helpers/common';
 import { configureBackendMock }         from 'core/helpers/backend-mock';
 import * as serviceWorker               from './serviceWorker';
 import ConnectedIntlProvider            from 'components/ConnectedIntlProvider';
+// import { StoreProvider }                from 'core/contexts';
 
 // if (process.env.NODE_ENV !== 'production') {
 //   const { whyDidYouUpdate } = require('why-did-you-update');
@@ -22,13 +23,13 @@ if (isLocal() && __CONFIG__.mockServer !== false) {
 
 function renderApp(app) {
   return ReactDOM.render(
-    <Provider {...stores}>
+    <MobxProvider {...stores}>
       <ConnectedIntlProvider>
         <MuiThemeProvider theme={theme}>
           {app}
         </MuiThemeProvider>
       </ConnectedIntlProvider>
-    </Provider>,
+    </MobxProvider>,
     document.getElementById('app')
   );
 }
