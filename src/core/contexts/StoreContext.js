@@ -25,12 +25,12 @@ StoreProvider.propTypes = {
 export function useStore(mapActions) {
   const globalStore = useContext(StoreContext);
   let store;
-  if (typeof mapActions == 'string') {
+  if (typeof mapActions === 'string') {
     store = globalStore[mapActions];
   } else {
     store = mapActions(globalStore);
   }
-  if (typeof store == 'undefined')
+  if (typeof store === 'undefined')
     throw new Error(
       'Store \'' +
       store +
