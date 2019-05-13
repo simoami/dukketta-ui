@@ -88,7 +88,6 @@
   "dependencies": {
     "@material-ui/core": "3.7.0",
     "@material-ui/icons": "3.0.1",
-    "axios": "0.17.1",
     "flat-to-nested": "1.1.0",
     "formik": "1.5.1",
     "history": "4.7.2",
@@ -115,7 +114,7 @@
     "zxcvbn": "4.4.2"
   },
   "jest": {
-    "setupTestFrameworkScriptFile": "<rootDir>/test/setupTests.js",
+    "setupFilesAfterEnv": ["<rootDir>/test/setupTests.js"],
     "moduleNameMapper": {
       "^core/(.*)$": "<rootDir>/src/core/$1",
       "^components/(.*)$": "<rootDir>/src/components/$1",
