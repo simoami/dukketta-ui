@@ -49,7 +49,7 @@
   "flows.common.balanceSheet.assets": "Actifs",
   "flows.common.balanceSheet.liabilities": "Passifs",
   "flows.common.balanceSheet.equity": "Capitaux propres",
-  "flows.common.profitLoss.label": "Profit & Loss",
+  "flows.common.profitLoss.label": "Compte de Résultat",
   "flows.common.profitLoss.definition": "Un compte de résultat, résume les produits, charges et frais encourus au cours d'une période donnée pour indiquer un résultat net comptable",
   "flows.common.profitLoss.altLabel": "P & L",
   "flows.common.profitLoss.direct": "Direct",

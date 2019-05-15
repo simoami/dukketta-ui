@@ -178,8 +178,8 @@ class FlowProperties extends React.Component {
 
                     <Grid container spacing={24} alignItems="flex-end">
                       {/*Row 1*/}
-                      <Grid item xs={4} className={classes.fsLabel}>
-                        <Typography variant="subtitle1">
+                      <Grid item xs={12} className={classes.fsLabel}>
+                        <Typography variant="subtitle1" paragraph>
                           <FormattedMessage id="flows.common.cashFlow.label" />
                           <HelpIcon placement="right" text={<FormattedMessage id="flows.common.cashFlow.definition" />} />
                         </Typography>
@@ -187,8 +187,8 @@ class FlowProperties extends React.Component {
                       </Grid>
 
                       {/*Row 2*/}
-                      <Grid item xs={4} className={classes.fsLabel}>
-                        <Typography variant="subtitle1">
+                      <Grid item xs={12} className={classes.fsLabel}>
+                        <Typography variant="subtitle1" paragraph>
                           <FormattedMessage id="flows.common.balanceSheet.label" />
                           <HelpIcon placement="right" text={<FormattedMessage id="flows.common.balanceSheet.definition" />} />
                         </Typography>
@@ -200,8 +200,8 @@ class FlowProperties extends React.Component {
                       </Grid>
 
                       {/*Row 3*/}
-                      <Grid item xs={4} className={classes.fsLabel}>
-                        <Typography variant="subtitle1">
+                      <Grid item xs={12} className={classes.fsLabel}>
+                        <Typography variant="subtitle1" paragraph>
                           <FormattedMessage id="flows.common.profitLoss.label" />
                           <HelpIcon placement="right" text={<FormattedMessage id="flows.common.profitLoss.definition" />} />
                         </Typography>

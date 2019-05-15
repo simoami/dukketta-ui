@@ -66,5 +66,4 @@ SimpleNumericEditor.propTypes = {
   setValue: PropTypes.func.isRequired
 };
 
-// export default GrowthEditor;
 export default withStyles(styles)(SimpleNumericEditor);

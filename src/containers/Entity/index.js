@@ -78,11 +78,6 @@ const FlowPricing = Loadable({
   loading: ComponentLoader
 });
 
-const FlowForecasting = Loadable({
-  loader: () => import(/* webpackChunkName: "flow-forecasting" */ 'containers/FlowForecasting'),
-  loading: ComponentLoader
-});
-
 const FlowOutput = Loadable({
   loader: () => import(/* webpackChunkName: "flow-output" */ 'containers/FlowOutput'),
   loading: ComponentLoader
@@ -196,7 +191,6 @@ class Entity extends React.Component {
                   <Divider />
 
                   <Route exact path={`${props.match.path}`} render={ props => (<FlowPricing flowId={props.match.params.flowId} {...props} />) } />
-                  <Route path={`${props.match.path}/forecasting`} render={ props => (<FlowForecasting flowId={props.match.params.flowId} {...props} />) } />
                   <Route path={`${props.match.path}/output`} render={ props => (<FlowOutput flowId={props.match.params.flowId} {...props} />) } />
                   <Route path={`${props.match.path}/settings`} render={ props => (<FlowProperties flowId={props.match.params.flowId} {...props} />) } />
                 </FlowContainer>
