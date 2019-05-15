@@ -27,12 +27,14 @@ export function useStore(mapActions) {
   } else {
     store = mapActions(globalStore);
   }
-  if (typeof store === 'undefined')
+  if (typeof store === 'undefined') {
+    const name = typeof store === 'string' ? store : store.constructor.name;
     throw new Error(
       'Store \'' +
-      store +
+      name +
       '\' is not available! Make sure it is passed on to the Store Provider'
-    )
+    );
+  }
   return observer(store);
 }
 
