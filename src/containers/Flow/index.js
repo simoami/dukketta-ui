@@ -76,11 +76,6 @@ const FlowPricing = Loadable({
   loading: ComponentLoader
 });
 
-const FlowForecasting = Loadable({
-  loader: () => import(/* webpackChunkName: "flow-forecasting" */ 'containers/FlowForecasting'),
-  loading: ComponentLoader
-});
-
 const FlowOutput = Loadable({
   loader: () => import(/* webpackChunkName: "flow-output" */ 'containers/FlowOutput'),
   loading: ComponentLoader
