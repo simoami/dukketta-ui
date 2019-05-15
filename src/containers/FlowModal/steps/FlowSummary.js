@@ -9,6 +9,8 @@ import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import FormLabel              from '@material-ui/core/FormLabel';
 import FlowLabel              from 'components/FlowLabel';
+import {compose} from 'recompose';
+import {inject, observer} from 'mobx-react';
 
 const styles = () => ({
   predefinedFlow: {
@@ -20,19 +22,18 @@ const styles = () => ({
   }
 });
 
-const localeMapping = {
-  'retained-earnings': 'retainedEarnings'
-};
-
 class FlowSummary extends React.Component {
-
-  toLocaleKey(prefix, key) {
-    return `${prefix}${localeMapping[key] || key}`;
-  }
 
   render() {
 
-    const { classes, data, template, selected, assembly } = this.props;
+    const { classes, values, assemblies } = this.props;
+    const { flow, template, selectedPreset } = values;
+
+    const getSelectedAssemblyName = (id) => {
+      const assembly = assemblies.find(a => a.id === id);
+      return assembly ? assembly.name : '';
+    };
+    const assembly = getSelectedAssemblyName(flow.assemblyId);
 
     return (
       <Grid container spacing={24}>
@@ -41,8 +42,8 @@ class FlowSummary extends React.Component {
             <Grid item xs={12}>
               <FormLabel>From Preset</FormLabel>
               <Typography variant="body1" className={classes.predefinedFlow}>
-                {selected.getPath().map(n => n.model.title).slice(1, -1).join(' > ')} >
-                <FlowLabel type={selected.model.type}>{selected.model.title}</FlowLabel>
+                {/*{selectedPreset.getPath().map(n => n.model.title).slice(1, -1).join(' > ')} >*/}
+                <FlowLabel type={selectedPreset.type}>{selectedPreset.title}</FlowLabel>
               </Typography>
             </Grid>
             <Divider className={classes.divider}/>
@@ -51,24 +52,24 @@ class FlowSummary extends React.Component {
         <Grid item xs={12} md={6}>
           <FormLabel>Name</FormLabel>
           <Typography variant="body1">
-            <FlowLabel type={data.type}>{data.name || '–'}</FlowLabel>
+            <FlowLabel type={flow.type}>{flow.name || '–'}</FlowLabel>
           </Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel>Description</FormLabel>
-          <Typography variant="body1">{data.description || '–'}</Typography>
+          <Typography variant="body1">{flow.description || '–'}</Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.cashFlow.label" /></FormLabel>
-          <Typography variant="body1"><FormattedMessage id={`flows.common.cashFlow.${data.cashFlow}`} /></Typography>
+          <Typography variant="body1"><FormattedMessage id={`flows.common.cashFlow.${flow.cashFlow}`} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.profitLoss.label" /></FormLabel>
-          <Typography variant="body1"><FormattedMessage id={`flows.common.profitLoss.${data.profitLoss}`} /></Typography>
+          <Typography variant="body1"><FormattedMessage id={`flows.common.profitLoss.${flow.profitLoss}`} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel><FormattedMessage id="flows.common.balanceSheet.label" /></FormLabel>
-          <Typography variant="body1"><FormattedMessage id={this.toLocaleKey('flows.common.balanceSheet.', data.balanceSheet)} /></Typography>
+          <Typography variant="body1"><FormattedMessage id={`flows.common.balanceSheet.${flow.balanceSheet}`} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           <FormLabel>Assembly</FormLabel>
@@ -81,10 +82,16 @@ class FlowSummary extends React.Component {
 
 FlowSummary.propTypes = {
   classes: PropTypes.object.isRequired,
-  data: PropTypes.object.isRequired,
-  template: PropTypes.string,
-  selected: PropTypes.object,
-  assembly: PropTypes.string.isRequired
+  values: PropTypes.object.isRequired,
+  assemblies: PropTypes.array.isRequired
 };
 
-export default withStyles(styles)(FlowSummary);
+const mapStateToProps = stores => ({
+  assemblies: stores.assemblyStore.items
+});
+
+export default compose(
+  inject(mapStateToProps),
+  observer,
+  withStyles(styles)
+)(FlowSummary);

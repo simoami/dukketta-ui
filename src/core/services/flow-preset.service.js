@@ -918,14 +918,14 @@ const data = [
     'parentId': 16,
     'title': 'Loan',
     'description': 'Getting a loan',
-    'type': 'inflow',
+    'type': 'loan',
     'profitLoss': 'none',
     'profitLossSubcategory': '',
     'cashFlow': 'financing',
     'balanceSheet': 'liabilities',
     'balanceSheetSubcategory': 'debt',
     'sortOrder': 61,
-    'tags': 'commercial loan,credit card debt,vehicle loan'
+    'tags': 'commercial loan,credit card debt,vehicle loan,car loan,mortgage'
   },
   {
     'id': 582,

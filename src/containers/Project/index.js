@@ -180,7 +180,7 @@ class Project extends React.Component {
                             fullWidth
                             autoFocus
                             margin="none"
-                            label="Name"
+                            label={<FormattedMessage id="common.labels.name" />}
                             placeholder="Give the project a name"
                             {...fieldToTextField(props)}
                           />)
@@ -195,7 +195,7 @@ class Project extends React.Component {
                             multiline
                             rowsMax={4}
                             margin="none"
-                            label="Description"
+                            label={<FormattedMessage id="common.labels.description" />}
                             placeholder="Optionally give a description"
                             {...fieldToTextField(props)}
                           />

@@ -75,6 +75,7 @@ class ProjectModal extends React.Component {
       classes,
       project,
       open,
+      intl,
       ...props
     } = this.props;
 
@@ -133,8 +134,8 @@ class ProjectModal extends React.Component {
                           fullWidth
                           autoFocus
                           margin="none"
-                          label="Name"
-                          placeholder="Give the project a name"
+                          label={<FormattedMessage id="common.labels.name" />}
+                          placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
                           {...fieldToTextField(props)}
                         />
                       )}
@@ -148,8 +149,8 @@ class ProjectModal extends React.Component {
                           multiline
                           rowsMax={4}
                           margin="none"
-                          label="Description"
-                          placeholder="Optionally give a description"
+                          label={<FormattedMessage id="common.labels.description" />}
+                          placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
                           {...fieldToTextField(props)}
                         />
                       )}

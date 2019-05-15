@@ -3,16 +3,10 @@ import { createViewModel }  from 'mobx-utils';
 import { toJson }           from 'core/helpers/common';
 import { FlowService }      from 'core/services';
 
-const initialFlow = {
-  id: null,
-  name: null,
-  description: null
-};
-
 export default class FlowStore {
 
   @observable items = [];
-  @observable item = {...initialFlow};
+  @observable item = null;
   @observable loading = false;
   @observable creating = false;
   @observable updating = false;
@@ -285,7 +279,11 @@ export default class FlowStore {
   }
 
   get cashFlowOptions() {
-    return ['operating', 'investing', 'financing'];
+    return [
+      { id: 'operating', label: 'Operating' },
+      { id: 'investing', label: 'Investing' },
+      { id: 'financing', label: 'Financing' }
+    ];
   }
 
   get profitLossOptions() {
@@ -294,7 +292,7 @@ export default class FlowStore {
       { id: 'indirect', name: 'Indirect', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings' },
       { id: 'taxes', name: 'Taxes', flowType: 'outflow', cashFlow: '', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings' },
       { id: 'dividends', name: 'Dividends', flowType: 'outflow', cashFlow: 'financing', balanceSheet: 'equity', balanceSheetSubcategory: 'retained-earnings' },
-      { id: 'none', name: 'None', flowType: 'inflow,outflow', cashFlow: '', balanceSheet: 'assets,liabilities,equity' }
+      { id: 'none', name: 'None', flowType: 'inflow,outflow,loan', cashFlow: '', balanceSheet: 'assets,liabilities,equity' }
     ];
   }
 
@@ -318,7 +316,11 @@ export default class FlowStore {
   }
 
   get balanceSheetOptions() {
-    return ['assets', 'liabilities', 'equity'];
+    return [
+      { id: 'assets', label: 'Assets' },
+      { id: 'liabilities', label: 'Liabilities' },
+      { id: 'equity', label: 'Equity' }
+    ];
   }
 
   get balanceSheetSubcategoryOptions() {
@@ -335,7 +337,7 @@ export default class FlowStore {
       { id: 'other-assets', name: 'Other Assets', selectable: true, flowType: 'inflow,outflow', cashFlow: 'investing,financing', profitLoss: '', balanceSheet: 'assets', sortOrder: 5},
       { id: 'other-liabilities', name: 'Other Liabilities', selectable: true, flowType: 'inflow,outflow', cashFlow: 'investing,financing', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 6},
       { id: 'other-equity', name: 'Other Equity', selectable: true, flowType: 'inflow,outflow', cashFlow: 'investing,financing', profitLoss: '', balanceSheet: 'equity', sortOrder: 7},
-      { id: 'debt', name: 'Debt', selectable: true, flowType: 'inflow,outflow', cashFlow: 'financing', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
+      { id: 'debt', name: 'Debt', selectable: true, flowType: 'loan', cashFlow: 'financing', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
       { id: 'funding', name: 'Funding', selectable: true, flowType: 'inflow', cashFlow: 'financing', profitLoss: '', balanceSheet: 'equity', sortOrder: 8},
       { id: 'retained-earnings', name: 'Retained Earnings', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 9}
     ];

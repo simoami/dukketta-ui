@@ -39,7 +39,7 @@
   "flows.common.balanceSheet.altLabel": "BS",
   "flows.common.balanceSheet.assets": "Assets",
   "flows.common.balanceSheet.liabilities": "Liabilities",
-  "flows.common.balanceSheet.equity": "Owners Equity",
+  "flows.common.balanceSheet.equity": "Equity",
   "flows.common.profitLoss.label": "Profit & Loss",
   "flows.common.profitLoss.definition": "A Profit and Loss (P&L) or Income statement, summarizes the revenues, costs and expenses incurred during a specified period to indicate an accounting net profit or loss",
   "flows.common.profitLoss.altLabel": "P&L",

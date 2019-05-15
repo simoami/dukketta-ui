@@ -2,6 +2,7 @@ import React                            from 'react';
 import ReactDOM                         from 'react-dom';
 import { Provider as MobxProvider }     from 'mobx-react';
 import { MuiThemeProvider }             from '@material-ui/core/styles';
+import { ThemeProvider }             from '@material-ui/styles';
 import App                              from 'containers/App';
 import theme                            from './theme'
 import * as stores                      from 'core/stores';
@@ -25,7 +26,9 @@ function renderApp(app) {
     <MobxProvider {...stores}>
       <ConnectedIntlProvider>
         <MuiThemeProvider theme={theme}>
-          {app}
+          <ThemeProvider theme={theme}>
+            {app}
+          </ThemeProvider>
         </MuiThemeProvider>
       </ConnectedIntlProvider>
     </MobxProvider>,

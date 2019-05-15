@@ -39,3 +39,102 @@ export const EntitySchema = Yup.object({
   createDefaultAssembly: Yup.bool()
     .default(true)
 }).noUnknown();
+
+
+export const FlowPricingSchema = Yup.object({
+  cash: Yup.array(Yup.number().min(0)),
+  recognition: Yup.array(Yup.number().min(0)),
+  invoice: Yup.array(Yup.number().min(0))
+}).noUnknown();
+
+export const FlowForecastSchema = Yup.object({
+  price: Yup.array(Yup.number().min(0)),
+  quantity: Yup.array(Yup.number().min(0))
+}).noUnknown();
+
+export const FlowSchema = Yup.object({
+  id: Yup.string()
+    .nullable(),
+  name: Yup.string()
+    .default('')
+    .required(),
+  description: Yup.string()
+    .default(''),
+  type: Yup.string()
+    .oneOf(['inflow', 'outflow', 'loan'])
+    .required(),
+  cashFlow: Yup.string()
+    .oneOf(['operating', 'investing', 'financing'])
+    .when('type', (type, schema) => {
+      return type === 'loan' ? schema.nullable() : schema.required();
+    }),
+  profitLoss: Yup.string()
+    .oneOf(['direct', 'indirect', 'taxes', 'dividends', 'none'])
+    .when('type', (type, schema) => {
+      return type === 'loan' ? schema.nullable() : schema.required();
+    }),
+  profitLossSubcategory: Yup.string()
+    .oneOf(['', 'revenue', 'cogs', 'sga', 'unusual-income', 'unusual-expense', 'other-income',
+      'other-expense', 'interest-income', 'interest-expense', 'taxes-operating', 'taxes-financing',
+      'taxes-investing', 'dividends', 'depreciation'])
+    .when('profitLoss', (type, schema) => {
+      return type === 'none' ? schema.nullable() : schema.required();
+    }),
+  balanceSheet: Yup.string()
+    .oneOf(['assets', 'liabilities', 'equity'])
+    .when('type', (type, schema) => {
+      return type === 'loan' ? schema.nullable() : schema.required();
+    }),
+  balanceSheetSubcategory: Yup.string()
+    .oneOf(['', 'cash', 'receivables', 'prepaid-expenses', 'accrued-income',
+      'inventory', 'securities', 'other-assets', 'accrued-expenses',
+      'payables', 'unearned-income', 'debt', 'other-liabilities', 'retained-earnings',
+      'other-equity', 'funding'])
+    .when('type', (type, schema) => {
+      return type === 'loan' ? schema.nullable() : schema.required();
+    }),
+  // TODO remove this prop. Not in use anywhere
+  assetUsefulLife: Yup.number()
+    .default(0)
+    .min(0),
+  startPeriod: Yup.number()
+    .default(0),
+  sortOrder: Yup.number()
+    .default(0),
+  source: Yup.string()
+    .oneOf(['system', 'custom', 'preset']),
+  pricing: FlowPricingSchema
+    .when('type', (type, schema) => {
+      return type === 'loan' ? schema.nullable() : schema.required();
+    }),
+  forecast: FlowForecastSchema
+    .when('type', (type, schema) => {
+      return type === 'loan' ? schema.nullable() : schema.required();
+    }),
+  seasonality: Yup.array(Yup.number().min(0).max(100))
+    .nullable(),
+  loanData: Yup.object()
+    .when('type', (type, schema) => {
+      return type === 'loan' ? schema.required() : schema.strip();
+    }),
+  assemblyId: Yup.string()
+    // .nullable()
+    .required(),
+  entityId: Yup.string()
+    // .nullable()
+    .required(),
+  projectId: Yup.string()
+    // .nullable()
+    .required(),
+  userId: Yup.string()
+    .nullable()
+    // .required() // Backend should override userId with current user on create
+}).noUnknown();
+
+export const FlowModalSchema = Yup.object({
+  flow: FlowSchema,
+  selectedPreset: Yup.object()
+    .nullable(),
+  template: Yup.string()
+    .nullable()
+});

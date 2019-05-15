@@ -89,7 +89,7 @@ const FlowOutput = Loadable({
 });
 
 const FlowModal = Loadable({
-  loader: () => import(/* webpackChunkName: "flow-modal" */ 'containers/FlowModal'),
+  loader: () => import(/* webpackChunkName: "flow-modal" */ 'containers/FlowModal/FlowModal'),
   loading: () => null
 });
 

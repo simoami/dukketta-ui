@@ -1,6 +1,13 @@
 import React from 'react';
 import { FormikConsumer } from 'formik';
 
+/**
+ * Formilk debugger
+ * Usage:
+ *    import {FormikDebug} from 'components/FormikDebug';
+ *    Then insert <FormikDebug/> right before </Form>
+ */
+
 export const FormikDebug = () => (
   <div
     style={{

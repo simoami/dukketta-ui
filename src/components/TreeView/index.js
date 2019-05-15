@@ -80,7 +80,7 @@ class TreeView extends React.PureComponent {
   };
 
   isSelected = (node) => {
-    return this.props.selected && this.props.selected.model.id === node.model.id;
+    return this.props.selected && this.props.selected.id === node.model.id;
   };
 
   isLeaf = (node) => {

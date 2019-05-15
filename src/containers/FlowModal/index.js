@@ -45,15 +45,6 @@ const styles = theme => ({
   outflow: {
     color: theme.standards.colors.natural.lightRed,
     marginRight: theme.spacing.unit / 2
-  },
-  infoTip: {
-    color: theme.palette.text.secondary,
-    marginLeft: theme.spacing.unit / 2,
-    width: 12,
-    height: 12
-  },
-  toolTip: {
-    maxWidth: 300
   }
 });
 

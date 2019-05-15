@@ -28,7 +28,6 @@ const styles = theme => ({
   selected: {},
   title: {
     fontSize: theme.typography.pxToRem(12),
-    fontWeight: theme.typography.fontWeightRegular,
     paddingLeft: 0,
     paddingRight: 22,
     maxHeight: '3em',
@@ -39,6 +38,7 @@ const styles = theme => ({
     '-webkit-box-orient': 'vertical'
   },
   typography: {
+    fontWeight: theme.typography.fontWeightRegular,
     lineHeight: 1.375
   },
   actionIconButton: {

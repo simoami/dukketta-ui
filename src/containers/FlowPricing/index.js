@@ -84,8 +84,7 @@ class FlowPricing extends React.Component {
   state = {
     viewType: 'yearly',
     preserveGrowth: false,
-    showSeasonality: false,
-    assetUsefulLife: null
+    showSeasonality: false
   };
 
   componentDidMount() {
@@ -146,6 +145,7 @@ class FlowPricing extends React.Component {
   onChange = name => event => {
 
     let { target: { value } } = event;
+    // TODO remove this prop. Not in use anywhere
     if (name === 'assetUsefulLife') {
       value = parseFloat(value) || value || '';
       this.props.properties[name] = value;
@@ -161,6 +161,7 @@ class FlowPricing extends React.Component {
 
     let assetUsefulLifeError;
 
+    // TODO remove this prop. Not in use anywhere
     if (name === 'assetUsefulLife') {
       if (!String(value).length) {
         assetUsefulLifeError = 'Useful Life is required';
