@@ -138,3 +138,9 @@ export const FlowModalSchema = Yup.object({
   template: Yup.string()
     .nullable()
 });
+
+export const LoginSchema = Yup.object({
+  email: Yup.string().email().required(),
+  password: Yup.string().required()
+}).noUnknown();
+

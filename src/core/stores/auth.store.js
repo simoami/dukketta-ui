@@ -27,7 +27,7 @@ export default class AuthStore {
 
     this.userStore.clearProfile();
 
-    UserService.login(email, password)
+    return UserService.login(email, password)
       .then(
         (userId) => {
           runInAction(() => {

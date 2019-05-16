@@ -5,6 +5,7 @@
   "navigation.reports": "Reports",
 
   "common.actions.close": "Close",
+  "common.actions.ok": "Ok",
   "common.actions.cancel": "Cancel",
   "common.actions.clear": "Clear",
   "common.actions.back": "Back",
@@ -25,6 +26,8 @@
   "common.instructions.provideName": "Provide a name",
   "common.instructions.provideDescription": "Provide a description (optional)",
   "common.instructions.provideStartPeriod": "Provide a start period (optional)",
+  "common.instructions.provideEmail": "Provide an email",
+  "common.instructions.providePassword": "Provide a password",
   "common.calendar.months.short": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 
   "projects.addEntity.defaultAssembly": "Initialize with default flow group",
@@ -126,6 +129,14 @@
   "account.password.currentPassword": "Current Password",
   "account.password.newPassword": "New Password",
   "account.password.repeatNewPassword": "Repeat New Password",
-  "account.password.updatePassword": "Update Password"
+  "account.password.updatePassword": "Update Password",
 
+  "login.title": "Log in to Dukketta",
+  "login.email.label": "Email",
+  "login.password.label": "Password",
+  "login.actions.logIn": "Log In",
+  "login.actions.forgotPassword": "Forgot you password?",
+  "login.actions.getStarted": "Get started",
+  "login.actions.noAccount": "Donʼt have an account?",
+  "login.actions.securityProtection": "How We Protect Your Security"  
 }

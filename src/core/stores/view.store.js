@@ -46,6 +46,7 @@ export default class ViewStore {
   @observable isAutofillPricingDialogShown = false;
   @observable isAutofillGrowthDialogShown = false;
   @observable isDuplicateFlowDialogShown = false;
+  @observable isSecurityProtectionDialogShown = false;
 
   @observable isMobileDrawerOpen = false;
 
@@ -226,6 +227,11 @@ export default class ViewStore {
   @action toggleDuplicateFlowDialog = () => {
     this.toggleContextMenus();
     this.isDuplicateFlowDialogShown = !this.isDuplicateFlowDialogShown;
+  };
+
+  @action toggleSecurityProtectionDialog = () => {
+    this.toggleContextMenus();
+    this.isSecurityProtectionDialogShown = !this.isSecurityProtectionDialogShown;
   };
 
   @action toggleMobileDrawer = () => {

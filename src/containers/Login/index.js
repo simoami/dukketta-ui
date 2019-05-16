@@ -1,10 +1,14 @@
-import React, { Component } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link, Redirect } from 'react-router-dom';
-import { withStyles } from '@material-ui/core/styles';
-import { inject, observer } from 'mobx-react';
-
+import { compose } from 'recompose';
+import { inject, Observer } from 'mobx-react';
+import { makeStyles } from '@material-ui/styles';
+import { FormattedMessage, injectIntl } from 'react-intl';
+import { LoginSchema } from 'core/helpers/validations';
+import { fieldToTextField } from 'core/helpers/form';
 // Components
+import { Formik, Form, Field } from 'formik';
 import Paper from '@material-ui/core/Paper';
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
@@ -16,11 +20,12 @@ import CircularProgress from '@material-ui/core/CircularProgress';
 import Logo from 'components/Logo';
 import NotificationBar from 'components/NotificationBar'
 import Typography from '@material-ui/core/Typography';
+import SecurityProtectionDialog from 'components/SecurityProtectionDialog';
 
 /* component styles */
 import { styles } from './styles.scss';
 
-const styles1 = theme => ({
+const useStyles = makeStyles(theme => ({
   buttonProgress: {
     color: theme.palette.common.white,
     position: 'absolute',
@@ -29,169 +34,154 @@ const styles1 = theme => ({
     marginTop: -12,
     marginLeft: -12
   }
-});
+}));
 
+const LoginPage = ({ viewStore, authStore, intl }) => {
 
-
-@inject('viewStore', 'authStore', 'notificationStore')
-@observer
-class LoginPage extends Component {
-
-  state = {
+  const [showPassword, setShowPassword] = useState(false);
+  const [securityDialogShown, setSecurityDialogShown] = useState(false)
+    
+  const classes = useStyles();
+  const initialValues = {
     email: '',
-    password: '',
-    submitted: false,
-    showPassword: false
+    password: ''
   };
 
-  componentDidMount() {
+  useEffect(() => {
+    viewStore.hideLoadingMask();
+  }, []);
 
-    this.props.viewStore.hideLoadingMask();
-  }
-
-  handleChange = name => ({ target }) => {
-
-    this.setState({
-      [name]: target.value
-    });
-    this.isValid(name);
+  const onSubmit = (values, { setSubmitting }) => {
+    authStore.login(values.email, values.password)
+      .finally(() => {
+        setSubmitting(false);
+      });
   };
 
-  isValid = (name) => {
-    let emailError, passwordError;
-    const value = this.state[name];
-    if (name === 'email') {
-      if (!value) {
-        emailError = 'Email is required';
-      }
-    }
-    if (name === 'password') {
-      if (!value) {
-        passwordError = 'Password is required';
-      }
-    }
-    this.setState({
-      emailError,
-      passwordError
-    });
-    return !emailError && !passwordError;
-  };
-
-  handleSubmit = (e) => {
-    e.preventDefault();
-    this.setState({
-      submitted: true
-    });
-    const {
-      email,
-      password
-    } = this.state;
-    if (this.isValid('email') && this.isValid('password')) {
-      this.props.authStore.login(email, password);
-    }
-  };
-
-  onMouseDownPassword = event => {
+  const onMouseDownPassword = event => {
     event.preventDefault();
   };
 
-  onShowPasssword = () => {
-    this.setState({ showPassword: !this.state.showPassword });
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
   };
 
-
-  render() {
-
-    const { classes, authStore } = this.props;
-    const { email, password, emailError, passwordError, submitted, showPassword } = this.state;
-
-    if (authStore.loggedIn) {
-      // sign in successful. now take user to home
-      return <Redirect to={authStore.targetUrl} />
-    }
-
-    return (
-      <div className={styles}>
-        <Paper className="frame" elevation={10}>
-          <header>
-            <Logo/>
-          </header>
-          { authStore.error &&
-          <NotificationBar type="error" message={ 'Login Failed. Please try again' } effect="scale" />
-          }
-          <form
-            onSubmit={ this.handleSubmit }
-          >
-            <div className="content">
-
-              <Typography variant="h5">Log in to Dukketta</Typography>
-
-              <TextField
-                id="email"
-                label="Email"
-                value={email}
-                autoComplete="username"
-                autoFocus
-                className="text-md"
-                margin="normal"
-                helperText={submitted && emailError}
-                fullWidth
-                error={submitted && !!emailError}
-                onChange={this.handleChange('email')}
-              />
-              <TextField
-                id="password"
-                label="Password"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                autoComplete="current-password"
-                className="text-md"
-                margin="normal"
-                helperText={submitted && passwordError}
-                fullWidth
-                error={submitted && !!passwordError}
-                onChange={this.handleChange('password')}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
-                        aria-label="Toggle password visibility"
-                        onClick={this.onShowPasssword}
-                        onMouseDown={this.onMouseDownPassword}
-                      >
-                        {showPassword ? <VisibilityOff /> : <Visibility />}
-                      </IconButton>
-                    </InputAdornment>
-                  )
-                }}
-              />
-              <Button
-                type="submit"
-                variant="contained"
-                color="primary"
-                size="large"
-                disabled={authStore.loggingIn}
-                className="action-button mt20"
-                fullWidth
-              >
-                {!authStore.loggingIn ? 'Log in' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-              </Button>
-            </div>
-          </form>
-          <footer>
-            <div>
-              <span><Link to="/recover-password">Forgot you password?</Link></span>
-              <span>Don&apos;t have an account? <Link to="/signup">Get started</Link></span>
-            </div>
-          </footer>
-        </Paper>
-      </div>
-    );
+  if (authStore.loggedIn) {
+    // sign in successful. now take user to home
+    return <Redirect to={authStore.targetUrl} />
   }
+
+  const toggleSecurityProtectionDialog = () => {
+    setSecurityDialogShown(!securityDialogShown);
+  };
+
+  return (
+    <Observer>
+      {() => (
+        <Formik
+          initialValues={initialValues}
+          validationSchema={LoginSchema}
+          onSubmit={onSubmit}
+        >
+          {({ isSubmitting }) => (
+            <Form>
+              <div className={styles}>
+                <Paper className="frame" elevation={10}>
+                  <header>
+                    <Logo />
+                  </header>
+                  {authStore.error &&
+                    <NotificationBar type="error" message={'Login Failed. Please try again'} effect="scale" />
+                  }
+                  <div className="content">
+
+                    <Typography variant="h5"><FormattedMessage id="login.title" /></Typography>
+                    <Field name="email">
+                      {props => (
+                        <TextField
+                          id="email"
+                          fullWidth
+                          margin="normal"
+                          autoComplete="username"
+                          autoFocus
+                          className="text-md"
+                          label={<FormattedMessage id="login.email.label" />}
+                          placeholder={intl.formatMessage({ id: 'common.instructions.provideEmail' })}
+                          {...fieldToTextField(props)}
+                        />)
+                      }
+                    </Field>
+                    <Field name="password">
+                      {props => (
+                        <TextField
+                          id="password"
+                          type={showPassword ? 'text' : 'password'}
+                          fullWidth
+                          margin="normal"
+                          autoComplete="username"
+                          className="text-md"
+                          label={<FormattedMessage id="login.password.label" />}
+                          placeholder={intl.formatMessage({ id: 'common.instructions.providePassword' })}
+                          InputProps={{
+                            endAdornment: (
+                              <InputAdornment position="end">
+                                <IconButton
+                                  aria-label="Toggle password visibility"
+                                  onClick={toggleShowPassword}
+                                  onMouseDown={onMouseDownPassword}
+                                >
+                                  {showPassword ? <VisibilityOff /> : <Visibility />}
+                                </IconButton>
+                              </InputAdornment>
+                            )
+                          }}
+                          {...fieldToTextField(props)}
+                        />)
+                      }
+                    </Field>
+                    <Button
+                      fullWidth
+                      type="submit"
+                      variant="contained"
+                      color="primary"
+                      size="large"
+                      className={classes.button + ' action-button mt20'}
+                    >
+                      {!isSubmitting ? <FormattedMessage id="login.actions.logIn" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+                    </Button>
+
+                  </div>
+                  <footer>
+                    <div>
+                      <span><Link to="/recover-password"><FormattedMessage id="login.actions.forgotPassword" /></Link></span>
+                      <span>
+                        <FormattedMessage id="login.actions.noAccount" /> <Link to="/signup"><FormattedMessage id="login.actions.getStarted" /></Link>
+                      </span>
+                    </div>
+                    <div>
+                      <Link to="#" onClick={toggleSecurityProtectionDialog}><FormattedMessage id="login.actions.securityProtection" /></Link>
+                    </div>
+                  </footer>
+                </Paper>
+                <SecurityProtectionDialog
+                  open={securityDialogShown}
+                  onClose={toggleSecurityProtectionDialog} />
+              </div>
+            </Form>
+          )}
+        </Formik>
+      )}
+    </Observer>
+  );
 }
 
 LoginPage.propTypes = {
-  classes: PropTypes.object.isRequired
+  viewStore: PropTypes.object.isRequired,
+  authStore: PropTypes.object.isRequired,
+  intl: PropTypes.object.isRequired
 };
 
-export default withStyles(styles1)(LoginPage);
+export default compose(
+  inject('viewStore', 'authStore'),
+  injectIntl
+)(LoginPage);

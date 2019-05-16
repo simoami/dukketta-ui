@@ -3,6 +3,7 @@
   "navigation.projects": "Projéts",
   "navigation.reports": "Rapports",
   "common.actions.close": "Fermer",
+  "common.actions.ok": "Ok",
   "common.actions.cancel": "Annuler",
   "common.actions.clear": "Clair",
   "common.actions.back": "Retour",
@@ -23,6 +24,8 @@
   "common.instructions.provideName": "Indiquez un nom",
   "common.instructions.provideDescription": "Fournissez une description (facultatif)",
   "common.instructions.provideStartPeriod": "Indiquez une période de début (facultatif)",
+  "common.instructions.provideEmail": "Fournir un email",
+  "common.instructions.providePassword": "Fournir un mot de passe",
   "common.calendar.months.short": [
     "Jan",
     "Février",
@@ -123,5 +126,14 @@
   "account.password.currentPassword": "Mot de passe actuel",
   "account.password.newPassword": "Nouveau mot de passe",
   "account.password.repeatNewPassword": "Répéter le nouveau mot de passe",
-  "account.password.updatePassword": "Mettre à jour le mot de passe"
+  "account.password.updatePassword": "Mettre à jour le mot de passe",
+
+  "login.title": "Connectez-vous à Dukketta",
+  "login.email.label": "Email",
+  "login.password.label": "Mot de passe",
+  "login.actions.logIn": "Connexion",
+  "login.actions.forgotPassword": "Mot de passe oublié?",
+  "login.actions.getStarted": "Commencez",
+  "login.actions.noAccount": "Vous n'avez pas de compte?",
+  "login.actions.securityProtection": "Comment protégeons-nous votre sécurité"
 }
