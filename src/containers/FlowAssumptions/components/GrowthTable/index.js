@@ -3,6 +3,7 @@ import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import update from 'immutability-helper';
+import { getZeroArray } from 'core/helpers/common';
 
 // Components
 import { FormattedNumber }    from 'react-intl';
@@ -85,7 +86,6 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  // cashTotal: stores.flowPricingStore.cashTotal,
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
   flowForecastingStore: stores.flowForecastingStore
@@ -105,7 +105,7 @@ class Growth extends React.Component {
   getColumns() {
 
     const columns = [];
-    const { classes, values, viewType, flowForecastingStore } = this.props;
+    const { classes, values, viewType } = this.props;
     const startPeriod = values.project && values.project.startPeriod || '';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
 
@@ -117,7 +117,7 @@ class Growth extends React.Component {
       suppressSelection />);
 
     // const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
-    const zeroArray = flowForecastingStore.getZeroArray((values.project && values.project.forecastYears) || 1);
+    const zeroArray = getZeroArray((values.project && values.project.forecastYears) || 1);
 
     zeroArray.forEach((v, index) => {
       const key = `p${index + 1}`;
@@ -307,14 +307,29 @@ class Growth extends React.Component {
   };
 
   onApplyGrowth = (schedule) => {
+    const { values, viewStore, flowForecastingStore, setFieldValue } = this.props;
 
-    const key = this.props.viewStore.selected.key;
-    this.props.flowForecastingStore.setGrowthValues(key, schedule);
+    const key = viewStore.selected.key;
+    flowForecastingStore.setGrowthValues(key, schedule);
+    const forecast = update(
+      values.forecast,
+      {
+        [key]: { $set: schedule }
+      }
+    );
+    setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
   };
 
   onClearRowValues = () => {
-    const { selectedItem: { rowIdx }, flowForecastingStore, viewStore } = this.props;
-    flowForecastingStore.clearForecasting(rowIdx === 0 ? 'price' : 'quantity');
+    const { values, selectedItem: { rowIdx }, viewStore, setFieldValue } = this.props;
+    const key = rowIdx === 0 ? 'price' : 'quantity';
+    const forecast = update(
+      values.forecast,
+      {
+        [key]: { $set: getZeroArray(values.forecast[key].length) }
+      }
+    );
+    setFieldValue('forecast', forecast);
     viewStore.toggleFlowGrowthContextMenu();
   };
 

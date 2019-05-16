@@ -135,7 +135,6 @@ const FlowAssumptions = ({
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
   const isLoan = flow.type === 'loan';
-
   return (
     <Observer>
       {() => (
@@ -221,7 +220,7 @@ const FlowAssumptions = ({
                             control={
                               <Switch
                                 checked={preserveGrowth}
-                                onChange={v => setPreserveGrowth(v)}
+                                onChange={(e, v) => setPreserveGrowth(v)}
                                 value={true}
                               />
                             }

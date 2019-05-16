@@ -331,7 +331,7 @@ class PricingTable extends React.Component {
 
   onClearRowValues = () => {
 
-    const { values, flowPricingStore, viewStore, setFieldValue } = this.props;
+    const { values, viewStore, setFieldValue } = this.props;
     const key = viewStore.selected.key;
     const pricing = update(
       values.pricing,
@@ -339,7 +339,7 @@ class PricingTable extends React.Component {
         [key]: { $set: getZeroArray(values.pricing[key].length) }
       }
     );
-    setFieldValue('pricing', flowPricingStore.adjustLength(pricing));
+    setFieldValue('pricing', pricing);
     viewStore.toggleFlowPricingContextMenu();
   };
 
