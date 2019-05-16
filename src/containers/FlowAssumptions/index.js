@@ -135,6 +135,7 @@ const FlowAssumptions = ({
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
   const isLoan = flow && flow.type === 'loan';
+  
   return (
     <Observer>
       {() => (
