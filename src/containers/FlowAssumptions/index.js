@@ -135,7 +135,12 @@ const FlowAssumptions = ({
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
   const isLoan = flow && flow.type === 'loan';
-  
+
+  if (!flow) {
+    return loading ?
+      <CircularProgress color="inherit" className={classes.buttonProgress} />
+      : null;
+  }
   return (
     <Observer>
       {() => (
