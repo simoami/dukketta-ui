@@ -124,6 +124,18 @@ class Projects extends React.Component {
     this.props.createProjectTemplate(template);
   };
 
+  onDeleteProject = () => {
+    const { viewStore, projectStore } = this.props;
+    projectStore.destroy(viewStore.selected);
+    viewStore.toggleDeleteProjectPrompt();
+  }
+
+  onDeleteEntity = () => {
+    const { viewStore, projectStore } = this.props;
+    projectStore.deleteProjectEntity(viewStore.selected);
+    viewStore.toggleDeleteEntityPrompt();
+  }
+
   render() {
 
     const {
@@ -235,7 +247,7 @@ class Projects extends React.Component {
           destructive={true}
           open={viewStore.isDeleteProjectPromptShown}
           onClose={() => viewStore.toggleDeleteProjectPrompt()}
-          onConfirm={() => this.props.projectStore.destroy(viewStore.selected)}
+          onConfirm={this.onDeleteProject}
         />
 
         <ConfirmationDialog
@@ -244,7 +256,7 @@ class Projects extends React.Component {
           destructive={true}
           open={viewStore.isDeleteEntityPromptShown}
           onClose={() => viewStore.toggleDeleteEntityPrompt()}
-          onConfirm={() => this.props.projectStore.deleteProjectEntity(viewStore.selected)}
+          onConfirm={this.onDeleteEntity}
         />
 
         <ProjectModal
