@@ -27,11 +27,11 @@ export const fieldToCheckbox = ({ field, form: { isSubmitting }, disabled = fals
   };
 };
 
-export const fieldToMonthField = ({ field, form: { touched, errors, isSubmitting, setFieldValue }, ...props }, { disabled = false, getValue, onChange, ...otherProps } = {}) => {
+export const fieldToMonthField = ({ field, form: { touched, errors, isSubmitting, setFieldValue }, ...props }, { disabled = false, getStringValue, getOffset, ...otherProps } = {}) => {
   const { name } = field;
 
-  const onDateChange = e => {
-    const value = onChange(e.target.value);
+  const onChange = e => {
+    const value = getOffset(e.target.value);
     setFieldValue(name, value);
   };
   const fieldError = getIn(errors, name);
@@ -40,10 +40,10 @@ export const fieldToMonthField = ({ field, form: { touched, errors, isSubmitting
     ...props,
     ...otherProps,
     ...field,
-    value: getValue(field.value),
+    value: getStringValue(field.value),
     error: showError,
     helperText: showError ? fieldError : props.helperText,
     disabled: isSubmitting || disabled,
-    onChange: onDateChange
+    onChange: onChange
   };
 };

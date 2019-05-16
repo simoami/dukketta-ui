@@ -1,9 +1,12 @@
-import React                  from 'react';
+import React, { useState }                  from 'react';
 import PropTypes              from 'prop-types';
 import { compose }            from 'recompose';
-import { inject, observer }   from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-import { copy }               from 'core/helpers/common';
+import { inject, Observer }   from 'mobx-react';
+import { makeStyles } from '@material-ui/styles';
+import { sumList, toJson }               from 'core/helpers/common';
+import { Formik, Form } from 'formik';
+import { FlowSchema } from 'core/helpers/validations';
+import update from 'immutability-helper';
 
 // Components
 import { FormattedMessage, injectIntl } from 'react-intl';
@@ -11,8 +14,6 @@ import CircularProgress                 from '@material-ui/core/CircularProgress
 import Grid                             from '@material-ui/core/Grid';
 import Button                           from '@material-ui/core/Button';
 import Typography                       from '@material-ui/core/Typography';
-import TextField                        from '@material-ui/core/TextField';
-import InputAdornment                   from '@material-ui/core/InputAdornment';
 import HelpIcon                         from 'components/HelpIcon';
 // import Currency                         from 'components/Currency';
 import Toolbar                          from '@material-ui/core/Toolbar';
@@ -25,7 +26,7 @@ import GrowthTable                      from './components/GrowthTable';
 import PricingTable                     from './components/PricingTable';
 import Seasonality                      from './components/Seasonality';
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing.unit * 2,
     paddingBottom: theme.spacing.unit * 2
@@ -59,280 +60,214 @@ const styles = theme => ({
     position: 'relative',
     boxSizing: 'border-box'
   }
-});
+}));
 
 const mapStateToProps = stores => ({
-  pricing: stores.flowPricingStore.viewModel,
-  forecasting: stores.flowForecastingStore.viewModel,
-  viewStore: stores.viewStore,
-  properties: stores.flowStore.viewModel,
-  loadingProperties: stores.flowStore.loading,
-  loadingPricing: stores.flowPricingStore.loading,
-  loadingGrowth: stores.flowForecastingStore.loading,
-  updatingProperties: stores.flowStore.updating,
-  updatingPricing: stores.flowPricingStore.updating,
-  updatingForecasting: stores.flowForecastingStore.updating,
+  flow: stores.flowStore.item,
+  loading: stores.flowStore.loading,
   flowStore: stores.flowStore,
   flowPricingStore: stores.flowPricingStore,
   flowForecastingStore: stores.flowForecastingStore
 });
 
-@inject(mapStateToProps)
-@observer
-class FlowPricing extends React.Component {
+const FlowPricing = ({
+  flowId,
+  flow,
+  loading,
+  flowStore,
+  flowPricingStore,
+  flowForecastingStore
+}) => {
 
-  state = {
-    viewType: 'yearly',
-    preserveGrowth: false,
-    showSeasonality: false
+  const [viewType] = useState('yearly');
+  const [preserveGrowth, setPreserveGrowth] = useState(false);
+  const [showSeasonality, setShowSeasonality] = useState(false);
+  const classes = useStyles();
+
+  const onToggleEditSeasonality = () => {
+    setShowSeasonality(!showSeasonality);
   };
 
-  componentDidMount() {
+  const onPricingUpdated = ({ values, setFieldValue }) => (data, key, dataIndex) => {
 
-    this.loadData(this.props.flowId);
-  }
-
-  componentDidUpdate(prevProps) {
-
-    if (this.props.flowId !== prevProps.flowId) {
-      this.loadData(this.props.flowId);
-    }
-  }
-
-  componentWillUnmount() {
-
-    this.props.properties.reset();
-    this.props.pricing.reset();
-    this.props.forecasting.reset();
-  }
-
-
-  loadData = (id) => {
-
-    this.props.flowPricingStore.getByFlowId(id);
-    this.props.flowForecastingStore.getByFlowId(id);
-  };
-
-  onToggleEditSeasonality = () => {
-    this.setState(({ showSeasonality}) => {
-      return { showSeasonality: !showSeasonality};
-    })
-  };
-
-  onPricingUpdated = (data, key, dataIndex) => {
-
-    const { pricing, flowPricingStore, flowForecastingStore } = this.props;
-    const { preserveGrowth } = this.state;
-    const rowData = [...pricing[key]]; // copy existing row data
-    rowData[dataIndex] = data.value; // change cell data in row.
-    // replace entire row for record to be marked as dirty
-    flowPricingStore.setPricingElement(key, rowData);
-    const unitPrice = flowPricingStore.cashTotal;
+    const pricing = update(
+      values.pricing,
+      {
+        [key]: { $splice: [[dataIndex, 1, data.value]] }
+      }
+    );
+    setFieldValue('pricing', flowPricingStore.adjustLength(pricing));
+    const unitPrice = sumList(pricing.cash);
     if (unitPrice > 0 || !preserveGrowth) {
       // don't pass zero unit when growth is to be maintained
-      // because it would reset everything to zero and lose the growth profile
-      flowForecastingStore.setGrowthValue('price', 0, unitPrice, preserveGrowth);
+      // because it would reset all values to zero and lose the growth profile
+      const forecast = update(values.forecast,
+        {
+          'price': {
+            $set: flowForecastingStore.applyGrowth(values.forecast.price, 0, unitPrice, preserveGrowth)
+          }
+        }
+      );
+      setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
     }
   };
 
-  onGrowthUpdated = (data, growthKey, dataIndex) => {
+  const onGrowthUpdated = ({ values, setFieldValue }) => (data, growthKey, dataIndex) => {
 
-    const { flowForecastingStore } = this.props;
-    // replace entire row for record to be marked as dirty
-    flowForecastingStore.setGrowthValue(growthKey, dataIndex, data.value, this.state.preserveGrowth);
-  };
-
-  onChange = name => event => {
-
-    let { target: { value } } = event;
-    // TODO remove this prop. Not in use anywhere
-    if (name === 'assetUsefulLife') {
-      value = parseFloat(value) || value || '';
-      this.props.properties[name] = value;
-      this.isValid(name, value)
-    } else if(name === 'preserveGrowth') {
-      this.setState(({ preserveGrowth}) => {
-        return { preserveGrowth: !preserveGrowth };
-      });
-    }
-  };
-
-  isValid = (name, value) => {
-
-    let assetUsefulLifeError;
-
-    // TODO remove this prop. Not in use anywhere
-    if (name === 'assetUsefulLife') {
-      if (!String(value).length) {
-        assetUsefulLifeError = 'Useful Life is required';
+    const forecast = update(values.forecast,
+      {
+        [growthKey]: {
+          $set: flowForecastingStore.applyGrowth(values.forecast[growthKey], dataIndex, data.value, preserveGrowth)
+        }
       }
-      if (value < 0) {
-        assetUsefulLifeError = 'Value must be positive';
-      }
-    }
-    this.setState({ assetUsefulLifeError });
-    return !assetUsefulLifeError;
-  };
-
-  onSave = () => {
-
-    const { properties, pricing, forecasting, match, flowStore, flowPricingStore, flowForecastingStore } = this.props;
-    const flowId = match.params.flowId;
-
-    if (properties.isDirty) {
-
-      properties.submit();
-      flowStore.updateById(flowId, properties.model);
-    }
-    if (pricing.isDirty) {
-
-      pricing.submit();
-      const data = copy(pricing.model, ['cash', 'recognition', 'invoice']);
-      flowPricingStore.updateByFlowId(flowId, data);
-    }
-    if (forecasting.isDirty) {
-
-      forecasting.submit();
-      flowForecastingStore.updateByFlowId(flowId, forecasting.model);
-    }
-  };
-
-  onReset = () => {
-
-    this.props.properties.reset();
-    this.props.pricing.reset();
-    this.props.forecasting.reset();
-  };
-
-  render() {
-
-    const { viewType, showSeasonality, preserveGrowth, assetUsefulLifeError } = this.state;
-
-    const {
-      classes,
-      flowId,
-      properties,
-      pricing,
-      forecasting,
-      loadingProperties,
-      loadingPricing,
-      loadingGrowth,
-      updatingProperties,
-      updatingPricing,
-      updatingForecasting,
-      flowStore
-    } = this.props;
-
-    const isDirty = properties.isDirty || pricing.isDirty || forecasting.isDirty;
-    const updating = updatingProperties || updatingPricing || updatingForecasting;
-    const loading = loadingProperties || loadingPricing || loadingGrowth;
-    const capitalizedAsset = flowStore.isCapitalizedAsset(properties);
-
-    return (
-      <React.Fragment>
-        <div className={classes.root}>
-          <Card className={classes.view}>
-            <CardContent className={classes.viewBody}>
-              <Grid container spacing={24}>
-                <Grid item xs={12}>
-                  <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
-                </Grid>
-
-                {capitalizedAsset &&
-                <Grid item xs={12}>
-                  <Typography variant="subtitle1"><FormattedMessage id="flows.common.assetUsefulLife.label"/></Typography>
-                  <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>
-                  <TextField
-                    type="number"
-                    margin="none"
-                    helperText={assetUsefulLifeError}
-                    InputLabelProps={{ shrink: true }}
-                    InputProps={{
-                      endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption"><FormattedMessage id="flows.pricing.years.label"/></Typography></InputAdornment>
-                    }}
-                    error={!!assetUsefulLifeError}
-                    value={String(properties.assetUsefulLife) || ''}
-                    onChange={this.onChange('assetUsefulLife')}
-                  />
-                </Grid>
-                }
-                <Grid item xs={12}>
-                  <Typography variant="subtitle1">
-                    <FormattedMessage id="flows.pricing.title" />
-                    <HelpIcon placement="right" text="Description tbd." />
-                  </Typography>
-                  <Typography variant="body1">
-                    Define the pricing schedule for a single unit represented by this flow. All totals should be equal
-                  </Typography>
-                </Grid>
-                <Grid item xs={12}>
-
-                  <PricingTable
-                    preserveGrowth={preserveGrowth}
-                    onRowUpdated={this.onPricingUpdated}
-                  />
-
-                </Grid>
-
-                <Grid item xs={12}>
-                  <Toolbar disableGutters>
-                    <Typography variant="subtitle1">
-                      <FormattedMessage id="flows.forecasting.title" />
-                      <HelpIcon placement="right" text="Description tbd." />
-                    </Typography>
-                    <div style={{flex: 1}} />
-
-                    <FormControlLabel
-                      control={
-                        <Switch
-                          checked={preserveGrowth}
-                          onChange={this.onChange('preserveGrowth')}
-                          value={true}
-                          // color="primary"
-                        />
-                      }
-                      label="Preserve growth on change"
-                    />
-                    <Chip
-                      label="Edit Seasonality"
-                      variant={'outlined'}
-                      color={'default'}
-                      className={classes.toolbarButton}
-                      onClick={this.onToggleEditSeasonality} />
-                  </Toolbar>
-
-                  <Seasonality flowId={flowId} open={showSeasonality} onClose={this.onToggleEditSeasonality} />
-
-                  <GrowthTable
-                    viewType={viewType}
-                    preserveGrowth={preserveGrowth}
-                    onRowUpdated={this.onGrowthUpdated}
-                  />
-
-                </Grid>
-
-                <Grid item xs={12} className={classes.actionBar}>
-                  <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!isDirty}>
-                    <FormattedMessage id="common.actions.reset" />
-                  </Button>
-                  <Button variant="contained" color="primary" onClick={this.onSave} className={classes.button} disabled={!isDirty}>
-                    {!updating ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
-                  </Button>
-                </Grid>
-              </Grid>
-
-              { loading &&
-              <CircularProgress color="inherit" className={classes.buttonProgress} />
-              }
-            </CardContent>
-          </Card>
-
-        </div>
-      </React.Fragment>
     );
-  }
+    setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
+  };
 
-}
+  const onSubmit = (values, { setSubmitting, resetForm }) => {
+    flowStore.updateById(values.id, values)
+      .then(() => flowStore.getById(values.id))
+      .finally(() => {
+        resetForm(values);
+        setSubmitting(false);
+      });
+  };
+
+  // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
+  const isLoan = flow.type === 'loan';
+
+  return (
+    <Observer>
+      {() => (
+        <Formik
+          enableReinitialize
+          initialValues={toJson(flow)}
+          validationSchema={FlowSchema}
+          onSubmit={onSubmit}
+        >
+          {({ values, dirty, isValid, isSubmitting, handleReset, setFieldValue }) => (
+            <Form>
+              <div className={classes.root}>
+                <Card className={classes.view}>
+                  <CardContent className={classes.viewBody}>
+                    <Grid container spacing={24}>
+                      <Grid item xs={12}>
+                        <Typography variant="body1">Filling out the grid below will translate your business flows into financial statements.</Typography>
+                      </Grid>
+
+                      {/* {capitalizedAsset &&
+                        <Grid item xs={12}>
+                          <Typography variant="subtitle1"><FormattedMessage id="flows.common.assetUsefulLife.label" /></Typography>
+                          <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>
+                          <TextField
+                            type="number"
+                            margin="none"
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption"><FormattedMessage id="flows.pricing.years.label" /></Typography></InputAdornment>
+                            }}
+                            value={String(flow.assetUsefulLife) || ''}
+                            onChange={onChange('assetUsefulLife')}
+                          />
+                        </Grid>
+                      } */}
+                      {isLoan && <>
+                        <Grid item xs={12}>
+                          <Typography variant="subtitle1">
+                            <FormattedMessage id="flows.loanSettings.title" />
+                            <HelpIcon placement="right" text="Description tbd." />
+                          </Typography>
+                          <Typography variant="body1">
+                            Use the parameters below to customized the loan.
+                          </Typography>
+                        </Grid>
+                        <Grid item xs={12}>
+
+                        </Grid>
+                      </>
+                      }
+
+                      {!isLoan && <>
+                        <Grid item xs={12}>
+                          <Typography variant="subtitle1">
+                            <FormattedMessage id="flows.pricing.title" />
+                            <HelpIcon placement="right" text="Description tbd." />
+                          </Typography>
+                          <Typography variant="body1">
+                            Define the pricing schedule for a single unit represented by this flow. All totals should be equal
+                          </Typography>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <PricingTable
+                            values={values}
+                            preserveGrowth={preserveGrowth}
+                            onRowUpdated={onPricingUpdated({ values, setFieldValue })}
+                          />
+
+                        </Grid>
+                      </>
+                      }
+
+                      <Grid item xs={12}>
+                        <Toolbar disableGutters>
+                          <Typography variant="subtitle1">
+                            <FormattedMessage id="flows.forecasting.title" />
+                            <HelpIcon placement="right" text="Description tbd." />
+                          </Typography>
+                          <div style={{ flex: 1 }} />
+
+                          <FormControlLabel
+                            control={
+                              <Switch
+                                checked={preserveGrowth}
+                                onChange={v => setPreserveGrowth(v)}
+                                value={true}
+                              />
+                            }
+                            label="Preserve growth on change"
+                          />
+                          <Chip
+                            label="Edit Seasonality"
+                            variant={'outlined'}
+                            color={'default'}
+                            className={classes.toolbarButton}
+                            onClick={onToggleEditSeasonality} />
+                        </Toolbar>
+
+                        <Seasonality flowId={flowId} open={showSeasonality} onClose={onToggleEditSeasonality} />
+
+                        <GrowthTable
+                          values={values}
+                          viewType={viewType}
+                          preserveGrowth={preserveGrowth}
+                          onRowUpdated={onGrowthUpdated({ values, setFieldValue })}
+                        />
+
+                      </Grid>
+
+                      <Grid item xs={12} className={classes.actionBar}>
+                        <Button color="primary" onClick={handleReset} className={classes.button} disabled={!dirty || isSubmitting}>
+                          <FormattedMessage id="common.actions.reset" />
+                        </Button>
+                        <Button type="submit" variant="contained" color="primary" className={classes.button} disabled={!isValid || !dirty || isSubmitting}>
+                          {!isSubmitting ? <FormattedMessage id="common.actions.save" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+                        </Button>
+                      </Grid>
+                    </Grid>
+
+                    {loading &&
+                      <CircularProgress color="inherit" className={classes.buttonProgress} />
+                    }
+                  </CardContent>
+                </Card>
+              </div>
+            </Form>
+          )}
+        </Formik>
+      )}
+    </Observer>
+  );
+};
 
 FlowPricing.propTypes = {
   classes: PropTypes.object.isRequired,
@@ -340,6 +275,6 @@ FlowPricing.propTypes = {
 };
 
 export default compose(
-  withStyles(styles),
+  inject(mapStateToProps),
   injectIntl
 )(FlowPricing);

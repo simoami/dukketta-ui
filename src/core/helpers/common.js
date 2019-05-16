@@ -163,3 +163,12 @@ export function stringDateWithOffset(date, offset = 0) {
 export function numberRange(start, length) {
   return Array.from({ length }, (v, k) => k + start);
 }
+
+/**
+ * Sums the elements of a given array and return the total
+ * @param {array} list The list to sum up
+ * @returns {number} The total of the sum
+ */
+export function sumList(list = []) {
+  return list.reduce((a, b) => a + b, 0);
+}

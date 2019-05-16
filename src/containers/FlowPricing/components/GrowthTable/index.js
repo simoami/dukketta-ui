@@ -84,18 +84,10 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  project: stores.projectStore.item,
-  forecasting: stores.flowForecastingStore.viewModel,
-  cashTotal: stores.flowPricingStore.cashTotal,
-  projectStore: stores.projectStore,
+  // cashTotal: stores.flowPricingStore.cashTotal,
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
-  properties: stores.flowStore.viewModel,
-  updatingProperties: stores.flowStore.updating,
-  updatingForecasting: stores.flowForecastingStore.updating,
-  flowStore: stores.flowStore,
-  flowForecastingStore: stores.flowForecastingStore,
-  error: stores.flowForecastingStore.error
+  flowForecastingStore: stores.flowForecastingStore
 });
 
 @inject(mapStateToProps)
@@ -112,8 +104,8 @@ class Growth extends React.Component {
   getColumns() {
 
     const columns = [];
-    const { classes, project, viewType, flowForecastingStore } = this.props;
-    const startPeriod = project && project.startPeriod || '';
+    const { classes, values, viewType, flowForecastingStore } = this.props;
+    const startPeriod = values.project && values.project.startPeriod || '';
     const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
 
     columns.push(<TableColumn key="name"
@@ -124,7 +116,7 @@ class Growth extends React.Component {
       suppressSelection />);
 
     // const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
-    const zeroArray = flowForecastingStore.getZeroArray((project && project.forecastYears) || 1);
+    const zeroArray = flowForecastingStore.getZeroArray((values.project && values.project.forecastYears) || 1);
 
     zeroArray.forEach((v, index) => {
       const key = `p${index + 1}`;
@@ -150,20 +142,20 @@ class Growth extends React.Component {
   };
 
   getRowCount = () => {
-    if (!Object.keys(this.props.forecasting.model).length) {
+    const { values: { forecast } } = this.props;
+    if (!Object.keys(forecast).length) {
       return 0;
     }
     return 2;
   };
 
   generateRows = () => {
-
-    const { forecasting } = this.props;
+    const { values: { forecast } } = this.props;
     const rows = [
       { key: 'price', name: 'Price'},
       { key: 'quantity', name: 'Quantity'}
     ];
-    forecasting.price.forEach((v, index) => {
+    forecast.price.forEach((v, index) => {
 
       const price = v || 0;
       rows[0][`data${index+1}`] = {
@@ -171,7 +163,7 @@ class Growth extends React.Component {
       };
       rows[0][`p${index+1}`] = price;
     });
-    forecasting.quantity.forEach((v, index) => {
+    forecast.quantity.forEach((v, index) => {
 
       const quantity = v || 0;
       rows[1][`data${index+1}`] = {
@@ -243,10 +235,10 @@ class Growth extends React.Component {
 
   onRowUpdated = ({ rowIdx, cellKey, updated }) => {
 
-    const { forecasting } = this.props;
+    const { values: { forecast } } = this.props;
     const dataIndex = cellKey.substr(1) - 1;
     const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
-    const rowValues = forecasting[growthKey].toJSON(); // copy existing row data
+    const rowValues = forecast[growthKey]; // copy existing row data
     // if (growthKey === 'price') {
     //   // first price value inherits from the pricing cash total
     //   rowValues[0] = cashTotal;
@@ -374,6 +366,13 @@ class Growth extends React.Component {
 
 Growth.propTypes = {
   classes: PropTypes.object.isRequired,
+  values: PropTypes.shape({
+    project: PropTypes.object.isRequired,
+    forecast: PropTypes.shape({
+      price: PropTypes.arrayOf(PropTypes.number).isRequired,
+      quantity: PropTypes.arrayOf(PropTypes.number).isRequired
+    })
+  }),
   viewType: PropTypes.string.isRequired,
   preserveGrowth: PropTypes.bool.isRequired,
   onRowUpdated: PropTypes.func

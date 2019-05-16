@@ -32,18 +32,21 @@ export default class FlowPricingStore {
   }
 
   @computed get cashTotal() {
+    console.warn('cashTotal is deprecated')
     const pricing = this.viewModel;
     const pricingData = pricing.cash;
     return pricingData.reduce((a, b) => a + b, 0);
   }
 
   @computed get recognitionTotal() {
+    console.warn('recognitionTotal is deprecated')
     const pricing = this.viewModel;
     const pricingData = pricing.recognition;
     return pricingData.reduce((a, b) => a + b, 0);
   }
 
   @computed get invoiceTotal() {
+    console.warn('invoiceTotal is deprecated')
     // key can either be cash, depreciation or invoice
     const pricing = this.viewModel;
     const pricingData = pricing.invoice;
@@ -124,6 +127,7 @@ export default class FlowPricingStore {
   // private
   @action.bound
   setPricing(pricing) {
+    console.warn('setPricing is deprecated')
     // this.viewModel.reset();
     this.pricing = pricing;
     this._viewModel = createViewModel(this.pricing);
@@ -131,6 +135,7 @@ export default class FlowPricingStore {
 
   @action.bound
   setPricingScope(size) {
+    console.warn('setPricingScope is deprecated')
     const keys = Object.keys(this.viewModel.model);
     keys.forEach((key) => {
       const months = this.viewModel[key].length;
@@ -154,12 +159,40 @@ export default class FlowPricingStore {
 
   @action.bound
   setPricingElement(key, schedule) {
+    console.warn('setPricingElement is deprecated')
     this.viewModel[key] = schedule;
     const keys = Object.keys(this.viewModel.model);
     const maxKeyIndex = keys.reduce((maxI,key,i,arr) => this.viewModel[key].length > this.viewModel[arr[maxI]].length ? i : maxI, 0);
     const maxSize = Math.floor((this.viewModel[keys[maxKeyIndex]].length - 1) / 12) + 1;
     this.setPricingScope(maxSize);
   }
+
+  adjustLength(pricing) {
+    const keys = Object.keys(pricing);
+    const maxKeyIndex = keys.reduce((maxI, key, i, arr) => pricing[key].length > pricing[arr[maxI]].length ? i : maxI, 0);
+    const maxSize = Math.floor((pricing[keys[maxKeyIndex]].length - 1) / 12) + 1;
+    return this.applyLength(pricing, maxSize);
+  }
+
+  applyLength(pricing, size) {
+    const keys = Object.keys(pricing);
+    keys.forEach((key) => {
+      const months = pricing[key].length;
+      const diff = size * 12 - months;
+      if (diff === 0) {
+        return;
+      }
+      if (diff > 0) {
+        // append zeros
+        pricing[key] = this.viewModel[key].concat(this.getZeroArray(diff));
+      } else {
+        // trim arrays
+        pricing[key] = this.viewModel[key].slice(0, (months + diff));
+      }
+    });
+    return pricing;
+  }
+
 
   @action.bound
   clearPricing(key) {

@@ -80,6 +80,7 @@
   "flows.pricing.recognition.inflow.description": "C'est le moment où vous engagez le coût de la fourniture de votre produit ou service.",
   "flows.pricing.recognition.outflow.description": "C'est le moment où vous engagez le coût d'un produit ou d'un service qui vous est fourni.",
   "flows.pricing.invoice.outflow.description": "C'est à ce moment-là que vous recevez la facture. Cela peut arriver à tout moment pendant une transaction, mais souvent avant la livraison du produit ou du service.",
+  "flows.loanSettings.title": "Structure du prêt",
   "flows.addFlow.steps.selectSetting": "Sélectionner le réglage du flux",
   "flows.addFlow.steps.configure": "Configurer le flux",
   "flows.addFlow.steps.review": "Révision",

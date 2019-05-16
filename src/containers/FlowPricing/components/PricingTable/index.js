@@ -105,19 +105,10 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  project: stores.entityStore.item && stores.entityStore.item.project,
   pricing: stores.flowPricingStore.viewModel,
   years: stores.flowPricingStore.years,
-  selectedItem: stores.viewStore.selected,
-  properties: stores.flowStore.viewModel,
-  updatingProperties: stores.flowStore.updating,
-  updatingForecasting: stores.flowForecastingStore.updating,
-  projectStore: stores.projectStore,
   viewStore: stores.viewStore,
-  flowStore: stores.flowStore,
-  flowPricingStore: stores.flowPricingStore,
-  flowForecastingStore: stores.flowForecastingStore,
-  error: stores.flowForecastingStore.error
+  flowPricingStore: stores.flowPricingStore
 });
 
 @inject(mapStateToProps)
@@ -134,7 +125,7 @@ class PricingTable extends React.Component {
 
   getColumns() {
     const columns = [];
-    const { classes, pricing } = this.props;
+    const { classes, values: { pricing } } = this.props;
 
     columns.push(<TableColumn key="name" headerName=" " width={140} headerClass={classes.yearHeader} pinned cellRenderer={this.nameCellRenderer} headerRenderer={this.yearsHeaderRenderer} suppressSelection />);
     { (pricing.cash || []).forEach((v, index) => {
@@ -167,8 +158,8 @@ class PricingTable extends React.Component {
   };
 
   getRowCount = () => {
-
-    if (Object.keys(this.props.pricing.model).length === 0) {
+    const { values: { pricing } } = this.props;
+    if (Object.keys(pricing).length === 0) {
       return 0;
     }
     return Object.keys(this.pricingKeys).length;
@@ -176,7 +167,7 @@ class PricingTable extends React.Component {
 
   generateRows = () => {
 
-    const { pricing } = this.props;
+    const { values: { pricing } } = this.props;
     const builderFn = (arr, v, index) => {
       arr[`m${index+1}`] = v;
       return arr;
@@ -278,7 +269,7 @@ class PricingTable extends React.Component {
 
   onPricingUpdated = ({ rowIdx, cellKey, updated }) => {
 
-    const { pricing } = this.props;
+    const { values: { pricing } } = this.props;
     const dataIndex = cellKey.substr(1) - 1;
     const key = this.pricingKeys[rowIdx]; // map row index to pricing key (cash, recognition, invoice
     const rowData = [...pricing[key]]; // copy existing row data
@@ -424,6 +415,13 @@ class PricingTable extends React.Component {
 
 PricingTable.propTypes = {
   classes: PropTypes.object.isRequired,
+  values: PropTypes.shape({
+    pricing: PropTypes.shape({
+      cash: PropTypes.arrayOf(PropTypes.number).isRequired,
+      recognition: PropTypes.arrayOf(PropTypes.number).isRequired,
+      invoice: PropTypes.arrayOf(PropTypes.number).isRequired
+    })
+  }),
   preserveGrowth: PropTypes.bool.isRequired,
   onRowUpdated: PropTypes.func
 };

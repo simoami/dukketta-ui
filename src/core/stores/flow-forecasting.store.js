@@ -107,7 +107,7 @@ export default class FlowForecastingStore {
 
   @action.bound
   setForecastingScope(size) {
-
+    console.warn('setForecastingScope is deprecated')
     const keys = Object.keys(this.viewModel.model);
     keys.forEach((key) => {
       const years = Math.ceil(this.viewModel[key].length / 12);
@@ -139,26 +139,41 @@ export default class FlowForecastingStore {
     return { type, value };
   }
 
-  @action.bound
-  setGrowthValues(key, growth) {
-    this.viewModel[key] = growth;
-    const keys = Object.keys(this.viewModel.model);
-    const maxKeyIndex = keys.reduce((maxI,key,i,arr) => this.viewModel[key].length > this.viewModel[arr[maxI]].length ? i : maxI, 0);
-    const maxSize = Math.floor((this.viewModel[keys[maxKeyIndex]].length - 1) / 12) + 1;
-    this.setForecastingScope(maxSize);
+  adjustLength(source) {
+    const keys = Object.keys(source);
+    const maxKeyIndex = keys.reduce((maxI,key,i,arr) => source[key].length > source[arr[maxI]].length ? i : maxI, 0);
+    const maxSize = Math.floor((source[keys[maxKeyIndex]].length - 1) / 12) + 1;
+    return this.applyLength(source, maxSize);
   }
 
-  @action.bound
-  setGrowthValue(key, index, value, preserveGrowth) {
+  applyLength(source, size) {
+    const keys = Object.keys(source);
+    keys.forEach((key) => {
+      const years = Math.ceil(source[key].length / 12);
+      const diff = size - years;
+      if (diff === 0) {
+        return;
+      }
+      if (diff > 0) {
+        // append zeros
+        source[key] = source[key].concat(this.getZeroArray(diff * 12));
+      } else {
+        // trim arrays
+        source[key] = source[key].slice(0, (years + diff) * 12);
+      }
+    });
+    return source;
+  }
 
-    const growth = [...this.viewModel[key]]; // copy existing row data
+
+  applyGrowth(source, index, value, preserveGrowth) {
 
     function calculateNewValue(data, value) {
       const newValue =  data.type === 'percent' ? value * (1 + data.value) : value + data.value;
       // round to 3 decimal digits
       return Math.round(newValue * 1000) / 1000;
     }
-
+    const growth = [...source];
     if (preserveGrowth) {
       const currentValue = growth[index];
       // capture the existing growth ratios for p[index + 1] and up.
@@ -173,11 +188,10 @@ export default class FlowForecastingStore {
           return acc;
         }, [value])
       );
-      this.setGrowthValues(key, newGrowth);
-      return;
+      return newGrowth;
     }
     growth[index] = value; // change cell data in row.
-    this.setGrowthValues(key, growth);
+    return growth;
   }
 
   @action.bound

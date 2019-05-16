@@ -75,6 +75,8 @@
   "flows.pricing.recognition.inflow.description": "This is when you incur the cost of delivering your product or service.",
   "flows.pricing.recognition.outflow.description": "This is when you incur the cost of a product or service delivered to you.",
   "flows.pricing.invoice.outflow.description": "This is when you receive the bill.  It can happen anytime during a transaction but often it occurs prior to delivery of the product or service.",
+  
+  "flows.loanSettings.title": "Loan Structure",
 
   "flows.addFlow.steps.selectSetting": "Select flow setting",
   "flows.addFlow.steps.configure": "Configure flow",
