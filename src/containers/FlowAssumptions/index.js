@@ -70,7 +70,7 @@ const mapStateToProps = stores => ({
   flowForecastingStore: stores.flowForecastingStore
 });
 
-const FlowPricing = ({
+const FlowAssumptions = ({
   flowId,
   flow,
   loading,
@@ -269,7 +269,7 @@ const FlowPricing = ({
   );
 };
 
-FlowPricing.propTypes = {
+FlowAssumptions.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string
 };
@@ -277,4 +277,4 @@ FlowPricing.propTypes = {
 export default compose(
   inject(mapStateToProps),
   injectIntl
-)(FlowPricing);
+)(FlowAssumptions);
