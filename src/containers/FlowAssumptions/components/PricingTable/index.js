@@ -3,6 +3,8 @@ import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import classnames             from 'classnames';
+import update from 'immutability-helper';
+import { sumList, getZeroArray } from 'core/helpers/common';
 
 // Components
 import {FormattedMessage, FormattedNumber} from 'react-intl';
@@ -105,8 +107,6 @@ const styles = theme => ({
 });
 
 const mapStateToProps = stores => ({
-  pricing: stores.flowPricingStore.viewModel,
-  years: stores.flowPricingStore.years,
   viewStore: stores.viewStore,
   flowPricingStore: stores.flowPricingStore
 });
@@ -140,16 +140,9 @@ class PricingTable extends React.Component {
   }
 
   getRowTotal = (rowData, column, rowIdx) => {
-
+    const { values: { pricing } } = this.props;
     const key = this.pricingKeys[rowIdx];
-    let total = 0;
-    if (key === 'cash') {
-      total = this.props.flowPricingStore.cashTotal;
-    } else if (key === 'recognition') {
-      total = this.props.flowPricingStore.recognitionTotal;
-    } else if (key === 'invoice') {
-      total = this.props.flowPricingStore.invoiceTotal;
-    }
+    let total = sumList(pricing[key]);
     return { column, total, key, rowIdx };
   };
 
@@ -206,7 +199,8 @@ class PricingTable extends React.Component {
 
   yearsHeaderRenderer = () => {
 
-    const { classes, years, viewStore: { isFlowPricingYearsMenuShown } } = this.props;
+    const { classes, values: { pricing }, viewStore: { isFlowPricingYearsMenuShown }, flowPricingStore } = this.props;
+    const years = flowPricingStore.getYears(pricing);
     const description = <FormattedMessage id="flows.pricing.timespan.label"/>;
     return (
       <Tooltip classes={{popper: classes.tooltip }} id="tooltip-flow-pricing-years-label" placement="top" title={description}>
@@ -317,29 +311,42 @@ class PricingTable extends React.Component {
   };
 
   onSelectYear = years => () => {
-
-    this.props.viewStore.toggleFlowPricingYearsMenu();
-    this.props.flowPricingStore.setPricingScope(years);
+    const { values: { pricing }, viewStore, flowPricingStore, setFieldValue } = this.props;
+    viewStore.toggleFlowPricingYearsMenu();
+    setFieldValue('pricing', flowPricingStore.applyLength(pricing, years));
   };
 
   onApplyPricingSchedule = (schedule) => {
 
-    const key = this.props.viewStore.selected.key;
-    this.props.flowPricingStore.setPricingElement(key, schedule);
+    const { values, viewStore, flowPricingStore, setFieldValue } = this.props;
+    const key = viewStore.selected.key;
+    const pricing = update(
+      values.pricing,
+      {
+        [key]: { $set: schedule }
+      }
+    );
+    setFieldValue('pricing', flowPricingStore.adjustLength(pricing));
   };
 
   onClearRowValues = () => {
 
-    const { flowPricingStore, viewStore } = this.props;
+    const { values, flowPricingStore, viewStore, setFieldValue } = this.props;
     const key = viewStore.selected.key;
-    flowPricingStore.clearPricing(key);
+    const pricing = update(
+      values.pricing,
+      {
+        [key]: { $set: getZeroArray(values.pricing[key].length) }
+      }
+    );
+    setFieldValue('pricing', flowPricingStore.adjustLength(pricing));
     viewStore.toggleFlowPricingContextMenu();
   };
 
   render() {
 
-    const { viewStore, flowPricingStore } = this.props;
-    const unitPrice = flowPricingStore.cashTotal;
+    const { values: { pricing }, viewStore } = this.props;
+    const unitPrice = sumList(pricing.cash);
     const rowCount = this.getRowCount();
 
     if (rowCount) {
@@ -423,7 +430,8 @@ PricingTable.propTypes = {
     })
   }),
   preserveGrowth: PropTypes.bool.isRequired,
-  onRowUpdated: PropTypes.func
+  onRowUpdated: PropTypes.func,
+  setFieldValue: PropTypes.func
 };
 
 export default withStyles(styles)(PricingTable);

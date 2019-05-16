@@ -165,6 +165,15 @@ export function numberRange(start, length) {
 }
 
 /**
+ * Generate an array of zero values
+ * @param {number} size The size of the array to generate
+ * @returns {number[]}
+ */
+export function getZeroArray(size) {
+  return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
+}
+
+/**
  * Sums the elements of a given array and return the total
  * @param {array} list The list to sum up
  * @returns {number} The total of the sum

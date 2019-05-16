@@ -2,6 +2,7 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
+import update from 'immutability-helper';
 
 // Components
 import { FormattedNumber }    from 'react-intl';
@@ -375,7 +376,8 @@ Growth.propTypes = {
   }),
   viewType: PropTypes.string.isRequired,
   preserveGrowth: PropTypes.bool.isRequired,
-  onRowUpdated: PropTypes.func
+  onRowUpdated: PropTypes.func,
+  setFieldValue: PropTypes.func
 };
 
 export default withStyles(styles)(Growth);

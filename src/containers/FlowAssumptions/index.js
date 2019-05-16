@@ -201,6 +201,7 @@ const FlowAssumptions = ({
                           <PricingTable
                             values={values}
                             preserveGrowth={preserveGrowth}
+                            setFieldValue={setFieldValue}
                             onRowUpdated={onPricingUpdated({ values, setFieldValue })}
                           />
 
@@ -240,6 +241,7 @@ const FlowAssumptions = ({
                           values={values}
                           viewType={viewType}
                           preserveGrowth={preserveGrowth}
+                          setFieldValue={setFieldValue}
                           onRowUpdated={onGrowthUpdated({ values, setFieldValue })}
                         />
 
@@ -270,7 +272,6 @@ const FlowAssumptions = ({
 };
 
 FlowAssumptions.propTypes = {
-  classes: PropTypes.object.isRequired,
   flowId: PropTypes.string
 };
 

@@ -32,7 +32,7 @@ export default class FlowPricingStore {
   }
 
   @computed get cashTotal() {
-    console.warn('cashTotal is deprecated')
+    console.warn('cashTotal is deprecated. use common.sumList()')
     const pricing = this.viewModel;
     const pricingData = pricing.cash;
     return pricingData.reduce((a, b) => a + b, 0);
@@ -46,7 +46,7 @@ export default class FlowPricingStore {
   }
 
   @computed get invoiceTotal() {
-    console.warn('invoiceTotal is deprecated')
+    console.warn('invoiceTotal is deprecated. use common.sumList()')
     // key can either be cash, depreciation or invoice
     const pricing = this.viewModel;
     const pricingData = pricing.invoice;
@@ -54,6 +54,7 @@ export default class FlowPricingStore {
   }
 
   @computed get years() {
+    console.warn('years is deprecated. use getYears()')
     const pricing = this.viewModel;
     const keys = Object.keys(pricing.model);
     const months = keys.reduce((x, k) => Math.max(x, pricing[k].length), 0);
@@ -135,7 +136,7 @@ export default class FlowPricingStore {
 
   @action.bound
   setPricingScope(size) {
-    console.warn('setPricingScope is deprecated')
+    console.warn('setPricingScope is deprecated. use applyLength')
     const keys = Object.keys(this.viewModel.model);
     keys.forEach((key) => {
       const months = this.viewModel[key].length;
@@ -159,7 +160,7 @@ export default class FlowPricingStore {
 
   @action.bound
   setPricingElement(key, schedule) {
-    console.warn('setPricingElement is deprecated')
+    console.warn('setPricingElement is deprecated, set element directly and use adjustLength()')
     this.viewModel[key] = schedule;
     const keys = Object.keys(this.viewModel.model);
     const maxKeyIndex = keys.reduce((maxI,key,i,arr) => this.viewModel[key].length > this.viewModel[arr[maxI]].length ? i : maxI, 0);
@@ -174,28 +175,34 @@ export default class FlowPricingStore {
     return this.applyLength(pricing, maxSize);
   }
 
-  applyLength(pricing, size) {
-    const keys = Object.keys(pricing);
+  applyLength(source, size) {
+    const keys = Object.keys(source);
+    const target = {};
     keys.forEach((key) => {
-      const months = pricing[key].length;
+      const months = source[key].length;
       const diff = size * 12 - months;
       if (diff === 0) {
-        return;
-      }
-      if (diff > 0) {
+        target[key] = source[key].slice();
+      } else if (diff > 0) {
         // append zeros
-        pricing[key] = this.viewModel[key].concat(this.getZeroArray(diff));
+        target[key] = source[key].concat(this.getZeroArray(diff));
       } else {
         // trim arrays
-        pricing[key] = this.viewModel[key].slice(0, (months + diff));
+        target[key] = source[key].slice(0, (months + diff));
       }
     });
-    return pricing;
+    return target;
   }
 
+  getYears(pricing) {
+    const keys = Object.keys(pricing);
+    const months = keys.reduce((x, k) => Math.max(x, pricing[k].length), 0);
+    return Math.ceil(months / 12);
+  }
 
   @action.bound
   clearPricing(key) {
+    console.warn('clearPricing is deprecated, use common.getZeroArray')
     this.viewModel[key] = this.getZeroArray(this.pricing[key].length);
   }
 
