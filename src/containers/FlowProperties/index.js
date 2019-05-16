@@ -74,6 +74,7 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
+  loading: stores.flowStore.loading,
   project: stores.flowStore.item && stores.flowStore.item.project,
   flowStore: stores.flowStore,
   error: stores.flowStore.error
@@ -106,13 +107,19 @@ class FlowProperties extends React.Component {
 
   render() {
 
-    const { classes, flow, project, intl, flowStore } = this.props;
-    const bsSubcategoryLabel = (flowStore.balanceSheetSubcategoryOptions
+    const { classes, flow, project, loading, intl, flowStore } = this.props;
+    const bsSubcategoryLabel = flow && (flowStore.balanceSheetSubcategoryOptions
       .find(v => v.id === flow.balanceSheetSubcategory) || {}).name
-    const plSubcategoryLabel = (flowStore.profitLossSubcategoryOptions
+    const plSubcategoryLabel = flow && (flowStore.profitLossSubcategoryOptions
       .find(v => v.id === flow.profitLossSubcategory) || {}).name
-    const offset = flow.startPeriod || 0;
+    const offset = (flow && flow.startPeriod) || 0;
     const stringDate = project && project.startPeriod ? stringDateWithOffset(parseDate(project.startPeriod), offset) : '';
+
+    if (!flow) {
+      return loading ?
+        <CircularProgress color="inherit" className={classes.buttonProgress} />
+        : null;
+    }
 
     return (
       <Formik
