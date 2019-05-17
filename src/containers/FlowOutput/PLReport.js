@@ -91,7 +91,7 @@ class PLReport extends React.Component {
         { !reportLoading && error &&
           <EmptyState {...emptyStateProps} />
         }
-        { !reportLoading && report && report.length === 0 &&
+        {!reportLoading && report && report.data && report.data.length === 0 &&
           <EmptyState {...noDataProps} />
         }
         { !reportLoading && report && report.data && report.data.length > 0 && this.getReport(report.data) }
