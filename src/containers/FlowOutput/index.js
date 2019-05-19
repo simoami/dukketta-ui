@@ -112,7 +112,7 @@ class FlowOutput extends React.Component {
     const currency = project && project.currency;
     const flowId = this.props.flowId;
     let startPeriod = (project && project.startPeriod && parseDate(project.startPeriod)) || new Date();
-    if (flow.startPeriod > 0) {
+    if (flow && flow.startPeriod > 0) {
       startPeriod.setMonth(startPeriod.getMonth() + flow.startPeriod);
     }
     const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
