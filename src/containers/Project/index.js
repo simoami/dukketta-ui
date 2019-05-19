@@ -2,9 +2,10 @@ import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import {Field, Form, Formik}  from 'formik';
-import { FormattedMessage }   from 'react-intl';
+import { FormattedMessage, FormattedDate }   from 'react-intl';
 import { withStyles }         from '@material-ui/core/styles';
-import { fieldToTextField }   from 'core/helpers/form';
+import { numberRange } from 'core/helpers/common';
+import { fieldToTextField } from 'core/helpers/form';
 import { ProjectSchema }      from 'core/helpers/validations';
 
 // Components
@@ -141,7 +142,8 @@ class Project extends React.Component {
 
     const projectId = project && project.id;
     const initialValues =  ProjectSchema.cast(project || {});
-    const yearCount = [1,2,3,4,5,6,7,8,9,10];
+    const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const months = numberRange(1, 12);
 
     return (
       <div className={classes.root}>
@@ -248,6 +250,28 @@ class Project extends React.Component {
                           >
                             <MenuItem value="usd">USD - US Dollars</MenuItem>
                             <MenuItem value="eur">EUR - Euros</MenuItem>
+                          </TextField>
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="fiscalStartMonth">
+                        {props => (
+                          <TextField
+                            select
+                            fullWidth
+                            margin="none"
+                            label="Fiscal Start Month"
+                            {...fieldToTextField(props)}
+                          >
+                            {months.map(m => (
+                              <MenuItem key={`fiscal-start-month-opt-${m}`} value={m}>
+                                <FormattedDate
+                                  value={new Date(2000,m-1,1)}
+                                  month='long'
+                                />
+                              </MenuItem>
+                            ))}
                           </TextField>
                         )}
                       </Field>

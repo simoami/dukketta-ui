@@ -21,6 +21,10 @@ export const ProjectSchema = Yup.object({
     .min(1)
     .default(1)
     .required(),
+  fiscalStartMonth: Yup.number()
+    .min(1)
+    .max(12)
+    .default(1),
   templateId: Yup.string()
     .nullable()
 }).noUnknown();
