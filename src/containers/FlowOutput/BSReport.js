@@ -105,7 +105,7 @@ class BSReport extends React.Component {
 BSReport.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string,
-  startPeriod: PropTypes.string,
+  startPeriod: PropTypes.instanceOf(Date),
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])

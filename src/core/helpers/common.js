@@ -198,6 +198,7 @@ export const getFiscalQuarter = (date, fiscalStartMonth = 1) => {
     lastMonth
   }
 }
+
 export const getFiscalYear = (date, fiscalStartMonth = 1) => {
   const month = date.getMonth()
   return date.getFullYear() + (month >= ((fiscalStartMonth + 10) % 12 + 1) ? 1 : 0)
@@ -219,6 +220,7 @@ export const getPeriodLabel = (period = 'yearly', startDate, offset = 0, fiscalS
     date.setDate(1);
     date.setMonth(0);
   }
+  const isFiscalYear = fiscalStartMonth > 1
   let fiscalYear;
   let fiscalQuarter;
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -226,15 +228,28 @@ export const getPeriodLabel = (period = 'yearly', startDate, offset = 0, fiscalS
     case 'monthly':
       date.setMonth(date.getMonth() + offset)
       fiscalYear = getFiscalYear(date, fiscalStartMonth);
+      if (isFiscalYear) {
+        return `${months[date.getMonth()]} ${fiscalYear} FY`
+      }
       return `${months[date.getMonth()]} ${fiscalYear}`
     case 'quarterly':
       date.setMonth(date.getMonth() + offset * 3)
       fiscalYear = getFiscalYear(date, fiscalStartMonth);
       fiscalQuarter = getFiscalQuarter(date, fiscalStartMonth);
       // return `${months[fiscalQuarter.firstMonth]}-${months[fiscalQuarter.lastMonth]} ${fiscalYear}`
+      if (isFiscalYear) {
+        return `Q${fiscalQuarter.quarter} ${fiscalYear} FY`
+      }
       return `Q${fiscalQuarter.quarter} ${fiscalYear}`
     default:
       date.setMonth(date.getMonth() + offset * 12)
+      if (isFiscalYear) {
+        fiscalYear = getFiscalYear(date, fiscalStartMonth)
+        // const fiscalYearShort = String(fiscalYear).substr(-2)
+        const fiscalNextYear = fiscalYear + 1
+        const fiscalNextYearShort = String(fiscalNextYear).substr(-2)
+        return `${fiscalYear} FY`
+      }
       return getFiscalYear(date, fiscalStartMonth);
   }
 }
