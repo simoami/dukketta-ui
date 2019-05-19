@@ -3,7 +3,7 @@ import PropTypes              from 'prop-types';
 import { inject, observer }   from 'mobx-react';
 import { withStyles }         from '@material-ui/core/styles';
 import update from 'immutability-helper';
-import { getZeroArray } from 'core/helpers/common';
+import { getZeroArray, getPeriodLabel, parseDate } from 'core/helpers/common'
 
 // Components
 import { FormattedNumber }    from 'react-intl';
@@ -106,8 +106,12 @@ class Growth extends React.Component {
 
     const columns = [];
     const { classes, values, viewType } = this.props;
-    const startPeriod = values.project && values.project.startPeriod || '';
-    const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
+    // const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
+    let startPeriod = values.project && values.project.startPeriod && parseDate(values.project.startPeriod) || new Date();
+    if (values.startPeriod > 0) {
+      startPeriod.setMonth(startPeriod.getMonth() + values.startPeriod);
+    }
+    const fiscalStartMonth = (values.project && values.project.fiscalStartMonth) || 1
 
     columns.push(<TableColumn key="name"
       headerName=" "
@@ -118,19 +122,18 @@ class Growth extends React.Component {
 
     // const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
     const zeroArray = getZeroArray((values.project && values.project.forecastYears) || 1);
+    const date = startPeriod ? parseDate(startPeriod) : '';
 
     zeroArray.forEach((v, index) => {
       const key = `p${index + 1}`;
-      const yearlyName = startYear > 0 ? startYear + index : `Y${index + 1}`;
-      const name = viewType === 'monthly' ? `M${index + 1}` : yearlyName;
+      const label = getPeriodLabel(viewType, date, index, fiscalStartMonth);
       const component = React.createElement(TableColumn, {
         key,
-        headerName: name,
+        headerName: label,
         width: 100,
         align: 'center',
         cellClass: classes.cellClass,
         cellRenderer: this.cellRenderer,
-        headerRenderer: this.periodHeaderRenderer,
         editable: this.checkCellEditable
       });
       columns.push(component);
@@ -214,24 +217,6 @@ class Growth extends React.Component {
     return <React.Fragment>
       {growthIcon}{valueSign}<FormattedNumber format={format} value={value} />
     </React.Fragment>;
-  };
-
-  periodHeaderRenderer = (column, index) => {
-
-    const { classes, viewType } = this.props;
-    if (viewType === 'yearly') {
-      return <span>{column.headerName}</span>
-    }
-    const year = Math.ceil((index + 1) / 12);
-    const month = (index % 12) + 1;
-    const monthLabel = `P${month}`;
-    const yearLabel = `Y${year}`;
-    return month === 1 ?
-      (<span>
-        <span className={classes.headerYear}>{yearLabel}</span>
-        <span className={classes.headerMonth}>{monthLabel}</span>
-      </span>) :
-      <span>{monthLabel}</span>;
   };
 
   onRowUpdated = ({ rowIdx, cellKey, updated }) => {

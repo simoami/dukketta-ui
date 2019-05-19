@@ -4,6 +4,7 @@ import { withStyles }         from '@material-ui/core/styles';
 import {inject, observer}     from 'mobx-react';
 import classNames             from 'classnames';
 import {Link}                 from 'react-router-dom';
+import { parseDate } from 'core/helpers/common'
 import Card                   from '@material-ui/core/Card';
 import CardContent            from '@material-ui/core/CardContent';
 import Toolbar                from '@material-ui/core/Toolbar';
@@ -116,8 +117,9 @@ class ReportWrapper extends React.Component {
     const { period, fullscreen, reportScope } = this.state;
 
     const currency = project && project.currency;
-    const startPeriod = project && project.startPeriod || '';
-    const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
+    const startPeriod = (project && project.startPeriod && parseDate(project.startPeriod)) || new Date();
+    const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
+    const startYear = startPeriod.getFullYear();
 
     return (
       <div>
@@ -142,13 +144,13 @@ class ReportWrapper extends React.Component {
             </IconButton>
             <ErrorBoundary>
               {reportType === 'pl' &&
-                <PLProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} scope={reportScope} />
+                <PLProjectReport projectId={projectId} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period} scope={reportScope} />
               }
               {reportType === 'cf' &&
-                <CFProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} scope={reportScope} />
+                <CFProjectReport projectId={projectId} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period} scope={reportScope} />
               }
               {reportType === 'bs' &&
-                <BSProjectReport projectId={projectId} startPeriod={startPeriod} currency={currency} period={period} scope={reportScope} />
+                <BSProjectReport projectId={projectId} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period} scope={reportScope} />
               }
             </ErrorBoundary>
 

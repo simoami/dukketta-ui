@@ -59,7 +59,7 @@ class PLProjectReport extends React.Component {
 
   getReport = (report) => {
 
-    const { startPeriod, currency, period } = this.props;
+    const { startPeriod, fiscalStartMonth, currency, period } = this.props;
     const entries = report.data;
     const columns = entries[0].total.length;
     const date = new Date(report.date + '.000Z');
@@ -72,7 +72,7 @@ class PLProjectReport extends React.Component {
           subtitle="Profit & Loss"
           meta={'2019 — 2024'}
         />
-        <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
+        <Report columns={columns} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period}>
           { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
         </Report>
         <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
@@ -107,7 +107,8 @@ class PLProjectReport extends React.Component {
 PLProjectReport.propTypes = {
   classes: PropTypes.object.isRequired,
   projectId: PropTypes.string,
-  startPeriod: PropTypes.string,
+  startPeriod: PropTypes.instanceOf(Date),
+  fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])

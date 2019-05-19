@@ -1,7 +1,7 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
-
+import { getPeriodLabel, parseDate }     from 'core/helpers/common'
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
@@ -41,18 +41,18 @@ const styles = theme => ({
 class ReportHeaderRow extends React.PureComponent {
 
   getCells(config) {
-    const { classes, columns, period, startPeriod } = this.props;
+    const { classes, columns, period, startPeriod, fiscalStartMonth } = this.props;
     const cells = [];
-    const prefix = (!period || period === 'yearly') ? 'Y' : (period === 'quarterly' ? 'Q' : 'M');
-    const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
+    const date = startPeriod ? parseDate(startPeriod) : '';
     for(let i=0; i < columns; i++) {
+      const label = getPeriodLabel(period, date, i, fiscalStartMonth);
       cells.push(<div
         key={`data-cell-${i}`}
         className={classes.column}
         style={{
           width: config.columnWidth
         }}>
-        { (prefix === 'M' || prefix === 'Q' || startYear === 0) ? `${prefix}${i+1}` : startYear + i }
+        { label }
       </div>);
     }
     return cells;
@@ -91,8 +91,9 @@ ReportHeaderRow.propTypes = {
   titleWidth: PropTypes.number,
   description: PropTypes.string,
   columns: PropTypes.number,
-  startPeriod: PropTypes.string,
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+  startPeriod: PropTypes.instanceOf(Date),
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  fiscalStartMonth: PropTypes.number
 };
 
 ReportHeaderRow.defaultProps = {

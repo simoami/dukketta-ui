@@ -1,5 +1,6 @@
 import React                  from 'react';
 import PropTypes              from 'prop-types';
+import { parseDate } from 'core/helpers/common'
 import { withStyles }         from '@material-ui/core/styles';
 import { inject, observer }   from 'mobx-react';
 
@@ -66,7 +67,7 @@ const styles = theme => ({
 const WrappedTabContainer = withStyles(styles)(TabContainer);
 
 const mapStateToProps = stores => ({
-  project: stores.entityStore.item && stores.entityStore.item.project
+  flow: stores.flowStore.item
 });
 
 @inject(mapStateToProps)
@@ -105,13 +106,17 @@ class FlowOutput extends React.Component {
 
   render() {
 
-    const { classes, project } = this.props;
+    const { classes, flow } = this.props;
     const { tab, period } = this.state;
+    const project = flow && flow.project;
     const currency = project && project.currency;
     const flowId = this.props.flowId;
-    const startPeriod = project && project.startPeriod || '';
-    const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
-
+    let startPeriod = (project && project.startPeriod && parseDate(project.startPeriod)) || new Date();
+    if (flow.startPeriod > 0) {
+      startPeriod.setMonth(startPeriod.getMonth() + flow.startPeriod);
+    }
+    const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
+    const startYear = startPeriod.getFullYear();
 
     return (
       <React.Fragment>
@@ -146,17 +151,17 @@ class FlowOutput extends React.Component {
                 <ErrorBoundary>
                   {tab === 0 &&
                   <WrappedTabContainer>
-                    <PLReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
+                    <PLReport flowId={flowId} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                   {tab === 1 &&
                   <WrappedTabContainer>
-                    <CFReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
+                    <CFReport flowId={flowId} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                   {tab === 2 &&
                   <WrappedTabContainer>
-                    <BSReport flowId={flowId} startPeriod={startPeriod} currency={currency} period={period} />
+                    <BSReport flowId={flowId} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period} />
                   </WrappedTabContainer>
                   }
                 </ErrorBoundary>

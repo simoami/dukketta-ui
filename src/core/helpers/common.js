@@ -24,6 +24,8 @@ export function isFunction(functionToCheck) {
   return functionToCheck && getType.toString.call(functionToCheck) === '[object Function]';
 }
 
+export const isDate = date => date instanceof Date && !isNaN(date.valueOf())
+
 export function isKeyPrintable(keycode) {
   return (
     (keycode > 47 && keycode < 58) || // number keys
@@ -101,7 +103,6 @@ export function getRTL() {
   return !!_isRTL;
 }
 
-
 /**
  * Omit specific props from a props object. Useful when passing props to nested component
  * Example:
@@ -137,6 +138,9 @@ export function monthsBetween( date1, date2 ) {
  * @returns {Date}
  */
 export function parseDate(value) {
+  if (isDate(value)) {
+    return value
+  }
   const d = value.split(/\D/);
   return new Date(d[0], d[1]-1, d[2]);
 }
@@ -180,4 +184,57 @@ export function getZeroArray(size) {
  */
 export function sumList(list = []) {
   return list.reduce((a, b) => a + b, 0);
+}
+
+export const getFiscalQuarter = (date, fiscalStartMonth = 1) => {
+  const qs = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4]
+  const quarterRanges = [0, 3, 6, 9]
+  const fiscalQuarter = qs[(date.getMonth() + 13 - fiscalStartMonth) % 12]
+  let firstMonth = (quarterRanges[fiscalQuarter - 1] + fiscalStartMonth + 11) % 12
+  let lastMonth = (firstMonth + 2) % 12
+  return {
+    quarter: fiscalQuarter,
+    firstMonth,
+    lastMonth
+  }
+}
+export const getFiscalYear = (date, fiscalStartMonth = 1) => {
+  const month = date.getMonth()
+  return date.getFullYear() + (month >= ((fiscalStartMonth + 10) % 12 + 1) ? 1 : 0)
+}
+
+export const getPeriodLabel = (period = 'yearly', startDate, offset = 0, fiscalStartMonth = 1) => {
+  
+  // if (!startDate) {
+  //   switch(period) {
+  //     case 'monthly': return `M${offset + 1}`
+  //     case 'quarterly': return `Q${offset + 1}`
+  //     default: return `Y${offset + 1}`
+  //   }
+  // }
+  let date = startDate && typeof startDate === 'string' ? parseDate(startDate) : new Date(startDate.valueOf());
+  if (!date) {
+    // set to january 1st of current year
+    date = new Date();
+    date.setDate(1);
+    date.setMonth(0);
+  }
+  let fiscalYear;
+  let fiscalQuarter;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  switch (period) {
+    case 'monthly':
+      date.setMonth(date.getMonth() + offset)
+      fiscalYear = getFiscalYear(date, fiscalStartMonth);
+      return `${months[date.getMonth()]} ${fiscalYear}`
+    case 'quarterly':
+      date.setMonth(date.getMonth() + offset * 3)
+      fiscalYear = getFiscalYear(date, fiscalStartMonth);
+      fiscalQuarter = getFiscalQuarter(date, fiscalStartMonth);
+      // return `${months[fiscalQuarter.firstMonth]}-${months[fiscalQuarter.lastMonth]} ${fiscalYear}`
+      return `Q${fiscalQuarter.quarter} ${fiscalYear}`
+    default:
+      date.setMonth(date.getMonth() + offset * 12)
+      return getFiscalYear(date, fiscalStartMonth);
+  }
 }

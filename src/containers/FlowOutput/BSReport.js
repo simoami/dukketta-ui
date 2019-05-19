@@ -58,7 +58,7 @@ class BSReport extends React.Component {
 
   getReport = (report) => {
 
-    const { startPeriod, currency, period } = this.props;
+    const { startPeriod, fiscalStartMonth, currency, period } = this.props;
 
     const liabilitiesEquity = report[1];
     const liabilities = liabilitiesEquity.items[0];
@@ -72,7 +72,7 @@ class BSReport extends React.Component {
     const entries = report.filter(k => k !== 'flows');
 
     return (
-      <Report columns={columns} startPeriod={startPeriod} currency={currency} period={period}>
+      <Report columns={columns} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period}>
         { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
       </Report>
     );
@@ -106,6 +106,7 @@ BSReport.propTypes = {
   classes: PropTypes.object.isRequired,
   flowId: PropTypes.string,
   startPeriod: PropTypes.string,
+  fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 };
