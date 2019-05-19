@@ -246,8 +246,8 @@ export const getPeriodLabel = (period = 'yearly', startDate, offset = 0, fiscalS
       if (isFiscalYear) {
         fiscalYear = getFiscalYear(date, fiscalStartMonth)
         // const fiscalYearShort = String(fiscalYear).substr(-2)
-        const fiscalNextYear = fiscalYear + 1
-        const fiscalNextYearShort = String(fiscalNextYear).substr(-2)
+        // const fiscalNextYear = fiscalYear + 1
+        // const fiscalNextYearShort = String(fiscalNextYear).substr(-2)
         return `${fiscalYear} FY`
       }
       return getFiscalYear(date, fiscalStartMonth);

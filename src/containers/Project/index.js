@@ -268,7 +268,7 @@ class Project extends React.Component {
                               <MenuItem key={`fiscal-start-month-opt-${m}`} value={m}>
                                 <FormattedDate
                                   value={new Date(2000,m-1,1)}
-                                  month='long'
+                                  month="long"
                                 />
                               </MenuItem>
                             ))}
