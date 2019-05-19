@@ -33,7 +33,7 @@ function MonthField({className, classes, intl, label, value, onChange, ...props}
     // 'space', 'up', 'down'
     if ([32, 38, 40].indexOf(event.keyCode) !== -1) {
       event.preventDefault();
-      this.onMonthPickerClick(event)
+      onMonthPickerClick(event)
     }
   }
 
