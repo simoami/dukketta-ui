@@ -167,11 +167,11 @@ export default function LoanPreview({
           <XAxis dataKey="name" interval="preserveStartEnd" />
           <YAxis yAxisId="left" hide />
           <YAxis yAxisId="right" hide orientation="right" />
-          <Tooltip content={<CustomTooltip />} />
+          <Tooltip isAnimationActive={false} content={<CustomTooltip />} />
           <Legend />
-          <Bar yAxisId="left" stackId="payment" dataKey="Principal" legendType="circle" barSize={20} fill="#00e396" formatter={DollarAmount} />
-          <Bar yAxisId="left" stackId="payment" dataKey="Interest" legendType="circle" barSize={20} fill="#008ffb" formatter={DollarAmount} />
-          <Line yAxisId="right" type="linear" dataKey="Balance" legendType="circle" stroke="#ff7300" dot={false} activeDot={{ r: 3 }} dot={false} strokeWidth={2} formatter={DollarAmount} />
+          <Bar yAxisId="left" stackId="payment" dataKey="Principal" legendType="circle" barSize={20} fill="#00e396" isAnimationActive={false} formatter={DollarAmount} />
+          <Bar yAxisId="left" stackId="payment" dataKey="Interest" legendType="circle" barSize={20} fill="#008ffb" isAnimationActive={false} formatter={DollarAmount} />
+          <Line yAxisId="right" type="linear" dataKey="Balance" legendType="circle" stroke="#ff7300" dot={false} isAnimationActive={false} activeDot={{ r: 3 }} dot={false} strokeWidth={2} formatter={DollarAmount} />
         </ComposedChart>
       </ResponsiveContainer>
     
