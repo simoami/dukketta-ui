@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import {Route, Redirect} from 'react-router';
 import { inject, Observer } from 'mobx-react';
 
-import {withStyles, makeStyles} from '@material-ui/styles';
+import { makeStyles} from '@material-ui/styles';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import DashboardIcon from '@material-ui/icons/Dashboard';
 import NavigateNextIcon from '@material-ui/icons/NavigateNext';
