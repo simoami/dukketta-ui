@@ -150,7 +150,7 @@ class DrawerNavigationSection extends React.PureComponent {
           primary={<FormattedMessage id="navigation.dashboard" />}
           button
           component={NavLink}
-          to="/dashboards"
+          to="/dashboard"
           onClick={this.onClick}
         />
         <DrawerRow
