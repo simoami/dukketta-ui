@@ -11,26 +11,26 @@ const DashboardContainer = ({ widgets }) => {
       lg: 3,
       md: 6,
       sm: 6,
-      xs: 12,
+      xs: 12
     },
     s: {
       lg: 4,
       md: 6,
       sm: 6,
-      xs: 12,
+      xs: 12
     },
     m: {
       lg: 6,
       md: 12,
       sm: 12,
-      xs: 12,
+      xs: 12
     },
     l: {
       lg: 12,
       md: 12,
       sm: 12,
-      xs: 12,
-    },
+      xs: 12
+    }
   };
 
   return (
