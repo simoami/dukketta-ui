@@ -59,20 +59,11 @@ class BSReport extends React.Component {
   getReport = (report) => {
 
     const { startPeriod, fiscalStartMonth, currency, period } = this.props;
-
-    const liabilitiesEquity = report[1];
-    const liabilities = liabilitiesEquity.items[0];
-    const equity = liabilitiesEquity.items[1];
-    const columns = Math.max(
-      (liabilitiesEquity.total || []).length,
-      (liabilities.total || []).length,
-      (equity.total || []).length
-    );
-
-    const entries = report.filter(k => k !== 'flows');
+    const entries = report.data;
+    const labels = report.dataLabels;
 
     return (
-      <Report columns={columns} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period}>
+      <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
         { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
       </Report>
     );
@@ -96,7 +87,7 @@ class BSReport extends React.Component {
         {!reportLoading && error &&
           <EmptyState {...emptyStateProps} />
         }
-        { report && this.getReport(report.data) }
+        { report && this.getReport(report) }
       </div>
     );
   }

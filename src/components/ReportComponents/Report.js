@@ -12,14 +12,14 @@ const styles = () => ({
   }
 });
 
-function Report({ classes, children, columns = 0, period, startPeriod, fiscalStartMonth, currency = 'usd', columnWidth = 100}) {
+function Report({ classes, children, startPeriod, labels, currency = 'usd', columnWidth = 100}) {
   const config = {
-    columns, columnWidth, startPeriod, currency
+    columnWidth, startPeriod, currency
   };
   return (
     <Provider value={config}>
       <div className={classes.root}>
-        <ReportHeaderRow columns={columns} period={period} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} />
+        <ReportHeaderRow labels={labels} />
         {children}
       </div>
     </Provider>
@@ -32,11 +32,9 @@ Report.propTypes = {
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node
   ]),
-  columns: PropTypes.number,
+  labels: PropTypes.arrayOf(PropTypes.string),
   startPeriod: PropTypes.instanceOf(Date),
-  fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   columnWidth: PropTypes.number
 };
 

@@ -15,6 +15,11 @@ const styles = theme => ({
   }
 });
 
+const defaultParsePaste = str => (
+  str.split(/\r\n|\n|\r/)
+    .map(row => row.split('\t'))
+);
+
 class Table extends React.Component {
 
   static propTypes = {
@@ -135,10 +140,77 @@ class Table extends React.Component {
 
     this.hStickies = this.gridRef.current.querySelectorAll('[data-sticky-horizontal]');
     this.vStickies = this.gridRef.current.querySelectorAll('[data-sticky-vertical]');
-    this.onScroll = this.onScroll.bind(this);
+    // Copy paste event handler
+    document.addEventListener('copy', this.handleCopy);
+    document.addEventListener('paste', this.handlePaste);
   }
 
-  onScroll(params) {
+  componentWillUnmount() {
+    this.removeAllListeners();
+  }
+
+  removeAllListeners = () => {
+    document.removeEventListener('copy', this.handleCopy);
+    document.removeEventListener('paste', this.handlePaste);
+  };
+
+  handleCopy = (e) => {
+    console.debug('handleCopy Called');
+    e.preventDefault();
+    // const { topLeft, botRight } = this.state;
+    //
+    // // Loop through each row
+    // const text = range(topLeft.rowIdx, botRight.rowIdx + 1).map(
+    //   // Loop through each column
+    //   rowIdx => columns.slice(topLeft.colIdx, botRight.colIdx + 1).map(
+    //     // Grab the row values and make a text string
+    //     col => this.rowGetter(rowIdx)[col.key],
+    //   ).join('\t'),
+    // ).join('\n');
+    // console.debug('text', text);
+    // e.clipboardData.setData('text/plain', text);
+  };
+
+  handlePaste = (e) => {
+    console.debug('handlePaste Called');
+    e.preventDefault();
+    const {topLeft} = this.state;
+
+    const newRows = [];
+    const pasteData = defaultParsePaste(e.clipboardData.getData('text/plain'));
+
+    console.debug('pasteData', pasteData);
+
+    pasteData.forEach((/* row */) => {
+      const rowData = {};
+      // Merge the values from pasting and the keys from the columns
+      // columns.slice(topLeft.colIdx, topLeft.colIdx + row.length)
+      //   .forEach((col, j) => {
+      //     // Create the key-value pair for the row
+      //     rowData[col.key] = row[j];
+      //   });
+      // Push the new row to the changes
+      newRows.push(rowData);
+    });
+    console.debug('newRows', newRows);
+
+    this.updateRows(topLeft.rowIdx, newRows);
+  };
+
+  updateRows = (startIdx, newRows) => {
+    this.setState((state) => {
+      const rows = state.rows.slice();
+      for (let i = 0; i < newRows.length; i++) {
+        if (startIdx + i < rows.length) {
+          rows[startIdx + i] = { ...rows[startIdx + i], ...newRows[i] };
+        }
+      }
+      return { rows };
+    });
+  };
+
+
+  onScroll = (params) => {
 
     if (this.hStickies) {
       Array.prototype.forEach.call(this.hStickies, (el) => el.style.left = `${-params.scrollLeft}px`);

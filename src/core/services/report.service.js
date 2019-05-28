@@ -28,3 +28,12 @@ export function getProfitLossReport(model, id, period, scope = '', minYears) {
   };
   return cachingFetch(`${serverUrl}/reports/profitLoss/${model}/${id}?period=${period}&scope=${scope || ''}&minYears=${minYears}`, requestOptions).then(handleResponse);
 }
+
+export function getAmortizationSchedule(loanData) {
+  const requestOptions = {
+    method: 'POST',
+    headers: { ...authHeader(), 'Content-Type': 'application/json' },
+    body: JSON.stringify(loanData)
+  };
+  return cachingFetch(`${serverUrl}/reports/amortizationSchedule`, requestOptions).then(handleResponse);
+}

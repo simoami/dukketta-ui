@@ -182,7 +182,7 @@ class FlowTemplate extends React.Component {
           loanAmount: 0,
           loanTerm: 12,
           interestRate: 0,
-          paymentPeriods: 12,
+          paymentsPerYear: 12,
           compoundFrequency: 12,
           extraPayment: 0,
           finalAmount: 0,

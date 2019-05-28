@@ -56,6 +56,30 @@ export const FlowForecastSchema = Yup.object({
   quantity: Yup.array(Yup.number().min(0))
 }).noUnknown();
 
+export const LoanDataSchema = Yup.object({
+  loanType: Yup.string()
+    .oneOf(['simple'])
+    .default('simple'),
+  loanAmount: Yup.number().min(0),
+  // loanTerm: Yup.number().min(0),
+  loanTermYears: Yup.number().min(0),
+  loanTermMonths: Yup.number().min(0),
+  interestRate: Yup.number().min(0).max(100),
+  paymentsPerYear: Yup.number()
+    .min(1)
+    .max(12)
+    .default(12),
+  compoundFrequency: Yup.number()
+    .min(1)
+    .max(12)
+    .default(12),
+  extraPayment: Yup.number().min(0),
+  finalAmount: Yup.number()
+    .min(0)
+    .default(0),
+  interestOnlyPeriods: Yup.number().min(0)
+}).noUnknown();
+
 export const FlowSchema = Yup.object({
   id: Yup.string()
     .nullable(),
@@ -117,7 +141,7 @@ export const FlowSchema = Yup.object({
     }),
   seasonality: Yup.array(Yup.number().min(0).max(100))
     .nullable(),
-  loanData: Yup.object()
+  loanData: LoanDataSchema
     .when('type', (type, schema) => {
       return type === 'loan' ? schema.required() : schema.strip();
     }),

@@ -1,0 +1,291 @@
+import React, { useState, useEffect } from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose';
+import { FormattedMessage, injectIntl } from 'react-intl';
+import { inject, Observer } from 'mobx-react';
+import { Field } from 'formik';
+import Grid from '@material-ui/core/Grid';
+import TextField from '@material-ui/core/TextField';
+import Typography from '@material-ui/core/Typography';
+import InputAdornment from '@material-ui/core/InputAdornment';
+import MenuItem from '@material-ui/core/MenuItem';
+import Collapse from '@material-ui/core/Collapse';
+import { makeStyles } from '@material-ui/styles';
+import Chip from '@material-ui/core/Chip';
+import ExpandLessIcon from '@material-ui/icons/ExpandLess'
+import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
+import { fieldToTextField } from 'core/helpers/form';
+import HelpIcon from 'components/HelpIcon';
+import LoanPreview from './LoanPreview';
+
+const useStyles = makeStyles(theme => ({
+  root: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    '& $textField:last-child, & $compositeField:last-child': {
+      marginRight: 0
+    }
+  },
+  textField: {
+    //marginRight: theme.spacing.unit * 3,
+    //width: 200
+  },
+  compositeField: {
+    display: 'flex',
+    //marginRight: theme.spacing.unit * 3,
+    //width: 200,
+    '& $textField': {
+      width: 'auto',
+      marginRight: theme.spacing.unit
+    },
+    '& $textField:last-child)': {
+      marginRight: 0
+    }
+  },
+  sectionTitle: {
+    marginTop: theme.spacing.unit * 2
+  },
+  advancedBlock: {
+    marginTop: theme.spacing.unit
+  },
+  paper: {
+    padding: theme.spacing.unit * 2,
+    paddingBottom: 0
+  }
+}));
+const frequency = [
+  { value: 12, label: 'Monthly' },
+  { value: 6, label: 'Bi-Monthly' },
+  { value: 4, label: 'Quarterly' },
+  { value: 3, label: 'Every 4 Months' },
+  { value: 2, label: 'Semi-Annually' },
+  { value: 1, label: 'Annually' }
+];
+
+const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
+
+  const classes = useStyles();
+  const [advancedOpen, setAdvancedOpen] = useState(false)
+  const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen)
+
+  useEffect(() => {
+    getAmortizationSchedule({
+      ...values.loanData,
+      loanTerm: values.loanData.loanTermMonths + values.loanData.loanTermYears * 12
+    })
+  }, [values])
+
+  return (
+    <Observer>
+      {() => (
+        <Grid container spacing={24}>
+          <Grid item xs={12}>
+            <Typography variant="subtitle1">
+              <FormattedMessage id="flows.loanForm.title" />
+              <HelpIcon placement="right" text={<FormattedMessage id="flows.loanForm.description"/>} />
+            </Typography>
+          </Grid>
+          <Grid item xs={12} sm={3}>
+            <Grid container spacing={24}>
+              <Grid item xs={12}>
+                <Field name="loanData.loanAmount">
+                  {props => (
+                    <TextField
+                      className={classes.textField}
+                      fullWidth
+                      margin="none"
+                      type="number"
+                      label={
+                        <>
+                          <FormattedMessage id="flows.loanForm.amount" />
+                          <HelpIcon placement="right" text="Initial amount borrowed" />
+                        </>
+                      }
+                      placeholder={intl.formatMessage({ id: 'flows.loanForm.amount.placeholder' })}
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">$</InputAdornment>
+                        )
+                      }}
+                      {...fieldToTextField(props)}
+                    />
+                  )}
+                </Field>
+              </Grid>
+              <Grid item xs={12}>
+                <div className={classes.compositeField}>
+                  <Field name="loanData.loanTermYears">
+                    {props => (
+                      <TextField
+                        className={classes.textField}
+                        fullWidth
+                        margin="none"
+                        type="number"
+                        label={<FormattedMessage id="flows.loanForm.term" />}
+                        placeholder={intl.formatMessage({ id: 'flows.loanForm.term.placeholder' })}
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">Y</InputAdornment>
+                          )
+                        }}
+                        {...fieldToTextField(props)}
+                      />)
+                    }
+                  </Field>
+                  <Field name="loanData.loanTermMonths">
+                    {props => (
+                      <TextField
+                        className={classes.textField}
+                        fullWidth
+                        margin="none"
+                        type="number"
+                        label={' '}
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">M</InputAdornment>
+                          )
+                        }}
+                        {...fieldToTextField(props)}
+                      />
+                    )}
+                  </Field>
+                </div>
+              </Grid>
+              <Grid item xs={12}>
+                <Field name="loanData.interestRate">
+                  {props => (
+                    <TextField
+                      className={classes.textField}
+                      fullWidth
+                      margin="none"
+                      type="number"
+                      label={
+                        <>
+                          <FormattedMessage id="flows.loanForm.interestRate" />
+                          <HelpIcon placement="right" text="Yearly nominal interest rate" />
+                        </>
+                      }
+                      placeholder={intl.formatMessage({ id: 'flows.loanForm.interestRate.placeholder' })}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">%</InputAdornment>
+                      }}
+                      {...fieldToTextField(props)}
+                    />)
+                  }
+                </Field>
+              </Grid>
+              <Grid item xs={12}>
+                <Field name="loanData.paymentsPerYear">
+                  {props => (
+                    <TextField
+                      fullWidth
+                      margin="none"
+                      select
+                      label={<FormattedMessage id="flows.loanForm.paymentsPerYear" />}
+                      placeholder={intl.formatMessage({ id: 'flows.loanForm.paymentsPerYear.placeholder' })}
+                      {...fieldToTextField(props)}
+                    >
+                      {frequency.map((f, i) => <MenuItem key={i + 1} value={f.value}>{f.label}</MenuItem>)}
+                    </TextField>)
+                  }
+                </Field>
+              </Grid>
+            </Grid>
+            <Collapse in={advancedOpen} timeout="auto" unmountOnExit>
+              <Grid container spacing={24} className={classes.advancedBlock}>
+                <Grid item xs={12}>
+                  <Field name="loanData.compoundFrequency">
+                    {props => (
+                      <TextField
+                        fullWidth
+                        margin="none"
+                        select
+                        label={
+                          <>
+                            <FormattedMessage id="flows.loanForm.compoundFrequency" />
+                            <HelpIcon placement="right" text="How often interest is applied" />
+                          </>
+                        }
+                        placeholder={intl.formatMessage({ id: 'flows.loanForm.compoundFrequency.placeholder' })}
+                        {...fieldToTextField(props)}
+                      >
+                        {frequency.map((f, i) => <MenuItem key={i + 1} value={f.value}>{f.label}</MenuItem>)}
+                      </TextField>)
+                    }
+                  </Field>
+                </Grid>
+                <Grid item xs={12}>
+                  <Field name="loanData.extraPayment">
+                    {props => (
+                      <TextField
+                        fullWidth
+                        margin="none"
+                        type="number"
+                        label={<FormattedMessage id="flows.loanForm.extraPayment" />}
+                        placeholder={intl.formatMessage({ id: 'flows.loanForm.extraPayment.placeholder' })}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">$</InputAdornment>
+                          )
+                        }}
+                        {...fieldToTextField(props)}
+                      />)
+                    }
+                  </Field>
+                </Grid>
+                <Grid item xs={12}>
+                  <Field name="loanData.interestOnlyPeriods">
+                    {props => (
+                      <TextField
+                        fullWidth
+                        margin="none"
+                        type="number"
+                        label={
+                          <>
+                            <FormattedMessage id="flows.loanForm.interestOnlyPeriods" />
+                            <HelpIcon placement="right" text="How many periods will only cover the interest payment" />
+                          </>
+                        }
+                        placeholder={intl.formatMessage({ id: 'flows.loanForm.interestOnlyPeriods.placeholder' })}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">periods</InputAdornment>
+                        }}
+                        {...fieldToTextField(props)}
+                      />)
+                    }
+                  </Field>
+                </Grid>
+              </Grid>
+            </Collapse>
+            <Chip
+              className={classes.sectionTitle}
+              icon={advancedOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+              label="Advanced options"
+              variant="default"
+              deleteIcon={advancedOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+              onClick={toggleAdvancedOpen} />
+          </Grid>
+          <Grid item xs={12} sm={9}>
+            {/* Load Summary */}
+            <LoanPreview className={classes.paper} data={amortization} />
+          </Grid>
+        </Grid>
+      )}
+    </Observer>
+  )
+}
+
+LoanForm.propTypes = {
+  values: PropTypes.object
+}
+
+const mapToProps = stores => ({
+  amortization: stores.reportStore.amortization,
+  busy: stores.reportStore.busy,
+  getAmortizationSchedule: stores.reportStore.getAmortizationSchedule
+});
+export default compose(
+  inject(mapToProps),
+  injectIntl
+)(LoanForm);
+//

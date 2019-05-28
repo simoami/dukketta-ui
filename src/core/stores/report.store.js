@@ -4,12 +4,13 @@ import { ReportService } from 'core/services';
 export default class ReportStore {
 
   @observable bsReport = null;
-  @observable bsReport = null;
   @observable bsReportLoading = false;
   @observable cfReport = null;
   @observable cfReportLoading = false;
   @observable plReport = null;
   @observable plReportLoading = false;
+  @observable amortization = null;
+  @observable busy = false;
   @observable error = null;
 
   constructor(notificationStore, authStore) {
@@ -17,8 +18,8 @@ export default class ReportStore {
     this.authStore = authStore;
   }
 
-  @action.bound
-  getBSReport(type, id, period, scope, minYears = 0) {
+  @action
+  getBSReport = (type, id, period, scope, minYears = 0) => {
 
     this.bsReportLoading = true;
     this.bsReport = null;
@@ -46,8 +47,8 @@ export default class ReportStore {
       );
   }
 
-  @action.bound
-  getCFReport(type, id, period, scope, minYears = 0) {
+  @action
+  getCFReport = (type, id, period, scope, minYears = 0) => {
 
     this.cfReportLoading = true;
     this.cfReport = null;
@@ -75,8 +76,8 @@ export default class ReportStore {
       );
   }
 
-  @action.bound
-  getPLReport(type, id, period, scope, minYears = 0) {
+  @action
+  getPLReport = (type, id, period, scope, minYears = 0) => {
 
     this.plReportLoading = true;
     this.plReport = null;
@@ -93,6 +94,35 @@ export default class ReportStore {
         error => {
           runInAction(() => {
             this.plReportLoading = false;
+            this.error = error;
+            if (error.statusCode === 401) {
+              this.authStore.requireLogin();
+              return;
+            }
+            this.notificationStore.error(error.message);
+          });
+        }
+      );
+  }
+  
+  @action
+  getAmortizationSchedule = (loanData) => {
+
+    this.busy = true;
+    this.amortization = null;
+    this.error = null;
+
+    return ReportService.getAmortizationSchedule(loanData)
+      .then(
+        res => {
+          runInAction(() => {
+            this.busy = false;
+            this.amortization = res.data;
+          });
+        },
+        error => {
+          runInAction(() => {
+            this.busy = false;
             this.error = error;
             if (error.statusCode === 401) {
               this.authStore.requireLogin();

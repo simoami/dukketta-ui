@@ -7,7 +7,7 @@ import { withStyles } from '@material-ui/core';
 import { compose } from 'recompose';
 import { Draggable, Droppable } from 'react-beautiful-dnd';
 import List from '@material-ui/core/List/List';
-import Collapse from '@material-ui/core/Collapse/Collapse';
+import Collapse from '@material-ui/core/Collapse';
 import Typography from '@material-ui/core/Typography';
 import DragIndicatorIcon from '@material-ui/icons/DragHandle';
 import FolderIcon from '@material-ui/icons/Folder';
