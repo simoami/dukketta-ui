@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
+import {makeStyles} from '@material-ui/styles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardHeader from '@material-ui/core/CardHeader';
@@ -20,7 +21,7 @@ const widgetComponents = {
   TestWidget
 };
 
-const styles = () => ({
+const useStyles = makeStyles(() => ({
   headerRoot: {
     paddingBottom: '0px'
   },
@@ -28,15 +29,15 @@ const styles = () => ({
     width: 18,
     height: 18
   }
-});
+}));
 
 const WidgetContainer = ({
-  classes,
   title,
   subtitle,
   description,
   component
 }) => {
+  const classes = useStyles();
   const [actionMenuAnchorEl, setActionMenuAnchorEl] = React.useState(null);
   const openActionMenu = event => setActionMenuAnchorEl(event.currentTarget);
   const onActionMenuClose = () => setActionMenuAnchorEl(null);
@@ -93,11 +94,10 @@ const WidgetContainer = ({
 };
 
 WidgetContainer.propTypes = {
-  classes: PropTypes.object.isRequired,
   title: PropTypes.string,
   subtitle: PropTypes.string,
   description: PropTypes.string,
   component: PropTypes.string.isRequired
 };
 
-export default withStyles(styles)(WidgetContainer);
+export default WidgetContainer;

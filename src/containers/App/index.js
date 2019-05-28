@@ -15,7 +15,7 @@ import Unauthenticated        from 'containers/Unauthenticated';
 import Notifications          from 'components/Notifications';
 
 const Dashboards = Loadable({
-  loader: () => import(/* webpackChunkName: "projects" */ 'containers/Dashboards'),
+  loader: () => import(/* webpackChunkName: "dashboards" */ 'containers/Dashboards'),
   loading: ComponentLoader
 });
 
