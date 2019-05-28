@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import {Route, Redirect} from 'react-router';
 import { inject, Observer } from 'mobx-react';
 
-import {withStyles} from '@material-ui/styles';
+import {withStyles, makeStyles} from '@material-ui/styles';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import DashboardIcon from '@material-ui/icons/Dashboard';
 import NavigateNextIcon from '@material-ui/icons/NavigateNext';
@@ -15,7 +15,7 @@ import RoutedTabs from 'components/RoutedTabs';
 import Content from 'components/Content';
 import DashboardContainer from './components/DashboardContainer';
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     height: '100%',
     zIndex: 1,
@@ -41,10 +41,9 @@ const styles = theme => ({
     paddingTop: 25,
     paddingBottom: 25
   })
-});
+}));
 
-const Dashboards = ({
-  classes,
+const Dashboard = ({
   hideLoadingMask,
   getAllDashboards,
   dashboards,
@@ -58,6 +57,8 @@ const Dashboards = ({
     hideLoadingMask();
     getAllDashboards();
   }, []);
+
+  const classes = useStyles();
 
   const header = <Header position="absolute" className={classes.appBar} noDrawer />;
 
@@ -105,7 +106,7 @@ const Dashboards = ({
             <Content topToolbar={(
               <Toolbar className={classes.toolbar}>
                 <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-                  <BreadcrumbItem icon={<DashboardIcon/>} label="Dashboards" active />
+                  <BreadcrumbItem icon={<DashboardIcon/>} label="Dashboard" active />
                 </Breadcrumb>
                 {dashboardTabs}
               </Toolbar>
@@ -131,4 +132,4 @@ const mapStateToProps = stores => ({
   hideLoadingMask: stores.viewStore.hideLoadingMask
 });
 
-export default inject(mapStateToProps)(withStyles(styles)(Dashboards));
+export default inject(mapStateToProps)(Dashboard);

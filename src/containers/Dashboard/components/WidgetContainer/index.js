@@ -11,7 +11,6 @@ import IconButton from '@material-ui/core/IconButton';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import Typography from '@material-ui/core/Typography';
 import Tooltip from '@material-ui/core/Tooltip';
-import { withStyles } from '@material-ui/core/styles';
 
 import HelpIcon from 'components/HelpIcon';
 import TestWidget from '../Widgets/TestWidget';
