@@ -147,6 +147,13 @@ class DrawerNavigationSection extends React.PureComponent {
     return (
       <DrawerSection title="Navigation" disableGutters>
         <DrawerRow
+          primary={<FormattedMessage id="navigation.dashboards" />}
+          button
+          component={NavLink}
+          to="/dashboards"
+          onClick={this.onClick}
+        />
+        <DrawerRow
           primary={<FormattedMessage id="navigation.projects" />}
           button
           component={NavLink}

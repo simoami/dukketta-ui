@@ -14,6 +14,11 @@ import Authenticated          from 'containers/Authenticated';
 import Unauthenticated        from 'containers/Unauthenticated';
 import Notifications          from 'components/Notifications';
 
+const Dashboards = Loadable({
+  loader: () => import(/* webpackChunkName: "projects" */ 'containers/Dashboards'),
+  loading: ComponentLoader
+});
+
 const Projects = Loadable({
   loader: () => import(/* webpackChunkName: "projects" */ 'containers/Projects'),
   loading: ComponentLoader
@@ -105,7 +110,8 @@ class App extends React.Component {
       <Router>
         <React.Fragment>
           <Switch>
-            <Redirect exact from="/" to="/projects" />
+            <Redirect exact from="/" to="/dashboards" />
+            <Authenticated path="/dashboards" component={Dashboards} />
             <Authenticated exact path="/projects" component={Projects} />
             <Authenticated exact path="/projects/:projectId" component={Project} />
             <Authenticated path="/entities/:entityId" component={Entity} />
