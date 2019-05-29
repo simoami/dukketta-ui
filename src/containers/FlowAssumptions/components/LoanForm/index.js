@@ -17,6 +17,7 @@ import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import { fieldToTextField } from 'core/helpers/form';
 import HelpIcon from 'components/HelpIcon';
 import LoanPreview from './LoanPreview';
+import { LoanDataSchema } from 'core/helpers/validations';
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -69,8 +70,27 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
   const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen)
 
   useEffect(() => {
+    const { 
+      loanType, 
+      loanAmount, 
+      interestRate, 
+      loanTerm, 
+      paymentsPerYear, 
+      compoundFrequency, 
+      interestOnlyPeriods, 
+      finalAmount,
+      extraPayment
+    } = values.loanData;
+    // } = LoanDataSchema.cast(values.loanData);
     getAmortizationSchedule({
-      ...values.loanData,
+      loanType, 
+      loanAmount: loanAmount || 0, 
+      interestRate: interestRate || 0, 
+      paymentsPerYear: paymentsPerYear || 0, 
+      compoundFrequency: compoundFrequency || 0, 
+      interestOnlyPeriods: interestOnlyPeriods || 0, 
+      finalAmount: finalAmount || 0,
+      extraPayment: extraPayment || 0,
       loanTerm: values.loanData.loanTermMonths + values.loanData.loanTermYears * 12
     })
   }, [values])

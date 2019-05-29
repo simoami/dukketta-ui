@@ -60,11 +60,22 @@ export const LoanDataSchema = Yup.object({
   loanType: Yup.string()
     .oneOf(['simple'])
     .default('simple'),
-  loanAmount: Yup.number().min(0),
+  loanAmount: Yup.number()
+    .min(0)
+    .default(0),
   // loanTerm: Yup.number().min(0),
-  loanTermYears: Yup.number().min(0),
-  loanTermMonths: Yup.number().min(0),
-  interestRate: Yup.number().min(0).max(100),
+  loanTermYears: Yup.number()
+    .min(0)
+    .max(30)
+    .default(0),
+  loanTermMonths: Yup.number()
+    .min(0)
+    .max(360)
+    .default(0),
+  interestRate: Yup.number()
+    .min(0)
+    .max(100)
+    .default(0),
   paymentsPerYear: Yup.number()
     .min(1)
     .max(12)
@@ -73,11 +84,15 @@ export const LoanDataSchema = Yup.object({
     .min(1)
     .max(12)
     .default(12),
-  extraPayment: Yup.number().min(0),
+  extraPayment: Yup.number()
+    .min(0)
+    .default(0),
   finalAmount: Yup.number()
     .min(0)
     .default(0),
-  interestOnlyPeriods: Yup.number().min(0)
+  interestOnlyPeriods: Yup.number()
+    .min(0)
+    .default(0)
 }).noUnknown();
 
 export const FlowSchema = Yup.object({

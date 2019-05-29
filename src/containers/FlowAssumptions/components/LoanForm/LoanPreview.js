@@ -68,6 +68,12 @@ const defaultFormatter = value => (
     value
 );
 
+const customTickLabel = ({x, y, payload: { value }}) => {
+  return (<g transform={`translate(${x},${y})`}>
+    <text x={0} y={0} dy={12} fontSize={10} textAnchor="end" fill="#666" textAnchor="middle">{value}</text>
+  </g>);
+}
+
 export default function LoanPreview({
   data,
   ...props
@@ -163,15 +169,15 @@ export default function LoanPreview({
       <ResponsiveContainer width="100%" height={250}>
         <ComposedChart data={loanChartSeries1}
           margin={{ top: 20, bottom: 20 }}>
-          <CartesianGrid _stroke="#f5f5f5" strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="name" interval="preserveStartEnd" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} />
+          <XAxis dataKey="name" interval="preserveStartEnd" tick={customTickLabel} />
           <YAxis yAxisId="left" hide />
           <YAxis yAxisId="right" hide orientation="right" />
           <Tooltip isAnimationActive={false} content={<CustomTooltip />} />
-          <Legend />
-          <Bar yAxisId="left" stackId="payment" dataKey="Principal" legendType="circle" barSize={20} fill="#00e396" isAnimationActive={false} formatter={DollarAmount} />
-          <Bar yAxisId="left" stackId="payment" dataKey="Interest" legendType="circle" barSize={20} fill="#008ffb" isAnimationActive={false} formatter={DollarAmount} />
-          <Line yAxisId="right" type="linear" dataKey="Balance" legendType="circle" stroke="#ff7300" dot={false} isAnimationActive={false} activeDot={{ r: 3 }} dot={false} strokeWidth={2} formatter={DollarAmount} />
+          <Legend iconType="circle" iconSize={10} />
+          <Bar yAxisId="left" stackId="payment" dataKey="Principal" _legendType="circle" barSize={20} fill="#00e396" isAnimationActive={false} formatter={DollarAmount} />
+          <Bar yAxisId="left" stackId="payment" dataKey="Interest" _legendType="circle" barSize={20} fill="#008ffb" isAnimationActive={false} formatter={DollarAmount} />
+          <Line yAxisId="right" type="linear" dataKey="Balance" _legendType="circle" stroke="#ff7300" dot={false} isAnimationActive={false} activeDot={{ r: 3 }} dot={false} strokeWidth={2} formatter={DollarAmount} />
         </ComposedChart>
       </ResponsiveContainer>
     
