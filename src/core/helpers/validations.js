@@ -90,7 +90,7 @@ export const LoanDataSchema = Yup.object({
   finalAmount: Yup.number()
     .min(0)
     .default(0),
-  interestOnlyPeriods: Yup.number()
+  interestOnlyPeriod: Yup.number()
     .min(0)
     .default(0)
 }).noUnknown();

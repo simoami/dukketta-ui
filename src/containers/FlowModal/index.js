@@ -245,7 +245,7 @@ class FlowModal extends React.Component {
           compoundFrequency: 12,
           extraPayment: 0,
           finalAmount: 0,
-          interestOnlyPeriods: 0
+          interestOnlyPeriod: 0
         }
       };
     }

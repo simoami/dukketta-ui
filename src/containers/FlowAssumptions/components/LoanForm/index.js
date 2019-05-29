@@ -17,7 +17,6 @@ import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import { fieldToTextField } from 'core/helpers/form';
 import HelpIcon from 'components/HelpIcon';
 import LoanPreview from './LoanPreview';
-import { LoanDataSchema } from 'core/helpers/validations';
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -74,24 +73,24 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
       loanType, 
       loanAmount, 
       interestRate, 
-      loanTerm, 
+      loanTermMonths,
+      loanTermYears,
       paymentsPerYear, 
       compoundFrequency, 
-      interestOnlyPeriods, 
+      interestOnlyPeriod, 
       finalAmount,
       extraPayment
-    } = values.loanData;
-    // } = LoanDataSchema.cast(values.loanData);
+    } = values.loanData; // LoanDataSchema.cast(values.loanData);
     getAmortizationSchedule({
       loanType, 
       loanAmount: loanAmount || 0, 
       interestRate: interestRate || 0, 
       paymentsPerYear: paymentsPerYear || 0, 
       compoundFrequency: compoundFrequency || 0, 
-      interestOnlyPeriods: interestOnlyPeriods || 0, 
+      interestOnlyPeriod: interestOnlyPeriod || 0, 
       finalAmount: finalAmount || 0,
       extraPayment: extraPayment || 0,
-      loanTerm: values.loanData.loanTermMonths + values.loanData.loanTermYears * 12
+      loanTerm: loanTermMonths + loanTermYears * 12
     })
   }, [values])
 
@@ -118,7 +117,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                       label={
                         <>
                           <FormattedMessage id="flows.loanForm.amount" />
-                          <HelpIcon placement="right" text="Initial amount borrowed" />
+                          <HelpIcon placement="right" text={<FormattedMessage id="flows.loanForm.amount.description" />} />
                         </>
                       }
                       placeholder={intl.formatMessage({ id: 'flows.loanForm.amount.placeholder' })}
@@ -182,7 +181,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                       label={
                         <>
                           <FormattedMessage id="flows.loanForm.interestRate" />
-                          <HelpIcon placement="right" text="Yearly nominal interest rate" />
+                          <HelpIcon placement="right" text={<FormattedMessage id="flows.loanForm.interestRate.description" />} />
                         </>
                       }
                       placeholder={intl.formatMessage({ id: 'flows.loanForm.interestRate.placeholder' })}
@@ -223,7 +222,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         label={
                           <>
                             <FormattedMessage id="flows.loanForm.compoundFrequency" />
-                            <HelpIcon placement="right" text="How often interest is applied" />
+                            <HelpIcon placement="right" text={<FormattedMessage id="flows.loanForm.compoundFrequency.description" />} />
                           </>
                         }
                         placeholder={intl.formatMessage({ id: 'flows.loanForm.compoundFrequency.placeholder' })}
@@ -254,7 +253,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                   </Field>
                 </Grid>
                 <Grid item xs={12}>
-                  <Field name="loanData.interestOnlyPeriods">
+                  <Field name="loanData.interestOnlyPeriod">
                     {props => (
                       <TextField
                         fullWidth
@@ -262,13 +261,13 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         type="number"
                         label={
                           <>
-                            <FormattedMessage id="flows.loanForm.interestOnlyPeriods" />
-                            <HelpIcon placement="right" text="How many periods will only cover the interest payment" />
+                            <FormattedMessage id="flows.loanForm.interestOnlyPeriod" />
+                            <HelpIcon placement="right" text={<FormattedMessage id="flows.loanForm.interestOnlyPeriod.description" />} />
                           </>
                         }
-                        placeholder={intl.formatMessage({ id: 'flows.loanForm.interestOnlyPeriods.placeholder' })}
+                        placeholder={intl.formatMessage({ id: 'flows.loanForm.interestOnlyPeriod.placeholder' })}
                         InputProps={{
-                          endAdornment: <InputAdornment position="end">periods</InputAdornment>
+                          endAdornment: <InputAdornment position="end">months</InputAdornment>
                         }}
                         {...fieldToTextField(props)}
                       />)
