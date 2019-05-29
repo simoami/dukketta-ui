@@ -15,6 +15,7 @@ import Chip from '@material-ui/core/Chip';
 import ExpandLessIcon from '@material-ui/icons/ExpandLess'
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import { fieldToTextField } from 'core/helpers/form';
+import { useDebounce } from 'core/helpers/hooks';
 import HelpIcon from 'components/HelpIcon';
 import LoanPreview from './LoanPreview';
 
@@ -68,6 +69,8 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen)
 
+  const debouncedValues = useDebounce(values, 150);
+
   useEffect(() => {
     const { 
       loanType, 
@@ -92,7 +95,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
       extraPayment: extraPayment || 0,
       loanTerm: loanTermMonths + loanTermYears * 12
     })
-  }, [values])
+  }, [debouncedValues])
 
   return (
     <Observer>
@@ -121,6 +124,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         </>
                       }
                       placeholder={intl.formatMessage({ id: 'flows.loanForm.amount.placeholder' })}
+                      inputProps={{ min: 0 }}
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">$</InputAdornment>
@@ -142,6 +146,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         type="number"
                         label={<FormattedMessage id="flows.loanForm.term" />}
                         placeholder={intl.formatMessage({ id: 'flows.loanForm.term.placeholder' })}
+                        inputProps={{ min: 0 }}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">Y</InputAdornment>
@@ -159,6 +164,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         margin="none"
                         type="number"
                         label={' '}
+                        inputProps={{ min: 0 }}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">M</InputAdornment>
@@ -185,6 +191,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         </>
                       }
                       placeholder={intl.formatMessage({ id: 'flows.loanForm.interestRate.placeholder' })}
+                      inputProps={{ min: 0 }}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">%</InputAdornment>
                       }}
@@ -242,6 +249,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         type="number"
                         label={<FormattedMessage id="flows.loanForm.extraPayment" />}
                         placeholder={intl.formatMessage({ id: 'flows.loanForm.extraPayment.placeholder' })}
+                        inputProps={{ min: 0 }}
                         InputProps={{
                           startAdornment: (
                             <InputAdornment position="start">$</InputAdornment>
@@ -266,6 +274,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                           </>
                         }
                         placeholder={intl.formatMessage({ id: 'flows.loanForm.interestOnlyPeriod.placeholder' })}
+                        inputProps={{ min: 0 }}
                         InputProps={{
                           endAdornment: <InputAdornment position="end">months</InputAdornment>
                         }}

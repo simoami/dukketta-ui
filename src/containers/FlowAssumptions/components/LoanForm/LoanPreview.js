@@ -93,7 +93,6 @@ export default function LoanPreview({
   const CustomTooltip = useCallback((props) => {
     const { active, payload, label, separator, formatter } = props;
     if (active) {
-      console.log(props)
       return (
         <div className={classes.customTooltip}>
           <div className={classes.customTooltipHeader}>{label}</div>
