@@ -42,17 +42,17 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-const BigNumber = ({ value, ...props }) => {
+const BigNumber = ({ value, zero = 0,...props }) => {
   return (
     <Typography variant="h6">
-      <FormattedNumber value={value} {...props} />
+      {value ? <FormattedNumber value={value} {...props} /> : zero}
     </Typography>
   );
 }
 
 const DollarAmount = v => <FormattedNumber value={v} format="currency" />
 
-const getLoanChartSeries1 = (schedule) => {
+const getLoanChartSeries = (schedule) => {
 
   return schedule.map((s, index) => ({
     Principal: s.principal,
@@ -88,7 +88,7 @@ export default function LoanPreview({
     totalPayments = 0,
     schedule = []
   } = data || {};
-  const loanChartSeries1 = getLoanChartSeries1(schedule)
+  const loanChartSeries = getLoanChartSeries(schedule)
 
   const CustomTooltip = useCallback((props) => {
     const { active, payload, label, separator, formatter } = props;
@@ -135,25 +135,25 @@ export default function LoanPreview({
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Total Payments:{' '}
-            <BigNumber format="currency" value={totalPayments} />
+            <BigNumber format="currency" value={totalPayments} zero="-" />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Periodic Payment:
-            <BigNumber format="currency" value={periodPayment} />
+            <BigNumber format="currency" value={periodPayment} zero="-" />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Total Interest:{' '}
-            <BigNumber format="currency" value={totalInterest} />
+            <BigNumber format="currency" value={totalInterest} zero="-" />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Periodic Interest Rate:{' '}
-            <BigNumber format="percent" value={periodInterestRate} />
+            <BigNumber format="percent" value={periodInterestRate} zero="-" />
           </Typography>
         </Grid>
         {/* <Grid item sm={2}>
@@ -167,7 +167,7 @@ export default function LoanPreview({
       <Divider className={classes.divider} />
 
       <ResponsiveContainer width="100%" height={250}>
-        <ComposedChart data={loanChartSeries1}
+        <ComposedChart data={loanChartSeries}
           margin={{ top: 20, bottom: 20 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="name" interval="preserveStartEnd" tick={customTickLabel} />
