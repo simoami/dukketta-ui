@@ -135,25 +135,25 @@ export default function LoanPreview({
       <Grid container spacing={8}>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Total Payments:{' '}
+            Total Payments
             <BigNumber format="currency" value={totalPayments} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Periodic Payment:
+            Periodic Payment
             <BigNumber format="currency" value={periodPayment} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Total Interest:{' '}
+            Total Interest
             <BigNumber format="currency" value={totalInterest} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Periodic Interest Rate:{' '}
+            Periodic Interest Rate
             <BigNumber format="percent" value={periodInterestRate} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
