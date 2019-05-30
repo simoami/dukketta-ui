@@ -7,6 +7,8 @@ import Grid from '@material-ui/core/Grid';
 import Divider from '@material-ui/core/Divider';
 import { ResponsiveContainer, ComposedChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 
+const ZERO_PLACEHOLDER = '—';
+
 const useStyles = makeStyles(theme => ({
   divider: {
     margin: `${theme.spacing.unit}px 0`
@@ -134,25 +136,25 @@ export default function LoanPreview({
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Total Payments:{' '}
-            <BigNumber format="currency" value={totalPayments} zero="-" />
+            <BigNumber format="currency" value={totalPayments} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Periodic Payment:
-            <BigNumber format="currency" value={periodPayment} zero="-" />
+            <BigNumber format="currency" value={periodPayment} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Total Interest:{' '}
-            <BigNumber format="currency" value={totalInterest} zero="-" />
+            <BigNumber format="currency" value={totalInterest} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Periodic Interest Rate:{' '}
-            <BigNumber format="percent" value={periodInterestRate} zero="-" />
+            <BigNumber format="percent" value={periodInterestRate} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         {/* <Grid item sm={2}>
