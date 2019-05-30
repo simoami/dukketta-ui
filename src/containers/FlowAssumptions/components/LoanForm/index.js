@@ -191,7 +191,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         </>
                       }
                       placeholder={intl.formatMessage({ id: 'flows.loanForm.interestRate.placeholder' })}
-                      inputProps={{ min: 0, step: 'any' }}
+                      inputProps={{ min: 0, max: 100, step: 'any' }}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">%</InputAdornment>
                       }}

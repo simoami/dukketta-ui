@@ -155,10 +155,11 @@ const FlowAssumptions = ({
   }
 
   const initialValues = toJson(flow);
-  const loanTermYears = Math.floor(initialValues.loanData.loanTerm / 12);
-  const loanTermMonths = initialValues.loanData.loanTerm - loanTermYears * 12;
-  initialValues.loanData.loanTermYears = loanTermYears;
-  initialValues.loanData.loanTermMonths = loanTermMonths;
+  const loanData = initialValues.loanData || {};
+  const loanTermYears = Math.floor(loanData.loanTerm / 12);
+  const loanTermMonths = loanData.loanTerm - loanTermYears * 12;
+  loanData.loanTermYears = loanTermYears;
+  loanData.loanTermMonths = loanTermMonths;
 
   return (
     <Observer>
