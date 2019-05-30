@@ -124,7 +124,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         </>
                       }
                       placeholder={intl.formatMessage({ id: 'flows.loanForm.amount.placeholder' })}
-                      inputProps={{ min: 0 }}
+                      inputProps={{ min: 0, step: 'any' }}
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">$</InputAdornment>
@@ -191,7 +191,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         </>
                       }
                       placeholder={intl.formatMessage({ id: 'flows.loanForm.interestRate.placeholder' })}
-                      inputProps={{ min: 0 }}
+                      inputProps={{ min: 0, step: 'any' }}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">%</InputAdornment>
                       }}
@@ -249,7 +249,7 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                         type="number"
                         label={<FormattedMessage id="flows.loanForm.extraPayment" />}
                         placeholder={intl.formatMessage({ id: 'flows.loanForm.extraPayment.placeholder' })}
-                        inputProps={{ min: 0 }}
+                        inputProps={{ min: 0, step: 'any' }}
                         InputProps={{
                           startAdornment: (
                             <InputAdornment position="start">$</InputAdornment>
