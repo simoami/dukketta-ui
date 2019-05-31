@@ -14,19 +14,17 @@ import Tooltip from '@material-ui/core/Tooltip';
 
 import HelpIcon from 'components/HelpIcon';
 import TestWidget from '../Widgets/TestWidget';
+import TestWidget2 from '../Widgets/TestWidget2';
 
 
 const widgetComponents = {
-  TestWidget
+  TestWidget,
+  TestWidget2
 };
 
 const useStyles = makeStyles(() => ({
   headerRoot: {
-    paddingBottom: '0px'
-  },
-  helpIcon: {
-    width: 18,
-    height: 18
+    paddingBottom: 0
   }
 }));
 

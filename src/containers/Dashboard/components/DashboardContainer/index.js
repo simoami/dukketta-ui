@@ -21,7 +21,7 @@ const DashboardContainer = ({ widgets }) => {
     },
     m: {
       lg: 6,
-      md: 12,
+      md: 6,
       sm: 12,
       xs: 12
     },

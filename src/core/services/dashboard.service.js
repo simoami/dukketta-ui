@@ -19,21 +19,30 @@ export function getAll() {
     'id': 1,
     'title': 'Financial Performance',
     'isDefault': true,
-    'widgets': [{
-      'id': 1,
-      'title': 'Total Revenue',
-      'subtitle': 'Revenue breakdown by quarter',
-      'description': 'Revenue breakdown by quarter',
-      'size': 'm',
-      'component': 'TestWidget'
-    }, {
-      'id': 2,
-      'title': 'Total Receivables',
-      'subtitle': 'Trend of receivables as setup in the projects',
-      'description': 'Trend of receivables as setup in the projects',
-      'size': 'm',
-      'component': 'TestWidget'
-    }]
+    'widgets': [
+      {
+        'id': 1,
+        'title': 'Total Revenue',
+        'subtitle': 'Revenue breakdown by quarter',
+        'description': 'Revenue breakdown by quarter',
+        'size': 'm',
+        'component': 'TestWidget'
+      }, {
+        'id': 2,
+        'title': 'Total Receivables',
+        'subtitle': 'Trend of receivables as setup in the projects',
+        'description': 'Trend of receivables as setup in the projects',
+        'size': 'm',
+        'component': 'TestWidget'
+      }, {
+        'id': 3,
+        'title': 'Cash Flow',
+        'subtitle': 'Cash flow as setup in the projects',
+        'description': 'Trend of receivables as setup in the projects',
+        'size': 'l',
+        'component': 'TestWidget2'
+      }
+    ]
   },
   {
     'id': 2,
