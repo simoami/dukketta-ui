@@ -128,16 +128,18 @@ const FlowAssumptions = ({
   };
 
   const onSubmit = (values, { setSubmitting, resetForm }) => {
-    const loanTerm = values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths;
     const update = {
-      ...values,
-      loanData: {
+      ...values
+    };
+    if (values.type === 'loan') {
+      const loanTerm = values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths;
+      update.loanData = {
         ...values.loanData,
         loanTerm
       }
-    };
-    delete update.loanData.loanTermYears;
-    delete update.loanData.loanTermMonths;
+      delete update.loanData.loanTermYears;
+      delete update.loanData.loanTermMonths;
+    }
 
     flowStore.updateById(values.id, update)
       .then(() => flowStore.getById(values.id))
