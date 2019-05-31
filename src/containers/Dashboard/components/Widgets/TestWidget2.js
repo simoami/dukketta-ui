@@ -42,7 +42,7 @@ const data = [
   { name: '37', uv: -63, pv: 464 },
   { name: '38', uv: -91, pv: -2 },
   { name: '39', uv: -66, pv: 154 },
-  { name: '40', uv: -50, pv: 186 },
+  { name: '40', uv: -50, pv: 186 }
 ];
 
 
@@ -64,8 +64,8 @@ const TestWidget = () => {
         <ReferenceLine y={0} stroke="#000" />
         <Bar dataKey="pv" fill="#8884d8" />
         <Bar dataKey="uv" fill="#82ca9d" />
-        </BarChart>
-      </ResponsiveContainer>
+      </BarChart>
+    </ResponsiveContainer>
   );
 };
 
