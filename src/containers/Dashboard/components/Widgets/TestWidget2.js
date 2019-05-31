@@ -2,6 +2,7 @@ import React from 'react';
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine
 } from 'recharts';
+import { CustomTooltip } from 'core/helpers/charts';
 
 const data = [
   { name: '1', uv: 300, pv: 456 },
@@ -45,7 +46,6 @@ const data = [
   { name: '40', uv: -50, pv: 186 }
 ];
 
-
 const TestWidget = () => {
   return (
     <ResponsiveContainer width="100%" height={250}>
@@ -59,7 +59,7 @@ const TestWidget = () => {
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="name" />
         <YAxis />
-        <Tooltip />
+        <Tooltip isAnimationActive={false} content={<CustomTooltip />} />
         <Legend />
         <ReferenceLine y={0} stroke="#000" />
         <Bar dataKey="pv" fill="#8884d8" />
