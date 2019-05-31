@@ -110,7 +110,7 @@ class App extends React.Component {
       <Router>
         <React.Fragment>
           <Switch>
-            <Redirect exact from="/" to="/dashboard" />
+            <Redirect exact from="/" to="/projects" />
             <Authenticated path="/dashboard" component={Dashboard} />
             <Authenticated exact path="/projects" component={Projects} />
             <Authenticated exact path="/projects/:projectId" component={Project} />

@@ -57,9 +57,9 @@ function PageNavigation({ className, classes, ...rest }) {
 
   return (
     <div className={classnames(classes.root, className)} {...rest}>
-      <Button component={NavLink} to="/dashboard" classes={{root: classes.button, label: classes.label}}>
+      {/* <Button component={NavLink} to="/dashboard" classes={{root: classes.button, label: classes.label}}>
         <FormattedMessage id="navigation.dashboard" />
-      </Button>
+      </Button> */}
       <Button component={NavLink} to="/projects" isActive={isProjectsTabActive} classes={{root: classes.button, label: classes.label}}>
         <FormattedMessage id="navigation.projects" />
       </Button>
