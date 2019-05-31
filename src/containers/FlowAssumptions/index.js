@@ -71,6 +71,8 @@ const mapStateToProps = stores => ({
   flowForecastingStore: stores.flowForecastingStore
 });
 
+const isLoan = flow => flow && flow.type === 'loan';
+
 const FlowAssumptions = ({
   flowId,
   flow,
@@ -146,7 +148,6 @@ const FlowAssumptions = ({
   };
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
-  const isLoan = flow && flow.type === 'loan';
 
   if (!flow) {
     return loading ?
@@ -196,13 +197,13 @@ const FlowAssumptions = ({
                           />
                         </Grid>
                       } */}
-                      {isLoan && 
+                      {isLoan(values) && 
                         <Grid item xs={12}>
                           <LoanForm values={values} />
                         </Grid>
                       }
 
-                      {!isLoan && <>
+                      {!isLoan(values) && <>
                         <Grid item xs={12}>
                           <Typography variant="subtitle1">
                             <FormattedMessage id="flows.pricing.title" />
