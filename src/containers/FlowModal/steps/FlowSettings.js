@@ -85,7 +85,13 @@ class FlowSettings extends React.Component {
     };
 
     // reset fs mapping if any relevant parameters are changed
-    if (['type','cashFlow'].includes(name)) {
+    if (['type'].includes(name)) {
+      flowState.profitLoss = 'none';
+      flowState.profitLossSubcategory = '';
+      flowState.balanceSheet = 'equity';
+      flowState.balanceSheetSubcategory = 'retained-earnings';
+    }
+    if (['cashFlow'].includes(name) && flow.type !== 'loan') {
       flowState.profitLoss = 'none';
       flowState.profitLossSubcategory = '';
       flowState.balanceSheet = 'equity';
@@ -127,6 +133,9 @@ class FlowSettings extends React.Component {
     } = this.props;
 
     const disableEdit = flow.source === 'preset' || flow.type === 'loan';
+    const disableCFEdit = flow.source === 'preset'
+    const disableBSEdit = flow.source === 'preset' || flow.type === 'loan'
+    const disablePLEdit = flow.source === 'preset' || flow.type === 'loan'
 
     const plOptions = flowStore.profitLossOptions
       // .filter(this.filterPLCategories)
@@ -252,7 +261,7 @@ class FlowSettings extends React.Component {
               values={cfOptions}
               valueKey="id"
               value={flow.cashFlow}
-              disabled={disableEdit}
+              disabled={disableCFEdit}
               onChange={this.onTabChange('cashFlow')}
             />
           </Grid>
@@ -272,7 +281,7 @@ class FlowSettings extends React.Component {
               values={bsOptions}
               valueKey="id"
               value={flow.balanceSheet}
-              disabled={disableEdit}
+              disabled={disableBSEdit}
               onChange={this.onTabChange('balanceSheet')}
             />
             <Field name="flow.balanceSheetSubcategory">
@@ -284,7 +293,7 @@ class FlowSettings extends React.Component {
                   InputLabelProps={{ shrink: true }}
                   label={<FormattedMessage id="flows.common.subcategory.label" />}
                   placeholder={intl.formatMessage({ id: 'common.instructions.selectOption' })}
-                  {...fieldToTextField(props, { disabled: disableEdit || !bsSubOptions.length })}
+                  {...fieldToTextField(props, { disabled: disableBSEdit || !bsSubOptions.length })}
                   onChange={this.onFieldChange('balanceSheetSubcategory')}
                 >
                   {bsSubOptions.length > 0 &&
@@ -317,7 +326,7 @@ class FlowSettings extends React.Component {
               values={plOptions}
               valueKey="id"
               value={flow.profitLoss}
-              disabled={disableEdit}
+              disabled={disablePLEdit}
               onChange={this.onTabChange('profitLoss')}
             />
             <Field name="flow.profitLossSubcategory" disabled={disableEdit || !plSubOptions.length}>
@@ -329,7 +338,7 @@ class FlowSettings extends React.Component {
                   InputLabelProps={{shrink: true}}
                   label={<FormattedMessage id="flows.common.subcategory.label" />}
                   placeholder={intl.formatMessage({ id: 'common.instructions.selectOption'})}
-                  {...fieldToTextField(props, { disabled: disableEdit || !plSubOptions.length })}
+                  {...fieldToTextField(props, { disabled: disablePLEdit || !plSubOptions.length })}
                   onChange={this.onFieldChange('profitLossSubcategory')}
                 >
                   { plSubOptions.length > 0 &&

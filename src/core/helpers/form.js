@@ -1,6 +1,6 @@
 import { getIn } from 'formik';
 
-export const fieldToTextField = ({ field, form: { touched, errors, isSubmitting }, ...props }, { disabled = false, ...otherProps} = {}) => {
+export const fieldToTextField = ({ field, form: { touched, errors, isSubmitting }, ...props }, { disabled = false, helperText, ...otherProps} = {}) => {
   const {name} = field;
 
   const fieldError = getIn(errors, name);
@@ -10,7 +10,7 @@ export const fieldToTextField = ({ field, form: { touched, errors, isSubmitting 
     ...otherProps,
     ...field,
     error: showError,
-    helperText: showError ? fieldError : props.helperText,
+    helperText: showError ? fieldError : helperText,
     disabled: isSubmitting || disabled
   };
 };
@@ -27,9 +27,8 @@ export const fieldToCheckbox = ({ field, form: { isSubmitting }, disabled = fals
   };
 };
 
-export const fieldToMonthField = ({ field, form: { touched, errors, isSubmitting, setFieldValue }, ...props }, { disabled = false, getStringValue, getOffset, ...otherProps } = {}) => {
+export const fieldToMonthField = ({ field, form: { touched, errors, isSubmitting, setFieldValue }, ...props }, { disabled = false, getStringValue, getOffset, helperText,...otherProps } = {}) => {
   const { name } = field;
-
   const onChange = e => {
     const value = getOffset(e.target.value);
     setFieldValue(name, value);
@@ -42,7 +41,7 @@ export const fieldToMonthField = ({ field, form: { touched, errors, isSubmitting
     ...field,
     value: getStringValue(field.value),
     error: showError,
-    helperText: showError ? fieldError : props.helperText,
+    helperText: showError ? fieldError : helperText,
     disabled: isSubmitting || disabled,
     onChange: onChange
   };

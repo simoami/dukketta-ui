@@ -24,7 +24,8 @@ import Card                             from '@material-ui/core/Card';
 import CardContent                      from '@material-ui/core/CardContent';
 import GrowthTable                      from './components/GrowthTable';
 import PricingTable                     from './components/PricingTable';
-import Seasonality                      from './components/Seasonality';
+import Seasonality from './components/Seasonality';
+import LoanForm from './components/LoanForm';
 
 const useStyles = makeStyles(theme => ({
   root: theme.mixins.gutters({
@@ -69,6 +70,8 @@ const mapStateToProps = stores => ({
   flowPricingStore: stores.flowPricingStore,
   flowForecastingStore: stores.flowForecastingStore
 });
+
+const isLoan = flow => flow && flow.type === 'loan';
 
 const FlowAssumptions = ({
   flowId,
@@ -125,7 +128,20 @@ const FlowAssumptions = ({
   };
 
   const onSubmit = (values, { setSubmitting, resetForm }) => {
-    flowStore.updateById(values.id, values)
+    const update = {
+      ...values
+    };
+    if (values.type === 'loan') {
+      const loanTerm = values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths;
+      update.loanData = {
+        ...values.loanData,
+        loanTerm
+      }
+      delete update.loanData.loanTermYears;
+      delete update.loanData.loanTermMonths;
+    }
+
+    flowStore.updateById(values.id, update)
       .then(() => flowStore.getById(values.id))
       .finally(() => {
         resetForm(values);
@@ -134,19 +150,26 @@ const FlowAssumptions = ({
   };
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
-  const isLoan = flow && flow.type === 'loan';
 
   if (!flow) {
     return loading ?
       <CircularProgress color="inherit" className={classes.buttonProgress} />
       : null;
   }
+
+  const initialValues = toJson(flow);
+  const loanData = initialValues.loanData || {};
+  const loanTermYears = Math.floor(loanData.loanTerm / 12);
+  const loanTermMonths = loanData.loanTerm - loanTermYears * 12;
+  loanData.loanTermYears = loanTermYears;
+  loanData.loanTermMonths = loanTermMonths;
+
   return (
     <Observer>
       {() => (
         <Formik
           enableReinitialize
-          initialValues={toJson(flow)}
+          initialValues={initialValues}
           validationSchema={FlowSchema}
           onSubmit={onSubmit}
         >
@@ -176,23 +199,13 @@ const FlowAssumptions = ({
                           />
                         </Grid>
                       } */}
-                      {isLoan && <>
+                      {isLoan(values) && 
                         <Grid item xs={12}>
-                          <Typography variant="subtitle1">
-                            <FormattedMessage id="flows.loanSettings.title" />
-                            <HelpIcon placement="right" text="Description tbd." />
-                          </Typography>
-                          <Typography variant="body1">
-                            Use the parameters below to customized the loan.
-                          </Typography>
+                          <LoanForm values={values} />
                         </Grid>
-                        <Grid item xs={12}>
-
-                        </Grid>
-                      </>
                       }
 
-                      {!isLoan && <>
+                      {!isLoan(values) && <>
                         <Grid item xs={12}>
                           <Typography variant="subtitle1">
                             <FormattedMessage id="flows.pricing.title" />

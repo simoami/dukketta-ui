@@ -1,7 +1,6 @@
-import React                  from 'react';
+import React, { useCallback } from 'react';
 import PropTypes              from 'prop-types';
 import { withStyles }         from '@material-ui/core/styles';
-import { getPeriodLabel, parseDate }     from 'core/helpers/common'
 import Typography             from '@material-ui/core/Typography';
 import Divider                from '@material-ui/core/Divider';
 import HelpIcon               from 'components/HelpIcon';
@@ -38,47 +37,36 @@ const styles = theme => ({
   }
 });
 
-class ReportHeaderRow extends React.PureComponent {
+const ReportHeaderRow = ({ classes, title, description, labels = [], titleWidth }) => {
 
-  getCells(config) {
-    const { classes, columns, period, startPeriod, fiscalStartMonth } = this.props;
-    const cells = [];
-    const date = startPeriod ? parseDate(startPeriod) : '';
-    for(let i=0; i < columns; i++) {
-      const label = getPeriodLabel(period, date, i, fiscalStartMonth);
-      cells.push(<div
-        key={`data-cell-${i}`}
-        className={classes.column}
-        style={{
-          width: config.columnWidth
-        }}>
-        { label }
-      </div>);
-    }
+  const getCells = useCallback(config => {
+    const cells = labels.map((label, index) => (<div
+      key={`data-cell-${index}`}
+      className={classes.column}
+      style={{
+        width: config.columnWidth
+      }}>
+      {label}
+    </div>));
     return cells;
-  }
+  }, [labels]);
 
-  render() {
-
-    const {classes, title, description, titleWidth} = this.props;
-
-    return (
-      <Consumer>
-        {config =>
-          <div className={classes.root}>
-            <div className={classes.content}>
-              <div className={classes.titleColumn} style={{width: titleWidth}}>
-                <Typography variant="body1" className={classes.title}>{title}</Typography>
-                {description && <HelpIcon text={description}/>}
-              </div>
-              {this.getCells(config)}
+  return (
+    <Consumer>
+      {config =>
+        <div className={classes.root}>
+          <div className={classes.content}>
+            <div className={classes.titleColumn} style={{width: titleWidth}}>
+              <Typography variant="body1" className={classes.title}>{title}</Typography>
+              {description && <HelpIcon text={description}/>}
             </div>
-            <Divider/>
+            {getCells(config)}
           </div>
-        }
-      </Consumer>
-    );
-  }
+          <Divider/>
+        </div>
+      }
+    </Consumer>
+  );
 }
 
 ReportHeaderRow.propTypes = {
@@ -90,16 +78,12 @@ ReportHeaderRow.propTypes = {
   title: PropTypes.string,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
-  columns: PropTypes.number,
-  startPeriod: PropTypes.instanceOf(Date),
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  fiscalStartMonth: PropTypes.number
+  labels: PropTypes.arrayOf(PropTypes.string)
 };
 
 ReportHeaderRow.defaultProps = {
   titleWidth: 200,
-  columns: 0,
-  period: 'yearly'
+  columns: 0
 };
 
 export default withStyles(styles)(ReportHeaderRow);

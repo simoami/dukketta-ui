@@ -74,19 +74,20 @@ class BSProjectReport extends React.Component {
   getReport = (report) => {
 
     const { startPeriod, fiscalStartMonth, currency, period } = this.props;
-    const entries = report.data;
-    const columns = entries[0].total.length;
     const date = new Date(report.date + '.000Z');
     const duration = Math.round(report.duration / 10) / 100;
+    const entries = report.data;
+    const labels = report.dataLabels;
+    const range = labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]];
 
     return (
       <React.Fragment>
         <ReportHeader
           title={report.name}
           subtitle="Balance Sheet"
-          meta={'2019 — 2024'}
+          meta={range.join(' — ')}
         />
-        <Report columns={columns} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period}>
+        <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
           { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
         </Report>
         <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>

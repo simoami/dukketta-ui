@@ -238,14 +238,14 @@ class FlowModal extends React.Component {
         type: 'loan',
         loanData: {
           loanType: 'simple',
-          loanAmount: 100000,
-          loanTerm: 12,
-          interestRate: 0.06,
-          paymentPeriods: 4,
+          loanAmount: 0,
+          loanTerm: 0,
+          interestRate: 0,
+          paymentsPerYear: 12,
           compoundFrequency: 12,
           extraPayment: 0,
           finalAmount: 0,
-          interestOnlyPeriods: 0
+          interestOnlyPeriod: 0
         }
       };
     }

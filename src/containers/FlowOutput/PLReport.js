@@ -59,11 +59,11 @@ class PLReport extends React.Component {
   getReport(report) {
 
     const { startPeriod, fiscalStartMonth, currency, period } = this.props;
-    const entries = report.filter(k => k !== 'flows');
-    const columns = entries[0].total.length;
+    const entries = report.data;
+    const labels = report.dataLabels;
 
     return (
-      <Report columns={columns} startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} currency={currency} period={period}>
+      <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
         { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
       </Report>
     );
@@ -94,7 +94,7 @@ class PLReport extends React.Component {
         {!reportLoading && report && report.data && report.data.length === 0 &&
           <EmptyState {...noDataProps} />
         }
-        { !reportLoading && report && report.data && report.data.length > 0 && this.getReport(report.data) }
+        { !reportLoading && report && report.data && report.data.length > 0 && this.getReport(report) }
 
       </div>
     );
