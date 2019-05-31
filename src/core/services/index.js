@@ -1,4 +1,5 @@
 import * as UserService from './user.service';
+import * as DashboardService from './dashboard.service';
 import * as ProjectService from './project.service';
 import * as EntityService from './entity.service';
 import * as AssemblyService from './assembly.service';
@@ -11,6 +12,7 @@ import * as ReportService from './report.service';
 import * as ProjectTemplateService from './project-template.service';
 export {
   UserService,
+  DashboardService,
   ProjectService,
   EntityService,
   AssemblyService,

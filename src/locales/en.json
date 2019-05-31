@@ -1,6 +1,7 @@
 {
   "projects.title": "Dukketta",
 
+  "navigation.dashboard": "Dashboard",
   "navigation.projects": "Projects",
   "navigation.reports": "Reports",
 
@@ -157,5 +158,5 @@
   "login.actions.forgotPassword": "Forgot you password?",
   "login.actions.getStarted": "Get started",
   "login.actions.noAccount": "Donʼt have an account?",
-  "login.actions.securityProtection": "How We Protect Your Security"  
+  "login.actions.securityProtection": "How We Protect Your Security"
 }

@@ -337,7 +337,7 @@ export default class FlowStore {
       { id: 'other-assets', name: 'Other Assets', selectable: true, flowType: 'inflow,outflow', cashFlow: 'investing,financing', profitLoss: '', balanceSheet: 'assets', sortOrder: 5},
       { id: 'other-liabilities', name: 'Other Liabilities', selectable: true, flowType: 'inflow,outflow', cashFlow: 'investing,financing', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 6},
       { id: 'other-equity', name: 'Other Equity', selectable: true, flowType: 'inflow,outflow', cashFlow: 'investing,financing', profitLoss: '', balanceSheet: 'equity', sortOrder: 7},
-      { id: 'debt', name: 'Debt', selectable: true, flowType: 'loan', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
+      { id: 'debt', name: 'Debt', selectable: true, flowType: 'loan,inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'liabilities', sortOrder: 5},
       { id: 'funding', name: 'Funding', selectable: true, flowType: 'inflow', cashFlow: 'financing', profitLoss: '', balanceSheet: 'equity', sortOrder: 8},
       { id: 'retained-earnings', name: 'Retained Earnings', selectable: true, flowType: 'inflow,outflow', cashFlow: '', profitLoss: '', balanceSheet: 'equity', sortOrder: 9}
     ];
