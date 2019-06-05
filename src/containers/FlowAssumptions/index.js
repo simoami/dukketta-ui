@@ -78,7 +78,6 @@ const FlowAssumptions = ({
   flow,
   loading,
   flowStore,
-  flowPricingStore,
   flowForecastingStore
 }) => {
 
@@ -91,15 +90,10 @@ const FlowAssumptions = ({
     setShowSeasonality(!showSeasonality);
   };
 
-  const onPricingUpdated = ({ values, setFieldValue }) => (data, key, dataIndex) => {
+  const onPricingUpdated = ({ values, setFieldValue }) => ({ pricing }) => {
 
-    const pricing = update(
-      values.pricing,
-      {
-        [key]: { $splice: [[dataIndex, 1, data.value]] }
-      }
-    );
-    setFieldValue('pricing', flowPricingStore.adjustLength(pricing));
+    // the pricing object has already been updated by the caller at this point
+    // All we need to do here is sync up the forecast table to reflect the total cash pricing
     const unitPrice = sumList(pricing.cash);
     if (unitPrice > 0 || !preserveGrowth) {
       // don't pass zero unit when growth is to be maintained

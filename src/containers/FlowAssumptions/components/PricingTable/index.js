@@ -261,21 +261,6 @@ class PricingTable extends React.Component {
     );
   };
 
-  onPricingUpdated = ({ rowIdx, cellKey, updated }) => {
-
-    const { values: { pricing } } = this.props;
-    const dataIndex = cellKey.substr(1) - 1;
-    const key = this.pricingKeys[rowIdx]; // map row index to pricing key (cash, recognition, invoice
-    const rowData = [...pricing[key]]; // copy existing row data
-    const oldValue = parseFloat(rowData[dataIndex]) || 0;
-    let value = parseFloat(updated) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
-    // round the value to 2 decimal digits
-    value = Math.round(value * 100) / 100;
-    if (this.isValidNumber(value) && value !== oldValue && typeof this.props.onRowUpdated === 'function') {
-      this.props.onRowUpdated({ value }, key, dataIndex);
-    }
-  };
-
   isValidNumber(value) {
     return !isNaN(value) && value !== Infinity;
   }
@@ -316,9 +301,33 @@ class PricingTable extends React.Component {
     setFieldValue('pricing', flowPricingStore.applyLength(pricing, years));
   };
 
+  onPricingUpdated = ({ rowIdx, cellKey, updated }) => {
+
+    const { values, setFieldValue, onRowUpdated } = this.props;
+    const dataIndex = cellKey.substr(1) - 1;
+    const key = this.pricingKeys[rowIdx]; // map row index to pricing key (cash, recognition, invoice
+    const oldValue = parseFloat(values.pricing[key][dataIndex]) || 0;
+    let value = parseFloat(updated) || 0; // "or zero" prevents NaN from spreading to viewModel and breaking totals
+    // round the value to 2 decimal digits
+    value = Math.round(value * 100) / 100;
+
+    if (this.isValidNumber(value) && value !== oldValue) {
+      const pricing = update(
+        values.pricing,
+        {
+          [key]: {
+            [dataIndex]: { $set: value }
+          }
+        }
+      );
+      setFieldValue('pricing', pricing);
+      onRowUpdated && onRowUpdated({ pricing }, key, dataIndex);
+    }
+  };
+
   onApplyPricingSchedule = (schedule) => {
 
-    const { values, viewStore, flowPricingStore, setFieldValue } = this.props;
+    const { values, viewStore, flowPricingStore, setFieldValue, onRowUpdated } = this.props;
     const key = viewStore.selected.key;
     const pricing = update(
       values.pricing,
@@ -326,12 +335,14 @@ class PricingTable extends React.Component {
         [key]: { $set: schedule }
       }
     );
+    
     setFieldValue('pricing', flowPricingStore.adjustLength(pricing));
+    onRowUpdated && onRowUpdated({ pricing }, key, 0);
   };
 
   onClearRowValues = () => {
 
-    const { values, viewStore, setFieldValue } = this.props;
+    const { values, viewStore, setFieldValue, onRowUpdated } = this.props;
     const key = viewStore.selected.key;
     const pricing = update(
       values.pricing,
@@ -340,6 +351,7 @@ class PricingTable extends React.Component {
       }
     );
     setFieldValue('pricing', pricing);
+    onRowUpdated && onRowUpdated({ pricing }, key, 0);
     viewStore.toggleFlowPricingContextMenu();
   };
 
