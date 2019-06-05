@@ -14,13 +14,12 @@ import {FormattedDate} from 'react-intl';
 const styles = () => ({
   root: {
     position: 'relative',
-    overflowX: 'auto',
-    overflowY: 'hidden',
     '-webkit-overflow-scrolling': 'touch',
     maxWidth: '100%',
     minWidth: 40,
     minHeight: 250,
-    display: 'inline-block'
+    display: 'flex',
+    flexDirection: 'column'
   },
   loading: {
     position: 'absolute',

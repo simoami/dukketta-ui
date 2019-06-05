@@ -39,7 +39,10 @@ const styles = theme => ({
     margin: 'auto'
   },
   reportBody: {
-    paddingTop: theme.spacing.unit * 3,
+    paddingTop: 0,
+    '&:last-child': {
+      paddingBottom: 0
+    },
     position: 'relative',
     boxSizing: 'border-box',
     display: 'flex',
@@ -65,7 +68,8 @@ const styles = theme => ({
   fullscreenButton: {
     position: 'absolute',
     top: theme.spacing.unit,
-    right: theme.spacing.unit
+    right: theme.spacing.unit,
+    zIndex: theme.zIndex.drawer + 11
   },
   separator: {
     userSelect: 'none',

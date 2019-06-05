@@ -18,7 +18,8 @@ const styles = () => ({
     maxWidth: '100%',
     minWidth: 40,
     minHeight: 250,
-    display: 'inline-block'
+    display: 'flex',
+    flexDirection: 'column'
   },
   loading: {
     position: 'absolute',

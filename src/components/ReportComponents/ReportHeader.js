@@ -10,7 +10,8 @@ const styles = theme => ({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
-    marginBottom: theme.spacing.unit * 3
+    paddingTop: theme.spacing.unit * 3,
+    paddingBottom: theme.spacing.unit * 2
   },
   title: {},
   subtitle: {

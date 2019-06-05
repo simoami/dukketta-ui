@@ -7,8 +7,7 @@ import {Provider} from './ReportConfigContext';
 
 const styles = () => ({
   root: {
-    overflowX: 'auto',
-    overflowY: 'hidden'
+    overflow: 'auto'
   }
 });
 
