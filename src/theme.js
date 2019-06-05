@@ -333,6 +333,8 @@ theme = {
       //gutters,
       root: {
         //height: 'auto'
+        paddingTop: theme.spacing.unit,
+        paddingBottom: theme.spacing.unit
       }
     },
     MuiListItemIcon: {
@@ -483,7 +485,7 @@ theme = {
         minHeight: 24
       },
       gutters: {
-        paddingLeft: theme.spacing.unit,
+        paddingLeft: theme.spacing.unit * 2,
         paddingRight: theme.spacing.unit * 2
       },
       selected: {

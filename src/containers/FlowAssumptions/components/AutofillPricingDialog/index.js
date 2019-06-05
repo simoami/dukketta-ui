@@ -27,6 +27,9 @@ import Table, { TableColumn }           from 'components/Table';
 import BulletLabel                      from 'components/BulletLabel';
 
 const styles = theme => ({
+  row: {
+
+  },
   input: {
     width: 30,
     marginLeft: theme.spacing.unit,
@@ -39,6 +42,8 @@ const styles = theme => ({
     marginLeft: 0
   },
   gridItem: {
+    ...theme.typography.body2,
+    lineHeight: '26px',
     marginTop: theme.spacing.unit / 2,
     marginBottom: theme.spacing.unit / 2
   },
@@ -50,7 +55,6 @@ const styles = theme => ({
     marginBottom: theme.spacing.unit / 2
   }
 });
-
 
 @inject('flowPricingStore')
 class AutofillPricingDialog extends React.PureComponent {
@@ -210,11 +214,6 @@ class AutofillPricingDialog extends React.PureComponent {
               <BulletLabel number={2}>Payment Breakdown</BulletLabel>
             </Grid>
             <Grid item xs={12} sm={7} className={classes.gridItem}>
-              <Typography variant="body2" component="div">
-                {'Make a payment '}
-                <TextField defaultValue="Hello world" className={classes.input} />
-                with:
-              </Typography>
               <div>
                 {'Make a payment '}
                 <TextField
@@ -243,7 +242,7 @@ class AutofillPricingDialog extends React.PureComponent {
                         value={totalPayments}
                         onChange={this.onChange('totalPayments')}
                       />
-                      { 'payments' }
+                      { 'payment(s)' }
                     </span>
                   } />
                   <FormControlLabel className={classes.radioRow} value="years" control={<Radio />} label={
