@@ -92,7 +92,7 @@ class FlowProperties extends React.Component {
 
   getOffset = value => {
     const { project: { startPeriod } } = this.props;
-    return startPeriod ? monthsBetween(new Date(startPeriod), new Date(value.stringValue)) : 0;
+    return startPeriod ? monthsBetween(parseDate(startPeriod), parseDate(value.stringValue)) : 0;
   };
 
   onSubmit = (values, { setSubmitting, resetForm }) => {
