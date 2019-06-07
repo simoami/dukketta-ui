@@ -39,7 +39,7 @@ const useStyles = makeStyles(theme => ({
       width: 'auto',
       marginRight: theme.spacing.unit
     },
-    '& $textField:last-child)': {
+    '& $textField:last-child': {
       marginRight: 0
     }
   },
