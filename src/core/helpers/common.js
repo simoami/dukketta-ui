@@ -117,19 +117,9 @@ export function omit(obj, ...keysToOmit) {
   }, {});
 }
 
-export function monthsBetween( date1, date2 ) {
-  // Get 1 month in milliseconds
-  const oneMonth = 1000 * 60 * 60 * 24 * 31;
-
-  // Convert both dates to milliseconds
-  const date1Ms = date1.getTime();
-  const date2Ms = date2.getTime();
-
-  // Calculate the difference in milliseconds
-  const differenceMs = date2Ms - date1Ms;
-
-  // Convert back to days and return
-  return Math.ceil(differenceMs / oneMonth);
+export function monthsBetween(dateFrom, dateTo) {
+  return dateTo.getMonth() - dateFrom.getMonth() +
+    (12 * (dateTo.getFullYear() - dateFrom.getFullYear()))
 }
 
 /**
