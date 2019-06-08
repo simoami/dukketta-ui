@@ -129,7 +129,7 @@ export function monthsBetween( date1, date2 ) {
   const differenceMs = date2Ms - date1Ms;
 
   // Convert back to days and return
-  return Math.round(differenceMs / oneMonth);
+  return Math.ceil(differenceMs / oneMonth);
 }
 
 /**
