@@ -2,13 +2,11 @@ import * as Yup from 'yup';
 import { stringDateWithOffset } from 'core/helpers/common';
 
 export const ProjectSchema = Yup.object({
-  id: Yup.string()
-    .nullable(),
+  id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
     .required(),
-  description: Yup.string()
-    .default(''),
+  description: Yup.string().default(''),
   startPeriod: Yup.string()
     .nullable()
     .default(() => stringDateWithOffset(new Date(), 1))
@@ -25,25 +23,20 @@ export const ProjectSchema = Yup.object({
     .min(1)
     .max(12)
     .default(1),
-  templateId: Yup.string()
-    .nullable()
+  templateId: Yup.string().nullable()
 }).noUnknown();
 
 export const EntitySchema = Yup.object({
-  id: Yup.string()
-    .nullable(),
+  id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
     .required(),
-  description: Yup.string()
-    .default(''),
+  description: Yup.string().default(''),
   projectId: Yup.string()
     .nullable()
     .required(),
-  createDefaultAssembly: Yup.bool()
-    .default(true)
+  createDefaultGroup: Yup.bool().default(true)
 }).noUnknown();
-
 
 export const FlowPricingSchema = Yup.object({
   cash: Yup.array(Yup.number().min(0)),
@@ -96,13 +89,11 @@ export const LoanDataSchema = Yup.object({
 }).noUnknown();
 
 export const FlowSchema = Yup.object({
-  id: Yup.string()
-    .nullable(),
+  id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
     .required(),
-  description: Yup.string()
-    .default(''),
+  description: Yup.string().default(''),
   type: Yup.string()
     .oneOf(['inflow', 'outflow', 'loan'])
     .required(),
@@ -117,9 +108,23 @@ export const FlowSchema = Yup.object({
       return type === 'loan' ? schema.nullable() : schema.required();
     }),
   profitLossSubcategory: Yup.string()
-    .oneOf(['', 'revenue', 'cogs', 'sga', 'unusual-income', 'unusual-expense', 'other-income',
-      'other-expense', 'interest-income', 'interest-expense', 'taxes-operating', 'taxes-financing',
-      'taxes-investing', 'dividends', 'depreciation'])
+    .oneOf([
+      '',
+      'revenue',
+      'cogs',
+      'sga',
+      'unusual-income',
+      'unusual-expense',
+      'other-income',
+      'other-expense',
+      'interest-income',
+      'interest-expense',
+      'taxes-operating',
+      'taxes-financing',
+      'taxes-investing',
+      'dividends',
+      'depreciation'
+    ])
     .when('profitLoss', (type, schema) => {
       return type === 'none' ? schema.nullable() : schema.required();
     }),
@@ -129,10 +134,24 @@ export const FlowSchema = Yup.object({
       return type === 'loan' ? schema.nullable() : schema.required();
     }),
   balanceSheetSubcategory: Yup.string()
-    .oneOf(['', 'cash', 'receivables', 'prepaid-expenses', 'accrued-income',
-      'inventory', 'securities', 'other-assets', 'accrued-expenses',
-      'payables', 'unearned-income', 'debt', 'other-liabilities', 'retained-earnings',
-      'other-equity', 'funding'])
+    .oneOf([
+      '',
+      'cash',
+      'receivables',
+      'prepaid-expenses',
+      'accrued-income',
+      'inventory',
+      'securities',
+      'other-assets',
+      'accrued-expenses',
+      'payables',
+      'unearned-income',
+      'debt',
+      'other-liabilities',
+      'retained-earnings',
+      'other-equity',
+      'funding'
+    ])
     .when('type', (type, schema) => {
       return type === 'loan' ? schema.nullable() : schema.required();
     }),
@@ -140,27 +159,24 @@ export const FlowSchema = Yup.object({
   assetUsefulLife: Yup.number()
     .default(0)
     .min(0),
-  startPeriod: Yup.number()
-    .default(0),
-  sortOrder: Yup.number()
-    .default(0),
-  source: Yup.string()
-    .oneOf(['system', 'custom', 'preset']),
-  pricing: FlowPricingSchema
-    .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required();
-    }),
-  forecast: FlowForecastSchema
-    .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required();
-    }),
-  seasonality: Yup.array(Yup.number().min(0).max(100))
-    .nullable(),
-  loanData: LoanDataSchema
-    .when('type', (type, schema) => {
-      return type === 'loan' ? schema.required() : schema.strip();
-    }),
-  assemblyId: Yup.string()
+  startPeriod: Yup.number().default(0),
+  sortOrder: Yup.number().default(0),
+  source: Yup.string().oneOf(['system', 'custom', 'preset']),
+  pricing: FlowPricingSchema.when('type', (type, schema) => {
+    return type === 'loan' ? schema.nullable() : schema.required();
+  }),
+  forecast: FlowForecastSchema.when('type', (type, schema) => {
+    return type === 'loan' ? schema.nullable() : schema.required();
+  }),
+  seasonality: Yup.array(
+    Yup.number()
+      .min(0)
+      .max(100)
+  ).nullable(),
+  loanData: LoanDataSchema.when('type', (type, schema) => {
+    return type === 'loan' ? schema.required() : schema.strip();
+  }),
+  groupId: Yup.string()
     // .nullable()
     .required(),
   entityId: Yup.string()
@@ -169,21 +185,18 @@ export const FlowSchema = Yup.object({
   projectId: Yup.string()
     // .nullable()
     .required(),
-  userId: Yup.string()
-    .nullable()
-    // .required() // Backend should override userId with current user on create
+  userId: Yup.string().nullable()
+  // .required() // Backend should override userId with current user on create
 }).noUnknown();
 
 export const FlowModalSchema = Yup.object({
   flow: FlowSchema,
-  selectedPreset: Yup.object()
-    .nullable(),
-  template: Yup.string()
-    .nullable()
+  selectedPreset: Yup.object().nullable(),
+  template: Yup.string().nullable()
 });
 
 export const LoginSchema = Yup.object({
-  email: Yup.string().email().required(),
+  // email: Yup.string().email(),
+  email: Yup.string().required(),
   password: Yup.string().required()
 }).noUnknown();
-

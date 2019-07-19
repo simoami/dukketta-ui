@@ -1245,6 +1245,6 @@ export function getAll() {
   //   method: 'GET',
   //   headers: authHeader()
   // };
-  // return fetch(`${serverUrl}/assembly/${id}/flows`, requestOptions).then(handleResponse);
+  // return fetch(`${serverUrl}/group/${id}/flows`, requestOptions).then(handleResponse);
   return Promise.resolve(data);
 }

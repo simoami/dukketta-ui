@@ -40,7 +40,7 @@ const mapStateToProps = stores => ({
 class EntityList extends React.Component {
 
   state = {
-    collapsedAssemblies: {}
+    collapsedGroups: {}
   };
 
   onAddEntity = () => {

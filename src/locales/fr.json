@@ -17,7 +17,7 @@
   "common.labels.description": "Description",
   "common.labels.startPeriod": "Période de début",
   "common.labels.flow": "Flow",
-  "common.labels.assembly": "Groupe de flux",
+  "common.labels.group": "Groupe de flux",
   "common.labels.options": "Options",
   "common.instructions.valueRequired": "Doit spécifier une valeur",
   "common.instructions.selectOption": "Sélectionnez une option",
@@ -40,7 +40,7 @@
     "Nov",
     "déc"
   ],
-  "projects.addEntity.defaultAssembly": "Initialize avec le groupe de flux par défaut",
+  "projects.addEntity.defaultGroup": "Initialize avec le groupe de flux par défaut",
   "flows.common.type.label": "Type",
   "flows.common.type.inflow": "Revenu",
   "flows.common.type.outflow": "Dépenses",
@@ -92,8 +92,8 @@
   "flows.addFlow.customFlow.label": "Flux personnalisé",
   "flows.addFlow.customFlow.description": "Cette option vous permet de personnaliser davantage votre flux. Sélectionnez une option ci-dessous",
   "flows.addFlow.settings.noOptions": "Aucune option applicable",
-  "flows.addFlow.settings.noAssemblies": "Aucun groupe de flux. Ajoutez-en un?",
-  "flows.addFlow.settings.addAssembly": "Ajouter un nouveau groupe",
+  "flows.addFlow.settings.noGroups": "Aucun groupe de flux. Ajoutez-en un?",
+  "flows.addFlow.settings.addGroup": "Ajouter un nouveau groupe",
   "flows.forecasting.title": "Prévisions",
   "flows.output.title": "Sortie",
   "projects.addProject.title": "Ajouter un projet",
@@ -135,5 +135,7 @@
   "login.actions.forgotPassword": "Mot de passe oublié?",
   "login.actions.getStarted": "Commencez",
   "login.actions.noAccount": "Vous n'avez pas de compte?",
-  "login.actions.securityProtection": "Comment protégeons-nous votre sécurité"
+  "login.actions.securityProtection": "Comment protégeons-nous votre sécurité",
+
+  "accountSelection.title": "Sélectionnez un compte pour continuer"
 }

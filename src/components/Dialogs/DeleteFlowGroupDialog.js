@@ -8,7 +8,7 @@ const DeleteFlowGroupDialog = ({viewStore, deleteFlowGroup, item, ...props}) => 
 
   const onConfirm = () => {
     deleteFlowGroup(item)
-      .then(viewStore.toggleDeleteAssemblyPrompt);
+      .then(viewStore.toggleDeleteGroupPrompt);
   };
 
   return (
@@ -16,9 +16,9 @@ const DeleteFlowGroupDialog = ({viewStore, deleteFlowGroup, item, ...props}) => 
       title={`Delete '${viewStore.selectedName}'?`}
       subheading={'Are you sure you want to delete this item?'}
       destructive={true}
-      open={viewStore.isDeleteAssemblyPromptShown}
+      open={viewStore.isDeleteGroupPromptShown}
       onConfirm={onConfirm}
-      onClose={viewStore.toggleDeleteAssemblyPrompt}
+      onClose={viewStore.toggleDeleteGroupPrompt}
       {...props}
     />
   );
@@ -32,7 +32,7 @@ DeleteFlowGroupDialog.propTypes = {
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  deleteFlowGroup: stores.assemblyStore.destroy
+  deleteFlowGroup: stores.groupStore.destroy
 });
 
 export default compose(

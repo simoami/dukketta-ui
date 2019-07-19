@@ -1,34 +1,34 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-import {Link}                 from 'react-router-dom';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { inject, observer } from 'mobx-react';
+import { withStyles } from '@material-ui/core/styles';
+import { Link } from 'react-router-dom';
 
 // Components
-import Fade                   from '@material-ui/core/Fade';
-import Button                 from '@material-ui/core/Button';
-import Toolbar                from '@material-ui/core/Toolbar';
-import CircularProgress       from '@material-ui/core/CircularProgress';
-import Divider                from '@material-ui/core/Divider';
-import Menu                   from '@material-ui/core/Menu';
-import MenuItem               from '@material-ui/core/MenuItem';
-import ReportIcon             from '@material-ui/icons/Equalizer';
-import EditIcon               from '@material-ui/icons/Edit';
-import NoteAddIcon            from '@material-ui/icons/NoteAdd';
-import DeleteIcon             from '@material-ui/icons/Delete';
-import AddIcon                from '@material-ui/icons/AddCircle';
-import BusinessIcon           from '@material-ui/icons/Business';
-import NavigateNextIcon       from '@material-ui/icons/NavigateNext';
-import ProjectModal           from 'containers/ProjectModal';
-import ProjectTemplateModal   from 'containers/ProjectTemplateModal';
+import Fade from '@material-ui/core/Fade';
+import Button from '@material-ui/core/Button';
+import Toolbar from '@material-ui/core/Toolbar';
+import CircularProgress from '@material-ui/core/CircularProgress';
+import Divider from '@material-ui/core/Divider';
+import Menu from '@material-ui/core/Menu';
+import MenuItem from '@material-ui/core/MenuItem';
+import ReportIcon from '@material-ui/icons/Equalizer';
+import EditIcon from '@material-ui/icons/Edit';
+import NoteAddIcon from '@material-ui/icons/NoteAdd';
+import DeleteIcon from '@material-ui/icons/Delete';
+import AddIcon from '@material-ui/icons/AddCircle';
+import BusinessIcon from '@material-ui/icons/Business';
+import NavigateNextIcon from '@material-ui/icons/NavigateNext';
+import ProjectModal from 'containers/ProjectModal';
+import ProjectTemplateModal from 'containers/ProjectTemplateModal';
 // import EntityModal            from 'containers/EntityModal';
-import Header                 from 'containers/Header';
-import Content                from 'components/Content';
-import ConfirmationDialog     from 'components/ConfirmationDialog';
-import EmptyState             from 'components/EmptyState';
-import CalculatorIcon         from 'components/SvgIcons/Calculator';
+import Header from 'containers/Header';
+import Content from 'components/Content';
+import ConfirmationDialog from 'components/ConfirmationDialog';
+import EmptyState from 'components/EmptyState';
+import CalculatorIcon from 'components/SvgIcons/Calculator';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
-import ProjectList            from './components/ProjectList';
+import ProjectList from './components/ProjectList';
 
 const styles1 = theme => ({
   root: {
@@ -71,7 +71,6 @@ const styles1 = theme => ({
   }
 });
 
-
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   projectStore: stores.projectStore,
@@ -83,44 +82,36 @@ const mapStateToProps = stores => ({
   updateEntity: stores.entityStore.update
 });
 
-@inject(mapStateToProps) @observer
+@inject(mapStateToProps)
+@observer
 class Projects extends React.Component {
-
   componentDidMount() {
-
     this.loadData();
     this.props.viewStore.hideLoadingMask();
   }
 
-
   onShowCreateProject = () => {
-
     this.props.viewStore.setSelected(null);
     this.props.viewStore.toggleCreateProjectDialog();
   };
 
   onShowEditProject = () => {
-
     this.props.viewStore.toggleCreateProjectDialog();
   };
 
   onShowCopyToTemplate = () => {
-
     this.props.viewStore.toggleCreateProjectTemplateDialog();
   };
 
   onShowEditEntity = () => {
-
     this.props.viewStore.toggleCreateEntityDialog();
   };
 
   loadData = () => {
-
     this.props.getAllProjects();
   };
 
-  onConfirmCreateProjectTemplate = (template) => {
-
+  onConfirmCreateProjectTemplate = template => {
     this.props.createProjectTemplate(template);
   };
 
@@ -128,23 +119,16 @@ class Projects extends React.Component {
     const { viewStore, projectStore } = this.props;
     projectStore.destroy(viewStore.selected);
     viewStore.toggleDeleteProjectPrompt();
-  }
+  };
 
   onDeleteEntity = () => {
     const { viewStore, projectStore } = this.props;
     projectStore.deleteProjectEntity(viewStore.selected);
     viewStore.toggleDeleteEntityPrompt();
-  }
+  };
 
   render() {
-
-    const {
-      classes,
-      projectStore,
-      loading,
-      projects,
-      viewStore
-    } = this.props;
+    const { classes, projectStore, loading, projects, viewStore } = this.props;
 
     const primaryAction = (
       <Button
@@ -167,7 +151,8 @@ class Projects extends React.Component {
 
     const emptyStateProps = {
       header: 'Create your first project',
-      description: 'To start building your financial model, you\'ll need to create a new project. All your projects will be listed here.',
+      description:
+        'To start building your financial model, you will need to create a new project. All your projects will be listed here.',
       image: <CalculatorIcon />,
       imageWidth: 80,
       imageHeight: 80,
@@ -177,33 +162,43 @@ class Projects extends React.Component {
 
     return (
       <div className={classes.root}>
-
         <Header position="absolute" className={classes.appBar} noDrawer />
 
-        <Content topToolbar={(
-          <Toolbar className={classes.toolbar}>
-            <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-              <BreadcrumbItem icon={<BusinessIcon/>} label="Projects" active />
-            </Breadcrumb>
-            <Button color="primary" onClick={this.onShowCreateProject}><AddIcon className={classes.iconLeft}/>Add Project</Button>
-          </Toolbar>
-        )}>
+        <Content
+          topToolbar={
+            <Toolbar className={classes.toolbar}>
+              <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
+                <BreadcrumbItem
+                  icon={<BusinessIcon />}
+                  label="Projects"
+                  active
+                />
+              </Breadcrumb>
+              <Button color="primary" onClick={this.onShowCreateProject}>
+                <AddIcon className={classes.iconLeft} />
+                Add Project
+              </Button>
+            </Toolbar>
+          }
+        >
           <div className={classes.content}>
+            <ProjectList projects={projects} />
 
-            <ProjectList
-              projects={projects}
-            />
-
-            {!projects.length && !loading &&
-            <EmptyState {...emptyStateProps} />
-            }
-
+            {!projects.length && !loading && (
+              <EmptyState {...emptyStateProps} />
+            )}
           </div>
         </Content>
 
-        {(projectStore.loading || projectStore.creating || projectStore.updating || projectStore.deleting) &&
-          <CircularProgress color="inherit" className={classes.buttonProgress} />
-        }
+        {(projectStore.loading ||
+          projectStore.creating ||
+          projectStore.updating ||
+          projectStore.deleting) && (
+          <CircularProgress
+            color="inherit"
+            className={classes.buttonProgress}
+          />
+        )}
 
         <Menu
           MenuListProps={{ disablePadding: true, dense: true }}
@@ -218,12 +213,25 @@ class Projects extends React.Component {
           <MenuItem
             onClick={() => viewStore.toggleProjectContextMenu()}
             component={Link}
-            to={`/reports/project/${viewStore.selected && viewStore.selected.id}`}>
-            <ReportIcon className={classes.leftIcon}/>View Reports</MenuItem>
-          <MenuItem onClick={this.onShowEditProject}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
-          <MenuItem onClick={this.onShowCopyToTemplate}><NoteAddIcon className={classes.leftIcon}/>Copy to Template...</MenuItem>
-          <Divider/>
-          <MenuItem onClick={() => viewStore.toggleDeleteProjectPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+            to={`/reports/project/${viewStore.selected &&
+              viewStore.selected.id}`}
+          >
+            <ReportIcon className={classes.leftIcon} />
+            View Reports
+          </MenuItem>
+          <MenuItem onClick={this.onShowEditProject}>
+            <EditIcon className={classes.leftIcon} />
+            Edit
+          </MenuItem>
+          <MenuItem onClick={this.onShowCopyToTemplate}>
+            <NoteAddIcon className={classes.leftIcon} />
+            Copy to Template...
+          </MenuItem>
+          <Divider />
+          <MenuItem onClick={() => viewStore.toggleDeleteProjectPrompt()}>
+            <DeleteIcon className={classes.leftIcon} />
+            Remove
+          </MenuItem>
         </Menu>
 
         <Menu
@@ -236,9 +244,15 @@ class Projects extends React.Component {
           open={viewStore.isEntityContextMenuShown}
           onClose={() => viewStore.toggleEntityContextMenu()}
         >
-          <MenuItem onClick={this.onShowEditEntity}><EditIcon className={classes.leftIcon}/>Edit</MenuItem>
-          <Divider/>
-          <MenuItem onClick={() => viewStore.toggleDeleteEntityPrompt()}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+          <MenuItem onClick={this.onShowEditEntity}>
+            <EditIcon className={classes.leftIcon} />
+            Edit
+          </MenuItem>
+          <Divider />
+          <MenuItem onClick={() => viewStore.toggleDeleteEntityPrompt()}>
+            <DeleteIcon className={classes.leftIcon} />
+            Remove
+          </MenuItem>
         </Menu>
 
         <ConfirmationDialog

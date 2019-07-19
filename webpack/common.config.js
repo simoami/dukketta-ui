@@ -18,18 +18,19 @@ const paths = require('./paths');
 // In development, we always serve from the root. This makes config easier.
 const publicPath = '/';
 
-module.exports = ({production = false, ssr = false, lite = false} = {}) => {
-
+module.exports = ({ production = false, ssr = false, lite = false } = {}) => {
   const mode = production ? 'production' : 'development';
   process.env.NODE_ENV = mode;
 
   const envConfig = require(production ? paths.prodConfig : paths.devConfig);
-  process.env.PUBLIC_URL = envConfig.publicUrl;
+  // process.env.PUBLIC_URL = envConfig.publicUrl;
 
   const envPluginConfig = {
     __CONFIG__: packinize(envConfig),
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
-    'process.env.PUBLIC_URL': JSON.stringify(process.env.PUBLIC_URL),
+    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || mode),
+    // 'process.env.PUBLIC_URL': JSON.stringify(
+    //   process.env.PUBLIC_URL || envConfig.publicUrl
+    // ),
     __DEVELOPMENT__: !production
   };
 
@@ -42,20 +43,21 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   };
 
   // source map config
-  const sourceMap =  production ? 'source-map' : 'cheap-module-eval-source-map';
+  const sourceMap = production ? 'source-map' : 'cheap-module-eval-source-map';
 
   const resolve = {
     // redirect the request of importing react to react-lite
-    alias: lite ? {
-      'react': 'react-lite',
-      'react-dom': 'react-lite'
-    } : {},
+    alias: lite
+      ? {
+          react: 'react-lite',
+          'react-dom': 'react-lite'
+        }
+      : {},
     extensions: ['.jsx', '.js', '.json', '.scss'],
     modules: ['node_modules', paths.appSrc]
   };
 
   const webpackConfig = {
-
     mode,
 
     entry: {
@@ -79,9 +81,9 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
           options: {
             name: () => {
               if (production) {
-                return 'assets/[name].[sha512:hash:base64:7].[ext]'
+                return 'assets/[name].[sha512:hash:base64:7].[ext]';
               }
-              return 'assets/[name].[ext]'
+              return 'assets/[name].[ext]';
             }
           }
         },
@@ -98,11 +100,8 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
             {
               loader: 'postcss-loader',
               options: {
-                plugins: function () {
-                  return [
-                    precss,
-                    autoprefixer
-                  ];
+                plugins: function() {
+                  return [precss, autoprefixer];
                 }
               }
             },
@@ -146,29 +145,34 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
       new LoaderOptionsPlugin({
         options: {
           context: __dirname,
-          postcss: [
-            autoprefixer()
-          ]
+          postcss: [autoprefixer()]
         }
       }),
-      new HtmlWebpackPlugin(Object.assign({
-        filename: `index.${ssr ? 'ejs' : 'html'}`,
-        template: paths.appHtml,
-        //favicon: 'src/images/favicon.png',
-        markup: `<div id="app">${ssr ? '<%- markup %>' : ''}</div>`,
-        inject: false
-      }, production ? {
-        collapseWhitespace: true,
-        keepClosingSlash: true,
-        minifyJS: true,
-        minifyCSS: true,
-        removeComments: true,
-        removeEmptyAttributes: true,
-        removeRedundantAttributes: true,
-        removeScriptTypeAttributes: true,
-        removeStyleLinkTypeAttributes: true,
-        useShortDoctype: true
-      } : {})),
+      new HtmlWebpackPlugin(
+        Object.assign(
+          {
+            filename: `index.${ssr ? 'ejs' : 'html'}`,
+            template: paths.appHtml,
+            //favicon: 'src/images/favicon.png',
+            markup: `<div id="app">${ssr ? '<%- markup %>' : ''}</div>`,
+            inject: false
+          },
+          production
+            ? {
+                collapseWhitespace: true,
+                keepClosingSlash: true,
+                minifyJS: true,
+                minifyCSS: true,
+                removeComments: true,
+                removeEmptyAttributes: true,
+                removeRedundantAttributes: true,
+                removeScriptTypeAttributes: true,
+                removeStyleLinkTypeAttributes: true,
+                useShortDoctype: true
+              }
+            : {}
+        )
+      ),
       // Create / inline manifest.json into index.html
       // new PreloadWebpackPlugin({
       //   include: ['manifest', 'common', 'vendors']
@@ -184,7 +188,7 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
         // },
         {
           from: 'src/assets',
-          to  : 'assets'
+          to: 'assets'
         }
       ]),
       new ManifestPlugin({
@@ -210,8 +214,10 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
     devServer: {
       progress: true,
       contentBase: './public',
-      host: 'localhost',
+      host: '0.0.0.0',
       port: 3000,
+      public: '0.0.0.0:0',
+      disableHostCheck: true,
       proxy: {
         '/api': {
           target: 'http://localhost:5000',
@@ -235,12 +241,10 @@ module.exports = ({production = false, ssr = false, lite = false} = {}) => {
   return webpackConfig;
 };
 
-function packinize(obj){
+function packinize(obj) {
   _.each(obj, (v, i) => {
-    if(_.isString(v))
-      obj[i] = JSON.stringify(v);
-    else if(_.isObject(v) && !_.isFunction(v))
-      packinize(v)
+    if (_.isString(v)) obj[i] = JSON.stringify(v);
+    else if (_.isObject(v) && !_.isFunction(v)) packinize(v);
   });
-  return obj
+  return obj;
 }

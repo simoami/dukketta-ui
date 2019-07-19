@@ -19,12 +19,12 @@ const initialValues = {
   flow: {},
   template: null,
   selectedPreset: null,
-  assemblyId: '',
+  groupId: '',
   entityId: '',
   projectId: ''
 };
 
-const FlowModal = ({ viewStore, flowPresetStore, createFlow, assemblyId, entityId, projectId, ...props}) => {
+const FlowModal = ({ viewStore, flowPresetStore, createFlow, groupId, entityId, projectId, ...props}) => {
 
   const onEnter = () => flowPresetStore.getAll();
 
@@ -37,7 +37,7 @@ const FlowModal = ({ viewStore, flowPresetStore, createFlow, assemblyId, entityI
       });
   };
 
-  initialValues.flow.assemblyId = assemblyId || '';
+  initialValues.flow.groupId = groupId || '';
   initialValues.flow.entityId = entityId || '';
   initialValues.flow.projectId = projectId || '';
 
@@ -48,7 +48,7 @@ const FlowModal = ({ viewStore, flowPresetStore, createFlow, assemblyId, entityI
       aria-labelledby="add-flow-dialog"
       onClose={viewStore.toggleCreateFlowDialog}
       onEnter={onEnter}
-      {...omit(props, 'projectId', 'entityId', 'assemblyId', 'flowPresetStore', 'createFlow')}
+      {...omit(props, 'projectId', 'entityId', 'groupId', 'flowPresetStore', 'createFlow')}
     >
       <DialogTitle>Add Flow</DialogTitle>
       <Wizard
@@ -75,7 +75,7 @@ const FlowModal = ({ viewStore, flowPresetStore, createFlow, assemblyId, entityI
           fields={[
             'flow.name',
             'flow.description',
-            'flow.assemblyId',
+            'flow.groupId',
             'flow.cashFlow',
             'flow.balanceSheet',
             'flow.balanceSheetSubcategory',
@@ -104,7 +104,7 @@ FlowModal.propTypes = {
   createFlow: PropTypes.func.isRequired,
   projectId: PropTypes.string,
   entityId: PropTypes.string,
-  assemblyId: PropTypes.string
+  groupId: PropTypes.string
 };
 
 const mapStateToProps = stores => ({

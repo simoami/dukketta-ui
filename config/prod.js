@@ -4,5 +4,5 @@ module.exports = {
     url: '',
     basePath: '/api/v1'
   },
-  publicUrl: 'https://app.dev.dukketta.com'
+  publicUrl: 'https://{subdomain}.dev.dukketta.com'
 };

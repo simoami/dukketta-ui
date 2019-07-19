@@ -6,7 +6,7 @@ export default class ViewStore {
 
   @observable projectContextMenuEl = null;
   @observable entityContextMenuEl = null;
-  @observable assemblyContextMenuEl = null;
+  @observable groupContextMenuEl = null;
   @observable flowContextMenuEl = null;
   @observable flowPricingContextMenuEl = null;
   @observable flowPricingYearsMenuEl = null;
@@ -18,7 +18,7 @@ export default class ViewStore {
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
-  @observable isAssemblyContextMenuShown = false;
+  @observable isGroupContextMenuShown = false;
   @observable isFlowContextMenuShown = false;
   @observable isFlowPricingContextMenuShown = false;
   @observable isFlowPricingYearsMenuShown = false;
@@ -31,16 +31,16 @@ export default class ViewStore {
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
-  @observable isDeleteAssemblyPromptShown = false;
+  @observable isDeleteGroupPromptShown = false;
   @observable isDeleteFlowPromptShown = false;
   @observable isDeleteProjectTemplatePromptShown = false;
 
   @observable isCreateProjectDialogShown = false;
   @observable isCreateTemplateProjectDialogShown = false;
   @observable isCreateEntityDialogShown = false;
-  @observable isCreateAssemblyDialogShown = false;
+  @observable isCreateGroupDialogShown = false;
   @observable isRenameEntityDialogShown = false;
-  @observable isRenameAssemblyDialogShown = false;
+  @observable isRenameGroupDialogShown = false;
   @observable isCreateFlowDialogShown = false;
   @observable isRenameFlowDialogShown = false;
   @observable isAutofillPricingDialogShown = false;
@@ -63,7 +63,7 @@ export default class ViewStore {
   toggleContextMenus = () => {
     this.isProjectContextMenuShown = false;
     this.isEntityContextMenuShown = false;
-    this.isAssemblyContextMenuShown = false;
+    this.isGroupContextMenuShown = false;
     this.isFlowContextMenuShown = false;
     this.isFlowPricingContextMenuShown = false;
     this.isBreadcrumbProjectsContextMenuShown = false;
@@ -86,11 +86,11 @@ export default class ViewStore {
     this.entityContextMenuEl = el;
   };
 
-  @action toggleAssemblyContextMenu = (el) => {
-    const state = this.isAssemblyContextMenuShown;
+  @action toggleGroupContextMenu = (el) => {
+    const state = this.isGroupContextMenuShown;
     this.toggleContextMenus();
-    this.isAssemblyContextMenuShown = !state;
-    this.assemblyContextMenuEl = el;
+    this.isGroupContextMenuShown = !state;
+    this.groupContextMenuEl = el;
   };
 
   @action toggleFlowContextMenu = (el) => {
@@ -159,9 +159,9 @@ export default class ViewStore {
     this.isDeleteEntityPromptShown = !this.isDeleteEntityPromptShown;
   };
 
-  @action toggleDeleteAssemblyPrompt = () => {
+  @action toggleDeleteGroupPrompt = () => {
     this.toggleContextMenus();
-    this.isDeleteAssemblyPromptShown = !this.isDeleteAssemblyPromptShown;
+    this.isDeleteGroupPromptShown = !this.isDeleteGroupPromptShown;
   };
 
   @action toggleDeleteFlowPrompt = () => {
@@ -189,9 +189,9 @@ export default class ViewStore {
     this.isCreateEntityDialogShown = !this.isCreateEntityDialogShown;
   };
 
-  @action toggleCreateAssemblyDialog = () => {
+  @action toggleCreateGroupDialog = () => {
     this.toggleContextMenus();
-    this.isCreateAssemblyDialogShown = !this.isCreateAssemblyDialogShown;
+    this.isCreateGroupDialogShown = !this.isCreateGroupDialogShown;
   };
 
   @action toggleRenameEntityDialog = () => {
@@ -199,9 +199,9 @@ export default class ViewStore {
     this.isRenameEntityDialogShown = !this.isRenameEntityDialogShown;
   };
 
-  @action toggleRenameAssemblyDialog = () => {
+  @action toggleRenameGroupDialog = () => {
     this.toggleContextMenus();
-    this.isRenameAssemblyDialogShown = !this.isRenameAssemblyDialogShown;
+    this.isRenameGroupDialogShown = !this.isRenameGroupDialogShown;
   };
 
   @action toggleCreateFlowDialog = () => {

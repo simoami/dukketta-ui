@@ -1,27 +1,27 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { inject, observer } from 'mobx-react';
 import { omit } from 'core/helpers/common';
-import { fieldToTextField }   from 'core/helpers/form';
-import {FormattedMessage, injectIntl} from 'react-intl';
+import { fieldToTextField } from 'core/helpers/form';
+import { FormattedMessage, injectIntl } from 'react-intl';
 import { Formik, Form, Field } from 'formik';
-import {compose}              from 'recompose';
-import { withStyles }         from '@material-ui/core/styles';
-import withMobileDialog       from '@material-ui/core/withMobileDialog';
+import { compose } from 'recompose';
+import { withStyles } from '@material-ui/core/styles';
+import withMobileDialog from '@material-ui/core/withMobileDialog';
 // Components
-import Dialog                 from '@material-ui/core/Dialog';
-import DialogContent          from '@material-ui/core/DialogContent';
-import DialogActions          from '@material-ui/core/DialogActions';
-import DialogTitle            from '@material-ui/core/DialogTitle';
-import Button                 from '@material-ui/core/Button';
-import Grid                   from '@material-ui/core/Grid';
-import TextField              from '@material-ui/core/TextField';
-import CircularProgress       from '@material-ui/core/CircularProgress';
-import MenuItem               from '@material-ui/core/MenuItem';
-import Typography             from '@material-ui/core/Typography';
-import MonthField             from 'components/MonthField';
-import TemplateList           from './components/TemplateList';
-import { ProjectSchema }      from 'core/helpers/validations';
+import Dialog from '@material-ui/core/Dialog';
+import DialogContent from '@material-ui/core/DialogContent';
+import DialogActions from '@material-ui/core/DialogActions';
+import DialogTitle from '@material-ui/core/DialogTitle';
+import Button from '@material-ui/core/Button';
+import Grid from '@material-ui/core/Grid';
+import TextField from '@material-ui/core/TextField';
+import CircularProgress from '@material-ui/core/CircularProgress';
+import MenuItem from '@material-ui/core/MenuItem';
+import Typography from '@material-ui/core/Typography';
+import MonthField from 'components/MonthField';
+import TemplateList from './components/TemplateList';
+import { ProjectSchema } from 'core/helpers/validations';
 
 const styles = () => ({
   buttonProgress: {
@@ -34,6 +34,7 @@ const styles = () => ({
 });
 
 const mapStateToProps = stores => ({
+  loadProjects: stores.projectStore.getAll,
   createProject: stores.projectStore.create,
   updateProject: stores.projectStore.update,
   error: stores.projectStore.error
@@ -42,16 +43,14 @@ const mapStateToProps = stores => ({
 @inject(mapStateToProps)
 @observer
 class ProjectModal extends React.Component {
-
   onSubmit = (values, { setSubmitting }) => {
-    const { createProject, updateProject } = this.props;
+    const { createProject, updateProject, loadProjects } = this.props;
     (values.id ? updateProject : createProject)(values)
-      .finally(
-        () => {
-          setSubmitting(false);
-          this.onClose();
-        }
-      );
+      .then(loadProjects)
+      .finally(() => {
+        setSubmitting(false);
+        this.onClose();
+      });
   };
 
   onClose = () => {
@@ -59,28 +58,20 @@ class ProjectModal extends React.Component {
   };
 
   onSelectTemplate = setFieldValue => template => {
-
     if (template && template.data) {
       const data = JSON.parse(atob(template.data));
       setFieldValue('name', data.name);
       setFieldValue('description', data.description);
       setFieldValue('currency', data.currency);
-      setFieldValue('templateId', template.id)
+      setFieldValue('templateId', template.id);
     }
   };
 
   render() {
+    const { classes, project, open, intl, ...props } = this.props;
 
-    const {
-      classes,
-      project,
-      open,
-      intl,
-      ...props
-    } = this.props;
-
-    const initialValues =  ProjectSchema.cast(project || {});
-    const yearCount = [1,2,3,4,5,6,7,8,9,10];
+    const initialValues = ProjectSchema.cast(project || {});
+    const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
     const isNew = !project || !project.id;
 
@@ -90,16 +81,20 @@ class ProjectModal extends React.Component {
         modal="true"
         aria-labelledby="add-edit-project-dialog"
         onClose={this.onClose}
-        {...omit(props,
+        {...omit(
+          props,
           'createProject',
           'updateProject',
           'error',
           'intl',
           'onClose',
-          'onConfirm'
+          'onConfirm',
+          'loadProjects'
         )}
       >
-        <DialogTitle><FormattedMessage id="projects.addProject.title" /></DialogTitle>
+        <DialogTitle>
+          <FormattedMessage id="projects.addProject.title" />
+        </DialogTitle>
         {/*{ error &&*/}
         {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
         {/*}*/}
@@ -112,21 +107,23 @@ class ProjectModal extends React.Component {
             <Form>
               <DialogContent>
                 <Grid container spacing={24}>
-                  {isNew &&
+                  {isNew && (
                     <Grid item xs={12}>
                       <Typography component="p" paragraph>
                         Start from scratch or select a project template
                       </Typography>
-                      <TemplateList onSelect={this.onSelectTemplate(setFieldValue)}/>
+                      <TemplateList
+                        onSelect={this.onSelectTemplate(setFieldValue)}
+                      />
                     </Grid>
-                  }
-                  {isNew &&
+                  )}
+                  {isNew && (
                     <Grid item xs={12}>
                       <Typography variant="h6" className={classes.sectionTitle}>
-                        <FormattedMessage id="projects.addProject.properties.title"/>
+                        <FormattedMessage id="projects.addProject.properties.title" />
                       </Typography>
                     </Grid>
-                  }
+                  )}
                   <Grid item xs={12} md={6}>
                     <Field name="name">
                       {props => (
@@ -135,7 +132,9 @@ class ProjectModal extends React.Component {
                           autoFocus
                           margin="none"
                           label={<FormattedMessage id="common.labels.name" />}
-                          placeholder={intl.formatMessage({ id: 'common.instructions.provideName'})}
+                          placeholder={intl.formatMessage({
+                            id: 'common.instructions.provideName'
+                          })}
                           {...fieldToTextField(props)}
                         />
                       )}
@@ -149,8 +148,12 @@ class ProjectModal extends React.Component {
                           multiline
                           rowsMax={4}
                           margin="none"
-                          label={<FormattedMessage id="common.labels.description" />}
-                          placeholder={intl.formatMessage({ id: 'common.instructions.provideDescription'})}
+                          label={
+                            <FormattedMessage id="common.labels.description" />
+                          }
+                          placeholder={intl.formatMessage({
+                            id: 'common.instructions.provideDescription'
+                          })}
                           {...fieldToTextField(props)}
                         />
                       )}
@@ -168,11 +171,14 @@ class ProjectModal extends React.Component {
                           placeholder=""
                           {...fieldToTextField(props)}
                         >
-                          {
-                            yearCount.map((year) => (
-                              <MenuItem key={'year-option-' + year} value={year}><FormattedMessage id="flows.pricing.years.unit" values={{ count: year }}/></MenuItem>
-                            ))
-                          }
+                          {yearCount.map(year => (
+                            <MenuItem key={'year-option-' + year} value={year}>
+                              <FormattedMessage
+                                id="flows.pricing.years.unit"
+                                values={{ count: year }}
+                              />
+                            </MenuItem>
+                          ))}
                         </TextField>
                       )}
                     </Field>
@@ -185,7 +191,12 @@ class ProjectModal extends React.Component {
                           margin="none"
                           label="Starting Period"
                           {...fieldToTextField(props)}
-                          onChange={(e) => setFieldValue('startPeriod', e.target.value ? e.target.value.stringValue : null )}
+                          onChange={e =>
+                            setFieldValue(
+                              'startPeriod',
+                              e.target.value ? e.target.value.stringValue : null
+                            )
+                          }
                         />
                       )}
                     </Field>
@@ -209,14 +220,30 @@ class ProjectModal extends React.Component {
                 </Grid>
               </DialogContent>
               <DialogActions>
-                <Button color="primary" onClick={this.onClose} disabled={isSubmitting}>
+                <Button
+                  color="primary"
+                  onClick={this.onClose}
+                  disabled={isSubmitting}
+                >
                   <FormattedMessage id="common.actions.cancel" />
                 </Button>
-                <Button variant="contained" color="primary" type="submit" disabled={!isValid || !dirty || isSubmitting}>
-                  { isSubmitting ?
-                    <CircularProgress color="inherit" size={24} className={classes.buttonProgress} /> :
-                    isNew ? <FormattedMessage id="common.actions.create" /> : <FormattedMessage id="common.actions.save" />
-                  }
+                <Button
+                  variant="contained"
+                  color="primary"
+                  type="submit"
+                  disabled={!isValid || !dirty || isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <CircularProgress
+                      color="inherit"
+                      size={24}
+                      className={classes.buttonProgress}
+                    />
+                  ) : isNew ? (
+                    <FormattedMessage id="common.actions.create" />
+                  ) : (
+                    <FormattedMessage id="common.actions.save" />
+                  )}
                 </Button>
               </DialogActions>
             </Form>

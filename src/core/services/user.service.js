@@ -12,7 +12,7 @@ export function login(email, password) {
     body: JSON.stringify({ email, password })
   };
 
-  return fetch(`${serverUrl}/users/login`, requestOptions)
+  return fetch(`${serverUrl}/auth/login`, requestOptions)
     .then(response => {
       // if (!response.ok) {
       //   return Promise.reject(response.statusText);
@@ -21,13 +21,15 @@ export function login(email, password) {
     })
     .then(token => {
       // login successful if there's a jwt token in the response
-      if (!token && token.id) {
+      if (!(token && token.token)) {
         return Promise.reject('Login failed');
       }
       // store user details and jwt token in local storage to keep user logged in between page refreshes
-      token.expires = new Date(new Date().getTime() + (token.ttl * 1000)).toISOString();
-      localStorage.setItem('token', JSON.stringify(token));
-      return token.userId;
+      // token.expires = new Date(
+      //   new Date().getTime() + token.maxAge * 1000
+      // ).toISOString();
+      // localStorage.setItem('token', JSON.stringify(token));
+      // return token.userId;
     });
   // .then(userId => getById(userId))
   // .then((user) => {
@@ -38,18 +40,28 @@ export function login(email, password) {
 
 export function logout() {
   const requestOptions = {
-    method: 'POST',
-    headers: authHeader()
+    method: 'GET'
+    // headers: authHeader()
   };
 
   // remove user from local storage to log user out
-  localStorage.removeItem('user');
-  localStorage.removeItem('token');
+  // localStorage.removeItem('user');
+  // localStorage.removeItem('token');
 
-  return fetch(`${serverUrl}/users/logout`, requestOptions)
-    .then(() => {
-      return true;
-    });
+  return fetch(`${serverUrl}/auth/logout`, requestOptions).then(() => {
+    return true;
+  });
+}
+
+export function getProfile() {
+  const requestOptions = {
+    method: 'GET',
+    headers: authHeader()
+  };
+
+  return cachingFetch(`${serverUrl}/profile`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function getById(id) {
@@ -58,7 +70,9 @@ export function getById(id) {
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/users/${id}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/users/${id}`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function register(user) {
@@ -68,16 +82,15 @@ export function register(user) {
     body: JSON.stringify(user)
   };
 
-  return fetch(`${serverUrl}/users`, requestOptions)
-    .then(response => {
-      if (response.status === 422) {
-        return Promise.reject('Email already exists');
-      }
-      // if (!response.ok) {
-      //   return Promise.reject(response.statusText);
-      // }
-      return response.json();
-    });
+  return fetch(`${serverUrl}/users`, requestOptions).then(response => {
+    if (response.status === 422) {
+      return Promise.reject('Email already exists');
+    }
+    // if (!response.ok) {
+    //   return Promise.reject(response.statusText);
+    // }
+    return response.json();
+  });
 }
 
 export function updateById(id, user) {
@@ -97,7 +110,9 @@ export function changePassword(oldPassword, newPassword) {
     body: JSON.stringify({ oldPassword, newPassword })
   };
 
-  return fetch(`${serverUrl}/users/change-password`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/change-password`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function recoverPassword(email) {
@@ -117,7 +132,10 @@ export function resetPassword(password, token) {
     body: JSON.stringify({ newPassword: password })
   };
 
-  return fetch(`${serverUrl}/users/reset-password?access_token=${token}`, requestOptions).then(handleResponse);
+  return fetch(
+    `${serverUrl}/users/reset-password?access_token=${token}`,
+    requestOptions
+  ).then(handleResponse);
 }
 
 export function verifyEmail() {
@@ -125,5 +143,7 @@ export function verifyEmail() {
     method: 'POST',
     headers: { ...authHeader(), 'Content-Type': 'application/json' }
   };
-  return fetch(`${serverUrl}/users/verify`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/users/verify`, requestOptions).then(
+    handleResponse
+  );
 }

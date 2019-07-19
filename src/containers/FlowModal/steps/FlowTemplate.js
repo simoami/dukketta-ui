@@ -192,7 +192,7 @@ class FlowTemplate extends React.Component {
     }
     setFieldValue('flow', {
       ...customPreset,
-      assemblyId: values.flow.assemblyId,
+      groupId: values.flow.groupId,
       entityId: values.flow.entityId,
       projectId: values.flow.projectId,
       source: 'custom'
@@ -212,7 +212,7 @@ class FlowTemplate extends React.Component {
         'profitLossSubcategory',
         'balanceSheetSubcategory'
       ]),
-      assemblyId: values.flow.assemblyId,
+      groupId: values.flow.groupId,
       entityId: values.flow.entityId,
       projectId: values.flow.projectId,
       name: node.model.title,

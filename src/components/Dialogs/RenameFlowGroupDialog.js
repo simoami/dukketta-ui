@@ -12,7 +12,7 @@ const RenameFlowGroupDialog = ({viewStore, updateFlowGroup, id, ...props}) => {
       name
     };
     updateFlowGroup(item)
-      .then(viewStore.toggleRenameAssemblyDialog);
+      .then(viewStore.toggleRenameGroupDialog);
   };
 
   return (
@@ -21,9 +21,9 @@ const RenameFlowGroupDialog = ({viewStore, updateFlowGroup, id, ...props}) => {
       confirmLabel="Rename"
       fullWidth
       maxWidth="xs"
-      open={viewStore.isRenameAssemblyDialogShown}
+      open={viewStore.isRenameGroupDialogShown}
       onConfirm={onConfirm}
-      onClose={viewStore.toggleRenameAssemblyDialog}
+      onClose={viewStore.toggleRenameGroupDialog}
       {...props}
     />
   );
@@ -37,7 +37,7 @@ RenameFlowGroupDialog.propTypes = {
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  updateFlowGroup: stores.assemblyStore.updateById
+  updateFlowGroup: stores.groupStore.updateById
 });
 
 export default compose(

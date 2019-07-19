@@ -125,7 +125,7 @@ class FlowSettings extends React.Component {
 
     const {
       classes,
-      assemblies,
+      groups,
       values: { flow },
       viewStore,
       flowStore,
@@ -202,7 +202,7 @@ class FlowSettings extends React.Component {
           </Grid>
 
           <Grid item xs={12} sm={6} className={classes.flexContainer}>
-            <Field name="flow.assemblyId" disabled={!assemblies.length}>
+            <Field name="flow.groupId" disabled={!groups.length}>
               {props => (
                 <TextField
                   fullWidth
@@ -211,17 +211,17 @@ class FlowSettings extends React.Component {
                   select
                   SelectProps={{ displayEmpty: true }}
                   InputLabelProps={{shrink: true}}
-                  label={<FormattedMessage id="common.labels.assembly" />}
-                  {...fieldToTextField(props, { disabled: !assemblies.length })}
+                  label={<FormattedMessage id="common.labels.group" />}
+                  {...fieldToTextField(props, { disabled: !groups.length })}
                 >
-                  {assemblies.map(option => (
+                  {groups.map(option => (
                     <MenuItem key={option.id} value={option.id}>
                       {option.name}
                     </MenuItem>
                   ))}
-                  {!assemblies.length && (
+                  {!groups.length && (
                     <MenuItem value="">
-                      <em><FormattedMessage id="flows.addFlow.settings.noAssemblies" /></em>
+                      <em><FormattedMessage id="flows.addFlow.settings.noGroups" /></em>
                     </MenuItem>)
                   }
 
@@ -232,10 +232,10 @@ class FlowSettings extends React.Component {
             <IconButton
               className={classes.actionButton}
               color="inherit"
-              aria-label={intl.formatMessage({ id: 'flows.addFlow.settings.addAssembly'})}
-              onClick={viewStore.toggleCreateAssemblyDialog}
+              aria-label={intl.formatMessage({ id: 'flows.addFlow.settings.addGroup'})}
+              onClick={viewStore.toggleCreateGroupDialog}
             >
-              <Tooltip placement="top" title={<FormattedMessage id="flows.addFlow.settings.addAssembly" />}>
+              <Tooltip placement="top" title={<FormattedMessage id="flows.addFlow.settings.addGroup" />}>
                 <CreateNewFolderIcon />
               </Tooltip>
             </IconButton>
@@ -363,13 +363,13 @@ class FlowSettings extends React.Component {
 
 FlowSettings.propTypes = {
   values: PropTypes.object.isRequired,
-  assemblies: PropTypes.arrayOf(PropTypes.object).isRequired
+  groups: PropTypes.arrayOf(PropTypes.object).isRequired
 };
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   flowStore: stores.flowStore,
-  assemblies: stores.assemblyStore.items
+  groups: stores.groupStore.items
 });
 
 export default compose(

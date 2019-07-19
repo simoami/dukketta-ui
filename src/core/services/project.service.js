@@ -11,7 +11,10 @@ export function getAll() {
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/users/me/projects?filter[include]=entities`, requestOptions).then(handleResponse);
+  return cachingFetch(
+    `${serverUrl}/projects?include=entities`,
+    requestOptions
+  ).then(handleResponse);
 }
 
 export function getById(id) {
@@ -20,7 +23,10 @@ export function getById(id) {
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/projects/${id}?filter[include]=entities`, requestOptions).then(handleResponse);
+  return cachingFetch(
+    `${serverUrl}/projects/${id}?include=entities`,
+    requestOptions
+  ).then(handleResponse);
 }
 
 export function create(project) {
@@ -30,7 +36,9 @@ export function create(project) {
     body: JSON.stringify(project)
   };
 
-  return fetch(`${serverUrl}/projects?filter[include]=entities`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/projects?include=entities`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function update(project) {
@@ -40,7 +48,10 @@ export function update(project) {
     body: JSON.stringify(project)
   };
 
-  return fetch(`${serverUrl}/projects/${project.id}?filter[include]=entities`, requestOptions).then(handleResponse);
+  return fetch(
+    `${serverUrl}/projects/${project.id}?include=entities`,
+    requestOptions
+  ).then(handleResponse);
 }
 
 export function deleteById(id) {
@@ -49,5 +60,7 @@ export function deleteById(id) {
     headers: authHeader()
   };
 
-  return fetch(`${serverUrl}/projects/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/projects/${id}`, requestOptions).then(
+    handleResponse
+  );
 }

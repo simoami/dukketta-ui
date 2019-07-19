@@ -17,8 +17,8 @@ import OutflowIcon from 'components/SvgIcons/Outflow';
 import DrawerRow from 'components/Drawer/DrawerRow';
 import Switch from 'components/Switch';
 
-const assemblyStyles = theme => ({
-  assemblyContainer: {
+const groupStyles = theme => ({
+  groupContainer: {
   },
   inflow: {
     color: theme.standards.colors.natural.darkGreen
@@ -74,12 +74,12 @@ const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   flowStore: stores.flowStore,
   flow: stores.flowStore.item,
-  setFlowGroupStatus: stores.assemblyStore.setStatus,
-  setAssemblyFlowStatus: stores.assemblyStore.setAssemblyFlowStatus,
+  setFlowGroupStatus: stores.groupStore.setStatus,
+  setGroupFlowStatus: stores.groupStore.setGroupFlowStatus,
   setFlowStatus: stores.flowStore.setStatus
 });
 @inject(mapStateToProps) @observer
-class Assembly extends React.Component {
+class Group extends React.Component {
 
   onFlowSelect = flow => {
     const { flowStore, viewStore, selectedItem, history } = this.props;
@@ -91,10 +91,10 @@ class Assembly extends React.Component {
     }
   };
 
-  onShowAssemblyMenu = assembly => event => {
+  onShowGroupMenu = group => event => {
 
-    this.props.viewStore.setSelected(assembly);
-    this.props.viewStore.toggleAssemblyContextMenu(event.currentTarget);
+    this.props.viewStore.setSelected(group);
+    this.props.viewStore.toggleGroupContextMenu(event.currentTarget);
   };
 
   onShowFlowMenu = flow => event => {
@@ -103,16 +103,16 @@ class Assembly extends React.Component {
     this.props.viewStore.toggleFlowContextMenu(event.currentTarget);
   };
 
-  onAddFlow = assembly => () => {
+  onAddFlow = group => () => {
 
-    this.props.viewStore.setSelected(assembly);
+    this.props.viewStore.setSelected(group);
     this.props.viewStore.toggleCreateFlowDialog();
   };
 
-  // onChangeFlowGroupStatus = assembly => (event) => {
+  // onChangeFlowGroupStatus = group => (event) => {
   // const { target: { checked} } = event;
   //   event.stopPropagation();
-  //   this.props.setFlowGroupStatus(assembly, value);
+  //   this.props.setFlowGroupStatus(group, value);
   // };
 
   onChangeFlowStatus = flow => (event) => {
@@ -123,10 +123,10 @@ class Assembly extends React.Component {
 
   render() {
 
-    const { classes, index, assembly, flow: selectedFlow, collapsed, onToggleAssembly } = this.props;
-    const { flows = [] } = assembly;
+    const { classes, index, group, flow: selectedFlow, collapsed, onToggleGroup } = this.props;
+    const { flows = [] } = group;
     return (
-      <Draggable key={'draggable-assembly-' + assembly.id} draggableId={assembly.id} index={index} type="FLOWGROUP">
+      <Draggable key={'draggable-group-' + group.id} draggableId={group.id} index={index} type="FLOWGROUP">
         {(provided, snapshot) => (
           <div
             ref={provided.innerRef}
@@ -134,8 +134,8 @@ class Assembly extends React.Component {
             {...provided.dragHandleProps}
             className={
               cn(
-                'assembly',
-                classes.assemblyContainer,
+                'group',
+                classes.groupContainer,
                 provided.draggableProps.style,
                 {
                   [classes.elementInDrag]: snapshot.isDragging
@@ -146,25 +146,25 @@ class Assembly extends React.Component {
             <DrawerRow
               primary={
                 <div className={classes.titleBlock}>
-                  <div className={cn({[classes.disabled]: assembly.disabled })} style={{ flex: 1 }}>{assembly.name}</div>
+                  <div className={cn({[classes.disabled]: group.disabled })} style={{ flex: 1 }}>{group.name}</div>
                   { collapsed && flows.length > 0 && <div className={classes.badge}>{flows.length}</div> }
                   {/*<Switch*/}
                   {/*  className={cn('show-on-hover', classes.activeSwitch)}*/}
-                  {/*  checked={!assembly.disabled}*/}
-                  {/*  onChange={this.onChangeFlowGroupStatus(assembly)}*/}
+                  {/*  checked={!group.disabled}*/}
+                  {/*  onChange={this.onChangeFlowGroupStatus(group)}*/}
                   {/*/>*/}
                 </div>
               }
               icon={snapshot.isDragging ? DragIndicatorIcon : collapsed ?
-                <FolderIcon className={cn({[classes.disabled]: assembly.disabled })} /> :
-                <FolderOpenIcon className={cn({[classes.disabled]: assembly.disabled })} />
+                <FolderIcon className={cn({[classes.disabled]: group.disabled })} /> :
+                <FolderOpenIcon className={cn({[classes.disabled]: group.disabled })} />
               }
               button
-              action={{ tooltip: 'Options', className: 'show-on-hover', onClick: this.onShowAssemblyMenu(assembly) }}
-              onClick={onToggleAssembly}
+              action={{ tooltip: 'Options', className: 'show-on-hover', onClick: this.onShowGroupMenu(group) }}
+              onClick={onToggleGroup}
             />
             <Collapse in={!collapsed} timeout="auto" unmountOnExit>
-              <Droppable key={'droppable-assembly-' + assembly.id} droppableId={assembly.id} type="FLOW">
+              <Droppable key={'droppable-group-' + group.id} droppableId={group.id} type="FLOW">
                 {(provided, snapshot) => (
                   <div ref={provided.innerRef}>
                     <List
@@ -217,11 +217,11 @@ class Assembly extends React.Component {
                           )}
                         </Draggable>
                       ))}
-                      {(!assembly.flows || !assembly.flows.length) && (
+                      {(!group.flows || !group.flows.length) && (
                         <DrawerRow
                           secondary={<Typography variant="caption" align="center">No flows in group</Typography>}
                           button
-                          onClick={this.onAddFlow(assembly)}
+                          onClick={this.onAddFlow(group)}
                         />
                       )}
                     </List>
@@ -238,18 +238,18 @@ class Assembly extends React.Component {
   }
 }
 
-Assembly.propTypes = {
+Group.propTypes = {
   classes: PropTypes.any,
   index: PropTypes.number,
-  assembly: PropTypes.any,
+  group: PropTypes.any,
   collapsed: PropTypes.any,
-  onToggleAssembly: PropTypes.any,
+  onToggleGroup: PropTypes.any,
   flowStore: PropTypes.object,
   projectId: PropTypes.string,
   entityId: PropTypes.string
 };
 
 export default compose(
-  withStyles(assemblyStyles),
+  withStyles(groupStyles),
   withRouter
-)(Assembly);
+)(Group);
