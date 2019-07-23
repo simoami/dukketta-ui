@@ -56,7 +56,7 @@ const mapStateToProps = stores => ({
 class EntityModal extends React.Component {
 
   state = {
-    entity: { createDefaultAssembly: true },
+    entity: { createDefaultGroup: true },
     creating: false,
     updating: false,
     open: false
@@ -188,7 +188,7 @@ class EntityModal extends React.Component {
                 {isNew &&
                   <Grid container spacing={24}>
                     <Grid item xs={12} md={6}>
-                      <Field name="createDefaultAssembly">
+                      <Field name="createDefaultGroup">
                         {props => (
 
                           <FormControlLabel
@@ -197,7 +197,7 @@ class EntityModal extends React.Component {
                             control={
                               <Checkbox {...fieldToCheckbox(props)} />
                             }
-                            label={<FormattedMessage id="projects.addEntity.defaultAssembly" />} />
+                            label={<FormattedMessage id="projects.addEntity.defaultGroup" />} />
                         )}
                       </Field>
                     </Grid>

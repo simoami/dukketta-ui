@@ -38,10 +38,10 @@ if (entities === null) {
         id: 1,
         name: 'Default Project'
       },
-      assemblies: [
+      groups: [
         {
           id: 1,
-          name: 'Assembly 1',
+          name: 'Group 1',
           flows: [
             {
               id: 1,
@@ -57,7 +57,7 @@ if (entities === null) {
         },
         {
           id: 2,
-          name: 'Assembly 2',
+          name: 'Group 2',
           flows: [
             {
               id: 3,
@@ -77,9 +77,9 @@ if (entities === null) {
         id: 1,
         name: 'Default Project'
       },
-      assemblies: [
-        { id: 3, name: 'Assembly 3' },
-        { id: 4, name: 'Assembly 4' }
+      groups: [
+        { id: 3, name: 'Group 3' },
+        { id: 4, name: 'Group 4' }
       ]
     },
     {
@@ -91,8 +91,8 @@ if (entities === null) {
         id: 2,
         name: 'Second Project'
       },
-      assemblies: [
-        { id: 3, name: 'Default Assembly' }
+      groups: [
+        { id: 3, name: 'Default Group' }
       ]
     }
   ];
@@ -430,8 +430,8 @@ export function configureBackendMock() {
           return;
         }
 
-        // Get assemblies by entity id
-        const RE_ENTITY_ASSEMBLIES = /\/entities\/(\d+)\/assemblies$/;
+        // Get groups by entity id
+        const RE_ENTITY_ASSEMBLIES = /\/entities\/(\d+)\/groups$/;
         if (url.match(RE_ENTITY_ASSEMBLIES) && opts.method === 'GET') {
           // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
@@ -445,7 +445,7 @@ export function configureBackendMock() {
             // respond 200 OK with project
             resolve({
               ok: true,
-              json: () => entity && entity.assemblies
+              json: () => entity && entity.groups
             });
           } else {
             // return 401 not authorised if token is null or invalid

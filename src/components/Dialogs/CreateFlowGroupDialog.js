@@ -4,15 +4,15 @@ import { inject, observer }   from 'mobx-react';
 import { compose }            from 'recompose';
 import FieldDialog            from 'components/FieldDialog';
 
-const CreateFlowGroupDialog = ({viewStore, createAssembly, entityId, projectId, ...props}) => {
+const CreateFlowGroupDialog = ({viewStore, createGroup, entityId, projectId, ...props}) => {
 
   const onConfirm = name => {
-    createAssembly({
+    createGroup({
       name,
       entityId,
       projectId
     })
-      .then(viewStore.toggleCreateAssemblyDialog);
+      .then(viewStore.toggleCreateGroupDialog);
   };
 
   return (
@@ -23,8 +23,8 @@ const CreateFlowGroupDialog = ({viewStore, createAssembly, entityId, projectId, 
       fullWidth
       maxWidth="xs"
       onConfirm={onConfirm}
-      onClose={viewStore.toggleCreateAssemblyDialog}
-      open={viewStore.isCreateAssemblyDialogShown}
+      onClose={viewStore.toggleCreateGroupDialog}
+      open={viewStore.isCreateGroupDialogShown}
       {...props}
     />
   );
@@ -32,14 +32,14 @@ const CreateFlowGroupDialog = ({viewStore, createAssembly, entityId, projectId, 
 
 CreateFlowGroupDialog.propTypes = {
   viewStore: PropTypes.object.isRequired,
-  createAssembly: PropTypes.func.isRequired,
+  createGroup: PropTypes.func.isRequired,
   projectId: PropTypes.string,
   entityId: PropTypes.string
 };
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  createAssembly: stores.assemblyStore.create
+  createGroup: stores.groupStore.create
 });
 
 export default compose(

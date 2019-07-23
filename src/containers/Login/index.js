@@ -12,13 +12,13 @@ import { Formik, Form, Field } from 'formik';
 import Paper from '@material-ui/core/Paper';
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
-import InputAdornment                   from '@material-ui/core/InputAdornment';
+import InputAdornment from '@material-ui/core/InputAdornment';
 import IconButton from '@material-ui/core/IconButton';
 import Visibility from '@material-ui/icons/Visibility';
 import VisibilityOff from '@material-ui/icons/VisibilityOff';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Logo from 'components/Logo';
-import NotificationBar from 'components/NotificationBar'
+import NotificationBar from 'components/NotificationBar';
 import Typography from '@material-ui/core/Typography';
 import SecurityProtectionDialog from 'components/SecurityProtectionDialog';
 
@@ -37,10 +37,9 @@ const useStyles = makeStyles(theme => ({
 }));
 
 const LoginPage = ({ viewStore, authStore, intl }) => {
-
   const [showPassword, setShowPassword] = useState(false);
-  const [securityDialogShown, setSecurityDialogShown] = useState(false)
-    
+  const [securityDialogShown, setSecurityDialogShown] = useState(false);
+
   const classes = useStyles();
   const initialValues = {
     email: '',
@@ -52,10 +51,9 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
   }, []);
 
   const onSubmit = (values, { setSubmitting }) => {
-    authStore.login(values.email, values.password)
-      .finally(() => {
-        setSubmitting(false);
-      });
+    authStore.login(values.email, values.password).finally(() => {
+      setSubmitting(false);
+    });
   };
 
   const onMouseDownPassword = event => {
@@ -66,14 +64,21 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
     setShowPassword(!showPassword);
   };
 
-  if (authStore.loggedIn) {
-    // sign in successful. now take user to home
-    return <Redirect to={authStore.targetUrl} />
-  }
-
   const toggleSecurityProtectionDialog = () => {
     setSecurityDialogShown(!securityDialogShown);
   };
+
+  if (authStore.loggedIn) {
+    let redirectUrl;
+    if (authStore.targetUrl) {
+      redirectUrl = authStore.targetUrl;
+      authStore.deleteTargetUrl();
+      window.location.replace(redirectUrl);
+      return null;
+    }
+    // return null;
+    return <Redirect to="/select-account" />;
+  }
 
   return (
     <Observer>
@@ -90,12 +95,17 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                   <header>
                     <Logo />
                   </header>
-                  {authStore.error &&
-                    <NotificationBar type="error" message={'Login Failed. Please try again'} effect="scale" />
-                  }
+                  {authStore.error && (
+                    <NotificationBar
+                      type="error"
+                      message={'Login Failed. Please try again'}
+                      effect="scale"
+                    />
+                  )}
                   <div className="content">
-
-                    <Typography variant="h5"><FormattedMessage id="login.title" /></Typography>
+                    <Typography variant="h5">
+                      <FormattedMessage id="login.title" />
+                    </Typography>
                     <Field name="email">
                       {props => (
                         <TextField
@@ -106,10 +116,12 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                           autoFocus
                           className="text-md"
                           label={<FormattedMessage id="login.email.label" />}
-                          placeholder={intl.formatMessage({ id: 'common.instructions.provideEmail' })}
+                          placeholder={intl.formatMessage({
+                            id: 'common.instructions.provideEmail'
+                          })}
                           {...fieldToTextField(props)}
-                        />)
-                      }
+                        />
+                      )}
                     </Field>
                     <Field name="password">
                       {props => (
@@ -121,7 +133,9 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                           autoComplete="username"
                           className="text-md"
                           label={<FormattedMessage id="login.password.label" />}
-                          placeholder={intl.formatMessage({ id: 'common.instructions.providePassword' })}
+                          placeholder={intl.formatMessage({
+                            id: 'common.instructions.providePassword'
+                          })}
                           InputProps={{
                             endAdornment: (
                               <InputAdornment position="end">
@@ -130,14 +144,18 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                                   onClick={toggleShowPassword}
                                   onMouseDown={onMouseDownPassword}
                                 >
-                                  {showPassword ? <VisibilityOff /> : <Visibility />}
+                                  {showPassword ? (
+                                    <VisibilityOff />
+                                  ) : (
+                                    <Visibility />
+                                  )}
                                 </IconButton>
                               </InputAdornment>
                             )
                           }}
                           {...fieldToTextField(props)}
-                        />)
-                      }
+                        />
+                      )}
                     </Field>
                     <Button
                       fullWidth
@@ -147,25 +165,42 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                       size="large"
                       className={classes.button + ' action-button mt20'}
                     >
-                      {!isSubmitting ? <FormattedMessage id="login.actions.logIn" /> : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+                      {!isSubmitting ? (
+                        <FormattedMessage id="login.actions.logIn" />
+                      ) : (
+                        <CircularProgress
+                          color="inherit"
+                          size={24}
+                          className={classes.buttonProgress}
+                        />
+                      )}
                     </Button>
-
                   </div>
                   <footer>
                     <div>
-                      <span><Link to="/recover-password"><FormattedMessage id="login.actions.forgotPassword" /></Link></span>
                       <span>
-                        <FormattedMessage id="login.actions.noAccount" /> <Link to="/signup"><FormattedMessage id="login.actions.getStarted" /></Link>
+                        <Link to="/recover-password">
+                          <FormattedMessage id="login.actions.forgotPassword" />
+                        </Link>
+                      </span>
+                      <span>
+                        <FormattedMessage id="login.actions.noAccount" />{' '}
+                        <Link to="/signup">
+                          <FormattedMessage id="login.actions.getStarted" />
+                        </Link>
                       </span>
                     </div>
                     <div>
-                      <Link to="#" onClick={toggleSecurityProtectionDialog}><FormattedMessage id="login.actions.securityProtection" /></Link>
+                      <Link to="#" onClick={toggleSecurityProtectionDialog}>
+                        <FormattedMessage id="login.actions.securityProtection" />
+                      </Link>
                     </div>
                   </footer>
                 </Paper>
                 <SecurityProtectionDialog
                   open={securityDialogShown}
-                  onClose={toggleSecurityProtectionDialog} />
+                  onClose={toggleSecurityProtectionDialog}
+                />
               </div>
             </Form>
           )}
@@ -173,7 +208,7 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
       )}
     </Observer>
   );
-}
+};
 
 LoginPage.propTypes = {
   viewStore: PropTypes.object.isRequired,

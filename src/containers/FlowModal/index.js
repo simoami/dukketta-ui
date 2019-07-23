@@ -51,7 +51,7 @@ const styles = theme => ({
 const initialFlow = {
   name: '',
   description: '',
-  assemblyId: null,
+  groupId: null,
   cashFlow: 'operating',
   profitLoss: 'indirect',
   profitLossSubcategory: '',
@@ -71,7 +71,7 @@ const initialState = {
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  assemblies: stores.assemblyStore.items,
+  groups: stores.groupStore.items,
   createFlow: stores.flowStore.create,
   flowPresetStore: stores.flowPresetStore,
   creating: stores.flowStore.creating
@@ -88,11 +88,11 @@ class FlowModal extends React.Component {
 
     const { flow = {} } = this.state;
 
-    // if no assembly was previously assigned (case where user just added first assembly), then auto-assign first one
-    if (!flow.assemblyId && this.props.assemblies.length > 0) {
+    // if no group was previously assigned (case where user just added first group), then auto-assign first one
+    if (!flow.groupId && this.props.groups.length > 0) {
       const newFlow = {
         ...flow,
-        assemblyId: this.getFirstAssembly()
+        groupId: this.getFirstGroup()
       };
       this.setState({ flow: newFlow });
     }
@@ -102,11 +102,11 @@ class FlowModal extends React.Component {
 
     const { flow: prevFlow = {} } = prevState;
 
-    if (!prevFlow.assemblyId && nextProps.assemblies.length > 0) {
+    if (!prevFlow.groupId && nextProps.groups.length > 0) {
       return {
         flow: {
           ...prevFlow,
-          assemblyId: nextProps.assemblies[0].id
+          groupId: nextProps.groups[0].id
         }
       };
     }
@@ -115,7 +115,7 @@ class FlowModal extends React.Component {
 
   onEnter = () => {
 
-    const { projectId, entityId, assemblyId, flowPresetStore } = this.props;
+    const { projectId, entityId, groupId, flowPresetStore } = this.props;
     flowPresetStore.getAll();
 
     const newState = {
@@ -124,7 +124,7 @@ class FlowModal extends React.Component {
         ...initialFlow,
         projectId,
         entityId,
-        assemblyId: assemblyId || this.getFirstAssembly()
+        groupId: groupId || this.getFirstGroup()
       }
     };
     this.setState(newState);
@@ -252,8 +252,8 @@ class FlowModal extends React.Component {
     this.onNext();
   };
 
-  getFirstAssembly = () => {
-    const items = this.props.assemblies;
+  getFirstGroup = () => {
+    const items = this.props.groups;
     return items.length ? items[0].id : '';
   };
 
@@ -312,21 +312,21 @@ class FlowModal extends React.Component {
   };
 
   isValidStep = () => {
-    const { activeStep, template, selectedPreset, flow: { name, assemblyId, cashFlow, profitLoss, balanceSheet, type } } = this.state;
+    const { activeStep, template, selectedPreset, flow: { name, groupId, cashFlow, profitLoss, balanceSheet, type } } = this.state;
 
     switch (activeStep) {
       case 0:
         return template === 'predefined' && !!selectedPreset;
       case 1:
-        return !!(assemblyId && name && cashFlow && profitLoss && balanceSheet && type);
+        return !!(groupId && name && cashFlow && profitLoss && balanceSheet && type);
       default:
         return true;
     }
   };
 
-  getSelectedAssemblyName = (id) => {
-    const assembly = this.props.assemblies.find(a => a.id === id);
-    return assembly ? assembly.name : '';
+  getSelectedGroupName = (id) => {
+    const group = this.props.groups.find(a => a.id === id);
+    return group ? group.name : '';
   };
 
   getPredefinedFlowIcon = (node, isLeaf) => {
@@ -363,7 +363,7 @@ class FlowModal extends React.Component {
       classes,
       viewStore,
       creating,
-      assemblies,
+      groups,
       ...props
     } = this.props;
 
@@ -377,7 +377,7 @@ class FlowModal extends React.Component {
         aria-labelledby="add-flow-dialog"
         onClose={viewStore.toggleCreateFlowDialog}
         onEnter={this.onEnter}
-        {...omit(props, 'projectId', 'entityId', 'assemblyId', 'flowPresetStore', 'createFlow')}
+        {...omit(props, 'projectId', 'entityId', 'groupId', 'flowPresetStore', 'createFlow')}
       >
         <DialogTitle>Add Flow</DialogTitle>
         <Stepper activeStep={activeStep} className={classes.stepper}>
@@ -407,7 +407,7 @@ class FlowModal extends React.Component {
               data={flow}
               template={template}
               selected={selectedPreset}
-              assemblies={assemblies.toJS()}
+              groups={groups.toJS()}
               onChange={this.onChange}
             />
           }
@@ -416,7 +416,7 @@ class FlowModal extends React.Component {
               data={flow}
               template={template}
               selected={selectedPreset}
-              assembly={this.getSelectedAssemblyName(flow.assemblyId)}
+              group={this.getSelectedGroupName(flow.groupId)}
             />
           }
         </DialogContent>
@@ -448,7 +448,7 @@ FlowModal.propTypes = {
   viewStore: PropTypes.object,
   projectId: PropTypes.string,
   entityId: PropTypes.string,
-  assemblyId: PropTypes.string
+  groupId: PropTypes.string
 };
 
 export default compose(

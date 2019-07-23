@@ -9,7 +9,7 @@ import { NavLink, withRouter} from 'react-router-dom';
 import Divider                from '@material-ui/core/Divider';
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
 import DrawerSection from 'components/Drawer/DrawerSection';
-import AssemblyList from './AssemblyList';
+import GroupList from './GroupList';
 import EntityList from './EntityList';
 import DrawerRow from '../Drawer/DrawerRow';
 
@@ -46,8 +46,8 @@ const styles = theme => ({
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
   viewStore: stores.viewStore,
-  assemblyStore: stores.assemblyStore,
-  loading: stores.assemblyStore.loading
+  groupStore: stores.groupStore,
+  loading: stores.groupStore.loading
 });
 
 @inject(mapStateToProps)
@@ -70,7 +70,7 @@ class ProjectSidebar extends React.Component {
   }
 
   loadData = (id) => {
-    this.props.assemblyStore.getAll(id);
+    this.props.groupStore.getAll(id);
   };
 
   onAddEntity = () => {
@@ -84,7 +84,7 @@ class ProjectSidebar extends React.Component {
   };
 
   onAddGroup = () => {
-    this.props.viewStore.toggleCreateAssemblyDialog();
+    this.props.viewStore.toggleCreateGroupDialog();
   };
 
   render() {
@@ -125,7 +125,7 @@ class ProjectSidebar extends React.Component {
 
         <DrawerSection title="Flows" actions={entityId ? flowActions : []} showActionsOnHover disableGutters>
           {entityId &&
-          <AssemblyList
+          <GroupList
             pressDelay={200}
             projectId={projectId}
             entityId={entityId}

@@ -26,14 +26,14 @@ class FlowSummary extends React.Component {
 
   render() {
 
-    const { classes, values, assemblies } = this.props;
+    const { classes, values, groups } = this.props;
     const { flow, template, selectedPreset } = values;
 
-    const getSelectedAssemblyName = (id) => {
-      const assembly = assemblies.find(a => a.id === id);
-      return assembly ? assembly.name : '';
+    const getSelectedGroupName = (id) => {
+      const group = groups.find(a => a.id === id);
+      return group ? group.name : '';
     };
-    const assembly = getSelectedAssemblyName(flow.assemblyId);
+    const group = getSelectedGroupName(flow.groupId);
 
     return (
       <Grid container spacing={24}>
@@ -72,8 +72,8 @@ class FlowSummary extends React.Component {
           <Typography variant="body1"><FormattedMessage id={`flows.common.balanceSheet.${flow.balanceSheet}`} /></Typography>
         </Grid>
         <Grid item xs={12} md={6}>
-          <FormLabel>Assembly</FormLabel>
-          <Typography variant="body1">{assembly || '–'}</Typography>
+          <FormLabel>Group</FormLabel>
+          <Typography variant="body1">{group || '–'}</Typography>
         </Grid>
       </Grid>
     )
@@ -83,11 +83,11 @@ class FlowSummary extends React.Component {
 FlowSummary.propTypes = {
   classes: PropTypes.object.isRequired,
   values: PropTypes.object.isRequired,
-  assemblies: PropTypes.array.isRequired
+  groups: PropTypes.array.isRequired
 };
 
 const mapStateToProps = stores => ({
-  assemblies: stores.assemblyStore.items
+  groups: stores.groupStore.items
 });
 
 export default compose(

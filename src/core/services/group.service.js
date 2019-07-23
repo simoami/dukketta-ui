@@ -11,7 +11,10 @@ export function getAll(entityId) {
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/entities/${entityId}/assemblies?filter[include]=flows`, requestOptions).then(handleResponse);
+  return cachingFetch(
+    `${serverUrl}/entities/${entityId}/groups?include=flows`,
+    requestOptions
+  ).then(handleResponse);
 }
 
 export function getById(id) {
@@ -20,7 +23,9 @@ export function getById(id) {
     headers: authHeader()
   };
 
-  return cachingFetch(`${serverUrl}/assemblies/${id}`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/groups/${id}`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function create(attributes) {
@@ -29,7 +34,7 @@ export function create(attributes) {
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify(attributes)
   };
-  return fetch(`${serverUrl}/assemblies`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/groups`, requestOptions).then(handleResponse);
 }
 
 export function update(item) {
@@ -39,16 +44,19 @@ export function update(item) {
     body: JSON.stringify(item)
   };
 
-  return fetch(`${serverUrl}/assemblies/${item.id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/groups/${item.id}`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function deleteById(item) {
-
   const requestOptions = {
     method: 'DELETE',
     headers: authHeader()
   };
-  return fetch(`${serverUrl}/assemblies/${item.id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/groups/${item.id}`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function rearrange(id, fromIndex, toIndex) {
@@ -56,10 +64,12 @@ export function rearrange(id, fromIndex, toIndex) {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      fromIndex, toIndex
+      fromIndex,
+      toIndex
     })
   };
 
-  return fetch(`${serverUrl}/assemblies/${id}/rearrange`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/groups/${id}/rearrange`, requestOptions).then(
+    handleResponse
+  );
 }
-

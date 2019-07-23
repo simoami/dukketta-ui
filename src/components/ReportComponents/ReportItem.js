@@ -1,17 +1,29 @@
 import React from 'react';
-import Group                  from 'components/ReportComponents/Group';
-import SectionRow             from 'components/ReportComponents/SectionRow';
-import DataRow             from 'components/ReportComponents/DataRow';
-import FlowRow             from 'components/ReportComponents/FlowRow';
-import SectionSubtotalRow          from 'components/ReportComponents/SectionSubtotalRow';
+import Group from 'components/ReportComponents/Group';
+import SectionRow from 'components/ReportComponents/SectionRow';
+import DataRow from 'components/ReportComponents/DataRow';
+import FlowRow from 'components/ReportComponents/FlowRow';
+import SectionSubtotalRow from 'components/ReportComponents/SectionSubtotalRow';
 
 export default function ReportItem({ report, level = 0 }) {
-
-  if (report.type === 'group') {
+  if (report.type === 'category') {
     return (
-      <Group key={report.id} title={report.title} collapsible={report.collapsible} collapsed={report.collapsed}>
-        { report.items.map((entry, index) => <ReportItem key={index} report={entry} />) }
-        { report.totalLabel && <SectionSubtotalRow title={report.totalLabel} data={report.total.toJS()} align="right" /> }
+      <Group
+        key={report.id}
+        title={report.title}
+        collapsible={report.collapsible}
+        collapsed={report.collapsed}
+      >
+        {report.items.map((entry, index) => (
+          <ReportItem key={index} report={entry} />
+        ))}
+        {report.totalLabel && (
+          <SectionSubtotalRow
+            title={report.totalLabel}
+            data={report.total.toJS()}
+            align="right"
+          />
+        )}
       </Group>
     );
   }
@@ -25,26 +37,51 @@ export default function ReportItem({ report, level = 0 }) {
         collapsed={report.collapsed}
         margin
       >
-        { report.items.map((entry, index) => <ReportItem key={index} report={entry} level={level} />) }
-        { report.totalLabel && <SectionSubtotalRow title={report.totalLabel} data={report.total.toJS()} align="right" /> }
+        {report.items.map((entry, index) => (
+          <ReportItem key={index} report={entry} level={level} />
+        ))}
+        {report.totalLabel && (
+          <SectionSubtotalRow
+            title={report.totalLabel}
+            data={report.total.toJS()}
+            align="right"
+          />
+        )}
       </SectionRow>
     );
   }
-  if (['item', 'entity', 'assembly'].indexOf(report.type) > -1) {
+  if (['item', 'entity', 'group'].indexOf(report.type) > -1) {
     return (
-      <DataRow key={report.id} title={report.title} data={report.total.toJS()} indent={level}>
-        { (report.flows || report.items).map((entry, index) => <ReportItem key={index} report={entry} level={level + 1} />) }
+      <DataRow
+        key={report.id}
+        title={report.title}
+        data={report.total.toJS()}
+        indent={level}
+      >
+        {(report.flows || report.items).map((entry, index) => (
+          <ReportItem key={index} report={entry} level={level + 1} />
+        ))}
       </DataRow>
     );
   }
   if (report.type === 'total') {
     return (
       <Group key={report.id}>
-        <SectionSubtotalRow title={report.totalLabel} data={report.total.toJS()} align="right" variant="standalone" />
+        <SectionSubtotalRow
+          title={report.totalLabel}
+          data={report.total.toJS()}
+          align="right"
+          variant="standalone"
+        />
       </Group>
     );
   }
   return (
-    <FlowRow key={report.id} flow={report} data={report.total.toJS()} indent={level} />
+    <FlowRow
+      key={report.id}
+      flow={report}
+      data={report.total.toJS()}
+      indent={level}
+    />
   );
 }

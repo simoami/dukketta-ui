@@ -213,7 +213,7 @@ class Flow extends React.Component {
           fullWidth
           projectId={projectId}
           entityId={entityId}
-          assemblyId={selectedItem && selectedItem.id}
+          groupId={selectedItem && selectedItem.id}
         />
       </div>
     );

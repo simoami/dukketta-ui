@@ -5,12 +5,12 @@ import { handleResponse } from 'core/helpers/common';
 const apiServer = __CONFIG__.apiServer;
 const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
-export function getAllByAssemblyId(id) {
+export function getAllByGroupId(id) {
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
-  return cachingFetch(`${serverUrl}/assembly/${id}/flows`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/group/${id}/flows`, requestOptions).then(handleResponse);
 }
 
 export function getById(id) {
@@ -51,12 +51,12 @@ export function deleteById(id) {
   return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
 }
 
-export function rearrange(id, fromIndex, toIndex, toAssemblyId) {
+export function rearrange(id, fromIndex, toIndex, toGroupId) {
   const requestOptions = {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      fromIndex, toIndex, toAssemblyId
+      fromIndex, toIndex, toGroupId
     })
   };
 
