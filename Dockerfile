@@ -9,7 +9,8 @@ RUN yarn install
 
 COPY ./ /app/
 
-RUN yarn build
+ARG DEPLOY_ENV
+RUN yarn build:$DEPLOY_ENV
 
 
 ### STAGE 2: Production Environment ###
