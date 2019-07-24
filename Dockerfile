@@ -9,6 +9,7 @@ RUN yarn install
 
 COPY ./ /app/
 
+ARG DEPLOY_ENV
 RUN yarn build:$DEPLOY_ENV
 
 
