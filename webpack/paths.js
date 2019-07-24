@@ -30,6 +30,8 @@ const nodePaths = (process.env.NODE_PATH || '')
   .filter(folder => !path.isAbsolute(folder))
   .map(resolveApp);
 
+const deploymentEnv = process.env.NODE_CONFIG_ENV || 'local';
+
 // config after eject: we're in ./config/
 module.exports = {
   appBuild: resolveApp('build'),
@@ -44,5 +46,6 @@ module.exports = {
   ownNodeModules: resolveApp('node_modules'),
   devConfig: resolveApp('config/dev.js'),
   prodConfig: resolveApp('config/prod.js'),
-  nodePaths: nodePaths
+  nodePaths: nodePaths,
+  configPath: resolveApp(`config/${deploymentEnv}`)
 };

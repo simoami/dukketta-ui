@@ -18,12 +18,10 @@ const paths = require('./paths');
 // In development, we always serve from the root. This makes config easier.
 const publicPath = '/';
 
-module.exports = ({ production = false, ssr = false, lite = false } = {}) => {
+module.exports = ({ production = false, ssr = false } = {}) => {
   const mode = production ? 'production' : 'development';
+  const envConfig = require(paths.configPath);
   process.env.NODE_ENV = mode;
-
-  const envConfig = require(production ? paths.prodConfig : paths.devConfig);
-  // process.env.PUBLIC_URL = envConfig.publicUrl;
 
   const envPluginConfig = {
     __CONFIG__: packinize(envConfig),
@@ -46,13 +44,6 @@ module.exports = ({ production = false, ssr = false, lite = false } = {}) => {
   const sourceMap = production ? 'source-map' : 'cheap-module-eval-source-map';
 
   const resolve = {
-    // redirect the request of importing react to react-lite
-    alias: lite
-      ? {
-          react: 'react-lite',
-          'react-dom': 'react-lite'
-        }
-      : {},
     extensions: ['.jsx', '.js', '.json', '.scss'],
     modules: ['node_modules', paths.appSrc]
   };
@@ -62,7 +53,6 @@ module.exports = ({ production = false, ssr = false, lite = false } = {}) => {
 
     entry: {
       app: [paths.appIndexJs]
-      // vendors: (lite ? [] : [paths.stdLibJs]).concat(['react', 'react-dom'])
     },
 
     output,
