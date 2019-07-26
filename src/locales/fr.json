@@ -136,6 +136,9 @@
   "login.actions.getStarted": "Commencez",
   "login.actions.noAccount": "Vous n'avez pas de compte?",
   "login.actions.securityProtection": "Comment protégeons-nous votre sécurité",
-
+  "login.error.accountLocked": "Compte verrouillé. Réessayez dans 5 minutes",
+  "login.error.attemptsLeft": "Identification non valide. vous avez encore {count, plural, one {une tentative} other {# tentatives}} à essayer",
+  "login.error.invalidCreds": "Identification non valide. Veuillez réessayer",
+  
   "accountSelection.title": "Sélectionnez un compte pour continuer"
 }

@@ -75,20 +75,8 @@ export default class AuthStore {
       })
       .catch(error => {
         runInAction(() => {
-          let message = error.message;
-          if (error.statusCode === 401) {
-            if (error.locked) {
-              message = 'Account locked. Please try again after 5 minutes';
-            } else if (error.attemptsLeft <= 3) {
-              message = `Invalid credentials. ${
-                error.attemptsLeft
-              } attempt(s) left`;
-            } else {
-              message = 'Invalid credentials. Please try again';
-            }
-          }
           this.loggingIn = false;
-          this.error = message;
+          this.error = error;
         });
       });
   };
