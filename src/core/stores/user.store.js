@@ -6,7 +6,6 @@ const initialProfile = {
   firstName: null,
   lastName: null,
   title: null,
-  company: null,
   email: null,
   phone: null,
   language: null
@@ -30,10 +29,10 @@ export default class UserStore {
     this.error = null;
 
     return UserService.getProfile().then(
-      profile => {
+      data => {
         runInAction(() => {
           this.loading = false;
-          this.setProfile(profile);
+          this.setProfile(data.profile);
         });
       },
       error => {
