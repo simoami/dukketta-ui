@@ -10,6 +10,7 @@ const Authenticated = ({
   loadingAccounts,
   setTargetUrl,
   getAccounts,
+  getProfile,
   component,
   path,
   ...rest
@@ -49,25 +50,20 @@ const Authenticated = ({
         window.location.replace(redirectUrl);
       }
     }
-    loadAccounts();
+    loadAccounts().then(getProfile);
   }, []);
 
   // TODO return loading mask
   if (loggingIn || loadingAccounts) return null;
-
-  if (noAccounts && path !== '/no-active-account') {
+  else if (noAccounts && path !== '/no-active-account')
     return <Redirect to="/no-active-account" />;
-  }
-  if (defaultAccount) {
+  else if (defaultAccount) {
     window.location.href = defaultAccount.baseUrl;
     return null;
-  }
-  if (selectAccount && path !== '/select-account') {
+  } else if (selectAccount && path !== '/select-account')
     return <Redirect to={'/select-account'} />;
-  }
-  if (invalidAccount && path !== '/invalid-account') {
+  else if (invalidAccount && path !== '/invalid-account')
     return <Redirect to={'/invalid-account'} />;
-  }
 
   return (
     <Observer>
@@ -93,7 +89,8 @@ Authenticated.propTypes = {
   targetUrl: PropTypes.string,
   setTargetUrl: PropTypes.func,
   loadingAccounts: PropTypes.bool,
-  getAccounts: PropTypes.func
+  getAccounts: PropTypes.func,
+  getProfile: PropTypes.func
 };
 
 const mapStateToProps = stores => ({
@@ -102,7 +99,8 @@ const mapStateToProps = stores => ({
   targetUrl: stores.authStore.targetUrl,
   setTargetUrl: stores.authStore.setTargetUrl,
   loadingAccounts: stores.accountStore.busy,
-  getAccounts: stores.accountStore.getUserAccounts
+  getAccounts: stores.accountStore.getUserAccounts,
+  getProfile: stores.userStore.getProfile
 });
 
 export default inject(mapStateToProps)(Authenticated);

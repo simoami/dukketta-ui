@@ -159,6 +159,9 @@
   "login.actions.getStarted": "Get started",
   "login.actions.noAccount": "Donʼt have an account?",
   "login.actions.securityProtection": "How We Protect Your Security",
+  "login.error.accountLocked": "Account locked. Try again in 5 minutes",
+  "login.error.attemptsLeft": "Invalid credentials. {count, plural, one {1 attempt} other {# attempts}} left",
+  "login.error.invalidCreds": "Invalid credentials. Please try again",
 
   "accountSelection.title": "Select an account to proceed"
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+// import PropTypes from 'prop-types';
 import {
   BrowserRouter as Router,
   Switch,
@@ -58,10 +58,10 @@ const Login = Loadable({
   loading: ComponentLoader
 });
 
-const Signup = Loadable({
-  loader: () => import(/* webpackChunkName: "signup" */ 'containers/Signup'),
-  loading: ComponentLoader
-});
+// const Signup = Loadable({
+//   loader: () => import(/* webpackChunkName: "signup" */ 'containers/Signup'),
+//   loading: ComponentLoader
+// });
 
 const RecoverPassword = Loadable({
   loader: () =>
@@ -125,7 +125,7 @@ const App = () => {
                   component={AccountSelection}
                 />
                 <Unauthenticated path="/login" component={Login} />
-                <Unauthenticated path="/signup" component={Signup} />
+                {/* <Unauthenticated path="/signup" component={Signup} /> */}
                 <Route path="/recover-password" component={RecoverPassword} />
                 <Route path="/reset-password" component={ResetPassword} />
                 <Route path="/verified" component={ProfileVerified} />
@@ -158,13 +158,8 @@ const App = () => {
   );
 };
 
-App.propTypes = {
-  getProfile: PropTypes.func
-};
+// App.propTypes = {};
 
-const mapStateToProps = stores => ({
-  userAccounts: stores.accountStore.accounts,
-  getProfile: stores.userStore.getProfile
-});
+const mapStateToProps = () => ({});
 
 export default compose(inject(mapStateToProps))(App);

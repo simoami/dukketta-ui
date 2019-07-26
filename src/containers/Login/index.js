@@ -36,6 +36,23 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
+function getErrorMessage(error) {
+  if (error.statusCode === 401) {
+    if (error.locked) {
+      return <FormattedMessage id="login.error.accountLocked" />;
+    } else if (error.attemptsLeft <= 3) {
+      return (
+        <FormattedMessage
+          id="login.error.attemptsLeft"
+          values={{ count: error.attemptsLeft }}
+        />
+      );
+    } else {
+      return <FormattedMessage id="login.error.invalidCreds" />;
+    }
+  }
+  return error.message;
+}
 const LoginPage = ({ viewStore, authStore, intl }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [securityDialogShown, setSecurityDialogShown] = useState(false);
@@ -98,7 +115,7 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                   {authStore.error && (
                     <NotificationBar
                       type="error"
-                      message={authStore.error}
+                      message={getErrorMessage(authStore.error)}
                       effect="scale"
                     />
                   )}
@@ -183,12 +200,12 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                           <FormattedMessage id="login.actions.forgotPassword" />
                         </Link>
                       </span>
-                      <span>
+                      {/* <span>
                         <FormattedMessage id="login.actions.noAccount" />{' '}
                         <Link to="/signup">
                           <FormattedMessage id="login.actions.getStarted" />
                         </Link>
-                      </span>
+                      </span> */}
                     </div>
                     <div>
                       <Link to="#" onClick={toggleSecurityProtectionDialog}>
