@@ -98,7 +98,7 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
                   {authStore.error && (
                     <NotificationBar
                       type="error"
-                      message={'Login Failed. Please try again'}
+                      message={authStore.error}
                       effect="scale"
                     />
                   )}

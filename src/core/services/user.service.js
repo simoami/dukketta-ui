@@ -21,9 +21,10 @@ export function login(email, password) {
     })
     .then(token => {
       // login successful if there's a jwt token in the response
-      if (!(token && token.token)) {
-        return Promise.reject('Login failed');
+      if (!token || !token.token) {
+        return Promise.reject(token);
       }
+      return token;
       // store user details and jwt token in local storage to keep user logged in between page refreshes
       // token.expires = new Date(
       //   new Date().getTime() + token.maxAge * 1000
