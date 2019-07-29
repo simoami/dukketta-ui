@@ -42,9 +42,9 @@ const useStyles = makeStyles(() => ({
   }
 }));
 
-const AccountSelection = ({ viewStore, accounts }) => {
+const AccountSelection = ({ viewStore, profile }) => {
   const classes = useStyles();
-
+  const accounts = profile ? profile.memberships.map(m => m.account) : [];
   useEffect(() => {
     viewStore.hideLoadingMask();
   }, []);
@@ -95,14 +95,15 @@ const AccountSelection = ({ viewStore, accounts }) => {
 
 AccountSelection.propTypes = {
   viewStore: PropTypes.object.isRequired,
-  authStore: PropTypes.object.isRequired
+  authStore: PropTypes.object.isRequired,
+  profile: PropTypes.object
 };
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   authStore: stores.authStore,
   accountStore: stores.accountStore,
-  accounts: stores.accountStore.userAccounts
+  profile: stores.userStore.profile
 });
 
 export default inject(mapStateToProps)(AccountSelection);
