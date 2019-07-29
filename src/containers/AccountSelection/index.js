@@ -45,7 +45,6 @@ const useStyles = makeStyles(() => ({
 const AccountSelection = ({ viewStore, profile }) => {
   const classes = useStyles();
   const accounts = profile ? profile.memberships.map(m => m.account) : [];
-  console.log('accounts', profile, accounts);
   useEffect(() => {
     viewStore.hideLoadingMask();
   }, []);

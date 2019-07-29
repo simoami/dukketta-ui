@@ -53,7 +53,7 @@ function getErrorMessage(error) {
   }
   return error.message;
 }
-const LoginPage = ({ viewStore, authStore, intl }) => {
+const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [securityDialogShown, setSecurityDialogShown] = useState(false);
 
@@ -68,9 +68,12 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
   }, []);
 
   const onSubmit = (values, { setSubmitting }) => {
-    authStore.login(values.email, values.password).finally(() => {
-      setSubmitting(false);
-    });
+    authStore
+      .login(values.email, values.password)
+      .then(getProfile)
+      .finally(() => {
+        setSubmitting(false);
+      });
   };
 
   const onMouseDownPassword = event => {
@@ -85,7 +88,7 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
     setSecurityDialogShown(!securityDialogShown);
   };
 
-  if (authStore.loggedIn) {
+  if (profile) {
     let redirectUrl;
     if (authStore.targetUrl) {
       redirectUrl = authStore.targetUrl;
@@ -230,10 +233,18 @@ const LoginPage = ({ viewStore, authStore, intl }) => {
 LoginPage.propTypes = {
   viewStore: PropTypes.object.isRequired,
   authStore: PropTypes.object.isRequired,
+  profile: PropTypes.object,
+  getProfile: PropTypes.func,
   intl: PropTypes.object.isRequired
 };
 
+const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
+  authStore: stores.authStore,
+  profile: stores.userStore.profile,
+  getProfile: stores.userStore.getProfile
+});
 export default compose(
-  inject('viewStore', 'authStore'),
+  inject(mapStateToProps),
   injectIntl
 )(LoginPage);
