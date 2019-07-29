@@ -1,18 +1,18 @@
 import { observable, action, runInAction } from 'mobx';
 import { UserService } from 'core/services';
 
-const initialProfile = {
-  id: null,
-  firstName: null,
-  lastName: null,
-  title: null,
-  email: null,
-  phone: null,
-  language: null
-};
+// const initialProfile = {
+//   id: null,
+//   firstName: null,
+//   lastName: null,
+//   title: null,
+//   email: null,
+//   phone: null,
+//   language: null
+// };
 
 export default class UserStore {
-  @observable profile = { ...initialProfile };
+  @observable profile = null; //{ ...initialProfile };
   @observable error = null;
   @observable registering = false;
   @observable registered = false;
@@ -30,10 +30,12 @@ export default class UserStore {
 
     return UserService.getProfile().then(
       data => {
+        const { profile } = data;
         runInAction(() => {
           this.loading = false;
-          this.setProfile(data.profile);
+          this.setProfile(profile);
         });
+        return profile;
       },
       error => {
         runInAction(() => {
@@ -188,6 +190,7 @@ export default class UserStore {
   // private
   @action.bound
   setProfile(profile) {
-    this.profile = Object.assign(Object.assign({}, initialProfile), profile);
+    // this.profile = Object.assign(Object.assign({}, initialProfile), profile);
+    this.profile = profile;
   }
 }

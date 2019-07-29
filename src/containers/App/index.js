@@ -1,5 +1,5 @@
-import React from 'react';
-// import PropTypes from 'prop-types';
+import React, { useEffect } from 'react';
+import PropTypes from 'prop-types';
 import {
   BrowserRouter as Router,
   Switch,
@@ -11,6 +11,7 @@ import Helmet from 'react-helmet';
 import Loadable from 'react-loadable';
 import { inject, Observer } from 'mobx-react';
 import { getSubdomain } from 'core/helpers/common';
+
 import ComponentLoader from 'components/ComponentLoader';
 
 // global styles for entire app
@@ -20,6 +21,7 @@ import './styles/app.scss';
 import Authenticated from 'containers/Authenticated';
 import Unauthenticated from 'containers/Unauthenticated';
 import Notifications from 'components/Notifications';
+import AccountGate from '../../components/AccountGate';
 
 const Dashboard = Loadable({
   loader: () =>
@@ -104,13 +106,20 @@ const AccountSelection = Loadable({
   loading: ComponentLoader
 });
 
-const App = () => {
+const App = ({ loggedIn, loggingIn, loadingProfile, getProfile }) => {
   const subdomain = getSubdomain();
   const isAppPage = subdomain === 'app';
 
   const title = 'Dukketta'; //this.props.routing.title
   // ? `${this.props.routing.title} | Dukketta`
   // : 'App name';
+
+  useEffect(() => {
+    loggedIn && getProfile();
+  }, []);
+
+  // TODO return loading mask
+  if (loggingIn || loadingProfile) return null;
 
   return (
     <Observer>
@@ -133,21 +142,26 @@ const App = () => {
               </Switch>
             )}
             {!isAppPage && (
-              <Switch>
-                <Redirect exact from="/" to="/projects" />
-                <Authenticated path="/dashboard" component={Dashboard} />
-                <Authenticated exact path="/projects" component={Projects} />
-                <Authenticated
-                  exact
-                  path="/projects/:projectId"
-                  component={Project}
-                />
-                <Authenticated path="/entities/:entityId" component={Entity} />
-                <Authenticated path="/flows/:flowId" component={Flow} />
-                <Authenticated path="/reports" component={Reports} />
-                <Authenticated path="/account" component={Account} />
-                <Route component={NotFound} />
-              </Switch>
+              <AccountGate>
+                <Switch>
+                  <Redirect exact from="/" to="/projects" />
+                  <Authenticated path="/dashboard" component={Dashboard} />
+                  <Authenticated exact path="/projects" component={Projects} />
+                  <Authenticated
+                    exact
+                    path="/projects/:projectId"
+                    component={Project}
+                  />
+                  <Authenticated
+                    path="/entities/:entityId"
+                    component={Entity}
+                  />
+                  <Authenticated path="/flows/:flowId" component={Flow} />
+                  <Authenticated path="/reports" component={Reports} />
+                  <Authenticated path="/account" component={Account} />
+                  <Route component={NotFound} />
+                </Switch>
+              </AccountGate>
             )}
             <Helmet title={String(title)} />
             <Notifications />
@@ -158,8 +172,18 @@ const App = () => {
   );
 };
 
-// App.propTypes = {};
+App.propTypes = {
+  loggingIn: PropTypes.bool,
+  loggedIn: PropTypes.bool,
+  loadingProfile: PropTypes.bool,
+  getProfile: PropTypes.func
+};
 
-const mapStateToProps = () => ({});
+const mapStateToProps = stores => ({
+  loggingIn: stores.authStore.loggingIn,
+  loggedIn: stores.authStore.loggedIn,
+  loadingProfile: stores.userStore.loading,
+  getProfile: stores.userStore.getProfile
+});
 
 export default compose(inject(mapStateToProps))(App);
