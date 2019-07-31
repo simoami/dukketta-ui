@@ -10,16 +10,20 @@ export function getAllByGroupId(id) {
     method: 'GET',
     headers: authHeader()
   };
-  return cachingFetch(`${serverUrl}/group/${id}/flows`, requestOptions).then(handleResponse);
+  return cachingFetch(`${serverUrl}/group/${id}/flows`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function getById(id) {
-
   const requestOptions = {
     method: 'GET',
     headers: authHeader()
   };
-  return cachingFetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
+  return cachingFetch(
+    `${serverUrl}/flows/${id}?include=project`,
+    requestOptions
+  ).then(handleResponse);
 }
 
 export function create(attributes) {
@@ -39,7 +43,9 @@ export function updateById(id, attributes) {
     body: JSON.stringify(attributes)
   };
 
-  return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/flows/${id}?include=project`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function deleteById(id) {
@@ -56,11 +62,15 @@ export function rearrange(id, fromIndex, toIndex, toGroupId) {
     method: 'PUT',
     headers: { ...authHeader(), 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      fromIndex, toIndex, toGroupId
+      fromIndex,
+      toIndex,
+      toGroupId
     })
   };
 
-  return fetch(`${serverUrl}/flows/${id}/rearrange`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/flows/${id}/rearrange`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function duplicateById(id, attributes) {
@@ -70,6 +80,7 @@ export function duplicateById(id, attributes) {
     body: JSON.stringify(attributes)
   };
 
-  return fetch(`${serverUrl}/flows/${id}/duplicate`, requestOptions).then(handleResponse);
+  return fetch(`${serverUrl}/flows/${id}/duplicate`, requestOptions).then(
+    handleResponse
+  );
 }
-
