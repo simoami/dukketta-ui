@@ -21,7 +21,6 @@ import MoreVertIcon from '@material-ui/icons/MoreVert';
 import BusinessIcon from '@material-ui/icons/Business';
 import EntityIcon from './icon-entity.png';
 import Avatar from '@material-ui/core/Avatar';
-import green from '@material-ui/core/colors/green';
 import ShortcutIcon from '@material-ui/icons/CallMade';
 
 const useStyles = makeStyles(theme => ({
