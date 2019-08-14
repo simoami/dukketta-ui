@@ -1,38 +1,57 @@
-import React, { Component }     from 'react';
-import PropTypes                from 'prop-types';
-import { withStyles }           from '@material-ui/core/styles';
-import { Link }                 from 'react-router-dom';
-import { inject, observer }     from 'mobx-react';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { compose } from 'recompose';
+import { makeStyles } from '@material-ui/styles';
+import { Link } from 'react-router-dom';
+import { inject, Observer } from 'mobx-react';
 
 // Components
-import IconButton               from '@material-ui/core/IconButton';
-import Card                     from '@material-ui/core/Card';
-import CardHeader               from '@material-ui/core/CardHeader';
-import CardContent              from '@material-ui/core/CardContent';
-import List                     from '@material-ui/core/List';
-import ListItem                 from '@material-ui/core/ListItem';
-import ListItemAvatar             from '@material-ui/core/ListItemAvatar';
-import ListItemSecondaryAction  from '@material-ui/core/ListItemSecondaryAction';
-import ListItemText             from '@material-ui/core/ListItemText';
-import ListSubheader            from '@material-ui/core/ListSubheader';
-import Typography               from '@material-ui/core/Typography';
-import MoreVertIcon             from '@material-ui/icons/MoreVert';
-import BusinessIcon             from '@material-ui/icons/Business';
-import EntityIcon               from './icon-entity.png';
-import Avatar                   from '@material-ui/core/Avatar';
-import green                    from '@material-ui/core/colors/green';
-import ShortcutIcon             from '@material-ui/icons/CallMade';
+import IconButton from '@material-ui/core/IconButton';
+import Card from '@material-ui/core/Card';
+import CardHeader from '@material-ui/core/CardHeader';
+import CardContent from '@material-ui/core/CardContent';
+import List from '@material-ui/core/List';
+import ListItem from '@material-ui/core/ListItem';
+import ListItemAvatar from '@material-ui/core/ListItemAvatar';
+import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
+import ListItemText from '@material-ui/core/ListItemText';
+import ListSubheader from '@material-ui/core/ListSubheader';
+import Typography from '@material-ui/core/Typography';
+import MoreVertIcon from '@material-ui/icons/MoreVert';
+import BusinessIcon from '@material-ui/icons/Business';
+import EntityIcon from './icon-entity.png';
+import Avatar from '@material-ui/core/Avatar';
+import green from '@material-ui/core/colors/green';
+import ShortcutIcon from '@material-ui/icons/CallMade';
 
-/* component styles */
-import { styles } from './styles.scss';
-
-
-const styles1 = theme => ({
+const useStyles = makeStyles(theme => ({
+  card: {
+    marginBottom: theme.spacing(2)
+  },
+  projectIcon: {
+    width: 24,
+    height: 24,
+    color: theme.standards.colors.gray[500]
+  },
+  cardOptions: {
+    color: theme.standards.colors.gray[500],
+    '& > *': {
+      marginLeft: theme.spacing(1)
+    }
+  },
   cardContent: {
     padding: 0,
     '&:last-child': {
-      paddingBottom: theme.spacing.unit
+      paddingBottom: theme.spacing(1)
     }
+  },
+  rowSubheader: {
+    lineHeight: '2.4em',
+    padding: 0,
+    borderBottom: '1px solid rgba(0,0,0,0.1)',
+    margin: theme.spacing(0, 2, 1, 2),
+    fontWeight: 400,
+    fontSize: '0.75rem'
   },
   listItem: {
     padding: '0 24px 0 8px'
@@ -47,112 +66,114 @@ const styles1 = theme => ({
     width: '90%',
     height: '90%'
   }
-});
+}));
 
-@inject('viewStore', 'projectStore', 'entityStore') @observer
-class ProjectCard extends Component {
-  constructor(props) {
-    super(props);
-  }
-
-  onShowProjectMenu = project => event => {
-
-    this.props.viewStore.setSelected(project);
-    this.props.viewStore.toggleProjectContextMenu(event.currentTarget)
+const ProjectCard = ({ project, viewStore }) => {
+  const classes = useStyles();
+  const onShowProjectMenu = project => event => {
+    viewStore.setSelected(project);
+    viewStore.toggleProjectContextMenu(event.currentTarget);
   };
 
-  onShowEntityMenu = entity => event => {
-
-    this.props.viewStore.setSelected(entity);
-    this.props.viewStore.toggleEntityContextMenu(event.currentTarget)
+  const onShowEntityMenu = entity => event => {
+    viewStore.setSelected(entity);
+    viewStore.toggleEntityContextMenu(event.currentTarget);
   };
 
-  render() {
-
-    const { classes, project } = this.props;
-
-    return (
-      <div className={styles}>
-        <Card className="card" key={project.id}>
+  return (
+    <Observer>
+      {() => (
+        <Card key={project.id} className={classes.card}>
           <CardHeader
             disableTypography
             avatar={
-              <BusinessIcon aria-label="Project" className="icon"/>
+              <BusinessIcon
+                aria-label="Project"
+                className={classes.projectIcon}
+              />
             }
             action={
-              <div className="options">
+              <div className={classes.cardOptions}>
                 <IconButton
                   color="inherit"
                   aria-label="Open"
                   component={Link}
                   to={`/projects/${project && project.id}`}
-                ><ShortcutIcon /></IconButton>
+                >
+                  <ShortcutIcon />
+                </IconButton>
                 <IconButton
                   color="inherit"
                   aria-label="Options"
                   aria-owns={open ? 'menu-appbar' : null}
                   aria-haspopup="true"
-                  onClick={(e) => this.onShowProjectMenu(project)(e)}
-                ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
+                  onClick={e => onShowProjectMenu(project)(e)}
+                >
+                  <MoreVertIcon viewBox="-2 -2 28 28" />
+                </IconButton>
               </div>
             }
             title={<Typography variant="h6">{project.name}</Typography>}
-            subheader={<Typography variant="body2" color="textSecondary">{project.description}</Typography>}
+            subheader={
+              <Typography variant="body2" color="textSecondary">
+                {project.description}
+              </Typography>
+            }
           />
           <CardContent className={classes.cardContent}>
-            <div className="row-details">
-              <List subheader={<ListSubheader className="subheader">Entities</ListSubheader>}>
-                {(project.entities || []).map(entity => (
-                  <ListItem
-                    key={entity.id}
-                    button
-                    className="entity"
-                    component={Link}
-                    to={`/entities/${entity.id}`}
-                  >
-                    <ListItemAvatar className="icon">
-                      <Avatar aria-label="Project" className={classes.avatar}>
-                        <img src={EntityIcon} className={classes.icon}/>
-                      </Avatar>
-                    </ListItemAvatar>
-                    <ListItemText
-                      className={classes.listItem}
-                      primary={entity.name}
-                      secondary={entity.description || null}
-                    />
-                    <ListItemSecondaryAction className={classes.optionsAction}>
-                      <IconButton
-                        aria-label="Options"
-                        aria-owns={open ? 'menu-appbar' : null}
-                        aria-haspopup="true"
-                        onClick={(e) => this.onShowEntityMenu(entity)(e)}
-                      ><MoreVertIcon viewBox="-2 -2 28 28"/></IconButton>
-
-                    </ListItemSecondaryAction>
-                  </ListItem>
-                ))}
-                { project.entities.length === 0 && (
-                  <ListItem
-                    dense
-                    className="entity"
-                  >
-                    <ListItemText
-                      secondary={'No entities to display'}
-                    />
-                  </ListItem>
-                )}
-              </List>
-            </div>
+            <List
+              subheader={
+                <ListSubheader className={classes.rowSubheader}>
+                  Entities
+                </ListSubheader>
+              }
+            >
+              {(project.entities || []).map(entity => (
+                <ListItem
+                  key={entity.id}
+                  button
+                  className="entity"
+                  component={Link}
+                  to={`/entities/${entity.id}`}
+                >
+                  <ListItemAvatar className="icon">
+                    <Avatar aria-label="Project" className={classes.avatar}>
+                      <img src={EntityIcon} className={classes.icon} />
+                    </Avatar>
+                  </ListItemAvatar>
+                  <ListItemText
+                    className={classes.listItem}
+                    primary={entity.name}
+                    secondary={entity.description || null}
+                  />
+                  <ListItemSecondaryAction className={classes.optionsAction}>
+                    <IconButton
+                      aria-label="Options"
+                      aria-owns={open ? 'menu-appbar' : null}
+                      aria-haspopup="true"
+                      onClick={e => onShowEntityMenu(entity)(e)}
+                    >
+                      <MoreVertIcon viewBox="-2 -2 28 28" />
+                    </IconButton>
+                  </ListItemSecondaryAction>
+                </ListItem>
+              ))}
+              {project.entities.length === 0 && (
+                <ListItem dense className="entity">
+                  <ListItemText secondary={'No entities to display'} />
+                </ListItem>
+              )}
+            </List>
           </CardContent>
         </Card>
-      </div>
-    );
-  }
-}
-
-ProjectCard.propTypes = {
-  classes: PropTypes.object.isRequired,
-  project: PropTypes.object.isRequired
+      )}
+    </Observer>
+  );
 };
 
-export default withStyles(styles1)(ProjectCard);
+ProjectCard.propTypes = {
+  project: PropTypes.object.isRequired,
+  viewStore: PropTypes.object.isRequired
+};
+
+export default compose(inject('viewStore'))(ProjectCard);

@@ -1,7 +1,6 @@
 import React from 'react';
 import { makeStyles } from '@material-ui/styles';
 
-
 const useStyles = makeStyles(theme => ({
   customTooltip: {
     background: theme.palette.common.white,
@@ -11,18 +10,18 @@ const useStyles = makeStyles(theme => ({
   },
   customTooltipHeader: {
     background: theme.palette.grey[100],
-    padding: `${theme.spacing.unit / 2}px ${theme.spacing.unit}px`,
+    padding: theme.spacing(0.5, 1),
     borderBottom: `1px solid ${theme.palette.grey[300]}`
   },
   customTooltipBody: {
-    padding: `${theme.spacing.unit / 2}px ${theme.spacing.unit}px`,
+    padding: theme.spacing(0.5, 1),
     '& > li': {
-      marginTop: theme.spacing.unit / 4,
-      marginBottom: theme.spacing.unit / 4
+      marginTop: theme.spacing(1 / 4),
+      marginBottom: theme.spacing(1 / 4)
     }
   },
   customTooltipValue: {
-    paddingLeft: theme.spacing.unit / 2,
+    paddingLeft: theme.spacing(1 / 2),
     fontWeight: theme.typography.fontWeightMedium
   },
   customTooltipShape: {
@@ -30,18 +29,14 @@ const useStyles = makeStyles(theme => ({
     borderRadius: '50%',
     width: 10,
     height: 10,
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing(1)
   }
 }));
 
-const defaultFormatter = value => (
-  Array.isArray(value) ?
-    value.join(' ~ ') :
-    value
-);
+const defaultFormatter = value =>
+  Array.isArray(value) ? value.join(' ~ ') : value;
 
-export const CustomTooltip = (props) => {
-
+export const CustomTooltip = props => {
   const classes = useStyles();
 
   const { active, payload, label, separator, formatter } = props;
@@ -50,30 +45,36 @@ export const CustomTooltip = (props) => {
       <div className={classes.customTooltip}>
         <div className={classes.customTooltipHeader}>{label}</div>
         <ul className={classes.customTooltipBody}>
-          {
-            (payload || []).map((entry, i) => {
-              const finalFormatter = entry.formatter || formatter || defaultFormatter;
-              let { name, value } = entry;
-              if (finalFormatter) {
-                const formatted = finalFormatter(value, name, entry, i);
-                if (Array.isArray(formatted)) {
-                  [value, name] = formatted;
-                } else {
-                  value = formatted;
-                }
+          {(payload || []).map((entry, i) => {
+            const finalFormatter =
+              entry.formatter || formatter || defaultFormatter;
+            let { name, value } = entry;
+            if (finalFormatter) {
+              const formatted = finalFormatter(value, name, entry, i);
+              if (Array.isArray(formatted)) {
+                [value, name] = formatted;
+              } else {
+                value = formatted;
               }
+            }
 
-              return (
-                <li className="recharts-tooltip-item" key={`tooltip-item-${i}`}>
-                  <span className={classes.customTooltipShape} style={{ background: entry.color }} />
-                  <span className="recharts-tooltip-item-name">{name}</span>
-                  <span className="recharts-tooltip-item-separator">{separator}</span>
-                  <span className={classes.customTooltipValue}>{value}</span>
-                  <span className="recharts-tooltip-item-unit">{entry.unit || ''}</span>
-                </li>
-              );
-            })
-          }
+            return (
+              <li className="recharts-tooltip-item" key={`tooltip-item-${i}`}>
+                <span
+                  className={classes.customTooltipShape}
+                  style={{ background: entry.color }}
+                />
+                <span className="recharts-tooltip-item-name">{name}</span>
+                <span className="recharts-tooltip-item-separator">
+                  {separator}
+                </span>
+                <span className={classes.customTooltipValue}>{value}</span>
+                <span className="recharts-tooltip-item-unit">
+                  {entry.unit || ''}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </div>
     );

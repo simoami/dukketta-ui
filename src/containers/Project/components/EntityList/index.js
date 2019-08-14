@@ -23,7 +23,7 @@ const styles = theme => ({
   cardContent: {
     padding: 0,
     '&:last-child': {
-      paddingBottom: theme.spacing.unit
+      paddingBottom: theme.spacing(1)
     }
   },
   avatar: {

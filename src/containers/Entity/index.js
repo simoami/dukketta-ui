@@ -45,7 +45,7 @@ const styles = theme => ({
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
-    paddingRight: theme.spacing.unit * 2
+    paddingRight: theme.spacing(2)
   },
   buttonProgress: {
     position: 'absolute',
@@ -59,12 +59,12 @@ const styles = theme => ({
     marginTop: '16vh'
   },
   addButtonIcon: {
-    marginRight: theme.spacing.unit / 2,
-    marginTop: -theme.spacing.unit,
-    marginBottom: -theme.spacing.unit
+    marginRight: theme.spacing(1 / 2),
+    marginTop: -theme.spacing(1),
+    marginBottom: -theme.spacing(1)
   },
   leftIcon: {
-    marginRight: theme.spacing.unit * 2
+    marginRight: theme.spacing(2)
   }
 });
 

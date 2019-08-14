@@ -1,7 +1,7 @@
-import React          from 'react';
-import PropTypes      from 'prop-types';
+import React from 'react';
+import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
-import Typography     from '@material-ui/core/Typography';
+import Typography from '@material-ui/core/Typography';
 
 const styles = theme => ({
   root: {
@@ -9,25 +9,27 @@ const styles = theme => ({
     alignItems: 'center'
   },
   bullet: {
-    width: theme.spacing.unit * 3,
-    lineHeight: `${theme.spacing.unit * 3}px`,
+    width: theme.spacing(3),
+    lineHeight: `${theme.spacing(3)}px`,
     textAlign: 'center',
     borderRadius: '50%',
     fontWeight: theme.typography.fontWeightMedium,
     color: theme.palette.common.white,
     backgroundColor: theme.palette.primary.main,
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing(1)
   },
-  content: {
-  }
+  content: {}
 });
 
 const BulletLabel = ({ number, variant, classes, children }) => {
-
-  return <div className={classes.root}>
-    <div className={classes.bullet}>{number}</div>
-    <div className={classes.content}><Typography variant={variant}>{children}</Typography></div>
-  </div>
+  return (
+    <div className={classes.root}>
+      <div className={classes.bullet}>{number}</div>
+      <div className={classes.content}>
+        <Typography variant={variant}>{children}</Typography>
+      </div>
+    </div>
+  );
 };
 
 BulletLabel.propTypes = {

@@ -7,7 +7,7 @@ import NotificationContent from './NotificationContent';
 
 const styles = theme => ({
   snackbar: {
-    // margin: 20 + theme.spacing.unit
+    // margin: 20 + theme.spacing(1)
   },
   snackbarContent: {
     fontWeight: theme.typography.fontWeightRegular
@@ -23,7 +23,6 @@ const mapProps = stores => ({
 @inject(mapProps)
 @observer
 class Notifications extends React.Component {
-
   state = {
     open: false,
     messageInfo: {}
@@ -71,19 +70,27 @@ class Notifications extends React.Component {
   };
 
   render() {
-
     /* eslint-disable no-unused-vars */
-    const { classes, notificationStore, messageInfo, duration, ...otherProps } = this.props;
-    const { messageInfo: { message, type, key }, open } = this.state;
+    const {
+      classes,
+      notificationStore,
+      messageInfo,
+      duration,
+      ...otherProps
+    } = this.props;
+    const {
+      messageInfo: { message, type, key },
+      open
+    } = this.state;
     return (
       <Snackbar
         key={key}
         open={open}
         autoHideDuration={duration || 2000}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        onClose={ this.onClose }
-        onExited={ this.onExited }
-        className={ classes.snackbar }
+        onClose={this.onClose}
+        onExited={this.onExited}
+        className={classes.snackbar}
         {...otherProps}
       >
         <NotificationContent

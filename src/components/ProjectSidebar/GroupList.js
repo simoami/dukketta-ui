@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
+import { compose } from 'recompose';
+import { inject, Observer } from 'mobx-react';
+import { makeStyles } from '@material-ui/styles';
 import { DragDropContext, Droppable } from 'react-beautiful-dnd';
 
 // Components
@@ -18,44 +19,42 @@ import Group from './Group';
 import Typography from '@material-ui/core/Typography';
 import DrawerRow from 'components/Drawer/DrawerRow';
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   leftIcon: {
-    marginRight: theme.spacing.unit * 2
+    marginRight: theme.spacing(2)
   },
   containerInDrag: {}
-});
+}));
 
-const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
-  flowStore: stores.flowStore,
-  groupStore: stores.groupStore,
-  loading: stores.groupStore.loading,
-  groups: stores.groupStore.items
-});
+const GroupList = ({
+  flow,
+  groups,
+  viewStore,
+  groupStore,
+  projectId,
+  entityId,
+  loading
+}) => {
+  const classes = useStyles();
 
-@inject(mapStateToProps)
-@observer
-class GroupList extends React.Component {
-  state = {
-    collapsedGroups: {}
-  };
+  const [collapsedGroups, setCollapsedGroups] = useState(() =>
+    flow ? { [flow.groupId]: true } : {}
+  );
 
-  onToggleGroup = id => event => {
+  const onToggleGroup = id => event => {
     event.preventDefault();
-    const newState = Object.assign({}, this.state.collapsedGroups);
+    const newState = Object.assign({}, collapsedGroups);
     newState[id] = !newState[id];
-    this.setState({ collapsedGroups: newState });
+    setCollapsedGroups(newState);
   };
 
-  onShowCreateFlowDialog = () => {
-    this.props.viewStore.toggleCreateFlowDialog();
+  const onShowCreateFlowDialog = () => {
+    viewStore.toggleCreateFlowDialog();
   };
 
-  isCollapsed = id => {
-    return !!this.state.collapsedGroups[id];
-  };
+  const isCollapsed = id => !!collapsedGroups[id];
 
-  onDragEnd = result => {
+  const onDragEnd = result => {
     // dropped outside the list
     if (!result.destination) {
       return;
@@ -67,130 +66,124 @@ class GroupList extends React.Component {
 
     if (oldIndex !== newIndex || fromGroupId !== toGroupId) {
       if (result.type === 'FLOWGROUP') {
-        this.props.groupStore.rearrange(oldIndex, newIndex);
+        groupStore.rearrange(oldIndex, newIndex);
       } else if (result.type === 'FLOW') {
-        this.props.groupStore.rearrangeFlow(
-          oldIndex,
-          newIndex,
-          fromGroupId,
-          toGroupId
-        );
+        groupStore.rearrangeFlow(oldIndex, newIndex, fromGroupId, toGroupId);
       }
     }
   };
 
-  render() {
-    const {
-      classes,
-      groups,
-      viewStore,
-      projectId,
-      entityId,
-      loading
-    } = this.props;
+  return (
+    <Observer>
+      {() => (
+        <>
+          <DragDropContext onDragEnd={onDragEnd}>
+            <Droppable droppableId="droppable-group-list" type="FLOWGROUP">
+              {(provided, snapshot) => (
+                <div ref={provided.innerRef}>
+                  <List
+                    disablePadding
+                    className={
+                      snapshot.isDraggingOver ? classes.containerInDrag : ''
+                    }
+                  >
+                    {groups.map((group, index) => (
+                      <Group
+                        key={`group-${index}`}
+                        index={index}
+                        group={group}
+                        collapsed={!isCollapsed(group.id)}
+                        projectId={projectId}
+                        entityId={entityId}
+                        onToggleGroup={onToggleGroup(group.id)}
+                      />
+                    ))}
+                    {groups.length === 0 && !loading && (
+                      <DrawerRow
+                        secondary={
+                          <Typography variant="caption" align="center">
+                            No flows added yet
+                          </Typography>
+                        }
+                        button
+                      />
+                    )}
+                  </List>
+                  {provided.placeholder}
+                </div>
+              )}
+            </Droppable>
+          </DragDropContext>
 
-    return (
-      <React.Fragment>
-        <DragDropContext onDragEnd={this.onDragEnd}>
-          <Droppable droppableId="droppable-group-list" type="FLOWGROUP">
-            {(provided, snapshot) => (
-              <div ref={provided.innerRef}>
-                <List
-                  disablePadding
-                  className={
-                    snapshot.isDraggingOver ? classes.containerInDrag : ''
-                  }
-                >
-                  {groups.map((group, index) => (
-                    <Group
-                      key={`group-${index}`}
-                      index={index}
-                      group={group}
-                      collapsed={this.isCollapsed(group.id)}
-                      projectId={projectId}
-                      entityId={entityId}
-                      onToggleGroup={this.onToggleGroup(group.id)}
-                    />
-                  ))}
-                  {groups.length === 0 && !loading && (
-                    <DrawerRow
-                      secondary={
-                        <Typography variant="caption" align="center">
-                          No flows added yet
-                        </Typography>
-                      }
-                      button
-                    />
-                  )}
-                </List>
-                {provided.placeholder}
-              </div>
-            )}
-          </Droppable>
-        </DragDropContext>
+          <Menu
+            MenuListProps={{ disablePadding: true, dense: true }}
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+            TransitionComponent={Fade}
+            anchorEl={viewStore.groupContextMenuEl}
+            open={viewStore.isGroupContextMenuShown}
+            onClose={viewStore.toggleGroupContextMenu}
+          >
+            <MenuItem onClick={onShowCreateFlowDialog}>
+              <AddIcon className={classes.leftIcon} />
+              Add Flow
+            </MenuItem>
+            <Divider />
+            <MenuItem onClick={viewStore.toggleRenameGroupDialog}>
+              <EditIcon className={classes.leftIcon} />
+              Rename
+            </MenuItem>
+            <Divider />
+            <MenuItem onClick={viewStore.toggleDeleteGroupPrompt}>
+              <DeleteIcon className={classes.leftIcon} />
+              Remove
+            </MenuItem>
+          </Menu>
 
-        <Menu
-          MenuListProps={{ disablePadding: true, dense: true }}
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          TransitionComponent={Fade}
-          anchorEl={viewStore.groupContextMenuEl}
-          open={viewStore.isGroupContextMenuShown}
-          onClose={viewStore.toggleGroupContextMenu}
-        >
-          <MenuItem onClick={this.onShowCreateFlowDialog}>
-            <AddIcon className={classes.leftIcon} />
-            Add Flow
-          </MenuItem>
-          <Divider />
-          <MenuItem onClick={viewStore.toggleRenameGroupDialog}>
-            <EditIcon className={classes.leftIcon} />
-            Rename
-          </MenuItem>
-          <Divider />
-          <MenuItem onClick={viewStore.toggleDeleteGroupPrompt}>
-            <DeleteIcon className={classes.leftIcon} />
-            Remove
-          </MenuItem>
-        </Menu>
-
-        <Menu
-          MenuListProps={{ disablePadding: true, dense: true }}
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          TransitionComponent={Fade}
-          anchorEl={viewStore.flowContextMenuEl}
-          open={viewStore.isFlowContextMenuShown}
-          onClose={viewStore.toggleFlowContextMenu}
-        >
-          <MenuItem onClick={viewStore.toggleRenameFlowDialog}>
-            <EditIcon className={classes.leftIcon} />
-            Rename
-          </MenuItem>
-          <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}>
-            <FileCopyIcon className={classes.leftIcon} />
-            Duplicate
-          </MenuItem>
-          <Divider />
-          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}>
-            <DeleteIcon className={classes.leftIcon} />
-            Remove
-          </MenuItem>
-        </Menu>
-      </React.Fragment>
-    );
-  }
-}
-
-GroupList.propTypes = {
-  classes: PropTypes.object.isRequired,
-  groups: PropTypes.arrayOf(PropTypes.object),
-  loading: PropTypes.bool,
-  viewStore: PropTypes.object,
-  projectId: PropTypes.string,
-  entityId: PropTypes.string,
-  groupStore: PropTypes.object,
-  flowStore: PropTypes.object
+          <Menu
+            MenuListProps={{ disablePadding: true, dense: true }}
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+            TransitionComponent={Fade}
+            anchorEl={viewStore.flowContextMenuEl}
+            open={viewStore.isFlowContextMenuShown}
+            onClose={viewStore.toggleFlowContextMenu}
+          >
+            <MenuItem onClick={viewStore.toggleRenameFlowDialog}>
+              <EditIcon className={classes.leftIcon} />
+              Rename
+            </MenuItem>
+            <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}>
+              <FileCopyIcon className={classes.leftIcon} />
+              Duplicate
+            </MenuItem>
+            <Divider />
+            <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}>
+              <DeleteIcon className={classes.leftIcon} />
+              Remove
+            </MenuItem>
+          </Menu>
+        </>
+      )}
+    </Observer>
+  );
 };
 
-export default withStyles(styles)(GroupList);
+GroupList.propTypes = {
+  groups: PropTypes.arrayOf(PropTypes.object),
+  loading: PropTypes.bool,
+  projectId: PropTypes.string,
+  entityId: PropTypes.string,
+  viewStore: PropTypes.object.isRequired,
+  groupStore: PropTypes.object.isRequired
+};
+
+const mapStateToProps = stores => ({
+  viewStore: stores.viewStore,
+  groupStore: stores.groupStore,
+  loading: stores.groupStore.loading,
+  groups: stores.groupStore.items,
+  flow: stores.flowStore.item
+});
+
+export default compose(inject(mapStateToProps))(GroupList);

@@ -1,20 +1,20 @@
 import React, { useCallback } from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles }         from '@material-ui/core/styles';
-import Typography             from '@material-ui/core/Typography';
-import Divider                from '@material-ui/core/Divider';
-import HelpIcon               from 'components/HelpIcon';
-import { Consumer }           from './ReportConfigContext';
+import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+import Typography from '@material-ui/core/Typography';
+import Divider from '@material-ui/core/Divider';
+import HelpIcon from 'components/HelpIcon';
+import { Consumer } from './ReportConfigContext';
 
 const styles = theme => ({
   root: {
     display: 'table'
   },
   content: {
-    paddingTop: theme.spacing.unit / 2,
-    paddingBottom: theme.spacing.unit / 2,
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit,
+    paddingTop: theme.spacing(1 / 2),
+    paddingBottom: theme.spacing(1 / 2),
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1),
     whiteSpace: 'nowrap'
   },
   title: {
@@ -25,7 +25,7 @@ const styles = theme => ({
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
-    paddingLeft: theme.spacing.unit,
+    paddingLeft: theme.spacing(1),
     width: '80%'
   },
   column: {
@@ -37,37 +37,50 @@ const styles = theme => ({
   }
 });
 
-const ReportHeaderRow = ({ classes, title, description, labels = [], titleWidth }) => {
-
-  const getCells = useCallback(config => {
-    const cells = labels.map((label, index) => (<div
-      key={`data-cell-${index}`}
-      className={classes.column}
-      style={{
-        width: config.columnWidth
-      }}>
-      {label}
-    </div>));
-    return cells;
-  }, [labels]);
+const ReportHeaderRow = ({
+  classes,
+  title,
+  description,
+  labels = [],
+  titleWidth
+}) => {
+  const getCells = useCallback(
+    config => {
+      const cells = labels.map((label, index) => (
+        <div
+          key={`data-cell-${index}`}
+          className={classes.column}
+          style={{
+            width: config.columnWidth
+          }}
+        >
+          {label}
+        </div>
+      ));
+      return cells;
+    },
+    [labels]
+  );
 
   return (
     <Consumer>
-      {config =>
+      {config => (
         <div className={classes.root}>
           <div className={classes.content}>
-            <div className={classes.titleColumn} style={{width: titleWidth}}>
-              <Typography variant="body1" className={classes.title}>{title}</Typography>
-              {description && <HelpIcon text={description}/>}
+            <div className={classes.titleColumn} style={{ width: titleWidth }}>
+              <Typography variant="body1" className={classes.title}>
+                {title}
+              </Typography>
+              {description && <HelpIcon text={description} />}
             </div>
             {getCells(config)}
           </div>
-          <Divider/>
+          <Divider />
         </div>
-      }
+      )}
     </Consumer>
   );
-}
+};
 
 ReportHeaderRow.propTypes = {
   classes: PropTypes.object.isRequired,

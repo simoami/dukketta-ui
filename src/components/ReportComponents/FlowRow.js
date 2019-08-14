@@ -1,27 +1,26 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { compose }            from 'recompose';
-import { FormattedNumber }    from 'react-intl';
-import { withStyles, withTheme } from '@material-ui/core/styles';
-import { fade }               from '@material-ui/core/styles/colorManipulator';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { FormattedNumber } from 'react-intl';
+import { makeStyles, withTheme } from '@material-ui/styles';
+import { fade } from '@material-ui/core/styles/colorManipulator';
 
-import Tooltip                from '@material-ui/core/Tooltip';
-import Typography             from '@material-ui/core/Typography';
-import Divider                from '@material-ui/core/Divider';
-import HelpIcon               from 'components/HelpIcon';
-import FlowLabel              from 'components/FlowLabel';
-import { Consumer }           from './ReportConfigContext';
-import { Link }               from 'react-router-dom';
+import Tooltip from '@material-ui/core/Tooltip';
+import Typography from '@material-ui/core/Typography';
+import Divider from '@material-ui/core/Divider';
+import HelpIcon from 'components/HelpIcon';
+import FlowLabel from 'components/FlowLabel';
+import { Consumer } from './ReportConfigContext';
+import { Link } from 'react-router-dom';
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: 'table'
   },
   content: {
-    paddingTop: theme.spacing.unit / 2,
-    paddingBottom: theme.spacing.unit / 2,
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit,
+    paddingTop: theme.spacing(1 / 2),
+    paddingBottom: theme.spacing(1 / 2),
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1),
     whiteSpace: 'nowrap'
   },
   title: {
@@ -34,72 +33,78 @@ const styles = theme => ({
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
-    paddingLeft: theme.spacing.unit
+    paddingLeft: theme.spacing(1)
   },
   indentBase: {
-    marginLeft: - theme.spacing.unit * 3 / 2
+    marginLeft: -theme.spacing(3 / 2)
   },
   column: {
     display: 'inline-block',
     textAlign: 'center',
     minWidth: 70
   }
-});
+}));
 
 const indentSpacing = 24;
 
-class FlowRow extends React.PureComponent {
+const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
+  const classes = useStyles();
 
-  getCells(config) {
-    const {classes, data} = this.props;
-    return data.map((value, index) =>
+  const getCells = config => {
+    return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
           width: config.columnWidth
-        }}>
+        }}
+      >
         <FormattedNumber format="currency-report-no-symbol" value={value} />
       </div>
-    );
-  }
+    ));
+  };
 
-  render() {
-
-    const { classes, flow, titleWidth, indent, theme, children } = this.props;
-
-    return (
-      <Consumer>
-        {config =>
-          <div className={classes.root} style={{
-            backgroundColor: fade(theme.standards.colors.gray[300],indent * 0.3)
-          }}>
-            <div className={classes.content}>
-              <div className={classes.titleColumn} style={{width: titleWidth}}>
-                <div className={classes.indentBase} style={{paddingLeft: indent * indentSpacing}}>
-                  <Link to={`/flows/${flow.id}`}>
-                    <Typography variant="body2" className={classes.title}>
-                      <Tooltip placement="top" title={flow.name}>
-                        <FlowLabel type={flow.type} noTooltip>{flow.name || '–'}</FlowLabel>
-                      </Tooltip>
-                    </Typography>
-                  </Link>
-                  {flow.description && <HelpIcon text={flow.description} />}
-                </div>
+  return (
+    <Consumer>
+      {config => (
+        <div
+          className={classes.root}
+          style={{
+            backgroundColor: fade(
+              theme.standards.colors.gray[300],
+              indent * 0.3
+            )
+          }}
+        >
+          <div className={classes.content}>
+            <div className={classes.titleColumn} style={{ width: titleWidth }}>
+              <div
+                className={classes.indentBase}
+                style={{ paddingLeft: indent * indentSpacing }}
+              >
+                <Link to={`/flows/${flow.id}`}>
+                  <Typography variant="body2" className={classes.title}>
+                    <Tooltip placement="top" title={flow.name}>
+                      <FlowLabel type={flow.type} noTooltip>
+                        {flow.name || '–'}
+                      </FlowLabel>
+                    </Tooltip>
+                  </Typography>
+                </Link>
+                {flow.description && <HelpIcon text={flow.description} />}
               </div>
-              {this.getCells(config)}
             </div>
-            <Divider/>
-            {children}
+            {getCells(config)}
           </div>
-        }
-      </Consumer>
-    );
-  }
-}
+          <Divider />
+          {children}
+        </div>
+      )}
+    </Consumer>
+  );
+};
 
 FlowRow.propTypes = {
-  classes: PropTypes.object.isRequired,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node
@@ -116,7 +121,4 @@ FlowRow.defaultProps = {
   data: []
 };
 
-export default compose(
-  withTheme(),
-  withStyles(styles)
-)(FlowRow);
+export default withTheme(FlowRow);

@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import Fade from '@material-ui/core/Fade';
 import Button from '@material-ui/core/Button';
 import Toolbar from '@material-ui/core/Toolbar';
+import Typography from '@material-ui/core/Typography';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Divider from '@material-ui/core/Divider';
 import Menu from '@material-ui/core/Menu';
@@ -18,7 +19,6 @@ import NoteAddIcon from '@material-ui/icons/NoteAdd';
 import DeleteIcon from '@material-ui/icons/Delete';
 import AddIcon from '@material-ui/icons/AddCircle';
 import BusinessIcon from '@material-ui/icons/Business';
-import NavigateNextIcon from '@material-ui/icons/NavigateNext';
 import ProjectModal from 'containers/ProjectModal';
 import ProjectTemplateModal from 'containers/ProjectTemplateModal';
 // import EntityModal            from 'containers/EntityModal';
@@ -27,10 +27,10 @@ import Content from 'components/Content';
 import ConfirmationDialog from 'components/ConfirmationDialog';
 import EmptyState from 'components/EmptyState';
 import CalculatorIcon from 'components/SvgIcons/Calculator';
-import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
+import Breadcrumbs from '@material-ui/core/Breadcrumbs';
 import ProjectList from './components/ProjectList';
 
-const styles1 = theme => ({
+const styles = theme => ({
   root: {
     height: '100%',
     zIndex: 1,
@@ -40,8 +40,23 @@ const styles1 = theme => ({
     alignItems: 'stretch',
     boxSizing: 'border-box'
   },
+  bcLink: {
+    display: 'flex',
+    alignItems: 'center'
+  },
+  bcIcon: {
+    color: theme.palette.grey[500],
+    marginRight: theme.spacing(0.5),
+    width: 20,
+    height: 20
+  },
   leftIcon: {
-    marginRight: theme.spacing.unit * 2
+    marginRight: theme.spacing(2)
+  },
+  iconLeft: {
+    marginRight: theme.spacing(1 / 2),
+    marginTop: -theme.spacing(1),
+    marginBottom: -theme.spacing(1)
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1
@@ -54,8 +69,8 @@ const styles1 = theme => ({
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
-    paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit * 2
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(2)
   },
   buttonProgress: {
     position: 'absolute',
@@ -63,11 +78,6 @@ const styles1 = theme => ({
     left: '50%',
     marginTop: -12,
     marginLeft: -12
-  },
-  iconLeft: {
-    marginRight: theme.spacing.unit / 2,
-    marginTop: -theme.spacing.unit,
-    marginBottom: -theme.spacing.unit
   }
 });
 
@@ -167,13 +177,16 @@ class Projects extends React.Component {
         <Content
           topToolbar={
             <Toolbar className={classes.toolbar}>
-              <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-                <BreadcrumbItem
-                  icon={<BusinessIcon />}
-                  label="Projects"
-                  active
-                />
-              </Breadcrumb>
+              <Breadcrumbs style={{ flex: 1 }} aria-label="breadcrumb">
+                <Typography
+                  color="textPrimary"
+                  variant="body2"
+                  className={classes.bcLink}
+                >
+                  <BusinessIcon className={classes.bcIcon} />
+                  Projects
+                </Typography>
+              </Breadcrumbs>
               <Button color="primary" onClick={this.onShowCreateProject}>
                 <AddIcon className={classes.iconLeft} />
                 Add Project
@@ -312,4 +325,4 @@ Projects.propTypes = {
   updateEntity: PropTypes.func
 };
 
-export default withStyles(styles1)(Projects);
+export default withStyles(styles)(Projects);

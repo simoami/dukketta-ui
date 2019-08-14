@@ -29,7 +29,20 @@
   "common.instructions.provideStartPeriod": "Provide a start period (optional)",
   "common.instructions.provideEmail": "Provide an email",
   "common.instructions.providePassword": "Provide a password",
-  "common.calendar.months.short": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "common.calendar.months.short": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
 
   "projects.addEntity.defaultGroup": "Initialize with default flow group",
 
@@ -64,7 +77,6 @@
   "flows.common.assetUsefulLife.label": "Useful Life",
   "flows.common.assetUsefulLife.value": "{months, plural, one {# month} other {# months}}",
 
-
   "flows.settings.title": "Settings",
 
   "flows.assumptions.title": "Assumptions",
@@ -79,7 +91,7 @@
   "flows.pricing.recognition.inflow.description": "This is when you incur the cost of delivering your product or service.",
   "flows.pricing.recognition.outflow.description": "This is when you incur the cost of a product or service delivered to you.",
   "flows.pricing.invoice.outflow.description": "This is when you receive the bill.  It can happen anytime during a transaction but often it occurs prior to delivery of the product or service.",
-  
+
   "flows.loanForm.title": "Loan Structure",
   "flows.loanForm.description": "Use the parameters below to customized the loan.",
   "flows.loanForm.amount": "Loan Amount",
@@ -100,7 +112,7 @@
   "flows.loanForm.interestOnlyPeriod": "Interest-Only Period",
   "flows.loanForm.interestOnlyPeriod.placeholder": "Provide the period extra payment",
   "flows.loanForm.interestOnlyPeriod.description": "Period in months that will only cover the interest payment",
-  
+
   "flows.addFlow.steps.selectSetting": "Select flow setting",
   "flows.addFlow.steps.configure": "Configure flow",
   "flows.addFlow.steps.review": "Review",
@@ -124,6 +136,7 @@
   "account.navigation.profile": "Profile",
   "account.navigation.settings": "Settings",
   "account.navigation.password": "Password",
+  "account.navigation.switchAccount": "Switch Account",
   "account.navigation.logout": "Logout",
 
   "account.profile.section.aboutMe": "About Me",

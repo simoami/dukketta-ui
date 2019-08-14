@@ -1,17 +1,17 @@
-import React, {Component}       from 'react';
-import PropTypes                from 'prop-types';
-import {Link, Route}            from 'react-router-dom';
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Link, Route } from 'react-router-dom';
 import { withStyles } from '@material-ui/core/styles';
 import { inject, observer } from 'mobx-react';
-import Toolbar                  from '@material-ui/core/Toolbar';
-import ReportIcon               from '@material-ui/icons/Equalizer';
-import Content                  from 'components/Content';
+import Toolbar from '@material-ui/core/Toolbar';
+import ReportIcon from '@material-ui/icons/Equalizer';
+import Content from 'components/Content';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
-import NavigateNextIcon         from '@material-ui/icons/NavigateNext';
-import BusinessIcon             from '@material-ui/icons/Business';
-import ReportWrapper            from '../ReportWrapper'
-import ReportOverviewHeader     from './ReportOverviewHeader';
-import ReportOverviewList       from './ReportOverviewList';
+import NavigateNextIcon from '@material-ui/icons/NavigateNext';
+import BusinessIcon from '@material-ui/icons/Business';
+import ReportWrapper from '../ReportWrapper';
+import ReportOverviewHeader from './ReportOverviewHeader';
+import ReportOverviewList from './ReportOverviewList';
 
 const styles = theme => ({
   content: theme.mixins.gutters({
@@ -25,8 +25,8 @@ const styles = theme => ({
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
-    paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit * 2
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(2)
   }
 });
 
@@ -36,53 +36,66 @@ const mapStateToProps = stores => ({
   project: stores.projectStore.item
 });
 
-@inject(mapStateToProps) @observer
+@inject(mapStateToProps)
+@observer
 class ReportOverview extends Component {
-
   componentDidMount() {
-
     const id = this.props.match.params.projectId;
     this.loadData(id);
   }
 
   componentDidUpdate(prevProps) {
-
     const id = this.props.match.params.projectId;
     if (id !== prevProps.match.params.projectId) {
       this.loadData(id);
     }
   }
 
-  loadData = (id) => {
+  loadData = id => {
     this.props.getProjectById(id);
   };
 
   render() {
-
     const { classes, match, project } = this.props;
 
     return (
-      <Content topToolbar={(
-        <Toolbar className={classes.toolbar}>
-          <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-            <BreadcrumbItem icon={<ReportIcon/>} label="Reports" component={Link} to="/reports"/>
-            <BreadcrumbItem icon={<BusinessIcon/>} label={project ? project.name : ''} active />
-          </Breadcrumb>
-        </Toolbar>
-      )}>
+      <Content
+        topToolbar={
+          <Toolbar className={classes.toolbar}>
+            <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
+              <BreadcrumbItem
+                icon={<ReportIcon />}
+                label="Reports"
+                component={Link}
+                to="/reports"
+              />
+              <BreadcrumbItem
+                icon={<BusinessIcon />}
+                label={project ? project.name : ''}
+                active
+              />
+            </Breadcrumb>
+          </Toolbar>
+        }
+      >
         <div className={classes.content}>
-
-
-          <Route exact path={`${match.path}`} render={ () => (
-            <div className={classes.overviewHeader}>
-              <ReportOverviewHeader />
-              <ReportOverviewList parentUrl={match.url} />
-            </div>
-          )} />
-          <Route path={`${match.path}/report/:reportType`} component={ReportWrapper}/>
-
+          <Route
+            exact
+            path={`${match.path}`}
+            render={() => (
+              <div className={classes.overviewHeader}>
+                <ReportOverviewHeader />
+                <ReportOverviewList parentUrl={match.url} />
+              </div>
+            )}
+          />
+          <Route
+            path={`${match.path}/report/:reportType`}
+            component={ReportWrapper}
+          />
         </div>
-      </Content>);
+      </Content>
+    );
   }
 }
 

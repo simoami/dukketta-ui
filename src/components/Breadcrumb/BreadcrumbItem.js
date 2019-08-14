@@ -31,11 +31,11 @@ const styles = theme => ({
     fontWeight: theme.typography.fontWeightRegular
   },
   gutters: {
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1)
   },
   icon: {
-    marginRight: theme.spacing.unit / 2,
+    marginRight: theme.spacing(1 / 2),
     width: height / 1.2,
     height: height / 1.2,
     color:

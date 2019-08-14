@@ -1,15 +1,14 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { compose }            from 'recompose';
-import { withStyles }         from '@material-ui/core/styles';
-import { injectIntl }         from 'react-intl';
-import { copy }   from 'core/helpers/common';
-import classnames             from 'classnames';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { compose } from 'recompose';
+import { makeStyles } from '@material-ui/styles';
+import { injectIntl } from 'react-intl';
+import classnames from 'classnames';
 import { isColPinnedToSide, getColumn } from './utils/ColumnUtils';
 import TableCell from './TableCell';
-import { lighten }            from '@material-ui/core/styles/colorManipulator';
+import { lighten } from '@material-ui/core/styles/colorManipulator';
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   bodyRow: {
     display: 'flex',
     boxSizing: 'border-box',
@@ -22,7 +21,7 @@ const styles = theme => ({
   selectedRow: {
     backgroundColor: theme.palette.primary.main.light
   }
-});
+}));
 
 const cellMetaDataShape = {
   selected: PropTypes.object.isRequired,
@@ -33,49 +32,37 @@ const cellMetaDataShape = {
   getCellActions: PropTypes.func
 };
 
-class TableRow extends React.PureComponent {
-
-  static propTypes = {
-    height: PropTypes.number.isRequired,
-    columns: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired,
-    row: PropTypes.any.isRequired,
-    cellRenderer: PropTypes.func,
-    cellMetaData: PropTypes.shape(cellMetaDataShape),
-    isSelected: PropTypes.bool,
-    hasFocus: PropTypes.bool,
-    idx: PropTypes.number.isRequired,
-    expandedRows: PropTypes.arrayOf(PropTypes.object),
-    extraClasses: PropTypes.string,
-    forceUpdate: PropTypes.bool,
-    isRowHovered: PropTypes.bool,
-    pinned: PropTypes.oneOf(['left', 'right', false]),
-    onFocusRow: PropTypes.func
-  };
-
-  static defaultProps = {
-    cellRenderer: TableCell,
-    isSelected: false,
-    hasFocus: false,
-    height: 35,
-    pinned: 'none'
-  };
-
-  getSelectedColumn = () => {
-    if (this.props.cellMetaData) {
-      let selected = this.props.cellMetaData.selected;
+const TableRow = ({
+  columns,
+  height,
+  cellMetaData,
+  cellRenderer: CellRenderer,
+  idx,
+  row,
+  pinned,
+  hasFocus,
+  isSelected,
+  isScrolling,
+  extraClasses,
+  focusRow,
+  selectedRow,
+  onFocusRow
+}) => {
+  const classes = useStyles();
+  const getSelectedColumn = () => {
+    if (cellMetaData) {
+      let selected = cellMetaData.selected;
       if (selected && selected.idx) {
-        return getColumn(this.props.columns, selected.idx);
+        return getColumn(columns, selected.idx);
       }
     }
   };
 
-  getKnownDivProps = () => {
-    return copy(this.props, ['height']);
+  const getKnownDivProps = () => {
+    return { height };
   };
 
-  getCell = (column, i, selectedColumn, isLastCell) => {
-    let CellRenderer = this.props.cellRenderer;
-    const { idx, cellMetaData, columns, height } = this.props;
+  const getCell = (column, i, selectedColumn, isLastCell) => {
     const { key, cellRenderer } = column;
     const baseCellProps = {
       key: `${key}-${idx}`,
@@ -87,104 +74,122 @@ class TableRow extends React.PureComponent {
       cellMetaData
     };
 
-    const { row, isSelected } = this.props;
     const cellProps = {
-      ref: (node) => this[key] = node,
-      value: this.getCellValue(key || i),
+      // ref: node => (this[key] = node),
+      value: getCellValue(key || i),
       rowData: row,
       isRowSelected: isSelected,
       selectedColumn,
       isLastCell,
       cellRenderer,
-      isScrolling: this.props.isScrolling
+      isScrolling: isScrolling
     };
 
     return <CellRenderer {...baseCellProps} {...cellProps} />;
   };
 
-  getCells = () => {
-    const { pinned } = this.props;
+  const getCells = () => {
     let cells = [];
-    if (this.props.columns) {
-      let selectedColumn = this.getSelectedColumn();
-      this.props.columns
+    if (columns) {
+      let selectedColumn = getSelectedColumn();
+      columns
         .filter(c => isColPinnedToSide(c, pinned) && !c.hide)
         .forEach((column, i, total) => {
-          const isLast = i === (total.length - 1);
+          const isLast = i === total.length - 1;
           if (isLast) {
             column.isLastColumn = true;
           }
-          let cell = this.getCell(column, i, selectedColumn, isLast);
+          let cell = getCell(column, i, selectedColumn, isLast);
           cells.push(cell);
         });
     }
     return cells;
   };
 
-  getTotalWidth = () => {
-    const { pinned } = this.props;
+  const getTotalWidth = () => {
     let width = 0;
-    if (this.props.columns) {
-      this.props.columns
+    if (columns) {
+      columns
         .filter(c => isColPinnedToSide(c, pinned) && !c.hide)
-        .forEach((column) => {
+        .forEach(column => {
           width = width + column.width;
         });
     }
     return width;
   };
 
-
-  getCellValue = (key) => {
+  const getCellValue = key => {
     let val;
     if (key === 'select-row') {
-      return this.props.isSelected;
-    } else if (typeof this.props.row.get === 'function') {
-      val = this.props.row.get(key);
+      return isSelected;
+    } else if (typeof row.get === 'function') {
+      val = row.get(key);
     } else {
-      val = this.props.row[key];
+      val = row[key];
     }
     return val;
   };
 
-  render() {
-    const { classes } = this.props;
-    let className = classnames({
-      [classes.bodyRow]: true,
-      ['table-row-even']: this.props.idx % 2 === 0,
-      ['table-row-odd']: this.props.idx % 2 === 1,
-      [this.props.extraClasses]: !!this.props.extraClasses,
-      [classes.focusRow]: this.props.hasFocus,
-      [classes.selectedRow]: this.props.isSelected
-    });
+  let className = classnames({
+    [classes.bodyRow]: true,
+    ['table-row-even']: idx % 2 === 0,
+    ['table-row-odd']: idx % 2 === 1,
+    [extraClasses]: !!extraClasses,
+    [focusRow]: hasFocus,
+    [selectedRow]: isSelected
+  });
 
-    const cells = this.getCells();
+  const cells = getCells();
 
-    let style = {
-      width: this.getTotalWidth(),
-      height: this.props.height,
-      contain: 'layout'
-    };
+  let style = {
+    width: getTotalWidth(),
+    height: height,
+    contain: 'layout'
+  };
 
+  const events = {
+    onMouseOver: onFocusRow({ row: idx }),
+    onMouseOut: onFocusRow({ row: -1 })
+  };
 
-    const events = {
-      onMouseOver: this.props.onFocusRow({ row: this.props.idx }),
-      onMouseOut: this.props.onFocusRow({ row: -1 })
-    };
+  return (
+    <div
+      {...getKnownDivProps()}
+      className={className}
+      {...events}
+      style={style}
+    >
+      {React.isValidElement(row) ? row : cells}
+    </div>
+  );
+};
 
-    return (
-      <div {...this.getKnownDivProps() } className={className} {...events} style={style}>
-        {
-          React.isValidElement(this.props.row) ?
-            this.props.row : cells
-        }
-      </div >
-    );
-  }
+TableRow.propTypes = {
+  height: PropTypes.number.isRequired,
+  columns: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired,
+  row: PropTypes.any.isRequired,
+  cellRenderer: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
+  cellMetaData: PropTypes.shape(cellMetaDataShape),
+  isSelected: PropTypes.bool,
+  hasFocus: PropTypes.bool,
+  idx: PropTypes.number.isRequired,
+  expandedRows: PropTypes.arrayOf(PropTypes.object),
+  extraClasses: PropTypes.string,
+  forceUpdate: PropTypes.bool,
+  isRowHovered: PropTypes.bool,
+  pinned: PropTypes.oneOf(['left', 'right', false]),
+  onFocusRow: PropTypes.func
+};
 
-}
+TableRow.defaultProps = {
+  cellRenderer: TableCell,
+  isSelected: false,
+  hasFocus: false,
+  height: 35,
+  pinned: 'none'
+};
 
 export default compose(
-  withStyles(styles),
+  // withStyles(styles),
   injectIntl
 )(TableRow);

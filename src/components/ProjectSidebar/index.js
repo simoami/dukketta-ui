@@ -1,12 +1,12 @@
-import React   from 'react';
-import PropTypes              from 'prop-types';
-import { compose }            from 'recompose';
-import { inject, observer }   from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-import { NavLink, withRouter} from 'react-router-dom';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { compose } from 'recompose';
+import { inject, observer } from 'mobx-react';
+import { withStyles } from '@material-ui/core/styles';
+import { NavLink, withRouter } from 'react-router-dom';
 
 // Components
-import Divider                from '@material-ui/core/Divider';
+import Divider from '@material-ui/core/Divider';
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
 import DrawerSection from 'components/Drawer/DrawerSection';
 import GroupList from './GroupList';
@@ -15,7 +15,7 @@ import DrawerRow from '../Drawer/DrawerRow';
 
 const styles = theme => ({
   leftIcon: {
-    marginRight: theme.spacing.unit * 2
+    marginRight: theme.spacing(2)
   },
   separation: {
     marginTop: 6,
@@ -43,6 +43,11 @@ const styles = theme => ({
   }
 });
 
+const AdapterNavLink = React.forwardRef((props, ref) => (
+  <NavLink innerRef={ref} {...props} />
+));
+AdapterNavLink.displayName = 'AdapterNavLink';
+
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
   viewStore: stores.viewStore,
@@ -53,7 +58,6 @@ const mapStateToProps = stores => ({
 @inject(mapStateToProps)
 @observer
 class ProjectSidebar extends React.Component {
-
   componentDidMount() {
     const { entityId } = this.props;
     if (entityId) {
@@ -62,14 +66,13 @@ class ProjectSidebar extends React.Component {
   }
 
   componentDidUpdate(prevProps) {
-
     const { entityId } = this.props;
     if (entityId && entityId !== prevProps.entityId) {
       this.loadData(entityId);
     }
   }
 
-  loadData = (id) => {
+  loadData = id => {
     this.props.groupStore.getAll(id);
   };
 
@@ -88,13 +91,7 @@ class ProjectSidebar extends React.Component {
   };
 
   render() {
-
-    const {
-      classes,
-      projectId,
-      entityId,
-      project
-    } = this.props;
+    const { classes, projectId, entityId, project } = this.props;
 
     const entitiesActions = [
       { tooltip: 'Add Entity', onClick: this.onAddEntity }
@@ -102,7 +99,11 @@ class ProjectSidebar extends React.Component {
 
     const flowActions = [
       { tooltip: 'Add Flow', onClick: this.onAddFlow },
-      { tooltip: 'Add Group', icon: CreateNewFolderIcon, onClick: this.onAddGroup }
+      {
+        tooltip: 'Add Group',
+        icon: CreateNewFolderIcon,
+        onClick: this.onAddGroup
+      }
     ];
     return (
       <React.Fragment>
@@ -110,31 +111,39 @@ class ProjectSidebar extends React.Component {
           <DrawerRow
             primary={project && project.name}
             button
-            component={NavLink}
+            component={AdapterNavLink}
             to={`/projects/${projectId}`}
             onClick={() => {}}
           />
         </DrawerSection>
 
-        <DrawerSection title="Entities" actions={entitiesActions} showActionsOnHover disableGutters>
-          <EntityList
-            projectId={projectId}
-            entityId={entityId}
-          />
+        <DrawerSection
+          title="Entities"
+          actions={entitiesActions}
+          showActionsOnHover
+          disableGutters
+        >
+          <EntityList projectId={projectId} entityId={entityId} />
         </DrawerSection>
 
-        <DrawerSection title="Flows" actions={entityId ? flowActions : []} showActionsOnHover disableGutters>
-          {entityId &&
-          <GroupList
-            pressDelay={200}
-            projectId={projectId}
-            entityId={entityId}
-          />
-          }
-          {!entityId && <DrawerRow secondary="Select an Entity to display flows" />}
+        <DrawerSection
+          title="Flows"
+          actions={entityId ? flowActions : []}
+          showActionsOnHover
+          disableGutters
+        >
+          {entityId && (
+            <GroupList
+              pressDelay={200}
+              projectId={projectId}
+              entityId={entityId}
+            />
+          )}
+          {!entityId && (
+            <DrawerRow secondary="Select an Entity to display flows" />
+          )}
 
           <Divider className={classes.separation} />
-
         </DrawerSection>
       </React.Fragment>
     );

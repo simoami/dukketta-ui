@@ -52,7 +52,7 @@ const styles = theme => ({
     }
   }),
   leftIcon: {
-    marginRight: theme.spacing.unit * 2
+    marginRight: theme.spacing(2)
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1
@@ -61,8 +61,8 @@ const styles = theme => ({
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
-    paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit * 2
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(2)
   },
   buttonProgress: {
     position: 'absolute',
@@ -72,15 +72,15 @@ const styles = theme => ({
     marginLeft: -12
   },
   iconLeft: {
-    marginRight: theme.spacing.unit / 2,
-    marginTop: -theme.spacing.unit,
-    marginBottom: -theme.spacing.unit
+    marginRight: theme.spacing(1 / 2),
+    marginTop: -theme.spacing(1),
+    marginBottom: -theme.spacing(1)
   },
   actionBar: {
-    marginTop: theme.spacing.unit
+    marginTop: theme.spacing(1)
   },
   button: {
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing(1)
   }
 });
 
@@ -126,7 +126,7 @@ class Project extends React.Component {
     });
   };
 
-  onChangePublicStatus = project => (value, checked) => {
+  onChangePublicStatus = (/*project*/) => (value, checked) => {
     console.log(value, checked);
   };
 
@@ -185,8 +185,8 @@ class Project extends React.Component {
                 handleReset
               }) => (
                 <Form>
-                  <Grid container spacing={24}>
-                    {/* <Grid item xs={12} md={12}>
+                  <Grid container spacing={3}>
+                    <Grid item xs={12} md={12}>
                       <Field name="public">
                         {props => (
                           <FormControlLabel
@@ -197,7 +197,6 @@ class Project extends React.Component {
                                     ? 'Make this project private'
                                     : 'Publish project'
                                 }
-                                size="small"
                                 checked={props.field.value}
                                 onClick={event =>
                                   props.form.setFieldValue(
@@ -211,7 +210,7 @@ class Project extends React.Component {
                           />
                         )}
                       </Field>
-                    </Grid> */}
+                    </Grid>
                     <Grid item xs={12} md={6}>
                       <Field name="name">
                         {props => (

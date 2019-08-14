@@ -1,82 +1,82 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
-import cn from 'classnames';
 import MuiSwitch from '@material-ui/core/Switch';
 import Tooltip from '@material-ui/core/Tooltip';
 
-const height = 20;
-
-const styles = theme => ({
+const CustomSwitch = withStyles(theme => ({
   root: {
-    width: 24,
-    height: height
+    width: 56,
+    height: 42,
+    padding: theme.spacing(1.5)
   },
-  switchBase: {
-    width: 20,
-    height: height,
-    '&$checked': {
-      color: theme.palette.common.white,
-      '& + $bar': {
-        backgroundColor: theme.palette.secondary.main
-      }
-    },
-    transition: theme.transitions.create('transform', {
-      duration: theme.transitions.duration.shortest,
-      easing: theme.transitions.easing.sharp
-    })
-  },
-  checked: {
-    transform: 'translateX(8px)',
-    '& + $bar': {
-      opacity: 1,
-      border: 'none'
+  colorSecondary: {
+    '& + $checked': {
+      color: '#09C199' // theme.palette.secondary.main
     }
   },
-  bar: {
-    borderRadius: 13,
-    width: 20,
-    height: 12,
-    marginTop: -6,
-    marginLeft: -8,
-    transition: theme.transitions.create(['background-color', 'border'])
+  switchBase: {
+    padding: theme.spacing(1.75),
+    '&$checked': {
+      color: theme.palette.common.white
+    },
+    '&$checked + $track': {
+      opacity: 1,
+      backgroundColor: '#09C199' // theme.palette.secondary.main
+    }
   },
-  icon: {
-    width: 10,
-    height: 10
+  checked: {},
+  track: {
+    boxShadow: 'none',
+    borderRadius: 34 / 2
   },
-  iconChecked: {
-    boxShadow: theme.shadows[1]
+  thumb: {
+    width: 14,
+    height: 14,
+    boxShadow: 'none'
+  },
+  sizeSmall: {
+    width: 44,
+    height: 36,
+    padding: theme.spacing(1.5),
+    '& $thumb': {
+      width: 8,
+      height: 8
+    },
+    '& $track': {
+      borderRadius: 20 / 2
+    },
+    '& $switchBase': {
+      padding: theme.spacing(1.75)
+    }
   }
-});
+}))(MuiSwitch);
 
-const Switch = ({ classes, className, tooltip, ...props }) => {
-
+const Switch = ({ tooltip, tooltipPlacement, ...props }) => {
   const tooltipComponent = (
-    <MuiSwitch
-      className={cn(classes.root, className)}
-      classes={{
-        switchBase: classes.switchBase,
-        bar: classes.bar,
-        icon: classes.icon,
-        iconChecked: classes.iconChecked,
-        checked: classes.checked
-      }}
+    <CustomSwitch
+      classes={
+        {
+          // switchBase: classes.switchBase,
+          // track: classes.track,
+          // thumb: classes.thumb,
+          // thumbChecked: classes.thumbChecked,
+          // checked: classes.checked
+        }
+      }
       disableRipple
       {...props}
     />
   );
 
-  return tooltip ?
-    (<Tooltip
-      title={tooltip}
-      enterDelay={500}
-    >{tooltipComponent}</Tooltip>) :
-    tooltipComponent;
+  return tooltip ? (
+    <Tooltip title={tooltip} placement={tooltipPlacement} enterDelay={500}>
+      {tooltipComponent}
+    </Tooltip>
+  ) : (
+    tooltipComponent
+  );
 };
 
-Switch.propTypes = {
-  classes: PropTypes.object.isRequired
-};
+Switch.propTypes = {};
 
-export default withStyles(styles)(Switch);
+export default Switch;

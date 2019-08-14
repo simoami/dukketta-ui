@@ -1,28 +1,28 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import {inject, observer} from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-import cn                     from 'classnames';
-import { copy }               from 'core/helpers/common';
-import { fieldToTextField }   from 'core/helpers/form';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { inject, observer } from 'mobx-react';
+import { withStyles } from '@material-ui/core/styles';
+import cn from 'classnames';
+import { copy } from 'core/helpers/common';
+import { fieldToTextField } from 'core/helpers/form';
 
 // Components
-import { FormattedMessage }   from 'react-intl';
-import { Field }  from 'formik';
+import { FormattedMessage } from 'react-intl';
+import { Field } from 'formik';
 
-import ExpansionPanel         from '@material-ui/core/ExpansionPanel';
-import ExpansionPanelSummary  from '@material-ui/core/ExpansionPanelSummary';
-import ExpansionPanelDetails  from '@material-ui/core/ExpansionPanelDetails';
-import Typography             from '@material-ui/core/Typography';
-import Grid                   from '@material-ui/core/Grid';
-import TextField              from '@material-ui/core/TextField';
-import Chip                   from '@material-ui/core/Chip';
-import CheckCircleIcon        from '@material-ui/icons/CheckCircle';
-import FlowLabel              from 'components/FlowLabel';
-import TreeView               from 'components/TreeView';
-import InflowIcon             from 'components/SvgIcons/Inflow';
-import OutflowIcon            from 'components/SvgIcons/Outflow';
-import HelpIcon               from 'components/HelpIcon';
+import ExpansionPanel from '@material-ui/core/ExpansionPanel';
+import ExpansionPanelSummary from '@material-ui/core/ExpansionPanelSummary';
+import ExpansionPanelDetails from '@material-ui/core/ExpansionPanelDetails';
+import Typography from '@material-ui/core/Typography';
+import Grid from '@material-ui/core/Grid';
+import TextField from '@material-ui/core/TextField';
+import Chip from '@material-ui/core/Chip';
+import CheckCircleIcon from '@material-ui/icons/CheckCircle';
+import FlowLabel from 'components/FlowLabel';
+import TreeView from 'components/TreeView';
+import InflowIcon from 'components/SvgIcons/Inflow';
+import OutflowIcon from 'components/SvgIcons/Outflow';
+import HelpIcon from 'components/HelpIcon';
 
 const styles = theme => ({
   root: {
@@ -44,55 +44,64 @@ const styles = theme => ({
   expansionDetails: {
     display: 'block',
     paddingTop: 0,
-    paddingBottom: theme.spacing.unit * 2
+    paddingBottom: theme.spacing(2)
   },
   checkIcon: {
     //color: theme.palette.success.dark,
     position: 'absolute',
     background: 'white',
-    marginTop: -78,
+    marginTop: -30,
     right: -10,
     borderRadius: '50%',
     width: 20,
     height: 20
-    // marginLeft: -theme.spacing.unit / 2,
-    // marginRight: theme.spacing.unit / 2,
-    // marginTop: -theme.spacing.unit / 4
+    // marginLeft: -theme.spacing(1 / 2),
+    // marginRight: theme.spacing(1 / 2),
+    // marginTop: -theme.spacing(1 / 4)
   },
   instructions: {
-    marginTop: theme.spacing.unit,
-    marginBottom: theme.spacing.unit
+    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(1)
   },
   treeView: {
     overflow: 'auto',
-    paddingRight: theme.spacing.unit * 2,
+    paddingRight: theme.spacing(2),
     minHeight: 100,
     maxHeight: 200
   },
   helper: {
     borderLeft: `2px solid ${theme.palette.divider}`,
-    paddingLeft: theme.spacing.unit * 2,
-    paddingTop: theme.spacing.unit,
-    paddingBottom: theme.spacing.unit
+    paddingLeft: theme.spacing(2),
+    paddingTop: theme.spacing(1),
+    paddingBottom: theme.spacing(1)
   },
   searchField: {
-    marginBottom: theme.spacing.unit / 2,
-    paddingRight: theme.spacing.unit * 2,
+    marginBottom: theme.spacing(1 / 2),
+    paddingRight: theme.spacing(2),
     boxSizing: 'border-box'
   },
   flowCTA: {
-    paddingTop: theme.spacing.unit * 2,
+    paddingTop: theme.spacing(2),
     '& .cta': {
-      marginRight: theme.spacing.unit
+      marginRight: theme.spacing(1)
     }
   },
   inflow: {
+    width: 24,
+    height: 24,
     color: theme.standards.colors.natural.darkGreen,
-    marginRight: theme.spacing.unit / 2
+    marginRight: theme.spacing(1 / 2)
   },
   outflow: {
+    width: 24,
+    height: 24,
     color: theme.standards.colors.natural.lightRed,
-    marginRight: theme.spacing.unit / 2
+    marginRight: theme.spacing(1 / 2)
+  },
+  loan: {
+    width: 24,
+    height: 24,
+    marginRight: theme.spacing(1 / 2)
   },
   error: {
     color: theme.palette.error.main
@@ -102,28 +111,30 @@ const styles = theme => ({
 @inject('flowPresetStore')
 @observer
 class FlowTemplate extends React.Component {
-
   state = {
     search: '',
     selectedPreset: null
   };
 
-  selectedClassName = (name) => {
+  selectedClassName = name => {
     const { option, selected } = this.props.classes;
-    return this.props.values.template === name ? `${option} ${selected}` : option;
+    return this.props.values.template === name
+      ? `${option} ${selected}`
+      : option;
   };
 
   onFilter = ({ target }) => {
     this.setState({ search: target.value });
   };
 
-  filterTree = (keyword) => {
-    return this.props.flowPresetStore.filterTree(n =>
-      !!n.model.type &&
-      (
-        n.model.title.toLowerCase().includes(keyword.toLowerCase()) ||
-        String(n.model.tags).toLowerCase().includes(keyword.toLowerCase())
-      )
+  filterTree = keyword => {
+    return this.props.flowPresetStore.filterTree(
+      n =>
+        !!n.model.type &&
+        (n.model.title.toLowerCase().includes(keyword.toLowerCase()) ||
+          String(n.model.tags)
+            .toLowerCase()
+            .includes(keyword.toLowerCase()))
     );
   };
 
@@ -131,7 +142,6 @@ class FlowTemplate extends React.Component {
     const { values, setFieldValue, onNext } = this.props;
     let customPreset;
     if (type === 'inflow') {
-
       customPreset = {
         name: '',
         description: '',
@@ -143,7 +153,6 @@ class FlowTemplate extends React.Component {
         type: 'inflow'
       };
     } else if (type === 'outflow') {
-
       customPreset = {
         name: '',
         description: '',
@@ -155,7 +164,6 @@ class FlowTemplate extends React.Component {
         type: 'outflow'
       };
     } else if (type === 'capitalized') {
-
       customPreset = {
         name: '',
         description: '',
@@ -167,7 +175,6 @@ class FlowTemplate extends React.Component {
         type: 'outflow'
       };
     } else if (type === 'loan') {
-
       customPreset = {
         name: '',
         description: '',
@@ -200,7 +207,7 @@ class FlowTemplate extends React.Component {
     onNext();
   };
 
-  onPredefinedFlowSelect = (node) => {
+  onPredefinedFlowSelect = node => {
     const { values, setFieldValue } = this.props;
     setFieldValue('selectedPreset', node.model);
     const flow = {
@@ -233,19 +240,33 @@ class FlowTemplate extends React.Component {
   getPredefinedFlowIcon = (node, isLeaf) => {
     const { classes } = this.props;
     if (!isLeaf) return null;
-    return node.model.type === 'outflow' ? <OutflowIcon className={classes.outflow}/> : <InflowIcon className={classes.inflow}/>;
+    switch (node.model.type) {
+      case 'outflow':
+        return <OutflowIcon className={classes.outflow} />;
+      case 'inflow':
+        return <InflowIcon className={classes.outflow} />;
+      case 'loan':
+        return <InflowIcon className={classes.loan} />;
+      default:
+        return null;
+    }
   };
 
   getPredefinedFlowTitle = (node, isLeaf) => {
     if (!isLeaf) return node.model.title;
-    return !node.model.description ?
-      node.model.title :
-      (
-        <React.Fragment>
-          {node.model.title}
-          {node.model.description && <HelpIcon key={`tooltip-${node.model.id}`} text={node.model.description} /> }
-        </React.Fragment>
-      );
+    return !node.model.description ? (
+      node.model.title
+    ) : (
+      <React.Fragment>
+        {node.model.title}
+        {node.model.description && (
+          <HelpIcon
+            key={`tooltip-${node.model.id}`}
+            text={node.model.description}
+          />
+        )}
+      </React.Fragment>
+    );
   };
 
   render() {
@@ -256,22 +277,42 @@ class FlowTemplate extends React.Component {
       <div className={classes.root}>
         <Field name="flow.type">
           {props => (
-            <Typography variant="body2" className={cn(classes.instructions, { [classes.error]: fieldToTextField(props).error })}>
+            <Typography
+              variant="body2"
+              className={cn(classes.instructions, {
+                [classes.error]: fieldToTextField(props).error
+              })}
+            >
               Select a setting:
             </Typography>
           )}
         </Field>
-        <ExpansionPanel className={this.selectedClassName('predefined')} expanded={template === 'predefined'} onChange={this.onTemplateChange('predefined')}>
-          { template === 'predefined' && <CheckCircleIcon className={classes.checkIcon}/> }
-          <ExpansionPanelSummary classes={{expanded: classes.expansionExpanded }}>
-            <Typography variant="subtitle1"><FormattedMessage id="flows.addFlow.predefinedFlow.label" /></Typography>
+
+        <ExpansionPanel
+          className={this.selectedClassName('predefined')}
+          expanded={template === 'predefined'}
+          onChange={this.onTemplateChange('predefined')}
+        >
+          <ExpansionPanelSummary
+            classes={{ expanded: classes.expansionExpanded }}
+          >
+            {template === 'predefined' && (
+              <CheckCircleIcon className={classes.checkIcon} />
+            )}
+
+            <Typography variant="subtitle1">
+              <FormattedMessage id="flows.addFlow.predefinedFlow.label" />
+            </Typography>
           </ExpansionPanelSummary>
           <ExpansionPanelDetails classes={{ root: classes.expansionDetails }}>
-
             <Grid container spacing={0}>
-
               <Grid item xs={7}>
-                <TextField placeholder="Search flows" fullWidth className={classes.searchField} onChange={this.onFilter}/>
+                <TextField
+                  placeholder="Search flows"
+                  fullWidth
+                  className={classes.searchField}
+                  onChange={this.onFilter}
+                />
                 <div className={classes.treeView}>
                   <TreeView
                     tree={tree}
@@ -285,56 +326,121 @@ class FlowTemplate extends React.Component {
               <Grid item xs={5} className={classes.helper}>
                 <div>
                   <Typography variant="body2">
-                    { selectedPreset ? null : <FormattedMessage id="flows.addFlow.predefinedFlow.description" /> }
+                    {selectedPreset ? null : (
+                      <FormattedMessage id="flows.addFlow.predefinedFlow.description" />
+                    )}
                   </Typography>
-                  {selectedPreset &&
-                <Grid container spacing={8}>
-                  <Grid item xs={12}>
-                    <Typography variant="overline"><FormattedMessage id="common.labels.name" /></Typography>
-                    <Typography variant="body2">
-                      <FlowLabel type={selectedPreset.type}>{selectedPreset.title}</FlowLabel>
-                    </Typography>
-                  </Grid>
-                  <Grid item xs={12}>
-                    <Typography variant="overline"><FormattedMessage id="flows.common.cashFlow.label" /></Typography>
-                    <Typography variant="body2">
-                      {<FormattedMessage id={`flows.common.cashFlow.${selectedPreset.cashFlow}`} /> || '–'}
-                    </Typography>
-                  </Grid>
-                  <Grid item xs={12}>
-                    <Typography variant="overline"><FormattedMessage id="flows.common.profitLoss.label" /></Typography>
-                    <Typography variant="body2">
-                      {<FormattedMessage id={`flows.common.profitLoss.${selectedPreset.profitLoss}`} /> || '–'}
-                    </Typography>
-                  </Grid>
-                  <Grid item xs={12}>
-                    <Typography variant="overline"><FormattedMessage id="flows.common.balanceSheet.label" /></Typography>
-                    <Typography variant="body2">
-                      {<FormattedMessage id={`flows.common.balanceSheet.${selectedPreset.balanceSheet}`} /> || '–'}
-                    </Typography>
-                  </Grid>
-                </Grid>
-                  }
+                  {selectedPreset && (
+                    <Grid container spacing={1}>
+                      <Grid item xs={12}>
+                        <Typography variant="overline">
+                          <FormattedMessage id="common.labels.name" />
+                        </Typography>
+                        <Typography variant="body2">
+                          <FlowLabel type={selectedPreset.type}>
+                            {selectedPreset.title}
+                          </FlowLabel>
+                        </Typography>
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Typography variant="overline">
+                          <FormattedMessage id="flows.common.cashFlow.label" />
+                        </Typography>
+                        <Typography variant="body2">
+                          {(
+                            <FormattedMessage
+                              id={`flows.common.cashFlow.${
+                                selectedPreset.cashFlow
+                              }`}
+                            />
+                          ) || '–'}
+                        </Typography>
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Typography variant="overline">
+                          <FormattedMessage id="flows.common.profitLoss.label" />
+                        </Typography>
+                        <Typography variant="body2">
+                          {(
+                            <FormattedMessage
+                              id={`flows.common.profitLoss.${
+                                selectedPreset.profitLoss
+                              }`}
+                            />
+                          ) || '–'}
+                        </Typography>
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Typography variant="overline">
+                          <FormattedMessage id="flows.common.balanceSheet.label" />
+                        </Typography>
+                        <Typography variant="body2">
+                          {(
+                            <FormattedMessage
+                              id={`flows.common.balanceSheet.${
+                                selectedPreset.balanceSheet
+                              }`}
+                            />
+                          ) || '–'}
+                        </Typography>
+                      </Grid>
+                    </Grid>
+                  )}
                 </div>
               </Grid>
             </Grid>
-
           </ExpansionPanelDetails>
         </ExpansionPanel>
-        <ExpansionPanel className={this.selectedClassName('custom')} expanded={template === 'custom'} onChange={this.onTemplateChange('custom')}>
-          { template === 'custom' && <CheckCircleIcon className={classes.checkIcon}/> }
-          <ExpansionPanelSummary classes={{expanded: classes.expansionExpanded }}>
-            <Typography variant="subtitle1"><FormattedMessage id="flows.addFlow.customFlow.label" /></Typography>
+        <ExpansionPanel
+          className={this.selectedClassName('custom')}
+          expanded={template === 'custom'}
+          onChange={this.onTemplateChange('custom')}
+        >
+          <ExpansionPanelSummary
+            classes={{ expanded: classes.expansionExpanded }}
+          >
+            {template === 'custom' && (
+              <CheckCircleIcon className={classes.checkIcon} />
+            )}
+            <Typography variant="subtitle1">
+              <FormattedMessage id="flows.addFlow.customFlow.label" />
+            </Typography>
           </ExpansionPanelSummary>
           <ExpansionPanelDetails classes={{ root: classes.expansionDetails }}>
             <Typography variant="body2">
               <FormattedMessage id="flows.addFlow.customFlow.description" />
             </Typography>
             <div className={classes.flowCTA}>
-              <Chip className="cta" label={<FormattedMessage id="flows.common.type.inflow"/>} icon={<FlowLabel noLabel noTooltip type="inflow"/>} variant="outlined" onClick={this.onCustomFlowSelect('inflow')} />
-              <Chip className="cta" label={<FormattedMessage id="flows.common.type.outflow"/>} icon={<FlowLabel noLabel noTooltip type="outflow"/>} variant="outlined" onClick={this.onCustomFlowSelect('outflow')} />
-              <Chip className="cta" label={<FormattedMessage id="flows.common.type.capitalizedAsset"/>} icon={<FlowLabel noLabel noTooltip type="outflow"/>} variant="outlined" onClick={this.onCustomFlowSelect('capitalized')} />
-              <Chip className="cta" label={<FormattedMessage id="flows.common.type.loan"/>} icon={<FlowLabel noLabel noTooltip type="loan"/>} variant="outlined" onClick={this.onCustomFlowSelect('loan')} />
+              <Chip
+                className="cta"
+                label={<FormattedMessage id="flows.common.type.inflow" />}
+                icon={<FlowLabel noLabel noTooltip type="inflow" />}
+                variant="outlined"
+                onClick={this.onCustomFlowSelect('inflow')}
+              />
+              <Chip
+                className="cta"
+                label={<FormattedMessage id="flows.common.type.outflow" />}
+                icon={<FlowLabel noLabel noTooltip type="outflow" />}
+                variant="outlined"
+                onClick={this.onCustomFlowSelect('outflow')}
+              />
+              <Chip
+                className="cta"
+                label={
+                  <FormattedMessage id="flows.common.type.capitalizedAsset" />
+                }
+                icon={<FlowLabel noLabel noTooltip type="outflow" />}
+                variant="outlined"
+                onClick={this.onCustomFlowSelect('capitalized')}
+              />
+              <Chip
+                className="cta"
+                label={<FormattedMessage id="flows.common.type.loan" />}
+                icon={<FlowLabel noLabel noTooltip type="loan" />}
+                variant="outlined"
+                onClick={this.onCustomFlowSelect('loan')}
+              />
             </div>
           </ExpansionPanelDetails>
         </ExpansionPanel>

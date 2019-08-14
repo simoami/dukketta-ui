@@ -25,8 +25,8 @@ const styles = theme => ({
     border: '1px solid transparent',
     // lineHeight: '26px',
     width: 150,
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit,
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1),
     '&.editing': {
       padding: 0,
       overflow: 'visible'

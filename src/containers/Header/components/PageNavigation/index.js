@@ -2,14 +2,14 @@
  * PageNavigation
  */
 
-import React                  from 'react';
+import React from 'react';
 import { FormattedMessage } from 'react-intl';
 
-import Button                 from '@material-ui/core/Button';
-import {matchPath, NavLink} from 'react-router-dom';
-import { withStyles }         from '@material-ui/core/styles';
-import { lighten }            from '@material-ui/core/styles/colorManipulator';
-import classnames             from 'classnames';
+import Button from '@material-ui/core/Button';
+import { matchPath, NavLink } from 'react-router-dom';
+import { withStyles } from '@material-ui/core/styles';
+import { lighten } from '@material-ui/core/styles/colorManipulator';
+import classnames from 'classnames';
 /* component styles */
 
 const styles = theme => ({
@@ -35,12 +35,15 @@ const styles = theme => ({
     borderBottom: `2px solid ${theme.palette.secondary.main}`
   },
   active: {
-    backgroundColor: lighten(theme.palette.background.default, 0.08)//'rgba(255, 255, 255, 0.12)',
+    backgroundColor: lighten(theme.palette.background.default, 0.08) //'rgba(255, 255, 255, 0.12)',
   }
 });
 
-function PageNavigation({ className, classes, ...rest }) {
+const AdapterNavLink = React.forwardRef((props, ref) => (
+  <NavLink innerRef={ref} {...props} />
+));
 
+function PageNavigation({ className, classes, ...rest }) {
   const isProjectsTabActive = (match, location) => {
     const isEntity = matchPath(location.pathname, {
       path: '/entities/:id',
@@ -57,13 +60,22 @@ function PageNavigation({ className, classes, ...rest }) {
 
   return (
     <div className={classnames(classes.root, className)} {...rest}>
-      {/* <Button component={NavLink} to="/dashboard" classes={{root: classes.button, label: classes.label}}>
+      {/* <Button component={AdapterNavLink} to="/dashboard" classes={{root: classes.button, label: classes.label}}>
         <FormattedMessage id="navigation.dashboard" />
       </Button> */}
-      <Button component={NavLink} to="/projects" isActive={isProjectsTabActive} classes={{root: classes.button, label: classes.label}}>
+      <Button
+        component={AdapterNavLink}
+        to="/projects"
+        isActive={isProjectsTabActive}
+        classes={{ root: classes.button, label: classes.label }}
+      >
         <FormattedMessage id="navigation.projects" />
       </Button>
-      <Button component={NavLink} to="/reports" classes={{root: classes.button, label: classes.label}}>
+      <Button
+        component={AdapterNavLink}
+        to="/reports"
+        classes={{ root: classes.button, label: classes.label }}
+      >
         <FormattedMessage id="navigation.reports" />
       </Button>
     </div>

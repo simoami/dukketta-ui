@@ -1,19 +1,19 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles }         from '@material-ui/core/styles';
-import classnames             from 'classnames';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+import classnames from 'classnames';
 
 // Components
-import CheckCircleIcon        from '@material-ui/icons/CheckCircle';
-import ErrorIcon              from '@material-ui/icons/Error';
-import InfoIcon               from '@material-ui/icons/Info';
-import CloseIcon              from '@material-ui/icons/Close';
-import green                  from '@material-ui/core/colors/green';
-import amber                  from '@material-ui/core/colors/amber';
-import blue                   from '@material-ui/core/colors/blue';
-import IconButton             from '@material-ui/core/IconButton';
-import SnackbarContent        from '@material-ui/core/SnackbarContent';
-import WarningIcon            from '@material-ui/icons/Warning';
+import CheckCircleIcon from '@material-ui/icons/CheckCircle';
+import ErrorIcon from '@material-ui/icons/Error';
+import InfoIcon from '@material-ui/icons/Info';
+import CloseIcon from '@material-ui/icons/Close';
+import green from '@material-ui/core/colors/green';
+import amber from '@material-ui/core/colors/amber';
+import blue from '@material-ui/core/colors/blue';
+import IconButton from '@material-ui/core/IconButton';
+import SnackbarContent from '@material-ui/core/SnackbarContent';
+import WarningIcon from '@material-ui/icons/Warning';
 
 const variantIcon = {
   success: CheckCircleIcon,
@@ -40,7 +40,7 @@ const styles = theme => ({
   },
   iconVariant: {
     opacity: 0.8,
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing(1)
   },
   message: {
     display: 'flex',

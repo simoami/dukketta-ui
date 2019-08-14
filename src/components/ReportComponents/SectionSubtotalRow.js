@@ -1,13 +1,13 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles }         from '@material-ui/core/styles';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
 import cn from 'classnames';
 
-import Typography             from '@material-ui/core/Typography';
-import Divider                from '@material-ui/core/Divider';
-import HelpIcon               from 'components/HelpIcon';
-import Currency               from 'components/Currency';
-import { Consumer }           from './ReportConfigContext';
+import Typography from '@material-ui/core/Typography';
+import Divider from '@material-ui/core/Divider';
+import HelpIcon from 'components/HelpIcon';
+import Currency from 'components/Currency';
+import { Consumer } from './ReportConfigContext';
 
 const styles = theme => ({
   root: {
@@ -15,10 +15,10 @@ const styles = theme => ({
     display: 'table'
   },
   content: {
-    paddingTop: theme.spacing.unit / 2,
-    paddingBottom: theme.spacing.unit / 2,
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit,
+    paddingTop: theme.spacing(1 / 2),
+    paddingBottom: theme.spacing(1 / 2),
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1),
     whiteSpace: 'nowrap'
   },
   title: {
@@ -32,7 +32,7 @@ const styles = theme => ({
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
-    paddingLeft: theme.spacing.unit * 3
+    paddingLeft: theme.spacing(3)
   },
   column: {
     display: 'inline-block',
@@ -43,9 +43,7 @@ const styles = theme => ({
   alignRight: {
     textAlign: 'right'
   },
-  primary: {
-
-  },
+  primary: {},
   standalone: {
     // background: 'transparent',
     '& $line': {
@@ -56,44 +54,58 @@ const styles = theme => ({
 });
 
 class SectionSubtotalRow extends React.PureComponent {
-
   getCells(config) {
-    const {classes, data} = this.props;
-    return data.map((value, index) =>
+    const { classes, data } = this.props;
+    return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
           width: config.columnWidth
-        }}>
+        }}
+      >
         <Currency currency={config.currency} value={value} noDecimals />
-      </div>);
+      </div>
+    ));
   }
 
   render() {
-
-    const {classes, title, description, titleWidth, align, variant } = this.props;
+    const {
+      classes,
+      title,
+      description,
+      titleWidth,
+      align,
+      variant
+    } = this.props;
 
     return (
       <Consumer>
-        {config =>
-          <div className={cn(classes.root, {
-            [classes.primary]: variant === 'primary',
-            [classes.standalone]: variant === 'standalone'
-          })}>
-            { variant === 'standalone' && <Divider className={classes.line} /> }
+        {config => (
+          <div
+            className={cn(classes.root, {
+              [classes.primary]: variant === 'primary',
+              [classes.standalone]: variant === 'standalone'
+            })}
+          >
+            {variant === 'standalone' && <Divider className={classes.line} />}
             <div className={classes.content}>
-              <div className={cn(classes.titleColumn, {
-                [classes.alignRight]: align === 'right'
-              })} style={{width: titleWidth}}>
-                <Typography variant="body2" className={classes.title}>{title}</Typography>
-                {description && <HelpIcon text={description}/>}
+              <div
+                className={cn(classes.titleColumn, {
+                  [classes.alignRight]: align === 'right'
+                })}
+                style={{ width: titleWidth }}
+              >
+                <Typography variant="body2" className={classes.title}>
+                  {title}
+                </Typography>
+                {description && <HelpIcon text={description} />}
               </div>
               {this.getCells(config)}
             </div>
             <Divider className={classes.line} />
           </div>
-        }
+        )}
       </Consumer>
     );
   }

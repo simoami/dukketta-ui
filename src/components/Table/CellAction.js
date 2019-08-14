@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import IconButton             from '@material-ui/core/IconButton';
-import { withStyles }         from '@material-ui/core/styles';
-import classnames             from 'classnames';
+import IconButton from '@material-ui/core/IconButton';
+import { withStyles } from '@material-ui/core/styles';
+import classnames from 'classnames';
 const styles = theme => ({
   button: {
-    padding: theme.spacing.unit / 2
+    padding: theme.spacing(1 / 2)
   },
   action: {
     float: 'right',
@@ -14,7 +14,7 @@ const styles = theme => ({
     transform: 'translateY(-50%)'
   },
   actionLast: {
-    marginRight: -theme.spacing.unit
+    marginRight: -theme.spacing(1)
   }
 });
 
@@ -38,23 +38,30 @@ class CellAction extends React.Component {
   state = { isMenuOpen: false };
 
   onToggleMenu = () => {
-    this.setState((prevState) => {
+    this.setState(prevState => {
       return { isMenuOpen: !prevState.isMenuOpen };
     });
   };
 
   onHideMenu = () => {
-    this.setState({isMenuOpen: false});
+    this.setState({ isMenuOpen: false });
   };
 
   onGetMenuOptions = () => {
     return this.props.action.actions.map((action, index) => {
-      return <span key={index} onClick={action.callback}>{action.text}</span>;
+      return (
+        <span key={index} onClick={action.callback}>
+          {action.text}
+        </span>
+      );
     });
   };
 
   isActionMenu = () => {
-    return !this.props.action.callback && (this.props.action.actions && this.props.action.actions.length);
+    return (
+      !this.props.action.callback &&
+      (this.props.action.actions && this.props.action.actions.length)
+    );
   };
 
   onActionButtonBlur = () => {
@@ -63,7 +70,7 @@ class CellAction extends React.Component {
     }
   };
 
-  onActionIconClick = (e) => {
+  onActionIconClick = e => {
     if (!this.isActionMenu()) {
       this.props.action.callback(e);
     } else if (this.props.action.actions && this.props.action.actions.length) {
@@ -96,14 +103,14 @@ class CellAction extends React.Component {
           aria-haspopup="true"
           className={actionButtonClasses}
           onClick={this.onActionIconClick}
-        >{this.props.action.icon}</IconButton>
-        {
-          isActionMenu &&
-          this.state.isMenuOpen &&
+        >
+          {this.props.action.icon}
+        </IconButton>
+        {isActionMenu && this.state.isMenuOpen && (
           <div className="table-cell-action-menu">
             {this.onGetMenuOptions()}
           </div>
-        }
+        )}
       </div>
     );
   }

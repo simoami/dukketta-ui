@@ -1,29 +1,27 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles, withTheme  } from '@material-ui/core/styles';
-import classNames             from 'classnames';
-import { compose }            from 'recompose';
-import Collapse               from '@material-ui/core/Collapse';
-import ExpandMore             from '@material-ui/icons/ExpandMore';
-import IconButton             from '@material-ui/core/IconButton';
+import React, { useState } from 'react';
+import PropTypes from 'prop-types';
+import { makeStyles, withTheme } from '@material-ui/styles';
+import classNames from 'classnames';
+import Collapse from '@material-ui/core/Collapse';
+import ExpandMore from '@material-ui/icons/ExpandMore';
+import IconButton from '@material-ui/core/IconButton';
 import { fade } from '@material-ui/core/styles/colorManipulator';
 
-import Typography             from '@material-ui/core/Typography';
-import Divider                from '@material-ui/core/Divider';
-import HelpIcon               from 'components/HelpIcon';
-import { FormattedNumber }    from 'react-intl';
-import { Consumer }           from './ReportConfigContext';
+import Typography from '@material-ui/core/Typography';
+import Divider from '@material-ui/core/Divider';
+import HelpIcon from 'components/HelpIcon';
+import { FormattedNumber } from 'react-intl';
+import { Consumer } from './ReportConfigContext';
 
-
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: 'table'
   },
   content: {
-    paddingTop: theme.spacing.unit / 2,
-    paddingBottom: theme.spacing.unit / 2,
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit,
+    paddingTop: theme.spacing(1 / 2),
+    paddingBottom: theme.spacing(1 / 2),
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1),
     whiteSpace: 'nowrap'
   },
   title: {
@@ -36,7 +34,7 @@ const styles = theme => ({
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
-    paddingLeft: theme.spacing.unit
+    paddingLeft: theme.spacing(1)
   },
   column: {
     display: 'inline-block',
@@ -44,12 +42,12 @@ const styles = theme => ({
     minWidth: 70
   },
   indentBase: {
-    marginLeft: theme.spacing.unit * 2
+    marginLeft: theme.spacing(2)
   },
   expandButton: {
-    padding: theme.spacing.unit / 2,
-    marginLeft: -theme.spacing.unit * 7/2,
-    marginRight: theme.spacing.unit / 2
+    padding: theme.spacing(1 / 2),
+    marginLeft: -theme.spacing(3.5),
+    marginRight: theme.spacing(0.5)
   },
   icon: {
     transition: '.15s transform ease-in-out',
@@ -59,71 +57,89 @@ const styles = theme => ({
   iconCollapsed: {
     transform: 'rotate(-90deg)'
   }
-});
+}));
 
 const indentSpacing = 24;
 
-class DataRow extends React.PureComponent {
+const DataRow = ({
+  title,
+  description,
+  titleWidth,
+  indent,
+  theme,
+  data,
+  children
+}) => {
+  const classes = useStyles();
+  const [expanded, setExpanded] = useState(false);
 
-  state = {
-    expanded: false
-  };
-
-  getCells(config) {
-    const {classes, data} = this.props;
-    return data.map((value, index) =>
+  const getCells = config => {
+    return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
           width: config.columnWidth
-        }}>
+        }}
+      >
         <FormattedNumber format="currency-report-no-symbol" value={value} />
-      </div>);
-  }
-
-  onExpandToggle = () => {
-    this.setState({ expanded: !this.state.expanded });
+      </div>
+    ));
   };
 
-  render() {
+  const onExpandToggle = () => setExpanded(!expanded);
 
-    const { classes, title, description, titleWidth, indent, theme, children } = this.props;
-    const { expanded } = this.state;
-    const isLeaf = !children || children.length === 0;
+  const isLeaf = !children || children.length === 0;
 
-    return (
-      <Consumer>
-        {config =>
-          <div className={classes.root} style={{
-            backgroundColor: fade(theme.standards.colors.gray[300],indent * 0.2)
-          }}>
-            <div className={classes.content}>
-              <div className={classes.titleColumn} style={{width: titleWidth}}>
-                <div className={classes.indentBase} style={{paddingLeft: indent * indentSpacing}}>
-                  {!isLeaf &&
-                    <IconButton className={classes.expandButton} onClick={this.onExpandToggle}>
-                      <ExpandMore className={classNames(classes.icon, { [classes.iconCollapsed]: !expanded })} />
-                    </IconButton> }
-                  <Typography variant="body2" className={classes.title}>{title}</Typography>
-                  {description && <HelpIcon text={description} />}
-                </div>
+  return (
+    <Consumer>
+      {config => (
+        <div
+          className={classes.root}
+          style={{
+            backgroundColor: fade(
+              theme.standards.colors.gray[300],
+              indent * 0.2
+            )
+          }}
+        >
+          <div className={classes.content}>
+            <div className={classes.titleColumn} style={{ width: titleWidth }}>
+              <div
+                className={classes.indentBase}
+                style={{ paddingLeft: indent * indentSpacing }}
+              >
+                {!isLeaf && (
+                  <IconButton
+                    className={classes.expandButton}
+                    onClick={onExpandToggle}
+                  >
+                    <ExpandMore
+                      className={classNames(classes.icon, {
+                        [classes.iconCollapsed]: !expanded
+                      })}
+                    />
+                  </IconButton>
+                )}
+                <Typography variant="body2" className={classes.title}>
+                  {title}
+                </Typography>
+                {description && <HelpIcon text={description} />}
               </div>
-              {this.getCells(config)}
             </div>
-            <Divider/>
-            <Collapse in={expanded} timeout="auto" unmountOnExit>
-              {children}
-            </Collapse>
+            {getCells(config)}
           </div>
-        }
-      </Consumer>
-    );
-  }
-}
+          <Divider />
+          <Collapse in={expanded} timeout="auto" unmountOnExit>
+            {children}
+          </Collapse>
+        </div>
+      )}
+    </Consumer>
+  );
+};
 
 DataRow.propTypes = {
-  classes: PropTypes.object.isRequired,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node
@@ -141,7 +157,4 @@ DataRow.defaultProps = {
   data: []
 };
 
-export default compose(
-  withTheme(),
-  withStyles(styles)
-)(DataRow);
+export default withTheme(DataRow);

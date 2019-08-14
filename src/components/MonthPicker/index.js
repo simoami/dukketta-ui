@@ -11,12 +11,12 @@ import ArrowUpwardIcon from '@material-ui/icons/ArrowUpward';
 
 const styles = theme => ({
   container: {
-    margin: theme.spacing.unit * 2
+    margin: theme.spacing(2)
   },
   yearContainer: {
     display: 'flex',
     alignItems: 'center',
-    paddingBottom: theme.spacing.unit * 2
+    paddingBottom: theme.spacing(2)
   },
   yearButton: {
     width: 40,
@@ -26,7 +26,7 @@ const styles = theme => ({
     fontSize: 16,
     fontWeight: theme.typography.fontWeightMedium,
     flex: 1,
-    paddingLeft: theme.spacing.unit * 2
+    paddingLeft: theme.spacing(2)
   },
   monthContainer: {
     boxSizing: 'border-box',
@@ -39,7 +39,7 @@ const styles = theme => ({
     width: 40,
     height: 40,
     fontWeight: theme.typography.fontWeightRegular,
-    margin: `0 12px ${theme.spacing.unit * 2}px 0`,
+    margin: theme.spacing(0, 1.5, 2, 0),
     '&:nth-child(4n+4)': {
       marginRight: 0
     }
@@ -53,7 +53,9 @@ const styles = theme => ({
 const yearSelector = ({ classes, year, onPrevious, onNext }) => {
   return (
     <div className={classes.yearContainer}>
-      <Typography variant="body1" className={classes.yearLabel}>{year}</Typography>
+      <Typography variant="body1" className={classes.yearLabel}>
+        {year}
+      </Typography>
       <div className={classes.yearLeftIcon}>
         <IconButton className={classes.yearButton} onClick={onPrevious}>
           <ArrowDownwardIcon />
@@ -67,24 +69,29 @@ const yearSelector = ({ classes, year, onPrevious, onNext }) => {
     </div>
   );
 };
-const monthSelector = ({ classes, month, year, prevYear, monthLabels, onSelect }) => {
-
+const monthSelector = ({
+  classes,
+  month,
+  year,
+  prevYear,
+  monthLabels,
+  onSelect
+}) => {
   const today = new Date();
   const currentYear = today.getFullYear();
   const currentMonth = today.getMonth() + 1;
 
-
   return (
     <div className={classes.monthContainer}>
       {monthLabels.map((monthLabel, index) => {
-        const current = year === currentYear && (index + 1) === currentMonth;
-        const selected = year === prevYear && month === (index + 1);
+        const current = year === currentYear && index + 1 === currentMonth;
+        const selected = year === prevYear && month === index + 1;
         return (
           <Button
             key={`month-button-${index}`}
             className={classes.monthButton}
             variant={selected ? 'contained' : 'text'}
-            color={selected ? 'primary' : (current ? 'secondary' : 'default')}
+            color={selected ? 'primary' : current ? 'secondary' : 'default'}
             size="small"
             onClick={() => onSelect(index + 1)}
           >
@@ -139,7 +146,13 @@ class MonthPicker extends React.Component {
   };
 
   render() {
-    const { classes, open, anchorEl, anchorOrigin, transformOrigin } = this.props;
+    const {
+      classes,
+      open,
+      anchorEl,
+      anchorOrigin,
+      transformOrigin
+    } = this.props;
     const { year, month } = this.state;
 
     const monthLabels = [
@@ -166,8 +179,18 @@ class MonthPicker extends React.Component {
         transformOrigin={transformOrigin}
       >
         <div className={classes.container}>
-          <YearSelector year={year} onPrevious={this.onPreviousYear} onNext={this.onNextYear} />
-          <MonthSelector month={month} year={year} prevYear={this.props.year} monthLabels={monthLabels} onSelect={this.onSelectMonth} />
+          <YearSelector
+            year={year}
+            onPrevious={this.onPreviousYear}
+            onNext={this.onNextYear}
+          />
+          <MonthSelector
+            month={month}
+            year={year}
+            prevYear={this.props.year}
+            monthLabels={monthLabels}
+            onSelect={this.onSelectMonth}
+          />
           <div className={classes.actionBar}>
             <Button onClick={this.onClear} color="primary">
               <FormattedMessage id="common.actions.clear" />

@@ -1,10 +1,10 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
-import { compose }            from 'recompose';
-import { FormattedMessage }   from 'react-intl';
-import { omit }               from 'core/helpers/common';
-import { FlowModalSchema }         from 'core/helpers/validations';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { inject, observer } from 'mobx-react';
+import { compose } from 'recompose';
+import { FormattedMessage } from 'react-intl';
+import { omit } from 'core/helpers/common';
+import { FlowModalSchema } from 'core/helpers/validations';
 import Dialog from '@material-ui/core/Dialog';
 import DialogTitle from '@material-ui/core/DialogTitle';
 import DialogContent from '@material-ui/core/DialogContent';
@@ -12,7 +12,7 @@ import DialogActions from '@material-ui/core/DialogActions';
 import FlowTemplate from './steps/FlowTemplate';
 import FlowSummary from './steps/FlowSummary';
 import FlowSettings from './steps/FlowSettings';
-import Wizard, {  WizardStep } from './Wizard';
+import Wizard, { WizardStep } from './Wizard';
 
 // const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const initialValues = {
@@ -24,17 +24,22 @@ const initialValues = {
   projectId: ''
 };
 
-const FlowModal = ({ viewStore, flowPresetStore, createFlow, groupId, entityId, projectId, ...props}) => {
-
+const FlowModal = ({
+  viewStore,
+  flowPresetStore,
+  createFlow,
+  groupId,
+  entityId,
+  projectId,
+  ...props
+}) => {
   const onEnter = () => flowPresetStore.getAll();
 
   const onSubmit = (values, actions) => {
-
-    createFlow(values.flow)
-      .then(() => {
-        viewStore.toggleCreateFlowDialog();
-        actions.setSubmitting(false);
-      });
+    createFlow(values.flow).then(() => {
+      viewStore.toggleCreateFlowDialog();
+      actions.setSubmitting(false);
+    });
   };
 
   initialValues.flow.groupId = groupId || '';
@@ -48,7 +53,14 @@ const FlowModal = ({ viewStore, flowPresetStore, createFlow, groupId, entityId, 
       aria-labelledby="add-flow-dialog"
       onClose={viewStore.toggleCreateFlowDialog}
       onEnter={onEnter}
-      {...omit(props, 'projectId', 'entityId', 'groupId', 'flowPresetStore', 'createFlow')}
+      {...omit(
+        props,
+        'projectId',
+        'entityId',
+        'groupId',
+        'flowPresetStore',
+        'createFlow'
+      )}
     >
       <DialogTitle>Add Flow</DialogTitle>
       <Wizard
@@ -66,7 +78,11 @@ const FlowModal = ({ viewStore, flowPresetStore, createFlow, groupId, entityId, 
           disableNextStepOnInvalid
         >
           {({ values, setFieldValue, onNext }) => (
-            <FlowTemplate values={values} setFieldValue={setFieldValue} onNext={onNext} />
+            <FlowTemplate
+              values={values}
+              setFieldValue={setFieldValue}
+              onNext={onNext}
+            />
           )}
         </WizardStep>
 
@@ -88,10 +104,10 @@ const FlowModal = ({ viewStore, flowPresetStore, createFlow, groupId, entityId, 
           )}
         </WizardStep>
 
-        <WizardStep title={<FormattedMessage id="flows.addFlow.steps.review" />}>
-          {({ values }) => (
-            <FlowSummary values={values} />
-          )}
+        <WizardStep
+          title={<FormattedMessage id="flows.addFlow.steps.review" />}
+        >
+          {({ values }) => <FlowSummary values={values} />}
         </WizardStep>
       </Wizard>
     </Dialog>
@@ -115,5 +131,5 @@ const mapStateToProps = stores => ({
 
 export default compose(
   inject(mapStateToProps),
-  observer,
+  observer
 )(FlowModal);

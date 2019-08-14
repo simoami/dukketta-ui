@@ -13,16 +13,16 @@ import InputAdornment from '@material-ui/core/InputAdornment';
 
 const styles = theme => ({
   sectionTitle: {
-    marginBottom: theme.spacing.unit * 2,
+    marginBottom: theme.spacing(2),
     '&:not(:first-child)': {
-      marginTop: theme.spacing.unit * 6
+      marginTop: theme.spacing(6)
     }
   },
   button: {
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing(1)
   },
   actionBar: {
-    marginTop: theme.spacing.unit * 2
+    marginTop: theme.spacing(2)
   },
   verifyEmailRow: {
     display: 'flex',
@@ -30,11 +30,11 @@ const styles = theme => ({
   },
   verifyEmailInstructions: {
     flex: 1,
-    marginRight: theme.spacing.unit
+    marginRight: theme.spacing(1)
   },
   checkIcon: {
     color: theme.palette.success.dark,
-    marginRight: theme.spacing.unit / 2,
+    marginRight: theme.spacing(1 / 2),
     background: 'white',
     borderRadius: '50%',
     width: 26,
@@ -147,7 +147,7 @@ class Password extends React.Component {
               <FormattedMessage id="account.password.section.changePassword" />
             </Typography>
 
-            <Grid container spacing={24}>
+            <Grid container spacing={3}>
               <Grid item xs={12}>
                 <TextField
                   fullWidth
@@ -214,7 +214,7 @@ class Password extends React.Component {
           <Grid item xs={12} md={6} />
         </Grid>
 
-        <Grid container spacing={24}>
+        <Grid container spacing={3}>
           <Grid item xs={12} className={classes.actionBar}>
             <Button
               color="primary"

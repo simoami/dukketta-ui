@@ -34,7 +34,7 @@ const DashboardContainer = ({ widgets }) => {
   };
 
   return (
-    <Grid container spacing={24}>
+    <Grid container spacing={3}>
       {widgets.map(widget => {
         return (
           <Grid item {...sizeToBreakpointMapping[widget.size]} key={widget.id}>
@@ -59,7 +59,7 @@ DashboardContainer.propTypes = {
       subtitle: PropTypes.string,
       description: PropTypes.string,
       component: PropTypes.string.isRequired
-    }),
+    })
   ).isRequired
 };
 
