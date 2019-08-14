@@ -60,7 +60,7 @@ const useStyles = makeStyles(theme => ({
     right: '1em'
   },
   avatar: {
-    backgroundColor: green[400]
+    backgroundColor: theme.palette.secondary.dark
   },
   icon: {
     width: '90%',
@@ -136,7 +136,7 @@ const ProjectCard = ({ project, viewStore }) => {
                   component={Link}
                   to={`/entities/${entity.id}`}
                 >
-                  <ListItemAvatar className="icon">
+                  <ListItemAvatar>
                     <Avatar aria-label="Project" className={classes.avatar}>
                       <img src={EntityIcon} className={classes.icon} />
                     </Avatar>
