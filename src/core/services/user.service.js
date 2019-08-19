@@ -12,26 +12,31 @@ export function login(email, password) {
     body: JSON.stringify({ email, password })
   };
 
-  return fetch(`${serverUrl}/auth/login`, requestOptions)
-    .then(response => {
-      // if (!response.ok) {
-      //   return Promise.reject(response.statusText);
-      // }
-      return response.json();
-    })
-    .then(token => {
-      // login successful if there's a jwt token in the response
-      if (!token || !token.token) {
-        return Promise.reject(token);
+  return fetch(`${serverUrl}/auth/login`, requestOptions).then(response => {
+    if (!response.ok) {
+      let message = response.statusText;
+      if (response.status === 401) {
+        message = 'Authentication failed';
+      } else if (response.status === 404) {
+        message = 'User not found';
       }
-      return token;
-      // store user details and jwt token in local storage to keep user logged in between page refreshes
-      // token.expires = new Date(
-      //   new Date().getTime() + token.maxAge * 1000
-      // ).toISOString();
-      // localStorage.setItem('token', JSON.stringify(token));
-      // return token.userId;
-    });
+      return Promise.reject(new Error(message));
+    }
+    return response.json();
+  });
+  // .then(token => {
+  //   // login successful if there's a jwt token in the response
+  //   if (!token || !token.token) {
+  //     return Promise.reject(token);
+  //   }
+  //   return token;
+  //   // store user details and jwt token in local storage to keep user logged in between page refreshes
+  //   // token.expires = new Date(
+  //   //   new Date().getTime() + token.maxAge * 1000
+  //   // ).toISOString();
+  //   // localStorage.setItem('token', JSON.stringify(token));
+  //   // return token.userId;
+  // });
   // .then(userId => getById(userId))
   // .then((user) => {
   //   localStorage.setItem('user', JSON.stringify(user));
@@ -49,9 +54,7 @@ export function logout() {
   // localStorage.removeItem('user');
   // localStorage.removeItem('token');
 
-  return fetch(`${serverUrl}/auth/logout`, requestOptions).then(() => {
-    return true;
-  });
+  return fetch(`${serverUrl}/auth/logout`, requestOptions).then(() => true);
 }
 
 export function getProfile() {
