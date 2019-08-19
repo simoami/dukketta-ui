@@ -1,13 +1,12 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import classNames             from 'classnames';
-import { withStyles }         from '@material-ui/core/styles';
-import Typography             from '@material-ui/core/Typography';
-import CircularProgress       from '@material-ui/core/CircularProgress';
+import React from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import { withStyles } from '@material-ui/core/styles';
+import Typography from '@material-ui/core/Typography';
+import CircularProgress from '@material-ui/core/CircularProgress';
 
-const styles = (theme) => {
-
-  const unit = theme.spacing.unit;
+const styles = theme => {
+  const unit = theme.spacing(1);
   const columnWidth = unit * 8;
   const gutter = unit * 2;
 
@@ -20,10 +19,10 @@ const styles = (theme) => {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      // paddingLeft: 5 * theme.spacing.unit,
-      marginBottom: theme.spacing.unit,
+      // paddingLeft: 5 * theme.spacing(1),
+      marginBottom: theme.spacing(1),
       '& > *:not(:last-child)': {
-        marginRight: theme.spacing.unit
+        marginRight: theme.spacing(1)
       }
     },
     wideContainer: {
@@ -58,7 +57,6 @@ const styles = (theme) => {
 };
 
 class EmptyState extends React.Component {
-
   static propTypes = {
     /** Title that briefly describes the page to the user. */
     header: PropTypes.string,
@@ -117,7 +115,9 @@ class EmptyState extends React.Component {
         <div className={classes.actionsContainer}>
           {primaryAction}
           {secondaryAction}
-          <div className={classes.spinnerContainer}>{isLoading && <CircularProgress color="inherit" size={24} />}</div>
+          <div className={classes.spinnerContainer}>
+            {isLoading && <CircularProgress color="inherit" size={24} />}
+          </div>
         </div>
       ) : null;
 
@@ -135,7 +135,11 @@ class EmptyState extends React.Component {
     }
 
     return (
-      <div className={size === 'narrow' ? classes.narrowContainer : classes.wideContainer}>
+      <div
+        className={
+          size === 'narrow' ? classes.narrowContainer : classes.wideContainer
+        }
+      >
         {image}
         {!image && imageUrl && (
           <img
@@ -147,10 +151,14 @@ class EmptyState extends React.Component {
             maxHeight={maxImageHeight}
           />
         )}
-        <Typography variant="h5" className={classes.header}>{header}</Typography>
-        {description &&
-          <Typography variant="body1" className={classes.description}>{description}</Typography>
-        }
+        <Typography variant="h5" className={classes.header}>
+          {header}
+        </Typography>
+        {description && (
+          <Typography variant="body1" className={classes.description}>
+            {description}
+          </Typography>
+        )}
         {actionsContainer}
         {tertiaryAction}
       </div>
@@ -158,4 +166,4 @@ class EmptyState extends React.Component {
   }
 }
 
-export default withStyles(styles, { name: 'EmptyState'})(EmptyState);
+export default withStyles(styles, { name: 'EmptyState' })(EmptyState);

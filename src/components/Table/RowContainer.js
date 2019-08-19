@@ -1,9 +1,9 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles }         from '@material-ui/core/styles';
-import TableRow               from './TableRow';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+import TableRow from './TableRow';
 import { getPinnedHeaderWidth } from './utils/ColumnUtils';
-import { isRowSelected }      from './utils/RowUtils';
+import { isRowSelected } from './utils/RowUtils';
 
 const styles = () => ({
   tableBody: {
@@ -32,8 +32,7 @@ const styles = () => ({
     flex: 1,
     overflow: 'auto'
   },
-  bodyViewport: {
-  },
+  bodyViewport: {},
   bodyContainer: {
     position: 'relative'
   }
@@ -50,13 +49,13 @@ const CellMetaDataShape = {
 };
 
 class RowContainer extends React.PureComponent {
-
   static propTypes = {
     rowRenderer: PropTypes.oneOfType([PropTypes.func, PropTypes.element]),
     rowHeight: PropTypes.number.isRequired,
     minHeight: PropTypes.number,
     rows: PropTypes.arrayOf(PropTypes.object).isRequired,
-    columns: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired,
+    columns: PropTypes.oneOfType([PropTypes.object, PropTypes.array])
+      .isRequired,
     defaultColWidth: PropTypes.number,
     onScroll: PropTypes.func,
     selectedRows: PropTypes.array,
@@ -95,19 +94,19 @@ class RowContainer extends React.PureComponent {
   };
 
   componentWillMount() {
-
     this.rows = [];
   }
 
-  onScroll = (e) => {
-
+  onScroll = e => {
     if (this.props.onScroll) {
-      this.props.onScroll({scrollTop: e.target.scrollTop, scrollLeft: e.target.scrollLeft});
+      this.props.onScroll({
+        scrollTop: e.target.scrollTop,
+        scrollLeft: e.target.scrollLeft
+      });
     }
   };
 
-  onFocusRow = (params) => () => {
-
+  onFocusRow = params => () => {
     this.setState({ focusRow: params.row });
   };
 
@@ -115,7 +114,9 @@ class RowContainer extends React.PureComponent {
     // Use selectedRows if set
     if (this.props.selectedRows !== null) {
       let selectedRows = this.props.selectedRows.filter(r => {
-        let rowKeyValue = row.get ? row.get(this.props.rowKey) : row[this.props.rowKey];
+        let rowKeyValue = row.get
+          ? row.get(this.props.rowKey)
+          : row[this.props.rowKey];
         return r[this.props.rowKey] === rowKeyValue;
       });
       return selectedRows.length > 0 && selectedRows[0].isSelected;
@@ -130,28 +131,25 @@ class RowContainer extends React.PureComponent {
     return false;
   };
 
-
-  renderRow = (props) => {
-
+  renderRow = props => {
     let RowsRenderer = this.props.rowRenderer;
     if (typeof RowsRenderer === 'function') {
       return <RowsRenderer {...props} />;
     }
 
-    if (React.isValidElement(this.props.rowRenderer)) {
-      return React.cloneElement(this.props.rowRenderer, props);
+    if (React.isValidElement(RowsRenderer)) {
+      return React.cloneElement(RowsRenderer, props);
     }
   };
 
   getRows(side) {
-
-    const {rowHeight, columns} = this.props;
+    const { rowHeight, columns } = this.props;
     const pinned = side && side !== 'center' ? side : false;
 
-    return this.props.rows
-      .map((r, idx) => this.renderRow({
+    return this.props.rows.map((r, idx) =>
+      this.renderRow({
         key: `row-${idx}`,
-        ref: (node) => this.rows[idx] = node,
+        ref: node => (this.rows[idx] = node),
         idx: idx,
         row: r.row,
         height: rowHeight,
@@ -164,7 +162,8 @@ class RowContainer extends React.PureComponent {
         isScrolling: this.props.isScrolling,
         pinned: pinned,
         onFocusRow: this.onFocusRow
-      }));
+      })
+    );
   }
 
   getStyle = () => {
@@ -177,11 +176,18 @@ class RowContainer extends React.PureComponent {
   };
 
   render() {
+    const { classes, columns, defaultColWidth } = this.props;
 
-    const {classes, columns, defaultColWidth} = this.props;
-
-    const pinnedLeftWidth = getPinnedHeaderWidth('left', columns, defaultColWidth);
-    const pinnedRightWidth = getPinnedHeaderWidth('right', columns, defaultColWidth);
+    const pinnedLeftWidth = getPinnedHeaderWidth(
+      'left',
+      columns,
+      defaultColWidth
+    );
+    const pinnedRightWidth = getPinnedHeaderWidth(
+      'right',
+      columns,
+      defaultColWidth
+    );
 
     const pinnedLeftRows = this.getRows('left');
     const centerRows = this.getRows('center');
@@ -197,37 +203,33 @@ class RowContainer extends React.PureComponent {
         onClick={this.props.onContainerClick}
         onDoubleClick={this.props.onContainerDoubleClick}
       >
-
-        {pinnedLeftWidth > 0 &&
-        <div className={classes.pinnedLeftColsViewport} style={{width: pinnedLeftWidth}}>
-          <div className={classes.pinnedLeftColsContainer}>
-
-            {pinnedLeftRows}
-
+        {pinnedLeftWidth > 0 && (
+          <div
+            className={classes.pinnedLeftColsViewport}
+            style={{ width: pinnedLeftWidth }}
+          >
+            <div className={classes.pinnedLeftColsContainer}>
+              {pinnedLeftRows}
+            </div>
           </div>
-        </div>
-        }
+        )}
 
         <div className={classes.bodyViewportWrapper} onScroll={this.onScroll}>
           <div className={classes.bodyViewport}>
-            <div className={classes.bodyContainer}>
+            <div className={classes.bodyContainer}>{centerRows}</div>
+          </div>
+        </div>
 
-              {centerRows}
-
+        {pinnedRightWidth > 0 && (
+          <div
+            className={classes.pinnedRightColsViewport}
+            style={{ width: pinnedRightWidth }}
+          >
+            <div className={classes.pinnedRightColsContainer}>
+              {pinnedRightRows}
             </div>
           </div>
-        </div>
-
-        {pinnedRightWidth > 0 &&
-        <div className={classes.pinnedRightColsViewport} style={{width: pinnedRightWidth}}>
-          <div className={classes.pinnedRightColsContainer}>
-
-            { pinnedRightRows }
-
-          </div>
-        </div>
-        }
-
+        )}
       </div>
     );
   }

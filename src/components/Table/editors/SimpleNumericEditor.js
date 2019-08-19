@@ -5,13 +5,12 @@ import { withStyles } from '@material-ui/core/styles';
 
 const styles = theme => ({
   input: {
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1)
   }
 });
 
 class SimpleNumericEditor extends React.Component {
-
   inputRef = React.createRef();
 
   componentDidMount() {
@@ -44,14 +43,16 @@ class SimpleNumericEditor extends React.Component {
 
   render() {
     const { classes } = this.props;
-    return (<input
-      ref={this.inputRef}
-      type="number"
-      onBlur={this.onChange}
-      defaultValue={this.props.value}
-      className={classes.input}
-      onChange={this.onChange}
-    />);
+    return (
+      <input
+        ref={this.inputRef}
+        type="number"
+        onBlur={this.onChange}
+        defaultValue={this.props.value}
+        className={classes.input}
+        onChange={this.onChange}
+      />
+    );
   }
 }
 

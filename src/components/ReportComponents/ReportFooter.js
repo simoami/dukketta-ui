@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {withStyles} from '@material-ui/core/styles';
+import { withStyles } from '@material-ui/core/styles';
 
 import Typography from '@material-ui/core/Typography';
 import Divider from '@material-ui/core/Divider';
@@ -9,16 +9,15 @@ const styles = theme => ({
   root: {
     display: 'flex',
     justifyContent: 'center',
-    paddingTop: theme.spacing.unit,
-    paddingBottom: theme.spacing.unit
+    paddingTop: theme.spacing(1),
+    paddingBottom: theme.spacing(1)
   }
 });
 
-function ReportFooter({classes, children}) {
-
+function ReportFooter({ classes, children }) {
   return (
     <div className={classes.root}>
-      <Divider/>
+      <Divider />
       <Typography variant="caption">{children}</Typography>
     </div>
   );

@@ -1,6 +1,11 @@
-import { createMuiTheme } from '@material-ui/core/styles'
-import { fade, darken, lighten, emphasize } from '@material-ui/core/styles/colorManipulator';
-import { gray, natural }           from './colors'
+import { createMuiTheme } from '@material-ui/core/styles';
+import {
+  fade,
+  darken,
+  lighten,
+  emphasize
+} from '@material-ui/core/styles/colorManipulator';
+import { gray, natural } from './colors';
 
 const shadowKeyUmbraOpacity = 0.2 - 0.1;
 const shadowKeyPenumbraOpacity = 0.14 - 0.1;
@@ -118,7 +123,6 @@ let theme = createMuiTheme({
       fontWeight: fontWeightRegular
     }
 
-
     // display4: {
     //   fontWeight: fontWeightRegular,
     //   fontSize: '1.6rem',
@@ -161,9 +165,6 @@ let theme = createMuiTheme({
 
     // caption: {},
     // button: {}
-  },
-  spacing: {
-    unit: 8
   },
   mixins: {
     toolbar: {
@@ -209,11 +210,11 @@ let theme = createMuiTheme({
 const light = theme.palette.type === 'light';
 
 const gutters = theme.mixins.gutters({
-  paddingLeft: theme.spacing.unit * 2,
-  paddingRight: theme.spacing.unit * 2,
+  paddingLeft: theme.spacing(2),
+  paddingRight: theme.spacing(2),
   [theme.breakpoints.up('sm')]: {
-    paddingLeft: theme.spacing.unit * 3,
-    paddingRight: theme.spacing.unit * 3
+    paddingLeft: theme.spacing(3),
+    paddingRight: theme.spacing(3)
   }
 });
 
@@ -243,26 +244,23 @@ theme = {
     },
     MuiDialogTitle: {
       root: {
-        padding: theme.spacing.unit * 2,
+        padding: theme.spacing(2),
         marginBottom: 0,
-        borderBottom: `1px solid ${theme.palette.divider}`,
-        '& h2': {
-          fontSize: '1rem'
-        }
+        borderBottom: `1px solid ${theme.palette.divider}`
       }
     },
     MuiDialogContent: {
       root: {
-        paddingTop: theme.spacing.unit * 2,
-        paddingBottom: theme.spacing.unit * 2,
+        paddingTop: theme.spacing(2),
+        paddingBottom: theme.spacing(2),
         paddingLeft: 20,
         paddingRight: 20
       }
     },
     MuiDialogContentText: {
       root: {
-        color: 'inherit',
-        fontSize: 'inherit'
+        color: 'inherit'
+        // fontSize: 'inherit'
       }
     },
     MuiDialogActions: {
@@ -312,7 +310,7 @@ theme = {
     },
     MuiIconButton: {
       root: {
-        padding: theme.spacing.unit
+        padding: theme.spacing(1)
       }
     },
     MuiToolbar: {
@@ -333,21 +331,13 @@ theme = {
       //gutters,
       root: {
         //height: 'auto'
-        paddingTop: theme.spacing.unit,
-        paddingBottom: theme.spacing.unit
+        paddingTop: theme.spacing(1),
+        paddingBottom: theme.spacing(1)
       }
     },
     MuiListItemIcon: {
       root: {
-        marginRight: theme.spacing.unit
-      }
-    },
-    MuiListItemText: {
-      dense: {
-        //fontSize: '0.75rem'
-      },
-      textDense: {
-        //fontWeight: theme.typography.fontWeightRegular
+        marginRight: theme.spacing(1)
       }
     },
     MuiListSubheader: {
@@ -355,15 +345,15 @@ theme = {
         lineHeight: '3em',
         // paddingLeft: 0,
         // paddingRight: 0,
-        paddingLeft: theme.spacing.unit * 2,
-        paddingRight: theme.spacing.unit * 2,
+        paddingLeft: theme.spacing(2),
+        paddingRight: theme.spacing(2),
         //fontWeight: theme.typography.fontWeightMedium,
         //fontSize: '0.75rem',
         [theme.breakpoints.up('sm')]: {
           // paddingLeft: 0,
           // paddingRight: 0,
-          paddingLeft: theme.spacing.unit * 2,
-          paddingRight: theme.spacing.unit * 2
+          paddingLeft: theme.spacing(2),
+          paddingRight: theme.spacing(2)
         }
       }
     },
@@ -397,9 +387,9 @@ theme = {
       input: {
         padding: '6px 0'
       },
-      inputType: {
-        height: 'inherit'
-      },
+      // inputType: {
+      //   height: 'inherit'
+      // },
       multiline: {
         padding: 0
       }
@@ -434,13 +424,14 @@ theme = {
         marginLeft: -9
       },
       label: {
-        fontSize: 'inherit'
+        fontSize: 'inherit',
+        fontWeight: fontWeightRegular
       }
     },
     MuiFormGroup: {
       root: {
         'label + &': {
-          marginTop: theme.spacing.unit * 2
+          marginTop: theme.spacing(2)
         }
       }
     },
@@ -461,6 +452,10 @@ theme = {
       }
     },
     MuiStepIcon: {
+      root: {
+        width: 24,
+        height: 24
+      },
       text: {
         fontWeight: 400
       }
@@ -473,7 +468,7 @@ theme = {
         boxShadow: theme.shadows[1],
         fontWeight: theme.typography.fontWeightRegular,
         fontSize: theme.typography.pxToRem(12),
-        padding: `${theme.spacing.unit}px ${theme.spacing.unit * 1.5}px`
+        padding: theme.spacing(1, 1.5)
       },
       popper: {
         pointerEvents: 'none'
@@ -485,8 +480,8 @@ theme = {
         minHeight: 24
       },
       gutters: {
-        paddingLeft: theme.spacing.unit * 2,
-        paddingRight: theme.spacing.unit * 2
+        paddingLeft: theme.spacing(2),
+        paddingRight: theme.spacing(2)
       },
       selected: {
         color: theme.palette.common.white
@@ -511,25 +506,29 @@ theme = {
     },
     MuiPaper: {
       rounded: {
-        borderRadius: theme.spacing.unit / 4
+        borderRadius: theme.spacing(1 / 4)
       }
     },
     MuiSvgIcon: {
       root: {
-        width: '0.65em',
-        height: '0.65em'
+        width: '0.75em',
+        height: '0.75em'
       }
     }
   }
 };
 
-
-
 function createShadow(...px) {
   return [
-    `${px[0]}px ${px[1]}px ${px[2]}px ${px[3]}px rgba(0, 0, 0, ${shadowKeyUmbraOpacity})`,
-    `${px[4]}px ${px[5]}px ${px[6]}px ${px[7]}px rgba(0, 0, 0, ${shadowKeyPenumbraOpacity})`,
-    `${px[8]}px ${px[9]}px ${px[10]}px ${px[11]}px rgba(0, 0, 0, ${shadowAmbientShadowOpacity})`
+    `${px[0]}px ${px[1]}px ${px[2]}px ${
+      px[3]
+    }px rgba(0, 0, 0, ${shadowKeyUmbraOpacity})`,
+    `${px[4]}px ${px[5]}px ${px[6]}px ${
+      px[7]
+    }px rgba(0, 0, 0, ${shadowKeyPenumbraOpacity})`,
+    `${px[8]}px ${px[9]}px ${px[10]}px ${
+      px[11]
+    }px rgba(0, 0, 0, ${shadowAmbientShadowOpacity})`
   ].join(',');
 }
 
@@ -626,10 +625,10 @@ function createShadow(...px) {
 //       headingPanel: {
 //         background: theme.standards.colors.secondary[100],
 //         fontSize: 14,
-//         paddingTop: theme.spacing.unit/2,
-//         paddingBottom: theme.spacing.unit/2,
-//         paddingRigth: theme.spacing.unit*3,
-//         paddingLeft: theme.spacing.unit*2,
+//         paddingTop: theme.spacing(1 / 2),
+//         paddingBottom: theme.spacing(1 / 2),
+//         paddingRigth: theme.spacing(3),
+//         paddingLeft: theme.spacing(2),
 //         height: 32,
 //         whiteSpace: 'nowrap',
 //         overflow: 'hidden'
@@ -639,7 +638,7 @@ function createShadow(...px) {
 //         bottom: 0,
 //         right: 0,
 //         width: '100%',
-//         padding: theme.spacing.unit
+//         padding: theme.spacing(1)
 //       }
 //     },
 //     MuiTableRow: {
@@ -651,19 +650,19 @@ function createShadow(...px) {
 //     TableHeaderCell: {
 //       cell: {
 //         fontWeight: 700,
-//         paddingLeft: theme.spacing.unit*2
+//         paddingLeft: theme.spacing(2)
 //       }
 //     },
 //     TableFilterCell: {
 //       cell: {
 //         paddingTop: 0,
 //         paddingRight: 12,
-//         paddingLeft: theme.spacing.unit*2
+//         paddingLeft: theme.spacing(2)
 //       }
 //     },
 //     TableCell: {
 //       cell: {
-//         paddingLeft: theme.spacing.unit*2
+//         paddingLeft: theme.spacing(2)
 //       }
 //     },
 //     MuiCheckbox: {
@@ -683,7 +682,7 @@ function createShadow(...px) {
 //     },
 //     TableSelectCell: {
 //       cell: {
-//         paddingLeft: theme.spacing.unit*2
+//         paddingLeft: theme.spacing(2)
 //       },
 //       checkbox: {
 //         width: theme.standards.tableRowHeight,
@@ -693,7 +692,7 @@ function createShadow(...px) {
 //     },
 //     TableSelectAllCell: {
 //       cell: {
-//         paddingLeft: theme.spacing.unit*2
+//         paddingLeft: theme.spacing(2)
 //       }
 //     },
 //     PageSizeSelector: {
@@ -753,4 +752,4 @@ function createShadow(...px) {
 //   }
 // }
 
-export default theme
+export default theme;

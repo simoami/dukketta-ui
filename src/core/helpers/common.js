@@ -281,3 +281,9 @@ export const getSubdomain = () => {
 export const isSubdomainValid = (accounts, subdomain) => {
   return accounts.map(a => a.subdomain).indexOf(subdomain) > -1;
 };
+
+export function getQueryParam(name) {
+  const parts = window.location.search.substr(1).split(/[&=]/);
+  const idx = parts.indexOf(name);
+  return idx > -1 ? parts[idx + 1] : undefined;
+}

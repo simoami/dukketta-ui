@@ -23,6 +23,7 @@ export const ProjectSchema = Yup.object({
     .min(1)
     .max(12)
     .default(1),
+  public: Yup.bool().default(false),
   templateId: Yup.string().nullable()
 }).noUnknown();
 

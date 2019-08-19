@@ -1,79 +1,80 @@
-import React                      from 'react';
-import PropTypes                  from 'prop-types';
-import { inject, observer }       from 'mobx-react';
-import { NavLink, matchPath }                from 'react-router-dom';
-import { FormattedMessage }       from 'react-intl';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { inject, observer } from 'mobx-react';
+import { NavLink, matchPath } from 'react-router-dom';
+import { FormattedMessage } from 'react-intl';
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core/styles';
-import { fade, darken }           from '@material-ui/core/styles/colorManipulator';
-import { withStyles }             from '@material-ui/core/styles';
-import blueGrey                   from '@material-ui/core/colors/blueGrey';
-import blue                       from '@material-ui/core/colors/blue';
+import { fade, darken } from '@material-ui/core/styles/colorManipulator';
+import { withStyles } from '@material-ui/core/styles';
+import blueGrey from '@material-ui/core/colors/blueGrey';
+import blue from '@material-ui/core/colors/blue';
 
 // Components
-import Toolbar                    from '@material-ui/core/Toolbar';
-import AppBar                     from '@material-ui/core/AppBar';
-import IconButton                 from '@material-ui/core/IconButton';
-import MenuIcon                   from '@material-ui/icons/Menu';
-import Hidden                     from '@material-ui/core/Hidden';
-import Logo                       from 'components/Logo';
-import Drawer                     from 'components/Drawer';
-import DrawerSection              from 'components/Drawer/DrawerSection';
-import ProfileMenuIcon            from './components/ProfileMenuIcon';
-import PageNavigation             from './components/PageNavigation';
+import Toolbar from '@material-ui/core/Toolbar';
+import AppBar from '@material-ui/core/AppBar';
+import IconButton from '@material-ui/core/IconButton';
+import MenuIcon from '@material-ui/icons/Menu';
+import Hidden from '@material-ui/core/Hidden';
+import Logo from 'components/Logo';
+import Drawer from 'components/Drawer';
+import DrawerSection from 'components/Drawer/DrawerSection';
+import ProfileMenuIcon from './components/ProfileMenuIcon';
+import PageNavigation from './components/PageNavigation';
 import DrawerRow from 'components/Drawer/DrawerRow';
 
 const baseTextColor = blueGrey[200]; //emphasize(baseBGColor, 0.75);
 
-const darkTheme = theme => createMuiTheme({
-  palette: {
-    type: 'dark',
-    // background: { paper: baseBGColor, default: baseBGColor },
-    primary: { main: blue[500] },
-    secondary: theme.palette.secondary,
-    action: {
-      disabled: fade(baseTextColor, 0.3),
-      hover: darken(theme.standards.colors.gray[1000], 0.3)
+const darkTheme = theme =>
+  createMuiTheme({
+    palette: {
+      type: 'dark',
+      // background: { paper: baseBGColor, default: baseBGColor },
+      primary: { main: blue[500] },
+      secondary: theme.palette.secondary,
+      action: {
+        disabled: fade(baseTextColor, 0.3),
+        hover: darken(theme.standards.colors.gray[1000], 0.3)
+      },
+      text: {
+        primary: baseTextColor,
+        secondary: fade(baseTextColor, 0.6)
+      }
     },
-    text: {
-      primary: baseTextColor,
-      secondary: fade(baseTextColor, 0.6)
+    typography: {
+      useNextVariants: true
+    },
+    overrides: {
+      MuiAppBar: {
+        root: {
+          // background: baseBGColor,
+          // color: baseTextColor,
+          // height: 50
+        }
+      },
+      MuiToolbar: {
+        root: {
+          background: theme.standards.colors.gray[1000],
+          color: baseTextColor
+        }
+      },
+      MuiPaper: {
+        root: {
+          backgroundColor: theme.standards.colors.gray[1000]
+        }
+      },
+      MuiMenuItem: {
+        root: {
+          paddingTop: 8,
+          paddingBottom: 8,
+          fontSize: 'inherit'
+          //fontWeight: 300
+        }
+      },
+      MuiButton: {
+        root: { fontWeight: 400 }
+      }
     }
-  },
-  typography: {
-    useNextVariants: true
-  },
-  overrides: {
-    MuiAppBar: {
-      root: {
-        // background: baseBGColor,
-        // color: baseTextColor,
-        // height: 50
-      }
-    },
-    MuiToolbar: {
-      root: {
-        background: theme.standards.colors.gray[1000],
-        color: baseTextColor
-      }
-    },
-    MuiPaper: {
-      root: {
-        backgroundColor: theme.standards.colors.gray[1000]
-      }
-    },
-    MuiMenuItem: {
-      root: {
-        paddingTop: 8,
-        paddingBottom: 8,
-        fontSize: 'inherit'
-        //fontWeight: 300
-      }
-    },
-    MuiButton: {
-      root: { fontWeight: 400 }
-    }
-  }
-});
+  });
 
 const styles = theme => ({
   menuButton: {
@@ -104,7 +105,7 @@ const styles = theme => ({
     }
   },
   topRightBar: {
-    marginRight: theme.spacing.unit * 2,
+    marginRight: theme.spacing(2),
     [theme.breakpoints.down('sm')]: {
       opacity: 0,
       pointerEvents: 'none'
@@ -122,9 +123,13 @@ const styles = theme => ({
   }
 });
 
+const AdapterNavLink = React.forwardRef((props, ref) => (
+  <NavLink innerRef={ref} {...props} />
+));
+AdapterNavLink.displayName = 'AdapterNavLink';
+
 @inject('viewStore')
 class DrawerNavigationSection extends React.PureComponent {
-
   onClick = () => {
     this.props.viewStore.toggleMobileDrawer();
   };
@@ -149,14 +154,14 @@ class DrawerNavigationSection extends React.PureComponent {
         <DrawerRow
           primary={<FormattedMessage id="navigation.dashboard" />}
           button
-          component={NavLink}
+          component={AdapterNavLink}
           to="/dashboard"
           onClick={this.onClick}
         />
         <DrawerRow
           primary={<FormattedMessage id="navigation.projects" />}
           button
-          component={NavLink}
+          component={AdapterNavLink}
           isActive={this.isProjectsTabActive}
           to="/projects"
           onClick={this.onClick}
@@ -164,7 +169,7 @@ class DrawerNavigationSection extends React.PureComponent {
         <DrawerRow
           primary={<FormattedMessage id="navigation.reports" />}
           button
-          component={NavLink}
+          component={AdapterNavLink}
           to="/reports"
           onClick={this.onClick}
         />
@@ -175,7 +180,6 @@ class DrawerNavigationSection extends React.PureComponent {
 
 @inject('viewStore', 'authStore')
 class DrawerMoreSection extends React.PureComponent {
-
   onClick = () => {
     this.props.viewStore.toggleMobileDrawer();
   };
@@ -186,14 +190,13 @@ class DrawerMoreSection extends React.PureComponent {
     this.props.authStore.logout();
   };
 
-
   render() {
     return (
       <DrawerSection title="More" disableGutters>
         <DrawerRow
           primary={<FormattedMessage id="account.navigation.title" />}
           button
-          component={NavLink}
+          component={AdapterNavLink}
           to="/account"
           onClick={this.onClick}
         />
@@ -207,22 +210,40 @@ class DrawerMoreSection extends React.PureComponent {
   }
 }
 
-@inject('viewStore') @observer
+@inject('viewStore')
+@observer
 class Header extends React.Component {
-
   onMenuClick = () => {
     this.props.viewStore.toggleMobileDrawer();
   };
 
   render() {
-
-    const {className, classes, position, children, sidebar, noDrawer, viewStore, ...rest} = this.props;
+    const {
+      className,
+      classes,
+      position,
+      children,
+      sidebar,
+      noDrawer,
+      viewStore,
+      ...rest
+    } = this.props;
 
     return (
       <React.Fragment>
-        <AppBar classes={{root: className}} elevation={1} position={position} color="inherit" {...rest}>
+        <AppBar
+          classes={{ root: className }}
+          elevation={1}
+          position={position}
+          color="inherit"
+          {...rest}
+        >
           <MuiThemeProvider theme={darkTheme}>
-            <Toolbar style={{alignItems: 'stretch'}} disableGutters variant="dense">
+            <Toolbar
+              style={{ alignItems: 'stretch' }}
+              disableGutters
+              variant="dense"
+            >
               <div className={classes.logoWrapper}>
                 <IconButton
                   className={classes.menuButton}
@@ -230,12 +251,12 @@ class Header extends React.Component {
                   aria-label="Menu"
                   onClick={this.onMenuClick}
                 >
-                  <MenuIcon/>
+                  <MenuIcon />
                 </IconButton>
-                <Logo className={classes.logo}/>
+                <Logo className={classes.logo} />
               </div>
-              <PageNavigation className={classes.navigation}/>
-              <ProfileMenuIcon className={classes.topRightBar}/>
+              <PageNavigation className={classes.navigation} />
+              <ProfileMenuIcon className={classes.topRightBar} />
             </Toolbar>
           </MuiThemeProvider>
           {children}
@@ -258,20 +279,24 @@ class Header extends React.Component {
           </Drawer>
         </Hidden>
 
-        {!noDrawer &&
-        <Hidden smDown implementation="css" className={classes.hiddenHeightFix}>
-          <Drawer
-
-            variant="permanent"
-            classes={{
-              drawerPaper: classes.drawerPaper
-            }}
+        {!noDrawer && (
+          <Hidden
+            smDown
+            implementation="css"
+            className={classes.hiddenHeightFix}
           >
-            {sidebar}
-          </Drawer>
-        </Hidden>
-        }
-      </React.Fragment>);
+            <Drawer
+              variant="permanent"
+              classes={{
+                drawerPaper: classes.drawerPaper
+              }}
+            >
+              {sidebar}
+            </Drawer>
+          </Hidden>
+        )}
+      </React.Fragment>
+    );
   }
 }
 

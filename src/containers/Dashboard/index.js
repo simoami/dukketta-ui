@@ -1,13 +1,12 @@
 import Toolbar from '@material-ui/core/Toolbar/Toolbar';
 import React, { useEffect } from 'react';
-import {Route, Redirect} from 'react-router';
+import { Route, Redirect } from 'react-router';
 import { inject, Observer } from 'mobx-react';
 
-import { makeStyles} from '@material-ui/styles';
+import { makeStyles } from '@material-ui/styles';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import DashboardIcon from '@material-ui/icons/Dashboard';
 import NavigateNextIcon from '@material-ui/icons/NavigateNext';
-
 
 import Header from 'containers/Header';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
@@ -34,8 +33,8 @@ const useStyles = makeStyles(theme => ({
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
-    paddingLeft: theme.spacing.unit * 2,
-    paddingRight: theme.spacing.unit * 2
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(2)
   },
   content: theme.mixins.gutters({
     paddingTop: 25,
@@ -52,7 +51,6 @@ const Dashboard = ({
   defaultDashboardId,
   setActiveDashboard
 }) => {
-
   useEffect(() => {
     hideLoadingMask();
     getAllDashboards();
@@ -60,9 +58,13 @@ const Dashboard = ({
 
   const classes = useStyles();
 
-  const header = <Header position="absolute" className={classes.appBar} noDrawer />;
+  const header = (
+    <Header position="absolute" className={classes.appBar} noDrawer />
+  );
 
-  const loadingSpinner = loading && <CircularProgress color="inherit" size={24} className={classes.loading} /> ;
+  const loadingSpinner = loading && (
+    <CircularProgress color="inherit" size={24} className={classes.loading} />
+  );
 
   const dashboardTabs = (
     <RoutedTabs
@@ -95,7 +97,6 @@ const Dashboard = ({
     </>
   );
 
-
   return (
     <Observer
       render={() => {
@@ -103,17 +104,21 @@ const Dashboard = ({
           <div className={classes.root}>
             {header}
             {loadingSpinner}
-            <Content topToolbar={(
-              <Toolbar className={classes.toolbar}>
-                <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-                  <BreadcrumbItem icon={<DashboardIcon/>} label="Dashboard" active />
-                </Breadcrumb>
-                {dashboardTabs}
-              </Toolbar>
-            )}>
-              <div className={classes.content}>
-                {routes}
-              </div>
+            <Content
+              topToolbar={
+                <Toolbar className={classes.toolbar}>
+                  <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
+                    <BreadcrumbItem
+                      icon={<DashboardIcon />}
+                      label="Dashboard"
+                      active
+                    />
+                  </Breadcrumb>
+                  {dashboardTabs}
+                </Toolbar>
+              }
+            >
+              <div className={classes.content}>{routes}</div>
             </Content>
           </div>
         );

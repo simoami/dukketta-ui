@@ -1,25 +1,25 @@
-import React                            from 'react';
-import PropTypes                        from 'prop-types';
-import { compose }                      from 'recompose';
-import { inject }                       from 'mobx-react';
-import { injectIntl }                   from 'react-intl';
-import { withStyles }                   from '@material-ui/core/styles';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { compose } from 'recompose';
+import { inject } from 'mobx-react';
+import { injectIntl } from 'react-intl';
+import { withStyles } from '@material-ui/core/styles';
 
 // Components
-import Grid                             from '@material-ui/core/Grid';
+import Grid from '@material-ui/core/Grid';
 // import TextField                        from '@material-ui/core/TextField';
-import Button                           from '@material-ui/core/Button';
-import Dialog                           from '@material-ui/core/Dialog'
-import DialogContent                    from '@material-ui/core/DialogContent';
-import DialogActions                    from '@material-ui/core/DialogActions';
-import DialogTitle                      from '@material-ui/core/DialogTitle';
-import Typography                       from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
+import Dialog from '@material-ui/core/Dialog';
+import DialogContent from '@material-ui/core/DialogContent';
+import DialogActions from '@material-ui/core/DialogActions';
+import DialogTitle from '@material-ui/core/DialogTitle';
+import Typography from '@material-ui/core/Typography';
 
 const styles = theme => ({
   input: {
     width: 30,
-    marginLeft: theme.spacing.unit,
-    marginRight: theme.spacing.unit
+    marginLeft: theme.spacing(1),
+    marginRight: theme.spacing(1)
   },
   inputUnit: {
     width: 80
@@ -28,22 +28,20 @@ const styles = theme => ({
     marginLeft: 0
   },
   gridItem: {
-    marginTop: theme.spacing.unit / 2,
-    marginBottom: theme.spacing.unit / 2
+    marginTop: theme.spacing(1 / 2),
+    marginBottom: theme.spacing(1 / 2)
   },
   divider: {
     width: '100%'
   },
   radioRow: {
-    marginTop: theme.spacing.unit,
-    marginBottom: theme.spacing.unit / 2
+    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(1 / 2)
   }
 });
 
-
 @inject('flowForecastingStore')
 class AutofillGrowthDialog extends React.PureComponent {
-
   initialState = {
     preserveDecimals: true,
     open: false
@@ -52,7 +50,6 @@ class AutofillGrowthDialog extends React.PureComponent {
   state = this.initialState;
 
   static getDerivedStateFromProps(nextProps, prevState) {
-
     const open = !!(prevState && prevState.open);
     if (nextProps.open && !open) {
       return {
@@ -73,14 +70,15 @@ class AutofillGrowthDialog extends React.PureComponent {
   };
 
   onConfirm = () => {
-    const someValue = [1,2,3,4,6,5];
+    const someValue = [1, 2, 3, 4, 6, 5];
     this.props.onConfirm(someValue);
     this.onClose();
   };
 
   onChange = name => (event, checked) => {
-
-    let { target: { value } } = event;
+    let {
+      target: { value }
+    } = event;
     if (name === 'totalAmount') {
       value = parseFloat(value) || value || '';
     }
@@ -96,21 +94,19 @@ class AutofillGrowthDialog extends React.PureComponent {
     return true;
   };
 
-  periodRenderer = (params) => {
-    const month = (params.value % 12 + 1);
+  periodRenderer = params => {
+    const month = (params.value % 12) + 1;
     const year = Math.ceil((params.value + 1) / 12);
 
     return <Typography variant="caption">{`Y${year} M${month}`}</Typography>;
   };
 
-  amountRenderer = (params) => {
-
-    return this.props.intl.formatNumber(params.value, { format: 'currency'});
+  amountRenderer = params => {
+    return this.props.intl.formatNumber(params.value, { format: 'currency' });
   };
 
   render() {
-
-    const {classes, open} = this.props;
+    const { classes, open } = this.props;
 
     return (
       <Dialog
@@ -122,8 +118,7 @@ class AutofillGrowthDialog extends React.PureComponent {
       >
         <DialogTitle>Growth Autofill</DialogTitle>
         <DialogContent>
-          <Grid container spacing={24}>
-
+          <Grid container spacing={3}>
             <Grid item xs={12} className={classes.gridItem}>
               <Typography variant="body1">
                 Use the autofill tool to apply growth over a period.
@@ -132,17 +127,18 @@ class AutofillGrowthDialog extends React.PureComponent {
             <Grid item xs={12} className={classes.gridItem}>
               TBD
             </Grid>
-
           </Grid>
         </DialogContent>
         <DialogActions>
-          <Button onClick={this.onClose} color="primary">Cancel</Button>
-          <Button onClick={this.onConfirm} color="primary">Apply</Button>
+          <Button onClick={this.onClose} color="primary">
+            Cancel
+          </Button>
+          <Button onClick={this.onConfirm} color="primary">
+            Apply
+          </Button>
         </DialogActions>
       </Dialog>
-
     );
-
   }
 }
 

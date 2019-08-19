@@ -15,8 +15,8 @@ export const WizardContext = React.createContext();
 const useStyles = makeStyles(theme => ({
   stepper: {
     backgroundColor: theme.standards.colors.gray[200],
-    paddingTop: theme.spacing.unit * 2,
-    paddingBottom: theme.spacing.unit * 2
+    paddingTop: theme.spacing(2),
+    paddingBottom: theme.spacing(2)
   }
 }));
 
@@ -38,7 +38,7 @@ function Wizard(props) {
 
   const isLastStep = step === React.Children.count(children) - 1;
   const onPrevious = () => setStep(Math.max(step - 1, 0));
-  
+
   const onNext = () => {
     setStep(Math.min(step + 1, children.length - 1));
   };
@@ -48,11 +48,11 @@ function Wizard(props) {
     return fields.every(name => !getIn(errors, name));
   };
 
-  const validateStep = async (options) => {
+  const validateStep = async options => {
     const { setTouched, validateForm, values } = options;
     let errors;
     const fields = activeStep.props.fields || [];
-    await setTouched(fields.reduce((acc, curr) => (setIn(acc, curr, true)), {}));
+    await setTouched(fields.reduce((acc, curr) => setIn(acc, curr, true), {}));
     if (activeStep.props.validate) {
       errors = activeStep.props.validate(values);
     } else {
@@ -62,17 +62,17 @@ function Wizard(props) {
     return isStepValid(activeStep, errors);
   };
 
-  const validateAndNext = (options) => async () => {
+  const validateAndNext = options => async () => {
     const isValid = await validateStep(options);
     if (isValid) {
       onNext();
     }
   };
 
-  const invalidateAndPrevious = (options) => async () => {
+  const invalidateAndPrevious = options => async () => {
     const { setTouched } = options;
     const fields = activeStep.props.fields || [];
-    await setTouched(fields.reduce((acc, curr) => (setIn(acc, curr, false)), {}));
+    await setTouched(fields.reduce((acc, curr) => setIn(acc, curr, false), {}));
     onPrevious();
   };
 
@@ -86,7 +86,7 @@ function Wizard(props) {
     }
   };
 
-  const stepsLabels  = steps.map((s, index) => (
+  const stepsLabels = steps.map((s, index) => (
     <Step key={index}>
       <StepLabel>{s.props.title}</StepLabel>
     </Step>
@@ -97,14 +97,14 @@ function Wizard(props) {
     if (form.current) {
       form.current.getFormikActions().validateForm();
     }
-  }, []);  
+  }, []);
 
   return (
     <>
       <Stepper activeStep={step} className={classes.stepper}>
         {stepsLabels}
       </Stepper>
-      <Divider/>
+      <Divider />
       <Formik
         ref={form}
         initialValues={initialValues}
@@ -123,32 +123,51 @@ function Wizard(props) {
                 onNext,
                 onCancel,
                 onSubmit
-              }}>
-              <ContentWrapper>
-                {activeStep}
-              </ContentWrapper>
+              }}
+            >
+              <ContentWrapper>{activeStep}</ContentWrapper>
               <ActionsWrapper className="actions">
                 <Button color="primary" onClick={onCancel}>
                   <FormattedMessage id="common.actions.cancel" />
                 </Button>
-                <Button color="primary" disabled={step === 0} onClick={invalidateAndPrevious(formik)}>
+                <Button
+                  color="primary"
+                  disabled={step === 0}
+                  onClick={invalidateAndPrevious(formik)}
+                >
                   <FormattedMessage id="common.actions.back" />
                 </Button>
-                { !isLastStep &&
-                <Button
-                  color="primary" 
-                  variant="contained" 
-                  onClick={validateAndNext(formik)} 
-                  disabled={activeStep.props.disableNextStepOnInvalid && !isStepValid(activeStep, formik.errors)}>
-                  <FormattedMessage id="common.actions.next" />
-                </Button>
-                }
-                {isLastStep &&
-                <Button color="primary" variant="contained" type="submit" disabled={!formik.isValid || formik.isSubmitting}>
-                  {!formik.isSubmitting ? <FormattedMessage id="common.actions.create"/> :
-                    <CircularProgress color="inherit" size={24} className={classes.buttonProgress}/>}
-                </Button>
-                }
+                {!isLastStep && (
+                  <Button
+                    color="primary"
+                    variant="contained"
+                    onClick={validateAndNext(formik)}
+                    disabled={
+                      activeStep.props.disableNextStepOnInvalid &&
+                      !isStepValid(activeStep, formik.errors)
+                    }
+                  >
+                    <FormattedMessage id="common.actions.next" />
+                  </Button>
+                )}
+                {isLastStep && (
+                  <Button
+                    color="primary"
+                    variant="contained"
+                    type="submit"
+                    disabled={!formik.isValid || formik.isSubmitting}
+                  >
+                    {!formik.isSubmitting ? (
+                      <FormattedMessage id="common.actions.create" />
+                    ) : (
+                      <CircularProgress
+                        color="inherit"
+                        size={24}
+                        className={classes.buttonProgress}
+                      />
+                    )}
+                  </Button>
+                )}
               </ActionsWrapper>
             </WizardContext.Provider>
           </Form>
@@ -166,7 +185,7 @@ function Wizard(props) {
  */
 export const WizardStep = ({ children }) => {
   const wizardProps = useContext(WizardContext);
-  return children(wizardProps)
+  return children(wizardProps);
 };
 
 WizardStep.propTypes = {

@@ -7,8 +7,8 @@ import { PropTypes } from 'prop-types';
 const useStyles = makeStyles(theme => ({
   tabsRoot: {},
   tabsFlexContainer: {
-    paddingTop: theme.spacing.unit / 4,
-    paddingBottom: theme.spacing.unit / 2
+    paddingTop: theme.spacing(1 / 4),
+    paddingBottom: theme.spacing(1 / 2)
   },
   tabsIndicator: {
     display: 'none'
@@ -17,7 +17,7 @@ const useStyles = makeStyles(theme => ({
     textTransform: 'initial',
     minWidth: 72,
     fontWeight: theme.typography.fontWeightRegular,
-    marginRight: theme.spacing.unit,
+    marginRight: theme.spacing(1),
     border: '1px solid  rgba(0,0,0,0.2)',
     borderRadius: theme.shape.borderRadius,
     transition: 'all .25s ease-out',
@@ -42,11 +42,18 @@ const useStyles = makeStyles(theme => ({
   },
   tabSelected: {},
   typography: {
-    padding: theme.spacing.unit * 3
+    padding: theme.spacing(3)
   }
 }));
 
-function ButtonSelect({ values, value, labelKey = 'label', valueKey = 'value', disabled = false, ...props }) {
+function ButtonSelect({
+  values,
+  value,
+  labelKey = 'label',
+  valueKey = 'value',
+  disabled = false,
+  ...props
+}) {
   const classes = useStyles();
   const isDefined = v => typeof v !== 'undefined';
 
@@ -60,32 +67,32 @@ function ButtonSelect({ values, value, labelKey = 'label', valueKey = 'value', d
       }}
       {...props}
     >
-      {
-        values.map((v) => (
-          <Tab
-            key={`button-select-item-${v[valueKey]}`}
-            value={v[valueKey]}
-            disabled={disabled || v.disabled}
-            classes={{ root: classes.tabRoot, selected: classes.tabSelected }}
-            label={isDefined(v[labelKey]) ? v[labelKey] : v[valueKey]}
-          />
-        ))
-      }
+      {values.map(v => (
+        <Tab
+          key={`button-select-item-${v[valueKey]}`}
+          value={v[valueKey]}
+          disabled={disabled || v.disabled}
+          classes={{ root: classes.tabRoot, selected: classes.tabSelected }}
+          label={isDefined(v[labelKey]) ? v[labelKey] : v[valueKey]}
+        />
+      ))}
     </Tabs>
   );
 }
 
 ButtonSelect.propTypes = {
   classes: PropTypes.object,
-  values: PropTypes.arrayOf(PropTypes.shape({
-    value: PropTypes.any,
-    label: PropTypes.any
-  })),
+  values: PropTypes.arrayOf(
+    PropTypes.shape({
+      value: PropTypes.any,
+      label: PropTypes.any
+    })
+  ),
   value: PropTypes.any,
   valueKey: PropTypes.string,
   labelKey: PropTypes.string,
   variant: PropTypes.oneOf(['standard', 'scrollable', 'fullWidth']),
   disabled: PropTypes.bool,
   onChange: PropTypes.func
-}
+};
 export default ButtonSelect;

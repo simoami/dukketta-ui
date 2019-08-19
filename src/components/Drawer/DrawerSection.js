@@ -1,10 +1,10 @@
-import React                from 'react';
-import PropTypes            from 'prop-types';
-import { withStyles }       from '@material-ui/core/styles';
-import cn                   from 'classnames';
-import IconButton           from '@material-ui/core/IconButton';
-import AddIcon              from '@material-ui/icons/Add';
-import Tooltip              from '@material-ui/core/Tooltip';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+import cn from 'classnames';
+import IconButton from '@material-ui/core/IconButton';
+import AddIcon from '@material-ui/icons/Add';
+import Tooltip from '@material-ui/core/Tooltip';
 
 /* component styles */
 const styles = theme => ({
@@ -20,11 +20,11 @@ const styles = theme => ({
     fontWeight: theme.typography.fontWeightMedium,
     fontSize: theme.typography.pxToRem(11),
     letterSpacing: '.05em',
-    marginRight: theme.spacing.unit / 4
+    marginRight: theme.spacing(1 / 4)
   },
   titleIconButton: {
-    padding: theme.spacing.unit / 2,
-    marginLeft: theme.spacing.unit / 4
+    padding: theme.spacing(1 / 2),
+    marginLeft: theme.spacing(1 / 4)
   },
   titleIcon: {
     width: 18,
@@ -32,8 +32,8 @@ const styles = theme => ({
     color: theme.palette.text.secondary
   },
   gutters: {
-    paddingLeft: theme.spacing.unit * 5 / 2,
-    paddingRight: theme.spacing.unit * 3
+    paddingLeft: theme.spacing(5 / 2),
+    paddingRight: theme.spacing(3)
   },
   showOnHover: {
     '& $titleIconButton': {
@@ -45,25 +45,44 @@ const styles = theme => ({
   }
 });
 
-const DrawerSection = ({ classes, className, disableGutters, title, actions, showActionsOnHover, children, ...props }) => {
-
+const DrawerSection = ({
+  classes,
+  className,
+  disableGutters,
+  title,
+  actions,
+  showActionsOnHover,
+  children,
+  ...props
+}) => {
   return (
-    <section className={cn('drawer-section', className, { [classes.showOnHover]: showActionsOnHover })} {...props}>
-      {
-        title &&
+    <section
+      className={cn('drawer-section', className, {
+        [classes.showOnHover]: showActionsOnHover
+      })}
+      {...props}
+    >
+      {title && (
         <div className={cn(classes.titleWrapper, classes.gutters)}>
           <div className={classes.title}>{title}</div>
-          {
-            actions.map(({ tooltip = 'Action', onClick, icon: Icon = AddIcon }, index) => (
-              <Tooltip key={'title-section-action-' + index} placement="top" title={tooltip}>
-                <IconButton className={classes.titleIconButton} onClick={onClick}>
+          {actions.map(
+            ({ tooltip = 'Action', onClick, icon: Icon = AddIcon }, index) => (
+              <Tooltip
+                key={'title-section-action-' + index}
+                placement="top"
+                title={tooltip}
+              >
+                <IconButton
+                  className={classes.titleIconButton}
+                  onClick={onClick}
+                >
                   <Icon className={classes.titleIcon} />
                 </IconButton>
               </Tooltip>
-            ))
-          }
+            )
+          )}
         </div>
-      }
+      )}
       <div className={cn({ [classes.gutters]: !disableGutters })}>
         {children}
       </div>
@@ -76,11 +95,13 @@ DrawerSection.propTypes = {
    */
   disableGutters: PropTypes.bool,
   title: PropTypes.node,
-  actions: PropTypes.arrayOf(PropTypes.shape({
-    tooltip: PropTypes.string,
-    icon: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
-    onClick: PropTypes.func
-  })),
+  actions: PropTypes.arrayOf(
+    PropTypes.shape({
+      tooltip: PropTypes.string,
+      icon: PropTypes.elementType,
+      onClick: PropTypes.func
+    })
+  ),
   showActionsOnHover: PropTypes.bool
 };
 
@@ -89,4 +110,4 @@ DrawerSection.defaultProps = {
   actions: []
 };
 
-export default withStyles(styles, { name: 'DrawerSection'})(DrawerSection);
+export default withStyles(styles, { name: 'DrawerSection' })(DrawerSection);

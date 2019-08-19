@@ -48,8 +48,8 @@ const styles = theme => ({
     cursor: 'default',
     height: '100%',
     alignItems: 'center',
-    paddingLeft: theme.spacing.unit,
-    paddingRight: theme.spacing.unit,
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1),
     position: 'relative'
   },
   // TODO need to move below into a header cell component

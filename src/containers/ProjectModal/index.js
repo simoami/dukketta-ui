@@ -106,7 +106,7 @@ class ProjectModal extends React.Component {
           {({ dirty, isValid, isSubmitting, setFieldValue }) => (
             <Form>
               <DialogContent>
-                <Grid container spacing={24}>
+                <Grid container spacing={3}>
                   {isNew && (
                     <Grid item xs={12}>
                       <Typography component="p" paragraph>

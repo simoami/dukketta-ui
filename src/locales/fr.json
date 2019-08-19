@@ -103,6 +103,7 @@
   "account.navigation.profile": "Profil",
   "account.navigation.settings": "Paramètres",
   "account.navigation.password": "Mot de passe",
+  "account.navigation.switchAccount": "Changer le compte",
   "account.navigation.logout": "Déconnexion",
   "account.profile.section.aboutMe": "À propos",
   "account.profile.section.myPreferences": "Mes préférences",
@@ -139,6 +140,6 @@
   "login.error.accountLocked": "Compte verrouillé. Réessayez dans 5 minutes",
   "login.error.attemptsLeft": "Identification non valide. vous avez encore {count, plural, one {une tentative} other {# tentatives}} à essayer",
   "login.error.invalidCreds": "Identification non valide. Veuillez réessayer",
-  
+
   "accountSelection.title": "Sélectionnez un compte pour continuer"
 }

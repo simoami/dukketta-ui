@@ -1,29 +1,28 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
-import { NavLink }            from 'react-router-dom';
-import { withStyles }         from '@material-ui/core/styles';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { inject, observer } from 'mobx-react';
+import { NavLink } from 'react-router-dom';
+import { withStyles } from '@material-ui/core/styles';
 
 // Components
-import List                   from '@material-ui/core/List';
-import Typography             from '@material-ui/core/Typography';
-import Menu                   from '@material-ui/core/Menu';
-import MenuItem               from '@material-ui/core/MenuItem';
-import Fade                   from '@material-ui/core/Fade';
-import EditIcon               from '@material-ui/icons/BorderColor';
-import Divider                from '@material-ui/core/Divider';
-import MoreVertIcon           from '@material-ui/icons/MoreVert';
-import DeleteIcon             from '@material-ui/icons/Delete';
-import FileCopyIcon           from '@material-ui/icons/FileCopy';
-import BusinessIcon           from '@material-ui/icons/Business';
-import DrawerRow              from 'components/Drawer/DrawerRow';
+import List from '@material-ui/core/List';
+import Typography from '@material-ui/core/Typography';
+import Menu from '@material-ui/core/Menu';
+import MenuItem from '@material-ui/core/MenuItem';
+import Fade from '@material-ui/core/Fade';
+import EditIcon from '@material-ui/icons/BorderColor';
+import Divider from '@material-ui/core/Divider';
+import MoreVertIcon from '@material-ui/icons/MoreVert';
+import DeleteIcon from '@material-ui/icons/Delete';
+import FileCopyIcon from '@material-ui/icons/FileCopy';
+import BusinessIcon from '@material-ui/icons/Business';
+import DrawerRow from 'components/Drawer/DrawerRow';
 
-const styles = (theme) => ({
+const styles = theme => ({
   leftIcon: {
-    marginRight: theme.spacing.unit * 2
+    marginRight: theme.spacing(2)
   },
-  containerInDrag: {
-  }
+  containerInDrag: {}
 });
 
 const mapStateToProps = stores => ({
@@ -36,9 +35,14 @@ const mapStateToProps = stores => ({
   entities: stores.entityStore.items
 });
 
-@inject(mapStateToProps) @observer
-class EntityList extends React.Component {
+const AdapterNavLink = React.forwardRef((props, ref) => (
+  <NavLink innerRef={ref} {...props} />
+));
+AdapterNavLink.displayName = 'AdapterNavLink';
 
+@inject(mapStateToProps)
+@observer
+class EntityList extends React.Component {
   state = {
     collapsedGroups: {}
   };
@@ -50,38 +54,43 @@ class EntityList extends React.Component {
   };
 
   onShowEntityMenu = entity => event => {
-
     this.props.viewStore.setSelected(entity);
-    this.props.viewStore.toggleEntityContextMenu(event.currentTarget)
+    this.props.viewStore.toggleEntityContextMenu(event.currentTarget);
   };
 
   render() {
-
     const { classes, viewStore, entities, loading } = this.props;
 
     return (
       <React.Fragment>
-        <List
-          disablePadding>
-          { entities.map((entity, index) => (
+        <List disablePadding>
+          {entities.map((entity, index) => (
             <DrawerRow
               key={`entity-${index}`}
               primary={entity.name}
               icon={BusinessIcon}
               button
-              component={NavLink}
+              component={AdapterNavLink}
               to={`/entities/${entity.id}`}
               // onClick={() => this.onFlowSelect(flow)}
-              action={{ icon: MoreVertIcon, className: 'show-on-hover', tooltip: 'Options', onClick: this.onShowEntityMenu(entity) }}
+              action={{
+                icon: MoreVertIcon,
+                className: 'show-on-hover',
+                tooltip: 'Options',
+                onClick: this.onShowEntityMenu(entity)
+              }}
             />
           ))}
-          { entities.length === 0 && !loading && (
+          {entities.length === 0 && !loading && (
             <DrawerRow
-              secondary={<Typography variant="caption" align="center">No entities in project</Typography>}
+              secondary={
+                <Typography variant="caption" align="center">
+                  No entities in project
+                </Typography>
+              }
               button
               onClick={this.onAddEntity}
             />
-
           )}
         </List>
 
@@ -94,9 +103,15 @@ class EntityList extends React.Component {
           open={viewStore.isEntityContextMenuShown}
           onClose={viewStore.toggleEntityContextMenu}
         >
-          <MenuItem onClick={viewStore.toggleRenameEntityDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
-          <Divider/>
-          <MenuItem onClick={viewStore.toggleDeleteEntityPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+          <MenuItem onClick={viewStore.toggleRenameEntityDialog}>
+            <EditIcon className={classes.leftIcon} />
+            Rename
+          </MenuItem>
+          <Divider />
+          <MenuItem onClick={viewStore.toggleDeleteEntityPrompt}>
+            <DeleteIcon className={classes.leftIcon} />
+            Remove
+          </MenuItem>
         </Menu>
 
         <Menu
@@ -108,12 +123,20 @@ class EntityList extends React.Component {
           open={viewStore.isFlowContextMenuShown}
           onClose={viewStore.toggleFlowContextMenu}
         >
-          <MenuItem onClick={viewStore.toggleRenameFlowDialog}><EditIcon className={classes.leftIcon}/>Rename</MenuItem>
-          <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}><FileCopyIcon className={classes.leftIcon}/>Duplicate</MenuItem>
-          <Divider/>
-          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}><DeleteIcon className={classes.leftIcon}/>Remove</MenuItem>
+          <MenuItem onClick={viewStore.toggleRenameFlowDialog}>
+            <EditIcon className={classes.leftIcon} />
+            Rename
+          </MenuItem>
+          <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}>
+            <FileCopyIcon className={classes.leftIcon} />
+            Duplicate
+          </MenuItem>
+          <Divider />
+          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}>
+            <DeleteIcon className={classes.leftIcon} />
+            Remove
+          </MenuItem>
         </Menu>
-
       </React.Fragment>
     );
   }

@@ -1,22 +1,22 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { inject, observer } from 'mobx-react';
+import { withStyles } from '@material-ui/core/styles';
 import update from 'immutability-helper';
-import { getZeroArray, getPeriodLabel, parseDate } from 'core/helpers/common'
+import { getZeroArray, getPeriodLabel, parseDate } from 'core/helpers/common';
 
 // Components
-import { FormattedNumber }    from 'react-intl';
+import { FormattedNumber } from 'react-intl';
 import Table, { TableColumn } from 'components/Table';
-import Typography             from '@material-ui/core/Typography';
-import ArrowUpIcon            from '@material-ui/icons/ArrowDropUp';
-import ArrowDownIcon          from '@material-ui/icons/ArrowDropDown';
-import MoreVertIcon           from '@material-ui/icons/MoreVert';
-import Menu                   from '@material-ui/core/Menu/Menu';
-import Fade                   from '@material-ui/core/Fade/Fade';
-import MenuItem               from '@material-ui/core/MenuItem/MenuItem';
-import Divider                from '@material-ui/core/Divider/Divider';
-import AutofillGrowthDialog   from '../AutofillGrowthDialog/index';
+import Typography from '@material-ui/core/Typography';
+import ArrowUpIcon from '@material-ui/icons/ArrowDropUp';
+import ArrowDownIcon from '@material-ui/icons/ArrowDropDown';
+import MoreVertIcon from '@material-ui/icons/MoreVert';
+import Menu from '@material-ui/core/Menu/Menu';
+import Fade from '@material-ui/core/Fade/Fade';
+import MenuItem from '@material-ui/core/MenuItem/MenuItem';
+import Divider from '@material-ui/core/Divider/Divider';
+import AutofillGrowthDialog from '../AutofillGrowthDialog/index';
 
 const RE_UNSAFE_EXPRESSION = /[^0-9./*\-+()%\s]/;
 const RE_EXPRESSION = /^[0-9./*\-+()%\s]+$/;
@@ -26,14 +26,14 @@ const styles = theme => ({
     color: theme.palette.common.white,
     display: 'inline-block',
     background: theme.standards.colors.gray[500],
-    padding: `0 ${theme.spacing.unit}px`,
+    padding: theme.spacing(0, 1),
     borderRadius: '2px 0 0 2px',
     lineHeight: 1.875
   },
   headerMonth: {
     display: 'inline-block',
     background: theme.palette.common.white,
-    padding: `0 ${theme.spacing.unit}px`,
+    padding: theme.spacing(0, 1),
     borderRadius: '0 2px 2px 0',
     lineHeight: 1.7
   },
@@ -41,7 +41,7 @@ const styles = theme => ({
     '& svg': {
       width: 8,
       height: 8,
-      marginRight: theme.spacing.unit / 2,
+      marginRight: theme.spacing(1 / 2),
       '&.up': {
         color: 'mediumseagreen'
       },
@@ -71,8 +71,8 @@ const styles = theme => ({
   percentValue: {
     display: 'inline-block',
     minWidth: 50,
-    paddingLeft: theme.spacing.unit / 4,
-    paddingRight: theme.spacing.unit / 4,
+    paddingLeft: theme.spacing(1 / 4),
+    paddingRight: theme.spacing(1 / 4),
     textAlign: 'center',
     borderRadius: 2,
     lineHeight: 1.5,
@@ -94,7 +94,6 @@ const mapStateToProps = stores => ({
 @inject(mapStateToProps)
 @observer
 class Growth extends React.Component {
-
   growthRows = [];
 
   growthKeys = {
@@ -103,25 +102,35 @@ class Growth extends React.Component {
   };
 
   getColumns() {
-
     const columns = [];
     const { classes, values, viewType } = this.props;
     // const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
-    let startPeriod = values.project && values.project.startPeriod && parseDate(values.project.startPeriod) || new Date();
+    let startPeriod =
+      (values.project &&
+        values.project.startPeriod &&
+        parseDate(values.project.startPeriod)) ||
+      new Date();
     if (values.startPeriod > 0) {
       startPeriod.setMonth(startPeriod.getMonth() + values.startPeriod);
     }
-    const fiscalStartMonth = (values.project && values.project.fiscalStartMonth) || 1
+    const fiscalStartMonth =
+      (values.project && values.project.fiscalStartMonth) || 1;
 
-    columns.push(<TableColumn key="name"
-      headerName=" "
-      width={140}
-      pinned
-      cellRenderer={this.nameRenderer}
-      suppressSelection />);
+    columns.push(
+      <TableColumn
+        key="name"
+        headerName=" "
+        width={140}
+        pinned
+        cellRenderer={this.nameRenderer}
+        suppressSelection
+      />
+    );
 
     // const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
-    const zeroArray = getZeroArray((values.project && values.project.forecastYears) || 1);
+    const zeroArray = getZeroArray(
+      (values.project && values.project.forecastYears) || 1
+    );
     const date = startPeriod ? parseDate(startPeriod) : '';
 
     zeroArray.forEach((v, index) => {
@@ -141,12 +150,14 @@ class Growth extends React.Component {
     return columns;
   }
 
-  rowGetter = (i) => {
+  rowGetter = i => {
     return this.growthRows[i];
   };
 
   getRowCount = () => {
-    const { values: { forecast } } = this.props;
+    const {
+      values: { forecast }
+    } = this.props;
     if (!Object.keys(forecast).length) {
       return 0;
     }
@@ -154,74 +165,99 @@ class Growth extends React.Component {
   };
 
   generateRows = () => {
-    const { values: { forecast } } = this.props;
+    const {
+      values: { forecast }
+    } = this.props;
     const rows = [
-      { key: 'price', name: 'Price'},
-      { key: 'quantity', name: 'Quantity'}
+      { key: 'price', name: 'Price' },
+      { key: 'quantity', name: 'Quantity' }
     ];
     forecast.price.forEach((v, index) => {
-
       const price = v || 0;
-      rows[0][`data${index+1}`] = {
+      rows[0][`data${index + 1}`] = {
         price
       };
-      rows[0][`p${index+1}`] = price;
+      rows[0][`p${index + 1}`] = price;
     });
     forecast.quantity.forEach((v, index) => {
-
       const quantity = v || 0;
-      rows[1][`data${index+1}`] = {
+      rows[1][`data${index + 1}`] = {
         quantity
       };
-      rows[1][`p${index+1}`] = quantity;
+      rows[1][`p${index + 1}`] = quantity;
     });
     this.growthRows = rows;
     return rows;
   };
 
-  nameRenderer = (params) => {
+  nameRenderer = params => {
     return <Typography variant="body1">{params.value}</Typography>;
   };
 
-  cellRenderer = (params) => {
-
+  cellRenderer = params => {
     const { classes } = this.props;
-    const value =  <FormattedNumber format="decimal" value={params.value} />;
+    const value = <FormattedNumber format="decimal" value={params.value} />;
     // Determine growth
-    const { column: { colIdx }, rowData } = params.dependentValues;
+    const {
+      column: { colIdx },
+      rowData
+    } = params.dependentValues;
     const isFirst = colIdx === 1;
     const previousValue = rowData[`p${colIdx - 1}`];
-    const formattedGrowth = isFirst ? '--' : this.renderGrowth(params.value, previousValue);
+    const formattedGrowth = isFirst
+      ? '--'
+      : this.renderGrowth(params.value, previousValue);
 
     return (
       <div className={classes.growthValue}>
-        <Typography variant="body2" color={isFirst && rowData.key === 'price' ? 'textSecondary' : 'textPrimary'}>{ value }</Typography>
-        { !isFirst && <div className={classes.percentContainer}><Typography variant="overline" className={classes.percentValue}>{ formattedGrowth }</Typography></div> }
+        <Typography
+          variant="body2"
+          color={
+            isFirst && rowData.key === 'price' ? 'textSecondary' : 'textPrimary'
+          }
+        >
+          {value}
+        </Typography>
+        {!isFirst && (
+          <div className={classes.percentContainer}>
+            <Typography variant="overline" className={classes.percentValue}>
+              {formattedGrowth}
+            </Typography>
+          </div>
+        )}
       </div>
     );
   };
 
   renderGrowth = (currentValue, previousValue) => {
-
-    const { type, value } = this.props.flowForecastingStore.getGrowthChange(currentValue, previousValue);
+    const { type, value } = this.props.flowForecastingStore.getGrowthChange(
+      currentValue,
+      previousValue
+    );
     const format = type === 'percent' ? 'percent' : 'decimal';
 
     const valueSign = value > 0 ? '+' : '';
 
-    const growthIcon = currentValue > previousValue ?
-      <ArrowUpIcon className="up" viewBox="7 6 10 10"/> :
-      currentValue < previousValue ?
-        <ArrowDownIcon className="down" viewBox="7 7 10 10"/> :
-        null;
+    const growthIcon =
+      currentValue > previousValue ? (
+        <ArrowUpIcon className="up" viewBox="7 6 10 10" />
+      ) : currentValue < previousValue ? (
+        <ArrowDownIcon className="down" viewBox="7 7 10 10" />
+      ) : null;
 
-    return <React.Fragment>
-      {growthIcon}{valueSign}<FormattedNumber format={format} value={value} />
-    </React.Fragment>;
+    return (
+      <React.Fragment>
+        {growthIcon}
+        {valueSign}
+        <FormattedNumber format={format} value={value} />
+      </React.Fragment>
+    );
   };
 
   onRowUpdated = ({ rowIdx, cellKey, updated }) => {
-
-    const { values: { forecast } } = this.props;
+    const {
+      values: { forecast }
+    } = this.props;
     const dataIndex = cellKey.substr(1) - 1;
     const growthKey = this.growthKeys[rowIdx]; // map row index to forecasting key (cash, recognition, invoice
     const rowValues = forecast[growthKey]; // copy existing row data
@@ -232,13 +268,23 @@ class Growth extends React.Component {
     const type = 'flat';
     const oldValue = parseFloat(rowValues[dataIndex]) || 0;
     const priorPeriodValue = parseFloat(rowValues[dataIndex - 1]) || 0;
-    const evaluatedValue = this.isValidExpression(updated) ? this.evaluateExpression(updated, priorPeriodValue) : updated;
+    const evaluatedValue = this.isValidExpression(updated)
+      ? this.evaluateExpression(updated, priorPeriodValue)
+      : updated;
     // "or zero" prevents NaN from spreading to viewModel and breaking totals
     let value = Math.max(0, parseFloat(evaluatedValue));
     // round to 2 decimal digits
     value = Math.round(value * 100) / 100;
-    if (this.isValidNumber(value) && value !== oldValue && typeof this.props.onRowUpdated === 'function') {
-      this.props.onRowUpdated({ value, type, priorPeriodValue }, growthKey, dataIndex);
+    if (
+      this.isValidNumber(value) &&
+      value !== oldValue &&
+      typeof this.props.onRowUpdated === 'function'
+    ) {
+      this.props.onRowUpdated(
+        { value, type, priorPeriodValue },
+        growthKey,
+        dataIndex
+      );
     }
   };
 
@@ -251,26 +297,23 @@ class Growth extends React.Component {
   }
 
   isValidExpression(value) {
-
     return RE_EXPRESSION.test(value) && !RE_UNSAFE_EXPRESSION.test(value);
   }
 
   evaluateExpression(value, oldValue) {
-    const parsedExpression = String(value).replace(/[+\-0-9.]+%/g, (v) => {
+    const parsedExpression = String(value).replace(/[+\-0-9.]+%/g, v => {
       const percent = parseFloat(v);
-      return (100 + percent) * oldValue / 100;
+      return ((100 + percent) * oldValue) / 100;
     });
     return eval(parsedExpression);
   }
 
   getCellActions = (column, rowData, rowIdx) => {
-
     const { classes } = this.props;
     if (column.key === 'name') {
-
       return [
         {
-          icon: (<MoreVertIcon className={classes.cellActionIcon}/>),
+          icon: <MoreVertIcon className={classes.cellActionIcon} />,
           callback: this.onShowGrowthMenu(rowIdx)
         }
       ];
@@ -278,48 +321,49 @@ class Growth extends React.Component {
   };
 
   onShowGrowthMenu = rowIdx => event => {
-
     const { viewStore } = this.props;
     viewStore.setSelected({ rowIdx });
     viewStore.toggleFlowGrowthContextMenu(event.currentTarget);
   };
 
   onShowAutofill = () => {
-
     const { viewStore } = this.props;
     viewStore.toggleAutofillGrowthDialog();
     viewStore.toggleFlowGrowthContextMenu();
   };
 
-  onApplyGrowth = (schedule) => {
-    const { values, viewStore, flowForecastingStore, setFieldValue } = this.props;
+  onApplyGrowth = schedule => {
+    const {
+      values,
+      viewStore,
+      flowForecastingStore,
+      setFieldValue
+    } = this.props;
 
     const key = viewStore.selected.key;
     flowForecastingStore.setGrowthValues(key, schedule);
-    const forecast = update(
-      values.forecast,
-      {
-        [key]: { $set: schedule }
-      }
-    );
+    const forecast = update(values.forecast, {
+      [key]: { $set: schedule }
+    });
     setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
   };
 
   onClearRowValues = () => {
-    const { values, selectedItem: { rowIdx }, viewStore, setFieldValue } = this.props;
+    const {
+      values,
+      selectedItem: { rowIdx },
+      viewStore,
+      setFieldValue
+    } = this.props;
     const key = rowIdx === 0 ? 'price' : 'quantity';
-    const forecast = update(
-      values.forecast,
-      {
-        [key]: { $set: getZeroArray(values.forecast[key].length) }
-      }
-    );
+    const forecast = update(values.forecast, {
+      [key]: { $set: getZeroArray(values.forecast[key].length) }
+    });
     setFieldValue('forecast', forecast);
     viewStore.toggleFlowGrowthContextMenu();
   };
 
   render() {
-
     const rowCount = this.getRowCount();
 
     if (rowCount) {
@@ -337,7 +381,7 @@ class Growth extends React.Component {
           onRowUpdated={this.onRowUpdated}
           getCellActions={this.getCellActions}
         >
-          { this.getColumns() }
+          {this.getColumns()}
         </Table>
 
         <Menu
@@ -350,7 +394,7 @@ class Growth extends React.Component {
           onClose={this.props.viewStore.toggleFlowGrowthContextMenu}
         >
           <MenuItem onClick={this.onShowAutofill}>Auto-fill...</MenuItem>
-          <Divider/>
+          <Divider />
           <MenuItem onClick={this.onClearRowValues}>Clear values</MenuItem>
         </Menu>
 
@@ -359,7 +403,6 @@ class Growth extends React.Component {
           onClose={this.props.viewStore.toggleAutofillGrowthDialog}
           onConfirm={this.onApplyGrowth}
         />
-
       </React.Fragment>
     );
   }

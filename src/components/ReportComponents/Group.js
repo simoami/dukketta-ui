@@ -1,10 +1,10 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { withStyles }         from '@material-ui/core/styles';
-import SectionRow             from './SectionRow';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+import SectionRow from './SectionRow';
 const styles = theme => ({
   root: {
-    marginBottom: theme.spacing.unit * 3,
+    marginBottom: theme.spacing(3),
     backgroundColor: theme.palette.common.white,
     '&:last-child': {
       marginBottom: 0
@@ -12,11 +12,20 @@ const styles = theme => ({
   }
 });
 
-function Group({ classes, children, title, description, titleWidth, margin, data, collapsible, collapsed }) {
-
+function Group({
+  classes,
+  children,
+  title,
+  description,
+  titleWidth,
+  margin,
+  data,
+  collapsible,
+  collapsed
+}) {
   return (
     <div className={classes.root}>
-      { title &&
+      {title && (
         <SectionRow
           title={title}
           description={description}
@@ -24,11 +33,12 @@ function Group({ classes, children, title, description, titleWidth, margin, data
           margin={margin}
           data={data}
           collapsible={collapsible}
-          collapsed={collapsed}>
+          collapsed={collapsed}
+        >
           {children}
         </SectionRow>
-      }
-      { !title && children}
+      )}
+      {!title && children}
     </div>
   );
 }
@@ -53,6 +63,5 @@ Group.defaultProps = {
   margin: false,
   data: []
 };
-
 
 export default withStyles(styles)(Group);

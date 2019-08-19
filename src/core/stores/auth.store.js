@@ -26,25 +26,6 @@ export default class AuthStore {
     this.notificationStore = notificationStore;
   }
 
-  get targetUrl() {
-    return Cookies.get('targetUrl');
-  }
-
-  setTargetUrl(targetUrl) {
-    // TODO make domain dynamic
-    Cookies.set('targetUrl', targetUrl, {
-      path: '/',
-      domain: 'dukketta.local'
-    });
-  }
-
-  deleteTargetUrl() {
-    Cookies.remove('targetUrl', {
-      path: '/',
-      domain: 'dukketta.local'
-    });
-  }
-
   @action
   login = (email, password) => {
     this.loggingIn = true;
@@ -52,17 +33,16 @@ export default class AuthStore {
 
     this.userStore.clearProfile();
 
-    return UserService.login(email, password)
-      .then(userId => {
-        runInAction(() => {
-          this.me = userId;
-          this.loggingIn = false;
-          this.loggedIn = true;
-          // this.targetUrl = localStorage.getItem('targetUrl');
-          // localStorage.removeItem('targetUrl');
-        });
-      })
-      .then(() => {
+    return (
+      UserService.login(email, password)
+        .then(userId => {
+          runInAction(() => {
+            this.me = userId;
+            this.loggingIn = false;
+            this.loggedIn = true;
+          });
+        })
+        // .then(() => {
         // const profile = this.userStore.profile;
         // if (profile) {
         //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
@@ -72,13 +52,14 @@ export default class AuthStore {
         //   this.userStore.setProfile(profile);
         //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
         // });
-      })
-      .catch(error => {
-        runInAction(() => {
-          this.loggingIn = false;
-          this.error = error;
-        });
-      });
+        // })
+        .catch(error => {
+          runInAction(() => {
+            this.loggingIn = false;
+            this.error = error;
+          });
+        })
+    );
   };
 
   @action
@@ -88,7 +69,6 @@ export default class AuthStore {
     this.loggedIn = false;
     this.userStore.clearProfile();
     Cookies.remove('loggedIn');
-    this.deleteTargetUrl();
     return UserService.logout().then(() => {
       let redirectUrl = `${__CONFIG__.publicUrl.replace(
         '{subdomain}',

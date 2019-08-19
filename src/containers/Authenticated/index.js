@@ -8,7 +8,6 @@ const Authenticated = ({
   loggedIn,
   loggingIn,
   loadingAccounts,
-  setTargetUrl,
   component,
   ...rest
 }) => {
@@ -21,9 +20,8 @@ const Authenticated = ({
         'app'
       )}/login`;
       if (subdomain !== 'app') {
-        const targetUrl = window.location.href;
-        setTargetUrl(targetUrl);
-        redirectUrl = redirectUrl + `?targetUrl=${targetUrl}`;
+        const nextUrl = window.location.href;
+        redirectUrl = redirectUrl + `?next=${nextUrl}`;
       }
       window.location.replace(redirectUrl);
     }
@@ -53,8 +51,6 @@ Authenticated.propTypes = {
   component: PropTypes.func,
   loggedIn: PropTypes.bool,
   loggingIn: PropTypes.bool,
-  targetUrl: PropTypes.string,
-  setTargetUrl: PropTypes.func,
   loadingAccounts: PropTypes.bool,
   getAccounts: PropTypes.func,
   profile: PropTypes.object
@@ -63,8 +59,6 @@ Authenticated.propTypes = {
 const mapStateToProps = stores => ({
   loggingIn: stores.authStore.loggingIn,
   loggedIn: stores.authStore.loggedIn,
-  targetUrl: stores.authStore.targetUrl,
-  setTargetUrl: stores.authStore.setTargetUrl,
   loadingAccounts: stores.accountStore.busy,
   getAccounts: stores.accountStore.getUserAccounts,
   profile: stores.userStore.profile

@@ -21,7 +21,7 @@ const styles = theme => ({
     }
   },
   container: {
-    margin: `${theme.spacing.unit}px 0`,
+    margin: theme.spacing(1, 0),
     minWidth: 100
   },
   options: {
@@ -31,30 +31,29 @@ const styles = theme => ({
   button: {
     display: 'flex',
     border: 0,
-    margin: `${theme.spacing.unit / 2}px ${theme.spacing.unit * 2}px`
+    margin: theme.spacing(0.5, 2)
   },
   label: {
     lineHeight: '32px',
-    padding: `0 ${theme.spacing.unit}px`
+    padding: theme.spacing(0, 1)
   },
   divider: {
-    marginTop: theme.spacing.unit,
-    marginBottom: theme.spacing.unit
+    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(1)
   }
 });
 
 class PeriodButton extends React.Component {
-
   state = {
     anchorEl: null
   };
 
   onClick = event => {
-    this.setState({ anchorEl: event.currentTarget })
+    this.setState({ anchorEl: event.currentTarget });
   };
 
   onClose = () => {
-    this.setState({ anchorEl: null })
+    this.setState({ anchorEl: null });
   };
 
   onSet = period => () => {
@@ -66,24 +65,24 @@ class PeriodButton extends React.Component {
 
   getValues() {
     const periods = [
-      { value: 'yearly', label: 'Yearly'},
-      { value: 'quarterly', label: 'Quarterly'},
-      { value: 'monthly', label: 'Monthly'},
-      { value: '--'}
+      { value: 'yearly', label: 'Yearly' },
+      { value: 'quarterly', label: 'Quarterly' },
+      { value: 'monthly', label: 'Monthly' },
+      { value: '--' }
     ];
 
     const { startYear, years } = this.props;
 
     for (let i = 0; i < years; i++) {
-      periods.push(
-        { value: i + 1, label: startYear > 0 ? startYear + i : `Y${i + 1}`},
-      );
+      periods.push({
+        value: i + 1,
+        label: startYear > 0 ? startYear + i : `Y${i + 1}`
+      });
     }
     return periods;
   }
 
   render() {
-
     const { classes, className, value } = this.props;
     const { anchorEl } = this.state;
 
@@ -110,11 +109,18 @@ class PeriodButton extends React.Component {
           TransitionComponent={Fade}
         >
           <div className={classes.container}>
-            <Typography variant="caption" className={classes.label}>Select Period</Typography>
+            <Typography variant="caption" className={classes.label}>
+              Select Period
+            </Typography>
             <div className={classes.options}>
               {values.map((data, index) => {
                 if (data.value === '--') {
-                  return (<Divider key={`period-button-${index}`} className={classes.divider} />)
+                  return (
+                    <Divider
+                      key={`period-button-${index}`}
+                      className={classes.divider}
+                    />
+                  );
                 }
                 const selected = data.value === value;
                 return (

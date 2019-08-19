@@ -1,11 +1,11 @@
-import React                from 'react';
-import MuiDrawer            from '@material-ui/core/Drawer';
-import PropTypes            from 'prop-types';
-import { withStyles }       from '@material-ui/core/styles';
-import { inject }           from 'mobx-react';
-import blueGrey             from '@material-ui/core/colors/blueGrey';
-import IconButton           from '@material-ui/core/IconButton';
-import CloseIcon            from '@material-ui/icons/Close';
+import React from 'react';
+import MuiDrawer from '@material-ui/core/Drawer';
+import PropTypes from 'prop-types';
+import { withStyles } from '@material-ui/core/styles';
+import { inject } from 'mobx-react';
+import blueGrey from '@material-ui/core/colors/blueGrey';
+import IconButton from '@material-ui/core/IconButton';
+import CloseIcon from '@material-ui/icons/Close';
 
 /* component styles */
 const styles = theme => ({
@@ -31,13 +31,13 @@ const styles = theme => ({
     }
   },
   gutters: {
-    paddingLeft: theme.spacing.unit * 3,
-    paddingRight: theme.spacing.unit * 3
+    paddingLeft: theme.spacing(3),
+    paddingRight: theme.spacing(3)
   },
   toolbar: {
     display: 'flex',
     alignItems: 'center',
-    paddingLeft: theme.spacing.unit / 2,
+    paddingLeft: theme.spacing(1 / 2),
     backgroundColor: theme.palette.primary.main,
     color: blueGrey[200],
     minHeight: theme.mixins.toolbar.minHeight
@@ -49,14 +49,12 @@ const styles = theme => ({
 
 @inject('viewStore')
 class Drawer extends React.PureComponent {
-
   onClose = () => {
     this.props.viewStore.toggleMobileDrawer();
   };
   render() {
-
     /* eslint-disable no-unused-vars */
-    const {children, classes, variant, viewStore, ...props} = this.props;
+    const { children, classes, variant, viewStore, ...props } = this.props;
 
     return (
       <MuiDrawer
@@ -75,12 +73,10 @@ class Drawer extends React.PureComponent {
             className={classes.close}
             onClick={this.onClose}
           >
-            <CloseIcon className={classes.icon}/>
+            <CloseIcon className={classes.icon} />
           </IconButton>
         </div>
-        <div className={classes.drawerSections}>
-          {children}
-        </div>
+        <div className={classes.drawerSections}>{children}</div>
       </MuiDrawer>
     );
   }
@@ -94,4 +90,4 @@ Drawer.defaultProps = {
   width: 240
 };
 
-export default withStyles(styles, { name: 'Drawer'})(Drawer);
+export default withStyles(styles, { name: 'Drawer' })(Drawer);

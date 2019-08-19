@@ -1,7 +1,10 @@
 import { getIn } from 'formik';
 
-export const fieldToTextField = ({ field, form: { touched, errors, isSubmitting }, ...props }, { disabled = false, helperText, ...otherProps} = {}) => {
-  const {name} = field;
+export const fieldToTextField = (
+  { field, form: { touched, errors, isSubmitting }, ...props },
+  { disabled = false, helperText, ...otherProps } = {}
+) => {
+  const { name } = field;
 
   const fieldError = getIn(errors, name);
   const showError = getIn(touched, name) && !!fieldError;
@@ -15,19 +18,32 @@ export const fieldToTextField = ({ field, form: { touched, errors, isSubmitting 
   };
 };
 
-export const fieldToCheckbox = ({ field, form: { isSubmitting }, disabled = false, ...props }) => {
-
+export const fieldToCheckbox = ({
+  field,
+  form: { isSubmitting },
+  disabled = false,
+  ...props
+}) => {
   return {
     ...props,
     ...field,
     // TODO handle indeterminate
     disabled: isSubmitting || disabled,
-    checked: field.value ? 'checked' : '',
+    checked: field.value,
     value: field.value ? 'checked' : ''
   };
 };
 
-export const fieldToMonthField = ({ field, form: { touched, errors, isSubmitting, setFieldValue }, ...props }, { disabled = false, getStringValue, getOffset, helperText,...otherProps } = {}) => {
+export const fieldToMonthField = (
+  { field, form: { touched, errors, isSubmitting, setFieldValue }, ...props },
+  {
+    disabled = false,
+    getStringValue,
+    getOffset,
+    helperText,
+    ...otherProps
+  } = {}
+) => {
   const { name } = field;
   const onChange = e => {
     const value = getOffset(e.target.value);

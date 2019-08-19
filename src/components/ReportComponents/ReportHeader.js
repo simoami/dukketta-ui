@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {withStyles} from '@material-ui/core/styles';
+import { withStyles } from '@material-ui/core/styles';
 
 import Typography from '@material-ui/core/Typography';
 import Divider from '@material-ui/core/Divider';
@@ -10,12 +10,12 @@ const styles = theme => ({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
-    paddingTop: theme.spacing.unit * 3,
-    paddingBottom: theme.spacing.unit * 2
+    paddingTop: theme.spacing(3),
+    paddingBottom: theme.spacing(2)
   },
   title: {},
   subtitle: {
-    marginTop: theme.spacing.unit * 2,
+    marginTop: theme.spacing(2),
     fontWeight: theme.typography.fontWeightRegular,
     textTransform: 'uppercase'
   },
@@ -23,7 +23,7 @@ const styles = theme => ({
     color: theme.palette.text.secondary
   },
   divider: {
-    marginTop: theme.spacing.unit * 2,
+    marginTop: theme.spacing(2),
     width: '15%',
     height: 2
   }
@@ -35,14 +35,27 @@ const alignment = {
   right: 'flex-end'
 };
 
-function ReportHeader({classes, title, subtitle, meta, noDivider, align }) {
-
+function ReportHeader({ classes, title, subtitle, meta, noDivider, align }) {
   return (
     <div className={classes.root} style={{ alignItems: alignment[align] }}>
-      { title && <Typography className={classes.title} variant="h5">{title}</Typography> }
-      { subtitle && <Typography className={classes.subtitle} variant="body1">{subtitle}</Typography> }
-      { meta && <Typography className={classes.meta} variant="caption">{meta}</Typography> }
-      { (noDivider !== true && align === 'center') && <Divider className={classes.divider}/> }
+      {title && (
+        <Typography className={classes.title} variant="h5">
+          {title}
+        </Typography>
+      )}
+      {subtitle && (
+        <Typography className={classes.subtitle} variant="body1">
+          {subtitle}
+        </Typography>
+      )}
+      {meta && (
+        <Typography className={classes.meta} variant="caption">
+          {meta}
+        </Typography>
+      )}
+      {noDivider !== true && align === 'center' && (
+        <Divider className={classes.divider} />
+      )}
     </div>
   );
 }

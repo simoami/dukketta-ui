@@ -1,15 +1,15 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
+import React from 'react';
+import PropTypes from 'prop-types';
 import { inject, observer } from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-import { darken }       from '@material-ui/core/styles/colorManipulator';
+import { withStyles } from '@material-ui/core/styles';
+import { darken } from '@material-ui/core/styles/colorManipulator';
 
 // Components
 import { FormattedMessage } from 'react-intl';
-import Button               from '@material-ui/core/Button';
-import { NavLink }          from 'react-router-dom';
-import SettingsIcon         from '@material-ui/icons/Settings';
-import Tooltip              from '@material-ui/core/Tooltip';
+import Button from '@material-ui/core/Button';
+import { NavLink } from 'react-router-dom';
+import SettingsIcon from '@material-ui/icons/Settings';
+import Tooltip from '@material-ui/core/Tooltip';
 
 const angleWidth = 10;
 const styles = theme => ({
@@ -25,7 +25,7 @@ const styles = theme => ({
     paddingRight: 14,
     paddingTop: 0,
     paddingBottom: 0,
-    marginRight: theme.spacing.unit / 2,
+    marginRight: theme.spacing(1 / 2),
     minWidth: 0,
     minHeight: 0,
     '&.active': {
@@ -100,20 +100,29 @@ const styles = theme => ({
     },
     '&:last-of-type': {
       borderRadius: '0 2px 2px 0',
-      marginRight: theme.spacing.unit / 2,
+      marginRight: theme.spacing(1 / 2),
       paddingRight: 15,
       '&:after': {
         display: 'none'
       }
     },
     '&:hover': {
-      backgroundColor: darken(theme.standards.colors.gray[200], theme.palette.tonalOffset),
+      backgroundColor: darken(
+        theme.standards.colors.gray[200],
+        theme.palette.tonalOffset
+      ),
       '&:before': {
-        borderColor: darken(theme.standards.colors.gray[200], theme.palette.tonalOffset),
+        borderColor: darken(
+          theme.standards.colors.gray[200],
+          theme.palette.tonalOffset
+        ),
         borderLeftColor: 'transparent'
       },
       '&:after': {
-        borderLeftColor: darken(theme.standards.colors.gray[200], theme.palette.tonalOffset)
+        borderLeftColor: darken(
+          theme.standards.colors.gray[200],
+          theme.palette.tonalOffset
+        )
       }
     },
     '&.active': {
@@ -131,23 +140,39 @@ const styles = theme => ({
       },
 
       '&:hover': {
-        backgroundColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset),
-        borderColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset),
+        backgroundColor: darken(
+          theme.standards.colors.gray[1000],
+          theme.palette.tonalOffset
+        ),
+        borderColor: darken(
+          theme.standards.colors.gray[1000],
+          theme.palette.tonalOffset
+        ),
         color: theme.palette.common.white,
         textDecoration: 'none',
 
         '&:before': {
-          borderColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset),
+          borderColor: darken(
+            theme.standards.colors.gray[1000],
+            theme.palette.tonalOffset
+          ),
           borderLeftColor: 'transparent'
         },
 
         '&:after': {
-          borderLeftColor: darken(theme.standards.colors.gray[1000], theme.palette.tonalOffset)
+          borderLeftColor: darken(
+            theme.standards.colors.gray[1000],
+            theme.palette.tonalOffset
+          )
         }
       }
     }
   }
 });
+
+const AdapterNavLink = React.forwardRef((props, ref) => (
+  <NavLink innerRef={ref} {...props} />
+));
 
 const mapStateToProps = stores => ({
   flowStore: stores.flowStore,
@@ -157,30 +182,43 @@ const mapStateToProps = stores => ({
 @inject(mapStateToProps)
 @observer
 class FlowTabs extends React.Component {
-
   render() {
-
     const { classes, match } = this.props;
 
     return (
       <div className={classes.root}>
         <div className={classes.tabs}>
-          <Button component={NavLink} to={`${match.url}`} exact className={classes.tab}>
+          <Button
+            component={AdapterNavLink}
+            to={`${match.url}`}
+            exact
+            className={classes.tab}
+          >
             <FormattedMessage id="flows.assumptions.title" />
           </Button>
-          <Button component={NavLink} to={`${match.url}/output`} className={classes.tab}>
+          <Button
+            component={AdapterNavLink}
+            to={`${match.url}/output`}
+            className={classes.tab}
+          >
             <FormattedMessage id="flows.output.title" />
           </Button>
         </div>
-        <Button component={NavLink} to={`${match.url}/settings`} className={classes.settings}>
-          <Tooltip placement="top" title={<FormattedMessage id="flows.settings.title" />}>
-            <SettingsIcon/>
+        <Button
+          component={AdapterNavLink}
+          to={`${match.url}/settings`}
+          className={classes.settings}
+        >
+          <Tooltip
+            placement="top"
+            title={<FormattedMessage id="flows.settings.title" />}
+          >
+            <SettingsIcon />
           </Tooltip>
         </Button>
       </div>
     );
   }
-
 }
 
 FlowTabs.propTypes = {

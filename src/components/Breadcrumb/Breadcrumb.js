@@ -18,8 +18,8 @@ const styles = theme => ({
     display: 'inline-block',
     height: height,
     lineHeight: `${height}px`,
-    marginLeft: theme.spacing.unit / 2,
-    marginRight: theme.spacing.unit / 2,
+    marginLeft: theme.spacing(1 / 2),
+    marginRight: theme.spacing(1 / 2),
     color: theme.palette.grey[400]
   },
   textSeparator: {
@@ -90,24 +90,29 @@ class Breadcrumb extends React.PureComponent {
     const { classes, separatorText, separator } = this.props;
 
     return items.reduce((arr, v, i, source) => {
-      return i < source.length - 1
-        ? arr.concat(
+      return i < source.length - 1 ? 
+        arr.concat(
           v,
-          this.getSeparator(separator ? {
-            key: `separator-${i}`,
-            className: classes.separator
-          } : {
-            key: `separator-${i}`,
-            className: classNames(classes.separator, classes.textSeparator),
-            separatorText
-          })
-        )
-        : arr.concat(v);
+          this.getSeparator(
+            separator ? 
+              {
+                key: `separator-${i}`,
+                className: classes.separator
+              } : 
+              {
+                key: `separator-${i}`,
+                className: classNames(
+                  classes.separator,
+                  classes.textSeparator
+                ),
+                separatorText
+              }
+          )
+        ) : arr.concat(v);
     }, []);
   }
 
   render() {
-
     /* eslint-disable no-unused-vars */
     const {
       classes,

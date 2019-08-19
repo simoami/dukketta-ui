@@ -12,8 +12,8 @@ import Typography                          from '@material-ui/core/Typography';
 
 const styles = theme => ({
   root: theme.mixins.gutters({
-    paddingTop: theme.spacing.unit * 2,
-    paddingBottom: theme.spacing.unit * 2
+    paddingTop: theme.spacing(2),
+    paddingBottom: theme.spacing(2)
   }),
   scrollContainer: {
     overflow: 'auto'
@@ -21,15 +21,15 @@ const styles = theme => ({
   sectionWrapper: {
     display: 'inline-block',
     position: 'relative',
-    paddingTop: theme.spacing.unit * 5,
-    marginBottom: theme.spacing.unit * 2,
+    paddingTop: theme.spacing(5),
+    marginBottom: theme.spacing(2),
     '& [data-sticky-horizontal]': {
       position: 'absolute',
       top: 0
     }
   },
   tableWrapper: {
-    marginTop: theme.spacing.unit ,
+    marginTop: theme.spacing(1),
     borderBottom: `1px solid ${theme.palette.divider}`,
     display: 'inline-flex'
   },
@@ -57,7 +57,7 @@ const styles = theme => ({
     height: 40
   },
   actionBar: {
-    marginTop: theme.spacing.unit
+    marginTop: theme.spacing(1)
   }
 });
 
@@ -120,7 +120,7 @@ class FlowPricing extends React.Component {
 
     return (
       <div className={classes.root}>
-        <Grid container spacing={24}>
+        <Grid container spacing={3}>
 
           <Grid item xs={12} onScroll={this.onScroll} className={classes.scrollContainer}>
 

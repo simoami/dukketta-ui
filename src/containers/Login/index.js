@@ -7,6 +7,7 @@ import { makeStyles } from '@material-ui/styles';
 import { FormattedMessage, injectIntl } from 'react-intl';
 import { LoginSchema } from 'core/helpers/validations';
 import { fieldToTextField } from 'core/helpers/form';
+import { getQueryParam } from 'core/helpers/common';
 // Components
 import { Formik, Form, Field } from 'formik';
 import Paper from '@material-ui/core/Paper';
@@ -89,11 +90,9 @@ const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
   };
 
   if (profile) {
-    let redirectUrl;
-    if (authStore.targetUrl) {
-      redirectUrl = authStore.targetUrl;
-      authStore.deleteTargetUrl();
-      window.location.replace(redirectUrl);
+    const nextUrl = getQueryParam('next');
+    if (nextUrl) {
+      window.location.replace(nextUrl);
       return null;
     }
     // return null;
