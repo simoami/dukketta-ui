@@ -6,9 +6,10 @@ export const ProjectSchema = Yup.object({
   name: Yup.string()
     .default('')
     .required(),
-  description: Yup.string().default(''),
-  startPeriod: Yup.string()
+  description: Yup.string()
     .nullable()
+    .default(''),
+  startPeriod: Yup.string()
     .default(() => stringDateWithOffset(new Date(), 1))
     .required(),
   currency: Yup.string()
@@ -32,10 +33,10 @@ export const EntitySchema = Yup.object({
   name: Yup.string()
     .default('')
     .required(),
-  description: Yup.string().default(''),
-  projectId: Yup.string()
+  description: Yup.string()
     .nullable()
-    .required(),
+    .default(''),
+  projectId: Yup.string().required(),
   createDefaultGroup: Yup.bool().default(true)
 }).noUnknown();
 
@@ -94,7 +95,9 @@ export const FlowSchema = Yup.object({
   name: Yup.string()
     .default('')
     .required(),
-  description: Yup.string().default(''),
+  description: Yup.string()
+    .nullable()
+    .default(''),
   type: Yup.string()
     .oneOf(['inflow', 'outflow', 'loan'])
     .required(),
