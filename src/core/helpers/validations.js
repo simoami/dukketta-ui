@@ -199,7 +199,9 @@ export const FlowSchema = Yup.object({
     if (!value) return true;
     const nearZero = 0.0000001;
     const { seasonality } = value;
-    if (!seasonality || !seasonality.length) {
+    // this allows nullable to work, for FlowModal, which submits a flow without seasonality
+    if (!Array.isArray(seasonality)) return true;
+    if (!seasonality.length) {
       return this.createError({
         path: 'seasonality',
         message: 'Seasonality data is missing'

@@ -244,7 +244,7 @@ class FlowTemplate extends React.Component {
       case 'outflow':
         return <OutflowIcon className={classes.outflow} />;
       case 'inflow':
-        return <InflowIcon className={classes.outflow} />;
+        return <InflowIcon className={classes.inflow} />;
       case 'loan':
         return <InflowIcon className={classes.loan} />;
       default:
@@ -349,9 +349,7 @@ class FlowTemplate extends React.Component {
                         <Typography variant="body2">
                           {(
                             <FormattedMessage
-                              id={`flows.common.cashFlow.${
-                                selectedPreset.cashFlow
-                              }`}
+                              id={`flows.common.cashFlow.${selectedPreset.cashFlow}`}
                             />
                           ) || '–'}
                         </Typography>
@@ -363,9 +361,7 @@ class FlowTemplate extends React.Component {
                         <Typography variant="body2">
                           {(
                             <FormattedMessage
-                              id={`flows.common.profitLoss.${
-                                selectedPreset.profitLoss
-                              }`}
+                              id={`flows.common.profitLoss.${selectedPreset.profitLoss}`}
                             />
                           ) || '–'}
                         </Typography>
@@ -377,9 +373,7 @@ class FlowTemplate extends React.Component {
                         <Typography variant="body2">
                           {(
                             <FormattedMessage
-                              id={`flows.common.balanceSheet.${
-                                selectedPreset.balanceSheet
-                              }`}
+                              id={`flows.common.balanceSheet.${selectedPreset.balanceSheet}`}
                             />
                           ) || '–'}
                         </Typography>
