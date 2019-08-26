@@ -19,8 +19,7 @@ export default class UserStore {
   @observable loading = false;
   @observable processing = false;
 
-  constructor(authStore, notificationStore) {
-    this.authStore = authStore;
+  constructor(notificationStore) {
     this.notificationStore = notificationStore;
   }
 
@@ -42,10 +41,6 @@ export default class UserStore {
         runInAction(() => {
           this.loading = false;
           this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
         });
       }
     );
