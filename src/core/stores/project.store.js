@@ -53,12 +53,12 @@ export default class ProjectStore {
   }
 
   @action.bound
-  getById(id) {
+  getById(id, options) {
     this.loading = true;
-    this.item = null;
+    // this.item = null;
     this.error = null;
 
-    return ProjectService.getById(id).then(
+    return ProjectService.getById(id, options).then(
       data => {
         runInAction(() => {
           this.loading = false;
@@ -128,6 +128,32 @@ export default class ProjectStore {
           this.notificationStore.info(
             `Project "${project.name}" successfully updated`
           );
+        });
+      },
+      error => {
+        runInAction(() => {
+          this.updating = false;
+          this.error = error;
+          if (error.statusCode === 401) {
+            this.authStore.requireLogin();
+            return;
+          }
+          this.notificationStore.error(error.message);
+        });
+      }
+    );
+  }
+
+  @action.bound
+  updateVisibility(item) {
+    this.updating = true;
+    this.error = null;
+
+    return ProjectService.updateVisibility(item).then(
+      () => {
+        runInAction(() => {
+          this.updating = false;
+          this.notificationStore.info('Visibility updated');
         });
       },
       error => {

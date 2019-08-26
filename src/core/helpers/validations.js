@@ -172,11 +172,13 @@ export const FlowSchema = Yup.object({
   forecast: FlowForecastSchema.when('type', (type, schema) => {
     return type === 'loan' ? schema.nullable() : schema.required();
   }),
-  seasonality: Yup.array(
-    Yup.number()
-      .min(0)
-      .max(100)
-  ).nullable(),
+  seasonality: Yup.array()
+    .of(
+      Yup.number()
+        .min(0)
+        .max(100)
+    )
+    .nullable(),
   loanData: LoanDataSchema.when('type', (type, schema) => {
     return type === 'loan' ? schema.required() : schema.strip();
   }),
@@ -191,7 +193,33 @@ export const FlowSchema = Yup.object({
     .required(),
   userId: Yup.string().nullable()
   // .required() // Backend should override userId with current user on create
-}).noUnknown();
+})
+  .noUnknown()
+  .test('seasonality', function(value) {
+    if (!value) return true;
+    const nearZero = 0.0000001;
+    const { seasonality } = value;
+    // this allows nullable to work, for FlowModal, which submits a flow without seasonality
+    if (!Array.isArray(seasonality)) return true;
+    if (!seasonality.length) {
+      return this.createError({
+        path: 'seasonality',
+        message: 'Seasonality data is missing'
+      });
+    }
+    const sum = seasonality.reduce((a, b) => a + b);
+    const sumValid =
+      sum > 0 && Math.abs(sum - 100 * (seasonality.length / 12)) < nearZero;
+    const lengthValid = seasonality.length > 0 && seasonality.length % 12 === 0;
+    const valid = sumValid && lengthValid;
+    return (
+      valid ||
+      this.createError({
+        path: 'seasonality',
+        message: 'Rows should sum up to 100%'
+      })
+    );
+  });
 
 export const FlowModalSchema = Yup.object({
   flow: FlowSchema,

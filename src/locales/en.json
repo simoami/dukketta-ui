@@ -22,6 +22,12 @@
   "common.labels.flow": "Flow",
   "common.labels.group": "Flow Group",
   "common.labels.options": "Options",
+  "common.labels.createdBy": "Created By",
+  "common.labels.updatedBy": "Updated By",
+  "common.labels.createdOn": "Created On",
+  "common.labels.updatedOn": "Updated On",
+  "common.labels.version": "Version",
+
   "common.instructions.valueRequired": "Must specify a value",
   "common.instructions.selectOption": "Select an option",
   "common.instructions.provideName": "Provide a name",
@@ -124,13 +130,25 @@
   "flows.addFlow.settings.noGroups": "No flow groups. Add one?",
   "flows.addFlow.settings.addGroup": "Add new group",
 
-  "flows.forecasting.title": "Forecasting",
+  "flows.assumptions.forecating": "Forecasting",
+  "flows.assumptions.growth": "Growth",
+  "flows.assumptions.priceGrowth": "Price Growth",
+  "flows.assumptions.quantityGrowth": "Quantity Growth",
+  "flows.assumptions.seasonality": "Seasonality",
 
   "flows.output.title": "Output",
 
-  "projects.addProject.title": "Add Project",
-  "projects.addProject.templates.title": "Templates",
-  "projects.addProject.properties.title": "Properties",
+  "projects.projects.modal.new.title": "New Project",
+  "projects.projects.modal.edit.title": "Edit Project",
+  "projects.projects.modal.templates.title": "Templates",
+  "projects.projects.modal.properties.title": "Properties",
+
+  "project.forecastYears": "Years to forecast",
+  "project.startPeriod": "Starting Period",
+  "project.currency": "Currency",
+  "project.currencies.usd": "USD - US Dollars",
+  "project.currencies.eur": "EUR - Euros",
+  "project.fiscalStartMonth": "Fiscal Start Month",
 
   "account.navigation.title": "Account",
   "account.navigation.profile": "Profile",

@@ -17,10 +17,11 @@ export function getAll() {
   ).then(handleResponse);
 }
 
-export function getById(id) {
+export function getById(id, options = {}) {
   const requestOptions = {
     method: 'GET',
-    headers: authHeader()
+    headers: authHeader(),
+    ...options
   };
 
   return cachingFetch(
@@ -52,6 +53,19 @@ export function update(project) {
     `${serverUrl}/projects/${project.id}?include=entities`,
     requestOptions
   ).then(handleResponse);
+}
+
+export function updateVisibility(data) {
+  const { id, visible } = data;
+  const requestOptions = {
+    method: 'PUT',
+    headers: { ...authHeader(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ visible })
+  };
+
+  return fetch(`${serverUrl}/projects/${id}/visibility`, requestOptions).then(
+    handleResponse
+  );
 }
 
 export function deleteById(id) {

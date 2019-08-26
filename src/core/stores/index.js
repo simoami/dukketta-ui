@@ -13,7 +13,6 @@ import FlowStore from './flow.store';
 import FlowPresetStore from './flow-preset.store';
 import FlowPricingStore from './flow-pricing.store';
 import FlowForecastingStore from './flow-forecasting.store';
-import FlowSeasonalityStore from './flow-seasonality.store';
 import ReportStore from './report.store';
 
 // Force strict mode so mutations are only allowed within actions.
@@ -47,10 +46,6 @@ export const flowPricingStore = new FlowPricingStore(
   authStore
 );
 export const flowForecastingStore = new FlowForecastingStore(
-  notificationStore,
-  authStore
-);
-export const flowSeasonalityStore = new FlowSeasonalityStore(
   notificationStore,
   authStore
 );
