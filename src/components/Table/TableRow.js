@@ -10,7 +10,7 @@ import { lighten } from '@material-ui/core/styles/colorManipulator';
 
 const useStyles = makeStyles(theme => ({
   bodyRow: {
-    display: 'flex',
+    // display: 'flex',
     boxSizing: 'border-box',
     transition: 'background-color 0.1s',
     minWidth: '100%'
@@ -143,8 +143,8 @@ const TableRow = ({
 
   let style = {
     width: getTotalWidth(),
-    height: height,
-    contain: 'layout'
+    height
+    // contain: 'layout'
   };
 
   const events = {

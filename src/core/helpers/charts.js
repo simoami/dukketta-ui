@@ -39,13 +39,21 @@ const defaultFormatter = value =>
 export const CustomTooltip = props => {
   const classes = useStyles();
 
-  const { active, payload, label, separator, formatter } = props;
+  const {
+    active,
+    payload,
+    label,
+    separator,
+    formatter,
+    transform = p => p
+  } = props;
   if (active) {
+    const transformedPayload = transform(payload);
     return (
       <div className={classes.customTooltip}>
-        <div className={classes.customTooltipHeader}>{label}</div>
+        {label && <div className={classes.customTooltipHeader}>{label}</div>}
         <ul className={classes.customTooltipBody}>
-          {(payload || []).map((entry, i) => {
+          {(transformedPayload || []).map((entry, i) => {
             const finalFormatter =
               entry.formatter || formatter || defaultFormatter;
             let { name, value } = entry;

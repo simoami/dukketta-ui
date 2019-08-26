@@ -1,15 +1,15 @@
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { compose }            from 'recompose';
-import { withStyles }         from '@material-ui/core/styles';
-import { injectIntl }         from 'react-intl';
-import isEqual                from 'lodash.isequal';
+import React from 'react';
+import PropTypes from 'prop-types';
+import { compose } from 'recompose';
+import { withStyles } from '@material-ui/core/styles';
+import { injectIntl } from 'react-intl';
+import isEqual from 'lodash.isequal';
 
-import classnames             from 'classnames';
-import { copy, isFunction }   from 'core/helpers/common';
+import classnames from 'classnames';
+import { copy, isFunction } from 'core/helpers/common';
 import { isColPinnedToSide, isColPinned } from './utils/ColumnUtils';
-import SimpleCellRenderer     from './renderers/SimpleCellRenderer';
-import EditorContainer        from './editors/EditorContainer';
+import SimpleCellRenderer from './renderers/SimpleCellRenderer';
+import EditorContainer from './editors/EditorContainer';
 import CellAction from './CellAction';
 
 const styles = theme => ({
@@ -77,8 +77,6 @@ const styles = theme => ({
   }
 });
 
-
-
 const ExcelColumnShape = {
   headerName: PropTypes.node.isRequired,
   key: PropTypes.string.isRequired,
@@ -97,7 +95,6 @@ const CellMetaDataShape = {
 };
 
 class TableCell extends React.Component {
-
   static propTypes = {
     rowIdx: PropTypes.number.isRequired,
     idx: PropTypes.number.isRequired,
@@ -110,7 +107,12 @@ class TableCell extends React.Component {
     height: PropTypes.number,
     tabIndex: PropTypes.number,
     column: PropTypes.shape(ExcelColumnShape).isRequired,
-    value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.object, PropTypes.bool]),
+    value: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+      PropTypes.object,
+      PropTypes.bool
+    ]),
     isRowSelected: PropTypes.bool,
     cellMetaData: PropTypes.shape(CellMetaDataShape).isRequired,
     className: PropTypes.string,
@@ -143,7 +145,10 @@ class TableCell extends React.Component {
 
   componentWillReceiveProps(nextProps) {
     this.setState({
-      isCellValueChanging: this.props.isCellValueChanging(this.props.value, nextProps.value),
+      isCellValueChanging: this.props.isCellValueChanging(
+        this.props.value,
+        nextProps.value
+      ),
       isLockChanging: this.props.column.pinned !== nextProps.column.pinned
     });
   }
@@ -175,39 +180,48 @@ class TableCell extends React.Component {
   //   return shouldUpdate;
   // }
 
-  onCellFocus = (e) => {
+  onCellFocus = e => {
     let meta = this.props.cellMetaData;
     if (meta != null && isFunction(meta.onCellFocus)) {
-      meta.onCellFocus({
-        rowIdx: this.props.rowIdx,
-        idx: this.props.idx,
-        absoluteIdx: this.props.absoluteIdx,
-        pinned: this.props.column.pinned || false
-      }, e);
+      meta.onCellFocus(
+        {
+          rowIdx: this.props.rowIdx,
+          idx: this.props.idx,
+          absoluteIdx: this.props.absoluteIdx,
+          pinned: this.props.column.pinned || false
+        },
+        e
+      );
     }
   };
 
-  onCellClick = (e) => {
+  onCellClick = e => {
     let meta = this.props.cellMetaData;
     if (meta != null && isFunction(meta.onCellClick)) {
-      meta.onCellClick({
-        rowIdx: this.props.rowIdx,
-        idx: this.props.idx,
-        absoluteIdx: this.props.absoluteIdx,
-        pinned: this.props.column.pinned || false
-      }, e);
+      meta.onCellClick(
+        {
+          rowIdx: this.props.rowIdx,
+          idx: this.props.idx,
+          absoluteIdx: this.props.absoluteIdx,
+          pinned: this.props.column.pinned || false
+        },
+        e
+      );
     }
   };
 
-  onCellDoubleClick = (e) => {
+  onCellDoubleClick = e => {
     let meta = this.props.cellMetaData;
     if (meta != null && isFunction(meta.onCellDoubleClick)) {
-      meta.onCellDoubleClick({
-        rowIdx: this.props.rowIdx,
-        idx: this.props.idx,
-        absoluteIdx: this.props.absoluteIdx,
-        pinned: this.props.column.pinned || false
-      }, e);
+      meta.onCellDoubleClick(
+        {
+          rowIdx: this.props.rowIdx,
+          idx: this.props.idx,
+          absoluteIdx: this.props.absoluteIdx,
+          pinned: this.props.column.pinned || false
+        },
+        e
+      );
     }
   };
 
@@ -215,18 +229,25 @@ class TableCell extends React.Component {
     let style = {
       width: this.props.column.width,
       height: this.props.height,
-      left: this.props.column.left,
-      contain: 'layout'
+      left: this.props.column.left
+      // contain: 'layout'
     };
     return style;
   };
 
   getCellRenderer = () => {
-
     let col = this.props.column;
     if (this.isActive()) {
       return (
-        <EditorContainer rowData={this.getRowData()} rowIdx={this.props.rowIdx} value={this.props.value} idx={this.props.idx} cellMetaData={this.props.cellMetaData} column={col} height={this.props.height} />
+        <EditorContainer
+          rowData={this.getRowData()}
+          rowIdx={this.props.rowIdx}
+          value={this.props.value}
+          idx={this.props.idx}
+          cellMetaData={this.props.cellMetaData}
+          column={col}
+          height={this.props.height}
+        />
       );
     }
 
@@ -234,16 +255,23 @@ class TableCell extends React.Component {
   };
 
   getRowData = (props = this.props) => {
-
     return props.rowData.toJSON ? props.rowData.toJSON() : props.rowData;
   };
 
   getCellRendererDependencies = () => {
     // convention based method to get corresponding Id or Name of any Name or Id property
     if (isFunction(this.props.column.getRowMetaData)) {
-      return this.props.column.getRowMetaData(this.getRowData(), this.props.column, this.props.rowIdx);
+      return this.props.column.getRowMetaData(
+        this.getRowData(),
+        this.props.column,
+        this.props.rowIdx
+      );
     }
-    return { rowIdx: this.props.rowIdx, column: this.props.column, rowData: this.getRowData() }
+    return {
+      rowIdx: this.props.rowIdx,
+      column: this.props.column,
+      rowData: this.getRowData()
+    };
   };
 
   getCellClass = () => {
@@ -253,15 +281,21 @@ class TableCell extends React.Component {
       classes.bodyCell,
       this.props.className,
       'table-cell',
-      column.pinned === 'left' ? 'table-cell-pinned table-cell-pinned-left' : null,
-      column.pinned === 'right' ? 'table-cell-pinned table-cell-pinned-right' : null
+      column.pinned === 'left'
+        ? 'table-cell-pinned table-cell-pinned-left'
+        : null,
+      column.pinned === 'right'
+        ? 'table-cell-pinned table-cell-pinned-right'
+        : null
     );
     let extraClasses = classnames({
       'table-row-selected': this.props.isRowSelected,
       [classes.centerAlignedCell]: column.align === 'center',
       [classes.rightAlignedCell]: column.align === 'right',
-      [classes.pinnedLeftLastCell]: isColPinnedToSide(column, 'left') && idx === (1 - 1),
-      [classes.pinnedRightFirstCell]: isColPinnedToSide(column, 'right') && idx === 0,
+      [classes.pinnedLeftLastCell]:
+        isColPinnedToSide(column, 'left') && idx === 1 - 1,
+      [classes.pinnedRightFirstCell]:
+        isColPinnedToSide(column, 'right') && idx === 0,
       [classes.cellFocus]: this.isSelected(),
       editing: this.isActive(),
       'cell-tooltip': !!this.props.tooltip,
@@ -271,46 +305,61 @@ class TableCell extends React.Component {
   };
 
   getUpdateCellClass = () => {
-    return this.props.column.getUpdateCellClass
-      ? this.props.column.getUpdateCellClass(this.props.selectedColumn, this.props.column, this.state.isCellValueChanging)
+    return this.props.column.getUpdateCellClass ?
+      this.props.column.getUpdateCellClass(
+        this.props.selectedColumn,
+        this.props.column,
+        this.state.isCellValueChanging
+      )
       : '';
   };
 
   isColumnSelected = () => {
     let meta = this.props.cellMetaData;
-    if (meta == null) { return false; }
+    if (meta == null) {
+      return false;
+    }
 
     return (
-      meta.selected
-      && meta.selected.idx === this.props.idx
-      && isColPinnedToSide(this.props.column, meta.selected.pinned)
+      meta.selected &&
+      meta.selected.idx === this.props.idx &&
+      isColPinnedToSide(this.props.column, meta.selected.pinned)
     );
   };
 
   isSelected = () => {
     let meta = this.props.cellMetaData;
-    if (meta == null) { return false; }
+    if (meta == null) {
+      return false;
+    }
 
     return (
-      meta.selected
-      && meta.selected.rowIdx === this.props.rowIdx
-      && meta.selected.idx === this.props.idx
-      && isColPinnedToSide(this.props.column, meta.selected.pinned)
+      meta.selected &&
+      meta.selected.rowIdx === this.props.rowIdx &&
+      meta.selected.idx === this.props.idx &&
+      isColPinnedToSide(this.props.column, meta.selected.pinned)
     );
   };
 
   isActive = () => {
     let meta = this.props.cellMetaData;
-    if (meta == null) { return false; }
+    if (meta == null) {
+      return false;
+    }
     return this.isSelected() && meta.selected.active === true;
   };
 
-  isCellSelectionChanging = (nextProps) => {
+  isCellSelectionChanging = nextProps => {
     let meta = this.props.cellMetaData;
-    if (meta == null) { return false; }
+    if (meta == null) {
+      return false;
+    }
     let nextSelected = nextProps.cellMetaData.selected;
     if (meta.selected && nextSelected) {
-      return this.props.idx === nextSelected.idx || this.props.idx === meta.selected.idx;
+      return (
+        this.props.idx === nextSelected.idx ||
+        this.props.idx === meta.selected.idx
+      );
     }
 
     return true;
@@ -318,18 +367,28 @@ class TableCell extends React.Component {
 
   isCellSelectEnabled = () => {
     let meta = this.props.cellMetaData;
-    if (meta == null) { return false; }
+    if (meta == null) {
+      return false;
+    }
     return meta.enableCellSelect;
   };
 
-  hasChangedDependentValues = (nextProps) => {
+  hasChangedDependentValues = nextProps => {
     let currentColumn = this.props.column;
     let hasChangedDependentValues = false;
 
     if (currentColumn.getRowMetaData) {
-      let currentRowMetaData = currentColumn.getRowMetaData(this.getRowData(), currentColumn, this.props.rowIdx);
+      let currentRowMetaData = currentColumn.getRowMetaData(
+        this.getRowData(),
+        currentColumn,
+        this.props.rowIdx
+      );
       let nextColumn = nextProps.column;
-      let nextRowMetaData = nextColumn.getRowMetaData(this.getRowData(nextProps), nextColumn, this.props.rowIdx);
+      let nextRowMetaData = nextColumn.getRowMetaData(
+        this.getRowData(nextProps),
+        nextColumn,
+        this.props.rowIdx
+      );
 
       hasChangedDependentValues = !isEqual(currentRowMetaData, nextRowMetaData);
     }
@@ -354,7 +413,7 @@ class TableCell extends React.Component {
     }
   };
 
-  setScrollLeft = (scrollLeft) => {
+  setScrollLeft = scrollLeft => {
     let node = this.node;
     if (node) {
       let transform = `translate3d(${scrollLeft}px, 0px, 0px)`;
@@ -372,24 +431,44 @@ class TableCell extends React.Component {
   };
 
   isFocusedOnBody = () => {
-    return document.activeElement == null || (document.activeElement.nodeName && typeof document.activeElement.nodeName === 'string' && document.activeElement.nodeName.toLowerCase() === 'body');
+    return (
+      document.activeElement == null ||
+      (document.activeElement.nodeName &&
+        typeof document.activeElement.nodeName === 'string' &&
+        document.activeElement.nodeName.toLowerCase() === 'body')
+    );
   };
 
   isFocusedOnCell = () => {
-    return document.activeElement && document.activeElement.className.indexOf('table-cell') !== -1;
+    return (
+      document.activeElement &&
+      document.activeElement.className.indexOf('table-cell') !== -1
+    );
   };
 
   checkFocus = () => {
     if (this.isSelected() && !this.isActive()) {
-      if (this.props.isScrolling && !this.props.cellMetaData.isScrollingVerticallyWithKeyboard && !this.props.cellMetaData.isScrollingHorizontallyWithKeyboard) {
+      if (
+        this.props.isScrolling &&
+        !this.props.cellMetaData.isScrollingVerticallyWithKeyboard &&
+        !this.props.cellMetaData.isScrollingHorizontallyWithKeyboard
+      ) {
         return;
       }
       // If the enableCellAutoFocus is set in the ReactDataGrid props, it will allow the cell to take focus when the browser is focused on the body.
       // Otherwise, only focus to the current cell if the currently active node in the document is within the data grid.
       // Meaning focus should not be stolen from elements that the grid doesnt control.
-      const cellAutoFocusEnabled = this.props.cellMetaData && this.props.cellMetaData.enableCellAutoFocus;
-      let dataGridDOMNode = this.props.cellMetaData && this.props.cellMetaData.getDataGridDOMNode ? this.props.cellMetaData.getDataGridDOMNode() : null;
-      if (this.isFocusedOnCell() || (cellAutoFocusEnabled && this.isFocusedOnBody()) || (dataGridDOMNode && dataGridDOMNode.contains(document.activeElement))) {
+      const cellAutoFocusEnabled =
+        this.props.cellMetaData && this.props.cellMetaData.enableCellAutoFocus;
+      let dataGridDOMNode =
+        this.props.cellMetaData && this.props.cellMetaData.getDataGridDOMNode
+          ? this.props.cellMetaData.getDataGridDOMNode()
+          : null;
+      if (
+        this.isFocusedOnCell() ||
+        (cellAutoFocusEnabled && this.isFocusedOnBody()) ||
+        (dataGridDOMNode && dataGridDOMNode.contains(document.activeElement))
+      ) {
         let cellDOMNode = this.node;
         if (cellDOMNode) {
           cellDOMNode.focus();
@@ -403,32 +482,40 @@ class TableCell extends React.Component {
   // };
 
   createColumEventCallBack = (onColumnEvent, info) => {
-
-    return (e) => {
+    return e => {
       onColumnEvent(e, info);
     };
   };
 
   createCellEventCallBack = (gridEvent, columnEvent) => {
-
-    return (e) => {
+    return e => {
       gridEvent(e);
       columnEvent(e);
     };
   };
 
   createEventDTO = (gridEvents, columnEvents, onColumnEvent) => {
-
     let allEvents = Object.assign({}, gridEvents);
 
     for (let eventKey in columnEvents) {
       if (columnEvents.hasOwnProperty(eventKey)) {
-        let eventInfo = { idx: this.props.idx, rowIdx: this.props.rowIdx, rowId: this.props.rowData[this.props.cellMetaData.rowKey], name: eventKey };
-        let eventCallback = this.createColumEventCallBack(onColumnEvent, eventInfo);
+        let eventInfo = {
+          idx: this.props.idx,
+          rowIdx: this.props.rowIdx,
+          rowId: this.props.rowData[this.props.cellMetaData.rowKey],
+          name: eventKey
+        };
+        let eventCallback = this.createColumEventCallBack(
+          onColumnEvent,
+          eventInfo
+        );
 
         if (allEvents.hasOwnProperty(eventKey)) {
           let currentEvent = allEvents[eventKey];
-          allEvents[eventKey] = this.createCellEventCallBack(currentEvent, eventCallback);
+          allEvents[eventKey] = this.createCellEventCallBack(
+            currentEvent,
+            eventCallback
+          );
         } else {
           allEvents[eventKey] = eventCallback;
         }
@@ -439,9 +526,12 @@ class TableCell extends React.Component {
   };
 
   getEvents = () => {
-
-    let columnEvents = this.props.column ? Object.assign({}, this.props.column.events) : undefined;
-    let onColumnEvent = this.props.cellMetaData ? this.props.cellMetaData.onColumnEvent : undefined;
+    let columnEvents = this.props.column
+      ? Object.assign({}, this.props.column.events)
+      : undefined;
+    let onColumnEvent = this.props.cellMetaData
+      ? this.props.cellMetaData.onColumnEvent
+      : undefined;
     let gridEvents = {
       onClick: this.onCellClick,
       onFocus: this.onCellFocus,
@@ -457,18 +547,18 @@ class TableCell extends React.Component {
   };
 
   getKnownDivProps = () => {
-
     return copy(this.props, ['height', 'tabIndex', 'value']);
   };
 
   getCellActions() {
-
-    const {cellMetaData, column, rowData, rowIdx} = this.props;
+    const { cellMetaData, column, rowData, rowIdx } = this.props;
     if (cellMetaData && cellMetaData.getCellActions) {
       const cellActions = cellMetaData.getCellActions(column, rowData, rowIdx);
       if (cellActions && cellActions.length) {
         return cellActions.map((action, index) => {
-          return <CellAction key={index} action={action} isFirst={index === 0} />;
+          return (
+            <CellAction key={index} action={action} isFirst={index === 0} />
+          );
         });
       }
       return null;
@@ -476,24 +566,33 @@ class TableCell extends React.Component {
     return null;
   }
 
-  renderCellContent = (props) => {
-
+  renderCellContent = props => {
     let CellContent;
     let CellRenderer = this.getCellRenderer();
     if (React.isValidElement(CellRenderer)) {
       props.dependentValues = this.getCellRendererDependencies();
       CellContent = React.cloneElement(CellRenderer, props);
     } else if (isFunction(CellRenderer)) {
-      CellContent = <CellRenderer value={this.props.value} dependentValues={this.getCellRendererDependencies()} />;
+      CellContent = (
+        <CellRenderer
+          value={this.props.value}
+          dependentValues={this.getCellRendererDependencies()}
+        />
+      );
     } else {
       CellContent = <SimpleCellRenderer value={this.props.value} />;
     }
 
-    return (<div className={classnames(this.props.classes.cellValue, 'table-cell-value')}>{CellContent}</div>);
+    return (
+      <div
+        className={classnames(this.props.classes.cellValue, 'table-cell-value')}
+      >
+        {CellContent}
+      </div>
+    );
   };
 
   render() {
-
     if (this.props.column.hidden) {
       return null;
     }
@@ -503,18 +602,29 @@ class TableCell extends React.Component {
     let className = this.getCellClass();
     const cellActions = this.getCellActions();
 
-    const cellContent = this.props.children || this.renderCellContent({
-      value: this.props.value,
-      column: this.props.column,
-      rowIdx: this.props.rowIdx
-    });
+    const cellContent =
+      this.props.children ||
+      this.renderCellContent({
+        value: this.props.value,
+        column: this.props.column,
+        rowIdx: this.props.rowIdx
+      });
 
     let events = this.getEvents();
-    const tooltip = this.props.tooltip ? (<span className="cell-tooltip-text">{this.props.tooltip}</span>) : null;
-
+    const tooltip = this.props.tooltip ? (
+      <span className="cell-tooltip-text">{this.props.tooltip}</span>
+    ) : null;
 
     return (
-      <div {...this.getKnownDivProps() } className={className} style={style} {...events} ref={(node) => { this.node = node; }}>
+      <div
+        {...this.getKnownDivProps()}
+        className={className}
+        style={style}
+        {...events}
+        ref={node => {
+          this.node = node;
+        }}
+      >
         {cellActions}
         {cellContent}
         {tooltip}

@@ -7,7 +7,6 @@ import { sumList, toJson } from 'core/helpers/common';
 import { Formik, Form } from 'formik';
 import { FlowSchema } from 'core/helpers/validations';
 import update from 'immutability-helper';
-
 // Components
 import { FormattedMessage, injectIntl } from 'react-intl';
 import CircularProgress from '@material-ui/core/CircularProgress';
@@ -17,7 +16,6 @@ import Typography from '@material-ui/core/Typography';
 import HelpIcon from 'components/HelpIcon';
 // import Currency                         from 'components/Currency';
 import Toolbar from '@material-ui/core/Toolbar';
-import Chip from '@material-ui/core/Chip';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Switch from 'components/Switch';
 import Card from '@material-ui/core/Card';
@@ -82,12 +80,7 @@ const FlowAssumptions = ({
 }) => {
   const [viewType] = useState('yearly');
   const [preserveGrowth, setPreserveGrowth] = useState(false);
-  const [showSeasonality, setShowSeasonality] = useState(false);
   const classes = useStyles();
-
-  const onToggleEditSeasonality = () => {
-    setShowSeasonality(!showSeasonality);
-  };
 
   const onPricingUpdated = ({ values, setFieldValue }) => ({ pricing }) => {
     // the pricing object has already been updated by the caller at this point
@@ -178,11 +171,13 @@ const FlowAssumptions = ({
         >
           {({
             values,
+            errors,
             dirty,
             isValid,
             isSubmitting,
             handleReset,
-            setFieldValue
+            setFieldValue,
+            setFieldTouched
           }) => (
             <Form>
               <div className={classes.root}>
@@ -190,7 +185,7 @@ const FlowAssumptions = ({
                   <CardContent className={classes.viewBody}>
                     <Grid container spacing={3}>
                       <Grid item xs={12}>
-                        <Typography variant="body1">
+                        <Typography variant="body2">
                           Filling out the grid below will translate your
                           business flows into financial statements.
                         </Typography>
@@ -221,17 +216,16 @@ const FlowAssumptions = ({
                       {!isLoan(values) && (
                         <>
                           <Grid item xs={12}>
-                            <Typography variant="subtitle1">
+                            <Typography variant="h6">
                               <FormattedMessage id="flows.pricing.title" />
                               <HelpIcon
                                 placement="right"
                                 text="Description tbd."
                               />
                             </Typography>
-                            <Typography variant="body1">
+                            <Typography variant="body2">
                               Define the pricing schedule for a single unit
-                              represented by this flow. All totals should be
-                              equal
+                              represented by this flow.
                             </Typography>
                           </Grid>
                           <Grid item xs={12}>
@@ -250,8 +244,8 @@ const FlowAssumptions = ({
 
                       <Grid item xs={12}>
                         <Toolbar disableGutters>
-                          <Typography variant="subtitle1">
-                            <FormattedMessage id="flows.forecasting.title" />
+                          <Typography variant="h6">
+                            <FormattedMessage id="flows.assumptions.forecating" />
                             <HelpIcon
                               placement="right"
                               text="Description tbd."
@@ -269,30 +263,30 @@ const FlowAssumptions = ({
                             }
                             label="Preserve growth on change"
                           />
-                          <Chip
-                            label="Edit Seasonality"
-                            variant={'outlined'}
-                            color={'default'}
-                            className={classes.toolbarButton}
-                            onClick={onToggleEditSeasonality}
-                          />
                         </Toolbar>
-
-                        <Seasonality
-                          flowId={flowId}
-                          open={showSeasonality}
-                          onClose={onToggleEditSeasonality}
-                        />
 
                         <GrowthTable
                           values={values}
                           viewType={viewType}
                           preserveGrowth={preserveGrowth}
                           setFieldValue={setFieldValue}
+                          rowsToDisplay={[
+                            { key: 'price', name: 'Price' },
+                            { key: 'quantity', name: 'Quantity' }
+                          ]}
                           onRowUpdated={onGrowthUpdated({
                             values,
                             setFieldValue
                           })}
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Seasonality
+                          flowId={flowId}
+                          error={errors.seasonality}
+                          values={values}
+                          setFieldValue={setFieldValue}
+                          setFieldTouched={setFieldTouched}
                         />
                       </Grid>
 
