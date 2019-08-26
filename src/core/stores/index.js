@@ -20,8 +20,8 @@ configure({ enforceActions: 'always' });
 
 export const viewStore = new ViewStore();
 export const notificationStore = new NotificationStore();
-export const userStore = new UserStore(notificationStore);
 export const authStore = new AuthStore(userStore, notificationStore);
+export const userStore = new UserStore(authStore, notificationStore);
 export const accountStore = new AccountStore(authStore, notificationStore);
 export const dashboardStore = new DashboardStore(authStore, notificationStore);
 export const projectStore = new ProjectStore(notificationStore, authStore);
