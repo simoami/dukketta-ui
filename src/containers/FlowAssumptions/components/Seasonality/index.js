@@ -85,7 +85,7 @@ const useStyles = makeStyles(theme => ({
     height: 12
   },
   tinyChart: {
-    background: theme.standards.colors.gray[100],
+    border: `1px solid ${theme.standards.colors.gray[300]}`,
     display: 'flex',
     alignItems: 'center',
     marginLeft: theme.spacing(2),
@@ -430,8 +430,8 @@ const Seasonality = ({
             <Typography variant="h6">Seasonality</Typography>
             <Fade in={!showSeasonality}>
               <div className={classes.tinyChart}>
-                <Typography variant="caption" className={classes.chartYear}>
-                  Y1
+                <Typography variant="overline" className={classes.chartYear}>
+                  {values.seasonality.length > 12 ? 'Y1' : 'Y1+'}
                 </Typography>
                 <SeasonalityChart data={values.seasonality} />
               </div>

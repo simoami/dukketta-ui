@@ -37,7 +37,7 @@ const transformTooltipPayload = payload => {
 
 const SeasonalityChart = ({ data }) => {
   const domain = parseDomain(data);
-  const range = [30, 100];
+  const range = [10, 30];
   const chartData = parseChartData(data);
 
   return (
@@ -60,7 +60,6 @@ const SeasonalityChart = ({ data }) => {
         <YAxis
           type="number"
           dataKey="index"
-          height={0}
           width={0}
           tick={false}
           tickLine={false}
@@ -74,7 +73,7 @@ const SeasonalityChart = ({ data }) => {
           content={<CustomTooltip transform={transformTooltipPayload} />}
           // content={renderTooltip}
         />
-        <Scatter data={chartData} shape="square" fill="#8884d8">
+        <Scatter data={chartData} shape="circle" fill="#8884d8">
           {data.map((entry, index) => (
             <Cell
               key={`cell-${index}`}
