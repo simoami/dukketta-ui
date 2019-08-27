@@ -39,7 +39,7 @@ const DollarAmount = v => <FormattedNumber value={v} format="currency" />;
 const getLoanChartSeries = schedule => {
   return schedule.map((s, index) => ({
     Principal: s.principal,
-    Interest: s.interest,
+    Interest: s.interestAccrued,
     Balance: s.balance,
     name: `M${index + 1}`
   }));
