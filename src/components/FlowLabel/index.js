@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
+import { makeStyles } from '@material-ui/styles';
 import classnames from 'classnames';
 // Components
 import Tooltip from '@material-ui/core/Tooltip';
@@ -8,7 +8,7 @@ import InflowIcon from 'components/SvgIcons/Inflow';
 import OutflowIcon from 'components/SvgIcons/Outflow';
 import { FormattedMessage } from 'react-intl';
 /* component styles */
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: 'flex',
     alignItems: 'center'
@@ -24,18 +24,13 @@ const styles = theme => ({
   withLabel: {
     marginRight: theme.spacing(1 / 2)
   }
-});
+}));
 
-function FlowLabel({
-  classes,
-  type,
-  noLabel,
-  noTooltip,
-  tooltip,
-  children,
-  className,
-  ...props
-}) {
+const FlowLabel = React.forwardRef(function FlowLabel(
+  { type, noLabel, noTooltip, tooltip, children, className, ...props },
+  ref
+) {
+  const classes = useStyles();
   const typeLabel = <FormattedMessage id={`flows.common.type.${type}`} />;
   const label = children ? children : typeLabel;
   const iconClassName = classnames({
@@ -48,16 +43,16 @@ function FlowLabel({
   const Icon = type === 'outflow' ? OutflowIcon : InflowIcon;
   return (
     <span className={classnames(classes.root, className)} {...props}>
-      {noTooltip && <Icon className={iconClassName} />}
+      {noTooltip && <Icon ref={ref} className={iconClassName} />}
       {!noTooltip && (
         <Tooltip id="flow-icon" title={tooltip || typeLabel} placement="top">
-          <Icon className={iconClassName} />
+          <Icon ref={ref} className={iconClassName} />
         </Tooltip>
       )}
       {!noLabel ? label : null}
     </span>
   );
-}
+});
 
 FlowLabel.propTypes = {
   type: PropTypes.string,
@@ -71,4 +66,4 @@ FlowLabel.defaultProps = {
   type: 'inflow'
 };
 
-export default withStyles(styles)(FlowLabel);
+export default FlowLabel;

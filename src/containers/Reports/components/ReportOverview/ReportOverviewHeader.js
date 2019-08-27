@@ -9,10 +9,10 @@ import Avatar from '@material-ui/core/Avatar';
 import ShowChartIcon from '@material-ui/icons/ShowChart';
 import ListItemText from '@material-ui/core/ListItemText';
 import Typography from '@material-ui/core/Typography';
-import TrendingUpIcon from '@material-ui/icons/TrendingUp';
 import { fade } from '@material-ui/core/styles/colorManipulator';
-import Counter from 'components/Counter';
-import Currency from 'components/Currency';
+// import TrendingUpIcon from '@material-ui/icons/TrendingUp';
+// import Counter from 'components/Counter';
+// import Currency from 'components/Currency';
 import green from '@material-ui/core/colors/green';
 
 const styles = theme => ({
@@ -77,12 +77,12 @@ class ReportOverviewHeader extends React.Component {
   render() {
     const { classes, project } = this.props;
 
-    const currency = 'usd';
+    // const currency = 'usd';
 
     return (
       <Grid container spacing={3} className={classes.summaryHeader}>
         <Grid item xs={12} sm={5}>
-          <ListItem dense disableGutters>
+          <ListItem component="div" dense disableGutters>
             <ListItemAvatar>
               <Avatar aria-label="Entity" className={classes.avatar}>
                 <ShowChartIcon />
@@ -92,17 +92,17 @@ class ReportOverviewHeader extends React.Component {
               className={classes.listItem}
               disableTypography
               primary={
-                <div>
+                <>
                   <Typography variant="caption">Project</Typography>
                   <Typography variant="h6" className={classes.title}>
                     {project && project.name}
                   </Typography>
-                </div>
+                </>
               }
             />
           </ListItem>
         </Grid>
-        <Grid item xs={12} sm={7} className={classes.metricsBlock}>
+        {/* <Grid item xs={12} sm={7} className={classes.metricsBlock}>
           <div className={classes.metricWidget}>
             <TrendingUpIcon className={classes.widgetIcon} />
             <div>
@@ -149,7 +149,7 @@ class ReportOverviewHeader extends React.Component {
               </Typography>
             </div>
           </div>
-        </Grid>
+        </Grid> */}
       </Grid>
     );
   }
