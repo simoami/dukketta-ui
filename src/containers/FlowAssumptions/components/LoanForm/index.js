@@ -91,14 +91,14 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
     extraPayment
   } = values.loanData; // LoanDataSchema.cast(values.loanData);
 
+  const [interestOnlyValue, setInterestOnlyValue] = useState(
+    interestOnlyPeriod
+  );
   const loanTerm = loanTermMonths + loanTermYears * MONTHS_IN_YEAR;
   const numberOfPayments =
     Math.ceil(loanTerm / MONTHS_IN_YEAR) * paymentsPerYear;
   const interestOnlyMonths =
     (interestOnlyValue / paymentsPerYear) * MONTHS_IN_YEAR;
-  const [interestOnlyValue, setInterestOnlyValue] = useState(
-    interestOnlyPeriod
-  );
 
   const debouncedValues = useDebounce(values, 150);
 
@@ -362,34 +362,6 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                           />
                         </Typography>
                       </FormControl>
-                      // <TextField
-                      //   fullWidth
-                      //   margin="none"
-                      //   type="number"
-                      //   label={
-                      //     <>
-                      //       <FormattedMessage id="flows.loanForm.interestOnlyPayments" />
-                      //       <HelpIcon
-                      //         placement="right"
-                      //         text={
-                      //           <FormattedMessage id="flows.loanForm.interestOnlyPayments.description" />
-                      //         }
-                      //       />
-                      //     </>
-                      //   }
-                      //   placeholder={intl.formatMessage({
-                      //     id: 'flows.loanForm.interestOnlyPayments.placeholder'
-                      //   })}
-                      //   inputProps={{ min: 0 }}
-                      //   InputProps={{
-                      //     endAdornment: (
-                      //       <InputAdornment position="end">
-                      //         months
-                      //       </InputAdornment>
-                      //     )
-                      //   }}
-                      //   {...fieldToTextField(props)}
-                      // />
                     )}
                   </Field>
                 </Grid>
