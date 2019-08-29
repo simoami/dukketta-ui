@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import { inject, observer } from 'mobx-react';
-import classNames from 'classnames';
+import { compose } from 'recompose';
+import { makeStyles } from '@material-ui/styles';
+import { inject, Observer } from 'mobx-react';
+import cn from 'classnames';
 import { Link } from 'react-router-dom';
 import { parseDate } from 'core/helpers/common';
 import Card from '@material-ui/core/Card';
@@ -17,12 +18,13 @@ import FullscreenExitIcon from '@material-ui/icons/FullscreenExit';
 import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore';
 import PeriodButton from 'components/PeriodButton';
 import ReportScopeButton from 'components/ReportScopeButton';
+import ReportTypeButton from 'components/ReportTypeButton';
 import PLProjectReport from '../reports/PLProjectReport';
 import CFProjectReport from '../reports/CFProjectReport';
 import BSProjectReport from '../reports/BSProjectReport';
 import ErrorBoundary from 'components/ErrorBoundary';
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   toolbar: {
     padding: theme.spacing(0, 1),
     borderBottom: `1px solid ${theme.standards.colors.gray[200]}`
@@ -81,7 +83,140 @@ const styles = theme => ({
     marginRight: theme.spacing(1),
     backgroundColor: theme.palette.grey[300]
   }
-});
+}));
+
+const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
+  const classes = useStyles();
+
+  const [period, setPeriod] = useState('yearly');
+  const [reportScope, setReportScope] = useState(null);
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    getEntities(projectId);
+  }, []);
+
+  const onToggleFullScreen = () => {
+    setFullscreen(!fullscreen);
+  };
+
+  const {
+    params: { projectId, reportType }
+  } = match;
+
+  const onSetReportType = type => {
+    history.push(`/reports/project/${projectId}/report/${type}`);
+  };
+  const currency = project ? project.currency : 'usd';
+  const startPeriod =
+    (project && project.startPeriod && parseDate(project.startPeriod)) ||
+    new Date();
+  const fiscalStartMonth = (project && project.fiscalStartMonth) || 1;
+  const startYear = startPeriod.getFullYear();
+  const reportTypes = [
+    { id: 'pl', name: 'Profit & Loss' },
+    { id: 'cf', name: 'Statement of Cash Flows' },
+    { id: 'bs', name: 'Balance Sheet' }
+  ];
+
+  return (
+    <Observer>
+      {() => (
+        <div>
+          <Card className={classes.reportView}>
+            <Toolbar disableGutters className={classes.toolbar}>
+              <Button
+                size="small"
+                component={Link}
+                to={`/reports/project/${projectId}`}
+              >
+                <NavigateBeforeIcon />
+                Back
+              </Button>
+
+              <span className={classes.separator} />
+
+              <ReportTypeButton
+                className={classes.toolbarIcon}
+                onSet={onSetReportType}
+                value={reportType}
+                values={reportTypes}
+              />
+
+              <ReportScopeButton
+                className={classes.toolbarIcon}
+                onSet={setReportScope}
+                value={reportScope}
+                values={entities}
+              />
+
+              <div style={{ flex: 1 }} />
+
+              <PeriodButton
+                className={classes.toolbarIcon}
+                onSet={setPeriod}
+                value={period}
+                years={10}
+                startYear={startYear}
+              />
+              {/*<Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />*/}
+              {/*<Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />*/}
+            </Toolbar>
+            <CardContent
+              className={cn(classes.reportBody, {
+                [classes.fullscreen]: fullscreen
+              })}
+            >
+              <IconButton
+                className={classes.fullscreenButton}
+                onClick={onToggleFullScreen}
+              >
+                {fullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}
+              </IconButton>
+              <ErrorBoundary>
+                {reportType === 'pl' && (
+                  <PLProjectReport
+                    projectId={projectId}
+                    startPeriod={startPeriod}
+                    fiscalStartMonth={fiscalStartMonth}
+                    currency={currency}
+                    period={period}
+                    scope={reportScope}
+                  />
+                )}
+                {reportType === 'cf' && (
+                  <CFProjectReport
+                    projectId={projectId}
+                    startPeriod={startPeriod}
+                    fiscalStartMonth={fiscalStartMonth}
+                    currency={currency}
+                    period={period}
+                    scope={reportScope}
+                  />
+                )}
+                {reportType === 'bs' && (
+                  <BSProjectReport
+                    projectId={projectId}
+                    startPeriod={startPeriod}
+                    fiscalStartMonth={fiscalStartMonth}
+                    currency={currency}
+                    period={period}
+                    scope={reportScope}
+                  />
+                )}
+              </ErrorBoundary>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </Observer>
+  );
+};
+
+ReportWrapper.propTypes = {
+  match: PropTypes.object,
+  project: PropTypes.object
+};
 
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
@@ -89,143 +224,6 @@ const mapStateToProps = stores => ({
   entities: stores.entityStore.items
 });
 
-@inject(mapStateToProps)
-@observer
-class ReportWrapper extends React.Component {
-  state = {
-    period: 'yearly',
-    reportScope: null,
-    fullscreen: false
-  };
+inject(mapStateToProps);
 
-  componentDidMount() {
-    const {
-      match: {
-        params: { projectId }
-      },
-      getEntities
-    } = this.props;
-    getEntities(projectId);
-  }
-
-  onSetPeriod = period => {
-    this.setState({ period });
-  };
-
-  onSetReportScope = reportScope => {
-    this.setState({ reportScope });
-  };
-
-  onToggleFullScreen = () => {
-    this.setState({ fullscreen: !this.state.fullscreen });
-  };
-
-  render() {
-    const {
-      classes,
-      match: {
-        params: { projectId, reportType }
-      },
-      project,
-      entities
-    } = this.props;
-    const { period, fullscreen, reportScope } = this.state;
-
-    const currency = project && project.currency;
-    const startPeriod =
-      (project && project.startPeriod && parseDate(project.startPeriod)) ||
-      new Date();
-    const fiscalStartMonth = (project && project.fiscalStartMonth) || 1;
-    const startYear = startPeriod.getFullYear();
-
-    return (
-      <div>
-        <Card className={classes.reportView}>
-          <Toolbar disableGutters className={classes.toolbar}>
-            <Button
-              size="small"
-              component={Link}
-              to={`/reports/project/${projectId}`}
-            >
-              <NavigateBeforeIcon />
-              Back
-            </Button>
-
-            <span className={classes.separator} />
-
-            <ReportScopeButton
-              className={classes.toolbarIcon}
-              onSet={this.onSetReportScope}
-              value={reportScope}
-              values={entities}
-            />
-
-            <div style={{ flex: 1 }} />
-
-            <PeriodButton
-              className={classes.toolbarIcon}
-              onSet={this.onSetPeriod}
-              value={period}
-              years={10}
-              startYear={startYear}
-            />
-            {/*<Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />*/}
-            {/*<Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />*/}
-          </Toolbar>
-          <CardContent
-            className={classNames(classes.reportBody, {
-              [classes.fullscreen]: fullscreen
-            })}
-          >
-            <IconButton
-              className={classes.fullscreenButton}
-              onClick={this.onToggleFullScreen}
-            >
-              {fullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}
-            </IconButton>
-            <ErrorBoundary>
-              {reportType === 'pl' && (
-                <PLProjectReport
-                  projectId={projectId}
-                  startPeriod={startPeriod}
-                  fiscalStartMonth={fiscalStartMonth}
-                  currency={currency}
-                  period={period}
-                  scope={reportScope}
-                />
-              )}
-              {reportType === 'cf' && (
-                <CFProjectReport
-                  projectId={projectId}
-                  startPeriod={startPeriod}
-                  fiscalStartMonth={fiscalStartMonth}
-                  currency={currency}
-                  period={period}
-                  scope={reportScope}
-                />
-              )}
-              {reportType === 'bs' && (
-                <BSProjectReport
-                  projectId={projectId}
-                  startPeriod={startPeriod}
-                  fiscalStartMonth={fiscalStartMonth}
-                  currency={currency}
-                  period={period}
-                  scope={reportScope}
-                />
-              )}
-            </ErrorBoundary>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-}
-
-ReportWrapper.propTypes = {
-  classes: PropTypes.object.isRequired,
-  match: PropTypes.object,
-  project: PropTypes.object
-};
-
-export default withStyles(styles)(ReportWrapper);
+export default compose(inject(mapStateToProps))(ReportWrapper);
