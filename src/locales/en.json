@@ -115,9 +115,9 @@
   "flows.loanForm.compoundFrequency.description": "How often interest is applied",
   "flows.loanForm.extraPayment": "Extra Payment",
   "flows.loanForm.extraPayment.placeholder": "Provide the period extra payment",
-  "flows.loanForm.interestOnlyPeriod": "Interest-Only Period",
-  "flows.loanForm.interestOnlyPeriod.placeholder": "Provide the period extra payment",
-  "flows.loanForm.interestOnlyPeriod.description": "Period in months that will only cover the interest payment",
+  "flows.loanForm.interestOnlyPayments": "Interest-Only Payments",
+  "flows.loanForm.interestOnlyPayments.description": "Number of interest-only payments",
+  "flows.loanForm.interestOnlyPaymentsSummary": "{payments, plural, =0 {None} one {1 payment} other {# payments}} {months, plural, =0 {} one {— 1 month} other {— # months}}",
 
   "flows.addFlow.steps.selectSetting": "Select flow setting",
   "flows.addFlow.steps.configure": "Configure flow",

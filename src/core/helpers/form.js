@@ -62,3 +62,21 @@ export const fieldToMonthField = (
     onChange: onChange
   };
 };
+
+export const fieldToSlider = (
+  { field, form: { isSubmitting, setFieldValue }, ...props },
+  { disabled = false, ...otherProps } = {}
+) => {
+  const { name } = field;
+  const onChange = (e, value) => {
+    setFieldValue(name, value);
+  };
+
+  return {
+    ...props,
+    ...otherProps,
+    // ...field,
+    onChangeCommitted: onChange,
+    disabled: isSubmitting || disabled
+  };
+};

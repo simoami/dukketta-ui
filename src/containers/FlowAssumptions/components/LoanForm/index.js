@@ -14,10 +14,16 @@ import { makeStyles } from '@material-ui/styles';
 import Chip from '@material-ui/core/Chip';
 import ExpandLessIcon from '@material-ui/icons/ExpandLess';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import { fieldToTextField } from 'core/helpers/form';
+import FormControl from '@material-ui/core/FormControl';
+import InputLabel from '@material-ui/core/InputLabel';
+import FormGroup from '@material-ui/core/FormGroup';
+import { fieldToTextField, fieldToSlider } from 'core/helpers/form';
 import { useDebounce } from 'core/helpers/hooks';
 import HelpIcon from 'components/HelpIcon';
+import Slider from 'components/Slider';
 import LoanPreview from './LoanPreview';
+
+const MONTHS_IN_YEAR = 12;
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -52,6 +58,10 @@ const useStyles = makeStyles(theme => ({
   paper: {
     padding: theme.spacing(2),
     paddingBottom: 0
+  },
+  slider: {
+    width: 'calc(100% - 8px)',
+    marginLeft: 4
   }
 }));
 const frequency = [
@@ -68,21 +78,31 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen);
 
+  const {
+    loanType,
+    loanAmount,
+    interestRate,
+    loanTermMonths,
+    loanTermYears,
+    paymentsPerYear,
+    compoundFrequency,
+    interestOnlyPeriod,
+    finalAmount,
+    extraPayment
+  } = values.loanData; // LoanDataSchema.cast(values.loanData);
+
+  const [interestOnlyValue, setInterestOnlyValue] = useState(
+    interestOnlyPeriod
+  );
+  const loanTerm = loanTermMonths + loanTermYears * MONTHS_IN_YEAR;
+  const numberOfPayments =
+    Math.ceil(loanTerm / MONTHS_IN_YEAR) * paymentsPerYear;
+  const interestOnlyMonths =
+    (interestOnlyValue / paymentsPerYear) * MONTHS_IN_YEAR;
+
   const debouncedValues = useDebounce(values, 150);
 
   useEffect(() => {
-    const {
-      loanType,
-      loanAmount,
-      interestRate,
-      loanTermMonths,
-      loanTermYears,
-      paymentsPerYear,
-      compoundFrequency,
-      interestOnlyPeriod,
-      finalAmount,
-      extraPayment
-    } = values.loanData; // LoanDataSchema.cast(values.loanData);
     getAmortizationSchedule({
       loanType,
       loanAmount: loanAmount || 0,
@@ -92,8 +112,9 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
       interestOnlyPeriod: interestOnlyPeriod || 0,
       finalAmount: finalAmount || 0,
       extraPayment: extraPayment || 0,
-      loanTerm: loanTermMonths + loanTermYears * 12
+      loanTerm: loanTerm
     });
+    setInterestOnlyValue(interestOnlyPeriod);
   }, [debouncedValues]);
 
   return (
@@ -306,34 +327,41 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                 <Grid item xs={12}>
                   <Field name="loanData.interestOnlyPeriod">
                     {props => (
-                      <TextField
-                        fullWidth
-                        margin="none"
-                        type="number"
-                        label={
+                      <FormControl fullWidth margin="none" component="fieldset">
+                        <InputLabel shrink>
                           <>
-                            <FormattedMessage id="flows.loanForm.interestOnlyPeriod" />
+                            <FormattedMessage id="flows.loanForm.interestOnlyPayments" />
                             <HelpIcon
                               placement="right"
                               text={
-                                <FormattedMessage id="flows.loanForm.interestOnlyPeriod.description" />
+                                <FormattedMessage id="flows.loanForm.interestOnlyPayments.description" />
                               }
                             />
                           </>
-                        }
-                        placeholder={intl.formatMessage({
-                          id: 'flows.loanForm.interestOnlyPeriod.placeholder'
-                        })}
-                        inputProps={{ min: 0 }}
-                        InputProps={{
-                          endAdornment: (
-                            <InputAdornment position="end">
-                              months
-                            </InputAdornment>
-                          )
-                        }}
-                        {...fieldToTextField(props)}
-                      />
+                        </InputLabel>
+                        <FormGroup>
+                          {/* <Checkbox {...fieldToCheckbox(props)} /> */}
+                          <Slider
+                            className={classes.slider}
+                            valueLabelDisplay="auto"
+                            value={interestOnlyValue}
+                            onChange={(e, v) => setInterestOnlyValue(v)}
+                            min={0}
+                            max={numberOfPayments}
+                            aria-label="interest-only payments"
+                            {...fieldToSlider(props)}
+                          />
+                        </FormGroup>
+                        <Typography variant="caption">
+                          <FormattedMessage
+                            id="flows.loanForm.interestOnlyPaymentsSummary"
+                            values={{
+                              payments: interestOnlyValue,
+                              months: interestOnlyMonths
+                            }}
+                          />
+                        </Typography>
+                      </FormControl>
                     )}
                   </Field>
                 </Grid>
