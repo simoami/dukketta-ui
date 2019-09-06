@@ -41,14 +41,8 @@ export const flowStore = new FlowStore(
   authStore
 );
 export const flowPresetStore = new FlowPresetStore();
-export const flowPricingStore = new FlowPricingStore(
-  notificationStore,
-  authStore
-);
-export const flowForecastingStore = new FlowForecastingStore(
-  notificationStore,
-  authStore
-);
+export const flowPricingStore = new FlowPricingStore();
+export const flowForecastingStore = new FlowForecastingStore();
 export const reportStore = new ReportStore(notificationStore, authStore);
 
 window.viewStore = viewStore;

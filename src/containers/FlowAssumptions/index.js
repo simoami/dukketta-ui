@@ -65,8 +65,8 @@ const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
   loading: stores.flowStore.loading,
   flowStore: stores.flowStore,
-  flowPricingStore: stores.flowPricingStore,
-  flowForecastingStore: stores.flowForecastingStore
+  applyGrowth: stores.flowForecastingStore.applyGrowth,
+  adjustLength: stores.flowForecastingStore.adjustLength
 });
 
 const isLoan = flow => flow && flow.type === 'loan';
@@ -76,7 +76,8 @@ const FlowAssumptions = ({
   flow,
   loading,
   flowStore,
-  flowForecastingStore
+  applyGrowth,
+  adjustLength
 }) => {
   const [viewType] = useState('yearly');
   const [preserveGrowth, setPreserveGrowth] = useState(false);
@@ -91,15 +92,10 @@ const FlowAssumptions = ({
       // because it would reset all values to zero and lose the growth profile
       const forecast = update(values.forecast, {
         price: {
-          $set: flowForecastingStore.applyGrowth(
-            values.forecast.price,
-            0,
-            unitPrice,
-            preserveGrowth
-          )
+          $set: applyGrowth(values.forecast.price, 0, unitPrice, preserveGrowth)
         }
       });
-      setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
+      setFieldValue('forecast', adjustLength(forecast));
     }
   };
 
@@ -110,7 +106,7 @@ const FlowAssumptions = ({
   ) => {
     const forecast = update(values.forecast, {
       [growthKey]: {
-        $set: flowForecastingStore.applyGrowth(
+        $set: applyGrowth(
           values.forecast[growthKey],
           dataIndex,
           data.value,
@@ -118,7 +114,7 @@ const FlowAssumptions = ({
         )
       }
     });
-    setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
+    setFieldValue('forecast', adjustLength(forecast));
   };
 
   const onSubmit = (values, { setSubmitting, resetForm }) => {
@@ -209,7 +205,7 @@ const FlowAssumptions = ({
                       } */}
                       {isLoan(values) && (
                         <Grid item xs={12}>
-                          <LoanForm values={values} />
+                          <LoanForm values={values} errors={errors} />
                         </Grid>
                       )}
 
