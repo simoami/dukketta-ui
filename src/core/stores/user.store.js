@@ -16,170 +16,150 @@ export default class UserStore {
   @observable error = null;
   @observable registering = false;
   @observable registered = false;
-  @observable loading = false;
-  @observable processing = false;
+  @observable busy = false;
 
   constructor(notificationStore) {
     this.notificationStore = notificationStore;
   }
 
   @action
-  getProfile = () => {
-    this.loading = true;
+  getProfile = async () => {
+    this.busy = true;
     this.error = null;
 
-    return UserService.getProfile().then(
-      data => {
-        const { profile } = data;
-        runInAction(() => {
-          this.loading = false;
-          this.setProfile(profile);
-        });
-        return profile;
-      },
-      error => {
-        runInAction(() => {
-          this.loading = false;
-          this.error = error;
-        });
-      }
-    );
+    try {
+      const res = await UserService.getProfile();
+      const {
+        data: { profile }
+      } = res;
+      runInAction(() => (this.profile = profile));
+      return profile;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
-  updateProfile(data) {
-    this.processing = true;
+  updateProfile = async data => {
+    this.busy = true;
     this.error = null;
 
-    UserService.updateById('me', data).then(
-      profile => {
-        runInAction(() => {
-          this.processing = false;
-          this.setProfile(profile);
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.processing = false;
-          this.error = error;
-        });
-      }
-    );
-  }
+    try {
+      const res = await UserService.updateProfile(data);
+      const {
+        data: { profile }
+      } = res;
+      runInAction(() => (this.profile = profile));
+      this.notificationStore.info('Profile successfully updated');
+      return profile;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
   @action
-  register(data) {
+  register = async data => {
     this.registering = true;
     this.registered = false;
     this.error = null;
 
-    UserService.register(data).then(
-      profile => {
-        runInAction(() => {
-          this.registering = false;
-          this.registered = true;
-          this.setProfile(profile);
-          this.notificationStore.info('You have successfully registered');
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.registering = false;
-          this.error = error;
-        });
-      }
-    );
-  }
+    try {
+      const res = await UserService.register(data);
+      const {
+        data: { profile }
+      } = res;
+      runInAction(() => {
+        this.profile = profile;
+        this.registered = true;
+      });
+      this.notificationStore.info('You have successfully registered');
+      return profile;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.registering = false));
+    }
+  };
 
   @action
-  changePassword(currentPassword, newPassword) {
+  changePassword = async (currentPassword, newPassword) => {
     this.error = null;
-    this.processing = true;
+    this.busy = true;
 
-    UserService.changePassword(currentPassword, newPassword).then(
-      () => {
-        runInAction(() => {
-          this.processing = false;
-          this.notificationStore.info('Your password was successfully updated');
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.processing = false;
-          this.error = error;
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
-  }
+    try {
+      await UserService.changePassword(currentPassword, newPassword);
+      this.notificationStore.info('Your password was successfully updated');
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
   @action
-  recoverPassword(email) {
+  recoverPassword = async email => {
     this.error = null;
-    this.processing = true;
+    this.busy = true;
 
-    UserService.recoverPassword(email).then(
-      () => {
-        runInAction(() => {
-          this.processing = false;
-          this.notificationStore.info('A recovery email was sent');
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.processing = false;
-          this.error = error;
-        });
-      }
-    );
-  }
+    try {
+      await UserService.recoverPassword(email);
+      this.notificationStore.info('A recovery email was sent');
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
   @action
-  resetPassword(password, token) {
+  resetPassword = async (password, token) => {
     this.error = null;
-    this.processing = true;
+    this.busy = true;
 
-    UserService.resetPassword(password, token).then(
-      () => {
-        runInAction(() => {
-          this.processing = false;
-          this.notificationStore.info('Your password was successfully updated');
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.processing = false;
-          this.error = error;
-          const message =
-            error.statusCode === 401 ? 'Invalid token' : error.message;
-          this.notificationStore.error(message);
-        });
-      }
-    );
-  }
+    try {
+      await UserService.resetPassword(password, token);
+      this.notificationStore.info('Your password was successfully updated');
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
   @action
-  verifyEmail() {
+  verifyEmail = async () => {
     this.error = null;
-    this.processing = true;
+    this.busy = true;
 
-    UserService.verifyEmail().then(
-      () => {
-        runInAction(() => {
-          this.processing = false;
-          this.notificationStore.info(
-            'A link to verify your identity was sent to your email address'
-          );
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.processing = false;
-          this.error = error;
-        });
-      }
-    );
-  }
+    try {
+      await UserService.verifyEmail();
+      this.notificationStore.info(
+        'A link to verify your identity was sent to your email address'
+      );
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
   // invoked by the logout function
   @action.bound
@@ -188,9 +168,9 @@ export default class UserStore {
   }
 
   // private
-  @action.bound
-  setProfile(profile) {
-    // this.profile = Object.assign(Object.assign({}, initialProfile), profile);
-    this.profile = profile;
-  }
+  // @action.bound
+  // setProfile(profile) {
+  //   // this.profile = Object.assign(Object.assign({}, initialProfile), profile);
+  //   this.profile = profile;
+  // }
 }

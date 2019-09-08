@@ -48,24 +48,23 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-const Profile = ({ profile, busy, userStore }) => {
+function Profile({ profile, busy, getProfile, updateProfile, verifyEmail }) {
   const classes = useStyles();
   let action = null;
 
   useEffect(() => {
-    userStore.getProfile();
+    !profile && getProfile();
   }, []);
 
   const onResend = () => {
     action = 'resend';
-    userStore.verifyEmail();
+    verifyEmail();
   };
 
   const onSubmit = (values, { setSubmitting, resetForm }) => {
-    userStore.updateProfile(values).finally(() => {
-      resetForm(values);
-      setSubmitting(false);
-    });
+    updateProfile(values)
+      .then(() => resetForm(values))
+      .finally(() => setSubmitting(false));
   };
 
   const initialValues = toJson(profile);
@@ -275,10 +274,12 @@ const Profile = ({ profile, busy, userStore }) => {
       )}
     </Observer>
   );
-};
+}
 
 const mapStateToProps = stores => ({
-  userStore: stores.userStore,
+  getProfile: stores.userStore.getProfile,
+  updateProfile: stores.userStore.updateProfile,
+  verifyEmail: stores.userStore.verifyEmail,
   profile: stores.userStore.profile,
   busy: stores.userStore.busy
 });

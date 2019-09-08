@@ -68,13 +68,14 @@ const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
     viewStore.hideLoadingMask();
   }, []);
 
-  const onSubmit = (values, { setSubmitting }) => {
-    authStore
-      .login(values.email, values.password)
-      .then(getProfile)
-      .finally(() => {
-        setSubmitting(false);
-      });
+  const onSubmit = async (values, { setSubmitting }) => {
+    try {
+      await authStore.login(values.email, values.password);
+      await getProfile();
+      setSubmitting(false);
+    } catch (err) {
+      setSubmitting(false);
+    }
   };
 
   const onMouseDownPassword = event => {

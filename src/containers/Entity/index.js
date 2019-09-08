@@ -110,7 +110,7 @@ const mapStateToProps = stores => ({
   findEntities: stores.entityStore.getAllByProjectId,
   getProjectById: stores.projectStore.getById,
   flowStore: stores.flowStore,
-  loading: stores.entityStore.loading,
+  busy: stores.entityStore.busy,
   entity: stores.entityStore.item,
   selectedItem: stores.viewStore.selected
 });
@@ -147,7 +147,7 @@ class Entity extends React.Component {
       classes,
       entityId,
       entity,
-      loading,
+      busy,
       match,
       viewStore,
       selectedItem
@@ -239,7 +239,7 @@ class Entity extends React.Component {
           />
         </Content>
 
-        {loading && <CircularProgress className={classes.buttonProgress} />}
+        {busy && <CircularProgress className={classes.buttonProgress} />}
 
         <CreateFlowGroupDialog
           projectId={entity && entity.projectId}

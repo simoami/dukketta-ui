@@ -149,7 +149,7 @@
 //   groups: stores.groupStore.items,
 //   createFlow: stores.flowStore.create,
 //   flowPresetStore: stores.flowPresetStore,
-//   creating: stores.flowStore.creating
+//   creating: stores.flowStore.busy
 // });
 
 // @inject(mapStateToProps)

@@ -34,8 +34,8 @@ const styles = () => ({
 const mapStateToProps = stores => ({
   projectTemplateStore: stores.projectTemplateStore,
   viewStore: stores.viewStore,
-  creating: stores.projectTemplateStore.creating,
-  updating: stores.projectTemplateStore.updating,
+  creating: stores.projectTemplateStore.busy,
+  updating: stores.projectTemplateStore.busy,
   error: stores.projectTemplateStore.error
 });
 
@@ -72,26 +72,26 @@ class ProjectTemplateModal extends React.Component {
     }
 
     if (
-      (prevState.creating && !nextProps.creating) ||
-      (prevState.updating && !nextProps.updating)
+      (prevState.busy && !nextProps.busy) ||
+      (prevState.busy && !nextProps.busy)
     ) {
       // transfer a change in creating or updating over to open
       return {
         open: false,
-        creating: nextProps.creating,
-        updating: nextProps.updating
+        creating: nextProps.busy,
+        updating: nextProps.busy
       };
     }
     if (
       nextProps.open != open ||
-      nextProps.creating != prevState.creating ||
-      nextProps.updating != prevState.updating
+      nextProps.busy != prevState.busy ||
+      nextProps.busy != prevState.busy
     ) {
       // case when open is set to false
       return {
         open: nextProps.open,
-        creating: nextProps.creating,
-        updating: nextProps.updating
+        creating: nextProps.busy,
+        updating: nextProps.busy
       };
     }
     return null;

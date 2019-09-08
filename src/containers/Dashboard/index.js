@@ -133,7 +133,7 @@ const mapStateToProps = stores => ({
   activeDashboard: stores.dashboardStore.activeDashboard,
   setActiveDashboard: stores.dashboardStore.setActiveDashboard,
   defaultDashboardId: stores.dashboardStore.defaultDashboardId,
-  loading: stores.dashboardStore.loading,
+  loading: stores.dashboardStore.busy,
   hideLoadingMask: stores.viewStore.hideLoadingMask
 });
 

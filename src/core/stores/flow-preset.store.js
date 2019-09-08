@@ -4,10 +4,9 @@ import TreeModel from 'tree-model';
 import { FlowPresetService } from 'core/services';
 
 export default class FlowPresetStore {
-
   @observable items = [];
   @observable tree = [];
-  @observable loading = false;
+  @observable busy = false;
   @observable error = null;
 
   constructor() {
@@ -18,35 +17,37 @@ export default class FlowPresetStore {
   }
 
   @action
-  getAll() {
-
-    this.loading = true;
+  getAll = async () => {
+    this.busy = true;
     this.error = null;
 
-    return FlowPresetService.getAll()
-      .then(
-        items => {
-          runInAction(() => {
-            this.items = items;
-            const nested = this.flatToNested.convert(items);
-            const parsed = this.treeModel.parse(nested);
-            this.tree = parsed.children;
-            this.loading = false;
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.loading = false;
-            this.error = error;
-          });
-        }
-      );
-  }
+    try {
+      const res = await FlowPresetService.list();
+      const {
+        data: { presets }
+      } = res;
+      runInAction(() => {
+        this.items = presets;
+        const nested = this.flatToNested.convert(presets);
+        const parsed = this.treeModel.parse(nested);
+        this.tree = parsed.children;
+      });
+      return presets;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
   @action
   filterTree(predicate) {
-    const filterFunc = (node) => this.filterNode(node, predicate);
-    return this.tree.map(node => this.filterNode(node, filterFunc)).filter(i => i !== null);
+    const filterFunc = node => this.filterNode(node, predicate);
+    return this.tree
+      .map(node => this.filterNode(node, filterFunc))
+      .filter(i => i !== null);
   }
 
   isLeaf(node) {
@@ -57,14 +58,19 @@ export default class FlowPresetStore {
     let tree = null;
     const self = this;
     // to do fix below, hasChildren is meant to be !isLeaf()
-    const filteredChildren = !this.isLeaf(node) ? node.children.map((childNode) =>
-      self.filterNode(childNode, predicate)).filter(i => i !== null) : null;
+    const filteredChildren = !this.isLeaf(node)
+      ? node.children
+        .map(childNode => self.filterNode(childNode, predicate))
+        .filter(i => i !== null)
+      : null;
 
     const hasChildrenMatched = filteredChildren && filteredChildren.length > 0;
     const isNodeItselfMatched = predicate(node);
 
     if (isNodeItselfMatched || hasChildrenMatched) {
-      const childrenData = filteredChildren ? { children: filteredChildren } : {};
+      const childrenData = filteredChildren
+        ? { children: filteredChildren }
+        : {};
       tree = Object.assign(new node.constructor(), node, childrenData);
     }
 

@@ -1,15 +1,5 @@
-import { cachingFetch } from 'core/helpers/cached-fetch';
-import { handleResponse } from 'core/helpers/common';
+import ApiService from './api.service';
 
-const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`;
-
-export function list() {
-  const requestOptions = {
-    headers: { 'Content-Type': 'application/json' },
-    method: 'GET'
-  };
-  return cachingFetch(`${serverUrl}/accounts`, requestOptions).then(
-    handleResponse
-  );
+export async function list() {
+  return await ApiService.getCached('/accounts');
 }

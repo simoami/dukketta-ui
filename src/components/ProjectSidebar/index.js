@@ -12,8 +12,18 @@ import DrawerSection from 'components/Drawer/DrawerSection';
 import GroupList from './GroupList';
 import EntityList from './EntityList';
 import DrawerRow from '../Drawer/DrawerRow';
+import VisibilityIcon from '@material-ui/icons/Visibility';
+import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 
 const styles = theme => ({
+  projectRow: {
+    display: 'flex',
+    alignItems: 'center'
+  },
+  visibilityIcon: {
+    opacity: 0.6,
+    marginLeft: theme.spacing(2)
+  },
   leftIcon: {
     marginRight: theme.spacing(2)
   },
@@ -51,8 +61,7 @@ AdapterNavLink.displayName = 'AdapterNavLink';
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
   viewStore: stores.viewStore,
-  groupStore: stores.groupStore,
-  loading: stores.groupStore.loading
+  groupStore: stores.groupStore
 });
 
 @inject(mapStateToProps)
@@ -109,9 +118,28 @@ class ProjectSidebar extends React.Component {
       <React.Fragment>
         <DrawerSection title="Project" disableGutters>
           <DrawerRow
-            primary={project && project.name}
+            primary={
+              <div className={classes.projectRow}>
+                <span>{project && project.name}</span>
+              </div>
+            }
             button
             component={AdapterNavLink}
+            action={
+              project
+                ? {
+                  className: classes.visibilityIcon,
+                  tooltip:
+                      project && project.public
+                        ? 'This project is public'
+                        : 'This project is private',
+                  component:
+                      project && project.public
+                        ? VisibilityIcon
+                        : VisibilityOffIcon
+                }
+                : null
+            }
             to={`/projects/${projectId}`}
             onClick={() => {}}
           />

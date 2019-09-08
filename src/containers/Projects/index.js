@@ -5,6 +5,7 @@ import { withStyles } from '@material-ui/core/styles';
 import { Link } from 'react-router-dom';
 
 // Components
+import Loadable from 'react-loadable';
 import Fade from '@material-ui/core/Fade';
 import Button from '@material-ui/core/Button';
 import Toolbar from '@material-ui/core/Toolbar';
@@ -19,9 +20,7 @@ import NoteAddIcon from '@material-ui/icons/NoteAdd';
 import DeleteIcon from '@material-ui/icons/Delete';
 import AddIcon from '@material-ui/icons/AddCircle';
 import BusinessIcon from '@material-ui/icons/Business';
-import ProjectModal from 'containers/ProjectModal';
 import ProjectTemplateModal from 'containers/ProjectTemplateModal';
-// import EntityModal            from 'containers/EntityModal';
 import Header from 'containers/Header';
 import Content from 'components/Content';
 import ConfirmationDialog from 'components/ConfirmationDialog';
@@ -29,6 +28,12 @@ import EmptyState from 'components/EmptyState';
 import CalculatorIcon from 'components/SvgIcons/Calculator';
 import Breadcrumbs from '@material-ui/core/Breadcrumbs';
 import ProjectList from './components/ProjectList';
+
+const ProjectModal = Loadable({
+  loader: () =>
+    import(/* webpackChunkName: "project-modal" */ 'containers/ProjectModal'),
+  loading: () => null
+});
 
 const styles = theme => ({
   root: {
@@ -87,7 +92,7 @@ const mapStateToProps = stores => ({
   createProjectTemplate: stores.projectTemplateStore.create,
   getAllProjects: stores.projectStore.getAll,
   projects: stores.projectStore.items,
-  loading: stores.projectStore.loading,
+  busy: stores.projectStore.busy,
   createEntity: stores.entityStore.create,
   updateEntity: stores.entityStore.update
 });
@@ -138,7 +143,7 @@ class Projects extends React.Component {
   };
 
   render() {
-    const { classes, projectStore, loading, projects, viewStore } = this.props;
+    const { classes, projectStore, busy, projects, viewStore } = this.props;
 
     const primaryAction = (
       <Button
@@ -197,16 +202,11 @@ class Projects extends React.Component {
           <div className={classes.content}>
             <ProjectList projects={projects} />
 
-            {!projects.length && !loading && (
-              <EmptyState {...emptyStateProps} />
-            )}
+            {!projects.length && !busy && <EmptyState {...emptyStateProps} />}
           </div>
         </Content>
 
-        {(projectStore.loading ||
-          projectStore.creating ||
-          projectStore.updating ||
-          projectStore.deleting) && (
+        {projectStore.busy && (
           <CircularProgress
             color="inherit"
             className={classes.buttonProgress}
@@ -316,7 +316,7 @@ class Projects extends React.Component {
 
 Projects.propTypes = {
   classes: PropTypes.object.isRequired,
-  loading: PropTypes.bool,
+  busy: PropTypes.bool,
   getAllProjects: PropTypes.func,
   createProjectTemplate: PropTypes.func,
   createProject: PropTypes.func,

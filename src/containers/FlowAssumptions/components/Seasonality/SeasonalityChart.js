@@ -2,28 +2,42 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { FormattedNumber } from 'react-intl';
 
-import {
-  ScatterChart,
-  Scatter,
-  XAxis,
-  YAxis,
-  ZAxis,
-  Tooltip,
-  Cell
-} from 'recharts';
+import { BarChart, Bar, Tooltip, Cell } from 'recharts';
 import { CustomTooltip } from 'core/helpers/charts';
+// import MuiTooltip from '@material-ui/core/Tooltip';
+
+const PillBar = props => {
+  const { fill, x, y, width, height } = props;
+
+  return (
+    <rect
+      x={x}
+      y={y + height / 2}
+      width={width}
+      height={height}
+      fill={fill}
+      stroke="none"
+      ry={2}
+      rx={2}
+    />
+  );
+};
+
+PillBar.propTypes = {
+  fill: PropTypes.string,
+  x: PropTypes.number,
+  y: PropTypes.number,
+  width: PropTypes.number,
+  height: PropTypes.number
+};
 
 const parseChartData = data => {
   return data.slice(0, 12).map((p, index) => ({
     label: `Y${Math.floor(index / 12) + 1} M${index + 1}`,
-    index: 1,
+    // index: 1,
     value: p
   }));
 };
-const parseDomain = data => [
-  0,
-  Math.max(Math.max.apply(null, data.map(entry => entry.value)))
-];
 
 const transformTooltipPayload = payload => {
   const { payload: p } = payload[0];
@@ -36,36 +50,31 @@ const transformTooltipPayload = payload => {
 };
 
 const SeasonalityChart = ({ data }) => {
-  const domain = parseDomain(data);
-  const range = [10, 30];
   const chartData = parseChartData(data);
 
   return (
     <div>
-      <ScatterChart
-        width={140}
+      <BarChart
+        barSize={4}
+        width={100}
         height={20}
+        data={chartData}
         margin={{
-          top: 10
+          top: 0,
+          bottom: 10,
+          left: 0,
+          right: 0
         }}
       >
-        <XAxis
-          type="category"
-          dataKey="label"
-          interval={0}
-          tick={false}
-          tickLine={false}
-          axisLine={false}
-        />
-        <YAxis
-          type="number"
-          dataKey="index"
-          width={0}
-          tick={false}
-          tickLine={false}
-          axisLine={false}
-        />
-        <ZAxis type="number" dataKey="value" domain={domain} range={range} />
+        <Bar dataKey="value" minPointSize={4} shape={<PillBar />}>
+          {data.map((entry, index) => (
+            <Cell
+              cursor="pointer"
+              fill={entry > 0 ? '#82ca9d' : 'lightgray'}
+              key={`cell-${index}`}
+            />
+          ))}
+        </Bar>
         <Tooltip
           cursor={{ strokeDasharray: '3 3' }}
           wrapperStyle={{ zIndex: 100 }}
@@ -73,15 +82,7 @@ const SeasonalityChart = ({ data }) => {
           content={<CustomTooltip transform={transformTooltipPayload} />}
           // content={renderTooltip}
         />
-        <Scatter data={chartData} shape="circle" fill="#8884d8">
-          {data.map((entry, index) => (
-            <Cell
-              key={`cell-${index}`}
-              fill={entry > 0 ? '#8884d8' : 'lightgrey'}
-            />
-          ))}
-        </Scatter>
-      </ScatterChart>
+      </BarChart>
     </div>
   );
 };

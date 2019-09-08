@@ -18,33 +18,32 @@ export default class DashboardStore {
 
   @action
   getAll = async () => {
-    this.loading = true;
+    this.busy = true;
     this.error = null;
 
-    DashboardService.getAll()
-      .then(
-        items => {
-          runInAction(() => {
-            this.loading = false;
-            this.dashboards = items;
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.loading = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
-      );
+    DashboardService.list().then(
+      items => {
+        runInAction(() => {
+          this.busy = false;
+          this.dashboards = items;
+        });
+      },
+      error => {
+        runInAction(() => {
+          this.busy = false;
+          this.error = error;
+          this.notificationStore.error(error.message);
+        });
+      }
+    );
   };
 
   @computed get defaultDashboardId() {
-    return this.dashboards.length > 0 && (this.dashboards.find(d => d.isDefault === true).id || this.dashboards[0].id);
+    return (
+      this.dashboards.length > 0 &&
+      (this.dashboards.find(d => d.isDefault === true).id ||
+        this.dashboards[0].id)
+    );
   }
 
   @action

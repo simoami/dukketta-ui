@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'recompose';
 import { FormattedMessage, injectIntl } from 'react-intl';
 import { inject, Observer } from 'mobx-react';
-import { Field } from 'formik';
+import { Field, ErrorMessage } from 'formik';
 import Grid from '@material-ui/core/Grid';
 import TextField from '@material-ui/core/TextField';
 import Typography from '@material-ui/core/Typography';
@@ -21,6 +21,7 @@ import { fieldToTextField, fieldToSlider } from 'core/helpers/form';
 import { useDebounce } from 'core/helpers/hooks';
 import HelpIcon from 'components/HelpIcon';
 import Slider from 'components/Slider';
+import NotificationBar from 'components/NotificationBar';
 import LoanPreview from './LoanPreview';
 
 const MONTHS_IN_YEAR = 12;
@@ -73,11 +74,18 @@ const frequency = [
   { value: 1, label: 'Annually' }
 ];
 
-const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
+const LoanForm = ({
+  values,
+  errors,
+  intl,
+  amortization,
+  getAmortizationSchedule
+}) => {
   const classes = useStyles();
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen);
 
+  console.log('errors', errors);
   const {
     loanType,
     loanAmount,
@@ -129,6 +137,12 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
                 text={<FormattedMessage id="flows.loanForm.description" />}
               />
             </Typography>
+            <NotificationBar
+              type="error"
+              disableGutters
+              message={<ErrorMessage name="loanData" />}
+              effect="scale"
+            />
           </Grid>
           <Grid item xs={12} sm={3}>
             <Grid container spacing={3}>
@@ -389,7 +403,8 @@ const LoanForm = ({ values, intl, amortization, getAmortizationSchedule }) => {
 };
 
 LoanForm.propTypes = {
-  values: PropTypes.object
+  values: PropTypes.object,
+  errors: PropTypes.object
 };
 
 const mapToProps = stores => ({

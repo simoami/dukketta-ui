@@ -64,12 +64,13 @@ export const fieldToMonthField = (
 };
 
 export const fieldToSlider = (
-  { field, form: { isSubmitting, setFieldValue }, ...props },
+  { field, form: { isSubmitting, setFieldValue, setFieldTouched }, ...props },
   { disabled = false, ...otherProps } = {}
 ) => {
   const { name } = field;
   const onChange = (e, value) => {
     setFieldValue(name, value);
+    setFieldTouched(name);
   };
 
   return {

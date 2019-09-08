@@ -87,7 +87,7 @@
 
   "flows.assumptions.title": "Assumptions",
 
-  "flows.pricing.title": "Price Structure",
+  "flows.pricing.title": "Unit Price",
   "flows.pricing.months.label": "Months",
   "flows.pricing.years.label": "Years",
   "flows.pricing.timespan.label": "Pricing Timespan",

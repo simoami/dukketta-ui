@@ -1,32 +1,36 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { Field, Form, Formik } from 'formik';
+import React, { useEffect, useState } from 'react';
+import { inject, Observer } from 'mobx-react';
+import { compose } from 'recompose';
 import { FormattedMessage, FormattedDate } from 'react-intl';
-import { withStyles } from '@material-ui/core/styles';
-import { numberRange } from 'core/helpers/common';
-import { fieldToTextField } from 'core/helpers/form';
-import { ProjectSchema } from 'core/helpers/validations';
+import { makeStyles } from '@material-ui/styles';
+import { parseDate } from 'core/helpers/common';
 
 // Components
-import Button from '@material-ui/core/Button';
-import Toolbar from '@material-ui/core/Toolbar';
+import Chip from '@material-ui/core/Chip';
+// import Toolbar from '@material-ui/core/Toolbar';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import MenuItem from '@material-ui/core/MenuItem';
-import AddIcon from '@material-ui/icons/AddCircle';
-import BusinessIcon from '@material-ui/icons/Business';
 import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Header from 'containers/Header';
 import Content from 'components/Content';
-import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import ProjectSidebar from 'components/ProjectSidebar';
-import MonthField from 'components/MonthField';
 import Loadable from 'react-loadable';
 import RenameEntityDialog from 'components/Dialogs/RenameEntityDialog';
 import DeleteEntityDialog from 'components/Dialogs/DeleteEntityDialog';
 import Switch from 'components/Switch';
+import CardHeader from '@material-ui/core/CardHeader';
+import Avatar from '@material-ui/core/Avatar';
+import Divider from '@material-ui/core/Divider';
+import Typography from '@material-ui/core/Typography';
+import green from '@material-ui/core/colors/green';
+import DisplayField from 'components/DisplayField';
+// import BusinessIcon from '@material-ui/icons/Business';
+
+const ProjectModal = Loadable({
+  loader: () =>
+    import(/* webpackChunkName: "project-modal" */ 'containers/ProjectModal'),
+  loading: () => null
+});
 
 const EntityModal = Loadable({
   loader: () =>
@@ -34,7 +38,7 @@ const EntityModal = Loadable({
   loading: () => null
 });
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     height: '100%',
     zIndex: 1,
@@ -46,23 +50,13 @@ const styles = theme => ({
   },
   content: theme.mixins.gutters({
     paddingTop: 25,
-    paddingBottom: 25,
-    [theme.breakpoints.up('md')]: {
-      maxWidth: 700
-    }
+    paddingBottom: 25
+    // [theme.breakpoints.up('md')]: {
+    //   // maxWidth: 700
+    // }
   }),
-  leftIcon: {
-    marginRight: theme.spacing(2)
-  },
   appBar: {
     zIndex: theme.zIndex.drawer + 1
-  },
-  toolbar: {
-    background: 'white',
-    boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
-    minHeight: theme.mixins.toolbar.minHeight,
-    paddingLeft: theme.spacing(2),
-    paddingRight: theme.spacing(2)
   },
   buttonProgress: {
     position: 'absolute',
@@ -71,318 +65,394 @@ const styles = theme => ({
     marginTop: -12,
     marginLeft: -12
   },
-  iconLeft: {
-    marginRight: theme.spacing(1 / 2),
-    marginTop: -theme.spacing(1),
-    marginBottom: -theme.spacing(1)
+  avatar: {
+    backgroundColor: green[400],
+    width: 40,
+    height: 40
   },
-  actionBar: {
-    marginTop: theme.spacing(1)
+
+  // bcBox: {
+  //   padding: theme.spacing(1, 2)
+  // },
+  // bcLink: {
+  //   display: 'flex',
+  //   alignItems: 'center'
+  // },
+  // bcIcon: {
+  //   color: theme.palette.grey[500],
+  //   marginRight: theme.spacing(0.5),
+  //   width: 20,
+  //   height: 20
+  // },
+  description: {
+    padding: theme.spacing(1.5, 3),
+    background: theme.standards.colors.gray[200] // '#f1f2f3'
   },
-  button: {
-    marginRight: theme.spacing(1)
+  blockTitle: {
+    marginBottom: theme.spacing(3),
+    '&:not(:first-child)': {
+      marginTop: theme.spacing(3)
+    }
+  },
+  shareSwitch: {
+    margin: theme.spacing(2, 0),
+    marginLeft: theme.spacing(-1.5)
+  },
+  editButton: {
+    marginLeft: theme.spacing(2)
   }
-});
+}));
+
+const Description = ({ children }) => {
+  const classes = useStyles();
+  return (
+    <>
+      <Divider />
+      <div className={classes.description}>{children}</div>
+    </>
+  );
+};
+const Project = ({
+  projectId,
+  project,
+  busy,
+  selectedItem,
+  getProjectById,
+  findEntities,
+  updateProjectVisibility,
+  viewStore
+}) => {
+  const classes = useStyles();
+
+  const [publicStatus, setPublicStatus] = useState(false);
+  useEffect(() => {
+    viewStore.hideLoadingMask();
+  }, []);
+  useEffect(() => {
+    loadData(projectId);
+  }, [projectId]);
+
+  useEffect(() => {
+    if (project) {
+      setPublicStatus(project.public);
+    }
+  }, [project]);
+
+  const loadData = id => {
+    getProjectById(id);
+    findEntities(id);
+  };
+
+  const onShowEditProject = () => {
+    viewStore.setSelected(project);
+    viewStore.toggleCreateProjectDialog();
+  };
+
+  const onChangePublicStatus = (value, checked) => {
+    setPublicStatus(checked);
+    updateProjectVisibility({
+      id: project.id,
+      visible: checked
+    }).then(() => getProjectById(project.id, { force: true }));
+  };
+
+  const isOwner = !!(project && project.isOwner);
+
+  return (
+    <Observer>
+      {() => (
+        <div className={classes.root}>
+          <Header
+            position="absolute"
+            className={classes.appBar}
+            sidebar={<ProjectSidebar projectId={projectId} />}
+          />
+
+          <Content
+          // topToolbar={
+          //   <Toolbar className={classes.toolbar}>
+          //     <Breadcrumb style={{ flex: 1 }}>
+          //       <BreadcrumbItem
+          //         icon={<BusinessIcon />}
+          //         label={project ? project.name : ''}
+          //         active
+          //       />
+          //     </Breadcrumb>
+          //     <Button color="primary" onClick={onShowCreateEntity}>
+          //       <AddIcon className={classes.iconLeft} />
+          //       Add Entity
+          //     </Button>
+          //   </Toolbar>
+          // }
+          >
+            {/* <Breadcrumbs
+          className={classes.bcBox}
+          style={{ flex: 1 }}
+          aria-label="breadcrumb"
+        >
+          <Typography
+            color="textPrimary"
+            variant="body2"
+            className={classes.bcLink}
+          >
+            <BusinessIcon className={classes.bcIcon} />
+            Projects
+          </Typography>
+        </Breadcrumbs> */}
+
+            <CardHeader
+              avatar={
+                <Avatar aria-label="avatar" className={classes.avatar}>
+                  P
+                </Avatar>
+              }
+              title={
+                <Typography variant="h6">
+                  {project ? project.name : ''}
+                </Typography>
+              }
+            />
+            {project && project.description && (
+              <Description>{project.description}</Description>
+            )}
+            <Divider />
+            <div className={classes.content}>
+              {busy && (
+                <CircularProgress
+                  color="inherit"
+                  className={classes.buttonProgress}
+                />
+              )}
+
+              <Grid container spacing={3}>
+                {/* Left View */}
+                <Grid item xs={12} sm={8}>
+                  <Typography
+                    variant="h6"
+                    display="block"
+                    className={classes.blockTitle}
+                  >
+                    Properties
+                    <Chip
+                      className={classes.editButton}
+                      color="primary"
+                      size="small"
+                      label="Edit"
+                      onClick={onShowEditProject}
+                    />
+                  </Typography>
+
+                  <Grid container spacing={3}>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={<FormattedMessage id="project.forecastYears" />}
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && (
+                          <FormattedMessage
+                            id="flows.pricing.years.unit"
+                            values={{ count: project.forecastYears }}
+                          />
+                        )}
+                      </DisplayField>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={<FormattedMessage id="project.startPeriod" />}
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && (
+                          <FormattedDate
+                            value={parseDate(project.startPeriod)}
+                            year="numeric"
+                            month="short"
+                          />
+                        )}
+                      </DisplayField>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={<FormattedMessage id="project.currency" />}
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && (
+                          <FormattedMessage
+                            id={`project.currencies.${project.currency}`}
+                          />
+                        )}
+                      </DisplayField>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={
+                          <FormattedMessage id="project.fiscalStartMonth" />
+                        }
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && (
+                          <FormattedDate
+                            value={
+                              new Date(2000, project.fiscalStartMonth - 1, 1)
+                            }
+                            month="long"
+                          />
+                        )}
+                      </DisplayField>
+                    </Grid>
+                  </Grid>
+
+                  <Typography
+                    variant="h6"
+                    paragraph
+                    className={classes.blockTitle}
+                  >
+                    Audit Info
+                  </Typography>
+
+                  <Grid container spacing={3}>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={
+                          <FormattedMessage id="common.labels.createdOn" />
+                        }
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && project.createdAt ? (
+                          <FormattedDate
+                            value={project.createdAt}
+                            format="audit-date-time"
+                          />
+                        ) : (
+                          '—'
+                        )}
+                      </DisplayField>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={
+                          <FormattedMessage id="common.labels.updatedOn" />
+                        }
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && project.updatedAt ? (
+                          <FormattedDate
+                            value={project.updatedAt}
+                            format="audit-date-time"
+                          />
+                        ) : (
+                          '—'
+                        )}
+                      </DisplayField>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={
+                          <FormattedMessage id="common.labels.createdBy" />
+                        }
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && project.createdBy
+                          ? project.createdBy.fullName
+                          : '—'}
+                      </DisplayField>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={
+                          <FormattedMessage id="common.labels.updatedBy" />
+                        }
+                        margin="none"
+                        fullWidth
+                      >
+                        {project && project.updatedBy
+                          ? project.updatedBy.fullName
+                          : '—'}
+                      </DisplayField>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <DisplayField
+                        label={<FormattedMessage id="common.labels.version" />}
+                        margin="none"
+                        fullWidth
+                      >
+                        {(project && project.version) || 1}
+                      </DisplayField>
+                    </Grid>
+                  </Grid>
+                </Grid>
+
+                {/* Right View */}
+                <Grid item xs={12} sm={4}>
+                  {isOwner && (
+                    <>
+                      <Typography variant="h6">Sharing</Typography>
+
+                      <FormControlLabel
+                        className={classes.shareSwitch}
+                        control={
+                          <Switch
+                            tooltip={
+                              publicStatus
+                                ? 'Make this project private'
+                                : 'Make this project visible to collaborators'
+                            }
+                            checked={publicStatus}
+                            onChange={onChangePublicStatus}
+                          />
+                        }
+                        label={'Public'}
+                      />
+                    </>
+                  )}
+
+                  {/* <Typography variant="h6">Collaborators</Typography>
+                  <Typography variant="h6">Guests</Typography> */}
+                </Grid>
+              </Grid>
+            </div>
+          </Content>
+
+          <RenameEntityDialog
+            fieldValue={viewStore.selectedName}
+            id={selectedItem && selectedItem.id}
+          />
+          <DeleteEntityDialog item={selectedItem} />
+
+          <ProjectModal
+            fullWidth
+            project={selectedItem}
+            open={viewStore.isCreateProjectDialogShown}
+            onClose={() => viewStore.toggleCreateProjectDialog()}
+          />
+
+          <EntityModal
+            key={`entity-modal-${selectedItem && selectedItem.id}`}
+            fullWidth
+            entity={selectedItem}
+            projectId={projectId}
+          />
+        </div>
+      )}
+    </Observer>
+  );
+};
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getProjectById: stores.projectStore.getById,
   updateProject: stores.projectStore.update,
+  updateProjectVisibility: stores.projectStore.updateVisibility,
   findEntities: stores.entityStore.getAllByProjectId,
-  loading: stores.projectStore.loading,
+  busy: stores.projectStore.busy,
   project: stores.projectStore.item,
   selectedItem: stores.viewStore.selected
 });
 
-@inject(mapStateToProps)
-@observer
-class Project extends React.Component {
-  componentDidMount() {
-    this.loadData(this.props.projectId);
-    this.props.viewStore.hideLoadingMask();
-  }
-
-  componentDidUpdate(prevProps) {
-    if (this.props.projectId !== prevProps.projectId) {
-      this.loadData(this.props.projectId);
-    }
-  }
-
-  loadData = id => {
-    const { getProjectById, findEntities } = this.props;
-    getProjectById(id);
-    findEntities(id);
-  };
-
-  onShowCreateEntity = () => {
-    this.props.viewStore.setSelected(null);
-    this.props.viewStore.toggleCreateEntityDialog();
-  };
-
-  onSubmit = (values, { setSubmitting }) => {
-    const { updateProject } = this.props;
-    updateProject(values).finally(() => {
-      setSubmitting(false);
-    });
-  };
-
-  onChangePublicStatus = (/*project*/) => (value, checked) => {
-    console.log(value, checked);
-  };
-
-  render() {
-    const { classes, project, loading, viewStore, selectedItem } = this.props;
-
-    const projectId = project && project.id;
-    const initialValues = ProjectSchema.cast(project || {});
-    const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    const months = numberRange(1, 12);
-
-    return (
-      <div className={classes.root}>
-        <Header
-          position="absolute"
-          className={classes.appBar}
-          sidebar={<ProjectSidebar projectId={projectId} />}
-        />
-
-        <Content
-          topToolbar={
-            <Toolbar className={classes.toolbar}>
-              <Breadcrumb style={{ flex: 1 }}>
-                <BreadcrumbItem
-                  icon={<BusinessIcon />}
-                  label={project ? project.name : ''}
-                  active
-                />
-              </Breadcrumb>
-              <Button color="primary" onClick={this.onShowCreateEntity}>
-                <AddIcon className={classes.iconLeft} />
-                Add Entity
-              </Button>
-            </Toolbar>
-          }
-        >
-          <div className={classes.content}>
-            {loading && (
-              <CircularProgress
-                color="inherit"
-                className={classes.buttonProgress}
-              />
-            )}
-
-            <Formik
-              initialValues={initialValues}
-              enableReinitialize
-              validationSchema={ProjectSchema}
-              onSubmit={this.onSubmit}
-            >
-              {({
-                dirty,
-                isValid,
-                isSubmitting,
-                setFieldValue,
-                handleReset
-              }) => (
-                <Form>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12} md={12}>
-                      <Field name="public">
-                        {props => (
-                          <FormControlLabel
-                            control={
-                              <Switch
-                                tooltip={
-                                  props.field.value
-                                    ? 'Make this project private'
-                                    : 'Publish project'
-                                }
-                                checked={props.field.value}
-                                onClick={event =>
-                                  props.form.setFieldValue(
-                                    'public',
-                                    event.target.checked
-                                  )
-                                }
-                              />
-                            }
-                            label="Public"
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="name">
-                        {props => (
-                          <TextField
-                            fullWidth
-                            autoFocus
-                            margin="none"
-                            label={<FormattedMessage id="common.labels.name" />}
-                            placeholder="Give the project a name"
-                            {...fieldToTextField(props)}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="description">
-                        {props => (
-                          <TextField
-                            fullWidth
-                            multiline
-                            rowsMax={4}
-                            margin="none"
-                            label={
-                              <FormattedMessage id="common.labels.description" />
-                            }
-                            placeholder="Optionally give a description"
-                            {...fieldToTextField(props)}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="forecastYears">
-                        {props => (
-                          <TextField
-                            type="number"
-                            select
-                            fullWidth
-                            margin="none"
-                            label="Years to forecast"
-                            placeholder=""
-                            {...fieldToTextField(props)}
-                          >
-                            {yearCount.map(year => (
-                              <MenuItem
-                                key={'year-option-' + year}
-                                value={year}
-                              >
-                                <FormattedMessage
-                                  id="flows.pricing.years.unit"
-                                  values={{ count: year }}
-                                />
-                              </MenuItem>
-                            ))}
-                          </TextField>
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="startPeriod">
-                        {props => (
-                          <MonthField
-                            fullWidth
-                            margin="none"
-                            label="Starting Period"
-                            {...fieldToTextField(props)}
-                            onChange={e =>
-                              setFieldValue(
-                                'startPeriod',
-                                e.target.value
-                                  ? e.target.value.stringValue
-                                  : null
-                              )
-                            }
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="currency">
-                        {props => (
-                          <TextField
-                            select
-                            fullWidth
-                            margin="none"
-                            label="Currency"
-                            {...fieldToTextField(props)}
-                          >
-                            <MenuItem value="usd">USD - US Dollars</MenuItem>
-                            <MenuItem value="eur">EUR - Euros</MenuItem>
-                          </TextField>
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="fiscalStartMonth">
-                        {props => (
-                          <TextField
-                            select
-                            fullWidth
-                            margin="none"
-                            label="Fiscal Start Month"
-                            {...fieldToTextField(props)}
-                          >
-                            {months.map(m => (
-                              <MenuItem
-                                key={`fiscal-start-month-opt-${m}`}
-                                value={m}
-                              >
-                                <FormattedDate
-                                  value={new Date(2000, m - 1, 1)}
-                                  month="long"
-                                />
-                              </MenuItem>
-                            ))}
-                          </TextField>
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} className={classes.actionBar}>
-                      <Button
-                        className={classes.button}
-                        color="primary"
-                        onClick={handleReset}
-                        disabled={!dirty || isSubmitting}
-                      >
-                        <FormattedMessage id="common.actions.reset" />
-                      </Button>
-                      <Button
-                        className={classes.button}
-                        variant="contained"
-                        color="primary"
-                        type="submit"
-                        disabled={!isValid || !dirty || isSubmitting}
-                      >
-                        {isSubmitting ? (
-                          <CircularProgress
-                            color="inherit"
-                            size={24}
-                            className={classes.buttonProgress}
-                          />
-                        ) : (
-                          <FormattedMessage id="common.actions.save" />
-                        )}
-                      </Button>
-                    </Grid>
-                  </Grid>
-                </Form>
-              )}
-            </Formik>
-          </div>
-        </Content>
-
-        <RenameEntityDialog
-          fieldValue={viewStore.selectedName}
-          id={selectedItem && selectedItem.id}
-        />
-        <DeleteEntityDialog item={selectedItem} />
-
-        <EntityModal
-          key={`entity-modal-${selectedItem && selectedItem.id}`}
-          fullWidth
-          entity={selectedItem}
-          projectId={projectId}
-        />
-      </div>
-    );
-  }
-}
-
-Project.propTypes = {
-  classes: PropTypes.object.isRequired
-};
-
-export default withStyles(styles)(Project);
+export default compose(inject(mapStateToProps))(Project);

@@ -2,18 +2,13 @@ import { observable, action, computed, runInAction } from 'mobx';
 import { ProjectTemplateService } from 'core/services';
 
 export default class ProjectTemplateStore {
-
   @observable items = [];
   @observable item = null;
-  @observable loading = false;
-  @observable creating = false;
-  @observable updating = false;
-  @observable deleting = false;
+  @observable busy = false;
   @observable error = null;
 
-  constructor(notificationStore, authStore) {
+  constructor(notificationStore) {
     this.notificationStore = notificationStore;
-    this.authStore = authStore;
   }
 
   @computed get itemName() {
@@ -25,123 +20,103 @@ export default class ProjectTemplateStore {
     this.item = item;
   }
 
-  @action.bound
-  getAll() {
-
-    this.loading = true;
+  @action
+  getAll = async () => {
+    this.busy = true;
     this.error = null;
 
-    return ProjectTemplateService.getAll()
-      .then(
-        items => {
-          runInAction(() => {
-            this.loading = false;
-            this.items = items;
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.loading = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              // return;
-            }
-            //alertActions.error(error);
-          });
-        }
-      );
-  }
+    try {
+      const res = await ProjectTemplateService.list();
+      const {
+        data: { templates }
+      } = res;
+      runInAction(() => (this.items = templates));
+      return templates;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
-  @action.bound
-  create(item) {
-
-    this.creating = true;
+  @action
+  create = async item => {
+    this.busy = true;
     this.error = null;
 
-    ProjectTemplateService.create(item)
-      .then(
-        item => {
-          runInAction(() => {
-            this.creating = false;
-            this.item = item;
-            this.items = this.items.concat(item);
-            this.notificationStore.info(`Project template "${item.name}" successfully created`);
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.creating = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
+    try {
+      const res = await ProjectTemplateService.create(item);
+      const {
+        data: { template }
+      } = res;
+      runInAction(() => {
+        this.item = item;
+        this.items = this.items.concat(item);
+      });
+      this.notificationStore.info(
+        `Project template "${item.name}" successfully created`
       );
-  }
+      return template;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
-  @action.bound
-  update(item) {
-
-    this.updating = true;
+  @action
+  update = async item => {
+    this.busy = true;
     this.error = null;
 
-    ProjectTemplateService.update(item)
-      .then(
-        item => {
-          runInAction(() => {
-            this.updating = false;
-            this.item = item;
-            const idx = this.items.findIndex(i => i.id === item.id);
-            this.items[idx] = item;
-            this.notificationStore.info(`Project template "${item.name}" successfully updated`);
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.updating = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
+    try {
+      const res = await ProjectTemplateService.update(item.id, item);
+      const {
+        data: { template }
+      } = res;
+      runInAction(() => {
+        this.item = template;
+        const idx = this.items.findIndex(i => i.id === template.id);
+        this.items[idx] = template;
+      });
+      this.notificationStore.info(
+        `Project template "${template.name}" successfully updated`
       );
-  }
+      return template;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
-  @action.bound
-  destroy(item) {
-
-    this.deleting = true;
+  @action
+  destroy = async item => {
+    this.busy = true;
     this.error = null;
 
-    return ProjectTemplateService.deleteById(item.id)
-      .then(
-        () => {
-          runInAction(() => {
-            this.deleting = false;
-            this.item = item;
-            this.items = this.items.filter(i => i.id !== item.id);
-            this.notificationStore.info(`Project template "${item.name}" successfully deleted`);
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.deleting = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
+    try {
+      await ProjectTemplateService.destroy(item.id);
+      runInAction(() => {
+        this.item = item;
+        this.items = this.items.filter(i => i.id !== item.id);
+      });
+      this.notificationStore.info(
+        `Project template "${item.name}" successfully deleted`
       );
-  }
-
+      return item;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 }

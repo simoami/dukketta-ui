@@ -1,53 +1,21 @@
-import { authHeader } from 'core/helpers/auth-header';
-import { cachingFetch } from 'core/helpers/cached-fetch';
-import { handleResponse } from 'core/helpers/common';
+import ApiService from './api.service';
 
-const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`;
-
-export function getAll() {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-
-  return cachingFetch(`${serverUrl}/project-templates`, requestOptions).then(handleResponse);
+export async function list() {
+  return await ApiService.getCached('/project-templates');
 }
 
-export function getById(id) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-
-  return cachingFetch(`${serverUrl}/project-templates/${id}`, requestOptions).then(handleResponse);
+export async function get(id) {
+  return await ApiService.getCached(`/project-templates/${id}`);
 }
 
-export function create(template) {
-  const requestOptions = {
-    method: 'POST',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(template)
-  };
-
-  return fetch(`${serverUrl}/project-templates`, requestOptions).then(handleResponse);
+export async function create(body) {
+  return await ApiService.post('/project-templates', body);
 }
 
-export function update(project) {
-  const requestOptions = {
-    method: 'PUT',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(project)
-  };
-
-  return fetch(`${serverUrl}/project-templates/${project.id}`, requestOptions).then(handleResponse);
+export async function update(id, body) {
+  return await ApiService.put(`/project-templates/${id}`, body);
 }
 
-export function deleteById(id) {
-  const requestOptions = {
-    method: 'DELETE',
-    headers: authHeader()
-  };
-
-  return fetch(`${serverUrl}/project-templates/${id}`, requestOptions).then(handleResponse);
+export async function destroy(id) {
+  return await ApiService.delete(`/project-templates/${id}`);
 }

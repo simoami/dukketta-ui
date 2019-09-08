@@ -107,7 +107,7 @@ const mapStateToProps = stores => ({
   getFlowById: stores.flowStore.getById,
   findEntities: stores.entityStore.getAllByProjectId,
   getProjectById: stores.projectStore.getById,
-  loading: stores.entityStore.loading,
+  busy: stores.entityStore.busy,
   flow: stores.flowStore.item,
   selectedItem: stores.viewStore.selected
 });
@@ -137,14 +137,7 @@ class Flow extends React.Component {
   };
 
   render() {
-    const {
-      classes,
-      flow,
-      loading,
-      match,
-      viewStore,
-      selectedItem
-    } = this.props;
+    const { classes, flow, busy, match, viewStore, selectedItem } = this.props;
 
     const { projectId, entityId } = flow || {};
 
@@ -210,7 +203,7 @@ class Flow extends React.Component {
           />
         </Content>
 
-        {loading && <CircularProgress className={classes.buttonProgress} />}
+        {busy && <CircularProgress className={classes.buttonProgress} />}
 
         <CreateFlowGroupDialog
           projectId={flow && flow.projectId}

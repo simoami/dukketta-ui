@@ -1,86 +1,33 @@
-import { authHeader } from 'core/helpers/auth-header';
-import { cachingFetch } from 'core/helpers/cached-fetch';
-import { handleResponse } from 'core/helpers/common';
+import ApiService from './api.service';
 
-const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`;
-
-export function getAllByGroupId(id) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-  return cachingFetch(`${serverUrl}/group/${id}/flows`, requestOptions).then(
-    handleResponse
-  );
+export async function list(parentId) {
+  return await ApiService.getCached(`/groups/${parentId}/flows`);
 }
 
-export function getById(id) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-  return cachingFetch(
-    `${serverUrl}/flows/${id}?include=project`,
-    requestOptions
-  ).then(handleResponse);
+export async function get(id) {
+  return await ApiService.getCached(`/flows/${id}?include=project`);
 }
 
-export function create(attributes) {
-  const requestOptions = {
-    method: 'POST',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(attributes)
-  };
-
-  return fetch(`${serverUrl}/flows`, requestOptions).then(handleResponse);
+export async function create(body) {
+  return await ApiService.post('/flows', body);
 }
 
-export function updateById(id, attributes) {
-  const requestOptions = {
-    method: 'PUT',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(attributes)
-  };
-
-  return fetch(`${serverUrl}/flows/${id}?include=project`, requestOptions).then(
-    handleResponse
-  );
+export async function update(id, body) {
+  return await ApiService.put(`/flows/${id}?include=project`, body);
 }
 
-export function deleteById(id) {
-  const requestOptions = {
-    method: 'DELETE',
-    headers: authHeader()
-  };
-
-  return fetch(`${serverUrl}/flows/${id}`, requestOptions).then(handleResponse);
+export async function destroy(id) {
+  return await ApiService.delete(`/flows/${id}`);
 }
 
-export function rearrange(id, fromIndex, toIndex, toGroupId) {
-  const requestOptions = {
-    method: 'PUT',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      fromIndex,
-      toIndex,
-      toGroupId
-    })
-  };
-
-  return fetch(`${serverUrl}/flows/${id}/rearrange`, requestOptions).then(
-    handleResponse
-  );
+export async function rearrange(id, fromIndex, toIndex, toGroupId) {
+  return await ApiService.put(`/flows/${id}/rearrange`, {
+    fromIndex,
+    toIndex,
+    toGroupId
+  });
 }
 
-export function duplicateById(id, attributes) {
-  const requestOptions = {
-    method: 'POST',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(attributes)
-  };
-
-  return fetch(`${serverUrl}/flows/${id}/duplicate`, requestOptions).then(
-    handleResponse
-  );
+export async function duplicate(id, body) {
+  return await ApiService.post(`/flows/${id}/duplicate`, body);
 }

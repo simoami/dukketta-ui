@@ -47,7 +47,7 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   userStore: stores.userStore,
-  processing: stores.userStore.processing
+  processing: stores.userStore.busy
 });
 
 @inject(mapStateToProps)

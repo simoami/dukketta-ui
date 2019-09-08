@@ -63,7 +63,7 @@ const useStyles = makeStyles(theme => ({
 
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
-  loading: stores.flowStore.loading,
+  busy: stores.flowStore.busy,
   flowStore: stores.flowStore,
   applyGrowth: stores.flowForecastingStore.applyGrowth,
   adjustLength: stores.flowForecastingStore.adjustLength
@@ -74,7 +74,7 @@ const isLoan = flow => flow && flow.type === 'loan';
 const FlowAssumptions = ({
   flowId,
   flow,
-  loading,
+  busy,
   flowStore,
   applyGrowth,
   adjustLength
@@ -134,17 +134,15 @@ const FlowAssumptions = ({
 
     flowStore
       .updateById(values.id, update)
+      .then(() => resetForm(values))
       .then(() => flowStore.getById(values.id))
-      .finally(() => {
-        resetForm(values);
-        setSubmitting(false);
-      });
+      .finally(() => setSubmitting(false));
   };
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
 
   if (!flow) {
-    return loading ? (
+    return busy ? (
       <CircularProgress color="inherit" className={classes.buttonProgress} />
     ) : null;
   }
@@ -315,7 +313,7 @@ const FlowAssumptions = ({
                       </Grid>
                     </Grid>
 
-                    {loading && (
+                    {busy && (
                       <CircularProgress
                         color="inherit"
                         className={classes.buttonProgress}

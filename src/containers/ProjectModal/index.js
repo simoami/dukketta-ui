@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { omit } from 'core/helpers/common';
+import { inject, Observer } from 'mobx-react';
+import { numberRange, omit } from 'core/helpers/common';
 import { fieldToTextField } from 'core/helpers/form';
-import { FormattedMessage, injectIntl } from 'react-intl';
+import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl';
 import { Formik, Form, Field } from 'formik';
 import { compose } from 'recompose';
-import { withStyles } from '@material-ui/core/styles';
+import { makeStyles } from '@material-ui/styles';
 import withMobileDialog from '@material-ui/core/withMobileDialog';
 // Components
 import Dialog from '@material-ui/core/Dialog';
@@ -23,7 +23,7 @@ import MonthField from 'components/MonthField';
 import TemplateList from './components/TemplateList';
 import { ProjectSchema } from 'core/helpers/validations';
 
-const styles = () => ({
+const useStyles = makeStyles(() => ({
   buttonProgress: {
     position: 'absolute',
     top: '50%',
@@ -31,33 +31,29 @@ const styles = () => ({
     marginTop: -12,
     marginLeft: -12
   }
-});
+}));
 
-const mapStateToProps = stores => ({
-  loadProjects: stores.projectStore.getAll,
-  createProject: stores.projectStore.create,
-  updateProject: stores.projectStore.update,
-  error: stores.projectStore.error
-});
-
-@inject(mapStateToProps)
-@observer
-class ProjectModal extends React.Component {
-  onSubmit = (values, { setSubmitting }) => {
-    const { createProject, updateProject, loadProjects } = this.props;
+const ProjectModal = ({
+  project,
+  open,
+  intl,
+  onClose,
+  createProject,
+  updateProject,
+  loadProjects,
+  ...props
+}) => {
+  const classes = useStyles();
+  const onSubmit = (values, { setSubmitting }) => {
     (values.id ? updateProject : createProject)(values)
       .then(loadProjects)
       .finally(() => {
         setSubmitting(false);
-        this.onClose();
+        onClose();
       });
   };
 
-  onClose = () => {
-    this.props.onClose();
-  };
-
-  onSelectTemplate = setFieldValue => template => {
+  const onSelectTemplate = setFieldValue => template => {
     if (template && template.data) {
       const data = JSON.parse(atob(template.data));
       setFieldValue('name', data.name);
@@ -67,192 +63,223 @@ class ProjectModal extends React.Component {
     }
   };
 
-  render() {
-    const { classes, project, open, intl, ...props } = this.props;
+  const initialValues = ProjectSchema.cast(project || {});
+  const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const months = numberRange(1, 12);
 
-    const initialValues = ProjectSchema.cast(project || {});
-    const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const isNew = !project || !project.id;
 
-    const isNew = !project || !project.id;
-
-    return (
-      <Dialog
-        open={open}
-        modal="true"
-        aria-labelledby="add-edit-project-dialog"
-        onClose={this.onClose}
-        {...omit(
-          props,
-          'createProject',
-          'updateProject',
-          'error',
-          'intl',
-          'onClose',
-          'onConfirm',
-          'loadProjects'
-        )}
-      >
-        <DialogTitle>
-          <FormattedMessage id="projects.addProject.title" />
-        </DialogTitle>
-        {/*{ error &&*/}
-        {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
-        {/*}*/}
-        <Formik
-          initialValues={project || initialValues}
-          validationSchema={ProjectSchema}
-          onSubmit={this.onSubmit}
+  return (
+    <Observer>
+      {() => (
+        <Dialog
+          open={open}
+          modal="true"
+          aria-labelledby="add-edit-project-dialog"
+          onClose={onClose}
+          {...omit(props, 'error')}
         >
-          {({ dirty, isValid, isSubmitting, setFieldValue }) => (
-            <Form>
-              <DialogContent>
-                <Grid container spacing={3}>
-                  {isNew && (
-                    <Grid item xs={12}>
-                      <Typography component="p" paragraph>
-                        Start from scratch or select a project template
-                      </Typography>
-                      <TemplateList
-                        onSelect={this.onSelectTemplate(setFieldValue)}
+          <DialogTitle>
+            {isNew ? (
+              <FormattedMessage id="projects.projects.modal.new.title" />
+            ) : (
+              <FormattedMessage id="projects.projects.modal.edit.title" />
+            )}
+          </DialogTitle>
+          {/*{ error &&*/}
+          {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
+          {/*}*/}
+          <Formik
+            initialValues={project || initialValues}
+            validationSchema={ProjectSchema}
+            onSubmit={onSubmit}
+          >
+            {({ dirty, isValid, isSubmitting, setFieldValue }) => (
+              <Form>
+                <DialogContent>
+                  <Grid container spacing={3}>
+                    {isNew && (
+                      <Grid item xs={12}>
+                        <Typography component="p" paragraph>
+                          Start from scratch or use a project template
+                        </Typography>
+                        <TemplateList
+                          onSelect={onSelectTemplate(setFieldValue)}
+                        />
+                      </Grid>
+                    )}
+                    {isNew && (
+                      <Grid item xs={12}>
+                        <Typography
+                          variant="h6"
+                          className={classes.sectionTitle}
+                        >
+                          <FormattedMessage id="projects.projects.modal.properties.title" />
+                        </Typography>
+                      </Grid>
+                    )}
+                    <Grid item xs={12} md={6}>
+                      <Field name="name">
+                        {props => (
+                          <TextField
+                            fullWidth
+                            autoFocus
+                            margin="none"
+                            label={<FormattedMessage id="common.labels.name" />}
+                            placeholder={intl.formatMessage({
+                              id: 'common.instructions.provideName'
+                            })}
+                            {...fieldToTextField(props)}
+                          />
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="description">
+                        {props => (
+                          <TextField
+                            fullWidth
+                            multiline
+                            rowsMax={4}
+                            margin="none"
+                            label={
+                              <FormattedMessage id="common.labels.description" />
+                            }
+                            placeholder={intl.formatMessage({
+                              id: 'common.instructions.provideDescription'
+                            })}
+                            {...fieldToTextField(props)}
+                          />
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="forecastYears">
+                        {props => (
+                          <TextField
+                            type="number"
+                            select
+                            fullWidth
+                            margin="none"
+                            label="Years to forecast"
+                            placeholder=""
+                            {...fieldToTextField(props)}
+                          >
+                            {yearCount.map(year => (
+                              <MenuItem
+                                key={'year-option-' + year}
+                                value={year}
+                              >
+                                <FormattedMessage
+                                  id="flows.pricing.years.unit"
+                                  values={{ count: year }}
+                                />
+                              </MenuItem>
+                            ))}
+                          </TextField>
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="startPeriod">
+                        {props => (
+                          <MonthField
+                            fullWidth
+                            margin="none"
+                            label="Starting Period"
+                            {...fieldToTextField(props)}
+                            onChange={e =>
+                              setFieldValue(
+                                'startPeriod',
+                                e.target.value
+                                  ? e.target.value.stringValue
+                                  : null
+                              )
+                            }
+                          />
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="currency">
+                        {props => (
+                          <TextField
+                            select
+                            fullWidth
+                            margin="none"
+                            label="Currency"
+                            {...fieldToTextField(props)}
+                          >
+                            <MenuItem value="usd">USD - US Dollars</MenuItem>
+                            <MenuItem value="eur">EUR - Euros</MenuItem>
+                          </TextField>
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="fiscalStartMonth">
+                        {props => (
+                          <TextField
+                            select
+                            fullWidth
+                            margin="none"
+                            label={
+                              <FormattedMessage id="project.fiscalStartMonth" />
+                            }
+                            {...fieldToTextField(props)}
+                          >
+                            {months.map(m => (
+                              <MenuItem
+                                key={`fiscal-start-month-opt-${m}`}
+                                value={m}
+                              >
+                                <FormattedDate
+                                  value={new Date(2000, m - 1, 1)}
+                                  month="long"
+                                />
+                              </MenuItem>
+                            ))}
+                          </TextField>
+                        )}
+                      </Field>
+                    </Grid>
+                  </Grid>
+                </DialogContent>
+                <DialogActions>
+                  <Button
+                    color="primary"
+                    onClick={onClose}
+                    disabled={isSubmitting}
+                  >
+                    <FormattedMessage id="common.actions.cancel" />
+                  </Button>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    type="submit"
+                    disabled={!isValid || !dirty || isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <CircularProgress
+                        color="inherit"
+                        size={24}
+                        className={classes.buttonProgress}
                       />
-                    </Grid>
-                  )}
-                  {isNew && (
-                    <Grid item xs={12}>
-                      <Typography variant="h6" className={classes.sectionTitle}>
-                        <FormattedMessage id="projects.addProject.properties.title" />
-                      </Typography>
-                    </Grid>
-                  )}
-                  <Grid item xs={12} md={6}>
-                    <Field name="name">
-                      {props => (
-                        <TextField
-                          fullWidth
-                          autoFocus
-                          margin="none"
-                          label={<FormattedMessage id="common.labels.name" />}
-                          placeholder={intl.formatMessage({
-                            id: 'common.instructions.provideName'
-                          })}
-                          {...fieldToTextField(props)}
-                        />
-                      )}
-                    </Field>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <Field name="description">
-                      {props => (
-                        <TextField
-                          fullWidth
-                          multiline
-                          rowsMax={4}
-                          margin="none"
-                          label={
-                            <FormattedMessage id="common.labels.description" />
-                          }
-                          placeholder={intl.formatMessage({
-                            id: 'common.instructions.provideDescription'
-                          })}
-                          {...fieldToTextField(props)}
-                        />
-                      )}
-                    </Field>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <Field name="forecastYears">
-                      {props => (
-                        <TextField
-                          type="number"
-                          select
-                          fullWidth
-                          margin="none"
-                          label="Years to forecast"
-                          placeholder=""
-                          {...fieldToTextField(props)}
-                        >
-                          {yearCount.map(year => (
-                            <MenuItem key={'year-option-' + year} value={year}>
-                              <FormattedMessage
-                                id="flows.pricing.years.unit"
-                                values={{ count: year }}
-                              />
-                            </MenuItem>
-                          ))}
-                        </TextField>
-                      )}
-                    </Field>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <Field name="startPeriod">
-                      {props => (
-                        <MonthField
-                          fullWidth
-                          margin="none"
-                          label="Starting Period"
-                          {...fieldToTextField(props)}
-                          onChange={e =>
-                            setFieldValue(
-                              'startPeriod',
-                              e.target.value ? e.target.value.stringValue : null
-                            )
-                          }
-                        />
-                      )}
-                    </Field>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <Field name="currency">
-                      {props => (
-                        <TextField
-                          select
-                          fullWidth
-                          margin="none"
-                          label="Currency"
-                          {...fieldToTextField(props)}
-                        >
-                          <MenuItem value="usd">USD - US Dollars</MenuItem>
-                          <MenuItem value="eur">EUR - Euros</MenuItem>
-                        </TextField>
-                      )}
-                    </Field>
-                  </Grid>
-                </Grid>
-              </DialogContent>
-              <DialogActions>
-                <Button
-                  color="primary"
-                  onClick={this.onClose}
-                  disabled={isSubmitting}
-                >
-                  <FormattedMessage id="common.actions.cancel" />
-                </Button>
-                <Button
-                  variant="contained"
-                  color="primary"
-                  type="submit"
-                  disabled={!isValid || !dirty || isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <CircularProgress
-                      color="inherit"
-                      size={24}
-                      className={classes.buttonProgress}
-                    />
-                  ) : isNew ? (
-                    <FormattedMessage id="common.actions.create" />
-                  ) : (
-                    <FormattedMessage id="common.actions.save" />
-                  )}
-                </Button>
-              </DialogActions>
-            </Form>
-          )}
-        </Formik>
-      </Dialog>
-    );
-  }
-}
+                    ) : isNew ? (
+                      <FormattedMessage id="common.actions.create" />
+                    ) : (
+                      <FormattedMessage id="common.actions.save" />
+                    )}
+                  </Button>
+                </DialogActions>
+              </Form>
+            )}
+          </Formik>
+        </Dialog>
+      )}
+    </Observer>
+  );
+};
 
 ProjectModal.propTypes = {
   project: PropTypes.object,
@@ -260,8 +287,15 @@ ProjectModal.propTypes = {
   onClose: PropTypes.func.isRequired
 };
 
+const mapStateToProps = stores => ({
+  loadProjects: stores.projectStore.getAll,
+  createProject: stores.projectStore.create,
+  updateProject: stores.projectStore.update,
+  error: stores.projectStore.error
+});
+
 export default compose(
-  withStyles(styles),
+  inject(mapStateToProps),
   injectIntl,
   withMobileDialog()
 )(ProjectModal);
