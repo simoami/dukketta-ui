@@ -4,16 +4,12 @@ import { EntityService } from 'core/services';
 export default class EntityStore {
   @observable items = [];
   @observable item = null;
-  @observable loading = false;
-  @observable creating = false;
-  @observable updating = false;
-  @observable deleting = false;
+  @observable busy = false;
   @observable error = null;
 
-  constructor(projectStore, notificationStore, authStore) {
+  constructor(projectStore, notificationStore) {
     this.projectStore = projectStore;
     this.notificationStore = notificationStore;
-    this.authStore = authStore;
   }
 
   @computed get itemName() {
@@ -26,165 +22,128 @@ export default class EntityStore {
   }
 
   @action
-  getAllByProjectId = id => {
-    this.loading = true;
+  getAllByProjectId = async projectId => {
     // this.items = [];
+    this.busy = true;
     this.error = null;
 
-    return EntityService.getAllByProjectId(id).then(
-      data => {
-        runInAction(() => {
-          this.loading = false;
-          this.items = data.entities;
-        });
-        return data.entities;
-      },
-      error => {
-        runInAction(() => {
-          this.loading = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await EntityService.list(projectId);
+      const {
+        data: { entities }
+      } = res;
+      runInAction(() => (this.items = entities));
+      return entities;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action.bound
-  getById(id) {
-    this.loading = true;
+  async getById(id) {
     // this.item = null;
+    this.busy = true;
     this.error = null;
 
-    return EntityService.getById(id).then(
-      data => {
-        runInAction(() => {
-          this.loading = false;
-          this.item = data.entity;
-        });
-        return data.entity;
-      },
-      error => {
-        runInAction(() => {
-          this.loading = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await EntityService.get(id);
+      const {
+        data: { entity }
+      } = res;
+      runInAction(() => (this.item = entity));
+      return entity;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   }
 
   @action
-  create = data => {
-    this.creating = true;
+  create = async data => {
     // this.item = null;
+    this.busy = true;
     this.error = null;
 
-    return EntityService.create(data).then(
-      data => {
-        const entity = data.entity;
-        runInAction(() => {
-          this.creating = false;
-          //this.item = item;
-          this.projectStore.addEntityToProjects(entity);
-          this.notificationStore.info(
-            `Entity "${entity.name}" successfully created`
-          );
-        });
-        return entity;
-      },
-      error => {
-        runInAction(() => {
-          this.creating = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-          }
-          // this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await EntityService.create(data);
+      const {
+        data: { entity }
+      } = res;
+      this.projectStore.addEntityToProjects(entity);
+      this.notificationStore.info(
+        `Entity "${entity.name}" successfully created`
+      );
+      return entity;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
-  update = item => {
-    this.updating = true;
+  update = async item => {
     // this.item = null;
+    this.busy = true;
     this.error = null;
 
-    return EntityService.update(item).then(
-      data => {
-        const entity = data.entity;
-        runInAction(() => {
-          this.updating = false;
-          this.item = entity;
-          this.projectStore.updateEntityInProjects(entity);
-          this.notificationStore.info(
-            `Entity "${entity.name}" successfully updated`
-          );
-        });
-        return entity;
-      },
-      error => {
-        runInAction(() => {
-          this.updating = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await EntityService.update(item.id, item);
+      const {
+        data: { entity }
+      } = res;
+      runInAction(() => (this.item = entity));
+      this.projectStore.updateEntityInProjects(entity);
+      this.notificationStore.info(
+        `Entity "${entity.name}" successfully updated`
+      );
+      return entity;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
-  destroy = item => {
-    this.deleting = true;
+  destroy = async item => {
     this.item = null;
+    this.busy = true;
     this.error = null;
 
-    return EntityService.deleteById(item.id).then(
-      () => {
-        runInAction(() => {
-          this.deleting = false;
-          this.item = item;
-          this.items = this.items.filter(i => i.id !== item.id);
-          this.projectStore.removeEntityFromProjects(item);
-          this.notificationStore.info(
-            `Entity "${item.name}" successfully deleted`
-          );
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.deleting = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      await EntityService.destroy(item.id);
+      runInAction(() => {
+        this.item = item;
+        this.items = this.items.filter(i => i.id !== item.id);
+      });
+      this.projectStore.removeEntityFromProjects(item);
+      this.notificationStore.info(`Entity "${item.name}" successfully deleted`);
+      return item;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action.bound
   clear() {
     this.item = null;
-    this.loading = false;
-    this.creating = false;
-    this.updating = false;
-    this.deleting = false;
+    this.busy = false;
     this.error = null;
   }
 }

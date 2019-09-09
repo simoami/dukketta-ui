@@ -106,7 +106,7 @@ const AccountSelection = Loadable({
   loading: ComponentLoader
 });
 
-const App = ({ loggedIn, loggingIn, loadingProfile, getProfile }) => {
+const App = ({ loggedIn, getProfile }) => {
   const subdomain = getSubdomain();
   const isAppPage = subdomain === 'app';
 
@@ -117,9 +117,6 @@ const App = ({ loggedIn, loggingIn, loadingProfile, getProfile }) => {
   useEffect(() => {
     loggedIn && getProfile();
   }, []);
-
-  // TODO return loading mask
-  if (loggingIn || loadingProfile) return null;
 
   return (
     <Observer>
@@ -182,7 +179,7 @@ App.propTypes = {
 const mapStateToProps = stores => ({
   loggingIn: stores.authStore.loggingIn,
   loggedIn: stores.authStore.loggedIn,
-  loadingProfile: stores.userStore.loading,
+  loadingProfile: stores.userStore.busy,
   getProfile: stores.userStore.getProfile
 });
 

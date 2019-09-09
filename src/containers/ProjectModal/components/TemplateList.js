@@ -44,8 +44,6 @@ const mapStateToProps = stores => ({
   projectTemplateStore: stores.projectTemplateStore,
   viewStore: stores.viewStore,
   templates: stores.projectTemplateStore.items,
-  creating: stores.projectStore.creating,
-  updating: stores.projectStore.updating,
   error: stores.projectStore.error
 });
 

@@ -25,31 +25,18 @@ export const authStore = new AuthStore(userStore, notificationStore);
 export const accountStore = new AccountStore(authStore, notificationStore);
 export const dashboardStore = new DashboardStore(authStore, notificationStore);
 export const projectStore = new ProjectStore(notificationStore, authStore);
-export const projectTemplateStore = new ProjectTemplateStore(
-  notificationStore,
-  authStore
-);
-export const entityStore = new EntityStore(
-  projectStore,
-  notificationStore,
-  authStore
-);
-export const groupStore = new GroupStore(notificationStore, authStore);
+export const projectTemplateStore = new ProjectTemplateStore(notificationStore);
+export const entityStore = new EntityStore(projectStore, notificationStore);
+export const groupStore = new GroupStore(notificationStore);
 export const flowStore = new FlowStore(
   groupStore,
   notificationStore,
   authStore
 );
 export const flowPresetStore = new FlowPresetStore();
-export const flowPricingStore = new FlowPricingStore(
-  notificationStore,
-  authStore
-);
-export const flowForecastingStore = new FlowForecastingStore(
-  notificationStore,
-  authStore
-);
-export const reportStore = new ReportStore(notificationStore, authStore);
+export const flowPricingStore = new FlowPricingStore();
+export const flowForecastingStore = new FlowForecastingStore();
+export const reportStore = new ReportStore(notificationStore);
 
 window.viewStore = viewStore;
 window.notificationStore = notificationStore;

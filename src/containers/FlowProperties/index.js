@@ -78,7 +78,7 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
-  loading: stores.flowStore.loading,
+  busy: stores.flowStore.busy,
   project: stores.flowStore.item && stores.flowStore.item.project,
   flowStore: stores.flowStore,
   error: stores.flowStore.error
@@ -108,15 +108,13 @@ class FlowProperties extends React.Component {
     const { flowStore } = this.props;
     flowStore
       .updateById(values.id, values)
+      .then(() => resetForm(values))
       .then(() => flowStore.getById(values.id))
-      .finally(() => {
-        resetForm(values);
-        setSubmitting(false);
-      });
+      .finally(() => setSubmitting(false));
   };
 
   render() {
-    const { classes, flow, project, loading, intl, flowStore } = this.props;
+    const { classes, flow, project, busy, intl, flowStore } = this.props;
     const bsSubcategoryLabel =
       flow &&
       (
@@ -138,7 +136,7 @@ class FlowProperties extends React.Component {
         : '';
 
     if (!flow) {
-      return loading ? (
+      return busy ? (
         <CircularProgress color="inherit" className={classes.buttonProgress} />
       ) : null;
     }
@@ -215,7 +213,7 @@ class FlowProperties extends React.Component {
                 <Grid item xs={12}>
                   <div className={classes.divider} />
 
-                  <Grid container spacing={3}alignItems="flex-end">
+                  <Grid container spacing={3} alignItems="flex-end">
                     {/*Row 1*/}
                     <Grid item xs={12} className={classes.fsLabel}>
                       <Typography variant="subtitle1" paragraph>
@@ -251,9 +249,7 @@ class FlowProperties extends React.Component {
                         <Chip
                           label={
                             <FormattedMessage
-                              id={`flows.common.balanceSheet.${
-                                values.balanceSheet
-                              }`}
+                              id={`flows.common.balanceSheet.${values.balanceSheet}`}
                             />
                           }
                         />
@@ -281,9 +277,7 @@ class FlowProperties extends React.Component {
                         <Chip
                           label={
                             <FormattedMessage
-                              id={`flows.common.profitLoss.${
-                                values.profitLoss
-                              }`}
+                              id={`flows.common.profitLoss.${values.profitLoss}`}
                             />
                           }
                         />

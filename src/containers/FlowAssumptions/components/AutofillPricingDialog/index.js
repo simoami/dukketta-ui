@@ -54,7 +54,10 @@ const styles = theme => ({
   }
 });
 
-@inject('flowPricingStore')
+const mapStateToProps = stores => ({
+  generateSchedule: stores.flowPricingStore.generateSchedule
+});
+@inject(mapStateToProps)
 class AutofillPricingDialog extends React.PureComponent {
   initialState = {
     startMonth: 1,
@@ -135,7 +138,7 @@ class AutofillPricingDialog extends React.PureComponent {
       paymentRepeatType === 'payments'
         ? paymentFrequency * totalPayments
         : totalYears * 12;
-    return this.props.flowPricingStore.generateSchedule(
+    return this.props.generateSchedule(
       start,
       paymentLength,
       paymentFrequency,

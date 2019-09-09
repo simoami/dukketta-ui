@@ -2,7 +2,6 @@ import { observable, action, runInAction } from 'mobx';
 import { AccountService } from 'core/services';
 
 export default class AccountStore {
-  @observable accounts = [];
   @observable userAccounts = [];
   @observable busy = false;
   @observable error = null;
@@ -13,30 +12,24 @@ export default class AccountStore {
   }
 
   @action
-  getUserAccounts = () => {
-    this.busy = true;
+  getUserAccounts = async () => {
     // this.userAccounts = [];
+    this.busy = true;
     this.error = null;
 
-    return AccountService.list().then(
-      data => {
-        runInAction(() => {
-          this.busy = false;
-          this.userAccounts = data.accounts;
-        });
-        return data.accounts;
-      },
-      error => {
-        runInAction(() => {
-          this.busy = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await AccountService.list();
+      const {
+        data: { accounts }
+      } = res;
+      runInAction(() => (this.userAccounts = accounts));
+      return accounts;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 }

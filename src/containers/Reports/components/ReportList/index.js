@@ -64,7 +64,7 @@ const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getAllProjects: stores.projectStore.getAll,
   projects: stores.projectStore.items,
-  loading: stores.projectStore.loading
+  busy: stores.projectStore.busy
 });
 
 @inject(mapStateToProps)
@@ -80,7 +80,7 @@ class ReportList extends Component {
   };
 
   render() {
-    const { classes, projects, loading } = this.props;
+    const { classes, projects, busy } = this.props;
 
     const [firstProject] = projects;
 
@@ -146,10 +146,8 @@ class ReportList extends Component {
                 </ListItem>
               </Card>
             ))}
-            {!projects.length && !loading && (
-              <EmptyState {...emptyStateProps} />
-            )}
-            {loading && (
+            {!projects.length && !busy && <EmptyState {...emptyStateProps} />}
+            {busy && (
               <CircularProgress
                 color="inherit"
                 className={classes.loadingIcon}

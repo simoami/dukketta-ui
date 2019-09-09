@@ -53,6 +53,13 @@ const formats = {
       day: '2-digit',
       hour: 'numeric',
       minute: 'numeric'
+    },
+    'audit-date-time': {
+      year: 'numeric',
+      month: 'long',
+      day: '2-digit',
+      hour: 'numeric',
+      minute: 'numeric'
     }
   }
 };
@@ -68,13 +75,12 @@ function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   )[0];
 }
 
-const getLocale = (value) => {
+const getLocale = value => {
   const locale = value || resolveBrowserLocale();
   return localeMapping[locale] || DEFAULT_LOCALE;
 };
 
-const useLocale = (locale) => {
-
+const useLocale = locale => {
   const [messages, setMessages] = useState(null);
 
   const setLocaleFn = (locale = 'en') => {
@@ -86,19 +92,27 @@ const useLocale = (locale) => {
 
     if (locale === 'fr') {
       // intlBundle = import(/*webpackChunkName: "intl-fr"*/ 'react-intl/locale-data/fr');
-      messageBundle = import(/*webpackChunkName: "locales-fr"*/ 'locales/fr.json');
-      validationBundle = import(/*webpackChunkName: "validation-fr"*/ 'locales/validation/fr.js');
+      messageBundle = import(
+        /*webpackChunkName: "locales-fr"*/ 'locales/fr.json'
+      );
+      validationBundle = import(
+        /*webpackChunkName: "validation-fr"*/ 'locales/validation/fr.js'
+      );
     } else {
       // intlBundle = import(/*webpackChunkName: "intl-en"*/ 'react-intl/locale-data/en');
-      messageBundle = import(/*webpackChunkName: "locales-en"*/ 'locales/en.json');
-      validationBundle = import(/*webpackChunkName: "validation-en"*/ 'locales/validation/en.js');
+      messageBundle = import(
+        /*webpackChunkName: "locales-en"*/ 'locales/en.json'
+      );
+      validationBundle = import(
+        /*webpackChunkName: "validation-en"*/ 'locales/validation/en.js'
+      );
     }
     Promise.all([messageBundle, validationBundle, intlBundle]).then(res => {
       // const intl = res[2]||[];
       // addLocaleData([...intlEn, ...intlFr]);
       // moment.locale(this.state.locale);
       // setLocale(res[1]);
-      setMessages(res[0])
+      setMessages(res[0]);
     });
   };
 
@@ -110,24 +124,30 @@ const useLocale = (locale) => {
 };
 
 const ConnectedIntlProvider = ({ profile, children }) => {
-
   // const userStore = useStore(stores => stores.userStore);
   // const { profile } = userStore;
 
   let locale = getLocale(profile && profile.language);
   const messages = useLocale(locale);
 
-  return <Observer>
-    {() => {
-      return messages ? (
-        <IntlProvider key={locale} locale={locale} formats={formats} messages={messages}>
-          {children}
-        </IntlProvider>
-      ) : (
-        <ComponentLoader isLoading pastDelay />
-      )
-    }}
-  </Observer>
+  return (
+    <Observer>
+      {() => {
+        return messages ? (
+          <IntlProvider
+            key={locale}
+            locale={locale}
+            formats={formats}
+            messages={messages}
+          >
+            {children}
+          </IntlProvider>
+        ) : (
+          <ComponentLoader isLoading pastDelay />
+        );
+      }}
+    </Observer>
+  );
 };
 
 ConnectedIntlProvider.propTypes = {
@@ -141,6 +161,4 @@ const mapStateToProps = stores => ({
   profile: stores.userStore.profile
 });
 
-export default compose(
-  inject(mapStateToProps)
-)(ConnectedIntlProvider);
+export default compose(inject(mapStateToProps))(ConnectedIntlProvider);

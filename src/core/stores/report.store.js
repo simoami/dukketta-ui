@@ -12,134 +12,113 @@ export default class ReportStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor(notificationStore, authStore) {
+  constructor(notificationStore) {
     this.notificationStore = notificationStore;
-    this.authStore = authStore;
   }
 
   @action
-  getBSReport = (type, id, period, scope, minYears = 0) => {
+  getBSReport = async (type, id, period, scope, minYears = 0) => {
     this.bsReportLoading = true;
     this.bsReport = null;
     this.error = null;
 
-    return ReportService.getBalanceSheetReport(
-      type,
-      id,
-      period,
-      scope,
-      minYears
-    ).then(
-      data => {
-        runInAction(() => {
-          this.bsReportLoading = false;
-          this.bsReport = data.report;
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.bsReportLoading = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await ReportService.getBalanceSheetReport(
+        type,
+        id,
+        period,
+        scope,
+        minYears
+      );
+      const {
+        data: { report }
+      } = res;
+      runInAction(() => (this.bsReport = report));
+      return report;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.bsReportLoading = false));
+    }
   };
 
   @action
-  getCFReport = (type, id, period, scope, minYears = 0) => {
+  getCFReport = async (type, id, period, scope, minYears = 0) => {
     this.cfReportLoading = true;
     this.cfReport = null;
     this.error = null;
 
-    return ReportService.getCashFlowReport(
-      type,
-      id,
-      period,
-      scope,
-      minYears
-    ).then(
-      data => {
-        runInAction(() => {
-          this.cfReportLoading = false;
-          this.cfReport = data.report;
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.cfReportLoading = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await ReportService.getCashFlowReport(
+        type,
+        id,
+        period,
+        scope,
+        minYears
+      );
+      const {
+        data: { report }
+      } = res;
+      runInAction(() => (this.cfReport = report));
+      return report;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.cfReportLoading = false));
+    }
   };
 
   @action
-  getPLReport = (type, id, period, scope, minYears = 0) => {
+  getPLReport = async (type, id, period, scope, minYears = 0) => {
     this.plReportLoading = true;
     this.plReport = null;
     this.error = null;
 
-    return ReportService.getProfitLossReport(
-      type,
-      id,
-      period,
-      scope,
-      minYears
-    ).then(
-      data => {
-        runInAction(() => {
-          this.plReportLoading = false;
-          this.plReport = data.report;
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.plReportLoading = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await ReportService.getProfitLossReport(
+        type,
+        id,
+        period,
+        scope,
+        minYears
+      );
+      const {
+        data: { report }
+      } = res;
+      runInAction(() => (this.plReport = report));
+      return report;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.plReportLoading = false));
+    }
   };
 
   @action
-  getAmortizationSchedule = loanData => {
+  getAmortizationSchedule = async loanData => {
     this.busy = true;
     this.amortization = null;
     this.error = null;
 
-    return ReportService.getAmortizationSchedule(loanData).then(
-      res => {
-        runInAction(() => {
-          this.busy = false;
-          this.amortization = res.amortization;
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.busy = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await ReportService.getAmortizationSchedule(loanData);
+      const {
+        data: { amortization }
+      } = res;
+      runInAction(() => (this.amortization = amortization));
+      return amortization;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.cfReportLoading = false));
+    }
   };
 }

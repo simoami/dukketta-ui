@@ -63,10 +63,10 @@ const useStyles = makeStyles(theme => ({
 
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
-  loading: stores.flowStore.loading,
+  busy: stores.flowStore.busy,
   flowStore: stores.flowStore,
-  flowPricingStore: stores.flowPricingStore,
-  flowForecastingStore: stores.flowForecastingStore
+  applyGrowth: stores.flowForecastingStore.applyGrowth,
+  adjustLength: stores.flowForecastingStore.adjustLength
 });
 
 const isLoan = flow => flow && flow.type === 'loan';
@@ -74,9 +74,10 @@ const isLoan = flow => flow && flow.type === 'loan';
 const FlowAssumptions = ({
   flowId,
   flow,
-  loading,
+  busy,
   flowStore,
-  flowForecastingStore
+  applyGrowth,
+  adjustLength
 }) => {
   const [viewType] = useState('yearly');
   const [preserveGrowth, setPreserveGrowth] = useState(false);
@@ -91,15 +92,10 @@ const FlowAssumptions = ({
       // because it would reset all values to zero and lose the growth profile
       const forecast = update(values.forecast, {
         price: {
-          $set: flowForecastingStore.applyGrowth(
-            values.forecast.price,
-            0,
-            unitPrice,
-            preserveGrowth
-          )
+          $set: applyGrowth(values.forecast.price, 0, unitPrice, preserveGrowth)
         }
       });
-      setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
+      setFieldValue('forecast', adjustLength(forecast));
     }
   };
 
@@ -110,7 +106,7 @@ const FlowAssumptions = ({
   ) => {
     const forecast = update(values.forecast, {
       [growthKey]: {
-        $set: flowForecastingStore.applyGrowth(
+        $set: applyGrowth(
           values.forecast[growthKey],
           dataIndex,
           data.value,
@@ -118,7 +114,7 @@ const FlowAssumptions = ({
         )
       }
     });
-    setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
+    setFieldValue('forecast', adjustLength(forecast));
   };
 
   const onSubmit = (values, { setSubmitting, resetForm }) => {
@@ -138,17 +134,15 @@ const FlowAssumptions = ({
 
     flowStore
       .updateById(values.id, update)
+      .then(() => resetForm(values))
       .then(() => flowStore.getById(values.id))
-      .finally(() => {
-        resetForm(values);
-        setSubmitting(false);
-      });
+      .finally(() => setSubmitting(false));
   };
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
 
   if (!flow) {
-    return loading ? (
+    return busy ? (
       <CircularProgress color="inherit" className={classes.buttonProgress} />
     ) : null;
   }
@@ -209,7 +203,7 @@ const FlowAssumptions = ({
                       } */}
                       {isLoan(values) && (
                         <Grid item xs={12}>
-                          <LoanForm values={values} />
+                          <LoanForm values={values} errors={errors} />
                         </Grid>
                       )}
 
@@ -319,7 +313,7 @@ const FlowAssumptions = ({
                       </Grid>
                     </Grid>
 
-                    {loading && (
+                    {busy && (
                       <CircularProgress
                         color="inherit"
                         className={classes.buttonProgress}

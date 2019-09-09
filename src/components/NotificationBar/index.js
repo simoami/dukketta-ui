@@ -17,8 +17,19 @@ import Typography from '@material-ui/core/Typography';
 /* component styles */
 import { styles } from './styles.scss';
 
-const useStyles = makeStyles(() => ({
-  root: {}
+const useStyles = makeStyles(theme => ({
+  root: {
+    padding: theme.spacing(1, 2),
+    backgroundColor: '#eeeeee',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    color: 'gray',
+    position: 'relative'
+  },
+  gutters: {
+    marginBottom: theme.spacing(2)
+  }
 }));
 
 const NotificationBar = ({
@@ -28,20 +39,22 @@ const NotificationBar = ({
   effect,
   html,
   closeable,
+  disableGutters,
   id,
   timeout,
   onShow,
   onClose
 }) => {
   const classes = useStyles();
-  // let closeTimer;
+  let closeTimer;
   useEffect(() => {
     if (typeof timeout === 'number') {
-      // closeTimer = setTimeout(() => {
-      //   handleClose();
-      // }, timeout);
+      closeTimer = setTimeout(() => {
+        handleClose();
+      }, timeout);
     }
     onShow && onShow();
+    return () => clearTimeout(closeTimer);
   }, []);
 
   const handleClose = () => {
@@ -79,10 +92,20 @@ const NotificationBar = ({
     message
   );
 
+  if (!html && !message) {
+    return null;
+  }
+
   // <div className='icon-close' onClick={handleClose}><Clear /></div>
 
   return (
-    <div id={id} className={cn(classes.root, classNames)} style={style}>
+    <div
+      id={id}
+      className={cn(classes.root, classNames, {
+        [classes.gutters]: !disableGutters
+      })}
+      style={style}
+    >
       {type === 'info' && <Info className="icon" />}
       {type === 'success' && <Success className="icon" />}
       {type === 'warning' && <Warning className="icon" />}
@@ -109,7 +132,8 @@ NotificationBar.propTypes = {
   onShow: PropTypes.func,
   onClose: PropTypes.func,
   html: PropTypes.bool,
-  closeable: PropTypes.bool
+  closeable: PropTypes.bool,
+  disableGutters: PropTypes.bool
 };
 
 export default NotificationBar;

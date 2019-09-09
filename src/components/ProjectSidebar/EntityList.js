@@ -31,7 +31,7 @@ const mapStateToProps = stores => ({
   updateEntityById: stores.entityStore.updateById,
   destroyEntity: stores.entityStore.destroy,
   project: stores.projectStore.item,
-  loading: stores.entityStore.loading,
+  busy: stores.entityStore.busy,
   entities: stores.entityStore.items
 });
 
@@ -59,7 +59,7 @@ class EntityList extends React.Component {
   };
 
   render() {
-    const { classes, viewStore, entities, loading } = this.props;
+    const { classes, viewStore, entities, busy } = this.props;
 
     return (
       <React.Fragment>
@@ -81,7 +81,7 @@ class EntityList extends React.Component {
               }}
             />
           ))}
-          {entities.length === 0 && !loading && (
+          {entities.length === 0 && !busy && (
             <DrawerRow
               secondary={
                 <Typography variant="caption" align="center">
@@ -145,7 +145,7 @@ class EntityList extends React.Component {
 EntityList.propTypes = {
   classes: PropTypes.object.isRequired,
   entities: PropTypes.arrayOf(PropTypes.object),
-  loading: PropTypes.bool,
+  busy: PropTypes.bool,
   viewStore: PropTypes.object,
   projectId: PropTypes.string,
   flowStore: PropTypes.object

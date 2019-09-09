@@ -1,6 +1,8 @@
 import * as Yup from 'yup';
 import { stringDateWithOffset } from 'core/helpers/common';
 
+const MONTHS_IN_YEAR = 12;
+
 export const ProjectSchema = Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
@@ -88,7 +90,28 @@ export const LoanDataSchema = Yup.object({
   interestOnlyPeriod: Yup.number()
     .min(0)
     .default(0)
-}).noUnknown();
+})
+  .noUnknown()
+  .test('loanData.interestOnlyPeriod', function(value) {
+    if (!value) return true;
+    const {
+      loanTermMonths,
+      loanTermYears,
+      paymentsPerYear,
+      interestOnlyPeriod
+    } = value;
+    const loanTerm = loanTermMonths + loanTermYears * MONTHS_IN_YEAR;
+    const numberOfPayments =
+      Math.ceil(loanTerm / MONTHS_IN_YEAR) * paymentsPerYear;
+
+    if (interestOnlyPeriod > numberOfPayments) {
+      return this.createError({
+        path: 'loanData.interestOnlyPeriod',
+        message: 'The interest-only payments exceed the total payments'
+      });
+    }
+    return true;
+  });
 
 export const FlowSchema = Yup.object({
   id: Yup.string().nullable(),
@@ -209,8 +232,10 @@ export const FlowSchema = Yup.object({
     }
     const sum = seasonality.reduce((a, b) => a + b);
     const sumValid =
-      sum > 0 && Math.abs(sum - 100 * (seasonality.length / 12)) < nearZero;
-    const lengthValid = seasonality.length > 0 && seasonality.length % 12 === 0;
+      sum > 0 &&
+      Math.abs(sum - 100 * (seasonality.length / MONTHS_IN_YEAR)) < nearZero;
+    const lengthValid =
+      seasonality.length > 0 && seasonality.length % MONTHS_IN_YEAR === 0;
     const valid = sumValid && lengthValid;
     return (
       valid ||
@@ -232,3 +257,24 @@ export const LoginSchema = Yup.object({
   email: Yup.string().required(),
   password: Yup.string().required()
 }).noUnknown();
+
+export const ProfileSchema = Yup.object({
+  id: Yup.string().nullable(),
+  firstName: Yup.string()
+    .default('')
+    .required(),
+  lastName: Yup.string()
+    .default('')
+    .required(),
+  title: Yup.string().default(''),
+  username: Yup.string().required(),
+  email: Yup.string().default(''),
+  emailVerified: Yup.boolean().default(false),
+  phone: Yup.string().default(''),
+  phoneVerified: Yup.boolean().default(false),
+  language: Yup.string()
+    .oneOf(['', 'en', 'fr'])
+    .default('')
+  // currentMembership
+  // memberships
+});

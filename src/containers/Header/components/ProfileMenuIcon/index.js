@@ -126,7 +126,7 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
     window.location.replace(redirectUrl);
   };
   // reset login status
-  const handleLogout = () => logout();
+  const handleLogout = () => logout(true);
   const getInitials = () => {
     if (!profile) return '—';
 

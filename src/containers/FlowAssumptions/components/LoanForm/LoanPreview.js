@@ -5,6 +5,7 @@ import Paper from '@material-ui/core/Paper';
 import Typography from '@material-ui/core/Typography';
 import Grid from '@material-ui/core/Grid';
 import Divider from '@material-ui/core/Divider';
+import numeral from 'numeral';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -26,10 +27,22 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-const BigNumber = ({ value, zero = 0, ...props }) => {
+const BigNumber = ({ value, zero, format }) => {
+  let f = format;
+  if (format === 'currency') {
+    f = '($0,0.00)';
+  } else if (format === 'currency-auto') {
+    f = '($0[.]00a)';
+  } else if (format === 'percent') {
+    f = '(0[.]00%)';
+  } else if (format === 'percent-unit') {
+    f = '(0[.]000%)';
+  }
   return (
     <Typography variant="h6">
-      {value ? <FormattedNumber value={value} {...props} /> : zero}
+      {value > 0 || typeof zero == 'undefined'
+        ? numeral(value).format(f)
+        : zero}
     </Typography>
   );
 };
@@ -82,7 +95,7 @@ export default function LoanPreview({ data, ...props }) {
           <Typography variant="caption">
             Total Payments
             <BigNumber
-              format="currency"
+              format="currency-auto"
               value={totalPayments}
               zero={ZERO_PLACEHOLDER}
             />
@@ -92,7 +105,7 @@ export default function LoanPreview({ data, ...props }) {
           <Typography variant="caption">
             Periodic Payment
             <BigNumber
-              format="currency"
+              format="currency-auto"
               value={periodPayment}
               zero={ZERO_PLACEHOLDER}
             />
@@ -102,7 +115,7 @@ export default function LoanPreview({ data, ...props }) {
           <Typography variant="caption">
             Total Interest
             <BigNumber
-              format="currency"
+              format="currency-auto"
               value={totalInterest}
               zero={ZERO_PLACEHOLDER}
             />
@@ -112,7 +125,7 @@ export default function LoanPreview({ data, ...props }) {
           <Typography variant="caption">
             Periodic Interest Rate
             <BigNumber
-              format="percent"
+              format="percent-unit"
               value={periodInterestRate}
               zero={ZERO_PLACEHOLDER}
             />

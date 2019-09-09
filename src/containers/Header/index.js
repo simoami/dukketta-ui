@@ -187,7 +187,7 @@ class DrawerMoreSection extends React.PureComponent {
   onLogout = () => {
     // reset login status
     this.props.viewStore.toggleMobileDrawer();
-    this.props.authStore.logout();
+    this.props.authStore.logout(true);
   };
 
   render() {

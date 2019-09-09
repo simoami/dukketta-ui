@@ -7,8 +7,8 @@ import { withRouter } from 'react-router-dom';
 import { inject, Observer } from 'mobx-react';
 
 const AccountGate = ({
-  loggingIn,
-  loadingProfile,
+  // loggingIn,
+  // loadingProfile,
   profile,
   children,
   location
@@ -33,8 +33,8 @@ const AccountGate = ({
     else setInvalidAccount(true);
   }, [profile]);
 
-  if (loggingIn || loadingProfile) return null;
-  else if (noAccounts && path !== '/no-active-account')
+  // if (loggingIn || loadingProfile) return null;
+  if (noAccounts && path !== '/no-active-account')
     return <Redirect to="/no-active-account" />;
   else if (defaultAccount) {
     window.location.href = defaultAccount.baseUrl;
@@ -53,7 +53,7 @@ AccountGate.propTypes = {
 
 const mapStateToProps = stores => ({
   loggingIn: stores.authStore.loggingIn,
-  loadingProfile: stores.userStore.loading,
+  loadingProfile: stores.userStore.busy,
   profile: stores.userStore.profile
 });
 export default compose(

@@ -1,75 +1,30 @@
-import { authHeader } from 'core/helpers/auth-header';
-import { cachingFetch } from 'core/helpers/cached-fetch';
-import { handleResponse } from 'core/helpers/common';
+import ApiService from './api.service';
 
-const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`;
-
-export function getAll(entityId) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-
-  return cachingFetch(
-    `${serverUrl}/entities/${entityId}/groups?include=flows`,
-    requestOptions
-  ).then(handleResponse);
-}
-
-export function getById(id) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-
-  return cachingFetch(`${serverUrl}/groups/${id}`, requestOptions).then(
-    handleResponse
+export async function list(parentId) {
+  return await ApiService.getCached(
+    `/entities/${parentId}/groups?include=flows`
   );
 }
 
-export function create(attributes) {
-  const requestOptions = {
-    method: 'POST',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(attributes)
-  };
-  return fetch(`${serverUrl}/groups`, requestOptions).then(handleResponse);
+export async function get(id) {
+  return await ApiService.getCached(`/groups/${id}`);
 }
 
-export function update(item) {
-  const requestOptions = {
-    method: 'PUT',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(item)
-  };
-
-  return fetch(`${serverUrl}/groups/${item.id}`, requestOptions).then(
-    handleResponse
-  );
+export async function create(body) {
+  return await ApiService.post('/groups', body);
 }
 
-export function deleteById(item) {
-  const requestOptions = {
-    method: 'DELETE',
-    headers: authHeader()
-  };
-  return fetch(`${serverUrl}/groups/${item.id}`, requestOptions).then(
-    handleResponse
-  );
+export async function update(id, body) {
+  return await ApiService.put(`/groups/${id}`, body);
 }
 
-export function rearrange(id, fromIndex, toIndex) {
-  const requestOptions = {
-    method: 'PUT',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      fromIndex,
-      toIndex
-    })
-  };
+export async function destroy(id) {
+  return await ApiService.delete(`/groups/${id}`);
+}
 
-  return fetch(`${serverUrl}/groups/${id}/rearrange`, requestOptions).then(
-    handleResponse
-  );
+export async function rearrange(id, fromIndex, toIndex) {
+  return await ApiService.put(`/groups/${id}/rearrange`, {
+    fromIndex,
+    toIndex
+  });
 }

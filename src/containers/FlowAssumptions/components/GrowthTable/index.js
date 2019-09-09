@@ -94,7 +94,9 @@ const GrowthTable = ({
   onRowUpdated,
   setFieldValue,
   viewStore,
-  flowForecastingStore
+  getGrowthChange,
+  setGrowthValues,
+  adjustLength
 }) => {
   const classes = useStyles();
   let growthRows = [];
@@ -124,7 +126,6 @@ const GrowthTable = ({
       />
     );
 
-    // const zeroArray = flowForecastingStore.getZeroArray(Math.max(forecasting.price.length, forecasting.quantity.length, 10));
     const zeroArray = getZeroArray(
       (values.project && values.project.forecastYears) || 1
     );
@@ -206,10 +207,7 @@ const GrowthTable = ({
   };
 
   const renderGrowth = (currentValue, previousValue) => {
-    const { type, value } = flowForecastingStore.getGrowthChange(
-      currentValue,
-      previousValue
-    );
+    const { type, value } = getGrowthChange(currentValue, previousValue);
     const format = type === 'percent' ? 'percent' : 'decimal';
 
     const valueSign = value > 0 ? '+' : '';
@@ -297,11 +295,11 @@ const GrowthTable = ({
 
   const onApplyGrowth = schedule => {
     const key = viewStore.selected.key;
-    flowForecastingStore.setGrowthValues(key, schedule);
+    setGrowthValues(key, schedule);
     const forecast = update(values.forecast, {
       [key]: { $set: schedule }
     });
-    setFieldValue('forecast', flowForecastingStore.adjustLength(forecast));
+    setFieldValue('forecast', adjustLength(forecast));
   };
 
   const onClearRowValues = () => {
@@ -379,7 +377,9 @@ GrowthTable.propTypes = {
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
-  flowForecastingStore: stores.flowForecastingStore
+  getGrowthChange: stores.flowForecastingStore.getGrowthChange,
+  setGrowthValues: stores.flowForecastingStore.setGrowthValues,
+  adjustLength: stores.flowForecastingStore.adjustLength
 });
 
 export default compose(inject(mapStateToProps))(GrowthTable);

@@ -1,63 +1,21 @@
-import { authHeader } from 'core/helpers/auth-header';
-import { cachingFetch } from 'core/helpers/cached-fetch';
-import { handleResponse } from 'core/helpers/common';
+import ApiService from './api.service';
 
-const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`;
-
-export function getAllByProjectId(id) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-
-  return cachingFetch(
-    `${serverUrl}/projects/${id}/entities`,
-    requestOptions
-  ).then(handleResponse);
+export async function list(parentId) {
+  return await ApiService.getCached(`/projects/${parentId}/entities`);
 }
 
-export function getById(id) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-
-  return cachingFetch(
-    `${serverUrl}/entities/${id}?include=project`,
-    requestOptions
-  ).then(handleResponse);
+export async function get(id) {
+  return await ApiService.getCached(`/entities/${id}?include=project`);
 }
 
-export function create(entity) {
-  const requestOptions = {
-    method: 'POST',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(entity)
-  };
-
-  return fetch(`${serverUrl}/entities`, requestOptions).then(handleResponse);
+export async function create(body) {
+  return await ApiService.post('/entities', body);
 }
 
-export function update(entity) {
-  const requestOptions = {
-    method: 'PUT',
-    headers: { ...authHeader(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(entity)
-  };
-
-  return fetch(`${serverUrl}/entities/${entity.id}`, requestOptions).then(
-    handleResponse
-  );
+export async function update(id, body) {
+  return await ApiService.put(`/entities/${id}`, body);
 }
 
-export function deleteById(id) {
-  const requestOptions = {
-    method: 'DELETE',
-    headers: authHeader()
-  };
-
-  return fetch(`${serverUrl}/entities/${id}`, requestOptions).then(
-    handleResponse
-  );
+export async function destroy(id) {
+  return await ApiService.delete(`/entities/${id}`);
 }

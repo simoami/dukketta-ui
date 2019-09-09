@@ -51,7 +51,9 @@ export const CustomTooltip = props => {
     const transformedPayload = transform(payload);
     return (
       <div className={classes.customTooltip}>
-        {label && <div className={classes.customTooltipHeader}>{label}</div>}
+        {label != null && (
+          <div className={classes.customTooltipHeader}>{label}</div>
+        )}
         <ul className={classes.customTooltipBody}>
           {(transformedPayload || []).map((entry, i) => {
             const finalFormatter =

@@ -108,7 +108,9 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  flowPricingStore: stores.flowPricingStore
+  getYears: stores.flowPricingStore.getYears,
+  applyLength: stores.flowPricingStore.applyLength,
+  adjustLength: stores.flowPricingStore.adjustLength
 });
 
 @inject(mapStateToProps)
@@ -247,9 +249,9 @@ class PricingTable extends React.Component {
       classes,
       values: { pricing },
       viewStore: { isFlowPricingYearsMenuShown },
-      flowPricingStore
+      getYears
     } = this.props;
-    const years = flowPricingStore.getYears(pricing);
+    const years = getYears(pricing);
     const description = <FormattedMessage id="flows.pricing.timespan.label" />;
     return (
       <Tooltip
@@ -293,8 +295,6 @@ class PricingTable extends React.Component {
 
   totalRenderer = params => {
     const { classes } = this.props;
-    // const unitPrice = parseFloat(flowPricingStore.cashTotal) || 0;
-    // const { total, key } = params.dependentValues;
     const { total } = params.dependentValues;
     const value = total ? (
       <FormattedNumber format="decimal" value={total} />
@@ -360,11 +360,11 @@ class PricingTable extends React.Component {
     const {
       values: { pricing },
       viewStore,
-      flowPricingStore,
+      applyLength,
       setFieldValue
     } = this.props;
     viewStore.toggleFlowPricingYearsMenu();
-    setFieldValue('pricing', flowPricingStore.applyLength(pricing, years));
+    setFieldValue('pricing', applyLength(pricing, years));
   };
 
   onPricingUpdated = ({ rowIdx, cellKey, updated }) => {
@@ -391,7 +391,7 @@ class PricingTable extends React.Component {
     const {
       values,
       viewStore,
-      flowPricingStore,
+      adjustLength,
       setFieldValue,
       onRowUpdated
     } = this.props;
@@ -400,7 +400,7 @@ class PricingTable extends React.Component {
       [key]: { $set: schedule }
     });
 
-    setFieldValue('pricing', flowPricingStore.adjustLength(pricing));
+    setFieldValue('pricing', adjustLength(pricing));
     onRowUpdated && onRowUpdated({ pricing }, key, 0);
   };
 

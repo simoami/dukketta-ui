@@ -5,15 +5,11 @@ import { toJson } from 'core/helpers/common';
 export default class GroupStore {
   @observable items = [];
   @observable item = null;
-  @observable loading = false;
-  @observable creating = false;
-  @observable updating = false;
-  @observable deleting = false;
+  @observable busy = false;
   @observable error = null;
 
-  constructor(notificationStore, authStore) {
+  constructor(notificationStore) {
     this.notificationStore = notificationStore;
-    this.authStore = authStore;
   }
 
   @computed get itemName() {
@@ -26,175 +22,145 @@ export default class GroupStore {
   }
 
   @action
-  getAll(id) {
-    this.loading = true;
+  getAll = async entityId => {
     this.items = [];
+    this.busy = true;
     this.error = null;
-
-    return GroupService.getAll(id).then(
-      data => {
-        const groups = data.groups;
-        runInAction(() => {
-          this.loading = false;
-          this.items = groups;
-        });
-        return groups;
-      },
-      error => {
-        runInAction(() => {
-          this.loading = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
-  }
+    try {
+      const res = await GroupService.list(entityId);
+      const {
+        data: { groups }
+      } = res;
+      runInAction(() => (this.items = groups));
+      return groups;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
 
   @action
-  getById(id) {
-    this.loading = true;
+  getById = async id => {
     this.item = null;
+    this.busy = true;
     this.error = null;
 
-    GroupService.getById(id).then(
-      data => {
-        const group = data.group;
-        runInAction(() => {
-          this.loading = false;
-          this.item = group;
-        });
-        return group;
-      },
-      error => {
-        runInAction(() => {
-          this.loading = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
-  }
-
-  @action
-  create = item => {
-    this.creating = true;
-    this.error = null;
-
-    return GroupService.create(item).then(
-      data => {
-        const group = data.group;
-        runInAction(() => {
-          this.creating = false;
-          this.item = Object.assign({ flows: [] }, group);
-          const items = this.items.toJSON();
-          items.push(this.item);
-          this.items = items;
-          this.notificationStore.info(
-            `Group "${group.name}" successfully created`
-          );
-        });
-        return group;
-      },
-      error => {
-        runInAction(() => {
-          this.creating = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await GroupService.get(id);
+      const {
+        data: { group }
+      } = res;
+      runInAction(() => (this.item = group));
+      return group;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
-  updateById = item => {
-    this.updating = true;
+  create = async item => {
+    this.busy = true;
     this.error = null;
 
-    return GroupService.update(item).then(
-      data => {
-        const group = data.group;
-        runInAction(() => {
-          this.updating = false;
-          this.item = group;
-          const items = this.items.toJSON();
-          const idx = items.findIndex(i => i.id === item.id);
-          items[idx] = Object.assign({ flows: this.items[idx].flows }, group);
-          this.items = items;
-          this.notificationStore.info(
-            `Group "${item.name}" successfully updated`
-          );
-        });
-        return group;
-      },
-      error => {
-        runInAction(() => {
-          this.updating = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await GroupService.create(item);
+      const {
+        data: { group }
+      } = res;
+      runInAction(() => {
+        this.item = Object.assign({ flows: [] }, group);
+        const items = this.items.toJSON();
+        items.push(this.item);
+        this.items = items;
+      });
+      this.notificationStore.info(`Group "${group.name}" successfully created`);
+      return group;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
-  destroy = item => {
-    this.deleting = true;
+  updateById = async item => {
+    this.busy = true;
     this.error = null;
 
-    return GroupService.deleteById(item).then(
-      () => {
-        runInAction(() => {
-          this.deleting = false;
-          this.item = item;
-          this.items = this.items.filter(i => i.id !== item.id);
-          this.notificationStore.info(
-            `Group "${item.name}" successfully removed`
-          );
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.deleting = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      const res = await GroupService.update(item.id, item);
+      const {
+        data: { group }
+      } = res;
+      runInAction(() => {
+        this.item = group;
+        const items = this.items.toJSON();
+        const idx = items.findIndex(i => i.id === item.id);
+        items[idx] = Object.assign({ flows: this.items[idx].flows }, group);
+        this.items = items;
+      });
+      this.notificationStore.info(`Group "${item.name}" successfully updated`);
+      return group;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
-  setStatus = (group, enabled) => {
-    group.disabled = !enabled;
+  destroy = async item => {
+    this.busy = true;
+    this.error = null;
+
+    try {
+      await GroupService.destroy(item.id);
+      runInAction(() => {
+        this.item = item;
+        this.items = this.items.filter(i => i.id !== item.id);
+      });
+      this.projectStore.removeEntityFromProjects(item);
+      this.notificationStore.info(`Group "${item.name}" successfully deleted`);
+      return item;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
+  };
+
+  @action
+  setStatus = async (item, enabled) => {
+    item.disabled = !enabled;
     const items = this.items.toJSON();
-    const idx = items.findIndex(i => i.id === group.id);
-    items[idx] = Object.assign({ flows: this.items[idx].flows }, group);
+    const idx = items.findIndex(i => i.id === item.id);
+    items[idx] = Object.assign({ flows: this.items[idx].flows }, item);
     this.items = items;
-    return GroupService.update(toJson(group)).then(
-      () => {},
-      error => {
-        this.notificationStore.error(error.message);
-      }
-    );
+
+    try {
+      const res = await GroupService.update(item.id, item);
+      const {
+        data: { group }
+      } = res;
+      return group;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    }
   };
 
   @action
@@ -210,32 +176,25 @@ export default class GroupStore {
   };
 
   @action
-  deleteGroupFlow = item => {
-    this.deleting = true;
+  deleteGroupFlow = async item => {
+    this.busy = true;
     this.error = null;
 
-    return FlowService.deleteById(item.id).then(
-      () => {
-        runInAction(() => {
-          this.deleting = false;
-          this.removeFlowFromGroups(item);
-          this.notificationStore.info(
-            `Flow "${item.name}" successfully deleted`
-          );
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.deleting = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      await FlowService.destroy(item.id);
+      runInAction(() => {
+        this.busy = false;
+        this.removeFlowFromGroups(item);
+      });
+      this.notificationStore.info(`Flow "${item.name}" successfully deleted`);
+      return item;
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
@@ -274,38 +233,28 @@ export default class GroupStore {
   };
 
   @action
-  rearrange = (fromIndex, toIndex) => {
+  rearrange = async (fromIndex, toIndex) => {
     const items = this.items.toJSON();
     const group = items.splice(fromIndex, 1)[0];
     items.splice(toIndex, 0, group);
     this.items = items;
 
-    this.updating = true;
+    this.busy = true;
     this.error = null;
 
-    GroupService.rearrange(group.id, fromIndex, toIndex).then(
-      () => {
-        runInAction(() => {
-          this.updating = false;
-          //this.items = items
-        });
-      },
-      error => {
-        runInAction(() => {
-          this.updating = false;
-          this.error = error;
-          if (error.statusCode === 401) {
-            this.authStore.requireLogin();
-            return;
-          }
-          this.notificationStore.error(error.message);
-        });
-      }
-    );
+    try {
+      await GroupService.rearrange(group.id, fromIndex, toIndex);
+    } catch (err) {
+      runInAction(() => (this.error = err));
+      this.notificationStore.error(err.message);
+      throw err;
+    } finally {
+      runInAction(() => (this.busy = false));
+    }
   };
 
   @action
-  rearrangeFlow = (fromIndex, toIndex, fromGroupId, toGroupId) => {
+  rearrangeFlow = async (fromIndex, toIndex, fromGroupId, toGroupId) => {
     const items = this.items.toJSON();
     const fromGroup = items.find(p => p.id === fromGroupId);
     const toGroup = items.find(p => p.id === toGroupId);
@@ -321,24 +270,15 @@ export default class GroupStore {
       toGroup.flows = toFlows;
       this.items = items;
 
-      FlowService.rearrange(flow.id, fromIndex, toIndex, toGroupId).then(
-        () => {
-          runInAction(() => {
-            this.updating = false;
-          });
-        },
-        error => {
-          runInAction(() => {
-            this.updating = false;
-            this.error = error;
-            if (error.statusCode === 401) {
-              this.authStore.requireLogin();
-              return;
-            }
-            this.notificationStore.error(error.message);
-          });
-        }
-      );
+      try {
+        await FlowService.rearrange(flow.id, fromIndex, toIndex, toGroupId);
+      } catch (err) {
+        runInAction(() => (this.error = err));
+        this.notificationStore.error(err.message);
+        throw err;
+      } finally {
+        runInAction(() => (this.busy = false));
+      }
     }
   };
 }

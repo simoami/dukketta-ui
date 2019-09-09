@@ -33,7 +33,7 @@ const GroupList = ({
   groupStore,
   projectId,
   entityId,
-  loading
+  busy
 }) => {
   const classes = useStyles();
 
@@ -98,7 +98,7 @@ const GroupList = ({
                         onToggleGroup={onToggleGroup(group.id)}
                       />
                     ))}
-                    {groups.length === 0 && !loading && (
+                    {groups.length === 0 && !busy && (
                       <DrawerRow
                         secondary={
                           <Typography variant="caption" align="center">
@@ -171,7 +171,7 @@ const GroupList = ({
 
 GroupList.propTypes = {
   groups: PropTypes.arrayOf(PropTypes.object),
-  loading: PropTypes.bool,
+  busy: PropTypes.bool,
   projectId: PropTypes.string,
   entityId: PropTypes.string,
   viewStore: PropTypes.object.isRequired,
@@ -181,7 +181,7 @@ GroupList.propTypes = {
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   groupStore: stores.groupStore,
-  loading: stores.groupStore.loading,
+  busy: stores.groupStore.busy,
   groups: stores.groupStore.items,
   flow: stores.flowStore.item
 });

@@ -87,7 +87,7 @@
 
   "flows.assumptions.title": "Assumptions",
 
-  "flows.pricing.title": "Price Structure",
+  "flows.pricing.title": "Unit Price",
   "flows.pricing.months.label": "Months",
   "flows.pricing.years.label": "Years",
   "flows.pricing.timespan.label": "Pricing Timespan",
@@ -99,7 +99,7 @@
   "flows.pricing.invoice.outflow.description": "This is when you receive the bill.  It can happen anytime during a transaction but often it occurs prior to delivery of the product or service.",
 
   "flows.loanForm.title": "Loan Structure",
-  "flows.loanForm.description": "Use the parameters below to customized the loan.",
+  "flows.loanForm.description": "Use the parameters below to customize the loan",
   "flows.loanForm.amount": "Loan Amount",
   "flows.loanForm.amount.placeholder": "Provide the loan amount",
   "flows.loanForm.amount.description": "Initial amount borrowed",

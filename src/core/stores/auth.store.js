@@ -1,5 +1,5 @@
 import { observable, action, runInAction } from 'mobx';
-import { UserService } from 'core/services';
+import { UserService, ApiService } from 'core/services';
 import Cookies from 'js-cookie';
 
 // import history from 'core/helpers/history';
@@ -11,71 +11,72 @@ import Cookies from 'js-cookie';
 //   token && token.expires ? new Date(token.expires) > new Date() : false;
 // const initialState = { loggedIn, token };
 
-const initialState = {
-  loggedIn: Cookies.get('loggedIn') == 'true'
-};
+// const initialState = {
+//   loggedIn: Cookies.get('loggedIn') == 'true'
+// };
 // const initialState = { loggedIn, token };
 
 export default class AuthStore {
   @observable loggingIn = false;
-  @observable loggedIn = initialState.loggedIn;
+  // @observable loggedIn = initialState.loggedIn;
   @observable me = null; //initialState.token && initialState.token.userId;
 
   constructor(userStore, notificationStore) {
     this.userStore = userStore;
     this.notificationStore = notificationStore;
+    ApiService.setLogoutCb(this.logout);
+  }
+
+  get loggedIn() {
+    return Cookies.get('loggedIn') == 'true';
   }
 
   @action
-  login = (email, password) => {
+  login = async (email, password) => {
     this.loggingIn = true;
     this.error = null;
 
     this.userStore.clearProfile();
-
-    return (
-      UserService.login(email, password)
-        .then(userId => {
-          runInAction(() => {
-            this.me = userId;
-            this.loggingIn = false;
-            this.loggedIn = true;
-          });
-        })
-        // .then(() => {
-        // const profile = this.userStore.profile;
-        // if (profile) {
-        //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
-        //   return;
-        // }
-        // return UserService.getProfile().then(profile => {
-        //   this.userStore.setProfile(profile);
-        //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
-        // });
-        // })
-        .catch(error => {
-          runInAction(() => {
-            this.loggingIn = false;
-            this.error = error;
-          });
-        })
-    );
+    try {
+      const userId = await UserService.login(email, password);
+      runInAction(() => {
+        this.me = userId;
+        this.loggingIn = false;
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.loggingIn = false;
+        this.error = err;
+      });
+      throw err;
+    }
+    // .then(() => {
+    // const profile = this.userStore.profile;
+    // if (profile) {
+    //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
+    //   return;
+    // }
+    // return UserService.getProfile().then(profile => {
+    //   this.userStore.setProfile(profile);
+    //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
+    // });
+    // })
   };
 
   @action
-  logout = () => {
+  logout = async redirect => {
     this.error = null;
     this.me = null;
-    this.loggedIn = false;
+    // this.loggedIn = false;
     this.userStore.clearProfile();
-    Cookies.remove('loggedIn');
-    return UserService.logout().then(() => {
-      let redirectUrl = `${__CONFIG__.publicUrl.replace(
-        '{subdomain}',
-        'app'
-      )}/login`;
-      window.location.replace(redirectUrl);
-    });
+    // Cookies.remove('loggedIn');
+    await UserService.logout();
+    if (!redirect) return;
+    let redirectUrl = `${__CONFIG__.publicUrl.replace(
+      '{subdomain}',
+      'app'
+    )}/login`;
+    window.location.replace(redirectUrl);
   };
 
   @action
