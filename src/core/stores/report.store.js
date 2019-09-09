@@ -89,14 +89,14 @@ export default class ReportStore {
       const {
         data: { report }
       } = res;
-      runInAction(() => (this.cfReport = report));
+      runInAction(() => (this.plReport = report));
       return report;
     } catch (err) {
       runInAction(() => (this.error = err));
       this.notificationStore.error(err.message);
       throw err;
     } finally {
-      runInAction(() => (this.cfReportLoading = false));
+      runInAction(() => (this.plReportLoading = false));
     }
   };
 
