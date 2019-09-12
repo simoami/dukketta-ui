@@ -33,7 +33,7 @@ export const flowStore = new FlowStore(
   notificationStore,
   authStore
 );
-export const flowPresetStore = new FlowPresetStore();
+export const flowPresetStore = new FlowPresetStore(notificationStore);
 export const flowPricingStore = new FlowPricingStore();
 export const flowForecastingStore = new FlowForecastingStore();
 export const reportStore = new ReportStore(notificationStore);

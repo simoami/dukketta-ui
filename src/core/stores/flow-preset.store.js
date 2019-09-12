@@ -9,11 +9,12 @@ export default class FlowPresetStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor() {
+  constructor(notificationStore) {
     this.flatToNested = new FlatToNested({
       parent: 'parentId'
     });
     this.treeModel = new TreeModel();
+    this.notificationStore = notificationStore;
   }
 
   @action
@@ -60,8 +61,8 @@ export default class FlowPresetStore {
     // to do fix below, hasChildren is meant to be !isLeaf()
     const filteredChildren = !this.isLeaf(node)
       ? node.children
-        .map(childNode => self.filterNode(childNode, predicate))
-        .filter(i => i !== null)
+          .map(childNode => self.filterNode(childNode, predicate))
+          .filter(i => i !== null)
       : null;
 
     const hasChildrenMatched = filteredChildren && filteredChildren.length > 0;
