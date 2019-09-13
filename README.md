@@ -5,13 +5,22 @@
 
 Dukketta Front-End App, built with React.
 
+# Setup
+
+Add the following host entry to `/etc/hosts` or equivalent
+```
+127.0.0.1       dukketta.local www.dukketta.local app.dukketta.local northwind.dukketta.local dukketta.dukketta.local test.dukketta.local
+```
+Install the LTS version of node along with Yarn
+To switch between node versions use the `n` tool. Example: `n lts` will install the LTS version of node
+
 ## Development
 ```
 $ yarn install
 $ yarn start
 
 ```
-Then point your browser to http://localhost:3000
+Then point your browser to https://app.dukketta.local:3000
 
 
 ## Building for production
