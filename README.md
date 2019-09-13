@@ -7,8 +7,8 @@ Dukketta Front-End App, built with React.
 
 ## Development
 ```
-$ npm install
-$ npm start
+$ yarn install
+$ yarn start
 
 ```
 Then point your browser to http://localhost:3000
@@ -16,34 +16,29 @@ Then point your browser to http://localhost:3000
 
 ## Building for production
 ```
-$ npm run build
+$ yarn build
 ```
 Clean the `build` folder and rebuilds the app for deployment
 
 ```
-$ npm run build:debug
+$ yarn build:debug
 ```
 Builds the app into the 'build' folder without minification
 
 ## Run automated test suite
 ```
-$ npm test
+$ yarn test
 ```
 
 ## Run ESLint
 ```
-$ npm run lint
-```
-
-## Deployment to production
-```
-npm run deploy
+$ yarn lint
 ```
 
 ## Analyze build
 Analyze build by running and displaying a bundle audit report:
 ```
-npm run analyze
+yarn analyze
 ```
 
 ## Material-UI Icons
