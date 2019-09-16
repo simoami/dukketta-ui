@@ -140,7 +140,9 @@ const LoanForm = ({
             <NotificationBar
               type="error"
               disableGutters
-              message={<ErrorMessage name="loanData" />}
+              message={
+                errors.loanData && Object.values(errors.loanData).join('. ')
+              }
               effect="scale"
             />
           </Grid>
