@@ -1,9 +1,9 @@
-import React from 'react';
-import Group from 'components/ReportComponents/Group';
-import SectionRow from 'components/ReportComponents/SectionRow';
-import DataRow from 'components/ReportComponents/DataRow';
-import FlowRow from 'components/ReportComponents/FlowRow';
-import SectionSubtotalRow from 'components/ReportComponents/SectionSubtotalRow';
+import React from 'react'
+import Group from 'components/ReportComponents/Group'
+import SectionRow from 'components/ReportComponents/SectionRow'
+import DataRow from 'components/ReportComponents/DataRow'
+import FlowRow from 'components/ReportComponents/FlowRow'
+import SectionSubtotalRow from 'components/ReportComponents/SectionSubtotalRow'
 
 export default function ReportItem({ report, level = 0 }) {
   if (report.type === 'category') {
@@ -25,7 +25,7 @@ export default function ReportItem({ report, level = 0 }) {
           />
         )}
       </Group>
-    );
+    )
   }
   if (report.type === 'section') {
     return (
@@ -48,7 +48,7 @@ export default function ReportItem({ report, level = 0 }) {
           />
         )}
       </SectionRow>
-    );
+    )
   }
   if (['item', 'entity', 'group'].indexOf(report.type) > -1) {
     return (
@@ -62,7 +62,7 @@ export default function ReportItem({ report, level = 0 }) {
           <ReportItem key={index} report={entry} level={level + 1} />
         ))}
       </DataRow>
-    );
+    )
   }
   if (report.type === 'total') {
     return (
@@ -74,7 +74,7 @@ export default function ReportItem({ report, level = 0 }) {
           variant="standalone"
         />
       </Group>
-    );
+    )
   }
   return (
     <FlowRow
@@ -83,5 +83,5 @@ export default function ReportItem({ report, level = 0 }) {
       data={report.total.toJS()}
       indent={level}
     />
-  );
+  )
 }

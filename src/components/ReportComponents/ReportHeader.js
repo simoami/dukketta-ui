@@ -1,9 +1,9 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
 
-import Typography from '@material-ui/core/Typography';
-import Divider from '@material-ui/core/Divider';
+import Typography from '@material-ui/core/Typography'
+import Divider from '@material-ui/core/Divider'
 
 const styles = theme => ({
   root: {
@@ -27,13 +27,13 @@ const styles = theme => ({
     width: '15%',
     height: 2
   }
-});
+})
 
 const alignment = {
   left: 'flex-start',
   center: 'center',
   right: 'flex-end'
-};
+}
 
 function ReportHeader({ classes, title, subtitle, meta, noDivider, align }) {
   return (
@@ -57,7 +57,7 @@ function ReportHeader({ classes, title, subtitle, meta, noDivider, align }) {
         <Divider className={classes.divider} />
       )}
     </div>
-  );
+  )
 }
 
 ReportHeader.propTypes = {
@@ -66,11 +66,11 @@ ReportHeader.propTypes = {
   subtitle: PropTypes.string,
   noDivider: PropTypes.bool,
   align: PropTypes.oneOf(['left', 'center', 'right'])
-};
+}
 
 ReportHeader.defaultProps = {
   align: 'center',
   noDivider: false
-};
+}
 
-export default withStyles(styles)(ReportHeader);
+export default withStyles(styles)(ReportHeader)
