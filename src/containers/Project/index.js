@@ -412,8 +412,8 @@ const Project = ({
                     </>
                   )}
 
-                  {/* <Typography variant="h6">Collaborators</Typography>
-                  <Typography variant="h6">Guests</Typography> */}
+                  <Typography variant="h6">Collaborators</Typography>
+                  <Typography variant="h6">Guests</Typography>
                 </Grid>
               </Grid>
             </div>

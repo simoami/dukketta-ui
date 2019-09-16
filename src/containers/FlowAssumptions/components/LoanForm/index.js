@@ -85,7 +85,6 @@ const LoanForm = ({
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen);
 
-  console.log('errors', errors);
   const {
     loanType,
     loanAmount,

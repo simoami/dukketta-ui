@@ -1,20 +1,4 @@
-/*import { authHeader } from 'core/helpers/auth-header';
-import { cachingFetch } from 'core/helpers/cached-fetch';
-import { handleResponse } from 'core/helpers/common';
-
-const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`;*/
-
 export function list() {
-  /*
-  TODO: fetch the dashboard configs from the API service
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-  return fetch(`${serverUrl}/dashboards`, requestOptions).then(handleResponse);
-  */
-
   const data = [
     {
       id: 1,

@@ -1,10 +1,4 @@
-import { authHeader } from 'core/helpers/auth-header';
-import { cachingFetch } from 'core/helpers/cached-fetch';
-import { handleResponse } from 'core/helpers/common';
 import ApiService from './api.service';
-
-const apiServer = __CONFIG__.apiServer;
-const serverUrl = `${apiServer.url}${apiServer.basePath}`;
 
 export async function login(email, password) {
   try {
@@ -41,15 +35,8 @@ export async function updateProfile(data) {
   return await ApiService.put('/profile', data);
 }
 
-export function getById(id) {
-  const requestOptions = {
-    method: 'GET',
-    headers: authHeader()
-  };
-
-  return cachingFetch(`${serverUrl}/users/${id}`, requestOptions).then(
-    handleResponse
-  );
+export async function getById(id) {
+  return await ApiService.getCached(`/users${id}`);
 }
 
 export async function register(user) {

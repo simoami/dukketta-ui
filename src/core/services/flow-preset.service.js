@@ -1246,14 +1246,6 @@ const data = [
   }
 ];
 
-// const apiServer = __CONFIG__.apiServer;
-// const serverUrl = `${apiServer.url}${apiServer.basePath}`;
-
 export function list() {
-  // const requestOptions = {
-  //   method: 'GET',
-  //   headers: authHeader()
-  // };
-  // return fetch(`${serverUrl}/group/${id}/flows`, requestOptions).then(handleResponse);
   return Promise.resolve({ data: { presets: data } });
 }
