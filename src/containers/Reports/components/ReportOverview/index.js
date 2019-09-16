@@ -1,17 +1,18 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import { Link, Route } from 'react-router-dom';
-import { withStyles } from '@material-ui/core/styles';
-import { inject, observer } from 'mobx-react';
-import Toolbar from '@material-ui/core/Toolbar';
-import ReportIcon from '@material-ui/icons/Equalizer';
-import Content from 'components/Content';
-import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
-import NavigateNextIcon from '@material-ui/icons/NavigateNext';
-import BusinessIcon from '@material-ui/icons/Business';
-import ReportWrapper from '../ReportWrapper';
-import ReportOverviewHeader from './ReportOverviewHeader';
-import ReportOverviewList from './ReportOverviewList';
+import React, { Component } from 'react'
+import PropTypes from 'prop-types'
+import { Link, Route } from 'react-router-dom'
+import { withStyles } from '@material-ui/core/styles'
+import { inject, observer } from 'mobx-react'
+import Toolbar from '@material-ui/core/Toolbar'
+import Grid from '@material-ui/core/Grid'
+import ReportIcon from '@material-ui/icons/Equalizer'
+import Content from 'components/Content'
+import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb'
+import BusinessIcon from '@material-ui/icons/Business'
+import ReportWrapper from '../ReportWrapper'
+import ReportOverviewHeader from './ReportOverviewHeader'
+import ReportOverviewList from './ReportOverviewList'
+import { Typography } from '@material-ui/core'
 
 const styles = theme => ({
   content: theme.mixins.gutters({
@@ -28,41 +29,47 @@ const styles = theme => ({
     paddingLeft: theme.spacing(2),
     paddingRight: theme.spacing(2)
   }
-});
+})
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getProjectById: stores.projectStore.getById,
   project: stores.projectStore.item
-});
+})
 
 @inject(mapStateToProps)
 @observer
 class ReportOverview extends Component {
   componentDidMount() {
-    const id = this.props.match.params.projectId;
-    this.loadData(id);
+    const id = this.props.match.params.projectId
+    this.loadData(id)
   }
 
   componentDidUpdate(prevProps) {
-    const id = this.props.match.params.projectId;
+    const id = this.props.match.params.projectId
     if (id !== prevProps.match.params.projectId) {
-      this.loadData(id);
+      this.loadData(id)
     }
   }
 
   loadData = id => {
-    this.props.getProjectById(id);
-  };
+    this.props.getProjectById(id)
+  }
 
   render() {
-    const { classes, match, project } = this.props;
+    const { classes, match, project } = this.props
 
     return (
       <Content
         topToolbar={
-          <Toolbar className={classes.toolbar}>
-            <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
+          <Toolbar
+            className={classes.toolbar}
+            component={Grid}
+            container
+            justify="space-between"
+          >
+            {/* import Breadcrumbs from '@material-ui/core/Breadcrumbs'; */}
+            <Breadcrumb style={{ flex: 1 }}>
               <BreadcrumbItem
                 icon={<ReportIcon />}
                 label="Reports"
@@ -95,12 +102,12 @@ class ReportOverview extends Component {
           />
         </div>
       </Content>
-    );
+    )
   }
 }
 
 ReportOverview.propTypes = {
   classes: PropTypes.object.isRequired
-};
+}
 
-export default withStyles(styles)(ReportOverview);
+export default withStyles(styles)(ReportOverview)
