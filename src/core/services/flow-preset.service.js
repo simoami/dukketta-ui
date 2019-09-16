@@ -398,7 +398,7 @@ const data = [
   {
     id: 502,
     parentId: 12,
-    title: 'Owner\'s Compensation',
+    title: 'Owner’s Compensation',
     description: '',
     type: 'outflow',
     profitLoss: 'indirect',
@@ -538,7 +538,7 @@ const data = [
   {
     id: 512,
     parentId: 12,
-    title: 'Benefits - Worker\'s Compensation',
+    title: 'Benefits - Worker’s Compensation',
     description: '',
     type: 'outflow',
     profitLoss: 'indirect',
@@ -981,7 +981,7 @@ const data = [
   {
     id: 551,
     parentId: 17,
-    title: 'Owner\'s Equity',
+    title: 'Owner’s Equity',
     description: '',
     type: 'inflow',
     profitLoss: 'none',
@@ -1246,14 +1246,6 @@ const data = [
   }
 ];
 
-// const apiServer = __CONFIG__.apiServer;
-// const serverUrl = `${apiServer.url}${apiServer.basePath}`;
-
 export function list() {
-  // const requestOptions = {
-  //   method: 'GET',
-  //   headers: authHeader()
-  // };
-  // return fetch(`${serverUrl}/group/${id}/flows`, requestOptions).then(handleResponse);
-  return Promise.resolve({ presets: data });
+  return Promise.resolve({ data: { presets: data } });
 }

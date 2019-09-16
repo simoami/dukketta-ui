@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'recompose';
 import { FormattedMessage, injectIntl } from 'react-intl';
 import { inject, Observer } from 'mobx-react';
-import { Field, ErrorMessage } from 'formik';
+import { Field } from 'formik';
 import Grid from '@material-ui/core/Grid';
 import TextField from '@material-ui/core/TextField';
 import Typography from '@material-ui/core/Typography';
@@ -85,7 +85,6 @@ const LoanForm = ({
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen);
 
-  console.log('errors', errors);
   const {
     loanType,
     loanAmount,
@@ -140,7 +139,9 @@ const LoanForm = ({
             <NotificationBar
               type="error"
               disableGutters
-              message={<ErrorMessage name="loanData" />}
+              message={
+                errors.loanData && Object.values(errors.loanData).join('. ')
+              }
               effect="scale"
             />
           </Grid>

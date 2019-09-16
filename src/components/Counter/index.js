@@ -1,45 +1,24 @@
-import React from 'react';
+import { useState, useEffect } from 'react';
 import * as PropTypes from 'prop-types';
 import { easing, tween } from 'popmotion';
 
-class Counter extends React.Component {
+const Counter = ({ children, duration, start, end }) => {
+  const [value, setValue] = useState(0);
 
-  state = {
-    value: 0
-  };
-
-  componentDidMount() {
-
-    const { duration, start, end } = this.props;
-
-    this.playback = tween({
+  useEffect(() => {
+    const playback = tween({
       from: start || 0,
       to: end || 0,
       duration: duration ? duration * 1000 : 1000,
       // elapsed: 500,
       ease: easing.cubicBezier(0.3, 1, 0, 1)
-    }).start(this.onAnim);
-  }
+    }).start(setValue);
 
-  componentWillUnmount() {
-    if (this.playback) {
-      this.playback.stop();
-    }
-  }
+    return playback.stop;
+  }, [duration, start, end]);
 
-  onAnim = (value) => {
-
-    if (this.state.value !== value) {
-      this.setState({ value });
-    }
-  };
-
-  render() {
-    const { children} = this.props;
-    const { value } = this.state;
-    return children({ value });
-  }
-}
+  return children({ value });
+};
 
 Counter.propTypes = {
   children: PropTypes.func.isRequired,

@@ -3,6 +3,7 @@ coverage
 node_modules
 npm-debug.log
 launch.json
+*.log
 .DS_Store
 .tmp
 .idea
