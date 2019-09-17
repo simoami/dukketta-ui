@@ -1,7 +1,7 @@
 import { getZeroArray } from 'core/helpers/common';
 
 export default class FlowPricingStore {
-  adjustLength(pricing) {
+  adjustLength = pricing => {
     const keys = Object.keys(pricing);
     const maxKeyIndex = keys.reduce(
       (maxI, key, i, arr) =>
@@ -11,9 +11,9 @@ export default class FlowPricingStore {
     const maxSize =
       Math.floor((pricing[keys[maxKeyIndex]].length - 1) / 12) + 1;
     return this.applyLength(pricing, maxSize);
-  }
+  };
 
-  applyLength(source, size) {
+  applyLength = (source, size) => {
     const keys = Object.keys(source);
     const target = {};
     keys.forEach(key => {
@@ -30,21 +30,21 @@ export default class FlowPricingStore {
       }
     });
     return target;
-  }
+  };
 
-  getYears(pricing) {
+  getYears = pricing => {
     const keys = Object.keys(pricing);
     const months = keys.reduce((x, k) => Math.max(x, pricing[k].length), 0);
     return Math.ceil(months / 12);
-  }
+  };
 
-  generateSchedule(
+  generateSchedule = (
     start,
     paymentLength,
     paymentFrequency,
     totalAmount,
     preserveDecimals
-  ) {
+  ) => {
     const totalLength = start + paymentLength;
     const schedule = getZeroArray(totalLength);
     const rawAmount = totalAmount / (paymentLength / paymentFrequency);
@@ -66,5 +66,5 @@ export default class FlowPricingStore {
         100;
     }
     return schedule;
-  }
+  };
 }
