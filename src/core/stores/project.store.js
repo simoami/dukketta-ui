@@ -52,9 +52,12 @@ export default class ProjectStore {
 
     try {
       const res = await ProjectService.get(id, options);
+      const {
+        data: { project }
+      } = res;
       runInAction(() => {
         this.busy = false;
-        this.item = Object.assign({ entities: [] }, res.data.project);
+        this.item = Object.assign(project, { entities: [] });
         // const idx = this.items.findIndex(i => i.id === item.id);
         // this.items[idx] = item;
       });
@@ -83,7 +86,7 @@ export default class ProjectStore {
         data: { project }
       } = res;
       runInAction(() => {
-        const project = Object.assign({ entities: [] }, project);
+        Object.assign(project, { entities: [] });
         this.item = project;
       });
       this.notificationStore.info(
@@ -156,7 +159,6 @@ export default class ProjectStore {
         this.item = item;
         this.items = this.items.filter(i => i.id !== item.id);
       });
-      this.projectStore.removeEntityFromProjects(item);
       this.notificationStore.info(
         `Project "${item.name}" successfully deleted`
       );

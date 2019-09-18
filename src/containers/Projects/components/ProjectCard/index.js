@@ -17,11 +17,13 @@ import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
 import ListItemText from '@material-ui/core/ListItemText';
 import ListSubheader from '@material-ui/core/ListSubheader';
 import Typography from '@material-ui/core/Typography';
+import Tooltip from '@material-ui/core/Tooltip';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import BusinessIcon from '@material-ui/icons/Business';
-import EntityIcon from './icon-entity.png';
 import Avatar from '@material-ui/core/Avatar';
 import ShortcutIcon from '@material-ui/icons/CallMade';
+import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
+import EntityIcon from './icon-entity.png';
 
 const useStyles = makeStyles(theme => ({
   card: {
@@ -31,6 +33,10 @@ const useStyles = makeStyles(theme => ({
     width: 24,
     height: 24,
     color: theme.standards.colors.gray[500]
+  },
+  visibilityIcon: {
+    opacity: 0.6,
+    marginLeft: theme.spacing(2)
   },
   cardOptions: {
     color: theme.standards.colors.gray[500],
@@ -112,7 +118,16 @@ const ProjectCard = ({ project, viewStore }) => {
                 </IconButton>
               </div>
             }
-            title={<Typography variant="h6">{project.name}</Typography>}
+            title={
+              <Typography variant="h6">
+                {project.name}
+                {!project.public && (
+                  <Tooltip title="This project is private">
+                    <VisibilityOffIcon className={classes.visibilityIcon} />
+                  </Tooltip>
+                )}
+              </Typography>
+            }
             subheader={
               <Typography variant="body2" color="textSecondary">
                 {project.description}
