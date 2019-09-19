@@ -1,6 +1,11 @@
 import { observable, action, runInAction } from 'mobx'
 import { ReportService } from 'core/services'
 
+import {
+  formatOptions,
+  negativeOptions
+} from 'components/ReportComponents/ReportConfigurePopover'
+
 export default class ReportStore {
   @observable bsReport = null
   @observable bsReportLoading = false
@@ -12,8 +17,8 @@ export default class ReportStore {
   @observable busy = false
   @observable error = null
   @observable config = {
-    displayNumbersIn: 'full', // full, thousands, millions
-    showNegativeNumbersAs: '', // symbol, parens, red
+    displayNumbersIn: formatOptions[0].value,
+    showNegativeNumbersAs: negativeOptions[0].value,
     hideZeroValues: false,
     hideEmptyRows: false
   }
@@ -34,7 +39,7 @@ export default class ReportStore {
         id,
         period,
         scope,
-        minYears,
+        minYears
       )
       const {
         data: { report }
@@ -62,7 +67,7 @@ export default class ReportStore {
         id,
         period,
         scope,
-        minYears,
+        minYears
       )
       const {
         data: { report }
@@ -90,7 +95,7 @@ export default class ReportStore {
         id,
         period,
         scope,
-        minYears,
+        minYears
       )
       const {
         data: { report }
@@ -129,5 +134,8 @@ export default class ReportStore {
   }
 
   @action
-  setConfig = config => (this.config = config)
+  setConfig = config => {
+    this.config = config
+    console.log(JSON.stringify(this.config, null, 2)) // TODO: Cleanup
+  }
 }
