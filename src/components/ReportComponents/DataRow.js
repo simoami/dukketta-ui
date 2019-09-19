@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
-import { makeStyles, withTheme } from '@material-ui/styles';
-import classNames from 'classnames';
-import Collapse from '@material-ui/core/Collapse';
-import ExpandMore from '@material-ui/icons/ExpandMore';
-import IconButton from '@material-ui/core/IconButton';
-import { fade } from '@material-ui/core/styles/colorManipulator';
+import React, { useState } from 'react'
+import PropTypes from 'prop-types'
+import { makeStyles, withTheme } from '@material-ui/styles'
+import classNames from 'classnames'
+import Collapse from '@material-ui/core/Collapse'
+import ExpandMore from '@material-ui/icons/ExpandMore'
+import IconButton from '@material-ui/core/IconButton'
+import { fade } from '@material-ui/core/styles/colorManipulator'
 
-import Typography from '@material-ui/core/Typography';
-import Divider from '@material-ui/core/Divider';
-import HelpIcon from 'components/HelpIcon';
-import { FormattedNumber } from 'react-intl';
-import { Consumer } from './ReportConfigContext';
+import Typography from '@material-ui/core/Typography'
+import Divider from '@material-ui/core/Divider'
+import HelpIcon from 'components/HelpIcon'
+import { Consumer } from './ReportConfigContext'
+import FormattedNumeral from 'components/FormattedNumeral'
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -57,9 +57,9 @@ const useStyles = makeStyles(theme => ({
   iconCollapsed: {
     transform: 'rotate(-90deg)'
   }
-}));
+}))
 
-const indentSpacing = 24;
+const indentSpacing = 24
 
 const DataRow = ({
   title,
@@ -70,36 +70,41 @@ const DataRow = ({
   data,
   children
 }) => {
-  const classes = useStyles();
-  const [expanded, setExpanded] = useState(false);
+  const classes = useStyles()
+  const [expanded, setExpanded] = useState(false)
 
-  const getCells = config => {
+  const getCells = settings => {
+    console.log('settings.config in DataRow:', settings.config)
+
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: config.columnWidth
+          width: settings.columnWidth
         }}
       >
-        <FormattedNumber format="currency-report-no-symbol" value={value} />
+        <FormattedNumeral
+          value={value}
+          format={settings.config.displayNumbersIn}
+        />
       </div>
-    ));
-  };
+    ))
+  }
 
-  const onExpandToggle = () => setExpanded(!expanded);
+  const onExpandToggle = () => setExpanded(!expanded)
 
-  const isLeaf = !children || children.length === 0;
+  const isLeaf = !children || children.length === 0
 
   return (
     <Consumer>
-      {config => (
+      {settings => (
         <div
           className={classes.root}
           style={{
             backgroundColor: fade(
               theme.standards.colors.gray[300],
-              indent * 0.2
+              indent * 0.2,
             )
           }}
         >
@@ -127,7 +132,7 @@ const DataRow = ({
                 {description && <HelpIcon text={description} />}
               </div>
             </div>
-            {getCells(config)}
+            {getCells(settings)}
           </div>
           <Divider />
           <Collapse in={expanded} timeout="auto" unmountOnExit>
@@ -136,8 +141,8 @@ const DataRow = ({
         </div>
       )}
     </Consumer>
-  );
-};
+  )
+}
 
 DataRow.propTypes = {
   children: PropTypes.oneOfType([
@@ -149,12 +154,12 @@ DataRow.propTypes = {
   description: PropTypes.string,
   indent: PropTypes.number,
   data: PropTypes.arrayOf(PropTypes.number)
-};
+}
 
 DataRow.defaultProps = {
   indent: 0,
   titleWidth: 200,
   data: []
-};
+}
 
-export default withTheme(DataRow);
+export default withTheme(DataRow)
