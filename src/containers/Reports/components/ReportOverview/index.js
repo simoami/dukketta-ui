@@ -58,6 +58,7 @@ class ReportOverview extends Component {
 
   render() {
     const { classes, match, project } = this.props
+    const { projectId } = match.params
 
     return (
       <Content
@@ -92,7 +93,10 @@ class ReportOverview extends Component {
             render={() => (
               <div className={classes.overviewHeader}>
                 <ReportOverviewHeader />
-                <ReportOverviewList parentUrl={match.url} />
+                <ReportOverviewList
+                  parentUrl={match.url}
+                  projectId={projectId}
+                />
               </div>
             )}
           />

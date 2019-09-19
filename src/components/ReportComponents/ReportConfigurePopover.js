@@ -4,16 +4,18 @@ import Popover from '@material-ui/core/Popover'
 import SettingsIcon from '@material-ui/icons/Settings'
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
-import Switch from '@material-ui/core/Switch'
+import Switch from 'components/Switch'
 import List from '@material-ui/core/List'
 import ListItem from '@material-ui/core/ListItem'
 import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
 import ListItemText from '@material-ui/core/ListItemText'
 import Chip from '@material-ui/core/Chip'
 import { makeStyles } from '@material-ui/styles'
-import { withStyles } from '@material-ui/core/styles'
+import { inject } from 'mobx-react'
+import { compose } from 'recompose'
+import { withRouter } from 'react-router-dom'
 
-const chipGroupStyles = makeStyles(() => ({
+const useStyles = makeStyles(theme => ({
   chipGroup: {
     '& > *': {
       border: 'none'
@@ -21,11 +23,17 @@ const chipGroupStyles = makeStyles(() => ({
     '& > *:not(:first-child)': {
       marginLeft: 4
     }
+  },
+  popoverContent: {
+    padding: theme.spacing(1)
+  },
+  btnSpan: {
+    marginLeft: theme.spacing(1)
   }
 }))
 
 const ChipGroup = ({ options = [], size, onClick, value: v }) => {
-  const classes = chipGroupStyles()
+  const classes = useStyles()
   return (
     <div className={classes.chipGroup} role="radiogroup">
       {options.map(({ name, value, ...other }) => (
@@ -43,23 +51,18 @@ const ChipGroup = ({ options = [], size, onClick, value: v }) => {
   )
 }
 
-const ReportFormattingOptions = () => {
-  const formatOptions = [
-    { name: 'Full', value: '', key: 1 },
-    { name: 'Thousands', value: 'thousands', key: 2 },
-    { name: 'Millions', value: 'millions', key: 3 }
-  ]
-  const negativeOptions = [
-    { name: '-123.00', value: '', key: 1 },
-    { name: '(123.00)', value: 'parens', key: 2 },
-    { name: '(123.00)', value: 'parens-red', style: { color: 'red' }, key: 3 }
-  ]
+export const formatOptions = [
+  { name: 'Full', value: 'full', key: 1 },
+  { name: 'Thousands', value: 'thousands', key: 2 },
+  { name: 'Millions', value: 'millions', key: 3 }
+]
+export const negativeOptions = [
+  { name: '-123.00', value: 'symbol', key: 1 },
+  { name: '(123.00)', value: 'parens', key: 2 },
+  { name: '(123.00)', value: 'parens-red', style: { color: 'red' }, key: 3 }
+]
 
-  const [unit, setUnit] = useState('')
-  const [negative, setNegative] = useState('')
-  const [hiddenZeros, setHiddenZeros] = useState(false)
-  const [hiddenRows, setHiddenRows] = useState(false)
-
+const ReportFormattingOptions = ({ config, setConfig }) => {
   return (
     <Grid container spacing={2} style={{ maxWidth: 300 }}>
       <Grid item xs={12}>
@@ -68,20 +71,30 @@ const ReportFormattingOptions = () => {
             <ListItemText primary="Display numbers in" />
             <ChipGroup
               size="small"
-              value={unit}
+              value={config.displayNumbersIn}
               options={formatOptions}
               aria-label="display unit"
-              onClick={(e, v) => setUnit(v)}
+              onClick={(e, v) =>
+                setConfig({
+                  ...config,
+                  displayNumbersIn: v
+                })
+              }
             />
           </ListItem>
           <ListItem style={{ display: 'block' }}>
             <ListItemText primary="Show negative numbers as" />
             <ChipGroup
               size="small"
-              value={negative}
+              value={config.showNegativeNumbersAs}
               options={negativeOptions}
               aria-label="negative sign"
-              onClick={(e, v) => setNegative(v)}
+              onClick={(e, v) =>
+                setConfig({
+                  ...config,
+                  showNegativeNumbersAs: v
+                })
+              }
             />
           </ListItem>
           <ListItem>
@@ -89,8 +102,13 @@ const ReportFormattingOptions = () => {
             <ListItemSecondaryAction>
               <Switch
                 edge="end"
-                onChange={(e, v) => setHiddenZeros(v)}
-                checked={hiddenZeros}
+                onChange={(e, v) =>
+                  setConfig({
+                    ...config,
+                    hideZeroValues: v
+                  })
+                }
+                checked={config.hideZeroValues}
                 inputProps={{
                   'aria-labelledby': 'switch-list-label-bluetooth'
                 }}
@@ -102,8 +120,13 @@ const ReportFormattingOptions = () => {
             <ListItemSecondaryAction>
               <Switch
                 edge="end"
-                onChange={(e, v) => setHiddenRows(v)}
-                checked={hiddenRows}
+                onChange={(e, v) =>
+                  setConfig({
+                    ...config,
+                    hideEmptyRows: v
+                  })
+                }
+                checked={config.hideEmptyRows}
                 inputProps={{
                   'aria-labelledby': 'switch-list-label-bluetooth'
                 }}
@@ -116,17 +139,7 @@ const ReportFormattingOptions = () => {
   )
 }
 
-const styles = theme => ({
-  popoverContent: {
-    padding: theme.spacing(1)
-  },
-  btnSpan: {
-    marginLeft: theme.spacing(1)
-  }
-})
-
 const ReportConfigurePopover = ({
-  classes,
   anchorOrigin = {
     vertical: 'bottom',
     horizontal: 'center'
@@ -135,14 +148,20 @@ const ReportConfigurePopover = ({
     vertical: 'top',
     horizontal: 'center'
   },
-  label = true
+  label = true,
+  config,
+  setConfig,
+  history,
+  match
 }) => {
+  console.log(777, match)
   const [anchorEl, setAnchorEl] = useState(null)
 
   const handleClick = e => setAnchorEl(e.currentTarget)
   const handleClose = () => setAnchorEl(null)
   const open = Boolean(anchorEl)
   const id = open ? 'configure-popover' : undefined
+  const classes = useStyles()
 
   return (
     <>
@@ -163,10 +182,12 @@ const ReportConfigurePopover = ({
         transformOrigin={transformOrigin}
       >
         <div className={classes.popoverContent}>
-          <ReportFormattingOptions />
+          <ReportFormattingOptions config={config} setConfig={setConfig} />
           <Grid container justify="flex-end">
             <Button onClick={() => handleClose()}>Close</Button>
-            <Button onClick={() => {}}>Run</Button>
+            <Button onClick={() => history.push(`${match.url}/report/pl`)}>
+              Run
+            </Button>
           </Grid>
         </div>
       </Popover>
@@ -175,10 +196,17 @@ const ReportConfigurePopover = ({
 }
 
 ReportConfigurePopover.propTypes = {
-  classes: PropTypes.object.isRequired,
   anchorOrigin: PropTypes.object,
   transformOrigin: PropTypes.object,
   label: PropTypes.bool
 }
 
-export default withStyles(styles)(ReportConfigurePopover)
+const mapStateToProps = stores => ({
+  config: stores.reportStore.config,
+  setConfig: stores.reportStore.setConfig
+})
+
+export default compose(
+  withRouter,
+  inject(mapStateToProps)
+)(ReportConfigurePopover)
