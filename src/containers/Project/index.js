@@ -414,7 +414,7 @@ const Project = ({
                   )}
 
                   <Typography variant="h6">Collaborators</Typography>
-                  <MemberList members={(project && project.members) || []} />
+                  <MemberList project={project} />
                   <Typography variant="h6">Guests</Typography>
                 </Grid>
               </Grid>
