@@ -67,6 +67,7 @@ class EntityList extends React.Component {
           {entities.map((entity, index) => (
             <DrawerRow
               key={`entity-${index}`}
+              size="small"
               primary={entity.name}
               icon={BusinessIcon}
               button
@@ -83,6 +84,7 @@ class EntityList extends React.Component {
           ))}
           {entities.length === 0 && !busy && (
             <DrawerRow
+              size="small"
               secondary={
                 <Typography variant="caption" align="center">
                   No entities in project

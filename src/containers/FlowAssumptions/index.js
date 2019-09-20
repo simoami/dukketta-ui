@@ -179,7 +179,7 @@ const FlowAssumptions = ({
                   <CardContent className={classes.viewBody}>
                     <Grid container spacing={3}>
                       <Grid item xs={12}>
-                        <Typography variant="body2">
+                        <Typography variant="body1">
                           Filling out the grid below will translate your
                           business flows into financial statements.
                         </Typography>
@@ -217,7 +217,7 @@ const FlowAssumptions = ({
                                 text="Description tbd."
                               />
                             </Typography>
-                            <Typography variant="body2">
+                            <Typography variant="body1">
                               Define the pricing schedule for a single unit
                               represented by this flow.
                             </Typography>

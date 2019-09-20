@@ -186,7 +186,7 @@ export const FlowSchema = Yup.object({
   assetUsefulLife: Yup.number()
     .default(0)
     .min(0),
-  startPeriod: Yup.number().default(0),
+  startOffset: Yup.number().default(0),
   sortOrder: Yup.number().default(0),
   source: Yup.string().oneOf(['system', 'custom', 'preset']),
   pricing: FlowPricingSchema.when('type', (type, schema) => {

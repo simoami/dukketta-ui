@@ -75,7 +75,7 @@ const FlowOutput = ({ flow, flowId }) => {
     (project && project.startPeriod && parseDate(project.startPeriod)) ||
     new Date();
   if (flow && flow.startPeriod > 0) {
-    startPeriod.setMonth(startPeriod.getMonth() + flow.startPeriod);
+    startPeriod.setMonth(startPeriod.getMonth() + flow.startOffset);
   }
   const fiscalStartMonth = (project && project.fiscalStartMonth) || 1;
   const startYear = startPeriod.getFullYear();

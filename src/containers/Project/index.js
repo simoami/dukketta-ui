@@ -24,6 +24,7 @@ import Divider from '@material-ui/core/Divider';
 import Typography from '@material-ui/core/Typography';
 import green from '@material-ui/core/colors/green';
 import DisplayField from 'components/DisplayField';
+import MemberList from './components/MemberList';
 // import BusinessIcon from '@material-ui/icons/Business';
 
 const ProjectModal = Loadable({
@@ -413,6 +414,7 @@ const Project = ({
                   )}
 
                   <Typography variant="h6">Collaborators</Typography>
+                  <MemberList members={(project && project.members) || []} />
                   <Typography variant="h6">Guests</Typography>
                 </Grid>
               </Grid>

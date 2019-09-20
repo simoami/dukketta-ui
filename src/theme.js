@@ -12,8 +12,8 @@ const shadowKeyPenumbraOpacity = 0.14 - 0.1;
 const shadowAmbientShadowOpacity = 0.12 - 0.1;
 const tonalOffset = 0.1;
 const contrastThreshold = 2.5;
-const htmlFontSize = 16;
-const fontSize = 14;
+const htmlFontSize = 14;
+const fontSize = 12;
 const fontWeightLight = 300;
 const fontWeightRegular = 400;
 const fontWeightMedium = 500;
@@ -97,30 +97,30 @@ let theme = createMuiTheme({
       fontSize: pxToRem(16),
       fontWeight: fontWeightRegular
     },
-    subtitle2: {
-      fontSize: pxToRem(14),
-      fontWeight: fontWeightMedium
-    },
+    // subtitle2: {
+    //   fontSize: pxToRem(14),
+    //   fontWeight: fontWeightMedium
+    // },
     body1: {
-      fontSize: pxToRem(16),
+      // fontSize: pxToRem(16),
       fontWeight: fontWeightLight
     },
     body2: {
-      fontSize: pxToRem(14),
-      fontWeight: fontWeightLight
+      // fontSize: pxToRem(14),
+      // fontWeight: fontWeightRegular
     },
     button: {
       fontSize: pxToRem(14),
       fontWeight: fontWeightMedium
     },
     caption: {
-      color: gray[600],
-      fontSize: pxToRem(12),
-      fontWeight: fontWeightRegular
+      color: gray[600]
+      // fontSize: pxToRem(12),
+      // fontWeight: fontWeightRegular
     },
     overline: {
-      fontSize: pxToRem(10),
-      fontWeight: fontWeightRegular
+      fontSize: pxToRem(10)
+      // fontWeight: fontWeightRegular
     }
 
     // display4: {

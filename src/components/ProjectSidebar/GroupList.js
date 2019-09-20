@@ -100,6 +100,7 @@ const GroupList = ({
                     ))}
                     {groups.length === 0 && !busy && (
                       <DrawerRow
+                        size="small"
                         secondary={
                           <Typography variant="caption" align="center">
                             No flows added yet

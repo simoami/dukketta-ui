@@ -118,6 +118,7 @@ class ProjectSidebar extends React.Component {
       <React.Fragment>
         <DrawerSection title="Project" disableGutters>
           <DrawerRow
+            size="small"
             primary={
               <div className={classes.projectRow}>
                 <span>{project && project.name}</span>
@@ -126,19 +127,17 @@ class ProjectSidebar extends React.Component {
             button
             component={AdapterNavLink}
             action={
-              project
-                ? {
-                  className: classes.visibilityIcon,
-                  tooltip:
-                      project && project.public
-                        ? 'This project is public'
-                        : 'This project is private',
-                  component:
-                      project && project.public
-                        ? VisibilityIcon
-                        : VisibilityOffIcon
-                }
-                : null
+              project ? {
+                className: classes.visibilityIcon,
+                tooltip:
+                  project && project.public
+                    ? 'This project is public'
+                    : 'This project is private',
+                component:
+                  project && project.public
+                    ? VisibilityIcon
+                    : VisibilityOffIcon
+              } : null
             }
             to={`/projects/${projectId}`}
             onClick={() => {}}
@@ -168,7 +167,10 @@ class ProjectSidebar extends React.Component {
             />
           )}
           {!entityId && (
-            <DrawerRow secondary="Select an Entity to display flows" />
+            <DrawerRow
+              size="small"
+              secondary="Select an entity to display flows"
+            />
           )}
 
           <Divider className={classes.separation} />

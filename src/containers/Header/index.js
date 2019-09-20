@@ -152,13 +152,7 @@ class DrawerNavigationSection extends React.PureComponent {
     return (
       <DrawerSection title="Navigation" disableGutters>
         <DrawerRow
-          primary={<FormattedMessage id="navigation.dashboard" />}
-          button
-          component={AdapterNavLink}
-          to="/dashboard"
-          onClick={this.onClick}
-        />
-        <DrawerRow
+          size="small"
           primary={<FormattedMessage id="navigation.projects" />}
           button
           component={AdapterNavLink}
@@ -167,6 +161,7 @@ class DrawerNavigationSection extends React.PureComponent {
           onClick={this.onClick}
         />
         <DrawerRow
+          size="small"
           primary={<FormattedMessage id="navigation.reports" />}
           button
           component={AdapterNavLink}
@@ -194,6 +189,7 @@ class DrawerMoreSection extends React.PureComponent {
     return (
       <DrawerSection title="More" disableGutters>
         <DrawerRow
+          size="small"
           primary={<FormattedMessage id="account.navigation.title" />}
           button
           component={AdapterNavLink}
@@ -201,6 +197,7 @@ class DrawerMoreSection extends React.PureComponent {
           onClick={this.onClick}
         />
         <DrawerRow
+          size="small"
           primary={<FormattedMessage id="account.navigation.logout" />}
           button
           onClick={this.onLogout}

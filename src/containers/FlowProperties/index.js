@@ -129,7 +129,7 @@ class FlowProperties extends React.Component {
           v => v.id === flow.profitLossSubcategory
         ) || {}
       ).name;
-    const offset = (flow && flow.startPeriod) || 0;
+    const offset = (flow && flow.startOffset) || 0;
     const stringDate =
       project && project.startPeriod
         ? stringDateWithOffset(parseDate(project.startPeriod), offset)
@@ -189,7 +189,7 @@ class FlowProperties extends React.Component {
 
                 {stringDate && (
                   <Grid item xs={12} md={6}>
-                    <Field name="startPeriod">
+                    <Field name="startOffset">
                       {props => (
                         <MonthField
                           fullWidth

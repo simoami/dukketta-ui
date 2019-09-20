@@ -109,8 +109,8 @@ const GrowthTable = ({
         values.project.startPeriod &&
         parseDate(values.project.startPeriod)) ||
       new Date();
-    if (values.startPeriod > 0) {
-      startPeriod.setMonth(startPeriod.getMonth() + values.startPeriod);
+    if (values.startOffset > 0) {
+      startPeriod.setMonth(startPeriod.getMonth() + values.startOffset);
     }
     const fiscalStartMonth =
       (values.project && values.project.fiscalStartMonth) || 1;

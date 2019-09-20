@@ -155,6 +155,7 @@ const Group = ({
             >
               <DrawerRow
                 primary={group.name}
+                size="small"
                 disabled={group.disabled}
                 icon={
                   snapshot.isDragging ? (
@@ -206,6 +207,7 @@ const Group = ({
                                 })}
                               >
                                 <DrawerRow
+                                  size="small"
                                   selected={
                                     !!selectedFlow &&
                                     flow.id === selectedFlow.id
@@ -265,6 +267,7 @@ const Group = ({
                         ))}
                         {(!group.flows || !group.flows.length) && (
                           <DrawerRow
+                            size="small"
                             secondary={
                               <Typography variant="caption" align="center">
                                 No flows in group

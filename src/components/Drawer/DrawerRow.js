@@ -40,9 +40,12 @@ const styles = theme => ({
     // display: '-webkit-box',
     // '-webkit-line-clamp': 2,
     // '-webkit-box-orient': 'vertical',
-    fontSize: theme.typography.pxToRem(12),
-    fontWeight: theme.typography.fontWeightRegular,
+    // fontSize: theme.typography.pxToRem(12),
+    // fontWeight: theme.typography.fontWeightRegular,
     lineHeight: 1.375
+  },
+  sizeSmall: {
+    fontSize: theme.typography.pxToRem(12)
   },
   secondaryActions: {
     display: 'flex',
@@ -90,30 +93,45 @@ const styles = theme => ({
 const Action = ({
   classes,
   component: Component,
-  tooltip = 'Action',
+  tooltip,
   className,
   icon: Icon = MoreVertIcon,
   ...props
-}) => (
-  <Tooltip placement="top" title={tooltip}>
-    <>
-      {Component && (
+}) => {
+  let component;
+  if (Component) {
+    if (React.isValidElement(Component)) {
+      component = React.cloneElement(Component, {
+        className: cn(classes.actionIconButton, className),
+        ...props
+      });
+    } else {
+      component = (
         <Component
           className={cn(classes.actionIconButton, className)}
           {...props}
         />
-      )}
-      {!Component && (
-        <IconButton
-          className={cn(classes.actionIconButton, className)}
-          {...props}
-        >
-          <Icon className={classes.actionIcon} />
-        </IconButton>
-      )}
-    </>
-  </Tooltip>
-);
+      );
+    }
+  } else {
+    component = (
+      <IconButton
+        className={cn(classes.actionIconButton, className)}
+        {...props}
+      >
+        <Icon className={classes.actionIcon} />
+      </IconButton>
+    );
+  }
+
+  return tooltip ? (
+    <Tooltip placement="top" title={tooltip}>
+      {component}
+    </Tooltip>
+  ) : (
+    component
+  );
+};
 
 const DrawerRow = ({
   classes,
@@ -126,6 +144,7 @@ const DrawerRow = ({
   disableGutters,
   primaryTypographyProps,
   secondaryTypographyProps,
+  size = 'medium',
   ...props
 }) => {
   let icon;
@@ -141,6 +160,7 @@ const DrawerRow = ({
   }
 
   const actions = Array.isArray(action) ? action : action ? [action] : [];
+  const small = size === 'small';
 
   return (
     <ListItem
@@ -151,6 +171,7 @@ const DrawerRow = ({
         gutters: disableGutters ? '' : classes.gutters,
         selected: classes.selected
       }}
+      disableGutters={disableGutters}
       {...props}
     >
       {icon && (
@@ -173,8 +194,12 @@ const DrawerRow = ({
             [classes.disabled]: disabled
           })}
           classes={{
-            primary: classes.typography,
-            secondary: classes.typography
+            primary: cn(classes.typography, {
+              [classes.sizeSmall]: small
+            }),
+            secondary: cn(classes.typography, {
+              [classes.sizeSmall]: small
+            })
           }}
           primary={primary}
           secondary={secondary}
@@ -215,7 +240,11 @@ DrawerRow.propTypes = {
       })
     )
   ]),
-  disabled: PropTypes.bool
+  disabled: PropTypes.bool,
+  /**
+   * The size of the row text.
+   */
+  size: PropTypes.oneOf(['small', 'medium'])
 };
 
 DrawerRow.defaultProps = {
