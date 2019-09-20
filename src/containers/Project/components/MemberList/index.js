@@ -35,66 +35,70 @@ const MemberList = ({ project, onDelete }) => {
     <Observer>
       {() => (
         <List>
-          {project && project.members.map(m => (
-            <DrawerRow
-              key={m.membershipId}
-              primary={m.fullName}
-              icon={
-                <div className={classes.avatar}>
-                  <PersonIcon />
-                </div>
-              }
-              // button={!m.isOwner}
-              disableGutters
-              action={
-                m.isOwner
-                  ? {
-                    component: (
-                      <Typography variant="overline" className={classes.role}>
-                        {m.isOwner && 'Owner'}
-                      </Typography>
-                    )
-                  }
-                  : {
-                    tooltip: 'Remove from project',
-                    // className: 'show-on-hover',
-                    // icon: CloseIcon,
-                    onClick: onDelete
-                  }
-              }
-              onClick={() => {}}
-            />
+          {project &&
+            project.members.map(m => (
+              <DrawerRow
+                key={m.membershipId}
+                primary={m.fullName}
+                icon={
+                  <div className={classes.avatar}>
+                    <PersonIcon />
+                  </div>
+                }
+                // button={!m.isOwner}
+                disableGutters
+                action={
+                  m.isOwner
+                    ? {
+                        component: (
+                          <Typography
+                            variant="overline"
+                            className={classes.role}
+                          >
+                            {m.isOwner && 'Owner'}
+                          </Typography>
+                        )
+                      }
+                    : {
+                        tooltip: 'Remove from project',
+                        // className: 'show-on-hover',
+                        // icon: CloseIcon,
+                        onClick: onDelete
+                      }
+                }
+                onClick={() => {}}
+              />
 
-            // <ListItem key={m.membershipId} disableGutters divider>
-            //   <ListItemAvatar className={classes.avatarContainer}>
-            //     <Avatar aria-label="Entity" className={classes.avatar}>
-            //       <PersonIcon />
-            //     </Avatar>
-            //   </ListItemAvatar>
-            //   <ListItemText
-            //     primary={
-            //       <>
-            //         <Typography variant="subtitle1" display="inline">
-            //           {m.fullName}
-            //         </Typography>
-            //         <Typography variant="overline" className={classes.role}>
-            //           {m.role.name}
-            //         </Typography>
-            //       </>
-            //     }
-            //   />
-            //   <ListItemSecondaryAction className={classes.optionsAction}>
-            //     {/* <IconButton
-            //   aria-label="Options"
-            //   aria-owns={open ? 'menu-appbar' : null}
-            //   aria-haspopup="true"
-            //   onClick={e => this.onShowEntityMenu(item)(e)}
-            // >
-            //  <MoreVertIcon viewBox="-2 -2 28 28" />
-            // </IconButton> */}
-            //   </ListItemSecondaryAction>
-            // </ListItem>
-          ))}
+              // <ListItem key={m.membershipId} disableGutters divider>
+              //   <ListItemAvatar className={classes.avatarContainer}>
+              //     <Avatar aria-label="Entity" className={classes.avatar}>
+              //       <PersonIcon />
+              //     </Avatar>
+              //   </ListItemAvatar>
+              //   <ListItemText
+              //     primary={
+              //       <>
+              //         <Typography variant="subtitle1" display="inline">
+              //           {m.fullName}
+              //         </Typography>
+              //         <Typography variant="overline" className={classes.role}>
+              //           {m.role.name}
+              //         </Typography>
+              //       </>
+              //     }
+              //   />
+              //   <ListItemSecondaryAction className={classes.optionsAction}>
+              //     {/* <IconButton
+              //   aria-label="Options"
+              //   aria-owns={open ? 'menu-appbar' : null}
+              //   aria-haspopup="true"
+              //   onClick={e => this.onShowEntityMenu(item)(e)}
+              // >
+              //  <MoreVertIcon viewBox="-2 -2 28 28" />
+              // </IconButton> */}
+              //   </ListItemSecondaryAction>
+              // </ListItem>
+            ))}
         </List>
       )}
     </Observer>
@@ -106,7 +110,7 @@ MemberList.propTypes = {
 };
 
 const mapStateToProps = stores => ({
-  project: stores.projectStore.project
+  project: stores.projectStore.item
 });
 
 export default compose(inject(mapStateToProps))(MemberList);
