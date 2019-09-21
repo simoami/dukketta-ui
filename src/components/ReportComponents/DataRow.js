@@ -74,8 +74,6 @@ const DataRow = ({
   const [expanded, setExpanded] = useState(false)
 
   const getCells = settings => {
-    console.log('settings.config in DataRow:', settings.config)
-
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
@@ -84,10 +82,7 @@ const DataRow = ({
           width: settings.columnWidth
         }}
       >
-        <FormattedNumeral
-          value={value}
-          format={settings.config.displayNumbersIn}
-        />
+        <FormattedNumeral value={value} config={settings.config} />
       </div>
     ))
   }
@@ -104,7 +99,7 @@ const DataRow = ({
           style={{
             backgroundColor: fade(
               theme.standards.colors.gray[300],
-              indent * 0.2,
+              indent * 0.2
             )
           }}
         >
