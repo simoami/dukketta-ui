@@ -25,6 +25,9 @@ import Typography from '@material-ui/core/Typography';
 import green from '@material-ui/core/colors/green';
 import DisplayField from 'components/DisplayField';
 import MemberList from './components/MemberList';
+import NotificationBar from 'components/NotificationBar';
+import AddIcon from '@material-ui/icons/Add';
+
 // import BusinessIcon from '@material-ui/icons/Business';
 
 const ProjectModal = Loadable({
@@ -86,7 +89,9 @@ const useStyles = makeStyles(theme => ({
   //   height: 20
   // },
   description: {
-    padding: theme.spacing(1.5, 3),
+    margin: theme.spacing(2, 3, 0, 3),
+    padding: theme.spacing(1.5, 2),
+    borderTop: `1px solid ${theme.standards.colors.gray[300]}`,
     background: theme.standards.colors.gray[200] // '#f1f2f3'
   },
   blockTitle: {
@@ -101,6 +106,14 @@ const useStyles = makeStyles(theme => ({
   },
   editButton: {
     marginLeft: theme.spacing(2)
+  },
+  sectionHeader: {
+    display: 'flex',
+    alignItems: 'center'
+  },
+  sectionTitle: {
+    ...theme.typography.h6,
+    flex: 1
   }
 }));
 
@@ -213,10 +226,17 @@ const Project = ({
                 </Typography>
               }
             />
+            <Divider />
+            {project && !project.public && (
+              <NotificationBar
+                disableGutters
+                type="info"
+                message="This project is visible only to you. Use the setting below to share with others"
+              />
+            )}
             {project && project.description && (
               <Description>{project.description}</Description>
             )}
-            <Divider />
             <div className={classes.content}>
               {busy && (
                 <CircularProgress
@@ -408,12 +428,23 @@ const Project = ({
                             onChange={onChangePublicStatus}
                           />
                         }
-                        label={'Public'}
+                        label={'Project is visible to others'}
                       />
                     </>
                   )}
 
-                  <Typography variant="h6">Collaborators</Typography>
+                  <div className={classes.sectionHeader}>
+                    <Typography className={classes.sectionTitle}>
+                      Collaborators
+                    </Typography>
+                    <Chip
+                      className={classes.editButton}
+                      color="primary"
+                      size="small"
+                      label={<AddIcon />}
+                      // onClick={onShowEditProject}
+                    />
+                  </div>
                   <MemberList project={project} />
                   <Typography variant="h6">Guests</Typography>
                 </Grid>

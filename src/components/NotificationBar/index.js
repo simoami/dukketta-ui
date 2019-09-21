@@ -19,13 +19,14 @@ import { styles } from './styles.scss';
 
 const useStyles = makeStyles(theme => ({
   root: {
-    padding: theme.spacing(1, 2),
-    backgroundColor: '#eeeeee',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'flex-start',
     color: 'gray',
-    position: 'relative'
+    position: 'relative',
+    padding: theme.spacing(1.5, 3),
+    borderTop: `1px solid ${theme.standards.colors.gray[300]}`,
+    background: theme.standards.colors.gray[200] // '#f1f2f3'
   },
   gutters: {
     marginBottom: theme.spacing(2)
