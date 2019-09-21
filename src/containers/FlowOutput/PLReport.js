@@ -30,7 +30,8 @@ const mapStateToProps = stores => ({
   report: stores.reportStore.plReport,
   reportLoading: stores.reportStore.plReportLoading,
   error: stores.reportStore.error,
-  getReport: stores.reportStore.getPLReport
+  getReport: stores.reportStore.getPLReport,
+  config: stores.reportStore.config
 })
 
 @inject(mapStateToProps)
@@ -53,7 +54,13 @@ class PLReport extends React.Component {
   }
 
   getReport(report) {
-    const { startPeriod, fiscalStartMonth, currency, period } = this.props
+    const {
+      startPeriod,
+      fiscalStartMonth,
+      currency,
+      period,
+      config
+    } = this.props
     const entries = report.data
     const labels = report.dataLabels
 
@@ -64,6 +71,7 @@ class PLReport extends React.Component {
         labels={labels}
         currency={currency}
         period={period}
+        config={config}
       >
         {entries.map((entry, index) => (
           <ReportItem key={index} report={entry} />

@@ -152,9 +152,9 @@ const ReportConfigurePopover = ({
   config,
   setConfig,
   history,
-  match
+  match,
+  runButton = true
 }) => {
-  console.log(777, match)
   const [anchorEl, setAnchorEl] = useState(null)
 
   const handleClick = e => setAnchorEl(e.currentTarget)
@@ -185,9 +185,11 @@ const ReportConfigurePopover = ({
           <ReportFormattingOptions config={config} setConfig={setConfig} />
           <Grid container justify="flex-end">
             <Button onClick={() => handleClose()}>Close</Button>
-            <Button onClick={() => history.push(`${match.url}/report/pl`)}>
-              Run
-            </Button>
+            {runButton && (
+              <Button onClick={() => history.push(`${match.url}/report/pl`)}>
+                Run
+              </Button>
+            )}
           </Grid>
         </div>
       </Popover>
@@ -198,7 +200,8 @@ const ReportConfigurePopover = ({
 ReportConfigurePopover.propTypes = {
   anchorOrigin: PropTypes.object,
   transformOrigin: PropTypes.object,
-  label: PropTypes.bool
+  label: PropTypes.bool,
+  runButton: PropTypes.bool
 }
 
 const mapStateToProps = stores => ({

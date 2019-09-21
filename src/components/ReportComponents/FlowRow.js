@@ -1,16 +1,16 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { FormattedNumber } from 'react-intl';
-import { makeStyles, withTheme } from '@material-ui/styles';
-import { fade } from '@material-ui/core/styles/colorManipulator';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { makeStyles, withTheme } from '@material-ui/styles'
+import { fade } from '@material-ui/core/styles/colorManipulator'
 
-import Tooltip from '@material-ui/core/Tooltip';
-import Typography from '@material-ui/core/Typography';
-import Divider from '@material-ui/core/Divider';
-import HelpIcon from 'components/HelpIcon';
-import FlowLabel from 'components/FlowLabel';
-import { Consumer } from './ReportConfigContext';
-import { Link } from 'react-router-dom';
+import Tooltip from '@material-ui/core/Tooltip'
+import Typography from '@material-ui/core/Typography'
+import Divider from '@material-ui/core/Divider'
+import HelpIcon from 'components/HelpIcon'
+import FlowLabel from 'components/FlowLabel'
+import { Consumer } from './ReportConfigContext'
+import { Link } from 'react-router-dom'
+import FormattedNumeral from 'components/FormattedNumeral'
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -43,30 +43,30 @@ const useStyles = makeStyles(theme => ({
     textAlign: 'center',
     minWidth: 70
   }
-}));
+}))
 
-const indentSpacing = 24;
+const indentSpacing = 24
 
 const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
-  const classes = useStyles();
+  const classes = useStyles()
 
-  const getCells = config => {
+  const getCells = settings => {
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: config.columnWidth
+          width: settings.columnWidth
         }}
       >
-        <FormattedNumber format="currency-report-no-symbol" value={value} />
+        <FormattedNumeral value={value} config={settings.config} />
       </div>
-    ));
-  };
+    ))
+  }
 
   return (
     <Consumer>
-      {config => (
+      {settings => (
         <div
           className={classes.root}
           style={{
@@ -94,15 +94,15 @@ const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
                 {flow.description && <HelpIcon text={flow.description} />}
               </div>
             </div>
-            {getCells(config)}
+            {getCells(settings)}
           </div>
           <Divider />
           {children}
         </div>
       )}
     </Consumer>
-  );
-};
+  )
+}
 
 FlowRow.propTypes = {
   children: PropTypes.oneOfType([
@@ -113,12 +113,12 @@ FlowRow.propTypes = {
   titleWidth: PropTypes.number,
   indent: PropTypes.number,
   data: PropTypes.arrayOf(PropTypes.number)
-};
+}
 
 FlowRow.defaultProps = {
   indent: 0,
   titleWidth: 200,
   data: []
-};
+}
 
-export default withTheme(FlowRow);
+export default withTheme(FlowRow)

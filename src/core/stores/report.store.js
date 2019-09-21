@@ -136,6 +136,5 @@ export default class ReportStore {
   @action
   setConfig = config => {
     this.config = config
-    console.log(JSON.stringify(this.config, null, 2)) // TODO: Cleanup
   }
 }

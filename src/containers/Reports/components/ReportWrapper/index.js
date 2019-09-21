@@ -167,6 +167,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
                   horizontal: 'right'
                 }}
                 label={false}
+                runButton={false}
               />
             </Toolbar>
             <CardContent
