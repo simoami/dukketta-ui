@@ -93,10 +93,7 @@ class ReportOverview extends Component {
             render={() => (
               <div className={classes.overviewHeader}>
                 <ReportOverviewHeader />
-                <ReportOverviewList
-                  parentUrl={match.url}
-                  projectId={projectId}
-                />
+                <ReportOverviewList parentUrl={match.url} />
               </div>
             )}
           />
