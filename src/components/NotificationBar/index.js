@@ -8,10 +8,10 @@ import PropTypes from 'prop-types';
 import cn from 'classnames';
 import { makeStyles } from '@material-ui/styles';
 import Button from '@material-ui/core/Button';
-import Info from '@material-ui/icons/Info';
-import Success from '@material-ui/icons/CheckCircle';
-import Warning from '@material-ui/icons/Warning';
-import Danger from '@material-ui/icons/Error';
+import Info from '@material-ui/icons/InfoOutlined';
+import Success from '@material-ui/icons/CheckCircleOutline';
+import Warning from '@material-ui/icons/WarningOutlined';
+import Danger from '@material-ui/icons/ErrorOutline';
 import Typography from '@material-ui/core/Typography';
 
 /* component styles */
@@ -25,7 +25,12 @@ const useStyles = makeStyles(theme => ({
     color: 'gray',
     position: 'relative',
     padding: theme.spacing(1.5, 3),
-    borderTop: `1px solid ${theme.standards.colors.gray[300]}`,
+    borderTop: `1px solid ${theme.standards.colors.gray[300]}`
+  },
+  variantDefault: {
+    background: theme.palette.common.white
+  },
+  variantBoxed: {
     background: theme.standards.colors.gray[200] // '#f1f2f3'
   },
   gutters: {
@@ -41,6 +46,7 @@ const NotificationBar = ({
   html,
   closeable,
   disableGutters,
+  variant = 'boxed',
   id,
   timeout,
   onShow,
@@ -103,6 +109,8 @@ const NotificationBar = ({
     <div
       id={id}
       className={cn(classes.root, classNames, {
+        [classes.variantDefault]: variant === 'default',
+        [classes.variantBoxed]: variant === 'boxed',
         [classes.gutters]: !disableGutters
       })}
       style={style}
@@ -127,6 +135,7 @@ const NotificationBar = ({
 
 NotificationBar.propTypes = {
   type: PropTypes.oneOf(['info', 'success', 'warning', 'error']).isRequired,
+  variant: PropTypes.oneOf(['default', 'boxed']),
   message: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   timeout: PropTypes.oneOfType([PropTypes.oneOf(['none']), PropTypes.number]),
   effect: PropTypes.string,

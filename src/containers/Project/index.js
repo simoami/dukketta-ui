@@ -226,12 +226,12 @@ const Project = ({
                 </Typography>
               }
             />
-            <Divider />
             {project && !project.public && (
               <NotificationBar
                 disableGutters
+                variant="default"
                 type="info"
-                message="This project is visible only to you. Use the setting below to share with others"
+                message="This project is visible only to you. Use the settings below to share with your team"
               />
             )}
             {project && project.description && (
