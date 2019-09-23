@@ -9,6 +9,7 @@ import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form';
 import { EntitySchema } from 'core/helpers/validations';
 
 // Components
+import useMediaQuery from '@material-ui/core/useMediaQuery';
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogActions from '@material-ui/core/DialogActions';
@@ -48,6 +49,7 @@ const EntityModal = ({
   ...props
 }) => {
   const classes = useStyles();
+  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'));
 
   const onSubmit = (values, { setSubmitting }) => {
     (values.id ? updateEntity : createEntity)(values)
@@ -69,6 +71,7 @@ const EntityModal = ({
         <Dialog
           open={viewStore.isCreateEntityDialogShown}
           modal="true"
+          fullScreen={fullscreen}
           aria-labelledby="add-edit-entity-dialog"
           onClose={viewStore.toggleCreateEntityDialog}
           {...props}

@@ -7,7 +7,7 @@ import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl';
 import { Formik, Form, Field } from 'formik';
 import { compose } from 'recompose';
 import { makeStyles } from '@material-ui/styles';
-import withMobileDialog from '@material-ui/core/withMobileDialog';
+import useMediaQuery from '@material-ui/core/useMediaQuery';
 // Components
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
@@ -44,6 +44,7 @@ const ProjectModal = ({
   ...props
 }) => {
   const classes = useStyles();
+  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'));
   const onSubmit = (values, { setSubmitting }) => {
     (values.id ? updateProject : createProject)(values)
       .then(loadProjects)
@@ -75,6 +76,7 @@ const ProjectModal = ({
         <Dialog
           open={open}
           modal="true"
+          fullScreen={fullscreen}
           aria-labelledby="add-edit-project-dialog"
           onClose={onClose}
           {...omit(props, 'error')}
@@ -296,6 +298,5 @@ const mapStateToProps = stores => ({
 
 export default compose(
   inject(mapStateToProps),
-  injectIntl,
-  withMobileDialog()
+  injectIntl
 )(ProjectModal);

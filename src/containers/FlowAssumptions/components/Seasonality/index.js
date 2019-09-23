@@ -7,7 +7,6 @@ import { ErrorMessage } from 'formik';
 import { lighten } from '@material-ui/core/styles/colorManipulator';
 import green from '@material-ui/core/colors/green';
 import { makeStyles } from '@material-ui/styles';
-import withMobileDialog from '@material-ui/core/withMobileDialog';
 import Toolbar from '@material-ui/core/Toolbar';
 import Menu from '@material-ui/core/Menu';
 import Fade from '@material-ui/core/Fade';
@@ -512,7 +511,4 @@ const mapStateToProps = stores => ({
   selectedItem: stores.viewStore.selected
 });
 
-export default compose(
-  withMobileDialog(),
-  inject(mapStateToProps)
-)(Seasonality);
+export default compose(inject(mapStateToProps))(Seasonality);

@@ -7,7 +7,6 @@ import { parseDate } from 'core/helpers/common';
 
 // Components
 import Chip from '@material-ui/core/Chip';
-// import Toolbar from '@material-ui/core/Toolbar';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Grid from '@material-ui/core/Grid';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
@@ -230,6 +229,7 @@ const Project = ({
               <NotificationBar
                 disableGutters
                 variant="default"
+                effect="scale"
                 type="info"
                 message="This project is visible only to you. Use the settings below to share with your team"
               />
@@ -256,6 +256,7 @@ const Project = ({
                     Properties
                     <Chip
                       className={classes.editButton}
+                      variant="outlined"
                       color="primary"
                       size="small"
                       label="Edit"
@@ -439,6 +440,7 @@ const Project = ({
                     </Typography>
                     <Chip
                       className={classes.editButton}
+                      variant="outlined"
                       color="primary"
                       size="small"
                       label={<AddIcon />}
