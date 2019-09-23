@@ -89,7 +89,6 @@ const styles = theme => ({
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   projectStore: stores.projectStore,
-  createProjectTemplate: stores.projectTemplateStore.create,
   getAllProjects: stores.projectStore.getAll,
   projects: stores.projectStore.items,
   busy: stores.projectStore.busy,
@@ -124,10 +123,6 @@ class Projects extends React.Component {
 
   loadData = () => {
     this.props.getAllProjects();
-  };
-
-  onConfirmCreateProjectTemplate = template => {
-    this.props.createProjectTemplate(template);
   };
 
   onDeleteProject = () => {
@@ -299,7 +294,6 @@ class Projects extends React.Component {
           project={viewStore.selected}
           open={viewStore.isCreateTemplateProjectDialogShown}
           onClose={() => viewStore.toggleCreateProjectTemplateDialog()}
-          onConfirm={this.onConfirmCreateProjectTemplate}
         />
 
         {/*<EntityModal*/}
@@ -318,7 +312,6 @@ Projects.propTypes = {
   classes: PropTypes.object.isRequired,
   busy: PropTypes.bool,
   getAllProjects: PropTypes.func,
-  createProjectTemplate: PropTypes.func,
   createProject: PropTypes.func,
   updateProject: PropTypes.func,
   createEntity: PropTypes.func,

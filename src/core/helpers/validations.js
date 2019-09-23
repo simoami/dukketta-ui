@@ -30,6 +30,21 @@ export const ProjectSchema = Yup.object({
   templateId: Yup.string().nullable()
 }).noUnknown();
 
+export const ProjectTemplateSchema = Yup.object({
+  id: Yup.string().nullable(),
+  name: Yup.string()
+    .default('')
+    .required(),
+  description: Yup.string()
+    .nullable()
+    .default(''),
+  data: Yup.string(),
+  shared: Yup.bool().default(false),
+  projectId: Yup.string().required(),
+  userId: Yup.string(),
+  accountId: Yup.string()
+}).noUnknown();
+
 export const EntitySchema = Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
@@ -183,9 +198,9 @@ export const FlowSchema = Yup.object({
       return type === 'loan' ? schema.nullable() : schema.required();
     }),
   // TODO remove this prop. Not in use anywhere
-  assetUsefulLife: Yup.number()
-    .default(0)
-    .min(0),
+  // assetUsefulLife: Yup.number()
+  //   .default(0)
+  //   .min(0),
   startOffset: Yup.number().default(0),
   sortOrder: Yup.number().default(0),
   source: Yup.string().oneOf(['system', 'custom', 'preset']),

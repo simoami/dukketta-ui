@@ -59,7 +59,6 @@ const ProjectModal = ({
       const data = JSON.parse(atob(template.data));
       setFieldValue('name', data.name);
       setFieldValue('description', data.description);
-      setFieldValue('currency', data.currency);
       setFieldValue('templateId', template.id);
     }
   };
