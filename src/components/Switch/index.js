@@ -51,31 +51,34 @@ const CustomSwitch = withStyles(theme => ({
   }
 }))(MuiSwitch);
 
-const Switch = ({ tooltip, tooltipPlacement, ...props }) => {
-  const tooltipComponent = (
-    <CustomSwitch
-      classes={
-        {
-          // switchBase: classes.switchBase,
-          // track: classes.track,
-          // thumb: classes.thumb,
-          // thumbChecked: classes.thumbChecked,
-          // checked: classes.checked
+const Switch = React.forwardRef(
+  ({ tooltip, tooltipPlacement, ...props }, ref) => {
+    const tooltipComponent = (
+      <CustomSwitch
+        ref={ref}
+        classes={
+          {
+            // switchBase: classes.switchBase,
+            // track: classes.track,
+            // thumb: classes.thumb,
+            // thumbChecked: classes.thumbChecked,
+            // checked: classes.checked
+          }
         }
-      }
-      disableRipple
-      {...props}
-    />
-  );
+        disableRipple
+        {...props}
+      />
+    );
 
-  return tooltip ? (
-    <Tooltip title={tooltip} placement={tooltipPlacement} enterDelay={500}>
-      {tooltipComponent}
-    </Tooltip>
-  ) : (
-    tooltipComponent
-  );
-};
+    return tooltip ? (
+      <Tooltip title={tooltip} placement={tooltipPlacement} enterDelay={500}>
+        {tooltipComponent}
+      </Tooltip>
+    ) : (
+      tooltipComponent
+    );
+  }
+);
 
 Switch.propTypes = {};
 
