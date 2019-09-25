@@ -435,11 +435,6 @@ theme = {
         }
       }
     },
-    MuiRadio: {
-      root: {
-        width: 36
-      }
-    },
     MuiStepLabel: {
       label: {
         fontSize: 'inherit',
