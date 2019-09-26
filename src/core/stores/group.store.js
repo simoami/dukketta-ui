@@ -35,7 +35,7 @@ export default class GroupStore {
       return groups;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));
@@ -57,7 +57,7 @@ export default class GroupStore {
       return group;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));

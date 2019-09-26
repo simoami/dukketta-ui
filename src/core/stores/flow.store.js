@@ -46,7 +46,7 @@ export default class FlowStore {
       return flows;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));
@@ -66,7 +66,7 @@ export default class FlowStore {
       return flow;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));

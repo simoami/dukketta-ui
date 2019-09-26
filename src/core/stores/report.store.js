@@ -37,7 +37,7 @@ export default class ReportStore {
       return report;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.bsReportLoading = false));
@@ -65,7 +65,7 @@ export default class ReportStore {
       return report;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.cfReportLoading = false));
@@ -93,7 +93,7 @@ export default class ReportStore {
       return report;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.plReportLoading = false));

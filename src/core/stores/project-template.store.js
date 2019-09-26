@@ -34,7 +34,7 @@ export default class ProjectTemplateStore {
       return templates;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));

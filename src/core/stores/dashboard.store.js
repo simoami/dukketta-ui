@@ -32,7 +32,7 @@ export default class DashboardStore {
         runInAction(() => {
           this.busy = false;
           this.error = error;
-          this.notificationStore.error(error.message);
+          // this.notificationStore.error(error.message);
         });
       }
     );

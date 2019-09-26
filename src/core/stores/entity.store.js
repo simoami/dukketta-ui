@@ -36,7 +36,7 @@ export default class EntityStore {
       return entities;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));
@@ -58,7 +58,7 @@ export default class EntityStore {
       return entity;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));

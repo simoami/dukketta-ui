@@ -37,7 +37,7 @@ export default class ProjectStore {
       return projects;
     } catch (err) {
       runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message);
       throw err;
     } finally {
       runInAction(() => (this.busy = false));
@@ -66,8 +66,8 @@ export default class ProjectStore {
       runInAction(() => {
         this.busy = false;
         this.error = err;
-        const message = err.response.data.error || err.message;
-        this.notificationStore.error(message);
+        // const message = err.response.data.error || err.message;
+        // this.notificationStore.error(message);
       });
       throw err;
     } finally {
