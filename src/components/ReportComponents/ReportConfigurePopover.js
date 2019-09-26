@@ -98,7 +98,7 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
             />
           </ListItem>
           <ListItem>
-            <ListItemText primary="Hide zero values" />
+            <ListItemText id="hide-zeroes" primary="Hide zero values" />
             <ListItemSecondaryAction>
               <Switch
                 edge="end"
@@ -110,7 +110,7 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
                 }
                 checked={config.hideZeroValues}
                 inputProps={{
-                  'aria-labelledby': 'switch-list-label-bluetooth'
+                  'aria-labelledby': 'hide-zeroes'
                 }}
               />
             </ListItemSecondaryAction>
