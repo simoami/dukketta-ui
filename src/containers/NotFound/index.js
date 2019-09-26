@@ -1,10 +1,12 @@
-import React, { Component } from 'react';
-import { inject, observer } from 'mobx-react';
+import React, { useEffect } from 'react';
+import { inject } from 'mobx-react';
 import { withStyles } from '@material-ui/core/styles';
+import { withRouter } from 'react-router-dom';
 
 import Header from 'containers/Header';
 import Content from 'components/Content';
-import EmptyIcon from 'components/SvgIcons/Empty';
+import { compose } from 'recompose';
+import ErrorBoundary from 'components/ErrorBoundary';
 
 const styles = theme => ({
   root: {
@@ -41,31 +43,30 @@ const styles = theme => ({
   }
 });
 
-@inject('viewStore')
-@observer
-class NotFound extends Component {
-  componentDidMount() {
-    this.props.viewStore.hideLoadingMask();
-  }
+const NotFound = ({ classes, viewStore }) => {
+  useEffect(() => {
+    viewStore.hideLoadingMask();
+  }, []);
 
-  render() {
-    let { classes, location } = this.props;
-    return (
-      <div className={classes.root}>
-        <Header position="absolute" className={classes.appBar} noDrawer />
+  return (
+    <div className={classes.root}>
+      <Header position="absolute" className={classes.appBar} noDrawer />
 
-        <Content>
-          <div className={classes.content}>
-            <EmptyIcon className={classes.icon} />
-            <h1 className={classes.title}>404 - Page Not Found</h1>
-            <h3>
-              No match for <code>{location.pathname}</code>
-            </h3>
-          </div>
-        </Content>
-      </div>
-    );
-  }
-}
-
-export default withStyles(styles)(NotFound);
+      <Content>
+        <ErrorBoundary errorPage="404" />
+        {/* <div className={classes.content}>
+          <EmptyIcon className={classes.icon} />
+          <h1 className={classes.title}>404 - Page Not Found</h1>
+          <h3>
+            No match for <code>{location.pathname}</code>
+          </h3>
+        </div> */}
+      </Content>
+    </div>
+  );
+};
+export default compose(
+  inject('viewStore'),
+  withStyles(styles),
+  withRouter
+)(NotFound);

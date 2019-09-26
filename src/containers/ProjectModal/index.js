@@ -60,6 +60,8 @@ const ProjectModal = ({
       setFieldValue('name', data.name);
       setFieldValue('description', data.description);
       setFieldValue('templateId', template.id);
+    } else {
+      setFieldValue('templateId', '');
     }
   };
 
@@ -95,7 +97,7 @@ const ProjectModal = ({
             validationSchema={ProjectSchema}
             onSubmit={onSubmit}
           >
-            {({ dirty, isValid, isSubmitting, setFieldValue }) => (
+            {({ values, dirty, isValid, isSubmitting, setFieldValue }) => (
               <Form>
                 <DialogContent>
                   <Grid container spacing={3}>
@@ -105,6 +107,7 @@ const ProjectModal = ({
                           Start from scratch or use a project template
                         </Typography>
                         <TemplateList
+                          value={values.templateId}
                           onSelect={onSelectTemplate(setFieldValue)}
                         />
                       </Grid>

@@ -1,19 +1,21 @@
-import React, { Component } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link, Route } from 'react-router-dom';
-import { withStyles } from '@material-ui/core/styles';
-import { inject, observer } from 'mobx-react';
+import { makeStyles } from '@material-ui/styles';
+import { compose } from 'recompose';
+import { inject, Observer } from 'mobx-react';
 import Toolbar from '@material-ui/core/Toolbar';
 import ReportIcon from '@material-ui/icons/Equalizer';
-import Content from 'components/Content';
-import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 import NavigateNextIcon from '@material-ui/icons/NavigateNext';
 import BusinessIcon from '@material-ui/icons/Business';
+import Content from 'components/Content';
+import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
+import ErrorBoundary from 'components/ErrorBoundary';
 import ReportWrapper from '../ReportWrapper';
 import ReportOverviewHeader from './ReportOverviewHeader';
 import ReportOverviewList from './ReportOverviewList';
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   content: theme.mixins.gutters({
     paddingTop: 10,
     paddingBottom: 25
@@ -28,7 +30,84 @@ const styles = theme => ({
     paddingLeft: theme.spacing(2),
     paddingRight: theme.spacing(2)
   }
-});
+}));
+
+const ReportOverview = ({ match, project, viewStore, getProjectById }) => {
+  const classes = useStyles();
+  const [error, setError] = useState(null);
+
+  const {
+    params: { projectId }
+  } = match;
+
+  useEffect(() => {
+    viewStore.hideLoadingMask();
+  }, []);
+  useEffect(() => {
+    loadData(projectId);
+  }, [projectId]);
+
+  const loadData = async id => {
+    try {
+      await getProjectById(id);
+    } catch (err) {
+      setError(err);
+    }
+  };
+
+  return (
+    <Observer>
+      {() => (
+        <Content
+          topToolbar={
+            !error ? (
+              <Toolbar className={classes.toolbar}>
+                <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
+                  <BreadcrumbItem
+                    icon={<ReportIcon />}
+                    label="Reports"
+                    component={Link}
+                    to="/reports"
+                  />
+                  <BreadcrumbItem
+                    icon={<BusinessIcon />}
+                    label={project ? project.name : ''}
+                    active
+                  />
+                </Breadcrumb>
+              </Toolbar>
+            ) : null
+          }
+        >
+          <ErrorBoundary error={error}>
+            <div className={classes.content}>
+              <Route
+                exact
+                path={`${match.path}`}
+                render={() => (
+                  <div className={classes.overviewHeader}>
+                    <ReportOverviewHeader />
+                    <ReportOverviewList parentUrl={match.url} />
+                  </div>
+                )}
+              />
+              <Route
+                path={`${match.path}/report/:reportType`}
+                component={ReportWrapper}
+              />
+            </div>
+          </ErrorBoundary>
+        </Content>
+      )}
+    </Observer>
+  );
+};
+
+ReportOverview.propTypes = {
+  project: PropTypes.object,
+  viewStore: PropTypes.object.isRequired,
+  getProjectById: PropTypes.func.isRequired
+};
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
@@ -36,71 +115,4 @@ const mapStateToProps = stores => ({
   project: stores.projectStore.item
 });
 
-@inject(mapStateToProps)
-@observer
-class ReportOverview extends Component {
-  componentDidMount() {
-    const id = this.props.match.params.projectId;
-    this.loadData(id);
-  }
-
-  componentDidUpdate(prevProps) {
-    const id = this.props.match.params.projectId;
-    if (id !== prevProps.match.params.projectId) {
-      this.loadData(id);
-    }
-  }
-
-  loadData = id => {
-    this.props.getProjectById(id);
-  };
-
-  render() {
-    const { classes, match, project } = this.props;
-
-    return (
-      <Content
-        topToolbar={
-          <Toolbar className={classes.toolbar}>
-            <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-              <BreadcrumbItem
-                icon={<ReportIcon />}
-                label="Reports"
-                component={Link}
-                to="/reports"
-              />
-              <BreadcrumbItem
-                icon={<BusinessIcon />}
-                label={project ? project.name : ''}
-                active
-              />
-            </Breadcrumb>
-          </Toolbar>
-        }
-      >
-        <div className={classes.content}>
-          <Route
-            exact
-            path={`${match.path}`}
-            render={() => (
-              <div className={classes.overviewHeader}>
-                <ReportOverviewHeader />
-                <ReportOverviewList parentUrl={match.url} />
-              </div>
-            )}
-          />
-          <Route
-            path={`${match.path}/report/:reportType`}
-            component={ReportWrapper}
-          />
-        </div>
-      </Content>
-    );
-  }
-}
-
-ReportOverview.propTypes = {
-  classes: PropTypes.object.isRequired
-};
-
-export default withStyles(styles)(ReportOverview);
+export default compose(inject(mapStateToProps))(ReportOverview);

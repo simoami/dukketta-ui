@@ -1,20 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
-import { Route } from 'react-router-dom';
+import { inject, Observer } from 'mobx-react';
+import { makeStyles } from '@material-ui/styles';
+import { compose } from 'recompose';
 
 // Components
 import Loadable from 'react-loadable';
 import Button from '@material-ui/core/Button';
-import Divider from '@material-ui/core/Divider';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Header from 'containers/Header';
-import FlowContainer from 'containers/Flow/FlowContainer';
-import FlowHeader from 'containers/Flow/components/FlowHeader';
-import FlowTabs from 'containers/Flow/components/FlowTabs';
 import Content from 'components/Content';
-import ComponentLoader from 'components/ComponentLoader';
 import ProjectSidebar from 'components/ProjectSidebar';
 import ErrorBoundary from 'components/ErrorBoundary';
 import EmptyState from 'components/EmptyState';
@@ -27,7 +22,21 @@ import DeleteEntityDialog from 'components/Dialogs/DeleteEntityDialog';
 import DeleteFlowGroupDialog from 'components/Dialogs/DeleteFlowGroupDialog';
 import DeleteFlowDialog from 'components/Dialogs/DeleteFlowDialog';
 
-const styles = theme => ({
+const FlowModal = Loadable({
+  loader: () =>
+    import(
+      /* webpackChunkName: "flow-modal" */ 'containers/FlowModal/FlowModal'
+    ),
+  loading: () => null
+});
+
+const EntityModal = Loadable({
+  loader: () =>
+    import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+  loading: () => null
+});
+
+const useStyles = makeStyles(theme => ({
   root: {
     flexGrow: 1,
     height: '100%',
@@ -66,43 +75,128 @@ const styles = theme => ({
   leftIcon: {
     marginRight: theme.spacing(2)
   }
-});
+}));
 
-const FlowProperties = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "flow-properties" */ 'containers/FlowProperties'
-    ),
-  loading: ComponentLoader
-});
+const Entity = ({
+  entityId,
+  entity,
+  busy,
+  viewStore,
+  selectedItem,
+  getEntityById,
+  findEntities,
+  getProjectById
+}) => {
+  const classes = useStyles();
+  const [error, setError] = useState(null);
 
-const FlowAssumptions = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "flow-assumptions" */ 'containers/FlowAssumptions'
-    ),
-  loading: ComponentLoader
-});
+  useEffect(() => {
+    viewStore.hideLoadingMask();
+  }, []);
 
-const FlowOutput = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "flow-output" */ 'containers/FlowOutput'),
-  loading: ComponentLoader
-});
+  useEffect(() => {
+    loadData(entityId);
+  }, [entityId]);
 
-const FlowModal = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "flow-modal" */ 'containers/FlowModal/FlowModal'
-    ),
-  loading: () => null
-});
+  const loadData = async id => {
+    try {
+      const item = await getEntityById(id);
+      await findEntities(item.projectId);
+      await getProjectById(item.projectId);
+    } catch (err) {
+      setError(err);
+    }
+  };
 
-const EntityModal = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
-  loading: () => null
-});
+  const onAddFlow = () => {
+    viewStore.setSelected(null); // prevent previously selected group from being used here.
+    viewStore.toggleCreateFlowDialog();
+  };
+
+  const projectId = entity && entity.projectId;
+
+  const primaryAction = (
+    <Button variant="outlined" color="primary" onClick={onAddFlow}>
+      Add a Flow
+    </Button>
+  );
+
+  const emptyStateProps = {
+    description:
+      'Nothing to show. Select a flow from the left pane or add a new one.',
+    primaryAction
+  };
+
+  return (
+    <Observer>
+      {() => (
+        <div className={classes.root}>
+          <Header
+            position="absolute"
+            className={classes.appBar}
+            noDrawer={Boolean(error)}
+            sidebar={
+              <ProjectSidebar entityId={entityId} projectId={projectId} />
+            }
+          />
+
+          <Content>
+            <ErrorBoundary error={error}>
+              <div>
+                <br />
+                <br />
+                <br />
+                <EmptyState {...emptyStateProps} />
+              </div>
+            </ErrorBoundary>
+          </Content>
+
+          {busy && <CircularProgress className={classes.buttonProgress} />}
+
+          <CreateFlowGroupDialog
+            projectId={entity && entity.projectId}
+            entityId={entity && entity.id}
+          />
+          <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
+          <RenameEntityDialog
+            fieldValue={viewStore.selectedName}
+            id={selectedItem && selectedItem.id}
+          />
+          <RenameFlowGroupDialog
+            fieldValue={viewStore.selectedName}
+            id={selectedItem && selectedItem.id}
+          />
+          <RenameFlowDialog
+            fieldValue={viewStore.selectedName}
+            id={selectedItem && selectedItem.id}
+          />
+          <DeleteEntityDialog item={selectedItem} />
+          <DeleteFlowGroupDialog item={selectedItem} />
+          <DeleteFlowDialog item={selectedItem} />
+
+          <EntityModal
+            key={`entity-modal-${selectedItem && selectedItem.id}`}
+            fullWidth
+            entity={selectedItem}
+            projectId={projectId}
+          />
+
+          <FlowModal
+            key={`flow-modal-${selectedItem && selectedItem.id}`}
+            fullWidth
+            projectId={projectId}
+            entityId={entityId}
+            groupId={selectedItem && selectedItem.id}
+          />
+        </div>
+      )}
+    </Observer>
+  );
+};
+
+Entity.propTypes = {
+  entityId: PropTypes.string
+};
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
@@ -115,172 +209,4 @@ const mapStateToProps = stores => ({
   selectedItem: stores.viewStore.selected
 });
 
-@inject(mapStateToProps)
-@observer
-class Entity extends React.Component {
-  componentDidMount() {
-    this.loadData(this.props.entityId);
-    this.props.viewStore.hideLoadingMask();
-  }
-
-  componentDidUpdate(prevProps) {
-    if (this.props.entityId !== prevProps.entityId) {
-      this.loadData(this.props.entityId);
-    }
-  }
-
-  loadData = id => {
-    const { getEntityById, findEntities, getProjectById } = this.props;
-    getEntityById(id).then(item => {
-      findEntities(item.projectId);
-      getProjectById(item.projectId);
-    });
-  };
-
-  onAddFlow = () => {
-    this.props.viewStore.setSelected(null); // prevent previously selected group from being used here.
-    this.props.viewStore.toggleCreateFlowDialog();
-  };
-
-  render() {
-    const {
-      classes,
-      entityId,
-      entity,
-      busy,
-      match,
-      viewStore,
-      selectedItem
-    } = this.props;
-
-    const projectId = entity && entity.projectId;
-
-    const primaryAction = (
-      <Button variant="outlined" color="primary" onClick={this.onAddFlow}>
-        Add a Flow
-      </Button>
-    );
-
-    const emptyStateProps = {
-      description:
-        'Nothing to show. Select a flow from the left pane or add a new one.',
-      primaryAction
-    };
-
-    return (
-      <div className={classes.root}>
-        <Header
-          position="absolute"
-          className={classes.appBar}
-          sidebar={<ProjectSidebar entityId={entityId} projectId={projectId} />}
-        />
-
-        <Content>
-          <Route
-            exact
-            path={match.path}
-            render={() => (
-              <div>
-                <br />
-                <br />
-                <br />
-                <EmptyState {...emptyStateProps} />
-              </div>
-            )}
-          />
-
-          <Route
-            path={`${match.path}/flows/:flowId`}
-            render={props => (
-              <ErrorBoundary>
-                <FlowContainer
-                  parentUrl={match.url}
-                  flowId={props.match.params.flowId}
-                  {...props}
-                >
-                  <FlowHeader {...props} />
-                  <FlowTabs {...props} />
-                  <Divider />
-
-                  <Route
-                    exact
-                    path={`${props.match.path}`}
-                    render={props => (
-                      <FlowAssumptions
-                        flowId={props.match.params.flowId}
-                        {...props}
-                      />
-                    )}
-                  />
-                  <Route
-                    path={`${props.match.path}/output`}
-                    render={props => (
-                      <FlowOutput
-                        flowId={props.match.params.flowId}
-                        {...props}
-                      />
-                    )}
-                  />
-                  <Route
-                    path={`${props.match.path}/settings`}
-                    render={props => (
-                      <FlowProperties
-                        flowId={props.match.params.flowId}
-                        {...props}
-                      />
-                    )}
-                  />
-                </FlowContainer>
-              </ErrorBoundary>
-            )}
-          />
-        </Content>
-
-        {busy && <CircularProgress className={classes.buttonProgress} />}
-
-        <CreateFlowGroupDialog
-          projectId={entity && entity.projectId}
-          entityId={entity && entity.id}
-        />
-        <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
-        <RenameEntityDialog
-          fieldValue={viewStore.selectedName}
-          id={selectedItem && selectedItem.id}
-        />
-        <RenameFlowGroupDialog
-          fieldValue={viewStore.selectedName}
-          id={selectedItem && selectedItem.id}
-        />
-        <RenameFlowDialog
-          fieldValue={viewStore.selectedName}
-          id={selectedItem && selectedItem.id}
-        />
-        <DeleteEntityDialog item={selectedItem} />
-        <DeleteFlowGroupDialog item={selectedItem} />
-        <DeleteFlowDialog item={selectedItem} />
-
-        <EntityModal
-          key={`entity-modal-${selectedItem && selectedItem.id}`}
-          fullWidth
-          entity={selectedItem}
-          projectId={projectId}
-        />
-
-        <FlowModal
-          key={`flow-modal-${selectedItem && selectedItem.id}`}
-          fullWidth
-          projectId={projectId}
-          entityId={entityId}
-          groupId={selectedItem && selectedItem.id}
-        />
-      </div>
-    );
-  }
-}
-
-Entity.propTypes = {
-  classes: PropTypes.object.isRequired,
-  entityId: PropTypes.string
-};
-
-export default withStyles(styles)(Entity);
+export default compose(inject(mapStateToProps))(Entity);

@@ -20,7 +20,9 @@ const fontWeightMedium = 500;
 
 const coef = fontSize / 14;
 const pxToRem = size => `${(size / htmlFontSize) * coef}rem`;
-
+const altFontFamily =
+  '-apple-system,system-ui,BlinkMacSystemFont,' +
+  'Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif';
 let theme = createMuiTheme({
   palette: {
     primary: {
@@ -70,37 +72,44 @@ let theme = createMuiTheme({
     fontSize,
     useNextVariants: true,
     h1: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(96),
       fontWeight: fontWeightLight
     },
     h2: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(60),
       fontWeight: fontWeightLight
     },
     h3: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(48),
       fontWeight: fontWeightRegular
     },
     h4: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(34),
       fontWeight: fontWeightRegular
     },
     h5: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(24),
       fontWeight: fontWeightRegular
     },
     h6: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(20),
       fontWeight: fontWeightRegular
     },
     subtitle1: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(16),
       fontWeight: fontWeightRegular
     },
-    // subtitle2: {
-    //   fontSize: pxToRem(14),
-    //   fontWeight: fontWeightMedium
-    // },
+    subtitle2: {
+      // fontSize: pxToRem(14),
+      // fontWeight: fontWeightMedium
+    },
     body1: {
       // fontSize: pxToRem(16),
       fontWeight: fontWeightLight

@@ -42,6 +42,7 @@ const useStyles = makeStyles(theme => ({
 }));
 
 const TemplateList = ({
+  value,
   templates,
   maxHeight = 180,
   viewStore,
@@ -51,7 +52,6 @@ const TemplateList = ({
 }) => {
   const classes = useStyles();
 
-  const [selectedTemplate, setSelectedTemplate] = useState('');
   const [contextMenuTemplate, setContextMenuTemplate] = useState('');
   const [templateContextMenuEl, setTemplateContextMenuEl] = useState(null);
 
@@ -60,7 +60,6 @@ const TemplateList = ({
   }, []);
 
   const onSelectTemplate = template => {
-    setSelectedTemplate(template);
     onSelect && onSelect(template);
   };
 
@@ -74,7 +73,7 @@ const TemplateList = ({
   const confirmDeleteTemplate = async () => {
     await deleteTemplate(contextMenuTemplate);
     viewStore.toggleDeleteProjectTemplatePrompt();
-    if (contextMenuTemplate === selectedTemplate) {
+    if (contextMenuTemplate.id === value) {
       onSelectTemplate(null);
     }
     setTemplateContextMenuEl(null);
@@ -87,15 +86,15 @@ const TemplateList = ({
           <List disablePadding>
             <ListItem
               className={classNames(classes.listItem, {
-                [classes.selectedItem]: !selectedTemplate
+                [classes.selectedItem]: !value
               })}
               dense
               disableGutters
               button
-              onClick={() => onSelectTemplate('')}
+              onClick={() => onSelectTemplate(null)}
             >
               <ListItemAvatar>
-                <Avatar aria-label="Entity" className={classes.avatar}>
+                <Avatar aria-label="blank project" className={classes.avatar}>
                   <DashedBorderIcon color="primary" />
                 </Avatar>
               </ListItemAvatar>
@@ -107,7 +106,7 @@ const TemplateList = ({
             {templates.map((template, index) => (
               <ListItem
                 className={classNames(classes.listItem, {
-                  [classes.selectedItem]: selectedTemplate === template
+                  [classes.selectedItem]: value === template.id
                 })}
                 dense
                 disableGutters
@@ -144,7 +143,7 @@ const TemplateList = ({
             transformOrigin={{ horizontal: 'right', vertical: 'top' }}
             TransitionComponent={Fade}
             anchorEl={templateContextMenuEl}
-            open={!!templateContextMenuEl}
+            open={Boolean(templateContextMenuEl)}
             onClose={onMenuClose}
           >
             <MenuItem onClick={viewStore.toggleDeleteProjectTemplatePrompt}>
@@ -153,7 +152,8 @@ const TemplateList = ({
             </MenuItem>
           </Menu>
           <ConfirmationDialog
-            title={`Remove '${selectedTemplate && selectedTemplate.name}'?`}
+            title={`Remove '${contextMenuTemplate &&
+              contextMenuTemplate.name}'?`}
             subheading={'Are you sure you want to remove this template?'}
             destructive={true}
             open={viewStore.isDeleteProjectTemplatePromptShown}
@@ -167,6 +167,7 @@ const TemplateList = ({
 };
 
 TemplateList.propTypes = {
+  value: PropTypes.any,
   maxHeight: PropTypes.number,
   templates: PropTypes.arrayOf(PropTypes.object),
   projectTemplateStore: PropTypes.object,

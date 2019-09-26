@@ -122,7 +122,7 @@ const App = ({ loggedIn, getProfile }) => {
     <Observer>
       {() => (
         <Router>
-          <React.Fragment>
+          <>
             {isAppPage && (
               <Switch>
                 <Redirect exact from="/" to="/select-account" />
@@ -162,7 +162,7 @@ const App = ({ loggedIn, getProfile }) => {
             )}
             <Helmet title={String(title)} />
             <Notifications />
-          </React.Fragment>
+          </>
         </Router>
       )}
     </Observer>

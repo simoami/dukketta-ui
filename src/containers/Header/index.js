@@ -227,7 +227,7 @@ class Header extends React.Component {
     } = this.props;
 
     return (
-      <React.Fragment>
+      <>
         <AppBar
           classes={{ root: className }}
           elevation={1}
@@ -292,7 +292,7 @@ class Header extends React.Component {
             </Drawer>
           </Hidden>
         )}
-      </React.Fragment>
+      </>
     );
   }
 }

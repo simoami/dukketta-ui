@@ -32,7 +32,23 @@ const styles = theme => ({
     }
   },
   label: {
-    borderBottom: `2px solid ${theme.palette.secondary.main}`
+    // borderBottom: `2px solid ${theme.palette.secondary.main}`,
+    '&:after': {
+      content: '""',
+      width: 0,
+      height: 3,
+      backgroundColor: theme.palette.secondary.main,
+      position: 'absolute',
+      bottom: 8,
+      borderRadius: 3,
+      transition: theme.transitions.create('width', {
+        easing: theme.transitions.easing.cinematic,
+        duration: theme.transitions.duration.short
+      })
+    },
+    '.active &:after, $button:hover &:after': {
+      width: '84%'
+    }
   },
   active: {
     backgroundColor: lighten(theme.palette.background.default, 0.08) //'rgba(255, 255, 255, 0.12)',

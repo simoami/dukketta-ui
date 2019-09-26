@@ -16,9 +16,10 @@ import ShowChartIcon from '@material-ui/icons/ShowChart';
 import NavigateNextIcon from '@material-ui/icons/NavigateNext';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Toolbar from '@material-ui/core/Toolbar';
+import Button from '@material-ui/core/Button';
 import ReportIcon from '@material-ui/icons/Equalizer';
 import EmptyState from 'components/EmptyState';
-import ReportImage from 'components/SvgIcons/Report';
+import EmptyInboxImage from 'components/SvgIcons/EmptyStates/EmptyInbox';
 import Content from 'components/Content';
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb';
 
@@ -89,9 +90,14 @@ class ReportList extends Component {
       description:
         'Before we can display any reports, ' +
         'you will need to create a new project and build your financial model.',
-      image: <ReportImage />,
-      imageWidth: 80,
-      imageHeight: 80
+      image: <EmptyInboxImage />,
+      imageWidth: 167,
+      imageHeight: 87,
+      primaryAction: (
+        <Button variant="outlined" color="primary" href="/projects">
+          Back to Projects
+        </Button>
+      )
     };
 
     if (projects.length === 1) {
@@ -102,58 +108,66 @@ class ReportList extends Component {
       <div style={{ flex: 1 }}>
         <Content
           topToolbar={
-            <Toolbar className={classes.toolbar}>
-              <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-                <BreadcrumbItem icon={<ReportIcon />} label="Reports" active />
-              </Breadcrumb>
-            </Toolbar>
+            projects.length ? (
+              <Toolbar className={classes.toolbar}>
+                <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
+                  <BreadcrumbItem
+                    icon={<ReportIcon />}
+                    label="Reports"
+                    active
+                  />
+                </Breadcrumb>
+              </Toolbar>
+            ) : null
           }
         >
-          <div className={classes.content}>
-            <Typography variant="subtitle1" className={classes.headerText}>
-              Select a Project
-            </Typography>
-            {projects.map(project => (
-              <Card className={classes.card} key={project.id}>
-                <ListItem
-                  button
-                  component={Link}
-                  to={`/reports/project/${project.id}`}
-                >
-                  <ListItemAvatar>
-                    <Avatar aria-label="Entity" className={classes.avatar}>
-                      <ShowChartIcon />
-                    </Avatar>
-                  </ListItemAvatar>
-                  <ListItemText
-                    className={classes.listItem}
-                    disableTypography
-                    primary={
-                      <div>
-                        <Typography variant="caption">Project</Typography>
-                        <Typography variant="h6">{project.name}</Typography>
-                      </div>
-                    }
-                    secondary={
-                      <Typography variant="caption">
-                        {project.description || null}
-                      </Typography>
-                    }
-                  />
-                  <ListItemSecondaryAction className={classes.optionsAction}>
-                    <NavigateNextIcon />
-                  </ListItemSecondaryAction>
-                </ListItem>
-              </Card>
-            ))}
-            {!projects.length && !busy && <EmptyState {...emptyStateProps} />}
-            {busy && (
-              <CircularProgress
-                color="inherit"
-                className={classes.loadingIcon}
-              />
-            )}
-          </div>
+          {!projects.length && !busy && <EmptyState {...emptyStateProps} />}
+          {projects.length && (
+            <div className={classes.content}>
+              <Typography variant="subtitle1" className={classes.headerText}>
+                Select a Project
+              </Typography>
+              {projects.map(project => (
+                <Card className={classes.card} key={project.id}>
+                  <ListItem
+                    button
+                    component={Link}
+                    to={`/reports/project/${project.id}`}
+                  >
+                    <ListItemAvatar>
+                      <Avatar aria-label="Entity" className={classes.avatar}>
+                        <ShowChartIcon />
+                      </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                      className={classes.listItem}
+                      disableTypography
+                      primary={
+                        <div>
+                          <Typography variant="caption">Project</Typography>
+                          <Typography variant="h6">{project.name}</Typography>
+                        </div>
+                      }
+                      secondary={
+                        <Typography variant="caption">
+                          {project.description || null}
+                        </Typography>
+                      }
+                    />
+                    <ListItemSecondaryAction className={classes.optionsAction}>
+                      <NavigateNextIcon />
+                    </ListItemSecondaryAction>
+                  </ListItem>
+                </Card>
+              ))}
+              {busy && (
+                <CircularProgress
+                  color="inherit"
+                  className={classes.loadingIcon}
+                />
+              )}
+            </div>
+          )}
         </Content>
       </div>
     );

@@ -1,34 +1,114 @@
-import React              from 'react';
-import EmptyState         from 'components/EmptyState';
-import BrokenReportImage  from 'components/SvgIcons/BrokenReport';
+import React from 'react';
+import EmptyState from 'components/EmptyState';
+import Button from '@material-ui/core/Button';
+import NotFoundImage from 'components/SvgIcons/EmptyStates/NotFound';
+import ServerErrorImage from 'components/SvgIcons/EmptyStates/ServerError';
+import ForbiddenImage from 'components/SvgIcons/EmptyStates/Forbidden';
 
 class ErrorBoundary extends React.Component {
-
   state = {
-    hasError: false
+    errorPage: null
   };
 
   componentDidCatch(error) {
     // Display fallback UI
-    this.setState({ hasError: true });
-    // You can also log the error to an error reporting service
-    console.error(error);
+    this.setState({ error: error });
   }
 
-  render() {
-
-    if (this.state.hasError) {
-      // Render a friendly Error
-      const emptyStateProps = {
-        header: 'Something went wrong :(',
-        description: 'Please try again.',
-        image: <BrokenReportImage />,
-        imageWidth: 80,
-        imageHeight: 80
-      };
-      return <EmptyState {...emptyStateProps} />;
+  getPageFromError(err) {
+    const { response: { status } = {} } = err;
+    if (status === 403) {
+      return '403';
+    } else if (status === 404) {
+      return '404';
+    } else {
+      return '500';
     }
-    return this.props.children;
+  }
+
+  refreshPage() {
+    window.location.reload();
+  }
+
+  renderErrorPage = page => {
+    let emptyStateProps = {
+      header: 'Something wrong here :(',
+      description:
+        'There was a problem on our end. Try refreshing the page. Sometimes it works',
+      image: <ServerErrorImage />,
+      imageWidth: 170,
+      imageHeight: 89
+    };
+    switch (page) {
+      case '403':
+        emptyStateProps = {
+          ...emptyStateProps,
+          header: 'Forbidden',
+          description:
+            'Unfortunately, you do not have permission to view this page. Request access from the resource owner and try again',
+          image: <ForbiddenImage />,
+          imageWidth: 170,
+          imageHeight: 90,
+          primaryAction: (
+            <Button
+              variant="outlined"
+              color="primary"
+              onClick={this.refreshPage}
+            >
+              Refresh Page
+            </Button>
+          ),
+          secondaryAction: (
+            <Button variant="outlined" color="primary" href="/projects">
+              Back to Projects
+            </Button>
+          )
+        };
+        break;
+      case '404':
+        emptyStateProps = {
+          ...emptyStateProps,
+          header: 'Not Found',
+          description:
+            'Sorry, the link you requested doesnʼt exist. It might have been deleted or made private',
+          image: <NotFoundImage />,
+          imageWidth: 170,
+          imageHeight: 76,
+          primaryAction: (
+            <Button variant="outlined" color="primary" href="/projects">
+              Back to Projects
+            </Button>
+          )
+        };
+        break;
+      default:
+        emptyStateProps = {
+          ...emptyStateProps,
+          primaryAction: (
+            <Button
+              variant="outlined"
+              color="primary"
+              onClick={this.refreshPage}
+            >
+              Refresh Page
+            </Button>
+          )
+        };
+    }
+
+    return <EmptyState {...emptyStateProps} />;
+  };
+
+  render() {
+    const error = this.props.error || this.state.error;
+    let errorPage = this.props.errorPage;
+    if (error) {
+      errorPage = this.getPageFromError(error);
+    }
+    if (errorPage) {
+      return this.renderErrorPage(errorPage);
+    }
+    return this.props.children || null;
   }
 }
 export default ErrorBoundary;

@@ -26,6 +26,7 @@ import DisplayField from 'components/DisplayField';
 import MemberList from './components/MemberList';
 import NotificationBar from 'components/NotificationBar';
 import AddIcon from '@material-ui/icons/Add';
+import ErrorBoundary from 'components/ErrorBoundary';
 
 // import BusinessIcon from '@material-ui/icons/Business';
 
@@ -136,8 +137,9 @@ const Project = ({
   viewStore
 }) => {
   const classes = useStyles();
-
+  const [error, setError] = useState(null);
   const [publicStatus, setPublicStatus] = useState(false);
+
   useEffect(() => {
     viewStore.hideLoadingMask();
   }, []);
@@ -151,9 +153,13 @@ const Project = ({
     }
   }, [project]);
 
-  const loadData = id => {
-    getProjectById(id);
-    findEntities(id);
+  const loadData = async id => {
+    try {
+      await getProjectById(id);
+      await findEntities(id);
+    } catch (err) {
+      setError(err);
+    }
   };
 
   const onShowEditProject = () => {
@@ -178,6 +184,7 @@ const Project = ({
           <Header
             position="absolute"
             className={classes.appBar}
+            noDrawer={Boolean(error)}
             sidebar={<ProjectSidebar projectId={projectId} />}
           />
 
@@ -198,7 +205,8 @@ const Project = ({
           //   </Toolbar>
           // }
           >
-            {/* <Breadcrumbs
+            <ErrorBoundary error={error}>
+              {/* <Breadcrumbs
           className={classes.bcBox}
           style={{ flex: 1 }}
           aria-label="breadcrumb"
@@ -213,245 +221,250 @@ const Project = ({
           </Typography>
         </Breadcrumbs> */}
 
-            <CardHeader
-              avatar={
-                <Avatar aria-label="avatar" className={classes.avatar}>
-                  P
-                </Avatar>
-              }
-              title={
-                <Typography variant="h6">
-                  {project ? project.name : ''}
-                </Typography>
-              }
-            />
-            {project && !project.public && (
-              <NotificationBar
-                disableGutters
-                variant="default"
-                effect="scale"
-                type="info"
-                message="This project is visible only to you. Use the settings below to share with your team"
+              <CardHeader
+                avatar={
+                  <Avatar aria-label="avatar" className={classes.avatar}>
+                    P
+                  </Avatar>
+                }
+                title={
+                  <Typography variant="h6">
+                    {project ? project.name : ''}
+                  </Typography>
+                }
               />
-            )}
-            {project && project.description && (
-              <Description>{project.description}</Description>
-            )}
-            <div className={classes.content}>
-              {busy && (
-                <CircularProgress
-                  color="inherit"
-                  className={classes.buttonProgress}
+              {project && !project.public && (
+                <NotificationBar
+                  disableGutters
+                  variant="default"
+                  effect="scale"
+                  type="info"
+                  message="This project is visible only to you. Use the settings below to share with your team"
                 />
               )}
+              {project && project.description && (
+                <Description>{project.description}</Description>
+              )}
+              <div className={classes.content}>
+                {busy && (
+                  <CircularProgress
+                    color="inherit"
+                    className={classes.buttonProgress}
+                  />
+                )}
 
-              <Grid container spacing={3}>
-                {/* Left View */}
-                <Grid item xs={12} sm={8}>
-                  <Typography
-                    variant="h6"
-                    display="block"
-                    className={classes.blockTitle}
-                  >
-                    Properties
-                    <Chip
-                      className={classes.editButton}
-                      variant="outlined"
-                      color="primary"
-                      size="small"
-                      label="Edit"
-                      onClick={onShowEditProject}
-                    />
-                  </Typography>
-
-                  <Grid container spacing={3}>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={<FormattedMessage id="project.forecastYears" />}
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && (
-                          <FormattedMessage
-                            id="flows.pricing.years.unit"
-                            values={{ count: project.forecastYears }}
-                          />
-                        )}
-                      </DisplayField>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={<FormattedMessage id="project.startPeriod" />}
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && (
-                          <FormattedDate
-                            value={parseDate(project.startPeriod)}
-                            year="numeric"
-                            month="short"
-                          />
-                        )}
-                      </DisplayField>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={<FormattedMessage id="project.currency" />}
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && (
-                          <FormattedMessage
-                            id={`project.currencies.${project.currency}`}
-                          />
-                        )}
-                      </DisplayField>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={
-                          <FormattedMessage id="project.fiscalStartMonth" />
-                        }
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && (
-                          <FormattedDate
-                            value={
-                              new Date(2000, project.fiscalStartMonth - 1, 1)
-                            }
-                            month="long"
-                          />
-                        )}
-                      </DisplayField>
-                    </Grid>
-                  </Grid>
-
-                  <Typography
-                    variant="h6"
-                    paragraph
-                    className={classes.blockTitle}
-                  >
-                    Audit Info
-                  </Typography>
-
-                  <Grid container spacing={3}>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={
-                          <FormattedMessage id="common.labels.createdOn" />
-                        }
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && project.createdAt ? (
-                          <FormattedDate
-                            value={project.createdAt}
-                            format="audit-date-time"
-                          />
-                        ) : (
-                          '—'
-                        )}
-                      </DisplayField>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={
-                          <FormattedMessage id="common.labels.updatedOn" />
-                        }
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && project.updatedAt ? (
-                          <FormattedDate
-                            value={project.updatedAt}
-                            format="audit-date-time"
-                          />
-                        ) : (
-                          '—'
-                        )}
-                      </DisplayField>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={
-                          <FormattedMessage id="common.labels.createdBy" />
-                        }
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && project.createdBy
-                          ? project.createdBy.fullName
-                          : '—'}
-                      </DisplayField>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={
-                          <FormattedMessage id="common.labels.updatedBy" />
-                        }
-                        margin="none"
-                        fullWidth
-                      >
-                        {project && project.updatedBy
-                          ? project.updatedBy.fullName
-                          : '—'}
-                      </DisplayField>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <DisplayField
-                        label={<FormattedMessage id="common.labels.version" />}
-                        margin="none"
-                        fullWidth
-                      >
-                        {(project && project.version) || 1}
-                      </DisplayField>
-                    </Grid>
-                  </Grid>
-                </Grid>
-
-                {/* Right View */}
-                <Grid item xs={12} sm={4}>
-                  {isOwner && (
-                    <>
-                      <Typography variant="h6">Sharing</Typography>
-
-                      <FormControlLabel
-                        className={classes.shareSwitch}
-                        control={
-                          <Switch
-                            tooltip={
-                              publicStatus
-                                ? 'Make this project private'
-                                : 'Make this project visible to collaborators'
-                            }
-                            checked={publicStatus}
-                            onChange={onChangePublicStatus}
-                          />
-                        }
-                        label={'Project is visible to others'}
+                <Grid container spacing={3}>
+                  {/* Left View */}
+                  <Grid item xs={12} sm={8}>
+                    <Typography
+                      variant="h6"
+                      display="block"
+                      className={classes.blockTitle}
+                    >
+                      Properties
+                      <Chip
+                        className={classes.editButton}
+                        variant="outlined"
+                        color="primary"
+                        size="small"
+                        label="Edit"
+                        onClick={onShowEditProject}
                       />
-                    </>
-                  )}
-
-                  <div className={classes.sectionHeader}>
-                    <Typography className={classes.sectionTitle}>
-                      Collaborators
                     </Typography>
-                    <Chip
-                      className={classes.editButton}
-                      variant="outlined"
-                      color="primary"
-                      size="small"
-                      label={<AddIcon />}
-                      // onClick={onShowEditProject}
-                    />
-                  </div>
-                  <MemberList project={project} />
-                  <Typography variant="h6">Guests</Typography>
+
+                    <Grid container spacing={3}>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={
+                            <FormattedMessage id="project.forecastYears" />
+                          }
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && (
+                            <FormattedMessage
+                              id="flows.pricing.years.unit"
+                              values={{ count: project.forecastYears }}
+                            />
+                          )}
+                        </DisplayField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={<FormattedMessage id="project.startPeriod" />}
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && (
+                            <FormattedDate
+                              value={parseDate(project.startPeriod)}
+                              year="numeric"
+                              month="short"
+                            />
+                          )}
+                        </DisplayField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={<FormattedMessage id="project.currency" />}
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && (
+                            <FormattedMessage
+                              id={`project.currencies.${project.currency}`}
+                            />
+                          )}
+                        </DisplayField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={
+                            <FormattedMessage id="project.fiscalStartMonth" />
+                          }
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && (
+                            <FormattedDate
+                              value={
+                                new Date(2000, project.fiscalStartMonth - 1, 1)
+                              }
+                              month="long"
+                            />
+                          )}
+                        </DisplayField>
+                      </Grid>
+                    </Grid>
+
+                    <Typography
+                      variant="h6"
+                      paragraph
+                      className={classes.blockTitle}
+                    >
+                      Audit Info
+                    </Typography>
+
+                    <Grid container spacing={3}>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={
+                            <FormattedMessage id="common.labels.createdOn" />
+                          }
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && project.createdAt ? (
+                            <FormattedDate
+                              value={project.createdAt}
+                              format="audit-date-time"
+                            />
+                          ) : (
+                            '—'
+                          )}
+                        </DisplayField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={
+                            <FormattedMessage id="common.labels.updatedOn" />
+                          }
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && project.updatedAt ? (
+                            <FormattedDate
+                              value={project.updatedAt}
+                              format="audit-date-time"
+                            />
+                          ) : (
+                            '—'
+                          )}
+                        </DisplayField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={
+                            <FormattedMessage id="common.labels.createdBy" />
+                          }
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && project.createdBy
+                            ? project.createdBy.fullName
+                            : '—'}
+                        </DisplayField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={
+                            <FormattedMessage id="common.labels.updatedBy" />
+                          }
+                          margin="none"
+                          fullWidth
+                        >
+                          {project && project.updatedBy
+                            ? project.updatedBy.fullName
+                            : '—'}
+                        </DisplayField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <DisplayField
+                          label={
+                            <FormattedMessage id="common.labels.version" />
+                          }
+                          margin="none"
+                          fullWidth
+                        >
+                          {(project && project.version) || 1}
+                        </DisplayField>
+                      </Grid>
+                    </Grid>
+                  </Grid>
+
+                  {/* Right View */}
+                  <Grid item xs={12} sm={4}>
+                    {isOwner && (
+                      <>
+                        <Typography variant="h6">Sharing</Typography>
+
+                        <FormControlLabel
+                          className={classes.shareSwitch}
+                          control={
+                            <Switch
+                              tooltip={
+                                publicStatus
+                                  ? 'Make this project private'
+                                  : 'Make this project visible to collaborators'
+                              }
+                              checked={publicStatus}
+                              onChange={onChangePublicStatus}
+                            />
+                          }
+                          label={'Project is visible to others'}
+                        />
+                      </>
+                    )}
+
+                    <div className={classes.sectionHeader}>
+                      <Typography className={classes.sectionTitle}>
+                        Collaborators
+                      </Typography>
+                      <Chip
+                        className={classes.editButton}
+                        variant="outlined"
+                        color="primary"
+                        size="small"
+                        label={<AddIcon />}
+                        // onClick={onShowEditProject}
+                      />
+                    </div>
+                    <MemberList project={project} />
+                    <Typography variant="h6">Guests</Typography>
+                  </Grid>
                 </Grid>
-              </Grid>
-            </div>
+              </div>
+            </ErrorBoundary>
           </Content>
 
           <RenameEntityDialog

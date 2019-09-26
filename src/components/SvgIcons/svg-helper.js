@@ -1,10 +1,15 @@
 import React from 'react';
 import SvgIcon from '@material-ui/core/SvgIcon';
 
-export function createSvgIcon(path, displayName) {
+export function createSvgIcon(path, displayName, other) {
   const Component = React.memo(
     React.forwardRef((props, ref) => (
-      <SvgIcon {...props} data-mui-test={`${displayName}Icon`} ref={ref}>
+      <SvgIcon
+        {...other}
+        {...props}
+        data-mui-test={`${displayName}Icon`}
+        ref={ref}
+      >
         {path}
       </SvgIcon>
     ))

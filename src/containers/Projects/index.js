@@ -25,9 +25,9 @@ import Header from 'containers/Header';
 import Content from 'components/Content';
 import ConfirmationDialog from 'components/ConfirmationDialog';
 import EmptyState from 'components/EmptyState';
-import CalculatorIcon from 'components/SvgIcons/Calculator';
 import Breadcrumbs from '@material-ui/core/Breadcrumbs';
 import ProjectList from './components/ProjectList';
+import NoProjectsImage from 'components/SvgIcons/EmptyStates/NoProjects';
 
 const ProjectModal = Loadable({
   loader: () =>
@@ -163,9 +163,9 @@ class Projects extends React.Component {
       header: 'Create your first project',
       description:
         'To start building your financial model, you will need to create a new project. All your projects will be listed here.',
-      image: <CalculatorIcon />,
-      imageWidth: 80,
-      imageHeight: 80,
+      image: <NoProjectsImage />,
+      imageWidth: 167,
+      imageHeight: 82,
       primaryAction,
       secondaryAction
     };
