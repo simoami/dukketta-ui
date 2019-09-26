@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import numeral from 'numeral'
 
-const NegativeRedValue = ({ children }) => (
+const Emphasized = ({ children }) => (
   <span style={{ color: 'red' }}>({children})</span>
 )
 
@@ -35,7 +35,7 @@ const FormattedNumeral = ({ value, config }) => {
     case 'parens':
       return `(${val})`
     case 'parens-red':
-      return <NegativeRedValue>{val}</NegativeRedValue>
+      return <Emphasized>{val}</Emphasized>
     default:
       return `-${val}`
   }
