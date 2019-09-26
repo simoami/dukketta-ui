@@ -12,7 +12,6 @@ import BusinessIcon from '@material-ui/icons/Business'
 import ReportWrapper from '../ReportWrapper'
 import ReportOverviewHeader from './ReportOverviewHeader'
 import ReportOverviewList from './ReportOverviewList'
-import { Typography } from '@material-ui/core'
 
 const styles = theme => ({
   content: theme.mixins.gutters({
@@ -58,7 +57,6 @@ class ReportOverview extends Component {
 
   render() {
     const { classes, match, project } = this.props
-    const { projectId } = match.params
 
     return (
       <Content
