@@ -22,13 +22,18 @@ import { CustomTooltip } from 'core/helpers/charts';
 const ZERO_PLACEHOLDER = '—';
 
 const useStyles = makeStyles(theme => ({
+  bigNumber: {
+    fontFamily: theme.typography.number.fontFamily
+  },
   divider: {
     margin: theme.spacing(1, 0)
   }
 }));
 
 const BigNumber = ({ value, zero, format }) => {
+  const classes = useStyles();
   let f = format;
+
   if (format === 'currency') {
     f = '($0,0.00)';
   } else if (format === 'currency-auto') {
@@ -39,7 +44,7 @@ const BigNumber = ({ value, zero, format }) => {
     f = '(0[.]000%)';
   }
   return (
-    <Typography variant="h6">
+    <Typography variant="h5" className={classes.bigNumber}>
       {value > 0 || typeof zero == 'undefined'
         ? numeral(value).format(f)
         : zero}

@@ -23,6 +23,8 @@ const pxToRem = size => `${(size / htmlFontSize) * coef}rem`;
 const altFontFamily =
   '-apple-system,system-ui,BlinkMacSystemFont,' +
   'Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif';
+const numberFontFamily = 'Lato,sans-serif';
+
 let theme = createMuiTheme({
   palette: {
     primary: {
@@ -71,6 +73,10 @@ let theme = createMuiTheme({
     htmlFontSize,
     fontSize,
     useNextVariants: true,
+    number: {
+      fontFamily: numberFontFamily
+      // fontWeight: fontWeightLight
+    },
     h1: {
       fontFamily: altFontFamily,
       fontSize: pxToRem(96),
