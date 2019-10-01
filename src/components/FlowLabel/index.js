@@ -6,6 +6,7 @@ import classnames from 'classnames';
 import Tooltip from '@material-ui/core/Tooltip';
 import InflowIcon from 'components/SvgIcons/Inflow';
 import OutflowIcon from 'components/SvgIcons/Outflow';
+import LoanIcon from 'components/SvgIcons/Loan';
 import { FormattedMessage } from 'react-intl';
 /* component styles */
 const useStyles = makeStyles(theme => ({
@@ -40,7 +41,8 @@ const FlowLabel = React.forwardRef(function FlowLabel(
     [classes.loan]: type === 'loan',
     [classes.withLabel]: !noLabel
   });
-  const Icon = type === 'outflow' ? OutflowIcon : InflowIcon;
+  const Icon =
+    type === 'loan' ? LoanIcon : type === 'outflow' ? OutflowIcon : InflowIcon;
   return (
     <span className={classnames(classes.root, className)} {...props}>
       {noTooltip && <Icon ref={ref} className={iconClassName} />}

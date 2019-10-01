@@ -14,6 +14,8 @@ import FolderIcon from '@material-ui/icons/Folder';
 import FolderOpenIcon from '@material-ui/icons/FolderOpen';
 import InflowIcon from 'components/SvgIcons/Inflow';
 import OutflowIcon from 'components/SvgIcons/Outflow';
+import LoanMonoIcon from 'components/SvgIcons/LoanMono';
+import LoanIcon from 'components/SvgIcons/Loan';
 import DrawerRow from 'components/Drawer/DrawerRow';
 import Switch from 'components/Switch';
 
@@ -115,6 +117,51 @@ const Group = ({
     setFlowStatus(flow, checked);
   };
 
+  const getFlowIcon = (flow, selected) => {
+    if (flow.type === 'inflow')
+      return (
+        <InflowIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled
+            },
+            classes.inflow
+          )}
+        />
+      );
+    else if (flow.type === 'loan')
+      return selected ? (
+        <LoanMonoIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled
+            },
+            // classes.outflow
+          )}
+        />
+      ) : (
+        <LoanIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled
+            },
+            // classes.outflow
+          )}
+        />
+      );
+    else
+      return (
+        <OutflowIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled
+            },
+            classes.outflow
+          )}
+        />
+      );
+  };
+
   const { flows = [] } = group;
   const groupActions = [
     {
@@ -214,27 +261,11 @@ const Group = ({
                                   }
                                   disabled={flow.disabled}
                                   primary={flow.name}
-                                  icon={
-                                    flow.type === 'inflow' ? (
-                                      <InflowIcon
-                                        className={cn(
-                                          {
-                                            [classes.disabled]: flow.disabled
-                                          },
-                                          classes.inflow
-                                        )}
-                                      />
-                                    ) : (
-                                      <OutflowIcon
-                                        className={cn(
-                                          {
-                                            [classes.disabled]: flow.disabled
-                                          },
-                                          classes.outflow
-                                        )}
-                                      />
-                                    )
-                                  }
+                                  icon={getFlowIcon(
+                                    flow,
+                                    !!selectedFlow &&
+                                      flow.id === selectedFlow.id
+                                  )}
                                   button
                                   disableRipple
                                   action={[

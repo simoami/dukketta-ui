@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import { FormattedMessage } from 'react-intl';
+import { Field, Form, Formik } from 'formik';
+import { fieldToTextField } from 'core/helpers/form';
 import TextField from '@material-ui/core/TextField';
 import Button from '@material-ui/core/Button';
 import Dialog from '@material-ui/core/Dialog';
@@ -18,14 +20,15 @@ const FieldDialog = ({
   fieldType,
   fieldValue,
   confirmLabel,
-  onChange,
   onConfirm,
   onClose,
   ...props
 }) => {
+  const initialValues = { value: fieldValue };
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'));
-  const onConfirmFn = () => {
-    onConfirm && onConfirm(this.field.value);
+  const onSubmit = (values, { setSubmitting }) => {
+    onConfirm && onConfirm(values.value);
+    setSubmitting(false);
   };
 
   return (
@@ -38,30 +41,47 @@ const FieldDialog = ({
       aria-describedby="alert-dialog-description"
       {...props}
     >
-      <DialogTitle>{title}</DialogTitle>
-      <DialogContent>
-        {subheading && (
-          <DialogContentText variant="body1">{subheading}</DialogContentText>
+      <Formik initialValues={initialValues} onSubmit={onSubmit}>
+        {({ isValid, dirty, isSubmitting }) => (
+          <Form>
+            <DialogTitle>{title}</DialogTitle>
+            <DialogContent>
+              {subheading && (
+                <DialogContentText variant="body1">
+                  {subheading}
+                </DialogContentText>
+              )}
+              <Field name="value">
+                {props => (
+                  <TextField
+                    fullWidth
+                    margin="dense"
+                    label={fieldTitle}
+                    type={fieldType}
+                    inputRef={e => e && !dirty && e.select()}
+                    autoFocus
+                    {...fieldToTextField(props)}
+                  />
+                )}
+              </Field>
+            </DialogContent>
+
+            <DialogActions>
+              <Button onClick={onClose} color="primary">
+                <FormattedMessage id="common.actions.cancel" />
+              </Button>
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                disabled={!isValid || !dirty || isSubmitting}
+              >
+                {confirmLabel}
+              </Button>
+            </DialogActions>
+          </Form>
         )}
-        <TextField
-          fullWidth
-          margin="dense"
-          label={fieldTitle}
-          defaultValue={fieldValue}
-          type={fieldType}
-          inputRef={e => e && e.select()}
-          autoFocus
-          onChange={onChange}
-        />
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} color="primary">
-          <FormattedMessage id="common.actions.cancel" />
-        </Button>
-        <Button onClick={onConfirmFn} variant="contained" color="primary">
-          {confirmLabel}
-        </Button>
-      </DialogActions>
+      </Formik>
     </Dialog>
   );
 };

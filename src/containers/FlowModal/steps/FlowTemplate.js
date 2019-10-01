@@ -22,6 +22,7 @@ import FlowLabel from 'components/FlowLabel';
 import TreeView from 'components/TreeView';
 import InflowIcon from 'components/SvgIcons/Inflow';
 import OutflowIcon from 'components/SvgIcons/Outflow';
+import LoanIcon from 'components/SvgIcons/Loan';
 import HelpIcon from 'components/HelpIcon';
 
 const styles = theme => ({
@@ -246,7 +247,7 @@ class FlowTemplate extends React.Component {
       case 'inflow':
         return <InflowIcon className={classes.inflow} />;
       case 'loan':
-        return <InflowIcon className={classes.loan} />;
+        return <LoanIcon className={classes.loan} />;
       default:
         return null;
     }

@@ -129,7 +129,7 @@ const LoanForm = ({
       {() => (
         <Grid container spacing={3}>
           <Grid item xs={12}>
-            <Typography variant="subtitle1">
+            <Typography variant="h6">
               <FormattedMessage id="flows.loanForm.title" />
               <HelpIcon
                 placement="right"
