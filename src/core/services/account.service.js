@@ -1,5 +1,5 @@
-import ApiService from './api.service';
+import ApiService from './api.service'
 
-export async function list() {
-  return await ApiService.getCached('/accounts');
+export async function list () {
+  return await ApiService.getCached('/accounts')
 }

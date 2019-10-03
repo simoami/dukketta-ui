@@ -1,42 +1,41 @@
-import React, { useEffect } from 'react';
-import Typography from '@material-ui/core/Typography';
-import { FormattedMessage } from 'react-intl';
-import { inject, Observer } from 'mobx-react';
-import { compose } from 'recompose';
-import { makeStyles } from '@material-ui/styles';
-import { Field, Form, Formik } from 'formik';
-import { fieldToTextField } from 'core/helpers/form';
-import { ProfileSchema } from 'core/helpers/validations';
-import { toJson } from 'core/helpers/common';
-
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import MenuItem from '@material-ui/core/MenuItem';
-import CheckCircleIcon from '@material-ui/icons/CheckCircle';
+import React, { useEffect } from 'react'
+import Typography from '@material-ui/core/Typography'
+import { FormattedMessage } from 'react-intl'
+import { inject, Observer } from 'mobx-react'
+import { compose } from 'recompose'
+import { makeStyles } from '@material-ui/styles'
+import { Field, Form, Formik } from 'formik'
+import { fieldToTextField } from 'core/helpers/form'
+import { ProfileSchema } from 'core/helpers/validations'
+import { toJson } from 'core/helpers/common'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import Button from '@material-ui/core/Button'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import MenuItem from '@material-ui/core/MenuItem'
+import CheckCircleIcon from '@material-ui/icons/CheckCircle'
 
 const useStyles = makeStyles(theme => ({
   sectionTitle: {
     marginBottom: theme.spacing(2),
     '&:not(:first-child)': {
-      marginTop: theme.spacing(6)
-    }
+      marginTop: theme.spacing(6),
+    },
   },
   button: {
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   actionBar: {
-    marginTop: theme.spacing(2)
+    marginTop: theme.spacing(2),
   },
   verifyEmailRow: {
     display: 'flex',
     alignItems: 'center',
-    marginTop: theme.spacing(2)
+    marginTop: theme.spacing(2),
   },
   verifyEmailInstructions: {
     flex: 1,
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   checkIcon: {
     color: theme.palette.success.dark,
@@ -44,30 +43,30 @@ const useStyles = makeStyles(theme => ({
     background: 'white',
     borderRadius: '50%',
     width: 26,
-    height: 26
-  }
-}));
+    height: 26,
+  },
+}))
 
-function Profile({ profile, busy, getProfile, updateProfile, verifyEmail }) {
-  const classes = useStyles();
-  let action = null;
+function Profile ({ profile, busy, getProfile, updateProfile, verifyEmail }) {
+  const classes = useStyles()
+  let action = null
 
   useEffect(() => {
-    !profile && getProfile();
-  }, []);
+    !profile && getProfile()
+  }, [])
 
   const onResend = () => {
-    action = 'resend';
-    verifyEmail();
-  };
+    action = 'resend'
+    verifyEmail()
+  }
 
   const onSubmit = (values, { setSubmitting, resetForm }) => {
     updateProfile(values)
       .then(() => resetForm(values))
-      .finally(() => setSubmitting(false));
-  };
+      .finally(() => setSubmitting(false))
+  }
 
-  const initialValues = toJson(profile);
+  const initialValues = toJson(profile)
 
   return (
     <Observer>
@@ -273,7 +272,7 @@ function Profile({ profile, busy, getProfile, updateProfile, verifyEmail }) {
         </Formik>
       )}
     </Observer>
-  );
+  )
 }
 
 const mapStateToProps = stores => ({
@@ -281,7 +280,7 @@ const mapStateToProps = stores => ({
   updateProfile: stores.userStore.updateProfile,
   verifyEmail: stores.userStore.verifyEmail,
   profile: stores.userStore.profile,
-  busy: stores.userStore.busy
-});
+  busy: stores.userStore.busy,
+})
 
-export default compose(inject(mapStateToProps))(Profile);
+export default compose(inject(mapStateToProps))(Profile)

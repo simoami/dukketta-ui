@@ -1,5 +1,5 @@
-import React from 'react';
-import { FormikConsumer } from 'formik';
+import React from 'react'
+import { FormikConsumer } from 'formik'
 
 /**
  * Formilk debugger
@@ -14,7 +14,7 @@ export const FormikDebug = () => (
       margin: '3rem 0',
       borderRadius: 4,
       background: '#f6f8fa',
-      boxShadow: '0 0 1px  #eee inset'
+      boxShadow: '0 0 1px  #eee inset',
     }}
   >
     <div
@@ -27,7 +27,7 @@ export const FormikDebug = () => (
         padding: '.5rem',
         background: '#555',
         color: '#fff',
-        letterSpacing: '1px'
+        letterSpacing: '1px',
       }}
     >
       Formik State
@@ -38,7 +38,7 @@ export const FormikDebug = () => (
           style={{
             fontSize: '.65rem',
             padding: '.25rem .5rem',
-            overflowX: 'scroll'
+            overflowX: 'scroll',
           }}
         >
           {JSON.stringify(rest, null, 2)}
@@ -46,4 +46,4 @@ export const FormikDebug = () => (
       )}
     </FormikConsumer>
   </div>
-);
+)

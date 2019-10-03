@@ -1,17 +1,17 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { Link } from 'react-router-dom';
-import { withStyles } from '@material-ui/core/styles';
+import React, { Component } from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { Link } from 'react-router-dom'
+import { withStyles } from '@material-ui/core/styles'
 
 // Components
-import Paper            from '@material-ui/core/Paper';
-import Button           from '@material-ui/core/Button';
-import Logo             from 'components/Logo';
+import Paper from '@material-ui/core/Paper'
+import Button from '@material-ui/core/Button'
+import Logo from 'components/Logo'
 
 const styles = () => ({
   root: {
-    paddingTop: '5rem'
+    paddingTop: '5rem',
   },
   frame: {
     maxWidth: 396,
@@ -23,14 +23,14 @@ const styles = () => ({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      height: '4rem'
-    }
+      height: '4rem',
+    },
   },
   content: {
     padding: '2rem 2rem 0',
     '&:h1': {
-      marginBottom: '1rem'
-    }
+      marginBottom: '1rem',
+    },
   },
   footer: {
     margin: '0 auto',
@@ -43,50 +43,48 @@ const styles = () => ({
       marginTop: 12,
       '&:first-child': {
         display: 'flex',
-        justifyContent: 'space-between'
-      }
+        justifyContent: 'space-between',
+      },
     },
     '& a': {
-      color: '#1976d2'
-    }
-  }
-});
+      color: '#1976d2',
+    },
+  },
+})
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   userStore: stores.userStore,
   loggedIn: stores.authStore.loggedIn,
-  logout: stores.authStore.logout
-});
+  logout: stores.authStore.logout,
+})
 @inject(mapStateToProps) @observer
 class ProfileVerified extends Component {
-
-  componentDidMount() {
-
-    const { viewStore, loggedIn, logout } = this.props;
-    viewStore.hideLoadingMask();
+  componentDidMount () {
+    const { viewStore, loggedIn, logout } = this.props
+    viewStore.hideLoadingMask()
     if (loggedIn) {
-      logout();
+      logout()
     }
   }
 
-  render() {
-
-    const { classes } = this.props;
+  render () {
+    const { classes } = this.props
 
     return (
       <div className={classes.root}>
         <Paper className={classes.frame} elevation={10}>
           <header>
-            <Logo/>
+            <Logo />
           </header>
 
           <div className={classes.content}>
             <h2>Congratulations! You're Verified!</h2>
-            <br/>
+            <br />
             <h3>Your email has been confirmed and your account is now verified. To continue click the link below</h3>
 
-            <Button type="submit"
+            <Button
+              type="submit"
               variant="contained"
               color="primary"
               size="large"
@@ -94,20 +92,21 @@ class ProfileVerified extends Component {
               fullWidth
               component={Link}
               to="/login"
-            >Continue</Button>
+            >Continue
+            </Button>
 
           </div>
 
-          <footer className={classes.footer}></footer>
+          <footer className={classes.footer} />
         </Paper>
       </div>
-    );
+    )
   }
 }
 
 ProfileVerified.propTypes = {
   classes: PropTypes.object.isRequired,
-  loggedIn: PropTypes.bool
-};
+  loggedIn: PropTypes.bool,
+}
 
-export default withStyles(styles)(ProfileVerified);
+export default withStyles(styles)(ProfileVerified)

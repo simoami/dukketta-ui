@@ -1,15 +1,15 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import {inject, observer} from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-import CircularProgress       from '@material-ui/core/CircularProgress';
-import EmptyState             from 'components/EmptyState';
-import BrokenReportImage      from 'components/SvgIcons/BrokenReport';
-import Report                 from 'components/ReportComponents/Report';
-import ReportItem             from 'components/ReportComponents/ReportItem';
-import ReportHeader           from 'components/ReportComponents/ReportHeader';
-import ReportFooter           from 'components/ReportComponents/ReportFooter';
-import {FormattedDate} from 'react-intl';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import EmptyState from 'components/EmptyState'
+import BrokenReportImage from 'components/SvgIcons/BrokenReport'
+import Report from 'components/ReportComponents/Report'
+import ReportItem from 'components/ReportComponents/ReportItem'
+import ReportHeader from 'components/ReportComponents/ReportHeader'
+import ReportFooter from 'components/ReportComponents/ReportFooter'
+import { FormattedDate } from 'react-intl'
 
 const styles = () => ({
   root: {
@@ -19,89 +19,83 @@ const styles = () => ({
     minWidth: 40,
     minHeight: 250,
     display: 'flex',
-    flexDirection: 'column'
+    flexDirection: 'column',
   },
   loading: {
     position: 'absolute',
     top: '45%',
-    left: 'calc(50% - 12px)'
-  }
-});
+    left: 'calc(50% - 12px)',
+  },
+})
 const mapStateToProps = stores => ({
   report: stores.reportStore.cfReport,
   reportLoading: stores.reportStore.cfReportLoading,
   error: stores.reportStore.error,
-  getReport: stores.reportStore.getCFReport
-});
+  getReport: stores.reportStore.getCFReport,
+})
 
 @inject(mapStateToProps)
 @observer
 class CFProjectReport extends React.Component {
-
-  componentDidMount() {
-
-    this.loadData();
+  componentDidMount () {
+    this.loadData()
   }
 
-  componentDidUpdate(prevProps) {
-
-    const { projectId: prevProjectId, period: prevPeriod, scope: prevScope } = prevProps;
-    const { projectId, period, scope } = this.props;
+  componentDidUpdate (prevProps) {
+    const { projectId: prevProjectId, period: prevPeriod, scope: prevScope } = prevProps
+    const { projectId, period, scope } = this.props
     if (projectId !== prevProjectId || period !== prevPeriod || scope !== prevScope) {
-      this.loadData();
+      this.loadData()
     }
   }
 
   loadData = () => {
-    const { projectId, period, scope } = this.props;
-    this.props.getReport('project', projectId, period, scope);
+    const { projectId, period, scope } = this.props
+    this.props.getReport('project', projectId, period, scope)
   };
 
   getReport = (report) => {
-
-    const { startPeriod, fiscalStartMonth, currency, period } = this.props;
-    const date = new Date(report.date + '.000Z');
-    const duration = Math.round(report.duration / 10) / 100;
-    const entries = report.data;
-    const labels = report.dataLabels;
-    const range = labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]];
+    const { startPeriod, fiscalStartMonth, currency, period } = this.props
+    const date = new Date(`${report.date}.000Z`)
+    const duration = Math.round(report.duration / 10) / 100
+    const entries = report.data
+    const labels = report.dataLabels
+    const range = labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]]
 
     return (
-      <React.Fragment>
+      <>
         <ReportHeader
           title={report.name}
           subtitle="Statement of Cash Flows"
           meta={range.join(' — ')}
         />
         <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
-          { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
+          {entries.map((entry, index) => <ReportItem key={index} report={entry} />)}
         </Report>
         <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
-      </React.Fragment>
-    );
+      </>
+    )
   };
 
-  render() {
-
-    const { classes, report, reportLoading, error } = this.props;
+  render () {
+    const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
       header: 'Something went wrong :(',
       description: 'Please try again.',
       image: <BrokenReportImage />,
       imageWidth: 80,
-      imageHeight: 80
-    };
+      imageHeight: 80,
+    }
 
     return (
       <div className={classes.root}>
-        { reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} /> }
+        {reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} />}
         {!reportLoading && error &&
-          <EmptyState {...emptyStateProps} />
-        }
-        { report && this.getReport(report) }
+          <EmptyState {...emptyStateProps} />}
+        {report && this.getReport(report)}
       </div>
-    );
+    )
   }
 }
 
@@ -112,7 +106,7 @@ CFProjectReport.propTypes = {
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
-};
+  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+}
 
-export default withStyles(styles)(CFProjectReport);
+export default withStyles(styles)(CFProjectReport)

@@ -1,7 +1,6 @@
-import { observable, action, computed } from 'mobx';
+import { observable, action, computed } from 'mobx'
 
 export default class ViewStore {
-
   @observable selected = null;
 
   @observable projectContextMenuEl = null;
@@ -28,7 +27,6 @@ export default class ViewStore {
   @observable isSeasonalityOptionsContextMenuShown = false;
   @observable isProjectTemplateContextMenuShown = false;
 
-
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
   @observable isDeleteGroupPromptShown = false;
@@ -50,192 +48,192 @@ export default class ViewStore {
 
   @observable isMobileDrawerOpen = false;
 
-  @computed get selectedName() {
-    return this.selected && this.selected.name;
+  @computed get selectedName () {
+    return this.selected && this.selected.name
   }
 
   @action
   setSelected = (item) => {
-    this.selected = item;
+    this.selected = item
   };
 
   @action
   toggleContextMenus = () => {
-    this.isProjectContextMenuShown = false;
-    this.isEntityContextMenuShown = false;
-    this.isGroupContextMenuShown = false;
-    this.isFlowContextMenuShown = false;
-    this.isFlowPricingContextMenuShown = false;
-    this.isBreadcrumbProjectsContextMenuShown = false;
-    this.isBreadcrumbEntitiesContextMenuShown = false;
-    this.isSeasonalityOptionsContextMenuShown = false;
-    this.isProjectTemplateContextMenuShown = false;
+    this.isProjectContextMenuShown = false
+    this.isEntityContextMenuShown = false
+    this.isGroupContextMenuShown = false
+    this.isFlowContextMenuShown = false
+    this.isFlowPricingContextMenuShown = false
+    this.isBreadcrumbProjectsContextMenuShown = false
+    this.isBreadcrumbEntitiesContextMenuShown = false
+    this.isSeasonalityOptionsContextMenuShown = false
+    this.isProjectTemplateContextMenuShown = false
   };
 
   @action toggleProjectContextMenu = (el) => {
-    const state = this.isProjectContextMenuShown;
-    this.toggleContextMenus();
-    this.isProjectContextMenuShown = !state;
-    this.projectContextMenuEl = el;
+    const state = this.isProjectContextMenuShown
+    this.toggleContextMenus()
+    this.isProjectContextMenuShown = !state
+    this.projectContextMenuEl = el
   };
 
   @action toggleEntityContextMenu = (el) => {
-    const state = this.isEntityContextMenuShown;
-    this.toggleContextMenus();
-    this.isEntityContextMenuShown = !state;
-    this.entityContextMenuEl = el;
+    const state = this.isEntityContextMenuShown
+    this.toggleContextMenus()
+    this.isEntityContextMenuShown = !state
+    this.entityContextMenuEl = el
   };
 
   @action toggleGroupContextMenu = (el) => {
-    const state = this.isGroupContextMenuShown;
-    this.toggleContextMenus();
-    this.isGroupContextMenuShown = !state;
-    this.groupContextMenuEl = el;
+    const state = this.isGroupContextMenuShown
+    this.toggleContextMenus()
+    this.isGroupContextMenuShown = !state
+    this.groupContextMenuEl = el
   };
 
   @action toggleFlowContextMenu = (el) => {
-    const state = this.isFlowContextMenuShown;
-    this.toggleContextMenus();
-    this.isFlowContextMenuShown = !state;
-    this.flowContextMenuEl = el;
+    const state = this.isFlowContextMenuShown
+    this.toggleContextMenus()
+    this.isFlowContextMenuShown = !state
+    this.flowContextMenuEl = el
   };
 
   @action toggleFlowPricingContextMenu = (el) => {
-    const state = this.isFlowPricingContextMenuShown;
-    this.toggleContextMenus();
-    this.isFlowPricingContextMenuShown = !state;
-    this.flowPricingContextMenuEl = el;
+    const state = this.isFlowPricingContextMenuShown
+    this.toggleContextMenus()
+    this.isFlowPricingContextMenuShown = !state
+    this.flowPricingContextMenuEl = el
   };
 
   @action toggleFlowPricingYearsMenu = (el) => {
-    const state = this.isFlowPricingYearsMenuShown;
-    this.toggleContextMenus();
-    this.isFlowPricingYearsMenuShown = !state;
-    this.flowPricingYearsMenuEl = el;
+    const state = this.isFlowPricingYearsMenuShown
+    this.toggleContextMenus()
+    this.isFlowPricingYearsMenuShown = !state
+    this.flowPricingYearsMenuEl = el
   };
 
   @action toggleFlowGrowthContextMenu = (el) => {
-    const state = this.isFlowGrowthContextMenuShown;
-    this.toggleContextMenus();
-    this.isFlowGrowthContextMenuShown = !state;
-    this.flowGrowthContextMenuEl = el;
+    const state = this.isFlowGrowthContextMenuShown
+    this.toggleContextMenus()
+    this.isFlowGrowthContextMenuShown = !state
+    this.flowGrowthContextMenuEl = el
   };
 
   @action toggleBreadcrumbProjectsContextMenu = (el) => {
-    const state = this.isBreadcrumbProjectsContextMenuShown;
-    this.toggleContextMenus();
-    this.isBreadcrumbProjectsContextMenuShown = !state;
-    this.breadcrumbProjectsContextMenuEl = el;
+    const state = this.isBreadcrumbProjectsContextMenuShown
+    this.toggleContextMenus()
+    this.isBreadcrumbProjectsContextMenuShown = !state
+    this.breadcrumbProjectsContextMenuEl = el
   };
 
   @action toggleBreadcrumbEntitiesContextMenu = (el) => {
-    const state = this.isBreadcrumbEntitiesContextMenuShown;
-    this.toggleContextMenus();
-    this.isBreadcrumbEntitiesContextMenuShown = !state;
-    this.breadcrumbEntitiesContextMenuEl = el;
+    const state = this.isBreadcrumbEntitiesContextMenuShown
+    this.toggleContextMenus()
+    this.isBreadcrumbEntitiesContextMenuShown = !state
+    this.breadcrumbEntitiesContextMenuEl = el
   };
 
   @action toggleSeasonalityOptionsContextMenu = (el) => {
-    const state = this.isSeasonalityOptionsContextMenuShown;
-    this.toggleContextMenus();
-    this.isSeasonalityOptionsContextMenuShown = !state;
-    this.seasonalityOptionsContextMenuShownEl = el;
+    const state = this.isSeasonalityOptionsContextMenuShown
+    this.toggleContextMenus()
+    this.isSeasonalityOptionsContextMenuShown = !state
+    this.seasonalityOptionsContextMenuShownEl = el
   };
 
   @action toggleProjectTemplateContextMenu = (el) => {
-    const state = this.isProjectTemplateContextMenuShown;
-    this.toggleContextMenus();
-    this.isProjectTemplateContextMenuShown = !state;
-    this.projectTemplateContextMenuShownEl = el;
+    const state = this.isProjectTemplateContextMenuShown
+    this.toggleContextMenus()
+    this.isProjectTemplateContextMenuShown = !state
+    this.projectTemplateContextMenuShownEl = el
   };
 
   @action toggleDeleteProjectPrompt = () => {
-    this.toggleContextMenus();
-    this.isDeleteProjectPromptShown = !this.isDeleteProjectPromptShown;
+    this.toggleContextMenus()
+    this.isDeleteProjectPromptShown = !this.isDeleteProjectPromptShown
   };
 
   @action toggleDeleteEntityPrompt = () => {
-    this.toggleContextMenus();
-    this.isDeleteEntityPromptShown = !this.isDeleteEntityPromptShown;
+    this.toggleContextMenus()
+    this.isDeleteEntityPromptShown = !this.isDeleteEntityPromptShown
   };
 
   @action toggleDeleteGroupPrompt = () => {
-    this.toggleContextMenus();
-    this.isDeleteGroupPromptShown = !this.isDeleteGroupPromptShown;
+    this.toggleContextMenus()
+    this.isDeleteGroupPromptShown = !this.isDeleteGroupPromptShown
   };
 
   @action toggleDeleteFlowPrompt = () => {
-    this.toggleContextMenus();
-    this.isDeleteFlowPromptShown = !this.isDeleteFlowPromptShown;
+    this.toggleContextMenus()
+    this.isDeleteFlowPromptShown = !this.isDeleteFlowPromptShown
   };
 
   @action toggleDeleteProjectTemplatePrompt = () => {
-    this.toggleContextMenus();
-    this.isDeleteProjectTemplatePromptShown = !this.isDeleteProjectTemplatePromptShown;
+    this.toggleContextMenus()
+    this.isDeleteProjectTemplatePromptShown = !this.isDeleteProjectTemplatePromptShown
   };
 
   @action toggleCreateProjectDialog = () => {
-    this.toggleContextMenus();
-    this.isCreateProjectDialogShown = !this.isCreateProjectDialogShown;
+    this.toggleContextMenus()
+    this.isCreateProjectDialogShown = !this.isCreateProjectDialogShown
   };
 
   @action toggleCreateProjectTemplateDialog = () => {
-    this.toggleContextMenus();
-    this.isCreateTemplateProjectDialogShown = !this.isCreateTemplateProjectDialogShown;
+    this.toggleContextMenus()
+    this.isCreateTemplateProjectDialogShown = !this.isCreateTemplateProjectDialogShown
   };
 
   @action toggleCreateEntityDialog = () => {
-    this.toggleContextMenus();
-    this.isCreateEntityDialogShown = !this.isCreateEntityDialogShown;
+    this.toggleContextMenus()
+    this.isCreateEntityDialogShown = !this.isCreateEntityDialogShown
   };
 
   @action toggleCreateGroupDialog = () => {
-    this.toggleContextMenus();
-    this.isCreateGroupDialogShown = !this.isCreateGroupDialogShown;
+    this.toggleContextMenus()
+    this.isCreateGroupDialogShown = !this.isCreateGroupDialogShown
   };
 
   @action toggleRenameEntityDialog = () => {
-    this.toggleContextMenus();
-    this.isRenameEntityDialogShown = !this.isRenameEntityDialogShown;
+    this.toggleContextMenus()
+    this.isRenameEntityDialogShown = !this.isRenameEntityDialogShown
   };
 
   @action toggleRenameGroupDialog = () => {
-    this.toggleContextMenus();
-    this.isRenameGroupDialogShown = !this.isRenameGroupDialogShown;
+    this.toggleContextMenus()
+    this.isRenameGroupDialogShown = !this.isRenameGroupDialogShown
   };
 
   @action toggleCreateFlowDialog = () => {
-    this.toggleContextMenus();
-    this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown;
+    this.toggleContextMenus()
+    this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown
   };
 
   @action toggleRenameFlowDialog = () => {
-    this.toggleContextMenus();
-    this.isRenameFlowDialogShown = !this.isRenameFlowDialogShown;
+    this.toggleContextMenus()
+    this.isRenameFlowDialogShown = !this.isRenameFlowDialogShown
   };
 
   @action toggleAutofillPricingDialog = () => {
-    this.toggleContextMenus();
-    this.isAutofillPricingDialogShown = !this.isAutofillPricingDialogShown;
+    this.toggleContextMenus()
+    this.isAutofillPricingDialogShown = !this.isAutofillPricingDialogShown
   };
 
   @action toggleAutofillGrowthDialog = () => {
-    this.toggleContextMenus();
-    this.isAutofillGrowthDialogShown = !this.isAutofillGrowthDialogShown;
+    this.toggleContextMenus()
+    this.isAutofillGrowthDialogShown = !this.isAutofillGrowthDialogShown
   };
 
   @action toggleDuplicateFlowDialog = () => {
-    this.toggleContextMenus();
-    this.isDuplicateFlowDialogShown = !this.isDuplicateFlowDialogShown;
+    this.toggleContextMenus()
+    this.isDuplicateFlowDialogShown = !this.isDuplicateFlowDialogShown
   };
 
   @action toggleSecurityProtectionDialog = () => {
-    this.toggleContextMenus();
-    this.isSecurityProtectionDialogShown = !this.isSecurityProtectionDialogShown;
+    this.toggleContextMenus()
+    this.isSecurityProtectionDialogShown = !this.isSecurityProtectionDialogShown
   };
 
   @action toggleMobileDrawer = () => {
-    this.isMobileDrawerOpen = !this.isMobileDrawerOpen;
+    this.isMobileDrawerOpen = !this.isMobileDrawerOpen
   };
 
   @action
@@ -246,17 +244,15 @@ export default class ViewStore {
   showEntity = () => {
   };
 
-  hideLoadingMask() {
-
-    const el = document.getElementById('ipl-progress-indicator');
+  hideLoadingMask () {
+    const el = document.getElementById('ipl-progress-indicator')
     if (el) {
       // fade out
-      el.classList.add('available');
+      el.classList.add('available')
       setTimeout(() => {
         // remove from DOM
-        el.parentNode && el.parentNode.removeChild(el);
-      }, 2000);
+        el.parentNode && el.parentNode.removeChild(el)
+      }, 2000)
     }
   }
-
 }

@@ -1,54 +1,54 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { makeStyles } from '@material-ui/styles';
-import { Link } from 'react-router-dom';
-import { inject, Observer } from 'mobx-react';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { makeStyles } from '@material-ui/styles'
+import { Link } from 'react-router-dom'
+import { inject, Observer } from 'mobx-react'
 
 // Components
-import IconButton from '@material-ui/core/IconButton';
-import Card from '@material-ui/core/Card';
-import CardHeader from '@material-ui/core/CardHeader';
-import CardContent from '@material-ui/core/CardContent';
-import List from '@material-ui/core/List';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemAvatar from '@material-ui/core/ListItemAvatar';
-import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
-import ListItemText from '@material-ui/core/ListItemText';
-import ListSubheader from '@material-ui/core/ListSubheader';
-import Typography from '@material-ui/core/Typography';
-import Tooltip from '@material-ui/core/Tooltip';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
-import BusinessIcon from '@material-ui/icons/Business';
-import Avatar from '@material-ui/core/Avatar';
-import ShortcutIcon from '@material-ui/icons/CallMade';
-import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
-import EntityIcon from './icon-entity.png';
+import IconButton from '@material-ui/core/IconButton'
+import Card from '@material-ui/core/Card'
+import CardHeader from '@material-ui/core/CardHeader'
+import CardContent from '@material-ui/core/CardContent'
+import List from '@material-ui/core/List'
+import ListItem from '@material-ui/core/ListItem'
+import ListItemAvatar from '@material-ui/core/ListItemAvatar'
+import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
+import ListItemText from '@material-ui/core/ListItemText'
+import ListSubheader from '@material-ui/core/ListSubheader'
+import Typography from '@material-ui/core/Typography'
+import Tooltip from '@material-ui/core/Tooltip'
+import MoreVertIcon from '@material-ui/icons/MoreVert'
+import BusinessIcon from '@material-ui/icons/Business'
+import Avatar from '@material-ui/core/Avatar'
+import ShortcutIcon from '@material-ui/icons/CallMade'
+import VisibilityOffIcon from '@material-ui/icons/VisibilityOff'
+import EntityIcon from './icon-entity.png'
 
 const useStyles = makeStyles(theme => ({
   card: {
-    marginBottom: theme.spacing(2)
+    marginBottom: theme.spacing(2),
   },
   projectIcon: {
     width: 24,
     height: 24,
-    color: theme.standards.colors.gray[500]
+    color: theme.standards.colors.gray[500],
   },
   visibilityIcon: {
     opacity: 0.6,
-    marginLeft: theme.spacing(2)
+    marginLeft: theme.spacing(2),
   },
   cardOptions: {
     color: theme.standards.colors.gray[500],
     '& > *': {
-      marginLeft: theme.spacing(1)
-    }
+      marginLeft: theme.spacing(1),
+    },
   },
   cardContent: {
     padding: 0,
     '&:last-child': {
-      paddingBottom: theme.spacing(1)
-    }
+      paddingBottom: theme.spacing(1),
+    },
   },
   rowSubheader: {
     lineHeight: '2.4em',
@@ -56,34 +56,34 @@ const useStyles = makeStyles(theme => ({
     borderBottom: '1px solid rgba(0,0,0,0.1)',
     margin: theme.spacing(0, 2, 1, 2),
     fontWeight: 400,
-    fontSize: '0.75rem'
+    fontSize: '0.75rem',
   },
   listItem: {
-    padding: '0 24px 0 8px'
+    padding: '0 24px 0 8px',
   },
   optionsAction: {
-    right: '1em'
+    right: '1em',
   },
   avatar: {
-    backgroundColor: theme.palette.secondary.dark
+    backgroundColor: theme.palette.secondary.dark,
   },
   icon: {
     width: '90%',
-    height: '90%'
-  }
-}));
+    height: '90%',
+  },
+}))
 
 const ProjectCard = ({ project, viewStore }) => {
-  const classes = useStyles();
+  const classes = useStyles()
   const onShowProjectMenu = project => event => {
-    viewStore.setSelected(project);
-    viewStore.toggleProjectContextMenu(event.currentTarget);
-  };
+    viewStore.setSelected(project)
+    viewStore.toggleProjectContextMenu(event.currentTarget)
+  }
 
   const onShowEntityMenu = entity => event => {
-    viewStore.setSelected(entity);
-    viewStore.toggleEntityContextMenu(event.currentTarget);
-  };
+    viewStore.setSelected(entity)
+    viewStore.toggleEntityContextMenu(event.currentTarget)
+  }
 
   return (
     <Observer>
@@ -174,7 +174,7 @@ const ProjectCard = ({ project, viewStore }) => {
               ))}
               {project.entities.length === 0 && (
                 <ListItem dense className="entity">
-                  <ListItemText secondary={'No entities to display'} />
+                  <ListItemText secondary="No entities to display" />
                 </ListItem>
               )}
             </List>
@@ -182,12 +182,12 @@ const ProjectCard = ({ project, viewStore }) => {
         </Card>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 ProjectCard.propTypes = {
   project: PropTypes.object.isRequired,
-  viewStore: PropTypes.object.isRequired
-};
+  viewStore: PropTypes.object.isRequired,
+}
 
-export default compose(inject('viewStore'))(ProjectCard);
+export default compose(inject('viewStore'))(ProjectCard)

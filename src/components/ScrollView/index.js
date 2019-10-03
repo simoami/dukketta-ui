@@ -1,30 +1,28 @@
-import React            from 'react'
-import PropTypes        from 'prop-types'
-import { findDOMNode }  from 'react-dom'
-import classnames       from 'classnames';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { findDOMNode } from 'react-dom'
+import classnames from 'classnames'
 
 /**
  * Scrollable Container
  */
 export default class ScrollView extends React.PureComponent {
-
   static defaultProps = { horizontal: false, initialScrollPos: 0 };
 
   static propTypes = {
     width: PropTypes.any,
     height: PropTypes.any,
     horizontal: PropTypes.bool,
-    initialScrollPos: PropTypes.number
+    initialScrollPos: PropTypes.number,
   };
 
-  constructor(props, context) {
-    super(props, context);
-    this.state = { scrollPos: props.initialScrollPos };
+  constructor (props, context) {
+    super(props, context)
+    this.state = { scrollPos: props.initialScrollPos }
   }
 
   _onScroll = event => {
-
-    const scrollPos = this.props.horizontal ? event.currentTarget.scrollLeft : event.currentTarget.scrollTop;
+    const scrollPos = this.props.horizontal ? event.currentTarget.scrollLeft : event.currentTarget.scrollTop
     // fire a custom onScroll if provided
     if (this.props.onScroll) {
       this.props.onScroll(scrollPos)
@@ -33,36 +31,32 @@ export default class ScrollView extends React.PureComponent {
   };
 
   scrollToStart = () => {
-
     this.setState({ scrollPos: 'start' })
   };
 
   scrollToEnd = () => {
-
     this.setState({ scrollPos: 'end' })
   };
 
   getScrollPosition = () => this.state.scrollPos;
 
   scrollTo = (scrollPosition) => {
-
     this.setState({ scrollPos: scrollPosition })
   };
 
   componentWillUpdate = () => {
-
     if (this.state.scrollPos === 'end') {
       const DOMNode = findDOMNode(this)
 
       if (this.props.horizontal) {
-        DOMNode.scrollLeft = DOMNode.scrollWidth - DOMNode.offsetWidth;
+        DOMNode.scrollLeft = DOMNode.scrollWidth - DOMNode.offsetWidth
         this.setState({ scrollPos: DOMNode.scrollLeft })
       } else {
-        DOMNode.scrollTop = DOMNode.scrollHeight - DOMNode.offsetHeight;
+        DOMNode.scrollTop = DOMNode.scrollHeight - DOMNode.offsetHeight
         this.setState({ scrollPos: DOMNode.scrollTop })
       }
     } else if (this.state.scrollPos === 'start') {
-      const DOMNode = findDOMNode(this);
+      const DOMNode = findDOMNode(this)
 
       if (this.props.horizontal) {
         DOMNode.scrollLeft = 0
@@ -74,20 +68,22 @@ export default class ScrollView extends React.PureComponent {
     }
   };
 
-  render() {
-    const props = this.props;
+  render () {
+    const props = this.props
 
     const styles = {
       overflowY: props.horizontal ? 'hidden' : 'auto',
-      overflowX: props.horizontal ? 'auto' : 'hidden'
-    };
+      overflowX: props.horizontal ? 'auto' : 'hidden',
+    }
 
-    const { className, children } = props;
+    const { className, children } = props
 
-    return <div className={classnames('scroll', className)}
+    return <div
+      className={classnames('scroll', className)}
       style={{ ...styles, ...props.style }}
-      onScroll={this._onScroll}>
+      onScroll={this._onScroll}
+    >
       {children}
-    </div>;
+    </div>
   }
 }

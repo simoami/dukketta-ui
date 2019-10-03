@@ -1,116 +1,116 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { injectIntl } from 'react-intl';
-import { withStyles } from '@material-ui/core/styles';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { injectIntl } from 'react-intl'
+import { withStyles } from '@material-ui/core/styles'
 
 // Components
-import Grid from '@material-ui/core/Grid';
+import Grid from '@material-ui/core/Grid'
 // import TextField                        from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import Dialog from '@material-ui/core/Dialog';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogTitle from '@material-ui/core/DialogTitle';
-import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button'
+import Dialog from '@material-ui/core/Dialog'
+import DialogContent from '@material-ui/core/DialogContent'
+import DialogActions from '@material-ui/core/DialogActions'
+import DialogTitle from '@material-ui/core/DialogTitle'
+import Typography from '@material-ui/core/Typography'
 
 const styles = theme => ({
   input: {
     width: 30,
     marginLeft: theme.spacing(1),
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   inputUnit: {
-    width: 80
+    width: 80,
   },
   inputFirst: {
-    marginLeft: 0
+    marginLeft: 0,
   },
   gridItem: {
     marginTop: theme.spacing(1 / 2),
-    marginBottom: theme.spacing(1 / 2)
+    marginBottom: theme.spacing(1 / 2),
   },
   divider: {
-    width: '100%'
+    width: '100%',
   },
   radioRow: {
     marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1 / 2)
-  }
-});
+    marginBottom: theme.spacing(1 / 2),
+  },
+})
 
 class AutofillGrowthDialog extends React.PureComponent {
   initialState = {
     preserveDecimals: true,
-    open: false
+    open: false,
   };
 
   state = this.initialState;
 
-  static getDerivedStateFromProps(nextProps, prevState) {
-    const open = !!(prevState && prevState.open);
+  static getDerivedStateFromProps (nextProps, prevState) {
+    const open = !!(prevState && prevState.open)
     if (nextProps.open && !open) {
       return {
         totalAmount: nextProps.totalAmount,
-        open: nextProps.open
-      };
+        open: nextProps.open,
+      }
     }
     if (nextProps.open != open) {
       return {
-        open: nextProps.open
-      };
+        open: nextProps.open,
+      }
     }
-    return null;
+    return null
   }
 
   onClose = () => {
-    this.props.onClose();
+    this.props.onClose()
   };
 
   onConfirm = () => {
-    const someValue = [1, 2, 3, 4, 6, 5];
-    this.props.onConfirm(someValue);
-    this.onClose();
+    const someValue = [1, 2, 3, 4, 6, 5]
+    this.props.onConfirm(someValue)
+    this.onClose()
   };
 
   onChange = name => (event, checked) => {
     let {
-      target: { value }
-    } = event;
+      target: { value },
+    } = event
     if (name === 'totalAmount') {
-      value = parseFloat(value) || value || '';
+      value = parseFloat(value) || value || ''
     }
     if (name === 'preserveDecimals') {
-      value = checked;
+      value = checked
     }
     this.setState({
-      [name]: value
-    });
+      [name]: value,
+    })
   };
 
   isValid = () => {
-    return true;
+    return true
   };
 
   periodRenderer = params => {
-    const month = (params.value % 12) + 1;
-    const year = Math.ceil((params.value + 1) / 12);
+    const month = (params.value % 12) + 1
+    const year = Math.ceil((params.value + 1) / 12)
 
-    return <Typography variant="caption">{`Y${year} M${month}`}</Typography>;
+    return <Typography variant="caption">{`Y${year} M${month}`}</Typography>
   };
 
   amountRenderer = params => {
-    return this.props.intl.formatNumber(params.value, { format: 'currency' });
+    return this.props.intl.formatNumber(params.value, { format: 'currency' })
   };
 
-  render() {
-    const { classes, open } = this.props;
+  render () {
+    const { classes, open } = this.props
 
     return (
       <Dialog
         open={!!open}
         onClose={this.onClose}
-        disableAutoFocus={true}
+        disableAutoFocus
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
@@ -136,7 +136,7 @@ class AutofillGrowthDialog extends React.PureComponent {
           </Button>
         </DialogActions>
       </Dialog>
-    );
+    )
   }
 }
 
@@ -145,14 +145,14 @@ AutofillGrowthDialog.propTypes = {
   open: PropTypes.bool.isRequired,
   totalAmount: PropTypes.number,
   onConfirm: PropTypes.func.isRequired,
-  onClose: PropTypes.func.isRequired
-};
+  onClose: PropTypes.func.isRequired,
+}
 
 AutofillGrowthDialog.defaultProps = {
-  open: false
-};
+  open: false,
+}
 
 export default compose(
   withStyles(styles),
   injectIntl
-)(AutofillGrowthDialog);
+)(AutofillGrowthDialog)

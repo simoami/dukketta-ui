@@ -1,15 +1,15 @@
-import React                            from 'react';
-import ReactDOM                         from 'react-dom';
-import { Provider as MobxProvider }     from 'mobx-react';
-import { MuiThemeProvider }             from '@material-ui/core/styles';
-import { ThemeProvider }             from '@material-ui/styles';
-import App                              from 'containers/App';
-import theme                            from './theme'
-import * as stores                      from 'core/stores';
-import { isLocal }                      from 'core/helpers/common';
-import { configureBackendMock }         from 'core/helpers/backend-mock';
-import * as serviceWorker               from './serviceWorker';
-import ConnectedIntlProvider            from 'components/ConnectedIntlProvider';
+import React from 'react'
+import ReactDOM from 'react-dom'
+import { Provider as MobxProvider } from 'mobx-react'
+import { MuiThemeProvider } from '@material-ui/core/styles'
+import { ThemeProvider } from '@material-ui/styles'
+import App from 'containers/App'
+import * as stores from 'core/stores'
+import { isLocal } from 'core/helpers/common'
+import { configureBackendMock } from 'core/helpers/backend-mock'
+import ConnectedIntlProvider from 'components/ConnectedIntlProvider'
+import * as serviceWorker from './serviceWorker'
+import theme from './theme'
 
 // if (process.env.NODE_ENV !== 'production') {
 //   const { whyDidYouUpdate } = require('why-did-you-update');
@@ -18,10 +18,10 @@ import ConnectedIntlProvider            from 'components/ConnectedIntlProvider';
 
 // setup fake backend
 if (isLocal() && __CONFIG__.mockServer !== false) {
-  configureBackendMock();
+  configureBackendMock()
 }
 
-function renderApp(app) {
+function renderApp (app) {
   return ReactDOM.render(
     <MobxProvider {...stores}>
       <ConnectedIntlProvider>
@@ -33,40 +33,40 @@ function renderApp(app) {
       </ConnectedIntlProvider>
     </MobxProvider>,
     document.getElementById('app')
-  );
+  )
 }
 
 ensureFetch()
   .then(ensureIntl)
-  .then(() => renderApp(<App />));
+  .then(() => renderApp(<App />))
 
-function ensureFetch() {
+function ensureFetch () {
   if ('fetch' in window) {
-    return Promise.resolve();
+    return Promise.resolve()
   }
   return new Promise((resolve) => {
     require.ensure([
-      'whatwg-fetch'
+      'whatwg-fetch',
     ], (require) => {
-      require('whatwg-fetch');
-      resolve();
-    }, 'fetch');
-  });
+      require('whatwg-fetch')
+      resolve()
+    }, 'fetch')
+  })
 }
-function ensureIntl() {
+function ensureIntl () {
   if ('Intl' in window) {
-    return Promise.resolve();
+    return Promise.resolve()
   }
   return new Promise((resolve) => {
     require.ensure([
       'intl',
-      'intl/locale-data/jsonp/en.js'
+      'intl/locale-data/jsonp/en.js',
     ], (require) => {
-      require('intl');
-      require('intl/locale-data/jsonp/en.js');
-      resolve();
-    }, 'intl');
-  });
+      require('intl')
+      require('intl/locale-data/jsonp/en.js')
+      resolve()
+    }, 'intl')
+  })
 }
 
 // if (module.hot) {
@@ -80,4 +80,4 @@ function ensureIntl() {
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.
 // Learn more about service workers: http://bit.ly/CRA-PWA
-serviceWorker.register();
+serviceWorker.register()

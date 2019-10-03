@@ -1,45 +1,45 @@
-import axios from 'axios';
+import axios from 'axios'
 
-let loggingOut = false;
+let loggingOut = false
 
 const ApiService = {
   _401interceptor: null,
-  init(baseURL) {
-    axios.defaults.baseURL = baseURL;
-    this.mount401Interceptor();
-    this.setHeader();
+  init (baseURL) {
+    axios.defaults.baseURL = baseURL
+    this.mount401Interceptor()
+    this.setHeader()
   },
 
-  setLogoutCb(cb) {
-    this.logoutCb = cb;
+  setLogoutCb (cb) {
+    this.logoutCb = cb
   },
 
-  setHeader() {
-    axios.defaults.headers.common['Content-Type'] = 'application/json';
+  setHeader () {
+    axios.defaults.headers.common['Content-Type'] = 'application/json'
   },
 
-  removeHeader() {
-    axios.defaults.headers.common = {};
+  removeHeader () {
+    axios.defaults.headers.common = {}
   },
 
-  get(resource) {
-    return axios.get(resource);
+  get (resource) {
+    return axios.get(resource)
   },
 
-  getCached(resource) {
-    return axios.get(resource);
+  getCached (resource) {
+    return axios.get(resource)
   },
 
-  post(resource, data) {
-    return axios.post(resource, data);
+  post (resource, data) {
+    return axios.post(resource, data)
   },
 
-  put(resource, data) {
-    return axios.put(resource, data);
+  put (resource, data) {
+    return axios.put(resource, data)
   },
 
-  delete(resource) {
-    return axios.delete(resource);
+  delete (resource) {
+    return axios.delete(resource)
   },
 
   /**
@@ -53,8 +53,8 @@ const ApiService = {
    *    - username
    *    - password
    **/
-  customRequest(data) {
-    return axios(data);
+  customRequest (data) {
+    return axios(data)
   },
 
   /**
@@ -67,33 +67,33 @@ const ApiService = {
    * user or refresh their tokens.
    *
    */
-  mount401Interceptor() {
+  mount401Interceptor () {
     this._401interceptor = axios.interceptors.response.use(
       response => response,
       async error => {
-        if (error.config.url.indexOf('/login') > -1) throw error;
+        if (error.config.url.indexOf('/login') > -1) throw error
         if (error.response.status === 401) {
           if (!loggingOut) {
             // prevent duplicate logouts
-            loggingOut = true;
+            loggingOut = true
             // logout to clear token cookies
-            await this.logoutCb();
+            await this.logoutCb()
             // reload allows current url to be captured
-            window.location.reload();
-            return;
+            window.location.reload()
+            return
           }
           // throw error;
         }
         // If error was not 401 just reject as is
-        throw error;
+        throw error
       }
-    );
+    )
   },
 
-  unmount401Interceptor() {
+  unmount401Interceptor () {
     // Eject the interceptor
-    axios.interceptors.response.eject(this._401interceptor);
-  }
-};
+    axios.interceptors.response.eject(this._401interceptor)
+  },
+}
 
-export default ApiService;
+export default ApiService

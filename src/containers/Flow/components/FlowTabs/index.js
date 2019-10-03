@@ -1,22 +1,22 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
-import { darken } from '@material-ui/core/styles/colorManipulator';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
+import { darken } from '@material-ui/core/styles/colorManipulator'
 
 // Components
-import { FormattedMessage } from 'react-intl';
-import Button from '@material-ui/core/Button';
-import { NavLink } from 'react-router-dom';
-import SettingsIcon from '@material-ui/icons/Settings';
-import Tooltip from '@material-ui/core/Tooltip';
+import { FormattedMessage } from 'react-intl'
+import Button from '@material-ui/core/Button'
+import { NavLink } from 'react-router-dom'
+import SettingsIcon from '@material-ui/icons/Settings'
+import Tooltip from '@material-ui/core/Tooltip'
 
-const angleWidth = 10;
+const angleWidth = 10
 const styles = theme => ({
   root: theme.mixins.gutters({
     paddingBottom: 12,
     display: 'flex',
-    alignItems: 'stretch'
+    alignItems: 'stretch',
   }),
   settings: {
     backgroundColor: theme.standards.colors.gray[200],
@@ -31,19 +31,19 @@ const styles = theme => ({
     '&.active': {
       background: theme.standards.colors.gray[1000],
       color: theme.palette.common.white,
-      cursor: 'pointer'
+      cursor: 'pointer',
     },
     '& svg': {
       width: 16,
-      height: 16
-    }
+      height: 16,
+    },
   },
   tabs: {
     display: 'inline-block',
     [theme.breakpoints.down('xs')]: {
       flex: 1,
-      display: 'flex'
-    }
+      display: 'flex',
+    },
   },
   tab: {
     fontWeight: 400,
@@ -56,11 +56,11 @@ const styles = theme => ({
     flex: 1,
     '&:not(:first-child)': {
       borderTopLeftRadius: 0,
-      borderBottomLeftRadius: 0
+      borderBottomLeftRadius: 0,
     },
     '&:not(:last-child)': {
       borderTopRightRadius: 0,
-      borderBottomRightRadius: 0
+      borderBottomRightRadius: 0,
     },
     '&:before': {
       content: '""',
@@ -75,7 +75,7 @@ const styles = theme => ({
       borderRightWidth: 0,
       borderColor: theme.standards.colors.gray[200],
       borderLeftColor: 'transparent',
-      transition: 'all 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms'
+      transition: 'all 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms',
     },
     '&:after': {
       content: '""',
@@ -89,22 +89,22 @@ const styles = theme => ({
       borderLeftWidth: angleWidth,
       borderRightWidth: 0,
       borderLeftColor: theme.standards.colors.gray[200],
-      transition: 'all 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms'
+      transition: 'all 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms',
     },
     '&:first-of-type': {
       borderRadius: '2px 0 0 2px',
       paddingLeft: 15,
       '&:before': {
-        display: 'none'
-      }
+        display: 'none',
+      },
     },
     '&:last-of-type': {
       borderRadius: '0 2px 2px 0',
       marginRight: theme.spacing(1 / 2),
       paddingRight: 15,
       '&:after': {
-        display: 'none'
-      }
+        display: 'none',
+      },
     },
     '&:hover': {
       backgroundColor: darken(
@@ -116,14 +116,14 @@ const styles = theme => ({
           theme.standards.colors.gray[200],
           theme.palette.tonalOffset
         ),
-        borderLeftColor: 'transparent'
+        borderLeftColor: 'transparent',
       },
       '&:after': {
         borderLeftColor: darken(
           theme.standards.colors.gray[200],
           theme.palette.tonalOffset
-        )
-      }
+        ),
+      },
     },
     '&.active': {
       background: theme.standards.colors.gray[1000],
@@ -132,11 +132,11 @@ const styles = theme => ({
 
       '&:before': {
         borderColor: theme.standards.colors.gray[1000],
-        borderLeftColor: 'transparent'
+        borderLeftColor: 'transparent',
       },
 
       '&:after': {
-        borderLeftColor: theme.standards.colors.gray[1000]
+        borderLeftColor: theme.standards.colors.gray[1000],
       },
 
       '&:hover': {
@@ -156,34 +156,34 @@ const styles = theme => ({
             theme.standards.colors.gray[1000],
             theme.palette.tonalOffset
           ),
-          borderLeftColor: 'transparent'
+          borderLeftColor: 'transparent',
         },
 
         '&:after': {
           borderLeftColor: darken(
             theme.standards.colors.gray[1000],
             theme.palette.tonalOffset
-          )
-        }
-      }
-    }
-  }
-});
+          ),
+        },
+      },
+    },
+  },
+})
 
 const AdapterNavLink = React.forwardRef((props, ref) => (
   <NavLink innerRef={ref} {...props} />
-));
+))
 
 const mapStateToProps = stores => ({
   flowStore: stores.flowStore,
-  flow: stores.flowStore.item
-});
+  flow: stores.flowStore.item,
+})
 
 @inject(mapStateToProps)
 @observer
 class FlowTabs extends React.Component {
-  render() {
-    const { classes, match } = this.props;
+  render () {
+    const { classes, match } = this.props
 
     return (
       <div className={classes.root}>
@@ -217,12 +217,12 @@ class FlowTabs extends React.Component {
           </Tooltip>
         </Button>
       </div>
-    );
+    )
   }
 }
 
 FlowTabs.propTypes = {
-  classes: PropTypes.object.isRequired
-};
+  classes: PropTypes.object.isRequired,
+}
 
-export default withStyles(styles)(FlowTabs);
+export default withStyles(styles)(FlowTabs)

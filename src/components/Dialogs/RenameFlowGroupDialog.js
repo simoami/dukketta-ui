@@ -1,19 +1,18 @@
-import React from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
-import { compose }            from 'recompose';
-import FieldDialog            from 'components/FieldDialog';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { compose } from 'recompose'
+import FieldDialog from 'components/FieldDialog'
 
-const RenameFlowGroupDialog = ({viewStore, updateFlowGroup, id, ...props}) => {
-
+const RenameFlowGroupDialog = ({ viewStore, updateFlowGroup, id, ...props }) => {
   const onConfirm = name => {
     const item = {
       id,
-      name
-    };
+      name,
+    }
     updateFlowGroup(item)
-      .then(viewStore.toggleRenameGroupDialog);
-  };
+      .then(viewStore.toggleRenameGroupDialog)
+  }
 
   return (
     <FieldDialog
@@ -26,21 +25,21 @@ const RenameFlowGroupDialog = ({viewStore, updateFlowGroup, id, ...props}) => {
       onClose={viewStore.toggleRenameGroupDialog}
       {...props}
     />
-  );
-};
+  )
+}
 
 RenameFlowGroupDialog.propTypes = {
   viewStore: PropTypes.object.isRequired,
   updateFlowGroup: PropTypes.func.isRequired,
-  id: PropTypes.string
-};
+  id: PropTypes.string,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  updateFlowGroup: stores.groupStore.updateById
-});
+  updateFlowGroup: stores.groupStore.updateById,
+})
 
 export default compose(
   inject(mapStateToProps),
   observer
-)(RenameFlowGroupDialog);
+)(RenameFlowGroupDialog)

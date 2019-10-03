@@ -1,24 +1,23 @@
-import React from 'react';
-import classNames from 'classnames';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import { getRTL } from 'core/helpers/common';
-import ShimmerElementsGroup from './components/ShimmerElementsGroup';
+import React from 'react'
+import classNames from 'classnames'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import { getRTL } from 'core/helpers/common'
+import ShimmerElementsGroup from './components/ShimmerElementsGroup'
 
 const styles = theme => {
+  const transitionAnimationInterval = 200 /* ms */
+  const neutralLight = theme.standards.colors.gray[400]
+  const neutralLighter = theme.standards.colors.gray[200]
 
-  const transitionAnimationInterval = 200; /* ms */
-  const neutralLight = theme.standards.colors.gray[400];
-  const neutralLighter = theme.standards.colors.gray[200];
-
-  const BACKGROUND_OFF_SCREEN_POSITION = '1000%';
-  const isRTL = getRTL();
+  const BACKGROUND_OFF_SCREEN_POSITION = '1000%'
+  const isRTL = getRTL()
 
   return {
     root: {
       position: 'relative',
       height: 'auto',
-      margin: '10px 0'
+      margin: '10px 0',
     },
     shimmerWrapper: {
       background: `${neutralLighter}
@@ -41,8 +40,8 @@ const styles = theme => {
         top: 0,
         bottom: 0,
         left: 0,
-        right: 0
-      }
+        right: 0,
+      },
     },
     dataWrapper: {
       position: 'absolute',
@@ -57,63 +56,61 @@ const styles = theme => {
       transition: `opacity ${transitionAnimationInterval}ms`,
       '&.data-loaded': {
         opacity: 1,
-        position: 'static'
-      }
+        position: 'static',
+      },
     },
     '@keyframes shimmerAnimation': {
       '0%': {
-        backgroundPosition: `-${BACKGROUND_OFF_SCREEN_POSITION}`
+        backgroundPosition: `-${BACKGROUND_OFF_SCREEN_POSITION}`,
       },
       '100%': {
-        backgroundPosition: BACKGROUND_OFF_SCREEN_POSITION
-      }
+        backgroundPosition: BACKGROUND_OFF_SCREEN_POSITION,
+      },
     },
     '@keyframes shimmerAnimationRTL': {
       '100%': {
-        backgroundPosition: `-${BACKGROUND_OFF_SCREEN_POSITION}`
+        backgroundPosition: `-${BACKGROUND_OFF_SCREEN_POSITION}`,
       },
       '0%': {
-        backgroundPosition: BACKGROUND_OFF_SCREEN_POSITION
-      }
-    }
-  };
-};
+        backgroundPosition: BACKGROUND_OFF_SCREEN_POSITION,
+      },
+    },
+  }
+}
 
-const TRANSITION_ANIMATION_INTERVAL = 200; /* ms */
+const TRANSITION_ANIMATION_INTERVAL = 200 /* ms */
 
 class Shimmer extends React.Component {
-
-  constructor(props) {
-    super(props);
+  constructor (props) {
+    super(props)
 
     this.state = {
-      contentLoaded: false
-    };
+      contentLoaded: false,
+    }
   }
 
-  componentWillReceiveProps(nextProps) {
-    const { isDataLoaded } = nextProps;
+  componentWillReceiveProps (nextProps) {
+    const { isDataLoaded } = nextProps
 
     if (this._lastTimeoutId !== undefined) {
-      clearTimeout(this._lastTimeoutId);
-      this._lastTimeoutId = undefined;
+      clearTimeout(this._lastTimeoutId)
+      this._lastTimeoutId = undefined
     }
     if (isDataLoaded) {
       this._lastTimeoutId = setTimeout(() => {
         this.setState({
-          contentLoaded: isDataLoaded
-        });
-        this._lastTimeoutId = undefined;
-      }, TRANSITION_ANIMATION_INTERVAL);
+          contentLoaded: isDataLoaded,
+        })
+        this._lastTimeoutId = undefined
+      }, TRANSITION_ANIMATION_INTERVAL)
     } else {
       this.setState({
-        contentLoaded: isDataLoaded
-      });
+        contentLoaded: isDataLoaded,
+      })
     }
   }
 
-  render() {
-
+  render () {
     const {
       classes,
       shimmerElements,
@@ -122,45 +119,44 @@ class Shimmer extends React.Component {
       width,
       className,
       customElementsGroup,
-      backgroundColor
-    } = this.props;
+      backgroundColor,
+    } = this.props
 
-    const { contentLoaded } = this.state;
+    const { contentLoaded } = this.state
 
-    const divProps = {}; //getNativeProps(this.props, divProperties);
+    const divProps = {} // getNativeProps(this.props, divProperties);
 
     return (
       <div {...divProps} className={classes.root}>
         {!contentLoaded && (
           <div
             className={classNames(classes.shimmerWrapper, {
-              ['data-loaded']: isDataLoaded,
-              className
+              'data-loaded': isDataLoaded,
+              className,
             })}
             style={{ width: width || '100%' }}
           >
             {
-              customElementsGroup ?
-                customElementsGroup :
-                <ShimmerElementsGroup backgroundColor={backgroundColor} shimmerElements={shimmerElements} />
+              customElementsGroup || <ShimmerElementsGroup backgroundColor={backgroundColor} shimmerElements={shimmerElements} />
             }
           </div>
         )}
         {children && <div className={classNames(classes.dataWrapper, {
-          ['data-loaded']: isDataLoaded
+          'data-loaded': isDataLoaded,
         })}
-        >{children}</div>}
+        >{children}
+        </div>}
       </div>
-    );
+    )
   }
 }
 
 const ShimmerElement = PropTypes.shape({
-  type: PropTypes.oneOf(['line','gap','circle']).isRequired,
+  type: PropTypes.oneOf(['line', 'gap', 'circle']).isRequired,
   height: PropTypes.number,
   width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  verticalAlign: PropTypes.oneOf(['top','center','bottom'])
-});
+  verticalAlign: PropTypes.oneOf(['top', 'center', 'bottom']),
+})
 
 Shimmer.propTypes = {
   classes: PropTypes.object.isRequired,
@@ -169,13 +165,13 @@ Shimmer.propTypes = {
   isDataLoaded: PropTypes.bool,
   shimmerElements: PropTypes.arrayOf(ShimmerElement),
   customElementsGroup: PropTypes.node,
-  backgroundColor: PropTypes.string
-};
+  backgroundColor: PropTypes.string,
+}
 
 Shimmer.defaultProps = {
   width: '100%',
   isDataLoaded: false,
-  backgroundColor: '#FFFFFF'
-};
+  backgroundColor: '#FFFFFF',
+}
 
-export default withStyles(styles)(Shimmer);
+export default withStyles(styles)(Shimmer)

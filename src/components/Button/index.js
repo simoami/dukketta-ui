@@ -2,26 +2,26 @@
  * Button - A common button
  */
 
-import React                    from 'react';
-import FlatButton   from '@material-ui/core/FlatButton';
-import RaisedButton   from '@material-ui/core/RaisedButton';
-import FloatingActionButton   from '@material-ui/core/FloatingActionButton';
-import IconButton   from '@material-ui/core/IconButton';
-import PropTypes                from 'prop-types';
+import React from 'react'
+import FlatButton from '@material-ui/core/FlatButton'
+import RaisedButton from '@material-ui/core/RaisedButton'
+import FloatingActionButton from '@material-ui/core/FloatingActionButton'
+import IconButton from '@material-ui/core/IconButton'
+import PropTypes from 'prop-types'
 
 /* component styles */
-import { styles } from './styles.scss';
+import { styles } from './styles.scss'
 
-export default function Button(props) {
-  const buttonElem = createButton(props);
+export default function Button (props) {
+  const buttonElem = createButton(props)
   return (
     <div className={styles}>
       {buttonElem}
     </div>
-  );
+  )
 }
 
-function createButton(props) {
+function createButton (props) {
   const {
     label,
     className,
@@ -29,85 +29,90 @@ function createButton(props) {
     icon,
     disabled,
     primary,
-    secondary } = props;
+    secondary,
+  } = props
 
-  let buttonElem;
+  let buttonElem
 
-  if(props.floating) {
+  if (props.floating) {
     buttonElem = <FloatingActionButton
       label={label}
       onTouchTap={onTouchTap}
       className={className}
       icon={icon}
       disabled={disabled}
-      secondary={true}>
+      secondary
+                 >
       {props.icon}
     </FloatingActionButton>
-
-  } else if(props.floating && props.secondary) {
+  } else if (props.floating && props.secondary) {
     buttonElem = <FloatingActionButton
       label={label}
       onTouchTap={onTouchTap}
       className={className}
       icon={icon}
       disabled={disabled}
-      secondary={true} />
-
-  } else if(props.iconOnly){
-    buttonElem= <IconButton
+      secondary
+                 />
+  } else if (props.iconOnly) {
+    buttonElem = <IconButton
       label={label}
       onTouchTap={onTouchTap}
       className={className}
       disabled={disabled}
-      icon={icon}>{props.icon}</IconButton>;
-
-  } else if(props.raised && props.secondary) {
+      icon={icon}
+                 >{props.icon}
+    </IconButton>
+  } else if (props.raised && props.secondary) {
     buttonElem = <RaisedButton
       label={label}
       onTouchTap={onTouchTap}
       className={className}
       icon={icon}
       disabled={disabled}
-      secondary={true} />
-
-  } else if(props.raised) {
+      secondary
+                 />
+  } else if (props.raised) {
     buttonElem = <RaisedButton
       label={label}
       className={className}
       onTouchTap={onTouchTap}
       primary={primary}
       secondary={secondary}
-      disabled={disabled} />
-  } else if(props.flat) {
+      disabled={disabled}
+    />
+  } else if (props.flat) {
     buttonElem = <FlatButton
       onTouchTap={onTouchTap}
       className={className}
       icon={icon}
-      disabled={disabled} />
+      disabled={disabled}
+    />
   } else {
     buttonElem = <FlatButton
       onTouchTap={onTouchTap}
       className={className}
       icon={icon}
       label={label}
-      disabled={disabled} />
+      disabled={disabled}
+    />
   }
 
-  return buttonElem;
+  return buttonElem
 }
 
 Button.propTypes = {
-  raised   : PropTypes.bool,
-  floating : PropTypes.bool,
-  disabled : PropTypes.bool
-};
+  raised: PropTypes.bool,
+  floating: PropTypes.bool,
+  disabled: PropTypes.bool,
+}
 
 Button.defaultProps = {
-  type      : 'button',
-  raised    : false,
-  label     : '',
-  className : 'btn',
-  disabled : false,
-  primary : true,
-  secondary: false
-};
+  type: 'button',
+  raised: false,
+  label: '',
+  className: 'btn',
+  disabled: false,
+  primary: true,
+  secondary: false,
+}

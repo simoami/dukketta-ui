@@ -1,6 +1,6 @@
-import { observable, action, runInAction } from 'mobx';
-import { UserService, ApiService } from 'core/services';
-import Cookies from 'js-cookie';
+import { observable, action, runInAction } from 'mobx'
+import { UserService, ApiService } from 'core/services'
+import Cookies from 'js-cookie'
 
 // import history from 'core/helpers/history';
 
@@ -19,36 +19,36 @@ import Cookies from 'js-cookie';
 export default class AuthStore {
   @observable loggingIn = false;
   // @observable loggedIn = initialState.loggedIn;
-  @observable me = null; //initialState.token && initialState.token.userId;
+  @observable me = null; // initialState.token && initialState.token.userId;
 
-  constructor(userStore, notificationStore) {
-    this.userStore = userStore;
-    this.notificationStore = notificationStore;
-    ApiService.setLogoutCb(this.logout);
+  constructor (userStore, notificationStore) {
+    this.userStore = userStore
+    this.notificationStore = notificationStore
+    ApiService.setLogoutCb(this.logout)
   }
 
-  get loggedIn() {
-    return Cookies.get('loggedIn') == 'true';
+  get loggedIn () {
+    return Cookies.get('loggedIn') == 'true'
   }
 
   @action
   login = async (email, password) => {
-    this.loggingIn = true;
-    this.error = null;
+    this.loggingIn = true
+    this.error = null
 
-    this.userStore.clearProfile();
+    this.userStore.clearProfile()
     try {
-      const userId = await UserService.login(email, password);
+      const userId = await UserService.login(email, password)
       runInAction(() => {
-        this.me = userId;
-        this.loggingIn = false;
-      });
+        this.me = userId
+        this.loggingIn = false
+      })
     } catch (err) {
       runInAction(() => {
-        this.loggingIn = false;
-        this.error = err;
-      });
-      throw err;
+        this.loggingIn = false
+        this.error = err
+      })
+      throw err
     }
     // .then(() => {
     // const profile = this.userStore.profile;
@@ -65,25 +65,25 @@ export default class AuthStore {
 
   @action
   logout = async redirect => {
-    this.error = null;
-    this.me = null;
+    this.error = null
+    this.me = null
     // this.loggedIn = false;
-    this.userStore.clearProfile();
+    this.userStore.clearProfile()
     // Cookies.remove('loggedIn');
-    await UserService.logout();
-    if (!redirect) return;
-    let redirectUrl = `${__CONFIG__.publicUrl.replace(
+    await UserService.logout()
+    if (!redirect) return
+    const redirectUrl = `${__CONFIG__.publicUrl.replace(
       '{subdomain}',
       'app'
-    )}/login`;
-    window.location.replace(redirectUrl);
+    )}/login`
+    window.location.replace(redirectUrl)
   };
 
   @action
   requireLogin = () => {
     this.notificationStore.warning(
       'Your session expired. Please log back in to resume your session.'
-    );
-    this.logout();
+    )
+    this.logout()
   };
 }

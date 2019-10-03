@@ -1,62 +1,64 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import classnames from 'classnames';
-import { inject } from 'mobx-react';
-import { injectIntl } from 'react-intl';
-import { withStyles } from '@material-ui/core/styles';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import classnames from 'classnames'
+import { inject } from 'mobx-react'
+import { injectIntl } from 'react-intl'
+import { withStyles } from '@material-ui/core/styles'
 
 // Components
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import Dialog from '@material-ui/core/Dialog';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogTitle from '@material-ui/core/DialogTitle';
-import Typography from '@material-ui/core/Typography';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Input from '@material-ui/core/Input';
-import InputAdornment from '@material-ui/core/InputAdornment';
-import Checkbox from '@material-ui/core/Checkbox';
-import Radio from '@material-ui/core/Radio';
-import RadioGroup from '@material-ui/core/RadioGroup';
-import MenuItem from '@material-ui/core/MenuItem';
-import Divider from '@material-ui/core/Divider';
-import Table, { TableColumn } from 'components/Table';
-import BulletLabel from 'components/BulletLabel';
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import Button from '@material-ui/core/Button'
+import Dialog from '@material-ui/core/Dialog'
+import DialogContent from '@material-ui/core/DialogContent'
+import DialogActions from '@material-ui/core/DialogActions'
+import DialogTitle from '@material-ui/core/DialogTitle'
+import Typography from '@material-ui/core/Typography'
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import Input from '@material-ui/core/Input'
+import InputAdornment from '@material-ui/core/InputAdornment'
+import Checkbox from '@material-ui/core/Checkbox'
+import Radio from '@material-ui/core/Radio'
+import RadioGroup from '@material-ui/core/RadioGroup'
+import MenuItem from '@material-ui/core/MenuItem'
+import Divider from '@material-ui/core/Divider'
+import Table, { TableColumn } from 'components/Table'
+import BulletLabel from 'components/BulletLabel'
+import ListItem from '@material-ui/core/ListItem'
+import ListItemText from '@material-ui/core/ListItemText'
 
 const styles = theme => ({
   row: {},
   input: {
     width: 30,
     marginLeft: theme.spacing(1),
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   inputUnit: {
-    width: 80
+    width: 80,
   },
   inputFirst: {
-    marginLeft: 0
+    marginLeft: 0,
   },
   gridItem: {
     ...theme.typography.body2,
     lineHeight: '26px',
     marginTop: theme.spacing(1 / 2),
-    marginBottom: theme.spacing(1 / 2)
+    marginBottom: theme.spacing(1 / 2),
   },
   divider: {
-    width: '100%'
+    width: '100%',
   },
   radioRow: {
     marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1 / 2)
-  }
-});
+    marginBottom: theme.spacing(1 / 2),
+  },
+})
 
 const mapStateToProps = stores => ({
-  generateSchedule: stores.flowPricingStore.generateSchedule
-});
+  generateSchedule: stores.flowPricingStore.generateSchedule,
+})
 @inject(mapStateToProps)
 class AutofillPricingDialog extends React.PureComponent {
   initialState = {
@@ -68,58 +70,58 @@ class AutofillPricingDialog extends React.PureComponent {
     totalYears: 1,
     totalAmount: 0,
     preserveDecimals: true,
-    open: false
+    open: false,
   };
 
   state = this.initialState;
 
   previewRows = [];
 
-  static getDerivedStateFromProps(nextProps, prevState) {
-    const open = !!(prevState && prevState.open);
+  static getDerivedStateFromProps (nextProps, prevState) {
+    const open = !!(prevState && prevState.open)
     if (nextProps.open && !open) {
       return {
         totalAmount: nextProps.totalAmount,
-        open: nextProps.open
-      };
+        open: nextProps.open,
+      }
     }
     if (nextProps.open != open) {
       return {
-        open: nextProps.open
-      };
+        open: nextProps.open,
+      }
     }
-    return null;
+    return null
   }
 
   onClose = () => {
-    this.props.onClose();
+    this.props.onClose()
   };
 
   onConfirm = () => {
-    this.props.onConfirm(this.getSchedule());
-    this.onClose();
+    this.props.onConfirm(this.getSchedule())
+    this.onClose()
   };
 
   onChange = name => (event, checked) => {
     let {
-      target: { value }
-    } = event;
+      target: { value },
+    } = event
     if (name === 'totalAmount') {
-      value = parseFloat(value) || value || '';
+      value = parseFloat(value) || value || ''
     }
     if (name === 'preserveDecimals') {
-      value = checked;
+      value = checked
     }
     this.setState({
-      [name]: value
-    });
+      [name]: value,
+    })
     if (this.isValid()) {
-      this.generatePreview();
+      this.generatePreview()
     }
   };
 
   isValid = () => {
-    return true;
+    return true
   };
 
   getSchedule = () => {
@@ -131,20 +133,20 @@ class AutofillPricingDialog extends React.PureComponent {
       totalPayments,
       preserveDecimals,
       totalYears,
-      totalAmount
-    } = this.state;
-    const start = startMonth - 1 + (startYear - 1) * 12;
+      totalAmount,
+    } = this.state
+    const start = startMonth - 1 + (startYear - 1) * 12
     const paymentLength =
       paymentRepeatType === 'payments'
         ? paymentFrequency * totalPayments
-        : totalYears * 12;
+        : totalYears * 12
     return this.props.generateSchedule(
       start,
       paymentLength,
       paymentFrequency,
       totalAmount,
       preserveDecimals
-    );
+    )
   };
 
   generatePreview = () => {
@@ -152,30 +154,30 @@ class AutofillPricingDialog extends React.PureComponent {
       .map((v, index) => {
         return {
           period: index,
-          amount: v
-        };
+          amount: v,
+        }
       })
-      .filter(d => d.amount > 0);
-    return this.previewRows;
+      .filter(d => d.amount > 0)
+    return this.previewRows
   };
 
   rowGetter = i => {
-    return this.previewRows[i];
+    return this.previewRows[i]
   };
 
   periodRenderer = params => {
-    const month = (params.value % 12) + 1;
-    const year = Math.ceil((params.value + 1) / 12);
+    const month = (params.value % 12) + 1
+    const year = Math.ceil((params.value + 1) / 12)
 
-    return <Typography variant="caption">{`Y${year} M${month}`}</Typography>;
+    return <Typography variant="caption">{`Y${year} M${month}`}</Typography>
   };
 
   amountRenderer = params => {
-    return this.props.intl.formatNumber(params.value, { format: 'currency' });
+    return this.props.intl.formatNumber(params.value, { format: 'currency' })
   };
 
-  render() {
-    const { classes, open } = this.props;
+  render () {
+    const { classes, open } = this.props
     const {
       startMonth,
       startYear,
@@ -184,16 +186,16 @@ class AutofillPricingDialog extends React.PureComponent {
       totalPayments,
       preserveDecimals,
       totalYears,
-      totalAmount
-    } = this.state;
-    this.generatePreview();
-    const rowCount = this.previewRows.length;
+      totalAmount,
+    } = this.state
+    this.generatePreview()
+    const rowCount = this.previewRows.length
 
     return (
       <Dialog
         open={!!open}
         onClose={this.onClose}
-        disableAutoFocus={true}
+        disableAutoFocus
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
@@ -218,10 +220,11 @@ class AutofillPricingDialog extends React.PureComponent {
               >
                 {[...new Array(12)].map((e, i) => (
                   <MenuItem key={i + 1} value={i + 1}>{`Month ${i +
-                    1}`}</MenuItem>
+                    1}`}
+                  </MenuItem>
                 ))}
               </TextField>
-              {' of '}
+               of
               <TextField
                 select
                 margin="none"
@@ -230,7 +233,8 @@ class AutofillPricingDialog extends React.PureComponent {
               >
                 {[...new Array(30)].map((e, i) => (
                   <MenuItem key={i + 1} value={i + 1}>{`Year ${i +
-                    1}`}</MenuItem>
+                    1}`}
+                  </MenuItem>
                 ))}
               </TextField>
             </Grid>
@@ -242,7 +246,7 @@ class AutofillPricingDialog extends React.PureComponent {
             </Grid>
             <Grid item xs={12} sm={7} className={classes.gridItem}>
               <div>
-                {'Make a payment '}
+                Make a payment
                 <TextField
                   select
                   margin="none"
@@ -250,14 +254,15 @@ class AutofillPricingDialog extends React.PureComponent {
                   onChange={this.onChange('paymentFrequency')}
                 >
                   <MenuItem key={1} value={1}>
-                    {'every month'}
+                    every month
                   </MenuItem>
                   {[...new Array(5)].map((e, i) => (
                     <MenuItem key={i + 2} value={i + 2}>{`every ${i +
-                      2} months`}</MenuItem>
+                      2} months`}
+                    </MenuItem>
                   ))}
                   <MenuItem key={12} value={12}>
-                    {'once a year'}
+                    once a year
                   </MenuItem>
                 </TextField>
               </div>
@@ -274,13 +279,13 @@ class AutofillPricingDialog extends React.PureComponent {
                     control={<Radio />}
                     label={
                       <span>
-                        {'Repeat over'}
+                        Repeat over
                         <Input
                           className={classes.input}
                           value={totalPayments}
                           onChange={this.onChange('totalPayments')}
                         />
-                        {'payment(s)'}
+                        payment(s)
                       </span>
                     }
                   />
@@ -290,13 +295,13 @@ class AutofillPricingDialog extends React.PureComponent {
                     control={<Radio />}
                     label={
                       <span>
-                        {'Repeat over'}
+                        Repeat over
                         <Input
                           className={classes.input}
                           value={totalYears}
                           onChange={this.onChange('totalYears')}
                         />
-                        {'year(s)'}
+                        year(s)
                       </span>
                     }
                   />
@@ -332,7 +337,7 @@ class AutofillPricingDialog extends React.PureComponent {
                     <InputAdornment position="end" disableTypography>
                       <Typography variant="caption">USD</Typography>
                     </InputAdornment>
-                  )
+                  ),
                 }}
                 value={totalAmount}
                 onChange={this.onChange('totalAmount')}
@@ -385,20 +390,17 @@ class AutofillPricingDialog extends React.PureComponent {
           </Button>
         </DialogActions>
       </Dialog>
-    );
+    )
   }
 }
 
-import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
-
 class EmptyRowsView extends React.Component {
-  render() {
+  render () {
     return (
       <ListItem>
         <ListItemText secondary="Set the total amount to show a preview." />
       </ListItem>
-    );
+    )
   }
 }
 
@@ -407,14 +409,14 @@ AutofillPricingDialog.propTypes = {
   open: PropTypes.bool.isRequired,
   totalAmount: PropTypes.number,
   onConfirm: PropTypes.func.isRequired,
-  onClose: PropTypes.func.isRequired
-};
+  onClose: PropTypes.func.isRequired,
+}
 
 AutofillPricingDialog.defaultProps = {
-  open: false
-};
+  open: false,
+}
 
 export default compose(
   withStyles(styles),
   injectIntl
-)(AutofillPricingDialog);
+)(AutofillPricingDialog)

@@ -61,7 +61,6 @@ const styles = theme => ({
   }
 });
 
-
 const mapStateToProps = stores => ({
   item: stores.flowStore.viewModel,
   flowStore: stores.flowStore,

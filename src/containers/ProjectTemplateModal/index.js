@@ -1,26 +1,26 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, Observer } from 'mobx-react';
-import { compose } from 'recompose';
-import { FormattedMessage, injectIntl } from 'react-intl';
-import { Formik, Form, Field } from 'formik';
-import { fieldToTextField } from 'core/helpers/form';
-import { makeStyles } from '@material-ui/styles';
-import useMediaQuery from '@material-ui/core/useMediaQuery';
-import { ProjectTemplateSchema } from 'core/helpers/validations';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, Observer } from 'mobx-react'
+import { compose } from 'recompose'
+import { FormattedMessage, injectIntl } from 'react-intl'
+import { Formik, Form, Field } from 'formik'
+import { fieldToTextField } from 'core/helpers/form'
+import { makeStyles } from '@material-ui/styles'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
+import { ProjectTemplateSchema } from 'core/helpers/validations'
 
 // Components
-import Dialog from '@material-ui/core/Dialog';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogTitle from '@material-ui/core/DialogTitle';
-import Button from '@material-ui/core/Button';
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import FormLabel from '@material-ui/core/FormLabel/FormLabel';
-import Typography from '@material-ui/core/Typography/Typography';
-import Divider from '@material-ui/core/Divider/Divider';
+import Dialog from '@material-ui/core/Dialog'
+import DialogContent from '@material-ui/core/DialogContent'
+import DialogActions from '@material-ui/core/DialogActions'
+import DialogTitle from '@material-ui/core/DialogTitle'
+import Button from '@material-ui/core/Button'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import FormLabel from '@material-ui/core/FormLabel/FormLabel'
+import Typography from '@material-ui/core/Typography/Typography'
+import Divider from '@material-ui/core/Divider/Divider'
 
 const useStyles = makeStyles(() => ({
   buttonProgress: {
@@ -28,9 +28,9 @@ const useStyles = makeStyles(() => ({
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
-  }
-}));
+    marginLeft: -12,
+  },
+}))
 
 const ProjectTemplateModal = ({
   project,
@@ -41,8 +41,8 @@ const ProjectTemplateModal = ({
   onClose,
   ...props
 }) => {
-  const classes = useStyles();
-  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'));
+  const classes = useStyles()
+  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
   // const [template, setTemplate] = useState({});
   // state = {
   //   template: {},
@@ -118,22 +118,22 @@ const ProjectTemplateModal = ({
   const onSubmit = (values, { setSubmitting }) => {
     (values.id ? updateProjectTemplate : createProjectTemplate)(values).finally(
       () => {
-        setSubmitting(false);
-        onClose();
+        setSubmitting(false)
+        onClose()
       }
-    );
-  };
+    )
+  }
 
   const initialValues = ProjectTemplateSchema.cast(
     project
       ? {
         name: `${project.name} template`,
         description: project.description,
-        projectId: project.id
+        projectId: project.id,
       }
       : {}
-  );
-  const isNew = true;
+  )
+  const isNew = true
 
   return (
     <Observer>
@@ -147,12 +147,12 @@ const ProjectTemplateModal = ({
           {...props}
         >
           <DialogTitle>Add Project Template</DialogTitle>
-          {/*{ error &&*/}
-          {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
-          {/*}*/}
+          {/* { error && */}
+          {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
+          {/* } */}
           <Formik
             initialValues={initialValues}
-            isInitialValid={true}
+            isInitialValid
             validationSchema={ProjectTemplateSchema}
             onSubmit={onSubmit}
           >
@@ -160,7 +160,7 @@ const ProjectTemplateModal = ({
               <Form>
                 <DialogContent>
                   <Grid container spacing={3}>
-                    <React.Fragment>
+                    <>
                       <Grid item xs={12}>
                         <FormLabel>From Project</FormLabel>
                         <Typography variant="body1">
@@ -168,7 +168,7 @@ const ProjectTemplateModal = ({
                         </Typography>
                       </Grid>
                       <Divider className={classes.divider} />
-                    </React.Fragment>
+                    </>
                     <Grid item xs={12} md={6}>
                       <Field name="name">
                         {props => (
@@ -178,7 +178,7 @@ const ProjectTemplateModal = ({
                             margin="none"
                             label={<FormattedMessage id="common.labels.name" />}
                             placeholder={intl.formatMessage({
-                              id: 'common.instructions.provideName'
+                              id: 'common.instructions.provideName',
                             })}
                             {...fieldToTextField(props)}
                           />
@@ -197,7 +197,7 @@ const ProjectTemplateModal = ({
                               <FormattedMessage id="common.labels.description" />
                             }
                             placeholder={intl.formatMessage({
-                              id: 'common.instructions.provideDescription'
+                              id: 'common.instructions.provideDescription',
                             })}
                             {...fieldToTextField(props)}
                           />
@@ -239,24 +239,24 @@ const ProjectTemplateModal = ({
         </Dialog>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 ProjectTemplateModal.propTypes = {
   project: PropTypes.object,
   open: PropTypes.bool,
   createProjectTemplate: PropTypes.func,
   updateProjectTemplate: PropTypes.func,
-  onClose: PropTypes.func.isRequired
-};
+  onClose: PropTypes.func.isRequired,
+}
 
 const mapStateToProps = stores => ({
   createProjectTemplate: stores.projectTemplateStore.create,
   updateProjectTemplate: stores.projectTemplateStore.update,
-  error: stores.projectTemplateStore.error
-});
+  error: stores.projectTemplateStore.error,
+})
 
 export default compose(
   injectIntl,
   inject(mapStateToProps)
-)(ProjectTemplateModal);
+)(ProjectTemplateModal)

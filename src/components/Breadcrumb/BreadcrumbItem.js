@@ -1,12 +1,11 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
-import { withStyles } from '@material-ui/core/styles';
-import { emphasize } from '@material-ui/core/styles/colorManipulator';
+import React from 'react'
+import PropTypes from 'prop-types'
+import classNames from 'classnames'
+import { withStyles } from '@material-ui/core/styles'
+import { emphasize } from '@material-ui/core/styles/colorManipulator'
+import ButtonBase from '@material-ui/core/ButtonBase'
 
-import ButtonBase from '@material-ui/core/ButtonBase';
-
-const height = 24;
+const height = 24
 
 const styles = theme => ({
   button: {
@@ -20,19 +19,19 @@ const styles = theme => ({
     flexWrap: 'nowrap',
     whiteSpace: 'nowrap',
     '&:hover, &:focus': {
-      backgroundColor: theme.palette.grey[100]
+      backgroundColor: theme.palette.grey[100],
     },
     '&:active': {
       boxShadow: theme.shadows[0],
-      backgroundColor: emphasize(theme.palette.grey[100], 0.12)
-    }
+      backgroundColor: emphasize(theme.palette.grey[100], 0.12),
+    },
   },
   active: {
-    fontWeight: theme.typography.fontWeightRegular
+    fontWeight: theme.typography.fontWeightRegular,
   },
   gutters: {
     paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1)
+    paddingRight: theme.spacing(1),
   },
   icon: {
     marginRight: theme.spacing(1 / 2),
@@ -41,11 +40,11 @@ const styles = theme => ({
     color:
       theme.palette.type === 'light'
         ? theme.palette.grey[500]
-        : theme.palette.grey[300]
-  }
-});
+        : theme.palette.grey[300],
+  },
+})
 
-function DefaultComponent({
+function DefaultComponent ({
   className,
   label,
   icon,
@@ -67,11 +66,11 @@ function DefaultComponent({
       {icon}
       {label}
     </ButtonBase>
-  );
+  )
 }
 
 class BreadcrumbItem extends React.PureComponent {
-  render() {
+  render () {
     const {
       classes,
       className,
@@ -82,19 +81,19 @@ class BreadcrumbItem extends React.PureComponent {
       tabIndex,
       onClick,
       ...other
-    } = this.props;
+    } = this.props
 
-    let newTabIndex = tabIndex;
+    let newTabIndex = tabIndex
 
     if (!newTabIndex) {
-      newTabIndex = onClick ? 0 : -1;
+      newTabIndex = onClick ? 0 : -1
     }
 
-    let icon = null;
+    let icon = null
     if (iconProp && React.isValidElement(iconProp)) {
       icon = React.cloneElement(iconProp, {
-        className: classNames(classes.icon, iconProp.props.className)
-      });
+        className: classNames(classes.icon, iconProp.props.className),
+      })
     }
 
     return (
@@ -106,7 +105,7 @@ class BreadcrumbItem extends React.PureComponent {
           classes.button,
           {
             [classes.gutters]: !disableGutters,
-            [classes.active]: active
+            [classes.active]: active,
           },
           className
         )}
@@ -114,7 +113,7 @@ class BreadcrumbItem extends React.PureComponent {
         onClick={onClick}
         {...other}
       />
-    );
+    )
   }
 }
 
@@ -140,7 +139,7 @@ BreadcrumbItem.propTypes = {
   component: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.func,
-    PropTypes.object
+    PropTypes.object,
   ]),
   /**
    * If `true`, disables gutter padding.
@@ -151,14 +150,14 @@ BreadcrumbItem.propTypes = {
    * If defined, an `a` element will be used as the root node.
    */
   href: PropTypes.string,
-  target: PropTypes.oneOf(['_blank', '_parent', '_self', '_top', ''])
-};
+  target: PropTypes.oneOf(['_blank', '_parent', '_self', '_top', '']),
+}
 
 BreadcrumbItem.defaultProps = {
   disableGutters: false,
-  active: false
-};
+  active: false,
+}
 
 export default withStyles(styles, { name: 'MuiBreadcrumbItem' })(
   BreadcrumbItem
-);
+)

@@ -1,8 +1,7 @@
-import React from 'react';
-import { withStyles } from '@material-ui/core/styles';
-import { emphasize } from '@material-ui/core/styles/colorManipulator';
-
-import MoreHorizIcon from '@material-ui/icons/MoreHoriz';
+import React from 'react'
+import { withStyles } from '@material-ui/core/styles'
+import { emphasize } from '@material-ui/core/styles/colorManipulator'
+import MoreHorizIcon from '@material-ui/icons/MoreHoriz'
 
 const styles = theme => ({
   collapsed: {
@@ -15,21 +14,21 @@ const styles = theme => ({
     marginRight: theme.spacing(1 / 2),
     cursor: 'pointer',
     '&:hover, &:focus': {
-      backgroundColor: theme.palette.grey[200]
+      backgroundColor: theme.palette.grey[200],
     },
     '&:active': {
       boxShadow: theme.shadows[0],
-      backgroundColor: emphasize(theme.palette.grey[200], 0.12)
-    }
-  }
-});
+      backgroundColor: emphasize(theme.palette.grey[200], 0.12),
+    },
+  },
+})
 
-function CollapsedItem({ classes, onClick }) {
-  return <MoreHorizIcon className={classes.collapsed} onClick={onClick} />;
+function CollapsedItem ({ classes, onClick }) {
+  return <MoreHorizIcon className={classes.collapsed} onClick={onClick} />
 }
 
 CollapsedItem.defaultProps = {
-  onClick: () => {}
-};
+  onClick: () => {},
+}
 
-export default withStyles(styles)(CollapsedItem);
+export default withStyles(styles)(CollapsedItem)

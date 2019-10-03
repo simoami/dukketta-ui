@@ -1,36 +1,35 @@
-import React from 'react';
-import Typography from '@material-ui/core/Typography';
-import { FormattedMessage } from 'react-intl';
-import { inject, observer } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
-
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import PasswordStrength from 'components/PasswordStrength';
-import InputAdornment from '@material-ui/core/InputAdornment';
+import React from 'react'
+import Typography from '@material-ui/core/Typography'
+import { FormattedMessage } from 'react-intl'
+import { inject, observer } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import Button from '@material-ui/core/Button'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import PasswordStrength from 'components/PasswordStrength'
+import InputAdornment from '@material-ui/core/InputAdornment'
 
 const styles = theme => ({
   sectionTitle: {
     marginBottom: theme.spacing(2),
     '&:not(:first-child)': {
-      marginTop: theme.spacing(6)
-    }
+      marginTop: theme.spacing(6),
+    },
   },
   button: {
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   actionBar: {
-    marginTop: theme.spacing(2)
+    marginTop: theme.spacing(2),
   },
   verifyEmailRow: {
     display: 'flex',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   verifyEmailInstructions: {
     flex: 1,
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   checkIcon: {
     color: theme.palette.success.dark,
@@ -38,17 +37,17 @@ const styles = theme => ({
     background: 'white',
     borderRadius: '50%',
     width: 26,
-    height: 26
+    height: 26,
   },
   fieldWrapper: {
-    position: 'relative'
-  }
-});
+    position: 'relative',
+  },
+})
 
 const mapStateToProps = stores => ({
   userStore: stores.userStore,
-  processing: stores.userStore.busy
-});
+  processing: stores.userStore.busy,
+})
 
 @inject(mapStateToProps)
 @observer
@@ -60,17 +59,17 @@ class Password extends React.Component {
     newPasswordError: null,
     repeatNewPassword: '',
     repeatNewPasswordError: null,
-    dirty: false
+    dirty: false,
   };
 
   validPassword = false;
 
   onChange = name => event => {
-    let {
-      target: { value }
-    } = event;
+    const {
+      target: { value },
+    } = event
 
-    this.setState({ [name]: value, dirty: true });
+    this.setState({ [name]: value, dirty: true })
   };
 
   onReset = () => {
@@ -81,54 +80,54 @@ class Password extends React.Component {
       newPasswordError: null,
       repeatNewPassword: '',
       repeatNewPasswordError: null,
-      dirty: false
-    });
+      dirty: false,
+    })
   };
 
   onSave = () => {
-    const { currentPassword, newPassword } = this.state;
-    this.setState({ submitted: true });
+    const { currentPassword, newPassword } = this.state
+    this.setState({ submitted: true })
     if (this.validate()) {
-      this.props.userStore.changePassword(currentPassword, newPassword);
-      this.onReset();
+      this.props.userStore.changePassword(currentPassword, newPassword)
+      this.onReset()
     }
   };
 
   validate = () => {
-    const { currentPassword, newPassword, repeatNewPassword } = this.state;
+    const { currentPassword, newPassword, repeatNewPassword } = this.state
     const newState = {
       currentPasswordError: null,
       newPasswordError: null,
-      repeatNewPasswordError: null
-    };
+      repeatNewPasswordError: null,
+    }
     if (!currentPassword) {
       newState.currentPasswordError = (
         <FormattedMessage id="common.instructions.valueRequired" />
-      );
+      )
     }
     if (!newPassword) {
       newState.newPasswordError = (
         <FormattedMessage id="common.instructions.valueRequired" />
-      );
+      )
     }
     if (!this.validStrength) {
-      newState.newPasswordError = <FormattedMessage id="weakPassword" />;
+      newState.newPasswordError = <FormattedMessage id="weakPassword" />
     }
     if (newPassword !== repeatNewPassword) {
       newState.repeatNewPasswordError = (
         <FormattedMessage id="Repeat password should match new password" />
-      );
+      )
     }
-    this.setState(newState);
+    this.setState(newState)
     return (
       !newState.currentPasswordError &&
       !newState.newPasswordError &&
       !newState.repeatNewPasswordError
-    );
+    )
   };
 
-  render() {
-    const { classes, processing } = this.props;
+  render () {
+    const { classes, processing } = this.props
     const {
       currentPassword,
       currentPasswordError,
@@ -136,8 +135,8 @@ class Password extends React.Component {
       newPasswordError,
       repeatNewPassword,
       repeatNewPasswordError,
-      dirty
-    } = this.state;
+      dirty,
+    } = this.state
 
     return (
       <div>
@@ -167,7 +166,7 @@ class Password extends React.Component {
                 <PasswordStrength
                   value={newPassword}
                   onStrengthCheck={({ valid }) => {
-                    this.validPassword = valid;
+                    this.validPassword = valid
                   }}
                   render={({ value, StrengthCaption }) => (
                     <TextField
@@ -177,16 +176,14 @@ class Password extends React.Component {
                       label={
                         <FormattedMessage id="account.password.newPassword" />
                       }
-                      helperText={
-                        'We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words'
-                      }
+                      helperText="We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"
                       error={Boolean(newPasswordError)}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end" disableTypography>
                             {value && StrengthCaption}
                           </InputAdornment>
-                        )
+                        ),
                       }}
                       value={value}
                       onChange={this.onChange('newPassword')}
@@ -244,8 +241,8 @@ class Password extends React.Component {
           </Grid>
         </Grid>
       </div>
-    );
+    )
   }
 }
 
-export default withStyles(styles)(Password);
+export default withStyles(styles)(Password)

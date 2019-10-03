@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
-import classNames from 'classnames';
+import React, { useState } from 'react'
+import classNames from 'classnames'
 // import { FormattedMessage } from 'react-intl';
-import { makeStyles } from '@material-ui/styles';
-import Chip from '@material-ui/core/Chip';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import PropTypes from 'prop-types';
-import Fade from '@material-ui/core/Fade';
-import Popover from '@material-ui/core/Popover';
-import Typography from '@material-ui/core/Typography';
-import Divider from '@material-ui/core/Divider';
+import { makeStyles } from '@material-ui/styles'
+import Chip from '@material-ui/core/Chip'
+import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
+import PropTypes from 'prop-types'
+import Fade from '@material-ui/core/Fade'
+import Popover from '@material-ui/core/Popover'
+import Typography from '@material-ui/core/Typography'
+import Divider from '@material-ui/core/Divider'
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -16,48 +16,48 @@ const useStyles = makeStyles(theme => ({
       background: theme.palette.primary.main[500],
       color: theme.palette.common.white,
       '& svg': {
-        fill: theme.palette.common.white
-      }
-    }
+        fill: theme.palette.common.white,
+      },
+    },
   },
   container: {
     margin: theme.spacing(1, 0),
-    minWidth: 100
+    minWidth: 100,
   },
   options: {
     overflow: 'auto',
-    maxHeight: 300
+    maxHeight: 300,
   },
   button: {
     display: 'flex',
     border: 0,
-    margin: theme.spacing(0.5, 2)
+    margin: theme.spacing(0.5, 2),
   },
   label: {
     lineHeight: '32px',
-    padding: theme.spacing(0, 1)
+    padding: theme.spacing(0, 1),
   },
   divider: {
     marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1)
-  }
-}));
+    marginBottom: theme.spacing(1),
+  },
+}))
 
 const ReportScopeButton = ({ className, value, values = [], onSet }) => {
-  const classes = useStyles();
+  const classes = useStyles()
 
-  const [anchorEl, setAnchorEl] = useState(null);
+  const [anchorEl, setAnchorEl] = useState(null)
 
-  const onClick = event => setAnchorEl(event.currentTarget);
+  const onClick = event => setAnchorEl(event.currentTarget)
 
-  const onClose = () => setAnchorEl(null);
+  const onClose = () => setAnchorEl(null)
 
   const onSetFn = period => () => {
-    onClose();
-    onSet && onSet(period);
-  };
+    onClose()
+    onSet && onSet(period)
+  }
 
-  const selected = values.find(v => v.id === value);
+  const selected = values.find(v => v.id === value)
 
   return (
     <>
@@ -99,9 +99,9 @@ const ReportScopeButton = ({ className, value, values = [], onSet }) => {
                     key={`period-button-${index}`}
                     className={classes.divider}
                   />
-                );
+                )
               }
-              const selected = data.id === value;
+              const selected = data.id === value
               return (
                 <Chip
                   key={`period-button-${index}`}
@@ -112,14 +112,14 @@ const ReportScopeButton = ({ className, value, values = [], onSet }) => {
                   size="small"
                   onClick={onSetFn(data.id)}
                 />
-              );
+              )
             })}
           </div>
         </div>
       </Popover>
     </>
-  );
-};
+  )
+}
 
 ReportScopeButton.propTypes = {
   className: PropTypes.string,
@@ -128,11 +128,11 @@ ReportScopeButton.propTypes = {
   values: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-      name: PropTypes.string
+      name: PropTypes.string,
     })
   ),
   onClose: PropTypes.func,
-  onSet: PropTypes.func
-};
+  onSet: PropTypes.func,
+}
 
-export default ReportScopeButton;
+export default ReportScopeButton

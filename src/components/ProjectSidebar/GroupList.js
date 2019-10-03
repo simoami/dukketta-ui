@@ -1,30 +1,30 @@
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { inject, Observer } from 'mobx-react';
-import { makeStyles } from '@material-ui/styles';
-import { DragDropContext, Droppable } from 'react-beautiful-dnd';
+import React, { useState } from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { inject, Observer } from 'mobx-react'
+import { makeStyles } from '@material-ui/styles'
+import { DragDropContext, Droppable } from 'react-beautiful-dnd'
 
 // Components
-import List from '@material-ui/core/List';
-import Fade from '@material-ui/core/Fade';
-import Divider from '@material-ui/core/Divider';
-import Menu from '@material-ui/core/Menu';
-import MenuItem from '@material-ui/core/MenuItem';
-import AddIcon from '@material-ui/icons/Add';
-import EditIcon from '@material-ui/icons/BorderColor';
-import DeleteIcon from '@material-ui/icons/Delete';
-import FileCopyIcon from '@material-ui/icons/FileCopy';
-import Group from './Group';
-import Typography from '@material-ui/core/Typography';
-import DrawerRow from 'components/Drawer/DrawerRow';
+import List from '@material-ui/core/List'
+import Fade from '@material-ui/core/Fade'
+import Divider from '@material-ui/core/Divider'
+import Menu from '@material-ui/core/Menu'
+import MenuItem from '@material-ui/core/MenuItem'
+import AddIcon from '@material-ui/icons/Add'
+import EditIcon from '@material-ui/icons/BorderColor'
+import DeleteIcon from '@material-ui/icons/Delete'
+import FileCopyIcon from '@material-ui/icons/FileCopy'
+import Typography from '@material-ui/core/Typography'
+import DrawerRow from 'components/Drawer/DrawerRow'
+import Group from './Group'
 
 const useStyles = makeStyles(theme => ({
   leftIcon: {
-    marginRight: theme.spacing(2)
+    marginRight: theme.spacing(2),
   },
-  containerInDrag: {}
-}));
+  containerInDrag: {},
+}))
 
 const GroupList = ({
   flow,
@@ -33,45 +33,45 @@ const GroupList = ({
   groupStore,
   projectId,
   entityId,
-  busy
+  busy,
 }) => {
-  const classes = useStyles();
+  const classes = useStyles()
 
   const [collapsedGroups, setCollapsedGroups] = useState(() =>
     flow ? { [flow.groupId]: true } : {}
-  );
+  )
 
   const onToggleGroup = id => event => {
-    event.preventDefault();
-    const newState = Object.assign({}, collapsedGroups);
-    newState[id] = !newState[id];
-    setCollapsedGroups(newState);
-  };
+    event.preventDefault()
+    const newState = Object.assign({}, collapsedGroups)
+    newState[id] = !newState[id]
+    setCollapsedGroups(newState)
+  }
 
   const onShowCreateFlowDialog = () => {
-    viewStore.toggleCreateFlowDialog();
-  };
+    viewStore.toggleCreateFlowDialog()
+  }
 
-  const isCollapsed = id => !!collapsedGroups[id];
+  const isCollapsed = id => !!collapsedGroups[id]
 
   const onDragEnd = result => {
     // dropped outside the list
     if (!result.destination) {
-      return;
+      return
     }
     const {
       source: { index: oldIndex, droppableId: fromGroupId },
-      destination: { index: newIndex, droppableId: toGroupId }
-    } = result;
+      destination: { index: newIndex, droppableId: toGroupId },
+    } = result
 
     if (oldIndex !== newIndex || fromGroupId !== toGroupId) {
       if (result.type === 'FLOWGROUP') {
-        groupStore.rearrange(oldIndex, newIndex);
+        groupStore.rearrange(oldIndex, newIndex)
       } else if (result.type === 'FLOW') {
-        groupStore.rearrangeFlow(oldIndex, newIndex, fromGroupId, toGroupId);
+        groupStore.rearrangeFlow(oldIndex, newIndex, fromGroupId, toGroupId)
       }
     }
-  };
+  }
 
   return (
     <Observer>
@@ -167,8 +167,8 @@ const GroupList = ({
         </>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 GroupList.propTypes = {
   groups: PropTypes.arrayOf(PropTypes.object),
@@ -176,15 +176,15 @@ GroupList.propTypes = {
   projectId: PropTypes.string,
   entityId: PropTypes.string,
   viewStore: PropTypes.object.isRequired,
-  groupStore: PropTypes.object.isRequired
-};
+  groupStore: PropTypes.object.isRequired,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   groupStore: stores.groupStore,
   busy: stores.groupStore.busy,
   groups: stores.groupStore.items,
-  flow: stores.flowStore.item
-});
+  flow: stores.flowStore.item,
+})
 
-export default compose(inject(mapStateToProps))(GroupList);
+export default compose(inject(mapStateToProps))(GroupList)

@@ -1,7 +1,7 @@
-import { observable, action, computed, runInAction } from 'mobx';
-import { createViewModel } from 'mobx-utils';
-import { toJson } from 'core/helpers/common';
-import { FlowService } from 'core/services';
+import { observable, action, computed, runInAction } from 'mobx'
+import { createViewModel } from 'mobx-utils'
+import { toJson } from 'core/helpers/common'
+import { FlowService } from 'core/services'
 
 export default class FlowStore {
   @observable items = [];
@@ -11,214 +11,214 @@ export default class FlowStore {
   @observable error = null;
   @observable _viewModel;
 
-  constructor(groupStore, notificationStore, authStore) {
-    this.groupStore = groupStore;
-    this.notificationStore = notificationStore;
-    this.authStore = authStore;
+  constructor (groupStore, notificationStore, authStore) {
+    this.groupStore = groupStore
+    this.notificationStore = notificationStore
+    this.authStore = authStore
   }
 
   @action
-  setActive(item) {
-    this.item = item;
+  setActive (item) {
+    this.item = item
   }
 
-  @computed get itemName() {
-    return this.item && this.item.name;
+  @computed get itemName () {
+    return this.item && this.item.name
   }
 
-  get viewModel() {
+  get viewModel () {
     if (!this._viewModel) {
-      runInAction(() => (this._viewModel = createViewModel(this.item || {})));
+      runInAction(() => (this._viewModel = createViewModel(this.item || {})))
     }
-    return this._viewModel;
+    return this._viewModel
   }
 
   @action
   getAllByGroupId = async groupId => {
-    this.busy = true;
-    this.error = null;
+    this.busy = true
+    this.error = null
     try {
-      const res = await FlowService.list(groupId);
+      const res = await FlowService.list(groupId)
       const {
-        data: { flows }
-      } = res;
-      runInAction(() => this.replaceItems(flows));
-      return flows;
+        data: { flows },
+      } = res
+      runInAction(() => this.replaceItems(flows))
+      return flows
     } catch (err) {
-      runInAction(() => (this.error = err));
+      runInAction(() => (this.error = err))
       // this.notificationStore.error(err.message);
-      throw err;
+      throw err
     } finally {
-      runInAction(() => (this.busy = false));
+      runInAction(() => (this.busy = false))
     }
   };
 
   @action
   getById = async id => {
-    this.busy = true;
-    this.error = null;
+    this.busy = true
+    this.error = null
     try {
-      const res = await FlowService.get(id);
+      const res = await FlowService.get(id)
       const {
-        data: { flow }
-      } = res;
-      this.setItem(flow);
-      return flow;
+        data: { flow },
+      } = res
+      this.setItem(flow)
+      return flow
     } catch (err) {
-      runInAction(() => (this.error = err));
+      runInAction(() => (this.error = err))
       // this.notificationStore.error(err.message);
-      throw err;
+      throw err
     } finally {
-      runInAction(() => (this.busy = false));
+      runInAction(() => (this.busy = false))
     }
   };
 
   @action
   create = async item => {
-    this.busy = true;
-    this.error = null;
+    this.busy = true
+    this.error = null
     try {
-      const res = await FlowService.create(toJson(item));
+      const res = await FlowService.create(toJson(item))
       const {
-        data: { flow }
-      } = res;
-      this.groupStore.addFlowToGroups(flow);
-      this.notificationStore.info(`Flow "${flow.name}" successfully created`);
-      return flow;
+        data: { flow },
+      } = res
+      this.groupStore.addFlowToGroups(flow)
+      this.notificationStore.info(`Flow "${flow.name}" successfully created`)
+      return flow
     } catch (err) {
-      runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
-      throw err;
+      runInAction(() => (this.error = err))
+      this.notificationStore.error(err.message)
+      throw err
     } finally {
-      runInAction(() => (this.busy = false));
+      runInAction(() => (this.busy = false))
     }
   };
 
   @action
   updateById = async (id, attributes) => {
-    this.busy = true;
-    this.error = null;
+    this.busy = true
+    this.error = null
     try {
-      const res = await FlowService.update(id, toJson(attributes));
+      const res = await FlowService.update(id, toJson(attributes))
       const {
-        data: { flow }
-      } = res;
+        data: { flow },
+      } = res
       runInAction(() => {
-        const idx = this.items.findIndex(i => i.id === flow.id);
-        this.items[idx] = this.item;
-      });
-      this.setItem(flow);
-      this.groupStore.updateFlowInGroups(flow);
-      this.notificationStore.info(`Flow "${flow.name}" successfully updated`);
-      return flow;
+        const idx = this.items.findIndex(i => i.id === flow.id)
+        this.items[idx] = this.item
+      })
+      this.setItem(flow)
+      this.groupStore.updateFlowInGroups(flow)
+      this.notificationStore.info(`Flow "${flow.name}" successfully updated`)
+      return flow
     } catch (err) {
-      runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
-      throw err;
+      runInAction(() => (this.error = err))
+      this.notificationStore.error(err.message)
+      throw err
     } finally {
-      runInAction(() => (this.busy = false));
+      runInAction(() => (this.busy = false))
     }
   };
 
   @action
   destroy = async item => {
-    this.busy = true;
-    this.error = null;
+    this.busy = true
+    this.error = null
     try {
-      await FlowService.destroy(item.id);
+      await FlowService.destroy(item.id)
       runInAction(() => {
         // this will allow us to modify state for the sake of redirecting record
         // if it was selected as the active record
-        this.deletedRecord = item;
-        this.items = this.items.filter(i => i.id !== item.id);
-      });
-      this.groupStore.removeFlowFromGroups(item);
-      this.notificationStore.info(`Flow "${item.name}" successfully removed`);
-      return item;
+        this.deletedRecord = item
+        this.items = this.items.filter(i => i.id !== item.id)
+      })
+      this.groupStore.removeFlowFromGroups(item)
+      this.notificationStore.info(`Flow "${item.name}" successfully removed`)
+      return item
     } catch (err) {
-      runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
-      throw err;
+      runInAction(() => (this.error = err))
+      this.notificationStore.error(err.message)
+      throw err
     } finally {
-      runInAction(() => (this.busy = false));
+      runInAction(() => (this.busy = false))
     }
   };
 
   @action
   duplicateById = async (id, attributes) => {
-    this.busy = true;
-    this.error = null;
+    this.busy = true
+    this.error = null
 
     try {
-      const res = await FlowService.duplicate(id, toJson(attributes));
+      const res = await FlowService.duplicate(id, toJson(attributes))
       const {
-        data: { flow }
-      } = res;
-      this.groupStore.addFlowToGroups(flow);
-      this.notificationStore.info(`Flow "${flow.name}" successfully created`);
-      return flow;
+        data: { flow },
+      } = res
+      this.groupStore.addFlowToGroups(flow)
+      this.notificationStore.info(`Flow "${flow.name}" successfully created`)
+      return flow
     } catch (err) {
-      runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
-      throw err;
+      runInAction(() => (this.error = err))
+      this.notificationStore.error(err.message)
+      throw err
     } finally {
-      runInAction(() => (this.busy = false));
+      runInAction(() => (this.busy = false))
     }
   };
 
   @action
   setStatus = async (flow, enabled) => {
-    this.busy = true;
-    this.error = null;
+    this.busy = true
+    this.error = null
 
-    flow.disabled = !enabled;
-    const idx = this.items.findIndex(i => i.id === flow.id);
-    this.items[idx] = flow;
-    const isSelected = this.item && this.item.id === flow.id;
+    flow.disabled = !enabled
+    const idx = this.items.findIndex(i => i.id === flow.id)
+    this.items[idx] = flow
+    const isSelected = this.item && this.item.id === flow.id
     if (isSelected) {
-      this.setItem(flow);
+      this.setItem(flow)
     }
-    this.groupStore.setGroupFlowStatus(flow, enabled);
+    this.groupStore.setGroupFlowStatus(flow, enabled)
 
     try {
-      const res = await FlowService.update(flow.id, { disabled: !enabled });
+      const res = await FlowService.update(flow.id, { disabled: !enabled })
       const {
-        data: { flow }
-      } = res;
+        data: { flow },
+      } = res
       if (isSelected) {
-        this.setItem(flow);
+        this.setItem(flow)
       }
-      const idx = this.items.findIndex(i => i.id === flow.id);
-      runInAction(() => (this.items[idx] = this.item));
-      return flow;
+      const idx = this.items.findIndex(i => i.id === flow.id)
+      runInAction(() => (this.items[idx] = this.item))
+      return flow
     } catch (err) {
-      runInAction(() => (this.error = err));
-      this.notificationStore.error(err.message);
-      throw err;
+      runInAction(() => (this.error = err))
+      this.notificationStore.error(err.message)
+      throw err
     } finally {
-      runInAction(() => (this.busy = false));
+      runInAction(() => (this.busy = false))
     }
   };
 
   @action
   setItem = flow => {
-    this.item = flow;
-    this._viewModel = createViewModel(this.item || {});
+    this.item = flow
+    this._viewModel = createViewModel(this.item || {})
   };
 
   @action
   resetItem = () => {
-    this.setItem(null);
+    this.setItem(null)
   };
 
   @action
   replaceItems = items => {
-    this.items = items;
+    this.items = items
   };
 
-  isCapitalizedAsset(flow) {
+  isCapitalizedAsset (flow) {
     if (!flow) {
-      return false;
+      return false
     }
     return (
       flow.type === 'outflow' &&
@@ -226,18 +226,18 @@ export default class FlowStore {
       flow.cashFlow === 'investing' &&
       flow.profitLoss === 'depreciation' &&
       flow.balanceSheetSubcategory === 'retained-earnings'
-    );
+    )
   }
 
-  get cashFlowOptions() {
+  get cashFlowOptions () {
     return [
       { id: 'operating', label: 'Operating' },
       { id: 'investing', label: 'Investing' },
-      { id: 'financing', label: 'Financing' }
-    ];
+      { id: 'financing', label: 'Financing' },
+    ]
   }
 
-  get profitLossOptions() {
+  get profitLossOptions () {
     return [
       {
         id: 'direct',
@@ -245,7 +245,7 @@ export default class FlowStore {
         flowType: 'inflow,outflow',
         cashFlow: 'operating',
         balanceSheet: 'equity',
-        balanceSheetSubcategory: 'retained-earnings'
+        balanceSheetSubcategory: 'retained-earnings',
       },
       {
         id: 'indirect',
@@ -253,7 +253,7 @@ export default class FlowStore {
         flowType: 'inflow,outflow',
         cashFlow: '',
         balanceSheet: 'equity',
-        balanceSheetSubcategory: 'retained-earnings'
+        balanceSheetSubcategory: 'retained-earnings',
       },
       {
         id: 'taxes',
@@ -261,7 +261,7 @@ export default class FlowStore {
         flowType: 'outflow',
         cashFlow: '',
         balanceSheet: 'equity',
-        balanceSheetSubcategory: 'retained-earnings'
+        balanceSheetSubcategory: 'retained-earnings',
       },
       {
         id: 'dividends',
@@ -269,19 +269,19 @@ export default class FlowStore {
         flowType: 'outflow',
         cashFlow: 'financing',
         balanceSheet: 'equity',
-        balanceSheetSubcategory: 'retained-earnings'
+        balanceSheetSubcategory: 'retained-earnings',
       },
       {
         id: 'none',
         name: 'None',
         flowType: 'inflow,outflow,loan',
         cashFlow: '',
-        balanceSheet: 'assets,liabilities,equity'
-      }
-    ];
+        balanceSheet: 'assets,liabilities,equity',
+      },
+    ]
   }
 
-  get profitLossSubcategoryOptions() {
+  get profitLossSubcategoryOptions () {
     return [
       {
         id: 'revenue',
@@ -291,7 +291,7 @@ export default class FlowStore {
         profitLoss: 'direct',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 1
+        sortOrder: 1,
       },
       {
         id: 'cogs',
@@ -301,7 +301,7 @@ export default class FlowStore {
         profitLoss: 'direct',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 2
+        sortOrder: 2,
       },
       {
         id: 'sga',
@@ -311,7 +311,7 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 3
+        sortOrder: 3,
       },
       {
         id: 'unusual-income',
@@ -321,7 +321,7 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 4
+        sortOrder: 4,
       },
       {
         id: 'unusual-expense',
@@ -331,7 +331,7 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 5
+        sortOrder: 5,
       },
       {
         id: 'other-income',
@@ -341,7 +341,7 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 6
+        sortOrder: 6,
       },
       {
         id: 'other-expense',
@@ -351,7 +351,7 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 7
+        sortOrder: 7,
       },
       {
         id: 'interest-income',
@@ -361,7 +361,7 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 8
+        sortOrder: 8,
       },
       {
         id: 'interest-expense',
@@ -371,7 +371,7 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 9
+        sortOrder: 9,
       },
       {
         id: 'taxes-operating',
@@ -381,7 +381,7 @@ export default class FlowStore {
         profitLoss: 'taxes',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 12
+        sortOrder: 12,
       },
       {
         id: 'taxes-financing',
@@ -391,7 +391,7 @@ export default class FlowStore {
         profitLoss: 'taxes',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 13
+        sortOrder: 13,
       },
       {
         id: 'taxes-investing',
@@ -401,7 +401,7 @@ export default class FlowStore {
         profitLoss: 'taxes',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 14
+        sortOrder: 14,
       },
       {
         id: 'dividends',
@@ -411,7 +411,7 @@ export default class FlowStore {
         profitLoss: 'dividends',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 15
+        sortOrder: 15,
       },
       {
         id: 'depreciation',
@@ -421,20 +421,20 @@ export default class FlowStore {
         profitLoss: 'indirect',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        sortOrder: 16
-      }
-    ];
+        sortOrder: 16,
+      },
+    ]
   }
 
-  get balanceSheetOptions() {
+  get balanceSheetOptions () {
     return [
       { id: 'assets', label: 'Assets' },
       { id: 'liabilities', label: 'Liabilities' },
-      { id: 'equity', label: 'Equity' }
-    ];
+      { id: 'equity', label: 'Equity' },
+    ]
   }
 
-  get balanceSheetSubcategoryOptions() {
+  get balanceSheetSubcategoryOptions () {
     return [
       {
         id: 'cash',
@@ -444,7 +444,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: 'none',
         balanceSheet: '',
-        sortOrder: 1
+        sortOrder: 1,
       },
       {
         id: 'receivables',
@@ -454,7 +454,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: 'none',
         balanceSheet: '',
-        sortOrder: 1
+        sortOrder: 1,
       },
       {
         id: 'prepaid-expenses',
@@ -464,7 +464,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: 'none',
         balanceSheet: '',
-        sortOrder: 1
+        sortOrder: 1,
       },
       {
         id: 'accrued-income',
@@ -474,7 +474,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: '',
         balanceSheet: '',
-        sortOrder: 1
+        sortOrder: 1,
       },
       {
         id: 'inventory',
@@ -484,7 +484,7 @@ export default class FlowStore {
         cashFlow: 'operating',
         profitLoss: '',
         balanceSheet: 'assets',
-        sortOrder: 2
+        sortOrder: 2,
       },
       {
         id: 'securities',
@@ -494,7 +494,7 @@ export default class FlowStore {
         cashFlow: 'investing,financing',
         profitLoss: '',
         balanceSheet: 'assets',
-        sortOrder: 3
+        sortOrder: 3,
       },
       {
         id: 'accrued-expenses',
@@ -504,7 +504,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: '',
         balanceSheet: '',
-        sortOrder: 4
+        sortOrder: 4,
       },
       {
         id: 'payables',
@@ -514,7 +514,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: '',
         balanceSheet: 'liabilities',
-        sortOrder: 5
+        sortOrder: 5,
       },
       {
         id: 'unearned-income',
@@ -524,7 +524,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: '',
         balanceSheet: '',
-        sortOrder: 5
+        sortOrder: 5,
       },
       {
         id: 'other-assets',
@@ -534,7 +534,7 @@ export default class FlowStore {
         cashFlow: 'investing,financing',
         profitLoss: '',
         balanceSheet: 'assets',
-        sortOrder: 5
+        sortOrder: 5,
       },
       {
         id: 'other-liabilities',
@@ -544,7 +544,7 @@ export default class FlowStore {
         cashFlow: 'investing,financing',
         profitLoss: '',
         balanceSheet: 'liabilities',
-        sortOrder: 6
+        sortOrder: 6,
       },
       {
         id: 'other-equity',
@@ -554,7 +554,7 @@ export default class FlowStore {
         cashFlow: 'investing,financing',
         profitLoss: '',
         balanceSheet: 'equity',
-        sortOrder: 7
+        sortOrder: 7,
       },
       {
         id: 'debt',
@@ -564,7 +564,7 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: '',
         balanceSheet: 'liabilities',
-        sortOrder: 5
+        sortOrder: 5,
       },
       {
         id: 'funding',
@@ -574,7 +574,7 @@ export default class FlowStore {
         cashFlow: 'financing',
         profitLoss: '',
         balanceSheet: 'equity',
-        sortOrder: 8
+        sortOrder: 8,
       },
       {
         id: 'retained-earnings',
@@ -584,8 +584,8 @@ export default class FlowStore {
         cashFlow: '',
         profitLoss: '',
         balanceSheet: 'equity',
-        sortOrder: 9
-      }
-    ];
+        sortOrder: 9,
+      },
+    ]
   }
 }

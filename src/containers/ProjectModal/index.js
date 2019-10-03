@@ -1,27 +1,27 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, Observer } from 'mobx-react';
-import { numberRange, omit } from 'core/helpers/common';
-import { fieldToTextField } from 'core/helpers/form';
-import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl';
-import { Formik, Form, Field } from 'formik';
-import { compose } from 'recompose';
-import { makeStyles } from '@material-ui/styles';
-import useMediaQuery from '@material-ui/core/useMediaQuery';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, Observer } from 'mobx-react'
+import { numberRange, omit } from 'core/helpers/common'
+import { fieldToTextField } from 'core/helpers/form'
+import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl'
+import { Formik, Form, Field } from 'formik'
+import { compose } from 'recompose'
+import { makeStyles } from '@material-ui/styles'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
 // Components
-import Dialog from '@material-ui/core/Dialog';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogTitle from '@material-ui/core/DialogTitle';
-import Button from '@material-ui/core/Button';
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import MenuItem from '@material-ui/core/MenuItem';
-import Typography from '@material-ui/core/Typography';
-import MonthField from 'components/MonthField';
-import TemplateList from './components/TemplateList';
-import { ProjectSchema } from 'core/helpers/validations';
+import Dialog from '@material-ui/core/Dialog'
+import DialogContent from '@material-ui/core/DialogContent'
+import DialogActions from '@material-ui/core/DialogActions'
+import DialogTitle from '@material-ui/core/DialogTitle'
+import Button from '@material-ui/core/Button'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import MenuItem from '@material-ui/core/MenuItem'
+import Typography from '@material-ui/core/Typography'
+import MonthField from 'components/MonthField'
+import { ProjectSchema } from 'core/helpers/validations'
+import TemplateList from './components/TemplateList'
 
 const useStyles = makeStyles(() => ({
   buttonProgress: {
@@ -29,9 +29,9 @@ const useStyles = makeStyles(() => ({
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
-  }
-}));
+    marginLeft: -12,
+  },
+}))
 
 const ProjectModal = ({
   project,
@@ -43,33 +43,33 @@ const ProjectModal = ({
   loadProjects,
   ...props
 }) => {
-  const classes = useStyles();
-  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'));
+  const classes = useStyles()
+  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
   const onSubmit = (values, { setSubmitting }) => {
     (values.id ? updateProject : createProject)(values)
       .then(loadProjects)
       .finally(() => {
-        setSubmitting(false);
-        onClose();
-      });
-  };
+        setSubmitting(false)
+        onClose()
+      })
+  }
 
   const onSelectTemplate = setFieldValue => template => {
     if (template && template.data) {
-      const data = JSON.parse(atob(template.data));
-      setFieldValue('name', data.name);
-      setFieldValue('description', data.description);
-      setFieldValue('templateId', template.id);
+      const data = JSON.parse(atob(template.data))
+      setFieldValue('name', data.name)
+      setFieldValue('description', data.description)
+      setFieldValue('templateId', template.id)
     } else {
-      setFieldValue('templateId', '');
+      setFieldValue('templateId', '')
     }
-  };
+  }
 
-  const initialValues = ProjectSchema.cast(project || {});
-  const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const months = numberRange(1, 12);
+  const initialValues = ProjectSchema.cast(project || {})
+  const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  const months = numberRange(1, 12)
 
-  const isNew = !project || !project.id;
+  const isNew = !project || !project.id
 
   return (
     <Observer>
@@ -89,9 +89,9 @@ const ProjectModal = ({
               <FormattedMessage id="projects.projects.modal.edit.title" />
             )}
           </DialogTitle>
-          {/*{ error &&*/}
-          {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
-          {/*}*/}
+          {/* { error && */}
+          {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
+          {/* } */}
           <Formik
             initialValues={project || initialValues}
             validationSchema={ProjectSchema}
@@ -131,7 +131,7 @@ const ProjectModal = ({
                             margin="none"
                             label={<FormattedMessage id="common.labels.name" />}
                             placeholder={intl.formatMessage({
-                              id: 'common.instructions.provideName'
+                              id: 'common.instructions.provideName',
                             })}
                             {...fieldToTextField(props)}
                           />
@@ -150,7 +150,7 @@ const ProjectModal = ({
                               <FormattedMessage id="common.labels.description" />
                             }
                             placeholder={intl.formatMessage({
-                              id: 'common.instructions.provideDescription'
+                              id: 'common.instructions.provideDescription',
                             })}
                             {...fieldToTextField(props)}
                           />
@@ -171,7 +171,7 @@ const ProjectModal = ({
                           >
                             {yearCount.map(year => (
                               <MenuItem
-                                key={'year-option-' + year}
+                                key={`year-option-${year}`}
                                 value={year}
                               >
                                 <FormattedMessage
@@ -198,8 +198,7 @@ const ProjectModal = ({
                                 e.target.value
                                   ? e.target.value.stringValue
                                   : null
-                              )
-                            }
+                              )}
                           />
                         )}
                       </Field>
@@ -282,23 +281,23 @@ const ProjectModal = ({
         </Dialog>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 ProjectModal.propTypes = {
   project: PropTypes.object,
   open: PropTypes.bool,
-  onClose: PropTypes.func.isRequired
-};
+  onClose: PropTypes.func.isRequired,
+}
 
 const mapStateToProps = stores => ({
   loadProjects: stores.projectStore.getAll,
   createProject: stores.projectStore.create,
   updateProject: stores.projectStore.update,
-  error: stores.projectStore.error
-});
+  error: stores.projectStore.error,
+})
 
 export default compose(
   inject(mapStateToProps),
   injectIntl
-)(ProjectModal);
+)(ProjectModal)

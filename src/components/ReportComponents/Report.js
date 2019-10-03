@@ -1,20 +1,19 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import {withStyles} from '@material-ui/core/styles';
-
-import ReportHeaderRow from './ReportHeaderRow';
-import {Provider} from './ReportConfigContext';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import ReportHeaderRow from './ReportHeaderRow'
+import { Provider } from './ReportConfigContext'
 
 const styles = () => ({
   root: {
-    overflow: 'auto'
-  }
-});
+    overflow: 'auto',
+  },
+})
 
-function Report({ classes, children, startPeriod, labels, currency = 'usd', columnWidth = 100}) {
+function Report ({ classes, children, startPeriod, labels, currency = 'usd', columnWidth = 100 }) {
   const config = {
-    columnWidth, startPeriod, currency
-  };
+    columnWidth, startPeriod, currency,
+  }
   return (
     <Provider value={config}>
       <div className={classes.root}>
@@ -22,19 +21,19 @@ function Report({ classes, children, startPeriod, labels, currency = 'usd', colu
         {children}
       </div>
     </Provider>
-  );
+  )
 }
 
 Report.propTypes = {
   classes: PropTypes.object.isRequired,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   labels: PropTypes.arrayOf(PropTypes.string),
   startPeriod: PropTypes.instanceOf(Date),
   currency: PropTypes.oneOf(['usd', 'eur']),
-  columnWidth: PropTypes.number
-};
+  columnWidth: PropTypes.number,
+}
 
-export default withStyles(styles)(Report);
+export default withStyles(styles)(Report)

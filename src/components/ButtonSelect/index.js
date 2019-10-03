@@ -1,17 +1,17 @@
-import React from 'react';
-import { makeStyles } from '@material-ui/styles';
-import Tabs from '@material-ui/core/Tabs';
-import Tab from '@material-ui/core/Tab';
-import { PropTypes } from 'prop-types';
+import React from 'react'
+import { makeStyles } from '@material-ui/styles'
+import Tabs from '@material-ui/core/Tabs'
+import Tab from '@material-ui/core/Tab'
+import { PropTypes } from 'prop-types'
 
 const useStyles = makeStyles(theme => ({
   tabsRoot: {},
   tabsFlexContainer: {
     paddingTop: theme.spacing(1 / 4),
-    paddingBottom: theme.spacing(1 / 2)
+    paddingBottom: theme.spacing(1 / 2),
   },
   tabsIndicator: {
-    display: 'none'
+    display: 'none',
   },
   tabRoot: {
     textTransform: 'initial',
@@ -25,28 +25,28 @@ const useStyles = makeStyles(theme => ({
       // color: "#40a9ff",
       transform: 'translateY(-0.1em)',
       boxShadow: '0 3px 5px rgba(0,0,0,.04), 0 6px 14px rgba(0,0,0,.005)',
-      opacity: 1
+      opacity: 1,
     },
     '&:last-child': {
-      marginRight: 0
+      marginRight: 0,
     },
     '&$tabSelected': {
       fontWeight: theme.typography.fontWeightMedium,
       color: theme.palette.primary.main,
       borderColor: theme.palette.primary.main,
-      borderWidth: 2
+      borderWidth: 2,
     },
     '&:focus': {
       // color: '#40a9ff'
-    }
+    },
   },
   tabSelected: {},
   typography: {
-    padding: theme.spacing(3)
-  }
-}));
+    padding: theme.spacing(3),
+  },
+}))
 
-function ButtonSelect({
+function ButtonSelect ({
   values,
   value,
   labelKey = 'label',
@@ -54,8 +54,8 @@ function ButtonSelect({
   disabled = false,
   ...props
 }) {
-  const classes = useStyles();
-  const isDefined = v => typeof v !== 'undefined';
+  const classes = useStyles()
+  const isDefined = v => typeof v !== 'undefined'
 
   return (
     <Tabs
@@ -63,7 +63,7 @@ function ButtonSelect({
       classes={{
         root: classes.tabsRoot,
         indicator: classes.tabsIndicator,
-        flexContainer: classes.tabsFlexContainer
+        flexContainer: classes.tabsFlexContainer,
       }}
       {...props}
     >
@@ -77,7 +77,7 @@ function ButtonSelect({
         />
       ))}
     </Tabs>
-  );
+  )
 }
 
 ButtonSelect.propTypes = {
@@ -85,7 +85,7 @@ ButtonSelect.propTypes = {
   values: PropTypes.arrayOf(
     PropTypes.shape({
       value: PropTypes.any,
-      label: PropTypes.any
+      label: PropTypes.any,
     })
   ),
   value: PropTypes.any,
@@ -93,6 +93,6 @@ ButtonSelect.propTypes = {
   labelKey: PropTypes.string,
   variant: PropTypes.oneOf(['standard', 'scrollable', 'fullWidth']),
   disabled: PropTypes.bool,
-  onChange: PropTypes.func
-};
-export default ButtonSelect;
+  onChange: PropTypes.func,
+}
+export default ButtonSelect

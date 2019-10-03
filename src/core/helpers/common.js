@@ -1,33 +1,33 @@
-import { isObservableObject, toJS } from 'mobx';
+import { isObservableObject, toJS } from 'mobx'
 
-export function isLocal() {
+export function isLocal () {
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
-    return true;
+    return true
   }
   // todo add check for local.*
-  return false;
+  return false
 }
 
-export function copy(obj, include = [], exclude = []) {
+export function copy (obj, include = [], exclude = []) {
   return Object.keys(obj || {}).reduce((target, k) => {
     if (exclude.length) {
-      if (exclude.indexOf(k) < 0) target[k] = obj[k];
-    } else if (include.indexOf(k) > -1) target[k] = obj[k];
-    return target;
-  }, {});
+      if (exclude.indexOf(k) < 0) target[k] = obj[k]
+    } else if (include.indexOf(k) > -1) target[k] = obj[k]
+    return target
+  }, {})
 }
 
-export function isFunction(functionToCheck) {
-  let getType = {};
+export function isFunction (functionToCheck) {
+  const getType = {}
   return (
     functionToCheck &&
     getType.toString.call(functionToCheck) === '[object Function]'
-  );
+  )
 }
 
-export const isDate = date => date instanceof Date && !isNaN(date.valueOf());
+export const isDate = date => date instanceof Date && !isNaN(date.valueOf())
 
-export function isKeyPrintable(keycode) {
+export function isKeyPrintable (keycode) {
   return (
     (keycode > 47 && keycode < 58) || // number keys
     keycode === 32 ||
@@ -36,18 +36,18 @@ export function isKeyPrintable(keycode) {
     (keycode > 95 && keycode < 112) || // numpad keys
     (keycode > 185 && keycode < 193) || // ;=,-./` (in order)
     (keycode > 218 && keycode < 223) // [\]' (in order)
-  );
+  )
 }
 
-export function isCtrlKeyHeldDown(e) {
-  return (e.ctrlKey === true || e.metaKey === true) && e.key !== 'Control';
+export function isCtrlKeyHeldDown (e) {
+  return (e.ctrlKey === true || e.metaKey === true) && e.key !== 'Control'
 }
 
-export function toJson(value) {
+export function toJson (value) {
   if (isObservableObject(value)) {
-    return toJS(value);
+    return toJS(value)
   }
-  return value;
+  return value
 }
 
 /**
@@ -55,10 +55,10 @@ export function toJson(value) {
  *
  * @public
  */
-export function getDocument(rootElement) {
+export function getDocument (rootElement) {
   return rootElement && rootElement.ownerDocument
     ? rootElement.ownerDocument
-    : document;
+    : document
 }
 
 /**
@@ -66,16 +66,16 @@ export function getDocument(rootElement) {
  */
 
 // Default to undefined so that we initialize on first read.
-let _isRTL;
+let _isRTL
 
-export function getRTL() {
+export function getRTL () {
   if (_isRTL === undefined) {
-    let doc = getDocument();
+    const doc = getDocument()
     if (_isRTL === undefined && doc) {
-      _isRTL = doc.documentElement.getAttribute('dir') === 'rtl';
+      _isRTL = doc.documentElement.getAttribute('dir') === 'rtl'
     }
   }
-  return !!_isRTL;
+  return !!_isRTL
 }
 
 /**
@@ -85,19 +85,19 @@ export function getRTL() {
  *      {...omit(this.props, 'excludeProp1', 'excludeProp2')}
  *    />
  */
-export function omit(obj, ...keysToOmit) {
+export function omit (obj, ...keysToOmit) {
   return Object.keys(obj).reduce((acc, key) => {
-    if (keysToOmit.indexOf(key) === -1) acc[key] = obj[key];
-    return acc;
-  }, {});
+    if (keysToOmit.indexOf(key) === -1) acc[key] = obj[key]
+    return acc
+  }, {})
 }
 
-export function monthsBetween(dateFrom, dateTo) {
+export function monthsBetween (dateFrom, dateTo) {
   return (
     dateTo.getMonth() -
     dateFrom.getMonth() +
     12 * (dateTo.getFullYear() - dateFrom.getFullYear())
-  );
+  )
 }
 
 /**
@@ -105,12 +105,12 @@ export function monthsBetween(dateFrom, dateTo) {
  * @param value
  * @returns {Date}
  */
-export function parseDate(value) {
+export function parseDate (value) {
   if (isDate(value)) {
-    return value;
+    return value
   }
-  const d = value.split(/\D/);
-  return new Date(d[0], d[1] - 1, d[2]);
+  const d = value.split(/\D/)
+  return new Date(d[0], d[1] - 1, d[2])
 }
 
 /**
@@ -119,11 +119,11 @@ export function parseDate(value) {
  * @param offset in months
  * @returns {string}
  */
-export function stringDateWithOffset(date, offset = 0) {
-  date.setMonth(date.getMonth() + offset);
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  return `${year}-${month > 9 ? month : '0' + month}-01`;
+export function stringDateWithOffset (date, offset = 0) {
+  date.setMonth(date.getMonth() + offset)
+  const year = date.getFullYear()
+  const month = date.getMonth() + 1
+  return `${year}-${month > 9 ? month : `0${month}`}-01`
 }
 
 /**
@@ -132,8 +132,8 @@ export function stringDateWithOffset(date, offset = 0) {
  * @param length
  * @returns {*[]}
  */
-export function numberRange(start, length) {
-  return Array.from({ length }, (v, k) => k + start);
+export function numberRange (start, length) {
+  return Array.from({ length }, (v, k) => k + start)
 }
 
 /**
@@ -141,8 +141,8 @@ export function numberRange(start, length) {
  * @param {number} size The size of the array to generate
  * @returns {number[]}
  */
-export function getZeroArray(size) {
-  return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0);
+export function getZeroArray (size) {
+  return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0)
 }
 
 /**
@@ -150,30 +150,30 @@ export function getZeroArray(size) {
  * @param {array} list The list to sum up
  * @returns {number} The total of the sum
  */
-export function sumList(list = []) {
-  return list.reduce((a, b) => a + b, 0);
+export function sumList (list = []) {
+  return list.reduce((a, b) => a + b, 0)
 }
 
 export const getFiscalQuarter = (date, fiscalStartMonth = 1) => {
-  const qs = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4];
-  const quarterRanges = [0, 3, 6, 9];
-  const fiscalQuarter = qs[(date.getMonth() + 13 - fiscalStartMonth) % 12];
-  let firstMonth =
-    (quarterRanges[fiscalQuarter - 1] + fiscalStartMonth + 11) % 12;
-  let lastMonth = (firstMonth + 2) % 12;
+  const qs = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4]
+  const quarterRanges = [0, 3, 6, 9]
+  const fiscalQuarter = qs[(date.getMonth() + 13 - fiscalStartMonth) % 12]
+  const firstMonth =
+    (quarterRanges[fiscalQuarter - 1] + fiscalStartMonth + 11) % 12
+  const lastMonth = (firstMonth + 2) % 12
   return {
     quarter: fiscalQuarter,
     firstMonth,
-    lastMonth
-  };
-};
+    lastMonth,
+  }
+}
 
 export const getFiscalYear = (date, fiscalStartMonth = 1) => {
-  const month = date.getMonth();
+  const month = date.getMonth()
   return (
     date.getFullYear() + (month >= ((fiscalStartMonth + 10) % 12) + 1 ? 1 : 0)
-  );
-};
+  )
+}
 
 export const getPeriodLabel = (
   period = 'yearly',
@@ -191,16 +191,16 @@ export const getPeriodLabel = (
   let date =
     startDate && typeof startDate === 'string'
       ? parseDate(startDate)
-      : new Date(startDate.valueOf());
+      : new Date(startDate.valueOf())
   if (!date) {
     // set to january 1st of current year
-    date = new Date();
-    date.setDate(1);
-    date.setMonth(0);
+    date = new Date()
+    date.setDate(1)
+    date.setMonth(0)
   }
-  const isFiscalYear = fiscalStartMonth > 1;
-  let fiscalYear;
-  let fiscalQuarter;
+  const isFiscalYear = fiscalStartMonth > 1
+  let fiscalYear
+  let fiscalQuarter
   const months = [
     'Jan',
     'Feb',
@@ -213,50 +213,50 @@ export const getPeriodLabel = (
     'Sep',
     'Oct',
     'Nov',
-    'Dec'
-  ];
+    'Dec',
+  ]
   switch (period) {
     case 'monthly':
-      date.setMonth(date.getMonth() + offset);
-      fiscalYear = getFiscalYear(date, fiscalStartMonth);
+      date.setMonth(date.getMonth() + offset)
+      fiscalYear = getFiscalYear(date, fiscalStartMonth)
       if (isFiscalYear) {
-        return `${months[date.getMonth()]} ${fiscalYear} FY`;
+        return `${months[date.getMonth()]} ${fiscalYear} FY`
       }
-      return `${months[date.getMonth()]} ${fiscalYear}`;
+      return `${months[date.getMonth()]} ${fiscalYear}`
     case 'quarterly':
-      date.setMonth(date.getMonth() + offset * 3);
-      fiscalYear = getFiscalYear(date, fiscalStartMonth);
-      fiscalQuarter = getFiscalQuarter(date, fiscalStartMonth);
+      date.setMonth(date.getMonth() + offset * 3)
+      fiscalYear = getFiscalYear(date, fiscalStartMonth)
+      fiscalQuarter = getFiscalQuarter(date, fiscalStartMonth)
       // return `${months[fiscalQuarter.firstMonth]}-${months[fiscalQuarter.lastMonth]} ${fiscalYear}`
       if (isFiscalYear) {
-        return `Q${fiscalQuarter.quarter} ${fiscalYear} FY`;
+        return `Q${fiscalQuarter.quarter} ${fiscalYear} FY`
       }
-      return `Q${fiscalQuarter.quarter} ${fiscalYear}`;
+      return `Q${fiscalQuarter.quarter} ${fiscalYear}`
     default:
-      date.setMonth(date.getMonth() + offset * 12);
+      date.setMonth(date.getMonth() + offset * 12)
       if (isFiscalYear) {
-        fiscalYear = getFiscalYear(date, fiscalStartMonth);
+        fiscalYear = getFiscalYear(date, fiscalStartMonth)
         // const fiscalYearShort = String(fiscalYear).substr(-2)
         // const fiscalNextYear = fiscalYear + 1
         // const fiscalNextYearShort = String(fiscalNextYear).substr(-2)
-        return `${fiscalYear} FY`;
+        return `${fiscalYear} FY`
       }
-      return getFiscalYear(date, fiscalStartMonth);
+      return getFiscalYear(date, fiscalStartMonth)
   }
-};
+}
 
 export const getSubdomain = () => {
-  const hostname = window.location.hostname;
-  const parts = hostname.split('.');
-  return parts.length > 2 ? parts[0] : '';
-};
+  const hostname = window.location.hostname
+  const parts = hostname.split('.')
+  return parts.length > 2 ? parts[0] : ''
+}
 
 export const isSubdomainValid = (accounts, subdomain) => {
-  return accounts.map(a => a.subdomain).indexOf(subdomain) > -1;
-};
+  return accounts.map(a => a.subdomain).indexOf(subdomain) > -1
+}
 
-export function getQueryParam(name) {
-  const parts = window.location.search.substr(1).split(/[&=]/);
-  const idx = parts.indexOf(name);
-  return idx > -1 ? parts[idx + 1] : undefined;
+export function getQueryParam (name) {
+  const parts = window.location.search.substr(1).split(/[&=]/)
+  const idx = parts.indexOf(name)
+  return idx > -1 ? parts[idx + 1] : undefined
 }

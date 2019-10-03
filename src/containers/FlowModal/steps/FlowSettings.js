@@ -1,52 +1,52 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { makeStyles } from '@material-ui/styles';
-import { inject, Observer } from 'mobx-react';
-import { Field } from 'formik';
-import { fieldToTextField } from 'core/helpers/form';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { makeStyles } from '@material-ui/styles'
+import { inject, Observer } from 'mobx-react'
+import { Field } from 'formik'
+import { fieldToTextField } from 'core/helpers/form'
 
 // Components
-import { FormattedMessage, injectIntl } from 'react-intl';
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Typography from '@material-ui/core/Typography';
-import MenuItem from '@material-ui/core/MenuItem';
-import FormControl from '@material-ui/core/FormControl';
-import InputLabel from '@material-ui/core/InputLabel';
-import IconButton from '@material-ui/core/IconButton';
-import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder';
-import Tooltip from '@material-ui/core/Tooltip';
-import FlowLabel from 'components/FlowLabel';
-import ButtonSelect from 'components/ButtonSelect';
-import HelpIcon from 'components/HelpIcon';
+import { FormattedMessage, injectIntl } from 'react-intl'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import Typography from '@material-ui/core/Typography'
+import MenuItem from '@material-ui/core/MenuItem'
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
+import IconButton from '@material-ui/core/IconButton'
+import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder'
+import Tooltip from '@material-ui/core/Tooltip'
+import FlowLabel from 'components/FlowLabel'
+import ButtonSelect from 'components/ButtonSelect'
+import HelpIcon from 'components/HelpIcon'
 
 const useStyles = makeStyles(theme => ({
   leftIcon: {
-    marginRight: theme.spacing(2)
+    marginRight: theme.spacing(2),
   },
   flexContainer: {
-    display: 'flex'
+    display: 'flex',
   },
   actionButton: {
     marginLeft: theme.spacing(1 / 2),
     marginBottom: -theme.spacing(1 / 2),
-    alignSelf: 'flex-end'
+    alignSelf: 'flex-end',
   },
   avatar: {
-    backgroundColor: theme.standards.colors.gray[400]
+    backgroundColor: theme.standards.colors.gray[400],
   },
   icon: {
     width: 40,
-    height: 40
+    height: 40,
   },
   divider: {
-    margin: theme.spacing(1, 0)
+    margin: theme.spacing(1, 0),
   },
   fsLabel: {
-    marginBottom: -theme.spacing(2)
-  }
-}));
+    marginBottom: -theme.spacing(2),
+  },
+}))
 
 const FlowSettings = ({
   groups,
@@ -54,9 +54,9 @@ const FlowSettings = ({
   setFieldValue,
   viewStore,
   flowStore,
-  intl
+  intl,
 }) => {
-  const classes = useStyles();
+  const classes = useStyles()
 
   const filterPLCategories = option => {
     return (
@@ -69,8 +69,8 @@ const FlowSettings = ({
         option.balanceSheetSubcategory
           .split(',')
           .includes(flow.balanceSheetSubcategory))
-    );
-  };
+    )
+  }
 
   const filterProfitLossSubcategories = option => {
     return (
@@ -80,8 +80,8 @@ const FlowSettings = ({
       (!option.profitLoss ||
         option.profitLoss.split(',').includes(flow.profitLoss)) &&
       option.balanceSheet === flow.balanceSheet
-    );
-  };
+    )
+  }
 
   const filterBSSubcategories = option => {
     return (
@@ -92,59 +92,59 @@ const FlowSettings = ({
       (!option.profitLoss ||
         option.profitLoss.split(',').includes(flow.profitLoss)) &&
       option.balanceSheet === flow.balanceSheet
-    );
-  };
+    )
+  }
 
   const onFieldChange = name => ({ target }) =>
-    onValueChange(name, target.value);
-  const onTabChange = name => (e, value) => onValueChange(name, value);
+    onValueChange(name, target.value)
+  const onTabChange = name => (e, value) => onValueChange(name, value)
   const onValueChange = (name, value) => {
     const flowState = {
       ...flow,
-      [name]: value
-    };
+      [name]: value,
+    }
 
     // reset fs mapping if any relevant parameters are changed
     if (['type'].includes(name)) {
-      flowState.profitLoss = 'none';
-      flowState.profitLossSubcategory = '';
-      flowState.balanceSheet = 'equity';
-      flowState.balanceSheetSubcategory = 'retained-earnings';
+      flowState.profitLoss = 'none'
+      flowState.profitLossSubcategory = ''
+      flowState.balanceSheet = 'equity'
+      flowState.balanceSheetSubcategory = 'retained-earnings'
     }
     if (['cashFlow'].includes(name) && flow.type !== 'loan') {
-      flowState.profitLoss = 'none';
-      flowState.profitLossSubcategory = '';
-      flowState.balanceSheet = 'equity';
-      flowState.balanceSheetSubcategory = 'retained-earnings';
+      flowState.profitLoss = 'none'
+      flowState.profitLossSubcategory = ''
+      flowState.balanceSheet = 'equity'
+      flowState.balanceSheetSubcategory = 'retained-earnings'
     }
     if (['profitLoss'].includes(name)) {
-      flowState.profitLossSubcategory = '';
+      flowState.profitLossSubcategory = ''
     }
     if (['balanceSheet'].includes(name)) {
-      flowState.profitLoss = 'none';
-      flowState.profitLossSubcategory = '';
-      flowState.balanceSheetSubcategory = '';
+      flowState.profitLoss = 'none'
+      flowState.profitLossSubcategory = ''
+      flowState.balanceSheetSubcategory = ''
     }
     if (['balanceSheetSubcategory'].includes(name)) {
       if (value === 'retained-earnings') {
         if (flowState.profitLoss === 'none') {
-          flowState.profitLoss = null;
-          flowState.profitLossSubcategory = '';
+          flowState.profitLoss = null
+          flowState.profitLossSubcategory = ''
         }
       } else {
         if (flowState.profitLoss !== 'none') {
-          flowState.profitLoss = 'none';
-          flowState.profitLossSubcategory = '';
+          flowState.profitLoss = 'none'
+          flowState.profitLossSubcategory = ''
         }
       }
     }
-    setFieldValue('flow', flowState);
-  };
+    setFieldValue('flow', flowState)
+  }
 
-  const disableEdit = flow.source === 'preset' || flow.type === 'loan';
-  const disableCFEdit = flow.source === 'preset';
-  const disableBSEdit = flow.source === 'preset' || flow.type === 'loan';
-  const disablePLEdit = flow.source === 'preset' || flow.type === 'loan';
+  const disableEdit = flow.source === 'preset' || flow.type === 'loan'
+  const disableCFEdit = flow.source === 'preset'
+  const disableBSEdit = flow.source === 'preset' || flow.type === 'loan'
+  const disablePLEdit = flow.source === 'preset' || flow.type === 'loan'
 
   const plOptions = flowStore.profitLossOptions
     // .filter(filterPLCategories)
@@ -152,27 +152,27 @@ const FlowSettings = ({
       return {
         ...v,
         label: <FormattedMessage id={`flows.common.profitLoss.${v.id}`} />,
-        disabled: !filterPLCategories(v)
-      };
-    });
+        disabled: !filterPLCategories(v),
+      }
+    })
   const cfOptions = flowStore.cashFlowOptions.map(v => {
     return {
       ...v,
-      label: <FormattedMessage id={`flows.common.cashFlow.${v.id}`} />
-    };
-  });
+      label: <FormattedMessage id={`flows.common.cashFlow.${v.id}`} />,
+    }
+  })
   const bsOptions = flowStore.balanceSheetOptions.map(v => {
     return {
       ...v,
-      label: <FormattedMessage id={`flows.common.balanceSheet.${v.id}`} />
-    };
-  });
+      label: <FormattedMessage id={`flows.common.balanceSheet.${v.id}`} />,
+    }
+  })
   const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(
     filterProfitLossSubcategories
-  );
+  )
   const bsSubOptions = flowStore.balanceSheetSubcategoryOptions.filter(
     filterBSSubcategories
-  );
+  )
 
   return (
     <Observer>
@@ -187,7 +187,7 @@ const FlowSettings = ({
                     margin="none"
                     label={<FormattedMessage id="common.labels.name" />}
                     placeholder={intl.formatMessage({
-                      id: 'common.instructions.provideName'
+                      id: 'common.instructions.provideName',
                     })}
                     {...fieldToTextField(props)}
                   />
@@ -205,7 +205,7 @@ const FlowSettings = ({
                     margin="none"
                     label={<FormattedMessage id="common.labels.description" />}
                     placeholder={intl.formatMessage({
-                      id: 'common.instructions.provideDescription'
+                      id: 'common.instructions.provideDescription',
                     })}
                     {...fieldToTextField(props)}
                   />
@@ -215,7 +215,7 @@ const FlowSettings = ({
 
             <Grid item xs={12} sm={6}>
               <FormControl>
-                <InputLabel shrink={true}>
+                <InputLabel shrink>
                   <FormattedMessage id="flows.common.type.label" />
                 </InputLabel>
               </FormControl>
@@ -255,7 +255,7 @@ const FlowSettings = ({
                 className={classes.actionButton}
                 color="inherit"
                 aria-label={intl.formatMessage({
-                  id: 'flows.addFlow.settings.addGroup'
+                  id: 'flows.addFlow.settings.addGroup',
                 })}
                 onClick={viewStore.toggleCreateGroupDialog}
               >
@@ -274,7 +274,7 @@ const FlowSettings = ({
           <div className={classes.divider} />
 
           <Grid container spacing={3} alignItems="flex-end">
-            {/*Row 1*/}
+            {/* Row 1 */}
             <Grid item xs={12} className={classes.fsLabel}>
               <Typography variant="subtitle1">
                 <FormattedMessage id="flows.common.cashFlow.label" />
@@ -287,7 +287,7 @@ const FlowSettings = ({
               </Typography>
             </Grid>
 
-            {/*Row 2*/}
+            {/* Row 2 */}
             <Grid item xs={12}>
               <ButtonSelect
                 variant="fullWidth"
@@ -299,7 +299,7 @@ const FlowSettings = ({
               />
             </Grid>
 
-            {/*Row 3*/}
+            {/* Row 3 */}
             <Grid item xs={12} className={classes.fsLabel}>
               <Typography variant="subtitle1">
                 <FormattedMessage id="flows.common.balanceSheet.label" />
@@ -312,7 +312,7 @@ const FlowSettings = ({
               </Typography>
             </Grid>
 
-            {/*Row 4*/}
+            {/* Row 4 */}
             <Grid item xs={12}>
               <ButtonSelect
                 variant="fullWidth"
@@ -333,10 +333,10 @@ const FlowSettings = ({
                       <FormattedMessage id="flows.common.subcategory.label" />
                     }
                     placeholder={intl.formatMessage({
-                      id: 'common.instructions.selectOption'
+                      id: 'common.instructions.selectOption',
                     })}
                     {...fieldToTextField(props, {
-                      disabled: disableBSEdit || !bsSubOptions.length
+                      disabled: disableBSEdit || !bsSubOptions.length,
                     })}
                     onChange={onFieldChange('balanceSheetSubcategory')}
                   >
@@ -362,7 +362,7 @@ const FlowSettings = ({
               </Field>
             </Grid>
 
-            {/*Row 5*/}
+            {/* Row 5 */}
             <Grid item xs={12} className={classes.fsLabel}>
               <Typography variant="subtitle1">
                 <FormattedMessage id="flows.common.profitLoss.label" />
@@ -375,7 +375,7 @@ const FlowSettings = ({
               </Typography>
             </Grid>
 
-            {/*Row 6*/}
+            {/* Row 6 */}
             <Grid item xs={12}>
               <ButtonSelect
                 variant="fullWidth"
@@ -399,10 +399,10 @@ const FlowSettings = ({
                       <FormattedMessage id="flows.common.subcategory.label" />
                     }
                     placeholder={intl.formatMessage({
-                      id: 'common.instructions.selectOption'
+                      id: 'common.instructions.selectOption',
                     })}
                     {...fieldToTextField(props, {
-                      disabled: disablePLEdit || !plSubOptions.length
+                      disabled: disablePLEdit || !plSubOptions.length,
                     })}
                     onChange={onFieldChange('profitLossSubcategory')}
                   >
@@ -430,8 +430,8 @@ const FlowSettings = ({
         </>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 FlowSettings.propTypes = {
   values: PropTypes.object.isRequired,
@@ -439,16 +439,16 @@ FlowSettings.propTypes = {
   setFieldValue: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,
   flowStore: PropTypes.object.isRequired,
-  intl: PropTypes.object.isRequired
-};
+  intl: PropTypes.object.isRequired,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   flowStore: stores.flowStore,
-  groups: stores.groupStore.items
-});
+  groups: stores.groupStore.items,
+})
 
 export default compose(
   inject(mapStateToProps),
   injectIntl
-)(FlowSettings);
+)(FlowSettings)

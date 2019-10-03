@@ -1,64 +1,63 @@
-import React, { useEffect } from 'react';
-import PropTypes from 'prop-types';
+import React, { useEffect } from 'react'
+import PropTypes from 'prop-types'
 import {
   BrowserRouter as Router,
   Switch,
   Route,
-  Redirect
-} from 'react-router-dom';
-import { compose } from 'recompose';
-import Helmet from 'react-helmet';
-import Loadable from 'react-loadable';
-import { inject, Observer } from 'mobx-react';
-import { getSubdomain } from 'core/helpers/common';
-
-import ComponentLoader from 'components/ComponentLoader';
+  Redirect,
+} from 'react-router-dom'
+import { compose } from 'recompose'
+import Helmet from 'react-helmet'
+import Loadable from 'react-loadable'
+import { inject, Observer } from 'mobx-react'
+import { getSubdomain } from 'core/helpers/common'
+import ComponentLoader from 'components/ComponentLoader'
 
 // global styles for entire app
-import './styles/app.scss';
+import './styles/app.scss'
 
 // Application containers
-import Authenticated from 'containers/Authenticated';
-import Unauthenticated from 'containers/Unauthenticated';
-import Notifications from 'components/Notifications';
-import AccountGate from '../../components/AccountGate';
+import Authenticated from 'containers/Authenticated'
+import Unauthenticated from 'containers/Unauthenticated'
+import Notifications from 'components/Notifications'
+import AccountGate from '../../components/AccountGate'
 
 const Dashboard = Loadable({
   loader: () =>
     import(/* webpackChunkName: "dashboard" */ 'containers/Dashboard'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const Projects = Loadable({
   loader: () =>
     import(/* webpackChunkName: "projects" */ 'containers/Projects'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const Project = Loadable({
   loader: () => import(/* webpackChunkName: "project" */ 'containers/Project'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const Entity = Loadable({
   loader: () => import(/* webpackChunkName: "entity" */ 'containers/Entity'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const Flow = Loadable({
   loader: () => import(/* webpackChunkName: "entity" */ 'containers/Flow'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const Reports = Loadable({
   loader: () => import(/* webpackChunkName: "reports" */ 'containers/Reports'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const Login = Loadable({
   loader: () => import(/* webpackChunkName: "login" */ 'containers/Login'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 // const Signup = Loadable({
 //   loader: () => import(/* webpackChunkName: "signup" */ 'containers/Signup'),
@@ -70,53 +69,53 @@ const RecoverPassword = Loadable({
     import(
       /* webpackChunkName: "recover-password" */ 'containers/RecoverPassword'
     ),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const ResetPassword = Loadable({
   loader: () =>
     import(/* webpackChunkName: "reset-password" */ 'containers/ResetPassword'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const NotFound = Loadable({
   loader: () =>
     import(/* webpackChunkName: "not-found" */ 'containers/NotFound'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const Account = Loadable({
   loader: () => import(/* webpackChunkName: "account" */ 'containers/Account'),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const ProfileVerified = Loadable({
   loader: () =>
     import(
       /* webpackChunkName: "profile-verified" */ 'containers/ProfileVerified'
     ),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const AccountSelection = Loadable({
   loader: () =>
     import(
       /* webpackChunkName: "account-selection" */ 'containers/AccountSelection'
     ),
-  loading: ComponentLoader
-});
+  loading: ComponentLoader,
+})
 
 const App = ({ loggedIn, getProfile }) => {
-  const subdomain = getSubdomain();
-  const isAppPage = subdomain === 'app';
+  const subdomain = getSubdomain()
+  const isAppPage = subdomain === 'app'
 
-  const title = 'Dukketta'; //this.props.routing.title
+  const title = 'Dukketta' // this.props.routing.title
   // ? `${this.props.routing.title} | Dukketta`
   // : 'App name';
 
   useEffect(() => {
-    loggedIn && getProfile();
-  }, []);
+    loggedIn && getProfile()
+  }, [])
 
   return (
     <Observer>
@@ -166,21 +165,21 @@ const App = ({ loggedIn, getProfile }) => {
         </Router>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 App.propTypes = {
   loggingIn: PropTypes.bool,
   loggedIn: PropTypes.bool,
   loadingProfile: PropTypes.bool,
-  getProfile: PropTypes.func
-};
+  getProfile: PropTypes.func,
+}
 
 const mapStateToProps = stores => ({
   loggingIn: stores.authStore.loggingIn,
   loggedIn: stores.authStore.loggedIn,
   loadingProfile: stores.userStore.busy,
-  getProfile: stores.userStore.getProfile
-});
+  getProfile: stores.userStore.getProfile,
+})
 
-export default compose(inject(mapStateToProps))(App);
+export default compose(inject(mapStateToProps))(App)

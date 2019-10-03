@@ -1,48 +1,48 @@
-import React, { useCallback } from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import Typography from '@material-ui/core/Typography';
-import Divider from '@material-ui/core/Divider';
-import HelpIcon from 'components/HelpIcon';
-import { Consumer } from './ReportConfigContext';
+import React, { useCallback } from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import Typography from '@material-ui/core/Typography'
+import Divider from '@material-ui/core/Divider'
+import HelpIcon from 'components/HelpIcon'
+import { Consumer } from './ReportConfigContext'
 
 const styles = theme => ({
   root: {
-    display: 'table'
+    display: 'table',
   },
   content: {
     paddingTop: theme.spacing(1 / 2),
     paddingBottom: theme.spacing(1 / 2),
     paddingLeft: theme.spacing(1),
     paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap'
+    whiteSpace: 'nowrap',
   },
   title: {
     fontWeight: theme.typography.fontWeightRegular,
     display: 'inline',
-    verticalAlign: 'middle'
+    verticalAlign: 'middle',
   },
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
     paddingLeft: theme.spacing(1),
-    width: '80%'
+    width: '80%',
   },
   column: {
     display: 'inline-block',
     textAlign: 'center',
     fontWeight: theme.typography.fontWeightRegular,
     fontSize: '90%',
-    minWidth: 70
-  }
-});
+    minWidth: 70,
+  },
+})
 
 const ReportHeaderRow = ({
   classes,
   title,
   description,
   labels = [],
-  titleWidth
+  titleWidth,
 }) => {
   const getCells = useCallback(
     config => {
@@ -51,16 +51,16 @@ const ReportHeaderRow = ({
           key={`data-cell-${index}`}
           className={classes.column}
           style={{
-            width: config.columnWidth
+            width: config.columnWidth,
           }}
         >
           {label}
         </div>
-      ));
-      return cells;
+      ))
+      return cells
     },
     [labels]
-  );
+  )
 
   return (
     <Consumer>
@@ -79,24 +79,24 @@ const ReportHeaderRow = ({
         </div>
       )}
     </Consumer>
-  );
-};
+  )
+}
 
 ReportHeaderRow.propTypes = {
   classes: PropTypes.object.isRequired,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   title: PropTypes.string,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
-  labels: PropTypes.arrayOf(PropTypes.string)
-};
+  labels: PropTypes.arrayOf(PropTypes.string),
+}
 
 ReportHeaderRow.defaultProps = {
   titleWidth: 200,
-  columns: 0
-};
+  columns: 0,
+}
 
-export default withStyles(styles)(ReportHeaderRow);
+export default withStyles(styles)(ReportHeaderRow)

@@ -1,32 +1,32 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
-import { withStyles } from '@material-ui/core/styles';
-import Grid from '@material-ui/core/Grid';
-import Typography from '@material-ui/core/Typography';
-import Card from '@material-ui/core/Card';
-import CardContent from '@material-ui/core/CardContent';
-import Button from '@material-ui/core/Button';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { Link } from 'react-router-dom'
+import { withStyles } from '@material-ui/core/styles'
+import Grid from '@material-ui/core/Grid'
+import Typography from '@material-ui/core/Typography'
+import Card from '@material-ui/core/Card'
+import CardContent from '@material-ui/core/CardContent'
+import Button from '@material-ui/core/Button'
 
 const styles = theme => ({
   cardContent: {
     paddingBottom: theme.spacing(1),
-    minHeight: 90
+    minHeight: 90,
   },
   cardActions: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    paddingTop: 0
+    paddingTop: 0,
   },
   headerText: {
-    marginBottom: theme.spacing(2)
-  }
-});
+    marginBottom: theme.spacing(2),
+  },
+})
 
 class ReportOverviewList extends React.Component {
-  render() {
-    const { classes, parentUrl } = this.props;
+  render () {
+    const { classes, parentUrl } = this.props
 
     return (
       <Card>
@@ -100,13 +100,13 @@ class ReportOverviewList extends React.Component {
           </Grid>
         </CardContent>
       </Card>
-    );
+    )
   }
 }
 
 ReportOverviewList.propTypes = {
   classes: PropTypes.object.isRequired,
-  parentUrl: PropTypes.string
-};
+  parentUrl: PropTypes.string,
+}
 
-export default withStyles(styles)(ReportOverviewList);
+export default withStyles(styles)(ReportOverviewList)

@@ -1,13 +1,12 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { FormattedNumber } from 'react-intl';
-
-import { BarChart, Bar, Tooltip, Cell } from 'recharts';
-import { CustomTooltip } from 'core/helpers/charts';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { FormattedNumber } from 'react-intl'
+import { BarChart, Bar, Tooltip, Cell } from 'recharts'
+import { CustomTooltip } from 'core/helpers/charts'
 // import MuiTooltip from '@material-ui/core/Tooltip';
 
 const PillBar = props => {
-  const { fill, x, y, width, height } = props;
+  const { fill, x, y, width, height } = props
 
   return (
     <rect
@@ -20,37 +19,37 @@ const PillBar = props => {
       ry={2}
       rx={2}
     />
-  );
-};
+  )
+}
 
 PillBar.propTypes = {
   fill: PropTypes.string,
   x: PropTypes.number,
   y: PropTypes.number,
   width: PropTypes.number,
-  height: PropTypes.number
-};
+  height: PropTypes.number,
+}
 
 const parseChartData = data => {
   return data.slice(0, 12).map((p, index) => ({
     label: `Y${Math.floor(index / 12) + 1} M${index + 1}`,
     // index: 1,
-    value: p
-  }));
-};
+    value: p,
+  }))
+}
 
 const transformTooltipPayload = payload => {
-  const { payload: p } = payload[0];
+  const { payload: p } = payload[0]
   return [
     {
       name: p.label,
-      value: <FormattedNumber format="percent" value={p.value / 100} />
-    }
-  ];
-};
+      value: <FormattedNumber format="percent" value={p.value / 100} />,
+    },
+  ]
+}
 
 const SeasonalityChart = ({ data }) => {
-  const chartData = parseChartData(data);
+  const chartData = parseChartData(data)
 
   return (
     <div>
@@ -63,7 +62,7 @@ const SeasonalityChart = ({ data }) => {
           top: 0,
           bottom: 10,
           left: 0,
-          right: 0
+          right: 0,
         }}
       >
         <Bar dataKey="value" minPointSize={4} shape={<PillBar />}>
@@ -84,10 +83,10 @@ const SeasonalityChart = ({ data }) => {
         />
       </BarChart>
     </div>
-  );
-};
+  )
+}
 
 SeasonalityChart.propTypes = {
-  data: PropTypes.arrayOf(PropTypes.number)
-};
-export default SeasonalityChart;
+  data: PropTypes.arrayOf(PropTypes.number),
+}
+export default SeasonalityChart

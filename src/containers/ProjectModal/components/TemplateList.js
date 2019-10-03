@@ -1,45 +1,45 @@
-import React, { useState, useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { makeStyles } from '@material-ui/styles';
-import { inject, Observer } from 'mobx-react';
-import classNames from 'classnames';
-import List from '@material-ui/core/List';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemAvatar from '@material-ui/core/ListItemAvatar';
-import ListItemText from '@material-ui/core/ListItemText';
-import Avatar from '@material-ui/core/Avatar';
-import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
-import IconButton from '@material-ui/core/IconButton';
-import Menu from '@material-ui/core/Menu';
-import Fade from '@material-ui/core/Fade';
-import MenuItem from '@material-ui/core/MenuItem';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
-import DeleteIcon from '@material-ui/icons/Delete';
-import TilesIcon from 'components/SvgIcons/Tiles';
-import DashedBorderIcon from 'components/SvgIcons/DashedBorder';
-import ConfirmationDialog from 'components/ConfirmationDialog';
-import { compose } from 'recompose';
+import React, { useState, useEffect } from 'react'
+import PropTypes from 'prop-types'
+import { makeStyles } from '@material-ui/styles'
+import { inject, Observer } from 'mobx-react'
+import classNames from 'classnames'
+import List from '@material-ui/core/List'
+import ListItem from '@material-ui/core/ListItem'
+import ListItemAvatar from '@material-ui/core/ListItemAvatar'
+import ListItemText from '@material-ui/core/ListItemText'
+import Avatar from '@material-ui/core/Avatar'
+import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
+import IconButton from '@material-ui/core/IconButton'
+import Menu from '@material-ui/core/Menu'
+import Fade from '@material-ui/core/Fade'
+import MenuItem from '@material-ui/core/MenuItem'
+import MoreVertIcon from '@material-ui/icons/MoreVert'
+import DeleteIcon from '@material-ui/icons/Delete'
+import TilesIcon from 'components/SvgIcons/Tiles'
+import DashedBorderIcon from 'components/SvgIcons/DashedBorder'
+import ConfirmationDialog from 'components/ConfirmationDialog'
+import { compose } from 'recompose'
 
 const useStyles = makeStyles(theme => ({
   avatar: {
     backgroundColor: theme.standards.colors.gray[100],
     width: 40,
-    height: 40
+    height: 40,
   },
   listItem: {
     paddingLeft: 8,
-    border: '2px solid transparent'
+    border: '2px solid transparent',
   },
   scrollContainer: {
-    overflow: 'auto'
+    overflow: 'auto',
   },
   selectedItem: {
-    borderColor: theme.palette.primary.main
+    borderColor: theme.palette.primary.main,
   },
   leftIcon: {
-    marginRight: theme.spacing(2)
-  }
-}));
+    marginRight: theme.spacing(2),
+  },
+}))
 
 const TemplateList = ({
   value,
@@ -48,36 +48,36 @@ const TemplateList = ({
   viewStore,
   projectTemplateStore,
   onSelect,
-  deleteTemplate
+  deleteTemplate,
 }) => {
-  const classes = useStyles();
+  const classes = useStyles()
 
-  const [contextMenuTemplate, setContextMenuTemplate] = useState('');
-  const [templateContextMenuEl, setTemplateContextMenuEl] = useState(null);
+  const [contextMenuTemplate, setContextMenuTemplate] = useState('')
+  const [templateContextMenuEl, setTemplateContextMenuEl] = useState(null)
 
   useEffect(() => {
-    projectTemplateStore.getAll();
-  }, []);
+    projectTemplateStore.getAll()
+  }, [])
 
   const onSelectTemplate = template => {
-    onSelect && onSelect(template);
-  };
+    onSelect && onSelect(template)
+  }
 
-  const onMenuClose = () => setTemplateContextMenuEl(null);
+  const onMenuClose = () => setTemplateContextMenuEl(null)
   const onShowTemplateMenu = template => event => {
-    setContextMenuTemplate(template);
-    setTemplateContextMenuEl(event.currentTarget);
+    setContextMenuTemplate(template)
+    setTemplateContextMenuEl(event.currentTarget)
     // viewStore.setSelected(template);
     // viewStore.toggleProjectTemplateContextMenu(event.currentTarget);
-  };
+  }
   const confirmDeleteTemplate = async () => {
-    await deleteTemplate(contextMenuTemplate);
-    viewStore.toggleDeleteProjectTemplatePrompt();
+    await deleteTemplate(contextMenuTemplate)
+    viewStore.toggleDeleteProjectTemplatePrompt()
     if (contextMenuTemplate.id === value) {
-      onSelectTemplate(null);
+      onSelectTemplate(null)
     }
-    setTemplateContextMenuEl(null);
-  };
+    setTemplateContextMenuEl(null)
+  }
 
   return (
     <Observer>
@@ -86,7 +86,7 @@ const TemplateList = ({
           <List disablePadding>
             <ListItem
               className={classNames(classes.listItem, {
-                [classes.selectedItem]: !value
+                [classes.selectedItem]: !value,
               })}
               dense
               disableGutters
@@ -99,14 +99,14 @@ const TemplateList = ({
                 </Avatar>
               </ListItemAvatar>
               <ListItemText
-                primary={'Blank Project'}
-                secondary={'Start with an empty project'}
+                primary="Blank Project"
+                secondary="Start with an empty project"
               />
             </ListItem>
             {templates.map((template, index) => (
               <ListItem
                 className={classNames(classes.listItem, {
-                  [classes.selectedItem]: value === template.id
+                  [classes.selectedItem]: value === template.id,
                 })}
                 dense
                 disableGutters
@@ -154,8 +154,8 @@ const TemplateList = ({
           <ConfirmationDialog
             title={`Remove '${contextMenuTemplate &&
               contextMenuTemplate.name}'?`}
-            subheading={'Are you sure you want to remove this template?'}
-            destructive={true}
+            subheading="Are you sure you want to remove this template?"
+            destructive
             open={viewStore.isDeleteProjectTemplatePromptShown}
             onClose={viewStore.toggleDeleteProjectTemplatePrompt}
             onConfirm={confirmDeleteTemplate}
@@ -163,8 +163,8 @@ const TemplateList = ({
         </div>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 TemplateList.propTypes = {
   value: PropTypes.any,
@@ -173,14 +173,14 @@ TemplateList.propTypes = {
   projectTemplateStore: PropTypes.object,
   viewStore: PropTypes.object,
   onSelect: PropTypes.func,
-  deleteTemplate: PropTypes.func
-};
+  deleteTemplate: PropTypes.func,
+}
 
 const mapStateToProps = stores => ({
   projectTemplateStore: stores.projectTemplateStore,
   deleteTemplate: stores.projectTemplateStore.destroy,
   viewStore: stores.viewStore,
-  templates: stores.projectTemplateStore.items
-});
+  templates: stores.projectTemplateStore.items,
+})
 
-export default compose(inject(mapStateToProps))(TemplateList);
+export default compose(inject(mapStateToProps))(TemplateList)
