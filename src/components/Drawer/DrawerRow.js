@@ -52,9 +52,11 @@ const styles = theme => ({
     alignItems: 'center',
     paddingRight: theme.spacing(0.25),
   },
+  secondaryItem: {
+    marginRight: theme.spacing(1 / 4),
+  },
   actionIconButton: {
     padding: theme.spacing(1 / 2),
-    marginRight: theme.spacing(1 / 4),
   },
   actionIcon: {
     width: 18,
@@ -102,13 +104,13 @@ const Action = ({
   if (Component) {
     if (React.isValidElement(Component)) {
       component = React.cloneElement(Component, {
-        className: cn(classes.actionIconButton, className),
+        className: cn(classes.secondaryItem, className),
         ...props,
       })
     } else {
       component = (
         <Component
-          className={cn(classes.actionIconButton, className)}
+          className={cn(classes.secondaryItem, className)}
           {...props}
         />
       )
@@ -116,7 +118,7 @@ const Action = ({
   } else {
     component = (
       <IconButton
-        className={cn(classes.actionIconButton, className)}
+        className={cn(classes.secondaryItem, classes.actionIconButton, className)}
         {...props}
       >
         <Icon className={classes.actionIcon} />

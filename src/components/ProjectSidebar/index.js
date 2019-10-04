@@ -21,7 +21,7 @@ const useStyles = makeStyles(theme => ({
   },
   visibilityIcon: {
     opacity: 0.6,
-    marginLeft: theme.spacing(2),
+    marginRight: theme.spacing(0.5),
   },
   leftIcon: {
     marginRight: theme.spacing(2),
