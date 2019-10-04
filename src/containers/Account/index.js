@@ -79,60 +79,83 @@ class Account extends React.Component {
           position="absolute"
           className={classes.appBar}
           sidebar={
-            <DrawerSection
-              title={<FormattedMessage id="account.navigation.title" />}
-            >
-              <List disablePadding>
-                <ListItem
-                  button
-                  dense
-                  className={classes.listItem}
-                  component={AdapterNavLink}
-                  exact
-                  to="/account"
-                  onClick={this.onClick}
-                >
-                  <ListItemText
-                    disableTypography
-                    primary={
-                      <FormattedMessage id="account.navigation.profile" />
-                    }
-                  />
-                </ListItem>
+            <>
+              <DrawerSection
+                title={<FormattedMessage id="navigation.profile.title" />}
+              >
+                <List disablePadding>
+                  <ListItem
+                    button
+                    dense
+                    className={classes.listItem}
+                    component={AdapterNavLink}
+                    exact
+                    to="/account"
+                    onClick={this.onClick}
+                  >
+                    <ListItemText
+                      disableTypography
+                      primary={
+                        <FormattedMessage id="navigation.general.title" />
+                      }
+                    />
+                  </ListItem>
+                  <ListItem
+                    button
+                    dense
+                    className={classes.listItem}
+                    component={AdapterNavLink}
+                    to="/account/password"
+                    onClick={this.onClick}
+                  >
+                    <ListItemText
+                      disableTypography
+                      primary={
+                        <FormattedMessage id="navigation.password.title" />
+                      }
+                    />
+                  </ListItem>
+                </List>
+              </DrawerSection>
+              <DrawerSection
+                title={<FormattedMessage id="navigation.account.title" />}
+              >
+                <List disablePadding>
+                  <ListItem
+                    button
+                    dense
+                    className={classes.listItem}
+                    component={AdapterNavLink}
+                    exact
+                    to="/admin/users"
+                    onClick={this.onClick}
+                  >
+                    <ListItemText
+                      disableTypography
+                      primary={
+                        <FormattedMessage id="navigation.users.title" />
+                      }
+                    />
+                  </ListItem>
 
-                <ListItem
-                  button
-                  dense
-                  className={classes.listItem}
-                  component={AdapterNavLink}
-                  to="/account/settings"
-                  onClick={this.onClick}
-                >
-                  <ListItemText
-                    disableTypography
-                    primary={
-                      <FormattedMessage id="account.navigation.settings" />
-                    }
-                  />
-                </ListItem>
-
-                <ListItem
-                  button
-                  dense
-                  className={classes.listItem}
-                  component={AdapterNavLink}
-                  to="/account/password"
-                  onClick={this.onClick}
-                >
-                  <ListItemText
-                    disableTypography
-                    primary={
-                      <FormattedMessage id="account.navigation.password" />
-                    }
-                  />
-                </ListItem>
-              </List>
-            </DrawerSection>
+                  <ListItem
+                    button
+                    dense
+                    className={classes.listItem}
+                    component={AdapterNavLink}
+                    to="/admin/settings"
+                    onClick={this.onClick}
+                  >
+                    <ListItemText
+                      disableTypography
+                      primary={
+                        <FormattedMessage id="navigation.settings.title" />
+                      }
+                    />
+                  </ListItem>
+                </List>
+              </DrawerSection>
+            </>
           }
         />
 

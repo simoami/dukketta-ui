@@ -176,7 +176,7 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
             <Divider />
             <MenuItem component={Link} to="/account" onClick={handleClose}>
               <AccountCircleIcon className={classes.leftIcon} />
-              <FormattedMessage id="account.navigation.profile" />
+              <FormattedMessage id="navigation.profile.title" />
               {profile && !profile.emailVerified && (
                 <div className={classes.badge}>Unverified</div>
               )}
@@ -187,19 +187,19 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
               onClick={handleClose}
             >
               <SettingsIcon className={classes.leftIcon} />
-              <FormattedMessage id="account.navigation.settings" />
+              <FormattedMessage id="navigation.settings.title" />
             </MenuItem>
             <Divider />
             {hasMultipleAccounts && (
               <MenuItem onClick={gotoSwitchAccounts}>
                 <BusinessIcon className={classes.leftIcon} />
-                <FormattedMessage id="account.navigation.switchAccount" />
+                <FormattedMessage id="navigation.switchAccount.title" />
               </MenuItem>
             )}
             <Divider />
             <MenuItem onClick={handleLogout}>
               <ExitToAppIcon className={classes.leftIcon} />
-              <FormattedMessage id="account.navigation.logout" />
+              <FormattedMessage id="navigation.logout.title" />
             </MenuItem>
           </Menu>
 
