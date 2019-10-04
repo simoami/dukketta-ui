@@ -73,21 +73,21 @@ const ProjectSidebar = ({
 
   const loadData = id => {
     id && groupStore.getAll(id)
-  };
+  }
 
   const onAddEntity = () => {
     viewStore.setSelected(null)
     viewStore.toggleCreateEntityDialog()
-  };
+  }
 
   const onAddFlow = () => {
     viewStore.setSelected(null)
     viewStore.toggleCreateFlowDialog()
-  };
+  }
 
   const onAddGroup = () => {
     viewStore.toggleCreateGroupDialog()
-  };
+  }
 
   const entitiesActions = [{ tooltip: 'Add Entity', onClick: onAddEntity }]
 
@@ -165,7 +165,7 @@ const ProjectSidebar = ({
       )}
     </Observer>
   )
-};
+}
 
 ProjectSidebar.propTypes = {
   project: PropTypes.object,

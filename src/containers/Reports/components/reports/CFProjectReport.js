@@ -24,29 +24,29 @@ const styles = () => ({
   loading: {
     position: 'absolute',
     top: '45%',
-    left: 'calc(50% - 12px)'
-  }
+    left: 'calc(50% - 12px)',
+  },
 })
 const mapStateToProps = stores => ({
   report: stores.reportStore.cfReport,
   reportLoading: stores.reportStore.cfReportLoading,
   error: stores.reportStore.error,
   getReport: stores.reportStore.getCFReport,
-  config: stores.reportStore.config
+  config: stores.reportStore.config,
 })
 
 @inject(mapStateToProps)
 @observer
 class CFProjectReport extends React.Component {
-  componentDidMount() {
+  componentDidMount () {
     this.loadData()
   }
 
-  componentDidUpdate(prevProps) {
+  componentDidUpdate (prevProps) {
     const {
       projectId: prevProjectId,
       period: prevPeriod,
-      scope: prevScope
+      scope: prevScope,
     } = prevProps
     const { projectId, period, scope } = this.props
     if (
@@ -69,9 +69,9 @@ class CFProjectReport extends React.Component {
       fiscalStartMonth,
       currency,
       period,
-      config
+      config,
     } = this.props
-    const date = new Date(report.date + '.000Z')
+    const date = new Date(`${report.date}.000Z`)
     const duration = Math.round(report.duration / 10) / 100
     const entries = report.data
     const labels = report.dataLabels
@@ -101,11 +101,11 @@ class CFProjectReport extends React.Component {
           Generated <FormattedDate value={date} format="report-date-time" /> in{' '}
           {duration}s
         </ReportFooter>
-      </React.Fragment>
+      </>
     )
   }
 
-  render() {
+  render () {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
@@ -113,7 +113,7 @@ class CFProjectReport extends React.Component {
       description: 'Please try again.',
       image: <BrokenReportImage />,
       imageWidth: 80,
-      imageHeight: 80
+      imageHeight: 80,
     }
 
     return (
@@ -139,7 +139,7 @@ CFProjectReport.propTypes = {
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 }
 
 export default withStyles(styles)(CFProjectReport)

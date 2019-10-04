@@ -43,7 +43,7 @@ const FormattedNumeral = ({ value, config }) => {
 
 FormattedNumeral.propTypes = {
   value: PropTypes.number.isRequired,
-  config: PropTypes.object.isRequired
+  config: PropTypes.object.isRequired,
 }
 
 export default FormattedNumeral

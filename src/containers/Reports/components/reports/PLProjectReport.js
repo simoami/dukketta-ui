@@ -24,8 +24,8 @@ const styles = () => ({
   loading: {
     position: 'absolute',
     top: '45%',
-    left: 'calc(50% - 12px)'
-  }
+    left: 'calc(50% - 12px)',
+  },
 })
 
 const mapStateToProps = stores => ({
@@ -33,21 +33,21 @@ const mapStateToProps = stores => ({
   reportLoading: stores.reportStore.plReportLoading,
   error: stores.reportStore.error,
   getReport: stores.reportStore.getPLReport,
-  config: stores.reportStore.config
+  config: stores.reportStore.config,
 })
 
 @inject(mapStateToProps)
 @observer
 class PLProjectReport extends React.Component {
-  componentDidMount() {
+  componentDidMount () {
     this.loadData()
   }
 
-  componentDidUpdate(prevProps) {
+  componentDidUpdate (prevProps) {
     const {
       projectId: prevProjectId,
       period: prevPeriod,
-      scope: prevScope
+      scope: prevScope,
     } = prevProps
     const { projectId, period, scope } = this.props
     if (
@@ -70,10 +70,10 @@ class PLProjectReport extends React.Component {
       fiscalStartMonth,
       currency,
       period,
-      config
+      config,
     } = this.props
     const entries = report.data
-    const date = new Date(report.date + '.000Z')
+    const date = new Date(`${report.date}.000Z`)
     const duration = Math.round(report.duration / 10) / 100
     const labels = report.dataLabels
     const range =
@@ -102,11 +102,11 @@ class PLProjectReport extends React.Component {
           Generated <FormattedDate value={date} format="report-date-time" /> in{' '}
           {duration}s
         </ReportFooter>
-      </React.Fragment>
+      </>
     )
   }
 
-  render() {
+  render () {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
@@ -114,7 +114,7 @@ class PLProjectReport extends React.Component {
       description: 'Please try again.',
       image: <BrokenReportImage />,
       imageWidth: 80,
-      imageHeight: 80
+      imageHeight: 80,
     }
 
     return (
@@ -140,7 +140,7 @@ PLProjectReport.propTypes = {
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 }
 
 export default withStyles(styles)(PLProjectReport)

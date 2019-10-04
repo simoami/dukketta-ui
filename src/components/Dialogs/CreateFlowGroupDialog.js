@@ -15,7 +15,7 @@ const CreateFlowGroupDialog = ({
       name,
       entityId,
     }).then(viewStore.toggleCreateGroupDialog)
-  };
+  }
 
   return (
     <FieldDialog
