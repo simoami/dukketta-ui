@@ -181,7 +181,7 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
                 <div className={classes.badge}>Unverified</div>
               )}
             </MenuItem>
-            <MenuItem
+            {/* <MenuItem
               component={Link}
               to="/account/settings"
               onClick={handleClose}
@@ -189,7 +189,7 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
               <SettingsIcon className={classes.leftIcon} />
               <FormattedMessage id="navigation.settings.title" />
             </MenuItem>
-            <Divider />
+            <Divider /> */}
             {hasMultipleAccounts && (
               <MenuItem onClick={gotoSwitchAccounts}>
                 <BusinessIcon className={classes.leftIcon} />
