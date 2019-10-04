@@ -2,8 +2,7 @@
  * NotificationBar
  */
 
-import React, { useEffect } from 'react'
-import ReactDOM from 'react-dom'
+import React, { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import cn from 'classnames'
 import { makeStyles } from '@material-ui/styles'
@@ -52,6 +51,7 @@ const NotificationBar = ({
   onClose,
 }) => {
   const classes = useStyles()
+  const barEl = useRef(null)
   let closeTimer
   useEffect(() => {
     if (typeof timeout === 'number') {
@@ -65,7 +65,7 @@ const NotificationBar = ({
 
   const handleClose = () => {
     let closingTimeout
-    const currentElem = ReactDOM.findDOMNode(this)
+    const currentElem = barEl.current
     const animationClose = () => {
       currentElem.style.display = 'none'
       clearTimeout(closingTimeout)
@@ -107,6 +107,7 @@ const NotificationBar = ({
   return (
     <div
       id={id}
+      ref={barEl}
       className={cn(classes.root, classNames, {
         [classes.variantDefault]: variant === 'default',
         [classes.variantBoxed]: variant === 'boxed',

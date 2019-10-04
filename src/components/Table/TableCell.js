@@ -493,37 +493,6 @@ class TableCell extends React.Component {
     }
   };
 
-  createEventDTO = (gridEvents, columnEvents, onColumnEvent) => {
-    const allEvents = Object.assign({}, gridEvents)
-
-    for (const eventKey in columnEvents) {
-      if (columnEvents.hasOwnProperty(eventKey)) {
-        const eventInfo = {
-          idx: this.props.idx,
-          rowIdx: this.props.rowIdx,
-          rowId: this.props.rowData[this.props.cellMetaData.rowKey],
-          name: eventKey,
-        }
-        const eventCallback = this.createColumEventCallBack(
-          onColumnEvent,
-          eventInfo
-        )
-
-        if (allEvents.hasOwnProperty(eventKey)) {
-          const currentEvent = allEvents[eventKey]
-          allEvents[eventKey] = this.createCellEventCallBack(
-            currentEvent,
-            eventCallback
-          )
-        } else {
-          allEvents[eventKey] = eventCallback
-        }
-      }
-    }
-
-    return allEvents
-  };
-
   getEvents = () => {
     const columnEvents = this.props.column
       ? Object.assign({}, this.props.column.events)
@@ -542,7 +511,8 @@ class TableCell extends React.Component {
       return gridEvents
     }
 
-    return this.createEventDTO(gridEvents, columnEvents, onColumnEvent)
+    // return this.createEventDTO(gridEvents, columnEvents, onColumnEvent)
+    return null
   };
 
   getKnownDivProps = () => {

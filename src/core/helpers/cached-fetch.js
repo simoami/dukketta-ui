@@ -1,5 +1,3 @@
-import url from 'url'
-
 const cache = new Map()
 const ttl = 5000
 
@@ -18,7 +16,7 @@ export function cachingFetch (input, init) {
   const forced = init && init.force === true
   const req = new Request(input, init)
   const now = new Date().getTime()
-  const urlPath = url.parse(req.url).path
+  const urlPath = new URL(req.url).pathname
   const cached = cache.get(urlPath)
   const canCache = req.method === 'GET' && !forced
 

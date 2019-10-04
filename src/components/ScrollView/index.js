@@ -1,91 +1,76 @@
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
-import { findDOMNode } from 'react-dom'
-import classnames from 'classnames'
+import cn from 'classnames'
 
 /**
  * Scrollable Container
  */
-export default class ScrollView extends React.PureComponent {
-  static defaultProps = { horizontal: false, initialScrollPos: 0 };
+const ScrollView = ({ className, styles, children, horizontal = false, initialScrollPos = 0, onScroll }) => {
+  const [scrollPos, setScrollPos] = useState(initialScrollPos)
+  const scrollEl = useRef()
 
-  static propTypes = {
-    // width: PropTypes.any,
-    // height: PropTypes.any,
-    horizontal: PropTypes.bool,
-    initialScrollPos: PropTypes.number,
-  };
-
-  constructor (props, context) {
-    super(props, context)
-    this.state = { scrollPos: props.initialScrollPos }
+  const _onScroll = event => {
+    const scrollPos = horizontal ? event.currentTarget.scrollLeft : event.currentTarget.scrollTop
+    // fire a custom onScroll if provided
+    onScroll && onScroll(scrollPos)
+    setScrollPos(scrollPos)
   }
 
-  _onScroll = event => {
-    const scrollPos = this.props.horizontal ? event.currentTarget.scrollLeft : event.currentTarget.scrollTop
-    // fire a custom onScroll if provided
-    if (this.props.onScroll) {
-      this.props.onScroll(scrollPos)
-    }
-    this.setState({ scrollPos: scrollPos })
-  };
+  // const scrollToStart = () => {
+  //   setScrollPos('start')
+  // }
 
-  scrollToStart = () => {
-    this.setState({ scrollPos: 'start' })
-  };
+  // const scrollToEnd = () => {
+  //   setScrollPos('end')
+  // }
 
-  scrollToEnd = () => {
-    this.setState({ scrollPos: 'end' })
-  };
+  // const getScrollPosition = () => scrollPos
 
-  getScrollPosition = () => this.state.scrollPos;
+  // const scrollTo = (pos) => {
+  //   setScrollPos(pos)
+  // }
 
-  scrollTo = (scrollPosition) => {
-    this.setState({ scrollPos: scrollPosition })
-  };
-
-  componentWillUpdate = () => {
-    if (this.state.scrollPos === 'end') {
-      const DOMNode = findDOMNode(this)
-
-      if (this.props.horizontal) {
+  useEffect(() => {
+    const DOMNode = scrollEl.current
+    if (scrollPos === 'end') {
+      if (horizontal) {
         DOMNode.scrollLeft = DOMNode.scrollWidth - DOMNode.offsetWidth
-        this.setState({ scrollPos: DOMNode.scrollLeft })
+        setScrollPos(DOMNode.scrollLeft)
       } else {
         DOMNode.scrollTop = DOMNode.scrollHeight - DOMNode.offsetHeight
-        this.setState({ scrollPos: DOMNode.scrollTop })
+        setScrollPos(DOMNode.scrollTop)
       }
-    } else if (this.state.scrollPos === 'start') {
-      const DOMNode = findDOMNode(this)
-
-      if (this.props.horizontal) {
+    } else if (scrollPos === 'start') {
+      if (horizontal) {
         DOMNode.scrollLeft = 0
       } else {
         DOMNode.scrollTop = 0
       }
-
-      this.setState({ scrollPos: 0 })
+      setScrollPos(0)
     }
-  };
+  }, [scrollPos])
 
-  render () {
-    const props = this.props
-
-    const styles = {
-      overflowY: props.horizontal ? 'hidden' : 'auto',
-      overflowX: props.horizontal ? 'auto' : 'hidden',
-    }
-
-    const { className, children } = props
-
-    return (
-      <div
-        className={classnames('scroll', className)}
-        style={{ ...styles, ...props.style }}
-        onScroll={this._onScroll}
-      >
-        {children}
-      </div>
-    )
-  }
+  return (
+    <div
+      ref={scrollEl}
+      className={cn('scroll', className)}
+      style={{
+        overflowY: horizontal ? 'hidden' : 'auto',
+        overflowX: horizontal ? 'auto' : 'hidden',
+        ...styles,
+      }}
+      onScroll={_onScroll}
+    >
+      {children}
+    </div>
+  )
 }
+
+ScrollView.propTypes = {
+  // width: PropTypes.any,
+  // height: PropTypes.any,
+  horizontal: PropTypes.bool,
+  initialScrollPos: PropTypes.number,
+}
+
+export default ScrollView
