@@ -1,38 +1,38 @@
-import React from 'react';
-import MuiDrawer from '@material-ui/core/Drawer';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import { inject } from 'mobx-react';
-import blueGrey from '@material-ui/core/colors/blueGrey';
-import IconButton from '@material-ui/core/IconButton';
-import CloseIcon from '@material-ui/icons/Close';
+import React from 'react'
+import MuiDrawer from '@material-ui/core/Drawer'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import { inject } from 'mobx-react'
+import blueGrey from '@material-ui/core/colors/blueGrey'
+import IconButton from '@material-ui/core/IconButton'
+import CloseIcon from '@material-ui/icons/Close'
 
 /* component styles */
 const styles = theme => ({
   drawerPaper: {
     backgroundColor: theme.standards.colors.gray[300],
     // padding: '0 15px',
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
   },
   drawerPaperAnchor: {
-    borderRight: 0
+    borderRight: 0,
   },
   drawerSections: {
     '& > .drawer-section:first-child': {
       paddingTop: 14,
-      paddingBottom: 14
+      paddingBottom: 14,
     },
     '& > .drawer-section:not(first-child)': {
       paddingTop: 8,
-      paddingBottom: 8
+      paddingBottom: 8,
     },
     '& > .drawer-section:not(:last-child)': {
-      borderBottom: `1px solid ${theme.palette.divider}`
-    }
+      borderBottom: `1px solid ${theme.palette.divider}`,
+    },
   },
   gutters: {
     paddingLeft: theme.spacing(3),
-    paddingRight: theme.spacing(3)
+    paddingRight: theme.spacing(3),
   },
   toolbar: {
     display: 'flex',
@@ -40,27 +40,28 @@ const styles = theme => ({
     paddingLeft: theme.spacing(1 / 2),
     backgroundColor: theme.palette.primary.main,
     color: blueGrey[200],
-    minHeight: theme.mixins.toolbar.minHeight
+    minHeight: theme.mixins.toolbar.minHeight,
   },
   icon: {
-    //fontSize: 20
-  }
-});
+    // fontSize: 20
+  },
+})
 
 @inject('viewStore')
 class Drawer extends React.PureComponent {
   onClose = () => {
-    this.props.viewStore.toggleMobileDrawer();
+    this.props.viewStore.toggleMobileDrawer()
   };
-  render() {
+
+  render () {
     /* eslint-disable no-unused-vars */
-    const { children, classes, variant, viewStore, ...props } = this.props;
+    const { children, classes, variant, viewStore, ...props } = this.props
 
     return (
       <MuiDrawer
         classes={{
           paper: classes.drawerPaper,
-          paperAnchorDockedLeft: classes.drawerPaperAnchor
+          paperAnchorDockedLeft: classes.drawerPaperAnchor,
         }}
         variant={variant}
         {...props}
@@ -78,16 +79,16 @@ class Drawer extends React.PureComponent {
         </div>
         <div className={classes.drawerSections}>{children}</div>
       </MuiDrawer>
-    );
+    )
   }
 }
 
 Drawer.propTypes = {
-  classes: PropTypes.object.isRequired
-};
+  classes: PropTypes.object.isRequired,
+}
 
 Drawer.defaultProps = {
-  width: 240
-};
+  width: 240,
+}
 
-export default withStyles(styles, { name: 'Drawer' })(Drawer);
+export default withStyles(styles, { name: 'Drawer' })(Drawer)

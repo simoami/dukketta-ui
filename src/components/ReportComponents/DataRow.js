@@ -6,57 +6,56 @@ import Collapse from '@material-ui/core/Collapse'
 import ExpandMore from '@material-ui/icons/ExpandMore'
 import IconButton from '@material-ui/core/IconButton'
 import { fade } from '@material-ui/core/styles/colorManipulator'
-
 import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
-import { Consumer } from './ReportConfigContext'
 import FormattedNumeral from 'components/FormattedNumeral'
+import { Consumer } from './ReportConfigContext'
 
 const useStyles = makeStyles(theme => ({
   root: {
-    display: 'table'
+    display: 'table',
   },
   content: {
     paddingTop: theme.spacing(1 / 2),
     paddingBottom: theme.spacing(1 / 2),
     paddingLeft: theme.spacing(1),
     paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap'
+    whiteSpace: 'nowrap',
   },
   title: {
     textOverflow: 'ellipsis',
     overflow: 'hidden',
     width: 'calc(100% - 16px)',
     display: 'inline-block',
-    verticalAlign: 'middle'
+    verticalAlign: 'middle',
   },
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
-    paddingLeft: theme.spacing(1)
+    paddingLeft: theme.spacing(1),
   },
   column: {
     display: 'inline-block',
     textAlign: 'center',
-    minWidth: 70
+    minWidth: 70,
   },
   indentBase: {
-    marginLeft: theme.spacing(2)
+    marginLeft: theme.spacing(2),
   },
   expandButton: {
     padding: theme.spacing(1 / 2),
     marginLeft: -theme.spacing(3.5),
-    marginRight: theme.spacing(0.5)
+    marginRight: theme.spacing(0.5),
   },
   icon: {
     transition: '.15s transform ease-in-out',
     width: 16,
-    height: 16
+    height: 16,
   },
   iconCollapsed: {
-    transform: 'rotate(-90deg)'
-  }
+    transform: 'rotate(-90deg)',
+  },
 }))
 
 const indentSpacing = 24
@@ -68,7 +67,7 @@ const DataRow = ({
   indent,
   theme,
   data,
-  children
+  children,
 }) => {
   const classes = useStyles()
   const [expanded, setExpanded] = useState(false)
@@ -79,7 +78,7 @@ const DataRow = ({
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: settings.columnWidth
+          width: settings.columnWidth,
         }}
       >
         <FormattedNumeral value={value} config={settings.config} />
@@ -100,7 +99,7 @@ const DataRow = ({
             backgroundColor: fade(
               theme.standards.colors.gray[300],
               indent * 0.2
-            )
+            ),
           }}
         >
           <div className={classes.content}>
@@ -116,7 +115,7 @@ const DataRow = ({
                   >
                     <ExpandMore
                       className={classNames(classes.icon, {
-                        [classes.iconCollapsed]: !expanded
+                        [classes.iconCollapsed]: !expanded,
                       })}
                     />
                   </IconButton>
@@ -142,19 +141,19 @@ const DataRow = ({
 DataRow.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
   indent: PropTypes.number,
-  data: PropTypes.arrayOf(PropTypes.number)
+  data: PropTypes.arrayOf(PropTypes.number),
 }
 
 DataRow.defaultProps = {
   indent: 0,
   titleWidth: 200,
-  data: []
+  data: [],
 }
 
 export default withTheme(DataRow)

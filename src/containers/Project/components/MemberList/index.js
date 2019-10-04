@@ -1,17 +1,17 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { inject, Observer } from 'mobx-react';
-import { makeStyles } from '@material-ui/styles';
-import Typography from '@material-ui/core/Typography';
-import List from '@material-ui/core/List';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { inject, Observer } from 'mobx-react'
+import { makeStyles } from '@material-ui/styles'
+import Typography from '@material-ui/core/Typography'
+import List from '@material-ui/core/List'
 // import CloseIcon from '@material-ui/icons/Close';
-import PersonIcon from '@material-ui/icons/Person';
-import DrawerRow from 'components/Drawer/DrawerRow';
+import PersonIcon from '@material-ui/icons/Person'
+import DrawerRow from 'components/Drawer/DrawerRow'
 
 const useStyles = makeStyles(theme => ({
   avatarContainer: {
-    minWidth: 32
+    minWidth: 32,
   },
   avatar: {
     width: 24,
@@ -21,15 +21,15 @@ const useStyles = makeStyles(theme => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 3,
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   role: {
-    marginLeft: theme.spacing(1)
-  }
-}));
+    marginLeft: theme.spacing(1),
+  },
+}))
 
 const MemberList = ({ project, onDelete }) => {
-  const classes = useStyles();
+  const classes = useStyles()
 
   return (
     <Observer>
@@ -47,25 +47,21 @@ const MemberList = ({ project, onDelete }) => {
                 }
                 // button={!m.isOwner}
                 disableGutters
-                action={
-                  m.isOwner
-                    ? {
-                      component: (
-                        <Typography
-                          variant="overline"
-                          className={classes.role}
-                        >
-                          {m.isOwner && 'Owner'}
-                        </Typography>
-                      )
-                    }
-                    : {
-                      tooltip: 'Remove from project',
-                      // className: 'show-on-hover',
-                      // icon: CloseIcon,
-                      onClick: onDelete
-                    }
-                }
+                action={m.isOwner ? {
+                  component: (
+                    <Typography
+                      variant="overline"
+                      className={classes.role}
+                    >
+                      {m.isOwner && 'Owner'}
+                    </Typography>
+                  ),
+                } : {
+                  tooltip: 'Remove from project',
+                  // className: 'show-on-hover',
+                  // icon: CloseIcon,
+                  onClick: onDelete,
+                }}
                 onClick={() => {}}
               />
 
@@ -102,15 +98,15 @@ const MemberList = ({ project, onDelete }) => {
         </List>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 MemberList.propTypes = {
-  project: PropTypes.object
-};
+  project: PropTypes.object,
+}
 
 const mapStateToProps = stores => ({
-  project: stores.projectStore.item
-});
+  project: stores.projectStore.item,
+})
 
-export default compose(inject(mapStateToProps))(MemberList);
+export default compose(inject(mapStateToProps))(MemberList)

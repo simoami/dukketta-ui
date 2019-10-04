@@ -1,17 +1,17 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
-import { withStyles } from '@material-ui/core/styles';
-import Typography from '@material-ui/core/Typography';
-import CircularProgress from '@material-ui/core/CircularProgress';
+import React from 'react'
+import PropTypes from 'prop-types'
+import classNames from 'classnames'
+import { withStyles } from '@material-ui/core/styles'
+import Typography from '@material-ui/core/Typography'
+import CircularProgress from '@material-ui/core/CircularProgress'
 
 const styles = theme => {
-  const unit = theme.spacing(1);
-  const columnWidth = unit * 8;
-  const gutter = unit * 2;
+  const unit = theme.spacing(1)
+  const columnWidth = unit * 8
+  const gutter = unit * 2
 
-  const wideContainerWidth = columnWidth * 6 + gutter * 5;
-  const narrowContainerWidth = columnWidth * 4 + gutter * 3;
+  const wideContainerWidth = columnWidth * 6 + gutter * 5
+  const narrowContainerWidth = columnWidth * 4 + gutter * 3
 
   return {
     actionsContainer: {
@@ -21,39 +21,39 @@ const styles = theme => {
       // paddingLeft: 5 * theme.spacing(1),
       marginBottom: theme.spacing(1),
       '& > *:not(:last-child)': {
-        marginRight: theme.spacing(1)
-      }
+        marginRight: theme.spacing(1),
+      },
     },
     wideContainer: {
       margin: '20vh auto 0',
       textAlign: 'center',
-      maxWidth: wideContainerWidth
+      maxWidth: wideContainerWidth,
     },
     narrowContainer: {
       margin: '15vh auto 0',
       textAlign: 'center',
-      maxWidth: narrowContainerWidth
+      maxWidth: narrowContainerWidth,
     },
     header: {
       marginTop: 0,
-      marginBottom: unit * 2
+      marginBottom: unit * 2,
     },
     description: {
       marginTop: 0,
-      marginBottom: unit * 3
+      marginBottom: unit * 3,
     },
     image: {
       maxWidth: props => props.maxWidth,
       maxHeight: props => props.maxHeight,
       margin: `0 auto ${unit * 4}px`,
-      display: 'block'
+      display: 'block',
     },
     spinnerContainer: {
       // marginLeft: unit * 2,
-      width: unit * 3
-    }
-  };
-};
+      width: unit * 3,
+    },
+  }
+}
 
 const EmptyState = ({
   classes,
@@ -81,9 +81,9 @@ const EmptyState = ({
           {isLoading && <CircularProgress color="inherit" size={24} />}
         </div>
       </div>
-    ) : null;
+    ) : null
 
-  let image = null;
+  let image = null
   if (imageProp && React.isValidElement(imageProp)) {
     image = React.cloneElement(imageProp, {
       className: classNames(classes.image, imageProp.props.className),
@@ -91,9 +91,9 @@ const EmptyState = ({
         width: imageWidth,
         height: imageHeight,
         maxWidth: maxImageWidth,
-        maxHeight: maxImageHeight
-      }
-    });
+        maxHeight: maxImageHeight,
+      },
+    })
   }
 
   return (
@@ -125,8 +125,8 @@ const EmptyState = ({
       {actionsContainer}
       {tertiaryAction}
     </div>
-  );
-};
+  )
+}
 
 EmptyState.propTypes = {
   /** Title that briefly describes the page to the user. */
@@ -154,7 +154,7 @@ EmptyState.propTypes = {
   /** Button with link to some external resource like documentation or tutorial, it will be opened in a new tab. */
   tertiaryAction: PropTypes.element,
   /** Shows spinner next to the action buttons. Primary and secondary action buttons are disabled when this prop is set to true. */
-  isLoading: PropTypes.bool
-};
+  isLoading: PropTypes.bool,
+}
 
-export default withStyles(styles, { name: 'EmptyState' })(EmptyState);
+export default withStyles(styles, { name: 'EmptyState' })(EmptyState)

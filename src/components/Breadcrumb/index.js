@@ -1,2 +1,2 @@
-export { default } from './Breadcrumb';
-export { default as BreadcrumbItem } from './BreadcrumbItem';
+export { default } from './Breadcrumb'
+export { default as BreadcrumbItem } from './BreadcrumbItem'

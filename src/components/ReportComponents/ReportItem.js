@@ -5,7 +5,7 @@ import DataRow from 'components/ReportComponents/DataRow'
 import FlowRow from 'components/ReportComponents/FlowRow'
 import SectionSubtotalRow from 'components/ReportComponents/SectionSubtotalRow'
 
-export default function ReportItem({ report, level = 0 }) {
+export default function ReportItem ({ report, level = 0 }) {
   if (report.type === 'category') {
     return (
       <Group

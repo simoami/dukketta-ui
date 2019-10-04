@@ -1,11 +1,11 @@
-import React from 'react';
-import { makeStyles } from '@material-ui/styles';
-import { FormattedNumber } from 'react-intl';
-import Paper from '@material-ui/core/Paper';
-import Typography from '@material-ui/core/Typography';
-import Grid from '@material-ui/core/Grid';
-import Divider from '@material-ui/core/Divider';
-import numeral from 'numeral';
+import React from 'react'
+import { makeStyles } from '@material-ui/styles'
+import { FormattedNumber } from 'react-intl'
+import Paper from '@material-ui/core/Paper'
+import Typography from '@material-ui/core/Typography'
+import Grid from '@material-ui/core/Grid'
+import Divider from '@material-ui/core/Divider'
+import numeral from 'numeral'
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -15,53 +15,53 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend
-} from 'recharts';
-import { CustomTooltip } from 'core/helpers/charts';
+  Legend,
+} from 'recharts'
+import { CustomTooltip } from 'core/helpers/charts'
 
-const ZERO_PLACEHOLDER = '—';
+const ZERO_PLACEHOLDER = '—'
 
 const useStyles = makeStyles(theme => ({
   bigNumber: {
-    fontFamily: theme.typography.number.fontFamily
+    fontFamily: theme.typography.number.fontFamily,
   },
   divider: {
-    margin: theme.spacing(1, 0)
-  }
-}));
+    margin: theme.spacing(1, 0),
+  },
+}))
 
 const BigNumber = ({ value, zero, format }) => {
-  const classes = useStyles();
-  let f = format;
+  const classes = useStyles()
+  let f = format
 
   if (format === 'currency') {
-    f = '($0,0.00)';
+    f = '($0,0.00)'
   } else if (format === 'currency-auto') {
-    f = '($0[.]00a)';
+    f = '($0[.]00a)'
   } else if (format === 'percent') {
-    f = '(0[.]00%)';
+    f = '(0[.]00%)'
   } else if (format === 'percent-unit') {
-    f = '(0[.]000%)';
+    f = '(0[.]000%)'
   }
   return (
     <Typography variant="h5" className={classes.bigNumber}>
-      {value > 0 || typeof zero == 'undefined'
+      {value > 0 || typeof zero === 'undefined'
         ? numeral(value).format(f)
         : zero}
     </Typography>
-  );
-};
+  )
+}
 
-const DollarAmount = v => <FormattedNumber value={v} format="currency" />;
+const DollarAmount = v => <FormattedNumber value={v} format="currency" />
 
 const getLoanChartSeries = schedule => {
   return schedule.map((s, index) => ({
     Principal: s.principal,
     Interest: s.interestAccrued,
     Balance: s.balance,
-    name: `M${index + 1}`
-  }));
-};
+    name: `M${index + 1}`,
+  }))
+}
 
 const customTickLabel = ({ x, y, payload: { value } }) => {
   return (
@@ -71,27 +71,26 @@ const customTickLabel = ({ x, y, payload: { value } }) => {
         y={0}
         dy={12}
         fontSize={10}
-        textAnchor="end"
         fill="#666"
         textAnchor="middle"
       >
         {value}
       </text>
     </g>
-  );
-};
+  )
+}
 
-export default function LoanPreview({ data, ...props }) {
-  const classes = useStyles();
-  let {
+export default function LoanPreview ({ data, ...props }) {
+  const classes = useStyles()
+  const {
     periodInterestRate = 0,
     // monthlyInterestRate = 0,
     totalInterest = 0,
     periodPayment = 0,
     totalPayments = 0,
-    schedule = []
-  } = data || {};
-  const loanChartSeries = getLoanChartSeries(schedule);
+    schedule = [],
+  } = data || {}
+  const loanChartSeries = getLoanChartSeries(schedule)
 
   return (
     <Paper {...props}>
@@ -187,12 +186,11 @@ export default function LoanPreview({ data, ...props }) {
             dot={false}
             isAnimationActive={false}
             activeDot={{ r: 3 }}
-            dot={false}
             strokeWidth={2}
             formatter={DollarAmount}
           />
         </ComposedChart>
       </ResponsiveContainer>
     </Paper>
-  );
+  )
 }

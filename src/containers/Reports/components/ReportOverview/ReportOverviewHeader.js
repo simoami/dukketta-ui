@@ -19,20 +19,20 @@ const styles = theme => ({
   avatar: {
     backgroundColor: green[400],
     width: 40,
-    height: 40
+    height: 40,
   },
   listItem: {
-    padding: '0 0 4px 4px'
+    padding: '0 0 4px 4px',
   },
   summaryHeader: {
-    marginBottom: theme.spacing(2)
+    marginBottom: theme.spacing(2),
   },
   title: {
-    lineHeight: 1.2
+    lineHeight: 1.2,
   },
   metricsBlock: {
     display: 'flex',
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
   },
   metricWidget: {
     display: 'flex',
@@ -44,37 +44,37 @@ const styles = theme => ({
     boxShadow: '0 0px 2px rgba(0,0,0,0.1)',
     backgroundColor: theme.palette.common.white,
     '&:first-child': {
-      marginLeft: 0
+      marginLeft: 0,
     },
     [theme.breakpoints.down('xs')]: {
-      width: '50%'
-    }
+      width: '50%',
+    },
   },
   metricWidgetLabel: {
     textTransform: 'uppercase',
     fontSize: theme.typography.pxToRem(10),
-    fontWeight: 500
+    fontWeight: 500,
   },
   metricWidgetValue: {
-    lineHeight: 1.5
+    lineHeight: 1.5,
   },
   widgetIcon: {
     color: fade(theme.palette.text.secondary, 0.2),
     marginLeft: -theme.spacing(1),
     marginRight: theme.spacing(1),
     width: 32,
-    height: 32
-  }
+    height: 32,
+  },
 })
 
 const mapStateToProps = stores => ({
-  project: stores.projectStore.item
+  project: stores.projectStore.item,
 })
 
 @inject(mapStateToProps)
 @observer
 class ReportOverviewHeader extends React.Component {
-  render() {
+  render () {
     const { classes, project } = this.props
 
     // const currency = 'usd';
@@ -157,7 +157,7 @@ class ReportOverviewHeader extends React.Component {
 
 ReportOverviewHeader.propTypes = {
   classes: PropTypes.object.isRequired,
-  project: PropTypes.object
+  project: PropTypes.object,
 }
 
 export default withStyles(styles)(ReportOverviewHeader)

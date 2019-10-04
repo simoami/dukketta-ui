@@ -1,10 +1,10 @@
-import React from 'react';
-import cn from 'classnames';
-import { makeStyles } from '@material-ui/styles';
-import { styles as inputStyles } from '@material-ui/core/Input/Input'; // this is highlighted by IDE for some reason
-import FormControl from '@material-ui/core/FormControl';
-import InputLabel from '@material-ui/core/InputLabel';
-import FormHelperText from '@material-ui/core/FormHelperText';
+import React from 'react'
+import cn from 'classnames'
+import { makeStyles } from '@material-ui/styles'
+import { styles as inputStyles } from '@material-ui/core/Input/Input' // this is highlighted by IDE for some reason
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
+import FormHelperText from '@material-ui/core/FormHelperText'
 
 const useStyles = makeStyles(theme => ({
   field: {
@@ -18,12 +18,12 @@ const useStyles = makeStyles(theme => ({
     display: 'inline-flex',
     alignItems: 'center',
     padding: `${8 - 2}px 0 ${8 - 1}px`,
-    boxSizing: 'content-box'
+    boxSizing: 'content-box',
   },
   marginDense: {
-    paddingTop: 4 - 1
-  }
-}));
+    paddingTop: 4 - 1,
+  },
+}))
 
 const DisplayField = ({
   label,
@@ -34,7 +34,7 @@ const DisplayField = ({
   helperText,
   ...props
 }) => {
-  const classes = useStyles();
+  const classes = useStyles()
   return (
     <FormControl margin={margin} {...props}>
       <InputLabel shrink {...InputLabelProps}>
@@ -42,7 +42,7 @@ const DisplayField = ({
       </InputLabel>
       <div
         className={cn(classes.field, {
-          [classes.marginDense]: margin === 'dense'
+          [classes.marginDense]: margin === 'dense',
         })}
       >
         {children}
@@ -51,7 +51,7 @@ const DisplayField = ({
         <FormHelperText {...FormHelperProps}>{helperText}</FormHelperText>
       )}
     </FormControl>
-  );
-};
+  )
+}
 
-export default DisplayField;
+export default DisplayField

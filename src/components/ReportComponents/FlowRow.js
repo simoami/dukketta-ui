@@ -2,47 +2,46 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { makeStyles, withTheme } from '@material-ui/styles'
 import { fade } from '@material-ui/core/styles/colorManipulator'
-
 import Tooltip from '@material-ui/core/Tooltip'
 import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
 import FlowLabel from 'components/FlowLabel'
-import { Consumer } from './ReportConfigContext'
 import { Link } from 'react-router-dom'
 import FormattedNumeral from 'components/FormattedNumeral'
+import { Consumer } from './ReportConfigContext'
 
 const useStyles = makeStyles(theme => ({
   root: {
-    display: 'table'
+    display: 'table',
   },
   content: {
     paddingTop: theme.spacing(1 / 2),
     paddingBottom: theme.spacing(1 / 2),
     paddingLeft: theme.spacing(1),
     paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap'
+    whiteSpace: 'nowrap',
   },
   title: {
     textOverflow: 'ellipsis',
     overflow: 'hidden',
     width: '100%',
     display: 'inline-block',
-    verticalAlign: 'middle'
+    verticalAlign: 'middle',
   },
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
-    paddingLeft: theme.spacing(1)
+    paddingLeft: theme.spacing(1),
   },
   indentBase: {
-    marginLeft: -theme.spacing(3 / 2)
+    marginLeft: -theme.spacing(3 / 2),
   },
   column: {
     display: 'inline-block',
     textAlign: 'center',
-    minWidth: 70
-  }
+    minWidth: 70,
+  },
 }))
 
 const indentSpacing = 24
@@ -56,7 +55,7 @@ const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: settings.columnWidth
+          width: settings.columnWidth,
         }}
       >
         <FormattedNumeral value={value} config={settings.config} />
@@ -73,7 +72,7 @@ const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
             backgroundColor: fade(
               theme.standards.colors.gray[300],
               indent * 0.3
-            )
+            ),
           }}
         >
           <div className={classes.content}>
@@ -107,18 +106,18 @@ const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
 FlowRow.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   flow: PropTypes.object.isRequired,
   titleWidth: PropTypes.number,
   indent: PropTypes.number,
-  data: PropTypes.arrayOf(PropTypes.number)
+  data: PropTypes.arrayOf(PropTypes.number),
 }
 
 FlowRow.defaultProps = {
   indent: 0,
   titleWidth: 200,
-  data: []
+  data: [],
 }
 
 export default withTheme(FlowRow)

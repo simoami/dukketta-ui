@@ -1,12 +1,11 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import SimpleTextEditor from './SimpleTextEditor';
-import SimpleNumericEditor from './SimpleNumericEditor';
-import { isFunction, isKeyPrintable, isCtrlKeyHeldDown } from 'core/helpers/common';
-import classnames       from 'classnames';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { isFunction, isKeyPrintable, isCtrlKeyHeldDown } from 'core/helpers/common'
+import classnames from 'classnames'
+import SimpleTextEditor from './SimpleTextEditor'
+import SimpleNumericEditor from './SimpleNumericEditor'
 
 class EditorContainer extends React.Component {
-
   // static displayName = 'EditorContainer';
 
   static propTypes = {
@@ -18,76 +17,75 @@ class EditorContainer extends React.Component {
       onCellClick: PropTypes.func,
       onCellDoubleClick: PropTypes.func,
       onCommitCancel: PropTypes.func,
-      onCommit: PropTypes.func
+      onCommit: PropTypes.func,
     }).isRequired,
     column: PropTypes.object.isRequired,
     height: PropTypes.number.isRequired,
-    onGridKeyDown: PropTypes.func
+    onGridKeyDown: PropTypes.func,
   };
 
-  state = {isInvalid: false};
+  state = { isInvalid: false };
   changeCommitted = false;
   changeCanceled = false;
   editorRef = React.createRef();
   value = null;
 
-  shouldComponentUpdate(nextProps) {
+  shouldComponentUpdate (nextProps) {
     return nextProps.rowData !== this.props.rowData ||
       nextProps.rowIdx !== this.props.rowIdx ||
-      nextProps.value !== this.props.value;
+      nextProps.value !== this.props.value
   }
 
-  componentDidMount() {
-    let inputNode = this.getInputNode();
+  componentDidMount () {
+    const inputNode = this.getInputNode()
     if (inputNode !== undefined) {
-      this.setTextInputFocus();
+      this.setTextInputFocus()
       if (!this.getEditor().disableContainerStyles) {
-        inputNode.className += ' editor-main';
-        inputNode.style.height = this.props.height - 2 + 'px';
+        inputNode.className += ' editor-main'
+        inputNode.style.height = `${this.props.height - 2}px`
       }
     }
   }
 
-  componentWillUnmount() {
+  componentWillUnmount () {
     if (!this.changeCommitted && !this.changeCanceled) {
-      this.commit({key: 'Enter'});
+      this.commit({ key: 'Enter' })
     }
   }
 
   isKeyExplicitlyHandled = (key) => {
-    return isFunction(this['onPress' + key]);
+    return isFunction(this[`onPress${key}`])
   };
 
   checkAndCall = (methodName, args) => {
     if (isFunction(this[methodName])) {
-      this[methodName](args);
+      this[methodName](args)
     }
   };
 
   onKeyDown = (e) => {
     if (isCtrlKeyHeldDown(e)) {
-      this.checkAndCall('onPressKeyWithCtrl', e);
+      this.checkAndCall('onPressKeyWithCtrl', e)
     } else if (this.isKeyExplicitlyHandled(e.key)) {
       // break up individual keyPress events to have their own specific callbacks
-      let callBack = 'onPress' + e.key;
-      this.checkAndCall(callBack, e);
+      const callBack = `onPress${e.key}`
+      this.checkAndCall(callBack, e)
     } else if (isKeyPrintable(e.keyCode)) {
-      this.checkAndCall('onPressChar', e);
+      this.checkAndCall('onPressChar', e)
     }
 
     // Track which keys are currently down for shift clicking etc
-    this._keysDown = this._keysDown || {};
-    this._keysDown[e.keyCode] = true;
+    this._keysDown = this._keysDown || {}
+    this._keysDown[e.keyCode] = true
     if (isFunction(this.props.onGridKeyDown)) {
-      this.props.onGridKeyDown(e);
+      this.props.onGridKeyDown(e)
     }
   };
 
   createEditor = () => {
+    this.value = this.getInitialValue()
 
-    this.value = this.getInitialValue();
-
-    let editorProps = {
+    const editorProps = {
       ref: this.editorRef,
       column: this.props.column,
       value: this.value,
@@ -101,262 +99,266 @@ class EditorContainer extends React.Component {
       setInputNode: this.setInputNode,
       setValue: this.setValue,
       onKeyDown: () => {},
-      commit: () => {}
-    };
+      commit: () => {},
+    }
 
-    let CustomEditor = this.props.column.editor;
+    const CustomEditor = this.props.column.editor
     // return custom column editor or SimpleEditor if none specified
     if (React.isValidElement(CustomEditor)) {
-      return React.cloneElement(CustomEditor, editorProps);
+      return React.cloneElement(CustomEditor, editorProps)
     }
     if (isFunction(CustomEditor)) {
-      return <CustomEditor {...editorProps} />;
+      return <CustomEditor {...editorProps} />
     }
     if (CustomEditor === 'numeric') {
-      return <SimpleNumericEditor
+      return (
+        <SimpleNumericEditor
+          onKeyDown={() => {}}
+          commit={() => {}}
+          {...editorProps}
+        />
+      )
+    }
+    return (
+      <SimpleTextEditor
         onKeyDown={() => {}}
         commit={() => {}}
         {...editorProps}
-      />;
-    }
-    return <SimpleTextEditor
-      onKeyDown={() => {}}
-      commit={() => {}}
-      {...editorProps}
-    />;
+      />
+    )
   };
 
   onPressEnter = () => {
-    this.commit({key: 'Enter'});
+    this.commit({ key: 'Enter' })
   };
 
   onPressTab = () => {
-    this.commit({key: 'Tab'});
+    this.commit({ key: 'Tab' })
   };
 
   onPressEscape = (e) => {
     if (!this.editorIsSelectOpen()) {
-      this.commitCancel();
+      this.commitCancel()
     } else {
       // prevent event from bubbling if editor has results to select
-      e.stopPropagation();
+      e.stopPropagation()
     }
   };
 
   onPressArrowDown = (e) => {
     if (this.editorHasResults()) {
       // dont want to propogate as that then moves us round the grid
-      e.stopPropagation();
+      e.stopPropagation()
     } else {
-      this.commit(e);
+      this.commit(e)
     }
   };
 
   onPressArrowUp = (e) => {
     if (this.editorHasResults()) {
       // dont want to propogate as that then moves us round the grid
-      e.stopPropagation();
+      e.stopPropagation()
     } else {
-      this.commit(e);
+      this.commit(e)
     }
   };
 
   onPressArrowLeft = (e) => {
     // prevent event propogation. this disables left cell navigation
     if (!this.isCaretAtBeginningOfInput()) {
-      e.stopPropagation();
+      e.stopPropagation()
     } else {
-      this.commit(e);
+      this.commit(e)
     }
   };
 
   onPressArrowRight = (e) => {
     // prevent event propogation. this disables right cell navigation
     if (!this.isCaretAtEndOfInput()) {
-      e.stopPropagation();
+      e.stopPropagation()
     } else {
-      this.commit(e);
+      this.commit(e)
     }
   };
 
   editorHasResults = () => {
     if (isFunction(this.getEditor().hasResults)) {
-      return this.getEditor().hasResults();
+      return this.getEditor().hasResults()
     }
 
-    return false;
+    return false
   };
 
   editorIsSelectOpen = () => {
     if (isFunction(this.getEditor().isSelectOpen)) {
-      return this.getEditor().isSelectOpen();
+      return this.getEditor().isSelectOpen()
     }
 
-    return false;
+    return false
   };
 
   getRowMetaData = () => {
     // clone row data so editor cannot actually change this
     // convention based method to get corresponding Id or Name of any Name or Id property
     if (typeof this.props.column.getRowMetaData === 'function') {
-      return this.props.column.getRowMetaData(this.props.rowData, this.props.column, this.props.rowIdx);
+      return this.props.column.getRowMetaData(this.props.rowData, this.props.column, this.props.rowIdx)
     }
   };
 
   getEditor = () => {
-    return this.editorRef.current;
+    return this.editorRef.current
   };
 
   getInputNode = () => {
-    return this.inputNode; //this.getEditor().getInputNode();
+    return this.inputNode // this.getEditor().getInputNode();
   };
 
   setInputNode = (node) => {
-    this.inputNode = node;
+    this.inputNode = node
   };
 
   setValue = value => {
-    this.value = value;
+    this.value = value
   };
 
   getInitialValue = () => {
-    let selected = this.props.cellMetaData.selected;
-    let keyCode = selected.initialKeyCode;
+    const selected = this.props.cellMetaData.selected
+    const keyCode = selected.initialKeyCode
     if (keyCode === 'Delete' || keyCode === 'Backspace') {
-      return '';
+      return ''
     } else if (keyCode === 'Enter') {
-      return this.props.value;
+      return this.props.value
     }
 
-    let text = keyCode ? String.fromCharCode(keyCode) : this.props.value;
-    return text;
+    const text = keyCode ? String.fromCharCode(keyCode) : this.props.value
+    return text
   };
 
   getContainerClass = () => {
     return classnames({
-      'has-error': this.state.isInvalid === true
-    });
+      'has-error': this.state.isInvalid === true,
+    })
   };
 
   commit = (args) => {
-    let opts = args || {};
-    let updated = this.value;
+    const opts = args || {}
+    const updated = this.value
 
     if (this.isNewValueValid(updated)) {
-      this.changeCommitted = true;
-      let cellKey = this.props.column.key;
-      this.props.cellMetaData.onCommit({ cellKey, rowIdx: this.props.rowIdx, updated, key: opts.key });
+      this.changeCommitted = true
+      const cellKey = this.props.column.key
+      this.props.cellMetaData.onCommit({ cellKey, rowIdx: this.props.rowIdx, updated, key: opts.key })
     }
   };
 
   commitCancel = () => {
-    this.changeCanceled = true;
-    this.props.cellMetaData.onCommitCancel();
+    this.changeCanceled = true
+    this.props.cellMetaData.onCommitCancel()
   };
 
   isNewValueValid = (value) => {
     if (isFunction(this.getEditor().validate)) {
-      let isValid = this.getEditor().validate(value);
-      this.setState({isInvalid: !isValid});
-      return isValid;
+      const isValid = this.getEditor().validate(value)
+      this.setState({ isInvalid: !isValid })
+      return isValid
     }
 
-    return true;
+    return true
   };
 
   setCaretAtEndOfInput = () => {
-    let input = this.getInputNode();
+    const input = this.getInputNode()
     // taken from http://stackoverflow.com/questions/511088/use-javascript-to-place-cursor-at-end-of-text-in-text-input-element
-    let txtLength = input.value.length;
+    const txtLength = input.value.length
     if (input.setSelectionRange) {
-      input.setSelectionRange(txtLength, txtLength);
+      input.setSelectionRange(txtLength, txtLength)
     } else if (input.createTextRange) {
-      let fieldRange = input.createTextRange();
-      fieldRange.moveStart('character', txtLength);
-      fieldRange.collapse();
-      fieldRange.select();
+      const fieldRange = input.createTextRange()
+      fieldRange.moveStart('character', txtLength)
+      fieldRange.collapse()
+      fieldRange.select()
     }
   };
 
   isCaretAtBeginningOfInput = () => {
-    let inputNode = this.getInputNode();
-    return inputNode.selectionStart === inputNode.selectionEnd
-      && inputNode.selectionStart === 0;
+    const inputNode = this.getInputNode()
+    return inputNode.selectionStart === inputNode.selectionEnd &&
+      inputNode.selectionStart === 0
   };
 
   isCaretAtEndOfInput = () => {
-    let inputNode = this.getInputNode();
-    return inputNode.selectionStart === inputNode.value.length;
+    const inputNode = this.getInputNode()
+    return inputNode.selectionStart === inputNode.value.length
   };
 
   isBodyClicked = (e) => {
-    let relatedTarget = this.getRelatedTarget(e);
-    return (relatedTarget === null);
+    const relatedTarget = this.getRelatedTarget(e)
+    return (relatedTarget === null)
   };
 
   isViewportClicked = (e) => {
-    let relatedTarget = this.getRelatedTarget(e);
-    return (relatedTarget.className.indexOf('react-grid-Viewport') > -1);
+    const relatedTarget = this.getRelatedTarget(e)
+    return (relatedTarget.className.indexOf('react-grid-Viewport') > -1)
   };
 
   isClickInsideEditor = (e) => {
-    let relatedTarget = this.getRelatedTarget(e);
-    return (e.currentTarget.contains(relatedTarget) || (relatedTarget.className.indexOf('editing') > -1 || relatedTarget.className.indexOf('react-grid-Cell') > -1));
+    const relatedTarget = this.getRelatedTarget(e)
+    return (e.currentTarget.contains(relatedTarget) || (relatedTarget.className.indexOf('editing') > -1 || relatedTarget.className.indexOf('react-grid-Cell') > -1))
   };
 
   getRelatedTarget = (e) => {
     return e.relatedTarget ||
       e.explicitOriginalTarget ||
-      document.activeElement; // IE11
+      document.activeElement // IE11
   };
 
   handleRightClick = (e) => {
-    e.stopPropagation();
+    e.stopPropagation()
   };
 
   handleBlur = (e) => {
-    e.stopPropagation();
+    e.stopPropagation()
     if (this.isBodyClicked(e)) {
-      this.commit(e);
+      this.commit(e)
     }
 
     if (!this.isBodyClicked(e)) {
       // prevent null reference
       if (this.isViewportClicked(e) || !this.isClickInsideEditor(e)) {
-        this.commit(e);
+        this.commit(e)
       }
     }
   };
 
   setTextInputFocus = () => {
-    let selected = this.props.cellMetaData.selected;
-    let keyCode = selected.initialKeyCode;
-    let inputNode = this.getInputNode();
-    inputNode.focus();
+    const selected = this.props.cellMetaData.selected
+    const keyCode = selected.initialKeyCode
+    const inputNode = this.getInputNode()
+    inputNode.focus()
     if (inputNode.tagName === 'INPUT') {
       if (!isKeyPrintable(keyCode)) {
-        inputNode.focus();
-        inputNode.select();
+        inputNode.focus()
+        inputNode.select()
       } else {
-        inputNode.select();
+        inputNode.select()
       }
     }
   };
 
   renderStatusIcon = () => {
     if (this.state.isInvalid === true) {
-      return <span className="glyphicon glyphicon-remove form-control-feedback"></span>;
+      return <span className="glyphicon glyphicon-remove form-control-feedback" />
     }
   };
 
-  render() {
+  render () {
     return (
       <div className={this.getContainerClass()} onBlur={this.handleBlur} onKeyDown={this.onKeyDown} onContextMenu={this.handleRightClick}>
         {this.createEditor()}
         {this.renderStatusIcon()}
       </div>
-    );
+    )
   }
 }
 
-export default EditorContainer;
+export default EditorContainer

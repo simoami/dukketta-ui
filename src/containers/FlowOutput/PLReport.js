@@ -17,13 +17,13 @@ const styles = () => ({
     maxWidth: '100%',
     minWidth: 40,
     minHeight: 250,
-    display: 'inline-block'
+    display: 'inline-block',
   },
   loading: {
     position: 'absolute',
     top: '45%',
-    left: 'calc(50% - 12px)'
-  }
+    left: 'calc(50% - 12px)',
+  },
 })
 
 const mapStateToProps = stores => ({
@@ -31,17 +31,17 @@ const mapStateToProps = stores => ({
   reportLoading: stores.reportStore.plReportLoading,
   error: stores.reportStore.error,
   getReport: stores.reportStore.getPLReport,
-  config: stores.reportStore.config
+  config: stores.reportStore.config,
 })
 
 @inject(mapStateToProps)
 @observer
 class PLReport extends React.Component {
-  componentDidMount() {
+  componentDidMount () {
     this.loadData(this.props.flowId)
   }
 
-  componentDidUpdate(prevProps) {
+  componentDidUpdate (prevProps) {
     const { flowId: prevFlowId, period: prevPeriod } = prevProps
     const { flowId, period } = this.props
     if (flowId !== prevFlowId || period !== prevPeriod) {
@@ -53,13 +53,13 @@ class PLReport extends React.Component {
     this.props.getReport('flow', id, this.props.period)
   }
 
-  getReport(report) {
+  getReport (report) {
     const {
       startPeriod,
       fiscalStartMonth,
       currency,
       period,
-      config
+      config,
     } = this.props
     const entries = report.data
     const labels = report.dataLabels
@@ -80,7 +80,7 @@ class PLReport extends React.Component {
     )
   }
 
-  render() {
+  render () {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
@@ -88,11 +88,11 @@ class PLReport extends React.Component {
       description: 'Please try again.',
       image: <BrokenReportImage />,
       imageWidth: 80,
-      imageHeight: 80
+      imageHeight: 80,
     }
 
     const noDataProps = {
-      header: 'This flow has no profit or loss'
+      header: 'This flow has no profit or loss',
     }
 
     return (
@@ -125,7 +125,7 @@ PLReport.propTypes = {
   startPeriod: PropTypes.instanceOf(Date),
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
-  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+  period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 }
 
 export default withStyles(styles)(PLReport)

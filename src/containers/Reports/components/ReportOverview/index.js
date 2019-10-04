@@ -18,18 +18,18 @@ import ReportOverviewList from './ReportOverviewList'
 const useStyles = makeStyles(theme => ({
   content: theme.mixins.gutters({
     paddingTop: 10,
-    paddingBottom: 25
+    paddingBottom: 25,
   }),
   overviewHeader: {
-    marginTop: 15
+    marginTop: 15,
   },
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
     paddingLeft: theme.spacing(2),
-    paddingRight: theme.spacing(2)
-  }
+    paddingRight: theme.spacing(2),
+  },
 }))
 
 const ReportOverview = ({ match, project, viewStore, getProjectById }) => {
@@ -37,7 +37,7 @@ const ReportOverview = ({ match, project, viewStore, getProjectById }) => {
   const [error, setError] = useState(null)
 
   const {
-    params: { projectId }
+    params: { projectId },
   } = match
 
   useEffect(() => {
@@ -106,13 +106,13 @@ const ReportOverview = ({ match, project, viewStore, getProjectById }) => {
 ReportOverview.propTypes = {
   project: PropTypes.object,
   viewStore: PropTypes.object.isRequired,
-  getProjectById: PropTypes.func.isRequired
+  getProjectById: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   getProjectById: stores.projectStore.getById,
-  project: stores.projectStore.item
+  project: stores.projectStore.item,
 })
 
 export default compose(inject(mapStateToProps))(ReportOverview)

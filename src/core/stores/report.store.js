@@ -1,9 +1,8 @@
 import { observable, action, runInAction } from 'mobx'
 import { ReportService } from 'core/services'
-
 import {
   formatOptions,
-  negativeOptions
+  negativeOptions,
 } from 'components/ReportComponents/ReportConfigurePopover'
 
 export default class ReportStore {
@@ -20,10 +19,10 @@ export default class ReportStore {
     displayNumbersIn: formatOptions[0].value,
     showNegativeNumbersAs: negativeOptions[0].value,
     hideZeroValues: false,
-    hideEmptyRows: false
+    hideEmptyRows: false,
   }
 
-  constructor(notificationStore) {
+  constructor (notificationStore) {
     this.notificationStore = notificationStore
   }
 
@@ -42,7 +41,7 @@ export default class ReportStore {
         minYears
       )
       const {
-        data: { report }
+        data: { report },
       } = res
       runInAction(() => (this.bsReport = report))
       return report
@@ -70,7 +69,7 @@ export default class ReportStore {
         minYears
       )
       const {
-        data: { report }
+        data: { report },
       } = res
       runInAction(() => (this.cfReport = report))
       return report
@@ -98,7 +97,7 @@ export default class ReportStore {
         minYears
       )
       const {
-        data: { report }
+        data: { report },
       } = res
       runInAction(() => (this.plReport = report))
       return report
@@ -120,7 +119,7 @@ export default class ReportStore {
     try {
       const res = await ReportService.getAmortizationSchedule(loanData)
       const {
-        data: { amortization }
+        data: { amortization },
       } = res
       runInAction(() => (this.amortization = amortization))
       return amortization

@@ -4,73 +4,73 @@ const data = [
     id: 10,
     parentId: null,
     title: 'Sales',
-    description: ''
+    description: '',
   },
   {
     id: 11,
     parentId: null,
     title: 'SG&A',
-    description: ''
+    description: '',
   },
   {
     id: 12,
     parentId: null,
     title: 'Salaries and Wages',
-    description: ''
+    description: '',
   },
   {
     id: 13,
     parentId: null,
     title: 'Other P&L',
-    description: ''
+    description: '',
   },
   {
     id: 14,
     parentId: null,
     title: 'Taxes',
-    description: ''
+    description: '',
   },
   {
     id: 15,
     parentId: null,
     title: 'Capitalized Assets',
-    description: ''
+    description: '',
   },
   {
     id: 16,
     parentId: null,
     title: 'Debt',
-    description: ''
+    description: '',
   },
   {
     id: 17,
     parentId: null,
     title: 'Funding',
-    description: ''
+    description: '',
   },
   {
     id: 18,
     parentId: null,
     title: 'Other Assets',
-    description: ''
+    description: '',
   },
   {
     id: 19,
     parentId: null,
     title: 'Other Liabilities',
-    description: ''
+    description: '',
   },
   {
     id: 20,
     parentId: null,
     title: 'Other Equity',
-    description: ''
+    description: '',
   },
   {
     id: 21,
     parentId: null,
     title: 'Securities',
-    description: ''
+    description: '',
   },
   // CHILDREN
   {
@@ -85,7 +85,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 1,
-    tags: ''
+    tags: '',
   },
   {
     id: 501,
@@ -99,7 +99,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 2,
-    tags: ''
+    tags: '',
   },
   {
     id: 549,
@@ -113,7 +113,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'inventory',
     sortOrder: 3,
-    tags: ''
+    tags: '',
   },
   {
     id: 515,
@@ -127,7 +127,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 4,
-    tags: ''
+    tags: '',
   },
   {
     id: 517,
@@ -141,7 +141,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 5,
-    tags: ''
+    tags: '',
   },
   {
     id: 516,
@@ -155,7 +155,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 6,
-    tags: ''
+    tags: '',
   },
   {
     id: 519,
@@ -169,7 +169,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 7,
-    tags: ''
+    tags: '',
   },
   {
     id: 518,
@@ -183,7 +183,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 8,
-    tags: ''
+    tags: '',
   },
   {
     id: 520,
@@ -197,7 +197,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 9,
-    tags: ''
+    tags: '',
   },
   {
     id: 521,
@@ -211,7 +211,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 10,
-    tags: ''
+    tags: '',
   },
   {
     id: 523,
@@ -225,7 +225,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 11,
-    tags: ''
+    tags: '',
   },
   {
     id: 525,
@@ -239,7 +239,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 12,
-    tags: ''
+    tags: '',
   },
   {
     id: 524,
@@ -253,7 +253,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 13,
-    tags: ''
+    tags: '',
   },
   {
     id: 522,
@@ -267,7 +267,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 14,
-    tags: ''
+    tags: '',
   },
   {
     id: 526,
@@ -281,7 +281,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 15,
-    tags: ''
+    tags: '',
   },
   {
     id: 527,
@@ -295,7 +295,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 16,
-    tags: ''
+    tags: '',
   },
   {
     id: 528,
@@ -309,7 +309,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 17,
-    tags: ''
+    tags: '',
   },
   {
     id: 529,
@@ -323,7 +323,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 18,
-    tags: ''
+    tags: '',
   },
   {
     id: 530,
@@ -337,7 +337,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 19,
-    tags: ''
+    tags: '',
   },
   {
     id: 531,
@@ -351,7 +351,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 20,
-    tags: ''
+    tags: '',
   },
   {
     id: 532,
@@ -365,7 +365,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 21,
-    tags: ''
+    tags: '',
   },
   {
     id: 533,
@@ -379,7 +379,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 22,
-    tags: ''
+    tags: '',
   },
   {
     id: 534,
@@ -393,7 +393,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 23,
-    tags: ''
+    tags: '',
   },
   {
     id: 502,
@@ -407,7 +407,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 24,
-    tags: ''
+    tags: '',
   },
   {
     id: 503,
@@ -421,7 +421,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 25,
-    tags: ''
+    tags: '',
   },
   {
     id: 504,
@@ -435,7 +435,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 26,
-    tags: ''
+    tags: '',
   },
   {
     id: 505,
@@ -449,7 +449,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 27,
-    tags: ''
+    tags: '',
   },
   {
     id: 506,
@@ -463,7 +463,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 28,
-    tags: ''
+    tags: '',
   },
   {
     id: 507,
@@ -477,7 +477,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 29,
-    tags: ''
+    tags: '',
   },
   {
     id: 508,
@@ -491,7 +491,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 30,
-    tags: ''
+    tags: '',
   },
   {
     id: 509,
@@ -505,7 +505,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 31,
-    tags: ''
+    tags: '',
   },
   {
     id: 510,
@@ -519,7 +519,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 32,
-    tags: ''
+    tags: '',
   },
   {
     id: 511,
@@ -533,7 +533,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 33,
-    tags: ''
+    tags: '',
   },
   {
     id: 512,
@@ -547,7 +547,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 34,
-    tags: ''
+    tags: '',
   },
   {
     id: 513,
@@ -561,7 +561,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 35,
-    tags: ''
+    tags: '',
   },
   {
     id: 514,
@@ -575,7 +575,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 36,
-    tags: ''
+    tags: '',
   },
   {
     id: 554,
@@ -589,7 +589,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 40,
-    tags: ''
+    tags: '',
   },
   {
     id: 555,
@@ -603,7 +603,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 40,
-    tags: ''
+    tags: '',
   },
   {
     id: 540,
@@ -617,7 +617,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 41,
-    tags: ''
+    tags: '',
   },
   {
     id: 541,
@@ -632,7 +632,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 41,
-    tags: ''
+    tags: '',
   },
   {
     id: 542,
@@ -646,7 +646,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 41,
-    tags: ''
+    tags: '',
   },
   {
     id: 544,
@@ -660,7 +660,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 42,
-    tags: ''
+    tags: '',
   },
   {
     id: 545,
@@ -674,7 +674,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 42,
-    tags: ''
+    tags: '',
   },
   {
     id: 542,
@@ -688,7 +688,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 44,
-    tags: ''
+    tags: '',
   },
   {
     id: 543,
@@ -702,7 +702,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 44,
-    tags: ''
+    tags: '',
   },
   {
     id: 538,
@@ -716,7 +716,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 46,
-    tags: ''
+    tags: '',
   },
   {
     id: 537,
@@ -730,7 +730,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 47,
-    tags: ''
+    tags: '',
   },
   {
     id: 536,
@@ -744,7 +744,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 48,
-    tags: ''
+    tags: '',
   },
   {
     id: 535,
@@ -758,7 +758,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 49,
-    tags: ''
+    tags: '',
   },
   {
     id: 548,
@@ -772,7 +772,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 50,
-    tags: ''
+    tags: '',
   },
   {
     id: 539,
@@ -786,7 +786,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 51,
-    tags: ''
+    tags: '',
   },
   {
     id: 546,
@@ -800,7 +800,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 52,
-    tags: ''
+    tags: '',
   },
   {
     id: 547,
@@ -814,7 +814,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 53,
-    tags: ''
+    tags: '',
   },
   {
     id: 559,
@@ -829,7 +829,7 @@ const data = [
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 54,
     tags:
-      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop',
   },
   {
     id: 561,
@@ -844,7 +844,7 @@ const data = [
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 55,
     tags:
-      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop',
   },
   {
     id: 562,
@@ -859,7 +859,7 @@ const data = [
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 56,
     tags:
-      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop',
   },
   {
     id: 560,
@@ -874,7 +874,7 @@ const data = [
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 57,
     tags:
-      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop',
   },
   {
     id: 558,
@@ -889,7 +889,7 @@ const data = [
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 58,
     tags:
-      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop',
   },
   {
     id: 563,
@@ -904,7 +904,7 @@ const data = [
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 59,
     tags:
-      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop',
   },
   {
     id: 564,
@@ -919,7 +919,7 @@ const data = [
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 60,
     tags:
-      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop'
+      'fixed,capitalized,asset,depreciation,depreciable,useful,life,depletable,depletion,reduction,devaluation,vehicule,car,computer,laptop',
   },
   {
     id: 553,
@@ -933,7 +933,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'debt',
     sortOrder: 61,
-    tags: 'commercial loan,credit card debt,vehicle loan,car loan,mortgage'
+    tags: 'commercial loan,credit card debt,vehicle loan,car loan,mortgage',
   },
   {
     id: 582,
@@ -947,7 +947,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'debt',
     sortOrder: 61,
-    tags: ''
+    tags: '',
   },
   {
     id: 587,
@@ -962,7 +962,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'retained-earnings',
     sortOrder: 66,
-    tags: ''
+    tags: '',
   },
   {
     id: 552,
@@ -976,7 +976,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'funding',
     sortOrder: 67,
-    tags: ''
+    tags: '',
   },
   {
     id: 551,
@@ -990,7 +990,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'funding',
     sortOrder: 68,
-    tags: ''
+    tags: '',
   },
   {
     id: 574,
@@ -1004,7 +1004,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'other-assets',
     sortOrder: 69,
-    tags: ''
+    tags: '',
   },
   {
     id: 573,
@@ -1018,7 +1018,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'other-assets',
     sortOrder: 70,
-    tags: ''
+    tags: '',
   },
   {
     id: 572,
@@ -1032,7 +1032,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'other-assets',
     sortOrder: 71,
-    tags: ''
+    tags: '',
   },
   {
     id: 569,
@@ -1046,7 +1046,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'other-assets',
     sortOrder: 72,
-    tags: ''
+    tags: '',
   },
   {
     id: 567,
@@ -1060,7 +1060,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'other-assets',
     sortOrder: 73,
-    tags: ''
+    tags: '',
   },
   {
     id: 565,
@@ -1074,7 +1074,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'other-assets',
     sortOrder: 74,
-    tags: ''
+    tags: '',
   },
   {
     id: 570,
@@ -1088,7 +1088,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'other-liabilities',
     sortOrder: 75,
-    tags: ''
+    tags: '',
   },
   {
     id: 577,
@@ -1102,7 +1102,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'other-liabilities',
     sortOrder: 76,
-    tags: ''
+    tags: '',
   },
   {
     id: 568,
@@ -1116,7 +1116,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'other-liabilities',
     sortOrder: 77,
-    tags: ''
+    tags: '',
   },
   {
     id: 576,
@@ -1130,7 +1130,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'other-liabilities',
     sortOrder: 78,
-    tags: ''
+    tags: '',
   },
   {
     id: 566,
@@ -1144,7 +1144,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'other-liabilities',
     sortOrder: 79,
-    tags: ''
+    tags: '',
   },
   {
     id: 575,
@@ -1158,7 +1158,7 @@ const data = [
     balanceSheet: 'liabilities',
     balanceSheetSubcategory: 'other-liabilities',
     sortOrder: 80,
-    tags: ''
+    tags: '',
   },
   {
     id: 578,
@@ -1172,7 +1172,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'other-equities',
     sortOrder: 81,
-    tags: ''
+    tags: '',
   },
   {
     id: 579,
@@ -1186,7 +1186,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'other-equities',
     sortOrder: 82,
-    tags: ''
+    tags: '',
   },
   {
     id: 580,
@@ -1200,7 +1200,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'other-equities',
     sortOrder: 83,
-    tags: ''
+    tags: '',
   },
   {
     id: 581,
@@ -1214,7 +1214,7 @@ const data = [
     balanceSheet: 'equity',
     balanceSheetSubcategory: 'other-equities',
     sortOrder: 84,
-    tags: ''
+    tags: '',
   },
   {
     id: 550,
@@ -1228,7 +1228,7 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'securities',
     sortOrder: 85,
-    tags: ''
+    tags: '',
   },
   {
     id: 571,
@@ -1242,10 +1242,10 @@ const data = [
     balanceSheet: 'assets',
     balanceSheetSubcategory: 'securities',
     sortOrder: 86,
-    tags: ''
-  }
-];
+    tags: '',
+  },
+]
 
-export function list() {
-  return Promise.resolve({ data: { presets: data } });
+export function list () {
+  return Promise.resolve({ data: { presets: data } })
 }

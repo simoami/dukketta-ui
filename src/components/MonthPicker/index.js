@@ -1,36 +1,36 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { FormattedMessage } from 'react-intl';
-import { withStyles } from '@material-ui/core/styles';
-import Typography from '@material-ui/core/Typography';
-import Button from '@material-ui/core/Button';
-import Popover from '@material-ui/core/Popover';
-import IconButton from '@material-ui/core/IconButton';
-import ArrowDownwardIcon from '@material-ui/icons/ArrowDownward';
-import ArrowUpwardIcon from '@material-ui/icons/ArrowUpward';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { FormattedMessage } from 'react-intl'
+import { withStyles } from '@material-ui/core/styles'
+import Typography from '@material-ui/core/Typography'
+import Button from '@material-ui/core/Button'
+import Popover from '@material-ui/core/Popover'
+import IconButton from '@material-ui/core/IconButton'
+import ArrowDownwardIcon from '@material-ui/icons/ArrowDownward'
+import ArrowUpwardIcon from '@material-ui/icons/ArrowUpward'
 
 const styles = theme => ({
   container: {
-    margin: theme.spacing(2)
+    margin: theme.spacing(2),
   },
   yearContainer: {
     display: 'flex',
     alignItems: 'center',
-    paddingBottom: theme.spacing(2)
+    paddingBottom: theme.spacing(2),
   },
   yearButton: {
     width: 40,
-    height: 40
+    height: 40,
   },
   yearLabel: {
     fontSize: 16,
     fontWeight: theme.typography.fontWeightMedium,
     flex: 1,
-    paddingLeft: theme.spacing(2)
+    paddingLeft: theme.spacing(2),
   },
   monthContainer: {
     boxSizing: 'border-box',
-    width: 292
+    width: 292,
   },
   monthButton: {
     textTransform: 'none',
@@ -41,14 +41,14 @@ const styles = theme => ({
     fontWeight: theme.typography.fontWeightRegular,
     margin: theme.spacing(0, 1.5, 2, 0),
     '&:nth-child(4n+4)': {
-      marginRight: 0
-    }
+      marginRight: 0,
+    },
   },
   actionBar: {
     display: 'flex',
-    justifyContent: 'flex-end'
-  }
-});
+    justifyContent: 'flex-end',
+  },
+})
 
 const yearSelector = ({ classes, year, onPrevious, onNext }) => {
   return (
@@ -67,25 +67,25 @@ const yearSelector = ({ classes, year, onPrevious, onNext }) => {
         </IconButton>
       </div>
     </div>
-  );
-};
+  )
+}
 const monthSelector = ({
   classes,
   month,
   year,
   prevYear,
   monthLabels,
-  onSelect
+  onSelect,
 }) => {
-  const today = new Date();
-  const currentYear = today.getFullYear();
-  const currentMonth = today.getMonth() + 1;
+  const today = new Date()
+  const currentYear = today.getFullYear()
+  const currentMonth = today.getMonth() + 1
 
   return (
     <div className={classes.monthContainer}>
       {monthLabels.map((monthLabel, index) => {
-        const current = year === currentYear && index + 1 === currentMonth;
-        const selected = year === prevYear && month === index + 1;
+        const current = year === currentYear && index + 1 === currentMonth
+        const selected = year === prevYear && month === index + 1
         return (
           <Button
             key={`month-button-${index}`}
@@ -97,63 +97,63 @@ const monthSelector = ({
           >
             {monthLabel}
           </Button>
-        );
+        )
       })}
     </div>
-  );
-};
+  )
+}
 
-const YearSelector = withStyles(styles)(yearSelector);
-const MonthSelector = withStyles(styles)(monthSelector);
+const YearSelector = withStyles(styles)(yearSelector)
+const MonthSelector = withStyles(styles)(monthSelector)
 
 class MonthPicker extends React.Component {
   state = {
     year: this.props.year,
-    month: this.props.month
+    month: this.props.month,
   };
 
   onPreviousYear = () => {
-    this.setState(({ year }) => ({ year: year - 1 }));
+    this.setState(({ year }) => ({ year: year - 1 }))
   };
 
   onNextYear = () => {
-    this.setState(({ year }) => ({ year: year + 1 }));
+    this.setState(({ year }) => ({ year: year + 1 }))
   };
 
   onSelectMonth = month => {
-    this.setState({ month });
-    this.onSet(month);
+    this.setState({ month })
+    this.onSet(month)
   };
 
   onClose = () => {
     if (this.props.onClose) {
-      this.props.onClose();
+      this.props.onClose()
     }
   };
 
   onClear = () => {
     if (this.props.onSet) {
-      this.props.onSet(null);
+      this.props.onSet(null)
     }
   };
 
   onSet = month => {
     if (this.props.onSet) {
-      const { year } = this.state;
-      const stringValue = `${year}-${month > 9 ? month : '0' + month}-01`;
-      this.props.onSet({ month, year, stringValue });
+      const { year } = this.state
+      const stringValue = `${year}-${month > 9 ? month : `0${month}`}-01`
+      this.props.onSet({ month, year, stringValue })
     }
   };
 
-  render() {
+  render () {
     const {
       classes,
       open,
       anchorEl,
       anchorOrigin,
-      transformOrigin
-    } = this.props;
-    const { year, month } = this.state;
+      transformOrigin,
+    } = this.props
+    const { year, month } = this.state
 
     const monthLabels = [
       'Jan',
@@ -167,8 +167,8 @@ class MonthPicker extends React.Component {
       'Sep',
       'Oct',
       'Nov',
-      'Dec'
-    ];
+      'Dec',
+    ]
 
     return (
       <Popover
@@ -198,7 +198,7 @@ class MonthPicker extends React.Component {
           </div>
         </div>
       </Popover>
-    );
+    )
   }
 }
 
@@ -207,7 +207,7 @@ MonthPicker.propTypes = {
   month: PropTypes.number,
   year: PropTypes.number,
   onClose: PropTypes.func,
-  onSet: PropTypes.func
-};
+  onSet: PropTypes.func,
+}
 
-export default withStyles(styles)(MonthPicker);
+export default withStyles(styles)(MonthPicker)

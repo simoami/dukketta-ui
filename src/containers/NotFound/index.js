@@ -1,12 +1,11 @@
-import React, { useEffect } from 'react';
-import { inject } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
-import { withRouter } from 'react-router-dom';
-
-import Header from 'containers/Header';
-import Content from 'components/Content';
-import { compose } from 'recompose';
-import ErrorBoundary from 'components/ErrorBoundary';
+import React, { useEffect } from 'react'
+import { inject } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
+import { withRouter } from 'react-router-dom'
+import Header from 'containers/Header'
+import Content from 'components/Content'
+import { compose } from 'recompose'
+import ErrorBoundary from 'components/ErrorBoundary'
 
 const styles = theme => ({
   root: {
@@ -17,36 +16,36 @@ const styles = theme => ({
     position: 'relative',
     display: 'flex',
     alignItems: 'stretch',
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
   },
   appBar: {
-    zIndex: theme.zIndex.drawer + 1
+    zIndex: theme.zIndex.drawer + 1,
   },
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
     minHeight: theme.mixins.toolbar.minHeight,
-    paddingRight: theme.spacing(2)
+    paddingRight: theme.spacing(2),
   },
   content: {
     position: 'relative',
     top: '30%',
-    textAlign: 'center'
+    textAlign: 'center',
   },
   title: {
-    marginBottom: theme.spacing(3)
+    marginBottom: theme.spacing(3),
   },
   icon: {
     width: 128,
     height: 128,
-    marginBottom: theme.spacing(3)
-  }
-});
+    marginBottom: theme.spacing(3),
+  },
+})
 
 const NotFound = ({ classes, viewStore }) => {
   useEffect(() => {
-    viewStore.hideLoadingMask();
-  }, []);
+    viewStore.hideLoadingMask()
+  }, [])
 
   return (
     <div className={classes.root}>
@@ -63,10 +62,10 @@ const NotFound = ({ classes, viewStore }) => {
         </div> */}
       </Content>
     </div>
-  );
-};
+  )
+}
 export default compose(
   inject('viewStore'),
   withStyles(styles),
   withRouter
-)(NotFound);
+)(NotFound)

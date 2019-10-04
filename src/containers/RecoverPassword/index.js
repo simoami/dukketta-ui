@@ -1,20 +1,18 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { Link, Redirect } from 'react-router-dom';
-import { withStyles } from '@material-ui/core/styles';
-
+import React, { Component } from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { Link, Redirect } from 'react-router-dom'
+import { withStyles } from '@material-ui/core/styles'
 // Components
-import Paper from '@material-ui/core/Paper';
-import Button from '@material-ui/core/Button';
-import TextField from '@material-ui/core/TextField';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import Typography from '@material-ui/core/Typography/Typography';
-import Logo from 'components/Logo';
-import NotificationBar from 'components/NotificationBar';
-
+import Paper from '@material-ui/core/Paper'
+import Button from '@material-ui/core/Button'
+import TextField from '@material-ui/core/TextField'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import Typography from '@material-ui/core/Typography/Typography'
+import Logo from 'components/Logo'
+import NotificationBar from 'components/NotificationBar'
 /* component styles */
-import { styles } from './styles.scss';
+import { styles } from './styles.scss'
 
 const styles1 = theme => ({
   buttonProgress: {
@@ -23,17 +21,17 @@ const styles1 = theme => ({
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
-  }
-});
+    marginLeft: -12,
+  },
+})
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   userStore: stores.userStore,
   notificationStore: stores.notificationStore,
   processing: stores.userStore.busy,
-  error: stores.userStore.error
-});
+  error: stores.userStore.error,
+})
 @inject(mapStateToProps)
 @observer
 class RecoverPassword extends Component {
@@ -42,67 +40,67 @@ class RecoverPassword extends Component {
     emailError: '',
     submitted: false,
     processing: false,
-    processed: false
+    processed: false,
   };
 
-  static getDerivedStateFromProps(nextProps, prevState) {
+  static getDerivedStateFromProps (nextProps, prevState) {
     if (prevState.busy && !nextProps.busy && !nextProps.error) {
       // transfer a `processing` transition sequence over to a `processed` state
       return {
-        processed: true
-      };
+        processed: true,
+      }
     }
     return {
-      processing: nextProps.busy
-    };
+      processing: nextProps.busy,
+    }
   }
 
-  componentDidMount() {
-    this.props.viewStore.hideLoadingMask();
+  componentDidMount () {
+    this.props.viewStore.hideLoadingMask()
   }
 
   handleChange = name => ({ target }) => {
     this.setState({
-      [name]: target.value
-    });
-    this.isValid(name);
+      [name]: target.value,
+    })
+    this.isValid(name)
   };
 
   isValid = name => {
-    let emailError;
-    const value = this.state[name];
+    let emailError
+    const value = this.state[name]
     if (name === 'email') {
       if (!value) {
-        emailError = 'Email is required';
+        emailError = 'Email is required'
       } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(value)) {
-        emailError = 'Invalid email address';
+        emailError = 'Invalid email address'
       }
     }
     this.setState({
-      emailError
-    });
-    return !emailError;
+      emailError,
+    })
+    return !emailError
   };
 
   handleSubmit = e => {
-    e.preventDefault();
-    const { email } = this.state;
+    e.preventDefault()
+    const { email } = this.state
     if (this.isValid('email')) {
-      this.props.userStore.recoverPassword(email);
+      this.props.userStore.recoverPassword(email)
       this.setState({
-        submitted: true
-      });
+        submitted: true,
+      })
     }
   };
 
-  render() {
-    const { classes, userStore, error } = this.props;
-    const { loading, loggedIn } = userStore;
-    const { email, emailError, submitted, processed } = this.state;
+  render () {
+    const { classes, userStore, error } = this.props
+    const { loading, loggedIn } = userStore
+    const { email, emailError, submitted, processed } = this.state
 
     if (loggedIn) {
       // registration successful. now take user to login
-      return <Redirect to="/" />;
+      return <Redirect to="/" />
     }
 
     return (
@@ -114,7 +112,7 @@ class RecoverPassword extends Component {
           {error && (
             <NotificationBar
               type="error"
-              message={'User not found'}
+              message="User not found"
               effect="scale"
             />
           )}
@@ -140,8 +138,8 @@ class RecoverPassword extends Component {
                 </Typography>
 
                 <Typography variant="body1">
-                  Don't worry, we've got your back! Just enter your email
-                  address and we'll send you a link with which you can reset
+                  Don&apos;t worry, we&apos;ve got your back! Just enter your email
+                  address and we&apos;ll send you a link with which you can reset
                   your password.
                 </Typography>
 
@@ -184,7 +182,7 @@ class RecoverPassword extends Component {
             {!processed && (
               <div>
                 <span>
-                  Don&apos;t have an account?{' '}
+                  Don&apos;t have an account?&nbsp;
                   <Link to="/signup">Get started</Link>
                 </span>
                 <span>
@@ -195,12 +193,12 @@ class RecoverPassword extends Component {
           </footer>
         </Paper>
       </div>
-    );
+    )
   }
 }
 
 RecoverPassword.propTypes = {
-  classes: PropTypes.object.isRequired
-};
+  classes: PropTypes.object.isRequired,
+}
 
-export default withStyles(styles1)(RecoverPassword);
+export default withStyles(styles1)(RecoverPassword)

@@ -1,9 +1,9 @@
 // array in local storage for registered projects
-let users = JSON.parse(localStorage.getItem('users')) || [];
-let projects = JSON.parse(localStorage.getItem('projects'));
-let entities = JSON.parse(localStorage.getItem('entities'));
-let flows = JSON.parse(localStorage.getItem('flows'));
-let flowPricing = JSON.parse(localStorage.getItem('flowPricing'));
+const users = JSON.parse(localStorage.getItem('users')) || []
+let projects = JSON.parse(localStorage.getItem('projects'))
+let entities = JSON.parse(localStorage.getItem('entities'))
+let flows = JSON.parse(localStorage.getItem('flows'))
+let flowPricing = JSON.parse(localStorage.getItem('flowPricing'))
 
 if (projects === null) {
   projects = [
@@ -13,18 +13,18 @@ if (projects === null) {
       description: 'This is a short summary of the project',
       entities: [
         { id: 1, name: 'Entity One', description: 'This is a short summary of the entity' },
-        { id: 2, name: 'Entity Two', description: null }
-      ]
+        { id: 2, name: 'Entity Two', description: null },
+      ],
     },
     {
       id: 2,
       name: 'Second Project',
       description: null,
       entities: [
-        { id: 3, name: 'Entity Three', description: 'This is a short summary of the entity' }
-      ]
-    }
-  ];
+        { id: 3, name: 'Entity Three', description: 'This is a short summary of the entity' },
+      ],
+    },
+  ]
 }
 
 if (entities === null) {
@@ -36,7 +36,7 @@ if (entities === null) {
       projectId: 1,
       project: {
         id: 1,
-        name: 'Default Project'
+        name: 'Default Project',
       },
       groups: [
         {
@@ -46,14 +46,14 @@ if (entities === null) {
             {
               id: 1,
               name: 'Flow 1',
-              type: 'inflow'
+              type: 'inflow',
             },
             {
               id: 2,
               name: 'Flow 2',
-              type: 'outflow'
-            }
-          ]
+              type: 'outflow',
+            },
+          ],
         },
         {
           id: 2,
@@ -62,11 +62,11 @@ if (entities === null) {
             {
               id: 3,
               name: 'Flow 3',
-              type: 'inflow'
-            }
-          ]
-        }
-      ]
+              type: 'inflow',
+            },
+          ],
+        },
+      ],
     },
     {
       id: 2,
@@ -75,12 +75,12 @@ if (entities === null) {
       projectId: 1,
       project: {
         id: 1,
-        name: 'Default Project'
+        name: 'Default Project',
       },
       groups: [
         { id: 3, name: 'Group 3' },
-        { id: 4, name: 'Group 4' }
-      ]
+        { id: 4, name: 'Group 4' },
+      ],
     },
     {
       id: 3,
@@ -89,13 +89,13 @@ if (entities === null) {
       projectId: 2,
       project: {
         id: 2,
-        name: 'Second Project'
+        name: 'Second Project',
       },
       groups: [
-        { id: 3, name: 'Default Group' }
-      ]
-    }
-  ];
+        { id: 3, name: 'Default Group' },
+      ],
+    },
+  ]
 }
 
 if (flows === null) {
@@ -104,71 +104,70 @@ if (flows === null) {
       id: 1,
       name: 'Flow 1',
       type: 'inflow',
-      assetUsefulLife: 0
+      assetUsefulLife: 0,
     },
     {
       id: 2,
       name: 'Flow 2',
       type: 'outflow',
-      assetUsefulLife: 0
+      assetUsefulLife: 0,
     },
     {
       id: 3,
       name: 'Flow 3',
       type: 'inflow',
-      assetUsefulLife: 0
-    }
-  ];
+      assetUsefulLife: 0,
+    },
+  ]
 }
 
 if (flowPricing === null) {
   flowPricing = [
     {
       id: 1,
-      cash: [0,0,0,0,0,0,0,0,0,0,0,0],
-      recognition: [0,0,0,0,0,0,0,0,0,0,0,0]
+      cash: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      recognition: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     },
     {
       id: 2,
-      cash: [0,0,0,0,0,0,0,0,0,0,0,0],
-      recognition: [0,0,0,0,0,0,0,0,0,0,0,0],
-      invoice: [0,0,0,0,0,0,0,0,0,0,0,0]
+      cash: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      recognition: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      invoice: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     },
     {
       id: 3,
-      cash: [0,0,0,0,0,0,0,0,0,0,0,0],
-      recognition: [0,0,0,0,0,0,0,0,0,0,0,0]
-    }
-  ];
+      cash: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      recognition: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    },
+  ]
 }
 
-export function configureBackendMock() {
-  let realFetch = window.fetch;
+export function configureBackendMock () {
+  const realFetch = window.fetch
   window.fetch = (url, opts) => {
     return new Promise((resolve, reject) => {
       // wrap in timeout to simulate server api call
       setTimeout(() => {
-
         // authenticate
         if (url.endsWith('/users/login') && opts.method === 'POST') {
           // get parameters from post request
-          let params = JSON.parse(opts.body);
+          const params = JSON.parse(opts.body)
 
           // find if any user matches login credentials
-          let filteredUsers = users.filter(user => {
-            return user.username === params.username && user.password === params.password;
-          });
+          const filteredUsers = users.filter(user => {
+            return user.username === params.username && user.password === params.password
+          })
 
           if (filteredUsers.length) {
             // if login details are valid return user details and fake jwt token
-            let user = filteredUsers[0];
-            let responseJson = {
+            const user = filteredUsers[0]
+            const responseJson = {
               // fake-token
               id: 'fake-token',
               ttl: 1209600,
               created: '2018-02-09T03:12:32.998Z',
-              userId: user.id
-            };
+              userId: user.id,
+            }
             // {
             //   id: user.id,
             //     username: user.username,
@@ -178,21 +177,21 @@ export function configureBackendMock() {
             // }
             resolve({
               ok: true,
-              json: () => responseJson
-            });
+              json: () => responseJson,
+            })
           } else {
             // else return error
-            reject('Username or password is incorrect');
+            reject(new Error('Username or password is incorrect'))
           }
 
-          return;
+          return
         }
 
         if (url.endsWith('/users/logout') && opts.method === 'POST') {
           resolve({
-            ok: true
-          });
-          return;
+            ok: true,
+          })
+          return
         }
 
         // get users
@@ -201,14 +200,14 @@ export function configureBackendMock() {
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             resolve({
               ok: true,
-              json: () => users
-            });
+              json: () => users,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
         // get user by id
@@ -216,64 +215,63 @@ export function configureBackendMock() {
           // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find user by id in users array
-            let urlParts = url.split('/');
-            let id = parseInt(urlParts[urlParts.length - 1]);
-            let matchedUsers = users.filter(user => {
-              return user.id === id;
-            });
-            let user = matchedUsers.length ? matchedUsers[0] : null;
+            const urlParts = url.split('/')
+            const id = parseInt(urlParts[urlParts.length - 1])
+            const matchedUsers = users.filter(user => {
+              return user.id === id
+            })
+            const user = matchedUsers.length ? matchedUsers[0] : null
 
             // respond 200 OK with user
             resolve({
               ok: true,
-              json: () => user
-            });
+              json: () => user,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
         // register user
         if (url.endsWith('/users') && opts.method === 'POST') {
           // get new user object from post body
-          let newUser = JSON.parse(opts.body);
+          const newUser = JSON.parse(opts.body)
 
           // validation
-          let duplicateUser = users.filter(user => {
-            return user.email === newUser.email;
-          }).length;
+          const duplicateUser = users.filter(user => {
+            return user.email === newUser.email
+          }).length
           if (duplicateUser) {
-            reject('Email "' + newUser.username + '" is already taken');
-            return;
+            reject(new Error(`Email "${newUser.username}" is already taken`))
+            return
           }
 
           // save new user
-          newUser.id = users.length ? Math.max(...users.map(user => user.id)) + 1 : 1;
-          users.push(newUser);
-          localStorage.setItem('users', JSON.stringify(users));
+          newUser.id = users.length ? Math.max(...users.map(user => user.id)) + 1 : 1
+          users.push(newUser)
+          localStorage.setItem('users', JSON.stringify(users))
 
           // respond 200 OK
           resolve({
             ok: true,
-            json: () => newUser
-          });
+            json: () => newUser,
+          })
 
-          return;
+          return
         }
 
         // recover password
         if (url.endsWith('/users/recoverPassword') && opts.method === 'POST') {
-
           // respond 200 OK
           resolve({
             ok: true,
-            json: () => ({})
-          });
+            json: () => ({}),
+          })
 
-          return;
+          return
         }
 
         // delete user
@@ -281,29 +279,29 @@ export function configureBackendMock() {
           // check for fake auth token in header and return user if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find user by id in users array
-            let urlParts = url.split('/');
-            let id = parseInt(urlParts[urlParts.length - 1]);
+            const urlParts = url.split('/')
+            const id = parseInt(urlParts[urlParts.length - 1])
             for (let i = 0; i < users.length; i++) {
-              let user = users[i];
+              const user = users[i]
               if (user.id === id) {
                 // delete user
-                users.splice(i, 1);
-                localStorage.setItem('users', JSON.stringify(users));
-                break;
+                users.splice(i, 1)
+                localStorage.setItem('users', JSON.stringify(users))
+                break
               }
             }
 
             // respond 200 OK
             resolve({
               ok: true,
-              json: () => ({})
-            });
+              json: () => ({}),
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
         // PROJECTS
@@ -314,13 +312,13 @@ export function configureBackendMock() {
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             resolve({
               ok: true,
-              json: () => projects
-            });
+              json: () => projects,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
-          return;
+          return
         }
 
         // Get Project by id
@@ -328,191 +326,186 @@ export function configureBackendMock() {
           // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find project by id in projects array
-            let urlParts = url.split('/');
-            let id = parseInt(urlParts[urlParts.length - 1]);
-            let matchedProjects = projects.filter(project => {
-              return project.id === id;
-            });
-            let project = matchedProjects.length ? matchedProjects[0] : null;
+            const urlParts = url.split('/')
+            const id = parseInt(urlParts[urlParts.length - 1])
+            const matchedProjects = projects.filter(project => {
+              return project.id === id
+            })
+            const project = matchedProjects.length ? matchedProjects[0] : null
 
             // respond 200 OK with project
             resolve({
               ok: true,
-              json: () => project
-            });
+              json: () => project,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
         // Create project
         if (url.endsWith('/projects') && opts.method === 'POST') {
           // get new project object from post body
-          let newProject = JSON.parse(opts.body);
+          const newProject = JSON.parse(opts.body)
 
           // save new project
-          newProject.id = projects.length ? Math.max(...projects.map(project => project.id)) + 1 : 1;
-          projects.push(newProject);
-          localStorage.setItem('projects', JSON.stringify(projects));
+          newProject.id = projects.length ? Math.max(...projects.map(project => project.id)) + 1 : 1
+          projects.push(newProject)
+          localStorage.setItem('projects', JSON.stringify(projects))
 
           // respond 200 OK
           resolve({
             ok: true,
-            json: () => newProject
-          });
-          return;
+            json: () => newProject,
+          })
+          return
         }
 
         // delete a project
         if (url.match(/\/projects\/\d+$/) && opts.method === 'OPTIONS') {
-
-          console.log('OPTIONS Call');
+          // console.log('OPTIONS Call')
           resolve({
-            ok: true
-          });
-          return;
+            ok: true,
+          })
+          return
         }
 
         if (url.match(/\/projects\/\d+$/) && opts.method === 'DELETE') {
-
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find project by id in projects array
-            let urlParts = url.split('/');
-            let id = parseInt(urlParts[urlParts.length - 1]);
+            const urlParts = url.split('/')
+            const id = parseInt(urlParts[urlParts.length - 1])
             for (let i = 0; i < projects.length; i++) {
-              let project = projects[i];
+              const project = projects[i]
               if (project.id === id) {
                 // delete project
-                projects.splice(i, 1);
-                localStorage.setItem('projects', JSON.stringify(projects));
-                break;
+                projects.splice(i, 1)
+                localStorage.setItem('projects', JSON.stringify(projects))
+                break
               }
             }
             // respond 200 OK
             resolve({
               ok: true,
-              json: () => ({})
-            });
+              json: () => ({}),
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
-          return;
+          return
         }
 
         /// Entities
 
         // Get entity by id
-        const RE_ENTITY_BY_ID = /\/entities\/(\d+)$/;
+        const RE_ENTITY_BY_ID = /\/entities\/(\d+)$/
         if (url.match(RE_ENTITY_BY_ID) && opts.method === 'GET') {
           // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find project by id in projects array
-            let id = parseInt(url.match(RE_ENTITY_BY_ID)[1]);
-            let matchedEntities = entities.filter(entity => {
-              return entity.id === id;
-            });
-            let entity = matchedEntities.length ? matchedEntities[0] : null;
+            const id = parseInt(url.match(RE_ENTITY_BY_ID)[1])
+            const matchedEntities = entities.filter(entity => {
+              return entity.id === id
+            })
+            const entity = matchedEntities.length ? matchedEntities[0] : null
 
             // respond 200 OK with project
             resolve({
               ok: true,
-              json: () => entity
-            });
+              json: () => entity,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
         // Get groups by entity id
-        const RE_ENTITY_ASSEMBLIES = /\/entities\/(\d+)\/groups$/;
+        const RE_ENTITY_ASSEMBLIES = /\/entities\/(\d+)\/groups$/
         if (url.match(RE_ENTITY_ASSEMBLIES) && opts.method === 'GET') {
           // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find project by id in projects array
-            let id = parseInt(url.match(RE_ENTITY_ASSEMBLIES)[1]);
-            let matchedEntities = entities.filter(entity => {
-              return entity.id === id;
-            });
-            let entity = matchedEntities.length ? matchedEntities[0] : null;
+            const id = parseInt(url.match(RE_ENTITY_ASSEMBLIES)[1])
+            const matchedEntities = entities.filter(entity => {
+              return entity.id === id
+            })
+            const entity = matchedEntities.length ? matchedEntities[0] : null
 
             // respond 200 OK with project
             resolve({
               ok: true,
-              json: () => entity && entity.groups
-            });
+              json: () => entity && entity.groups,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
         /// Flows
 
         // Get flow by id
-        const RE_FLOW_BY_ID = /\/flows\/(\d+)$/;
+        const RE_FLOW_BY_ID = /\/flows\/(\d+)$/
         if (url.match(RE_FLOW_BY_ID) && opts.method === 'GET') {
           // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find project by id in projects array
-            let id = parseInt(url.match(RE_FLOW_BY_ID)[1]);
-            let matchedEntities = flows.filter(flow => {
-              return flow.id === id;
-            });
-            let flow = matchedEntities.length ? matchedEntities[0] : null;
+            const id = parseInt(url.match(RE_FLOW_BY_ID)[1])
+            const matchedEntities = flows.filter(flow => {
+              return flow.id === id
+            })
+            const flow = matchedEntities.length ? matchedEntities[0] : null
 
             // respond 200 OK with project
             resolve({
               ok: true,
-              json: () => flow
-            });
+              json: () => flow,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
         // Get flow by id
-        const RE_FLOW_PRICING_BY_ID = /\/flows\/(\d+)\/pricing$/;
+        const RE_FLOW_PRICING_BY_ID = /\/flows\/(\d+)\/pricing$/
         if (url.match(RE_FLOW_PRICING_BY_ID) && opts.method === 'GET') {
           // check for fake auth token in header and return project if valid, this security is implemented server side in a real application
           if (opts.headers && opts.headers.Authorization === 'fake-token') {
             // find project by id in projects array
-            let id = parseInt(url.match(RE_FLOW_PRICING_BY_ID)[1]);
-            let matchedPricing = flowPricing.filter(pricing => {
-              return pricing.id === id;
-            });
-            let pricing = matchedPricing.length ? matchedPricing[0] : null;
+            const id = parseInt(url.match(RE_FLOW_PRICING_BY_ID)[1])
+            const matchedPricing = flowPricing.filter(pricing => {
+              return pricing.id === id
+            })
+            const pricing = matchedPricing.length ? matchedPricing[0] : null
 
             // respond 200 OK with project
             resolve({
               ok: true,
-              json: () => pricing
-            });
+              json: () => pricing,
+            })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized');
+            reject(new Error('Unauthorized'))
           }
 
-          return;
+          return
         }
 
-
-
         // pass through any requests not handled above
-        realFetch(url, opts).then(response => resolve(response));
-
-      }, 500);
-    });
+        realFetch(url, opts).then(response => resolve(response))
+      }, 500)
+    })
   }
 }

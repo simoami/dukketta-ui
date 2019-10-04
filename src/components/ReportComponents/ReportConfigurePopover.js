@@ -18,26 +18,27 @@ import { withRouter } from 'react-router-dom'
 const useStyles = makeStyles(theme => ({
   chipGroup: {
     '& > *': {
-      border: 'none'
+      border: 'none',
     },
     '& > *:not(:first-child)': {
-      marginLeft: 4
-    }
+      marginLeft: 4,
+    },
   },
   popoverContent: {
-    padding: theme.spacing(1)
+    padding: theme.spacing(1),
   },
   btnSpan: {
-    marginLeft: theme.spacing(1)
-  }
+    marginLeft: theme.spacing(1),
+  },
 }))
 
 const ChipGroup = ({ options = [], size, onClick, value: v }) => {
   const classes = useStyles()
   return (
     <div className={classes.chipGroup} role="radiogroup">
-      {options.map(({ name, value, ...other }) => (
+      {options.map(({ name, value, ...other }, index) => (
         <Chip
+          key={`option-${value}-${index}`}
           size={size}
           variant={value === v ? 'default' : 'outlined'}
           color={value === v ? 'primary' : 'default'}
@@ -54,12 +55,12 @@ const ChipGroup = ({ options = [], size, onClick, value: v }) => {
 export const formatOptions = [
   { name: 'Full', value: 'full', key: 1 },
   { name: 'Thousands', value: 'thousands', key: 2 },
-  { name: 'Millions', value: 'millions', key: 3 }
+  { name: 'Millions', value: 'millions', key: 3 },
 ]
 export const negativeOptions = [
   { name: '-123.00', value: 'symbol', key: 1 },
   { name: '(123.00)', value: 'parens', key: 2 },
-  { name: '(123.00)', value: 'parens-red', style: { color: 'red' }, key: 3 }
+  { name: '(123.00)', value: 'parens-red', style: { color: 'red' }, key: 3 },
 ]
 
 const ReportFormattingOptions = ({ config, setConfig }) => {
@@ -77,9 +78,8 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
               onClick={(e, v) =>
                 setConfig({
                   ...config,
-                  displayNumbersIn: v
-                })
-              }
+                  displayNumbersIn: v,
+                })}
             />
           </ListItem>
           <ListItem style={{ display: 'block' }}>
@@ -92,9 +92,8 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
               onClick={(e, v) =>
                 setConfig({
                   ...config,
-                  showNegativeNumbersAs: v
-                })
-              }
+                  showNegativeNumbersAs: v,
+                })}
             />
           </ListItem>
           <ListItem>
@@ -105,12 +104,11 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
                 onChange={(e, v) =>
                   setConfig({
                     ...config,
-                    hideZeroValues: v
-                  })
-                }
+                    hideZeroValues: v,
+                  })}
                 checked={config.hideZeroValues}
                 inputProps={{
-                  'aria-labelledby': 'hide-zeroes'
+                  'aria-labelledby': 'hide-zeroes',
                 }}
               />
             </ListItemSecondaryAction>
@@ -123,12 +121,11 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
                 onChange={(e, v) =>
                   setConfig({
                     ...config,
-                    hideEmptyRows: v
-                  })
-                }
+                    hideEmptyRows: v,
+                  })}
                 checked={config.hideEmptyRows}
                 inputProps={{
-                  'aria-labelledby': 'switch-list-label-bluetooth'
+                  'aria-labelledby': 'switch-list-label-bluetooth',
                 }}
               />
             </ListItemSecondaryAction>
@@ -142,18 +139,18 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
 const ReportConfigurePopover = ({
   anchorOrigin = {
     vertical: 'bottom',
-    horizontal: 'center'
+    horizontal: 'center',
   },
   transformOrigin = {
     vertical: 'top',
-    horizontal: 'center'
+    horizontal: 'center',
   },
   label = true,
   config,
   setConfig,
   history,
   match,
-  runButton = true
+  runButton = true,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null)
 
@@ -201,12 +198,12 @@ ReportConfigurePopover.propTypes = {
   anchorOrigin: PropTypes.object,
   transformOrigin: PropTypes.object,
   label: PropTypes.bool,
-  runButton: PropTypes.bool
+  runButton: PropTypes.bool,
 }
 
 const mapStateToProps = stores => ({
   config: stores.reportStore.config,
-  setConfig: stores.reportStore.setConfig
+  setConfig: stores.reportStore.setConfig,
 })
 
 export default compose(

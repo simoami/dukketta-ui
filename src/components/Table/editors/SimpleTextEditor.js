@@ -1,20 +1,20 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
 // import ReactDOM from 'react-dom';
 
 const styles = theme => ({
   input: {
     paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1)
-  }
-});
+    paddingRight: theme.spacing(1),
+  },
+})
 
 class SimpleTextEditor extends React.Component {
   inputRef = React.createRef();
 
-  componentDidMount() {
-    this.props.setInputNode(this.inputRef.current);
+  componentDidMount () {
+    this.props.setInputNode(this.inputRef.current)
   }
 
   // getValue() {
@@ -26,9 +26,9 @@ class SimpleTextEditor extends React.Component {
   // }
 
   onChange = () => {
-    const { value } = this.inputRef.current;
+    const { value } = this.inputRef.current
     if (value !== this.props.value) {
-      this.props.setValue(value);
+      this.props.setValue(value)
     }
   };
 
@@ -41,8 +41,8 @@ class SimpleTextEditor extends React.Component {
   //   return domNode.querySelector('input:not([type=hidden])');
   // }
 
-  render() {
-    const { classes } = this.props;
+  render () {
+    const { classes } = this.props
     return (
       <input
         ref={this.inputRef}
@@ -52,19 +52,18 @@ class SimpleTextEditor extends React.Component {
         className={classes.input}
         onChange={this.onChange}
       />
-    );
+    )
   }
 }
 
 SimpleTextEditor.propTypes = {
   classes: PropTypes.object.isRequired,
-  onKeyDown: PropTypes.func.isRequired,
   value: PropTypes.any.isRequired,
-  onBlur: PropTypes.func.isRequired,
-  column: PropTypes.object.isRequired,
-  commit: PropTypes.func.isRequired,
+  // onBlur: PropTypes.func.isRequired,
+  // column: PropTypes.object.isRequired,
+  // commit: PropTypes.func.isRequired,
   setInputNode: PropTypes.func.isRequired,
-  setValue: PropTypes.func.isRequired
-};
+  setValue: PropTypes.func.isRequired,
+}
 
-export default withStyles(styles)(SimpleTextEditor);
+export default withStyles(styles)(SimpleTextEditor)

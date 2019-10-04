@@ -1,6 +1,6 @@
 import createBrowserHistory from 'history/createBrowserHistory'
 
-let history;
+let history
 
 if (typeof document !== 'undefined') {
   history = createBrowserHistory()

@@ -1,22 +1,21 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
 
 const styles = theme => ({
   root: {
     boxSizing: 'content-box',
     borderTopStyle: 'solid',
     borderBottomStyle: 'solid',
-    borderColor: theme.palette.common.white
+    borderColor: theme.palette.common.white,
   },
   svg: {
     display: 'block',
-    fill: theme.palette.common.white
-  }
-});
+    fill: theme.palette.common.white,
+  },
+})
 
 const ShimmerCircle = ({ classes, height, style, backgroundColor }) => {
-
   return (
     <div
       className={classes.root}
@@ -25,7 +24,7 @@ const ShimmerCircle = ({ classes, height, style, backgroundColor }) => {
         minWidth: height,
         height: height,
         borderColor: backgroundColor,
-        ...style
+        ...style,
       }}
     >
       <svg viewBox="0 0 10 10" width={height} height={height} className={classes.svg} style={{ fill: backgroundColor }}>
@@ -35,17 +34,17 @@ const ShimmerCircle = ({ classes, height, style, backgroundColor }) => {
         />
       </svg>
     </div>
-  );
-};
+  )
+}
 
 ShimmerCircle.propTypes = {
   classes: PropTypes.object.isRequired,
   height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  backgroundColor: PropTypes.string
-};
+  backgroundColor: PropTypes.string,
+}
 
 ShimmerCircle.defaultProps = {
-  height: 24
-};
+  height: 24,
+}
 
-export default withStyles(styles)(ShimmerCircle);
+export default withStyles(styles)(ShimmerCircle)

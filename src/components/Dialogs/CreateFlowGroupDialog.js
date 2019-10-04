@@ -1,8 +1,8 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { compose } from 'recompose';
-import FieldDialog from 'components/FieldDialog';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { compose } from 'recompose'
+import FieldDialog from 'components/FieldDialog'
 
 const CreateFlowGroupDialog = ({
   viewStore,
@@ -13,9 +13,9 @@ const CreateFlowGroupDialog = ({
   const onConfirm = name => {
     createGroup({
       name,
-      entityId
-    }).then(viewStore.toggleCreateGroupDialog);
-  };
+      entityId,
+    }).then(viewStore.toggleCreateGroupDialog)
+  }
 
   return (
     <FieldDialog
@@ -29,21 +29,21 @@ const CreateFlowGroupDialog = ({
       open={viewStore.isCreateGroupDialogShown}
       {...props}
     />
-  );
-};
+  )
+}
 
 CreateFlowGroupDialog.propTypes = {
   viewStore: PropTypes.object.isRequired,
   createGroup: PropTypes.func.isRequired,
-  entityId: PropTypes.string
-};
+  entityId: PropTypes.string,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  createGroup: stores.groupStore.create
-});
+  createGroup: stores.groupStore.create,
+})
 
 export default compose(
   inject(mapStateToProps),
   observer
-)(CreateFlowGroupDialog);
+)(CreateFlowGroupDialog)

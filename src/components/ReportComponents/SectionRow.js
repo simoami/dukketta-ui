@@ -1,26 +1,25 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import cn from 'classnames';
-
-import Typography from '@material-ui/core/Typography';
-import Divider from '@material-ui/core/Divider';
-import HelpIcon from 'components/HelpIcon';
-import Currency from 'components/Currency';
-import { Consumer } from './ReportConfigContext';
-import ExpandMore from '@material-ui/icons/ExpandMore';
-import IconButton from '@material-ui/core/IconButton';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import cn from 'classnames'
+import Typography from '@material-ui/core/Typography'
+import Divider from '@material-ui/core/Divider'
+import HelpIcon from 'components/HelpIcon'
+import Currency from 'components/Currency'
+import ExpandMore from '@material-ui/icons/ExpandMore'
+import IconButton from '@material-ui/core/IconButton'
+import { Consumer } from './ReportConfigContext'
 
 const styles = theme => ({
   root: {
-    display: 'table'
+    display: 'table',
   },
   content: {
     paddingTop: theme.spacing(1),
     paddingBottom: theme.spacing(1),
     paddingLeft: theme.spacing(1),
     paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap'
+    whiteSpace: 'nowrap',
   },
   title: {
     textTransform: 'uppercase',
@@ -29,68 +28,68 @@ const styles = theme => ({
     overflow: 'hidden',
     width: '100%',
     display: 'inline-block',
-    verticalAlign: 'middle'
+    verticalAlign: 'middle',
   },
   titleColumn: {
     display: 'inline-block',
     boxSizing: 'border-box',
-    paddingLeft: theme.spacing(1)
+    paddingLeft: theme.spacing(1),
   },
   column: {
     display: 'inline-block',
     textAlign: 'center',
-    minWidth: 70
+    minWidth: 70,
   },
   marginBottom: {
-    marginTop: theme.spacing(2)
+    marginTop: theme.spacing(2),
   },
   primary: {
-    backgroundColor: theme.standards.colors.gray[200]
+    backgroundColor: theme.standards.colors.gray[200],
   },
   secondary: {},
   indentBase: {
-    marginLeft: theme.spacing(2)
+    marginLeft: theme.spacing(2),
   },
   expandButton: {
     padding: theme.spacing(1 / 2),
     marginLeft: -theme.spacing(3.5),
-    marginRight: theme.spacing(0.5)
+    marginRight: theme.spacing(0.5),
   },
   icon: {
     transition: '.15s transform ease-in-out',
     width: 16,
-    height: 16
+    height: 16,
   },
   iconCollapsed: {
-    transform: 'rotate(-90deg)'
-  }
-});
+    transform: 'rotate(-90deg)',
+  },
+})
 
 class SectionRow extends React.PureComponent {
   state = {
-    expanded: false
+    expanded: false,
   };
 
-  getCells(config) {
-    const { classes, data } = this.props;
+  getCells (config) {
+    const { classes, data } = this.props
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: config.columnWidth
+          width: config.columnWidth,
         }}
       >
         <Currency currency={config.currency} value={value} noDecimals />
       </div>
-    ));
+    ))
   }
 
   onExpandToggle = () => {
-    this.setState({ expanded: !this.state.expanded });
+    this.setState({ expanded: !this.state.expanded })
   };
 
-  render() {
+  render () {
     const {
       classes,
       children,
@@ -99,24 +98,24 @@ class SectionRow extends React.PureComponent {
       titleWidth,
       margin,
       variant,
-      collapsible
-    } = this.props;
-    const { expanded } = this.state;
+      collapsible,
+    } = this.props
+    const { expanded } = this.state
 
-    const isLeaf = !children || children.length === 0;
+    const isLeaf = !children || children.length === 0
 
     return (
       <Consumer>
         {config => (
           <div
             className={cn(classes.root, {
-              [classes.marginBottom]: margin
+              [classes.marginBottom]: margin,
             })}
           >
             <div
               className={cn(classes.content, {
                 [classes.primary]: variant === 'primary',
-                [classes.secondary]: variant === 'secondary'
+                [classes.secondary]: variant === 'secondary',
               })}
             >
               <div
@@ -125,7 +124,7 @@ class SectionRow extends React.PureComponent {
               >
                 <div
                   className={cn({
-                    [classes.indentBase]: collapsible && !isLeaf
+                    [classes.indentBase]: collapsible && !isLeaf,
                   })}
                 >
                   {collapsible && !isLeaf && (
@@ -135,7 +134,7 @@ class SectionRow extends React.PureComponent {
                     >
                       <ExpandMore
                         className={cn(classes.icon, {
-                          [classes.iconCollapsed]: !expanded
+                          [classes.iconCollapsed]: !expanded,
                         })}
                       />
                     </IconButton>
@@ -153,7 +152,7 @@ class SectionRow extends React.PureComponent {
           </div>
         )}
       </Consumer>
-    );
+    )
   }
 }
 
@@ -161,7 +160,7 @@ SectionRow.propTypes = {
   classes: PropTypes.object.isRequired,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
@@ -170,14 +169,14 @@ SectionRow.propTypes = {
   margin: PropTypes.bool,
   variant: PropTypes.oneOf(['primary', 'secondary']),
   collapsible: PropTypes.bool,
-  collapsed: PropTypes.bool
-};
+  // collapsed: PropTypes.bool,
+}
 
 SectionRow.defaultProps = {
   titleWidth: 200,
   margin: false,
   data: [],
-  variant: 'primary'
-};
+  variant: 'primary',
+}
 
-export default withStyles(styles)(SectionRow);
+export default withStyles(styles)(SectionRow)

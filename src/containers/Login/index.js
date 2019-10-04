@@ -1,30 +1,29 @@
-import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
-import { Link, Redirect } from 'react-router-dom';
-import { compose } from 'recompose';
-import { inject, Observer } from 'mobx-react';
-import { makeStyles } from '@material-ui/styles';
-import { FormattedMessage, injectIntl } from 'react-intl';
-import { LoginSchema } from 'core/helpers/validations';
-import { fieldToTextField } from 'core/helpers/form';
-import { getQueryParam } from 'core/helpers/common';
+import React, { useEffect, useState } from 'react'
+import PropTypes from 'prop-types'
+import { Link, Redirect } from 'react-router-dom'
+import { compose } from 'recompose'
+import { inject, Observer } from 'mobx-react'
+import { makeStyles } from '@material-ui/styles'
+import { FormattedMessage, injectIntl } from 'react-intl'
+import { LoginSchema } from 'core/helpers/validations'
+import { fieldToTextField } from 'core/helpers/form'
+import { getQueryParam } from 'core/helpers/common'
 // Components
-import { Formik, Form, Field } from 'formik';
-import Paper from '@material-ui/core/Paper';
-import Button from '@material-ui/core/Button';
-import TextField from '@material-ui/core/TextField';
-import InputAdornment from '@material-ui/core/InputAdornment';
-import IconButton from '@material-ui/core/IconButton';
-import Visibility from '@material-ui/icons/Visibility';
-import VisibilityOff from '@material-ui/icons/VisibilityOff';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import Logo from 'components/Logo';
-import NotificationBar from 'components/NotificationBar';
-import Typography from '@material-ui/core/Typography';
-import SecurityProtectionDialog from 'components/SecurityProtectionDialog';
-
+import { Formik, Form, Field } from 'formik'
+import Paper from '@material-ui/core/Paper'
+import Button from '@material-ui/core/Button'
+import TextField from '@material-ui/core/TextField'
+import InputAdornment from '@material-ui/core/InputAdornment'
+import IconButton from '@material-ui/core/IconButton'
+import Visibility from '@material-ui/icons/Visibility'
+import VisibilityOff from '@material-ui/icons/VisibilityOff'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import Logo from 'components/Logo'
+import NotificationBar from 'components/NotificationBar'
+import Typography from '@material-ui/core/Typography'
+import SecurityProtectionDialog from 'components/SecurityProtectionDialog'
 /* component styles */
-import { styles } from './styles.scss';
+import { styles } from './styles.scss'
 
 const useStyles = makeStyles(theme => ({
   buttonProgress: {
@@ -33,71 +32,71 @@ const useStyles = makeStyles(theme => ({
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
-  }
-}));
+    marginLeft: -12,
+  },
+}))
 
-function getErrorMessage(error) {
+function getErrorMessage (error) {
   if (error.statusCode === 401) {
     if (error.locked) {
-      return <FormattedMessage id="login.error.accountLocked" />;
+      return <FormattedMessage id="login.error.accountLocked" />
     } else if (error.attemptsLeft <= 3) {
       return (
         <FormattedMessage
           id="login.error.attemptsLeft"
           values={{ count: error.attemptsLeft }}
         />
-      );
+      )
     } else {
-      return <FormattedMessage id="login.error.invalidCreds" />;
+      return <FormattedMessage id="login.error.invalidCreds" />
     }
   }
-  return error.message;
+  return error.message
 }
 const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [securityDialogShown, setSecurityDialogShown] = useState(false);
+  const [showPassword, setShowPassword] = useState(false)
+  const [securityDialogShown, setSecurityDialogShown] = useState(false)
 
-  const classes = useStyles();
+  const classes = useStyles()
   const initialValues = {
     email: '',
-    password: ''
-  };
+    password: '',
+  }
 
   useEffect(() => {
-    viewStore.hideLoadingMask();
-  }, []);
+    viewStore.hideLoadingMask()
+  }, [])
 
   const onSubmit = async (values, { setSubmitting }) => {
     try {
-      await authStore.login(values.email, values.password);
-      await getProfile();
-      setSubmitting(false);
+      await authStore.login(values.email, values.password)
+      await getProfile()
+      setSubmitting(false)
     } catch (err) {
-      setSubmitting(false);
+      setSubmitting(false)
     }
-  };
+  }
 
   const onMouseDownPassword = event => {
-    event.preventDefault();
-  };
+    event.preventDefault()
+  }
 
   const toggleShowPassword = () => {
-    setShowPassword(!showPassword);
-  };
+    setShowPassword(!showPassword)
+  }
 
   const toggleSecurityProtectionDialog = () => {
-    setSecurityDialogShown(!securityDialogShown);
-  };
+    setSecurityDialogShown(!securityDialogShown)
+  }
 
   if (profile) {
-    const nextUrl = getQueryParam('next');
+    const nextUrl = getQueryParam('next')
     if (nextUrl) {
-      window.location.replace(nextUrl);
-      return null;
+      window.location.replace(nextUrl)
+      return null
     }
     // return null;
-    return <Redirect to="/select-account" />;
+    return <Redirect to="/select-account" />
   }
 
   return (
@@ -137,7 +136,7 @@ const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
                           className="text-md"
                           label={<FormattedMessage id="login.email.label" />}
                           placeholder={intl.formatMessage({
-                            id: 'common.instructions.provideEmail'
+                            id: 'common.instructions.provideEmail',
                           })}
                           {...fieldToTextField(props)}
                         />
@@ -154,7 +153,7 @@ const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
                           className="text-md"
                           label={<FormattedMessage id="login.password.label" />}
                           placeholder={intl.formatMessage({
-                            id: 'common.instructions.providePassword'
+                            id: 'common.instructions.providePassword',
                           })}
                           InputProps={{
                             endAdornment: (
@@ -171,7 +170,7 @@ const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
                                   )}
                                 </IconButton>
                               </InputAdornment>
-                            )
+                            ),
                           }}
                           {...fieldToTextField(props)}
                         />
@@ -183,7 +182,7 @@ const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
                       variant="contained"
                       color="primary"
                       size="large"
-                      className={classes.button + ' action-button mt20'}
+                      className={`${classes.button} action-button mt20`}
                     >
                       {!isSubmitting ? (
                         <FormattedMessage id="login.actions.logIn" />
@@ -227,24 +226,24 @@ const LoginPage = ({ viewStore, authStore, profile, getProfile, intl }) => {
         </Formik>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 LoginPage.propTypes = {
   viewStore: PropTypes.object.isRequired,
   authStore: PropTypes.object.isRequired,
   profile: PropTypes.object,
   getProfile: PropTypes.func,
-  intl: PropTypes.object.isRequired
-};
+  intl: PropTypes.object.isRequired,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   authStore: stores.authStore,
   profile: stores.userStore.profile,
-  getProfile: stores.userStore.getProfile
-});
+  getProfile: stores.userStore.getProfile,
+})
 export default compose(
   inject(mapStateToProps),
   injectIntl
-)(LoginPage);
+)(LoginPage)

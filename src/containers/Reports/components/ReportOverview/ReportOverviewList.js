@@ -12,17 +12,17 @@ import ReportConfigurePopover from 'components/ReportComponents/ReportConfigureP
 const styles = theme => ({
   cardContent: {
     paddingBottom: theme.spacing(1),
-    minHeight: 90
+    minHeight: 90,
   },
   cardActions: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    paddingTop: 0
+    paddingTop: 0,
   },
   headerText: {
-    marginBottom: theme.spacing(2)
-  }
+    marginBottom: theme.spacing(2),
+  },
 })
 
 const ReportOverviewList = ({ classes, parentUrl }) => {
@@ -84,7 +84,7 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
               </Typography>
               <Typography variant="body1">
                 Lists what you own (assets), what your debts are (liabilities),
-                and what you've invested in (equity).
+                and what you&apos;ve invested in (equity).
               </Typography>
             </div>
             <div className={classes.cardActions}>
@@ -106,7 +106,7 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
 
 ReportOverviewList.propTypes = {
   classes: PropTypes.object.isRequired,
-  parentUrl: PropTypes.string
+  parentUrl: PropTypes.string,
 }
 
 export default withStyles(styles)(ReportOverviewList)

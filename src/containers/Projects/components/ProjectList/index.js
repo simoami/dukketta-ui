@@ -1,10 +1,9 @@
-import React from 'react';
-import { compose } from 'recompose';
-import PropTypes from 'prop-types';
-import { inject, Observer } from 'mobx-react';
-
+import React from 'react'
+import { compose } from 'recompose'
+import PropTypes from 'prop-types'
+import { inject, Observer } from 'mobx-react'
 // Components
-import ProjectCard from '../ProjectCard';
+import ProjectCard from '../ProjectCard'
 
 const ProjectList = ({ projects }) => {
   return (
@@ -17,15 +16,15 @@ const ProjectList = ({ projects }) => {
         </div>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 ProjectList.propTypes = {
-  projects: PropTypes.arrayOf(PropTypes.object)
-};
+  projects: PropTypes.arrayOf(PropTypes.object),
+}
 
 const mapStateToProps = stores => ({
-  projects: stores.projectStore.items
-});
+  projects: stores.projectStore.items,
+})
 
-export default compose(inject(mapStateToProps))(ProjectList);
+export default compose(inject(mapStateToProps))(ProjectList)

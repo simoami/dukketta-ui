@@ -1,16 +1,16 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import useMediaQuery from '@material-ui/core/useMediaQuery';
-import { FormattedMessage } from 'react-intl';
-import { Field, Form, Formik } from 'formik';
-import { fieldToTextField } from 'core/helpers/form';
-import TextField from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import Dialog from '@material-ui/core/Dialog';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogContentText from '@material-ui/core/DialogContentText';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogTitle from '@material-ui/core/DialogTitle';
+import React from 'react'
+import PropTypes from 'prop-types'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
+import { FormattedMessage } from 'react-intl'
+import { Field, Form, Formik } from 'formik'
+import { fieldToTextField } from 'core/helpers/form'
+import TextField from '@material-ui/core/TextField'
+import Button from '@material-ui/core/Button'
+import Dialog from '@material-ui/core/Dialog'
+import DialogContent from '@material-ui/core/DialogContent'
+import DialogContentText from '@material-ui/core/DialogContentText'
+import DialogActions from '@material-ui/core/DialogActions'
+import DialogTitle from '@material-ui/core/DialogTitle'
 
 const FieldDialog = ({
   open,
@@ -24,18 +24,18 @@ const FieldDialog = ({
   onClose,
   ...props
 }) => {
-  const initialValues = { value: fieldValue };
-  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'));
+  const initialValues = { value: fieldValue }
+  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
   const onSubmit = (values, { setSubmitting }) => {
-    onConfirm && onConfirm(values.value);
-    setSubmitting(false);
-  };
+    onConfirm && onConfirm(values.value)
+    setSubmitting(false)
+  }
 
   return (
     <Dialog
       open={!!open}
       onClose={onClose}
-      disableAutoFocus={true}
+      disableAutoFocus
       fullScreen={fullscreen}
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
@@ -83,8 +83,8 @@ const FieldDialog = ({
         )}
       </Formik>
     </Dialog>
-  );
-};
+  )
+}
 
 FieldDialog.propTypes = {
   open: PropTypes.bool,
@@ -95,15 +95,15 @@ FieldDialog.propTypes = {
   fieldValue: PropTypes.string,
   confirmLabel: PropTypes.string,
   onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired
-};
+  onConfirm: PropTypes.func.isRequired,
+}
 
 FieldDialog.defaultProps = {
   open: false,
   fieldTitle: '',
   fieldType: 'text',
   confirmLabel: <FormattedMessage id="common.actions.confirm" />,
-  fieldValue: 'Untitled'
-};
+  fieldValue: 'Untitled',
+}
 
-export default FieldDialog;
+export default FieldDialog

@@ -1,8 +1,8 @@
-import React, { useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { Route } from 'react-router-dom';
-import { inject, Observer } from 'mobx-react';
-import { getSubdomain } from 'core/helpers/common';
+import React, { useEffect } from 'react'
+import PropTypes from 'prop-types'
+import { Route } from 'react-router-dom'
+import { inject, Observer } from 'mobx-react'
+import { getSubdomain } from 'core/helpers/common'
 
 const Authenticated = ({
   loggedIn,
@@ -12,23 +12,23 @@ const Authenticated = ({
   ...rest
 }) => {
   useEffect(() => {
-    const subdomain = getSubdomain();
+    const subdomain = getSubdomain()
 
     if (!loggedIn) {
       let redirectUrl = `${__CONFIG__.publicUrl.replace(
         '{subdomain}',
         'app'
-      )}/login`;
+      )}/login`
       if (subdomain !== 'app') {
-        const nextUrl = window.location.href;
-        redirectUrl = redirectUrl + `?next=${nextUrl}`;
+        const nextUrl = window.location.href
+        redirectUrl = `${redirectUrl}?next=${nextUrl}`
       }
-      window.location.replace(redirectUrl);
+      window.location.replace(redirectUrl)
     }
-  }, []);
+  }, [])
 
   // TODO return loading mask
-  if (loggingIn || loadingAccounts) return null;
+  if (loggingIn || loadingAccounts) return null
 
   return (
     <Observer>
@@ -38,14 +38,14 @@ const Authenticated = ({
           render={props => {
             return React.createElement(component, {
               ...props,
-              ...props.match.params
-            });
+              ...props.match.params,
+            })
           }}
         />
       )}
     </Observer>
-  );
-};
+  )
+}
 
 Authenticated.propTypes = {
   component: PropTypes.func,
@@ -53,15 +53,15 @@ Authenticated.propTypes = {
   loggingIn: PropTypes.bool,
   loadingAccounts: PropTypes.bool,
   getAccounts: PropTypes.func,
-  profile: PropTypes.object
-};
+  profile: PropTypes.object,
+}
 
 const mapStateToProps = stores => ({
   loggingIn: stores.authStore.loggingIn,
   loggedIn: stores.authStore.loggedIn,
   loadingAccounts: stores.accountStore.busy,
   getAccounts: stores.accountStore.getUserAccounts,
-  profile: stores.userStore.profile
-});
+  profile: stores.userStore.profile,
+})
 
-export default inject(mapStateToProps)(Authenticated);
+export default inject(mapStateToProps)(Authenticated)

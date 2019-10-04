@@ -4,7 +4,7 @@ import { FormattedNumber } from 'react-intl'
 
 const currencies = {
   usd: { symbol: '$', code: 'USD', name: 'US Dollars' },
-  eur: { symbol: '€', code: 'EUR', name: 'Euros' }
+  eur: { symbol: '€', code: 'EUR', name: 'Euros' },
 }
 const Currency = ({
   currency,
@@ -12,7 +12,7 @@ const Currency = ({
   value,
   noDecimals,
   minDecimals,
-  maxDecimals
+  maxDecimals,
 }) => {
   const unit = currencies[currency || 'usd']
   if (typeof value === 'undefined') {
@@ -44,13 +44,13 @@ Currency.propTypes = {
   value: PropTypes.number,
   noDecimals: PropTypes.bool,
   minDecimals: PropTypes.number,
-  maxDecimals: PropTypes.number
+  maxDecimals: PropTypes.number,
 }
 
 Currency.defaultProps = {
   currency: 'usd',
   display: 'symbol',
-  noDecimals: false
+  noDecimals: false,
 }
 
 export default Currency

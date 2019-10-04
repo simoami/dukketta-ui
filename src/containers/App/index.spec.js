@@ -1,17 +1,17 @@
-import React from 'react';
-import { /*createShallow, */ createRender } from '@material-ui/core/test-utils';
-import { observable } from 'mobx';
-import { Provider } from 'mobx-react';
-import App from './index';
+import React from 'react'
+import { /* createShallow, */ createRender } from '@material-ui/core/test-utils'
+import { observable } from 'mobx'
+import { Provider } from 'mobx-react'
+import App from './index'
 
 describe('App', () => {
-  let notificationStore;
-  let userStore;
-  let authStore;
-  let accountStore;
+  let notificationStore
+  let userStore
+  let authStore
+  let accountStore
 
   beforeEach(() => {
-    //turn off strict mode when testing with mock store
+    // turn off strict mode when testing with mock store
 
     notificationStore = observable({
       type: 'info',
@@ -21,21 +21,21 @@ describe('App', () => {
       info: () => {},
       success: () => {},
       warning: () => {},
-      error: () => {}
-    });
+      error: () => {},
+    })
 
     userStore = observable({
-      profile: { id: '1' }
-    });
+      profile: { id: '1' },
+    })
 
     accountStore = observable({
-      accounts: []
-    });
+      accounts: [],
+    })
 
     authStore = observable({
-      loggedIn: true
-    });
-  });
+      loggedIn: true,
+    })
+  })
 
   // it('shallow renders App without crashing', () => {
   //   const shallow = createShallow();
@@ -43,7 +43,7 @@ describe('App', () => {
   // });
 
   it('renders App without crashing', () => {
-    const render = createRender({ untilSelector: true });
+    const render = createRender({ untilSelector: true })
     const rendered = render(
       <Provider
         notificationStore={notificationStore}
@@ -53,12 +53,12 @@ describe('App', () => {
       >
         <App />
       </Provider>
-    );
-    expect(rendered);
-  });
+    )
+    expect(rendered).toBeDefined()
+  })
 
   // it('should render to static HTML', () => {
   //   const shallow = createShallow();
   //   expect(shallow(<App />).text()).toEqual('<HashRouter />');
   // });
-});
+})

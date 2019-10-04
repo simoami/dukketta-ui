@@ -1,17 +1,17 @@
-import React, { Children } from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import classNames from 'classnames';
-import CollapsedItem from './CollapsedItem';
+import React, { Children } from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import classNames from 'classnames'
+import CollapsedItem from './CollapsedItem'
 
-const height = 24;
-const defaultMaxItems = 8;
+const height = 24
+const defaultMaxItems = 8
 
 const styles = theme => ({
   root: {
     display: 'flex',
     alignItems: 'center',
-    overflow: 'hidden'
+    overflow: 'hidden',
   },
   separator: {
     userSelect: 'none',
@@ -20,99 +20,99 @@ const styles = theme => ({
     lineHeight: `${height}px`,
     marginLeft: theme.spacing(1 / 2),
     marginRight: theme.spacing(1 / 2),
-    color: theme.palette.grey[400]
+    color: theme.palette.grey[400],
   },
   textSeparator: {
-    fontWeight: 400
-  }
-});
+    fontWeight: 400,
+  },
+})
 
-function DefaultSeparator({ className, separatorText }) {
-  return <div className={className}>{separatorText}</div>;
+function DefaultSeparator ({ className, separatorText }) {
+  return <div className={className}>{separatorText}</div>
 }
 
 class Breadcrumb extends React.PureComponent {
   state = {
-    expanded: false
+    expanded: false,
   };
 
-  expand(e) {
-    e.preventDefault();
-    this.setState({ expanded: true });
+  expand (e) {
+    e.preventDefault()
+    this.setState({ expanded: true })
   }
 
-  renderAllItems() {
-    const allNonEmptyItems = Children.toArray(this.props.children);
-    return allNonEmptyItems.map(child => React.cloneElement(child, {}));
+  renderAllItems () {
+    const allNonEmptyItems = Children.toArray(this.props.children)
+    return allNonEmptyItems.map(child => React.cloneElement(child, {}))
   }
 
-  renderItemsBeforeAndAfter() {
-    const { itemsBeforeCollapse, itemsAfterCollapse } = this.props;
-    const allItems = this.renderAllItems();
+  renderItemsBeforeAndAfter () {
+    const { itemsBeforeCollapse, itemsAfterCollapse } = this.props
+    const allItems = this.renderAllItems()
     // This defends against someone passing weird data, to ensure that if all
     // items would be shown anyway, we just show all items without the EllipsisItem
     if (itemsBeforeCollapse + itemsAfterCollapse >= allItems.length) {
-      return allItems;
+      return allItems
     }
 
-    const beforeItems = allItems.slice(0, itemsBeforeCollapse);
+    const beforeItems = allItems.slice(0, itemsBeforeCollapse)
     const afterItems = allItems.slice(
       allItems.length - itemsAfterCollapse,
       allItems.length
-    );
+    )
 
     return [
       ...beforeItems,
       <CollapsedItem key="ellipsis" onClick={e => this.expand(e)} />,
-      ...afterItems
-    ];
+      ...afterItems,
+    ]
   }
 
-  getSeparator(props) {
-    const { separator: Separator } = this.props;
+  getSeparator (props) {
+    const { separator: Separator } = this.props
     if (Separator) {
-      let className = props.className;
+      let className = props.className
       if (typeof Separator === 'function') {
-        return <Separator {...props} className={className} />;
+        return <Separator {...props} className={className} />
       }
       if (React.isValidElement(Separator)) {
-        className = classNames(className, Separator.props.className);
+        className = classNames(className, Separator.props.className)
         return React.cloneElement(Separator, {
           ...props,
-          className
-        });
+          className,
+        })
       }
     }
-    return <DefaultSeparator {...props} />;
+    return <DefaultSeparator {...props} />
   }
 
-  insertSeparators(items) {
-    const { classes, separatorText, separator } = this.props;
+  insertSeparators (items) {
+    const { classes, separatorText, separator } = this.props
 
     return items.reduce((arr, v, i, source) => {
-      return i < source.length - 1 ? 
-        arr.concat(
+      return i < source.length - 1
+        ? arr.concat(
           v,
           this.getSeparator(
-            separator ? 
-              {
+            separator
+              ? {
                 key: `separator-${i}`,
-                className: classes.separator
-              } : 
-              {
+                className: classes.separator,
+              }
+              : {
                 key: `separator-${i}`,
                 className: classNames(
                   classes.separator,
                   classes.textSeparator
                 ),
-                separatorText
+                separatorText,
               }
           )
-        ) : arr.concat(v);
-    }, []);
+        ) : arr.concat(v)
+    }, [])
   }
 
-  render() {
+  render () {
     /* eslint-disable no-unused-vars */
     const {
       classes,
@@ -123,9 +123,9 @@ class Breadcrumb extends React.PureComponent {
       separator,
       separatorText,
       ...rest
-    } = this.props;
+    } = this.props
 
-    if (!children) return <div className={classes.root} {...rest} />;
+    if (!children) return <div className={classes.root} {...rest} />
 
     return (
       <div className={classes.root} {...rest}>
@@ -134,7 +134,7 @@ class Breadcrumb extends React.PureComponent {
           ? this.insertSeparators(this.renderAllItems())
           : this.insertSeparators(this.renderItemsBeforeAndAfter())}
       </div>
-    );
+    )
   }
 }
 
@@ -147,7 +147,7 @@ Breadcrumb.propTypes = {
   /** A single <BreadcrumbItem> or an array of <BreadcrumbItem>.  */
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   /** If max items is exceeded, the number of items to show before the ellipsis */
   itemsBeforeCollapse: PropTypes.number,
@@ -157,18 +157,18 @@ Breadcrumb.propTypes = {
   separator: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.func,
-    PropTypes.element
+    PropTypes.element,
   ]),
   /** custom text separator component */
-  separatorText: PropTypes.string
-};
+  separatorText: PropTypes.string,
+}
 
 Breadcrumb.defaultProps = {
   children: null,
   maxItems: defaultMaxItems,
   itemsBeforeCollapse: 1,
   itemsAfterCollapse: 1,
-  separatorText: '/'
-};
+  separatorText: '/',
+}
 
-export default withStyles(styles, { name: 'MuiBreadcrumb' })(Breadcrumb);
+export default withStyles(styles, { name: 'MuiBreadcrumb' })(Breadcrumb)
