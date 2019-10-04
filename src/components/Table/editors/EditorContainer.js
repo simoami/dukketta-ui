@@ -111,17 +111,21 @@ class EditorContainer extends React.Component {
       return <CustomEditor {...editorProps} />
     }
     if (CustomEditor === 'numeric') {
-      return <SimpleNumericEditor
+      return (
+        <SimpleNumericEditor
+          onKeyDown={() => {}}
+          commit={() => {}}
+          {...editorProps}
+        />
+      )
+    }
+    return (
+      <SimpleTextEditor
         onKeyDown={() => {}}
         commit={() => {}}
         {...editorProps}
       />
-    }
-    return <SimpleTextEditor
-      onKeyDown={() => {}}
-      commit={() => {}}
-      {...editorProps}
-    />
+    )
   };
 
   onPressEnter = () => {

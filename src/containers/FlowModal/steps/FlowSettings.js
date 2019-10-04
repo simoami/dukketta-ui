@@ -5,7 +5,6 @@ import { makeStyles } from '@material-ui/styles'
 import { inject, Observer } from 'mobx-react'
 import { Field } from 'formik'
 import { fieldToTextField } from 'core/helpers/form'
-
 // Components
 import { FormattedMessage, injectIntl } from 'react-intl'
 import Grid from '@material-ui/core/Grid'

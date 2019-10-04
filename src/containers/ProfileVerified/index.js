@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { inject, observer } from 'mobx-react'
 import { Link } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
-
 // Components
 import Paper from '@material-ui/core/Paper'
 import Button from '@material-ui/core/Button'
@@ -79,7 +78,7 @@ class ProfileVerified extends Component {
           </header>
 
           <div className={classes.content}>
-            <h2>Congratulations! You're Verified!</h2>
+            <h2>Congratulations! You&apos;re Verified!</h2>
             <br />
             <h3>Your email has been confirmed and your account is now verified. To continue click the link below</h3>
 

@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { inject, observer } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
 import { Link } from 'react-router-dom'
-
 // Components
 import Loadable from 'react-loadable'
 import Fade from '@material-ui/core/Fade'

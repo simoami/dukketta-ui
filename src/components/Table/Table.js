@@ -39,12 +39,12 @@ class Table extends React.Component {
     rowCount: PropTypes.number.isRequired,
     getCellActions: PropTypes.func,
     onGridRowsUpdated: PropTypes.func,
-    onRowSelect: PropTypes.func,
+    // onRowSelect: PropTypes.func,
     rowKey: PropTypes.string,
     cellNavigationMode: PropTypes.oneOf(['none', 'loopOverRow', 'changeRow']),
     onCellSelected: PropTypes.func,
     onCellDeSelected: PropTypes.func,
-    tabIndex: PropTypes.number,
+    // tabIndex: PropTypes.number,
     rowSelection: PropTypes.shape({
       enableShiftSelect: PropTypes.bool,
       onRowsSelected: PropTypes.func,
@@ -72,10 +72,10 @@ class Table extends React.Component {
     onCheckCellIsEditable: PropTypes.func,
     enableCellAutoFocus: PropTypes.bool,
     onBeforeEdit: PropTypes.func,
-    selectAllRenderer: PropTypes.object,
-    minColumnWidth: PropTypes.number,
-    columnEquality: PropTypes.func,
-    onColumnResize: PropTypes.func,
+    // selectAllRenderer: PropTypes.object,
+    // minColumnWidth: PropTypes.number,
+    // columnEquality: PropTypes.func,
+    // onColumnResize: PropTypes.func,
     onScroll: PropTypes.func,
   };
 
@@ -152,7 +152,7 @@ class Table extends React.Component {
   };
 
   handleCopy = (e) => {
-    console.debug('handleCopy Called')
+    // console.debug('handleCopy Called')
     e.preventDefault()
     // const { topLeft, botRight } = this.state;
     //
@@ -169,14 +169,14 @@ class Table extends React.Component {
   };
 
   handlePaste = (e) => {
-    console.debug('handlePaste Called')
+    // console.debug('handlePaste Called')
     e.preventDefault()
     const { topLeft } = this.state
 
     const newRows = []
     const pasteData = defaultParsePaste(e.clipboardData.getData('text/plain'))
 
-    console.debug('pasteData', pasteData)
+    // console.debug('pasteData', pasteData)
 
     pasteData.forEach((/* row */) => {
       const rowData = {}
@@ -189,7 +189,7 @@ class Table extends React.Component {
       // Push the new row to the changes
       newRows.push(rowData)
     })
-    console.debug('newRows', newRows)
+    // console.debug('newRows', newRows)
 
     this.updateRows(topLeft.rowIdx, newRows)
   };
@@ -208,10 +208,10 @@ class Table extends React.Component {
 
   onScroll = (params) => {
     if (this.hStickies) {
-      Array.prototype.forEach.call(this.hStickies, (el) => el.style.left = `${-params.scrollLeft}px`)
+      Array.prototype.forEach.call(this.hStickies, (el) => (el.style.left = `${-params.scrollLeft}px`))
     }
     if (this.vStickies) {
-      Array.prototype.forEach.call(this.vStickies, (el) => el.style.top = `${params.scrollLeft}px`)
+      Array.prototype.forEach.call(this.vStickies, (el) => (el.style.top = `${params.scrollLeft}px`))
     }
     if (this.props.onScroll) {
       this.props.onScroll(params)
@@ -517,12 +517,8 @@ class Table extends React.Component {
     // we need to prevent default as we control grid scroll
     // otherwise it moves every time you left/right
     e.preventDefault()
-    let rowIdx
-    let idx
-    let absoluteIdx
-    let pinned
-    const { cellNavigationMode } = this.props;
-    ((({ idx, absoluteIdx, rowIdx, pinned } = this.calculateNextSelectionPosition(cellNavigationMode, cellDelta, rowDelta))))
+    const { cellNavigationMode } = this.props
+    const { idx, absoluteIdx, rowIdx, pinned } = this.calculateNextSelectionPosition(cellNavigationMode, cellDelta, rowDelta)
     if (!pinned) {
       this.scrollToColumn(idx)
     }
@@ -655,27 +651,31 @@ class Table extends React.Component {
         />
 
         {this.props.rowCount === 0 && this.props.emptyRowsView
-          ? <div ref={this.emptyRef} className="table-empty-view">
-            <EmptyRowsView />
+          ? (
+            <div ref={this.emptyRef} className="table-empty-view">
+              <EmptyRowsView />
             </div>
-          : <RowContainer
-            rowRenderer={this.props.rowRenderer}
-            rowHeight={this.props.rowHeight}
-            height={this.props.height === 'auto' ? this.props.height : (this.props.height - this.props.headerHeight)}
-            rows={rows}
-            columns={columns}
-            defaultColWidth={this.defaultColWidth}
-            onScroll={this.onScroll}
-            selectedRows={this.getSelectedRows()}
-            cellMetaData={cellMetaData}
-            rowKey={this.props.rowKey}
-            rowSelection={this.getRowSelectionProps()}
-            isScrolling={this.state.isScrolling || false}
-            onContainerKeydown={this.onKeyDown}
-            onContainerKeyup={this.onKeyUp}
-            onContainerClick={this.deselect}
-            onContainerDoubleClick={this.deselect}
-          />}
+          )
+          : (
+            <RowContainer
+              rowRenderer={this.props.rowRenderer}
+              rowHeight={this.props.rowHeight}
+              height={this.props.height === 'auto' ? this.props.height : (this.props.height - this.props.headerHeight)}
+              rows={rows}
+              columns={columns}
+              defaultColWidth={this.defaultColWidth}
+              onScroll={this.onScroll}
+              selectedRows={this.getSelectedRows()}
+              cellMetaData={cellMetaData}
+              rowKey={this.props.rowKey}
+              rowSelection={this.getRowSelectionProps()}
+              isScrolling={this.state.isScrolling || false}
+              onContainerKeydown={this.onKeyDown}
+              onContainerKeyup={this.onKeyUp}
+              onContainerClick={this.deselect}
+              onContainerDoubleClick={this.deselect}
+            />
+          )}
       </div>
     )
   }

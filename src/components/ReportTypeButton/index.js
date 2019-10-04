@@ -114,7 +114,7 @@ const ReportTypeButton = ({ className, value, values = [], onSet }) => {
 
 ReportTypeButton.propTypes = {
   className: PropTypes.string,
-  label: PropTypes.string,
+  // label: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   values: PropTypes.arrayOf(
     PropTypes.shape({
@@ -122,7 +122,7 @@ ReportTypeButton.propTypes = {
       name: PropTypes.string,
     })
   ),
-  onClose: PropTypes.func,
+  // onClose: PropTypes.func,
   onSet: PropTypes.func,
 }
 

@@ -56,15 +56,6 @@ const Switch = React.forwardRef(
     const tooltipComponent = (
       <CustomSwitch
         ref={ref}
-        classes={
-          {
-            // switchBase: classes.switchBase,
-            // track: classes.track,
-            // thumb: classes.thumb,
-            // thumbChecked: classes.thumbChecked,
-            // checked: classes.checked
-          }
-        }
         disableRipple
         {...props}
       />
@@ -82,4 +73,5 @@ const Switch = React.forwardRef(
 
 Switch.propTypes = {}
 
+Switch.displayName = 'Switch'
 export default Switch

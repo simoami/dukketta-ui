@@ -7,7 +7,6 @@ import { makeStyles } from '@material-ui/styles'
 import { Field, Form, Formik } from 'formik'
 import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
 import { EntitySchema } from 'core/helpers/validations'
-
 // Components
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import Dialog from '@material-ui/core/Dialog'

@@ -4,7 +4,6 @@ import { compose } from 'recompose'
 import { FormattedMessage, FormattedDate } from 'react-intl'
 import { makeStyles } from '@material-ui/styles'
 import { parseDate } from 'core/helpers/common'
-
 // Components
 import Chip from '@material-ui/core/Chip'
 import CircularProgress from '@material-ui/core/CircularProgress'

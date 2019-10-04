@@ -2,7 +2,6 @@ import React, { Component } from 'react'
 import { inject, observer } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
 import { Link, Redirect } from 'react-router-dom'
-
 // Components
 import Card from '@material-ui/core/Card'
 import ListItem from '@material-ui/core/ListItem'

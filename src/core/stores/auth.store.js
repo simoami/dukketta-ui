@@ -28,7 +28,7 @@ export default class AuthStore {
   }
 
   get loggedIn () {
-    return Cookies.get('loggedIn') == 'true'
+    return Cookies.get('loggedIn') === 'true'
   }
 
   @action

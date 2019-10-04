@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { inject, observer } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
 import { darken } from '@material-ui/core/styles/colorManipulator'
-
 // Components
 import { FormattedMessage } from 'react-intl'
 import Button from '@material-ui/core/Button'
@@ -173,6 +172,7 @@ const styles = theme => ({
 const AdapterNavLink = React.forwardRef((props, ref) => (
   <NavLink innerRef={ref} {...props} />
 ))
+AdapterNavLink.displayName = 'AdapterNavLink'
 
 const mapStateToProps = stores => ({
   flowStore: stores.flowStore,

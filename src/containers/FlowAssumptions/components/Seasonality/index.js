@@ -496,7 +496,6 @@ const Seasonality = ({
 Seasonality.propTypes = {
   className: PropTypes.string,
   error: PropTypes.string,
-  flowId: PropTypes.string,
   values: PropTypes.object,
   setFieldValue: PropTypes.func.isRequired,
   setFieldTouched: PropTypes.func.isRequired,

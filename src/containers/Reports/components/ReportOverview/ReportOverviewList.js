@@ -84,7 +84,7 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
               </Typography>
               <Typography variant="body1">
                 Lists what you own (assets), what your debts are (liabilities),
-                and what you've invested in (equity).
+                and what you&apos;ve invested in (equity).
               </Typography>
             </div>
             <div className={classes.cardActions}>

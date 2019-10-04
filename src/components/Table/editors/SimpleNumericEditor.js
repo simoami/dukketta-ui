@@ -58,11 +58,11 @@ class SimpleNumericEditor extends React.Component {
 
 SimpleNumericEditor.propTypes = {
   classes: PropTypes.object.isRequired,
-  onKeyDown: PropTypes.func.isRequired,
+  // onKeyDown: PropTypes.func.isRequired,
   value: PropTypes.any.isRequired,
-  onBlur: PropTypes.func.isRequired,
-  column: PropTypes.object.isRequired,
-  commit: PropTypes.func.isRequired,
+  // onBlur: PropTypes.func.isRequired,
+  // column: PropTypes.object.isRequired,
+  // commit: PropTypes.func.isRequired,
   setInputNode: PropTypes.func.isRequired,
   setValue: PropTypes.func.isRequired,
 }

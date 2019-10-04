@@ -57,6 +57,7 @@ const styles = theme => ({
 const AdapterNavLink = React.forwardRef((props, ref) => (
   <NavLink innerRef={ref} {...props} />
 ))
+AdapterNavLink.displayName = 'AdapterNavLink'
 
 function PageNavigation ({ className, classes, ...rest }) {
   const isProjectsTabActive = (match, location) => {

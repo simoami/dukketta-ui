@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/styles'
 import { compose } from 'recompose'
-
 // Components
 import Loadable from 'react-loadable'
 import Button from '@material-ui/core/Button'

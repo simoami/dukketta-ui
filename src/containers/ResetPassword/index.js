@@ -4,7 +4,6 @@ import { inject, observer } from 'mobx-react'
 import { Link, Redirect } from 'react-router-dom'
 import { FormattedMessage } from 'react-intl'
 import { withStyles } from '@material-ui/core/styles'
-
 // Components
 import Paper from '@material-ui/core/Paper'
 import Button from '@material-ui/core/Button'
@@ -14,7 +13,6 @@ import CircularProgress from '@material-ui/core/CircularProgress'
 import Typography from '@material-ui/core/Typography/Typography'
 import PasswordStrength from 'components/PasswordStrength'
 import Logo from 'components/Logo'
-
 /* component styles */
 import { styles } from './styles.scss'
 

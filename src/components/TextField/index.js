@@ -5,7 +5,6 @@
 import React from 'react'
 import MaterialTextField from '@material-ui/core/TextField'
 import PropTypes from 'prop-types'
-
 /* component styles */
 import { styles } from './styles.scss'
 

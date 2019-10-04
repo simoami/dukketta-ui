@@ -73,6 +73,24 @@ module.exports = {
     "import/newline-after-import": ["error", { "count": 1 }],
     "import/order": ['error', {
       "newlines-between": "never"
+    }],
+    "react/jsx-handler-names": "off",
+    // "react/jsx-handler-names": [
+    //   "error",
+    //   {
+    //     eventHandlerPrefix: "(on|handle)",
+    //     eventHandlerPropPrefix: "(on|handler|toggle)",
+    //   }
+    // ],
+    "react/jsx-wrap-multilines": ["error", {
+      "declaration": "parens-new-line",
+      "assignment": "parens-new-line",
+      "return": "parens-new-line",
+      "arrow": "parens-new-line",
+      "condition": "parens-new-line",
+      "logical": "ignore",
+      "prop": "ignore"
     }]
+
   }
 }

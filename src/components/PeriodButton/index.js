@@ -150,7 +150,6 @@ PeriodButton.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   years: PropTypes.number,
   startYear: PropTypes.number,
-  onClose: PropTypes.func,
   onSet: PropTypes.func,
 }
 

@@ -9,7 +9,6 @@ import { makeStyles } from '@material-ui/styles'
 import * as PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { FormattedMessage } from 'react-intl'
-
 // Components
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
@@ -146,9 +145,8 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
       {() => (
         <div className={cn(classes.root, className)}>
           <Menu
-            MenuListProps={{ disablePadding: true, dense: true }}
             classes={{ paper: classes.menu }}
-            MenuListProps={{ className: classes.menuList }}
+            MenuListProps={{ disablePadding: true, dense: true, className: classes.menuList }}
             anchorEl={anchorEl}
             open={Boolean(anchorEl)}
             disableAutoFocusItem

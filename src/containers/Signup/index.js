@@ -4,7 +4,6 @@ import { inject, observer } from 'mobx-react'
 import { Link, Redirect } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
 import { FormattedMessage } from 'react-intl'
-
 // Components
 import Paper from '@material-ui/core/Paper'
 import Button from '@material-ui/core/Button'
@@ -15,7 +14,6 @@ import Typography from '@material-ui/core/Typography/Typography'
 import NotificationBar from 'components/NotificationBar'
 import PasswordStrength from 'components/PasswordStrength'
 import Logo from 'components/Logo'
-
 /* component styles */
 import { styles } from './styles.scss'
 
@@ -82,8 +80,7 @@ class SignupPage extends React.Component {
     if (!user.password) {
       newState.passwordError = <FormattedMessage id="common.instructions.valueRequired" />
     } else if (!this.validPassword) {
-      newState.passwordError = 'Weak password. Must contain at least 6 characters, \
-        one or more uppercase, one or more lowercase, one or more numeric'
+      newState.passwordError = 'Weak password. Must contain at least 6 characters, one or more uppercase, one or more lowercase, one or more numeric'
     }
     if (!user.firstName) {
       newState.firstNameError = <FormattedMessage id="common.instructions.valueRequired" />
@@ -179,9 +176,11 @@ class SignupPage extends React.Component {
                     helperText="We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"
                     fullWidth
                     InputProps={{
-                      endAdornment: <InputAdornment position="end" disableTypography>
-                        {value && StrengthCaption}
-                      </InputAdornment>,
+                      endAdornment: (
+                        <InputAdornment position="end" disableTypography>
+                          {value && StrengthCaption}
+                        </InputAdornment>
+                      ),
                     }}
                     value={value}
                     error={Boolean(passwordError)}

@@ -1,21 +1,21 @@
 import ApiService from './api.service'
 
-export async function list () {
-  return await ApiService.getCached('/project-templates')
+export function list () {
+  return ApiService.getCached('/project-templates')
 }
 
-export async function get (id) {
-  return await ApiService.getCached(`/project-templates/${id}`)
+export function get (id) {
+  return ApiService.getCached(`/project-templates/${id}`)
 }
 
-export async function create (body) {
-  return await ApiService.post('/project-templates', body)
+export function create (body) {
+  return ApiService.post('/project-templates', body)
 }
 
-export async function update (id, body) {
-  return await ApiService.put(`/project-templates/${id}`, body)
+export function update (id, body) {
+  return ApiService.put(`/project-templates/${id}`, body)
 }
 
-export async function destroy (id) {
-  return await ApiService.delete(`/project-templates/${id}`)
+export function destroy (id) {
+  return ApiService.delete(`/project-templates/${id}`)
 }

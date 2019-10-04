@@ -5,7 +5,6 @@ import { withStyles } from '@material-ui/core/styles'
 import cn from 'classnames'
 import { copy } from 'core/helpers/common'
 import { fieldToTextField } from 'core/helpers/form'
-
 // Components
 import { FormattedMessage } from 'react-intl'
 import { Field } from 'formik'
@@ -445,9 +444,6 @@ class FlowTemplate extends React.Component {
 
 FlowTemplate.propTypes = {
   classes: PropTypes.object.isRequired,
-  tree: PropTypes.object,
-  getPredefinedFlowIcon: PropTypes.func,
-  getPredefinedFlowTitle: PropTypes.func,
   values: PropTypes.object.isRequired,
   setFieldValue: PropTypes.func.isRequired,
   onNext: PropTypes.func.isRequired,

@@ -47,25 +47,21 @@ const MemberList = ({ project, onDelete }) => {
                 }
                 // button={!m.isOwner}
                 disableGutters
-                action={
-                  m.isOwner
-                    ? {
-                      component: (
-                        <Typography
-                          variant="overline"
-                          className={classes.role}
-                        >
-                          {m.isOwner && 'Owner'}
-                        </Typography>
-                      ),
-                    }
-                    : {
-                      tooltip: 'Remove from project',
-                      // className: 'show-on-hover',
-                      // icon: CloseIcon,
-                      onClick: onDelete,
-                    }
-                }
+                action={m.isOwner ? {
+                  component: (
+                    <Typography
+                      variant="overline"
+                      className={classes.role}
+                    >
+                      {m.isOwner && 'Owner'}
+                    </Typography>
+                  ),
+                } : {
+                  tooltip: 'Remove from project',
+                  // className: 'show-on-hover',
+                  // icon: CloseIcon,
+                  onClick: onDelete,
+                }}
                 onClick={() => {}}
               />
 

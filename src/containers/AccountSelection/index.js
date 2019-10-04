@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/styles'
 import { FormattedMessage } from 'react-intl'
-
 // Components
 import List from '@material-ui/core/List'
 import ListItem from '@material-ui/core/ListItem'
@@ -95,13 +94,11 @@ const AccountSelection = ({ viewStore, profile }) => {
 
 AccountSelection.propTypes = {
   viewStore: PropTypes.object.isRequired,
-  authStore: PropTypes.object.isRequired,
   profile: PropTypes.object,
 }
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  authStore: stores.authStore,
   accountStore: stores.accountStore,
   profile: stores.userStore.profile,
 })

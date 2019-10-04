@@ -5,7 +5,6 @@ import { parseDate } from 'core/helpers/common'
 import { makeStyles, withStyles } from '@material-ui/styles'
 import { inject, Observer } from 'mobx-react'
 import ReportTypeButton from 'components/ReportTypeButton'
-
 // Components
 import Grid from '@material-ui/core/Grid'
 import Divider from '@material-ui/core/Divider'

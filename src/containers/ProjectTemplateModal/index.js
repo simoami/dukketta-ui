@@ -8,7 +8,6 @@ import { fieldToTextField } from 'core/helpers/form'
 import { makeStyles } from '@material-ui/styles'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { ProjectTemplateSchema } from 'core/helpers/validations'
-
 // Components
 import Dialog from '@material-ui/core/Dialog'
 import DialogContent from '@material-ui/core/DialogContent'

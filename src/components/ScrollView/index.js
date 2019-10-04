@@ -10,8 +10,8 @@ export default class ScrollView extends React.PureComponent {
   static defaultProps = { horizontal: false, initialScrollPos: 0 };
 
   static propTypes = {
-    width: PropTypes.any,
-    height: PropTypes.any,
+    // width: PropTypes.any,
+    // height: PropTypes.any,
     horizontal: PropTypes.bool,
     initialScrollPos: PropTypes.number,
   };
@@ -78,12 +78,14 @@ export default class ScrollView extends React.PureComponent {
 
     const { className, children } = props
 
-    return <div
-      className={classnames('scroll', className)}
-      style={{ ...styles, ...props.style }}
-      onScroll={this._onScroll}
-    >
-      {children}
-    </div>
+    return (
+      <div
+        className={classnames('scroll', className)}
+        style={{ ...styles, ...props.style }}
+        onScroll={this._onScroll}
+      >
+        {children}
+      </div>
+    )
   }
 }

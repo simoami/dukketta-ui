@@ -55,5 +55,5 @@ export function list () {
       ],
     },
   ]
-  return new Promise(res => setTimeout(() => res(data), 1000))
+  return new Promise(resolve => setTimeout(() => resolve(data), 1000))
 }

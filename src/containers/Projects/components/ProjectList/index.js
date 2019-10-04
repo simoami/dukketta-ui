@@ -2,7 +2,6 @@ import React from 'react'
 import { compose } from 'recompose'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
-
 // Components
 import ProjectCard from '../ProjectCard'
 

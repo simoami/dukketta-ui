@@ -6,7 +6,6 @@ import { compose } from 'recompose'
 // import { setLocale } from 'yup';
 // import { useStore, useObservable } from 'core/contexts';
 import ComponentLoader from 'components/ComponentLoader'
-
 // Translation
 import intlEn from 'react-intl/locale-data/en'
 import intlFr from 'react-intl/locale-data/fr'

@@ -5,7 +5,6 @@ import { withStyles } from '@material-ui/core/styles'
 import classnames from 'classnames'
 import update from 'immutability-helper'
 import { sumList, getZeroArray } from 'core/helpers/common'
-
 // Components
 import { FormattedMessage, FormattedNumber } from 'react-intl'
 import Typography from '@material-ui/core/Typography'
@@ -142,26 +141,26 @@ class PricingTable extends React.Component {
         headerRenderer={this.yearsHeaderRenderer}
         suppressSelection
       />
-    )
-    {
-      (pricing.cash || []).forEach((v, index) => {
-        const key = `m${index + 1}`
-        const name = `M${index + 1}`
-        columns.push(
-          <TableColumn
-            key={key}
-            headerName={name}
-            width={100}
-            align="center"
-            cellClass={classes.cellClass}
-            cellRenderer={this.cellRenderer}
-            headerRenderer={this.periodHeaderRenderer}
-            editable
-            editor="numeric"
-          />
-        )
-      })
-    }
+    );
+
+    (pricing.cash || []).forEach((v, index) => {
+      const key = `m${index + 1}`
+      const name = `M${index + 1}`
+      columns.push(
+        <TableColumn
+          key={key}
+          headerName={name}
+          width={100}
+          align="center"
+          cellClass={classes.cellClass}
+          cellRenderer={this.cellRenderer}
+          headerRenderer={this.periodHeaderRenderer}
+          editable
+          editor="numeric"
+        />
+      )
+    })
+
     columns.push(
       <TableColumn
         key="total"
@@ -541,7 +540,6 @@ PricingTable.propTypes = {
       invoice: PropTypes.arrayOf(PropTypes.number).isRequired,
     }),
   }),
-  preserveGrowth: PropTypes.bool.isRequired,
   onRowUpdated: PropTypes.func,
   setFieldValue: PropTypes.func,
 }

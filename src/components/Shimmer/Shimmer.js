@@ -141,11 +141,10 @@ class Shimmer extends React.Component {
             }
           </div>
         )}
-        {children && <div className={classNames(classes.dataWrapper, {
-          'data-loaded': isDataLoaded,
-        })}
-        >{children}
-        </div>}
+        {children &&
+          <div className={classNames(classes.dataWrapper, { 'data-loaded': isDataLoaded })}>
+            {children}
+          </div>}
       </div>
     )
   }

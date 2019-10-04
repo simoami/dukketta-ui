@@ -5,7 +5,6 @@ import classnames from 'classnames'
 import { inject } from 'mobx-react'
 import { injectIntl } from 'react-intl'
 import { withStyles } from '@material-ui/core/styles'
-
 // Components
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
@@ -85,7 +84,7 @@ class AutofillPricingDialog extends React.PureComponent {
         open: nextProps.open,
       }
     }
-    if (nextProps.open != open) {
+    if (nextProps.open !== open) {
       return {
         open: nextProps.open,
       }
@@ -384,7 +383,7 @@ class AutofillPricingDialog extends React.PureComponent {
           <Button
             onClick={this.onConfirm}
             color="primary"
-            disabled={this.state.totalAmount == 0}
+            disabled={this.state.totalAmount === 0}
           >
             Apply
           </Button>

@@ -181,7 +181,7 @@ export function configureBackendMock () {
             })
           } else {
             // else return error
-            reject('Username or password is incorrect')
+            reject(new Error('Username or password is incorrect'))
           }
 
           return
@@ -204,7 +204,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return
@@ -229,7 +229,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return
@@ -245,7 +245,7 @@ export function configureBackendMock () {
             return user.email === newUser.email
           }).length
           if (duplicateUser) {
-            reject(`Email "${newUser.username}" is already taken`)
+            reject(new Error(`Email "${newUser.username}" is already taken`))
             return
           }
 
@@ -298,7 +298,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return
@@ -316,7 +316,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
           return
         }
@@ -340,7 +340,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return
@@ -366,7 +366,7 @@ export function configureBackendMock () {
 
         // delete a project
         if (url.match(/\/projects\/\d+$/) && opts.method === 'OPTIONS') {
-          console.log('OPTIONS Call')
+          // console.log('OPTIONS Call')
           resolve({
             ok: true,
           })
@@ -394,7 +394,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
           return
         }
@@ -420,7 +420,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return
@@ -445,7 +445,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return
@@ -472,7 +472,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return
@@ -497,7 +497,7 @@ export function configureBackendMock () {
             })
           } else {
             // return 401 not authorised if token is null or invalid
-            reject('Unauthorized')
+            reject(new Error('Unauthorized'))
           }
 
           return

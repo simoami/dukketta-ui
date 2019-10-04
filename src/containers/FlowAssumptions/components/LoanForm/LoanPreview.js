@@ -71,7 +71,6 @@ const customTickLabel = ({ x, y, payload: { value } }) => {
         y={0}
         dy={12}
         fontSize={10}
-        textAnchor="end"
         fill="#666"
         textAnchor="middle"
       >
@@ -187,7 +186,6 @@ export default function LoanPreview ({ data, ...props }) {
             dot={false}
             isAnimationActive={false}
             activeDot={{ r: 3 }}
-            dot={false}
             strokeWidth={2}
             formatter={DollarAmount}
           />

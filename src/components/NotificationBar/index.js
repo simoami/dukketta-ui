@@ -13,7 +13,6 @@ import Success from '@material-ui/icons/CheckCircleOutline'
 import Warning from '@material-ui/icons/WarningOutlined'
 import Danger from '@material-ui/icons/ErrorOutline'
 import Typography from '@material-ui/core/Typography'
-
 /* component styles */
 import { styles } from './styles.scss'
 

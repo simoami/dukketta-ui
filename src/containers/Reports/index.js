@@ -2,7 +2,6 @@ import React from 'react'
 import { inject, observer } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
 import { Route } from 'react-router-dom'
-
 // Components
 import Header from 'containers/Header'
 import ReportList from './components/ReportList'

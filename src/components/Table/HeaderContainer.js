@@ -82,17 +82,20 @@ class HeaderContainer extends React.PureComponent {
     } else {
       _renderer = this.simpleRenderer(column)
     }
-    return <div
-      key={column.key}
-      className={classnames({
-        [classes.headerCell]: true,
-        [classes.centerAlignedCell]: column.align === 'center',
-        [classes.rightAlignedCell]: column.align === 'right',
-        [column.headerClass]: !!column.headerClass,
-      })}
-      style={{ width: column.width || defaultColWidth }}
-    >{_renderer}
-    </div>
+    return (
+      <div
+        key={column.key}
+        className={classnames({
+          [classes.headerCell]: true,
+          [classes.centerAlignedCell]: column.align === 'center',
+          [classes.rightAlignedCell]: column.align === 'right',
+          [column.headerClass]: !!column.headerClass,
+        })}
+        style={{ width: column.width || defaultColWidth }}
+      >
+        {_renderer}
+      </div>
+    )
   };
 
   getCenterHeaderCols = () => {
@@ -137,7 +140,6 @@ class HeaderContainer extends React.PureComponent {
             </div>
           </div>}
       </div>
-
     )
   }
 }

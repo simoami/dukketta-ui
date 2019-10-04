@@ -68,7 +68,10 @@ const ProjectModal = ({
   const initialValues = ProjectSchema.cast(project || {})
   const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   const months = numberRange(1, 12)
-
+  const onStartPeriodChange = setFieldValue => e =>
+    setFieldValue(
+      'startPeriod', e.target.value ? e.target.value.stringValue : null
+    )
   const isNew = !project || !project.id
 
   return (
@@ -192,13 +195,7 @@ const ProjectModal = ({
                             margin="none"
                             label="Starting Period"
                             {...fieldToTextField(props)}
-                            onChange={e =>
-                              setFieldValue(
-                                'startPeriod',
-                                e.target.value
-                                  ? e.target.value.stringValue
-                                  : null
-                              )}
+                            onChange={onStartPeriodChange(setFieldValue)}
                           />
                         )}
                       </Field>

@@ -169,7 +169,7 @@ SectionRow.propTypes = {
   margin: PropTypes.bool,
   variant: PropTypes.oneOf(['primary', 'secondary']),
   collapsible: PropTypes.bool,
-  collapsed: PropTypes.bool,
+  // collapsed: PropTypes.bool,
 }
 
 SectionRow.defaultProps = {

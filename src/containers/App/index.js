@@ -12,15 +12,13 @@ import Loadable from 'react-loadable'
 import { inject, Observer } from 'mobx-react'
 import { getSubdomain } from 'core/helpers/common'
 import ComponentLoader from 'components/ComponentLoader'
-
-// global styles for entire app
-import './styles/app.scss'
-
 // Application containers
 import Authenticated from 'containers/Authenticated'
 import Unauthenticated from 'containers/Unauthenticated'
 import Notifications from 'components/Notifications'
 import AccountGate from '../../components/AccountGate'
+// global styles for entire app
+import './styles/app.scss'
 
 const Dashboard = Loadable({
   loader: () =>
@@ -169,16 +167,12 @@ const App = ({ loggedIn, getProfile }) => {
 }
 
 App.propTypes = {
-  loggingIn: PropTypes.bool,
   loggedIn: PropTypes.bool,
-  loadingProfile: PropTypes.bool,
   getProfile: PropTypes.func,
 }
 
 const mapStateToProps = stores => ({
-  loggingIn: stores.authStore.loggingIn,
   loggedIn: stores.authStore.loggedIn,
-  loadingProfile: stores.userStore.busy,
   getProfile: stores.userStore.getProfile,
 })
 

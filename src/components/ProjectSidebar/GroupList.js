@@ -4,7 +4,6 @@ import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/styles'
 import { DragDropContext, Droppable } from 'react-beautiful-dnd'
-
 // Components
 import List from '@material-ui/core/List'
 import Fade from '@material-ui/core/Fade'

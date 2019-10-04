@@ -54,7 +54,7 @@ describe('App', () => {
         <App />
       </Provider>
     )
-    expect(rendered)
+    expect(rendered).toBeDefined()
   })
 
   // it('should render to static HTML', () => {

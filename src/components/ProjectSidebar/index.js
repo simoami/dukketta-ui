@@ -4,7 +4,6 @@ import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/styles'
 import { NavLink, withRouter } from 'react-router-dom'
-
 // Components
 import Divider from '@material-ui/core/Divider'
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder'

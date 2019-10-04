@@ -36,8 +36,9 @@ const ChipGroup = ({ options = [], size, onClick, value: v }) => {
   const classes = useStyles()
   return (
     <div className={classes.chipGroup} role="radiogroup">
-      {options.map(({ name, value, ...other }) => (
+      {options.map(({ name, value, ...other }, index) => (
         <Chip
+          key={`option-${value}-${index}`}
           size={size}
           variant={value === v ? 'default' : 'outlined'}
           color={value === v ? 'primary' : 'default'}

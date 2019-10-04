@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { injectIntl } from 'react-intl'
 import { withStyles } from '@material-ui/core/styles'
-
 // Components
 import Grid from '@material-ui/core/Grid'
 // import TextField                        from '@material-ui/core/TextField';
@@ -55,7 +54,7 @@ class AutofillGrowthDialog extends React.PureComponent {
         open: nextProps.open,
       }
     }
-    if (nextProps.open != open) {
+    if (nextProps.open !== open) {
       return {
         open: nextProps.open,
       }

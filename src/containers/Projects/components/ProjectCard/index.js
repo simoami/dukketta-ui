@@ -4,7 +4,6 @@ import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/styles'
 import { Link } from 'react-router-dom'
 import { inject, Observer } from 'mobx-react'
-
 // Components
 import IconButton from '@material-ui/core/IconButton'
 import Card from '@material-ui/core/Card'

@@ -264,6 +264,7 @@ const GrowthTable = ({
       const percent = parseFloat(v)
       return ((100 + percent) * oldValue) / 100
     })
+    // eslint-disable-next-line no-eval
     return eval(parsedExpression)
   }
 
@@ -364,7 +365,6 @@ GrowthTable.propTypes = {
     }),
   }),
   viewType: PropTypes.string.isRequired,
-  preserveGrowth: PropTypes.bool.isRequired,
   onRowUpdated: PropTypes.func,
   setFieldValue: PropTypes.func,
 }

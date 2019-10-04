@@ -91,10 +91,10 @@ class GroupTotalRow extends React.PureComponent {
 
 GroupTotalRow.propTypes = {
   classes: PropTypes.object.isRequired,
-  children: PropTypes.oneOfType([
-    PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node,
-  ]),
+  // children: PropTypes.oneOfType([
+  //   PropTypes.arrayOf(PropTypes.node),
+  //   PropTypes.node,
+  // ]),
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,

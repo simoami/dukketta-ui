@@ -22,7 +22,7 @@ if (isLocal() && __CONFIG__.mockServer !== false) {
 }
 
 function renderApp (app) {
-  return ReactDOM.render(
+  ReactDOM.render(
     <MobxProvider {...stores}>
       <ConnectedIntlProvider>
         <MuiThemeProvider theme={theme}>

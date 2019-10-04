@@ -41,13 +41,12 @@ const AccountGate = ({
 }
 
 AccountGate.propTypes = {
-  loggingIn: PropTypes.bool,
-  loadingProfile: PropTypes.bool,
+  profile: PropTypes.object,
 }
 
 const mapStateToProps = stores => ({
-  loggingIn: stores.authStore.loggingIn,
-  loadingProfile: stores.userStore.busy,
+  // loggingIn: stores.authStore.loggingIn,
+  // loadingProfile: stores.userStore.busy,
   profile: stores.userStore.profile,
 })
 export default compose(

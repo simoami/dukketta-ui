@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { inject, observer } from 'mobx-react'
 import { Link, Redirect } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
-
 // Components
 import Paper from '@material-ui/core/Paper'
 import Button from '@material-ui/core/Button'
@@ -12,7 +11,6 @@ import CircularProgress from '@material-ui/core/CircularProgress'
 import Typography from '@material-ui/core/Typography/Typography'
 import Logo from 'components/Logo'
 import NotificationBar from 'components/NotificationBar'
-
 /* component styles */
 import { styles } from './styles.scss'
 
@@ -140,8 +138,8 @@ class RecoverPassword extends Component {
                 </Typography>
 
                 <Typography variant="body1">
-                  Don't worry, we've got your back! Just enter your email
-                  address and we'll send you a link with which you can reset
+                  Don&apos;t worry, we&apos;ve got your back! Just enter your email
+                  address and we&apos;ll send you a link with which you can reset
                   your password.
                 </Typography>
 
@@ -184,7 +182,7 @@ class RecoverPassword extends Component {
             {!processed && (
               <div>
                 <span>
-                  Don&apos;t have an account?
+                  Don&apos;t have an account?&nbsp;
                   <Link to="/signup">Get started</Link>
                 </span>
                 <span>

@@ -7,7 +7,6 @@ import { createMuiTheme, MuiThemeProvider, withStyles } from '@material-ui/core/
 import { fade, darken } from '@material-ui/core/styles/colorManipulator'
 import blueGrey from '@material-ui/core/colors/blueGrey'
 import blue from '@material-ui/core/colors/blue'
-
 // Components
 import Toolbar from '@material-ui/core/Toolbar'
 import AppBar from '@material-ui/core/AppBar'

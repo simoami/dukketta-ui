@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { inject, observer } from 'mobx-react'
 import { NavLink } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
-
 // Components
 import List from '@material-ui/core/List'
 import Typography from '@material-ui/core/Typography'
@@ -149,8 +148,8 @@ EntityList.propTypes = {
   entities: PropTypes.arrayOf(PropTypes.object),
   busy: PropTypes.bool,
   viewStore: PropTypes.object,
-  projectId: PropTypes.string,
-  flowStore: PropTypes.object,
+  // projectId: PropTypes.string,
+  // flowStore: PropTypes.object,
 }
 
 export default withStyles(styles)(EntityList)

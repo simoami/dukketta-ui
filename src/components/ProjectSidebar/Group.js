@@ -206,17 +206,7 @@ const Group = ({
                 size="small"
                 disabled={group.disabled}
                 icon={
-                  snapshot.isDragging ? (
-                    DragIndicatorIcon
-                  ) : collapsed ? (
-                    <FolderIcon
-                      className={cn({ [classes.disabled]: group.disabled })}
-                    />
-                  ) : (
-                    <FolderOpenIcon
-                      className={cn({ [classes.disabled]: group.disabled })}
-                    />
-                  )
+                  snapshot.isDragging ? DragIndicatorIcon : collapsed ? (<FolderIcon className={cn({ [classes.disabled]: group.disabled })} />) : (<FolderOpenIcon className={cn({ [classes.disabled]: group.disabled })} />)
                 }
                 button
                 action={groupActions}

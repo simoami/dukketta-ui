@@ -22,7 +22,6 @@ import Logo from 'components/Logo'
 import NotificationBar from 'components/NotificationBar'
 import Typography from '@material-ui/core/Typography'
 import SecurityProtectionDialog from 'components/SecurityProtectionDialog'
-
 /* component styles */
 import { styles } from './styles.scss'
 

@@ -4,7 +4,6 @@ import { withStyles } from '@material-ui/core/styles'
 import { NavLink, Route } from 'react-router-dom'
 import Loadable from 'react-loadable'
 import { FormattedMessage } from 'react-intl'
-
 // Components
 import List from '@material-ui/core/List'
 import ListItem from '@material-ui/core/ListItem'
@@ -44,6 +43,7 @@ const styles = theme => ({
 const AdapterNavLink = React.forwardRef((props, ref) => (
   <NavLink innerRef={ref} {...props} />
 ))
+AdapterNavLink.displayName = 'AdapterNavLink'
 
 const Profile = Loadable({
   loader: () =>
