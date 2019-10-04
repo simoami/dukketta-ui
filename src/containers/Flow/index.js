@@ -128,16 +128,21 @@ const Flow = ({
   const loadData = async id => {
     try {
       const item = await getFlowById(id);
-      if (!flow || flow.projectId !== item.projectId) {
-        getProjectById(item.projectId);
-        findEntities(item.projectId);
+      if (
+        !flow ||
+        flow.group.entity.projectId !== item.group.entity.projectId
+      ) {
+        getProjectById(item.group.entity.projectId);
+        findEntities(item.group.entity.projectId);
       }
     } catch (err) {
       setError(err);
     }
   };
 
-  const { projectId, entityId } = flow || {};
+  const entityId = flow && flow.group && flow.group.entityId;
+  const projectId =
+    flow && flow.group && flow.group.entity && flow.group.entity.projectId;
 
   return (
     <Observer>
@@ -207,15 +212,13 @@ const Flow = ({
 
           {busy && <CircularProgress className={classes.buttonProgress} />}
 
-          <CreateFlowGroupDialog
-            projectId={flow && flow.projectId}
-            entityId={flow && flow.entityId}
-          />
+          <CreateFlowGroupDialog entityId={entityId} />
           <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
           <RenameEntityDialog
             fieldValue={viewStore.selectedName}
             id={selectedItem && selectedItem.id}
           />
+
           <RenameFlowGroupDialog
             fieldValue={viewStore.selectedName}
             id={selectedItem && selectedItem.id}
@@ -238,8 +241,6 @@ const Flow = ({
           <FlowModal
             key={`flow-modal-${selectedItem && selectedItem.id}`}
             fullWidth
-            projectId={projectId}
-            entityId={entityId}
             groupId={selectedItem && selectedItem.id}
           />
         </div>

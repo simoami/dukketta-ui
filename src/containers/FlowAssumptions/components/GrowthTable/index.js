@@ -99,21 +99,19 @@ const GrowthTable = ({
   adjustLength
 }) => {
   const classes = useStyles();
+  const project = values.group && values.group.entity.project;
   let growthRows = [];
 
   const getColumns = () => {
     const columns = [];
     // const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
     let startPeriod =
-      (values.project &&
-        values.project.startPeriod &&
-        parseDate(values.project.startPeriod)) ||
+      (project && project.startPeriod && parseDate(project.startPeriod)) ||
       new Date();
     if (values.startOffset > 0) {
       startPeriod.setMonth(startPeriod.getMonth() + values.startOffset);
     }
-    const fiscalStartMonth =
-      (values.project && values.project.fiscalStartMonth) || 1;
+    const fiscalStartMonth = (project && project.fiscalStartMonth) || 1;
 
     columns.push(
       <TableColumn
@@ -126,9 +124,7 @@ const GrowthTable = ({
       />
     );
 
-    const zeroArray = getZeroArray(
-      (values.project && values.project.forecastYears) || 1
-    );
+    const zeroArray = getZeroArray((project && project.forecastYears) || 1);
     const date = startPeriod ? parseDate(startPeriod) : '';
 
     zeroArray.forEach((v, index) => {
@@ -362,7 +358,7 @@ const GrowthTable = ({
 GrowthTable.propTypes = {
   rowsToDisplay: PropTypes.arrayOf(PropTypes.object),
   values: PropTypes.shape({
-    project: PropTypes.object.isRequired,
+    group: PropTypes.object.isRequired,
     forecast: PropTypes.shape({
       price: PropTypes.arrayOf(PropTypes.number).isRequired,
       quantity: PropTypes.arrayOf(PropTypes.number).isRequired

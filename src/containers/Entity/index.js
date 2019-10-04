@@ -153,10 +153,8 @@ const Entity = ({
 
           {busy && <CircularProgress className={classes.buttonProgress} />}
 
-          <CreateFlowGroupDialog
-            projectId={entity && entity.projectId}
-            entityId={entity && entity.id}
-          />
+          <CreateFlowGroupDialog entityId={entity && entity.id} />
+
           <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
           <RenameEntityDialog
             fieldValue={viewStore.selectedName}
@@ -184,8 +182,6 @@ const Entity = ({
           <FlowModal
             key={`flow-modal-${selectedItem && selectedItem.id}`}
             fullWidth
-            projectId={projectId}
-            entityId={entityId}
             groupId={selectedItem && selectedItem.id}
           />
         </div>

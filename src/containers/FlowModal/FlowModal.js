@@ -19,9 +19,7 @@ const initialValues = {
   flow: {},
   template: null,
   selectedPreset: null,
-  groupId: '',
-  entityId: '',
-  projectId: ''
+  groupId: ''
 };
 
 const FlowModal = ({
@@ -29,8 +27,6 @@ const FlowModal = ({
   flowPresetStore,
   createFlow,
   groupId,
-  entityId,
-  projectId,
   ...props
 }) => {
   const onEnter = () => flowPresetStore.getAll();
@@ -43,8 +39,6 @@ const FlowModal = ({
   };
 
   initialValues.flow.groupId = groupId || '';
-  initialValues.flow.entityId = entityId || '';
-  initialValues.flow.projectId = projectId || '';
 
   return (
     <Dialog
@@ -53,14 +47,7 @@ const FlowModal = ({
       aria-labelledby="add-flow-dialog"
       onClose={viewStore.toggleCreateFlowDialog}
       onEnter={onEnter}
-      {...omit(
-        props,
-        'projectId',
-        'entityId',
-        'groupId',
-        'flowPresetStore',
-        'createFlow'
-      )}
+      {...omit(props, 'groupId', 'flowPresetStore', 'createFlow')}
     >
       <DialogTitle>Add Flow</DialogTitle>
       <Wizard
@@ -118,8 +105,6 @@ FlowModal.propTypes = {
   viewStore: PropTypes.object.isRequired,
   flowPresetStore: PropTypes.object.isRequired,
   createFlow: PropTypes.func.isRequired,
-  projectId: PropTypes.string,
-  entityId: PropTypes.string,
   groupId: PropTypes.string
 };
 
