@@ -167,26 +167,35 @@ export default class FlowStore {
   };
 
   @action
-  setStatus = async (flow, enabled) => {
+  setStatus = async (data, enabled) => {
     this.busy = true
     this.error = null
 
-    flow.disabled = !enabled
-    const idx = this.items.findIndex(i => i.id === flow.id)
-    this.items[idx] = flow
-    const isSelected = this.item && this.item.id === flow.id
-    if (isSelected) {
-      this.setItem(flow)
+    const item = {
+      ...this.item,
+      disabled: !enabled,
     }
-    this.groupStore.setGroupFlowStatus(flow, enabled)
+
+    const isSelected = this.item && this.item.id === data.id
+    if (isSelected) {
+      this.setItem(item)
+    }
+    // make state change ahead of api to get fast visual feedback when toggling ui switch
+    this.groupStore.setGroupFlowStatus(data, enabled)
 
     try {
-      const res = await FlowService.update(flow.id, { disabled: !enabled })
+      const res = await FlowService.update(data.id, {
+        disabled: !enabled,
+      })
       const {
         data: { flow },
       } = res
       if (isSelected) {
-        this.setItem(flow)
+        const item = {
+          ...this.item,
+          disabled: flow.disabled,
+        }
+        this.setItem(item)
       }
       const idx = this.items.findIndex(i => i.id === flow.id)
       runInAction(() => (this.items[idx] = this.item))

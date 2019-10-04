@@ -6,10 +6,17 @@ const currencies = {
   usd: { symbol: '$', code: 'USD', name: 'US Dollars' },
   eur: { symbol: '€', code: 'EUR', name: 'Euros' },
 }
-const Currency = ({ currency, display, value, noDecimals, minDecimals, maxDecimals }) => {
+const Currency = ({
+  currency,
+  display,
+  value,
+  noDecimals,
+  minDecimals,
+  maxDecimals,
+}) => {
   const unit = currencies[currency || 'usd']
   if (typeof value === 'undefined') {
-    return (<span>{unit[display]}</span>)
+    return <span>{unit[display]}</span>
   }
   let newMinDecimals = minDecimals
   let newMaxDecimals = maxDecimals
@@ -19,7 +26,14 @@ const Currency = ({ currency, display, value, noDecimals, minDecimals, maxDecima
   }
   return (
     <span>
-      <FormattedNumber value={value} style="currency" minimumFractionDigits={newMinDecimals} maximumFractionDigits={newMaxDecimals} currency={currency} currencyDisplay="symbol" />
+      <FormattedNumber
+        value={value}
+        style="currency"
+        minimumFractionDigits={newMinDecimals}
+        maximumFractionDigits={newMaxDecimals}
+        currency={currency}
+        currencyDisplay="symbol"
+      />
     </span>
   )
 }

@@ -9,7 +9,7 @@ import { fade } from '@material-ui/core/styles/colorManipulator'
 import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
-import { FormattedNumber } from 'react-intl'
+import FormattedNumeral from 'components/FormattedNumeral'
 import { Consumer } from './ReportConfigContext'
 
 const useStyles = makeStyles(theme => ({
@@ -72,16 +72,16 @@ const DataRow = ({
   const classes = useStyles()
   const [expanded, setExpanded] = useState(false)
 
-  const getCells = config => {
+  const getCells = settings => {
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: config.columnWidth,
+          width: settings.columnWidth,
         }}
       >
-        <FormattedNumber format="currency-report-no-symbol" value={value} />
+        <FormattedNumeral value={value} config={settings.config} />
       </div>
     ))
   }
@@ -92,7 +92,7 @@ const DataRow = ({
 
   return (
     <Consumer>
-      {config => (
+      {settings => (
         <div
           className={classes.root}
           style={{
@@ -126,7 +126,7 @@ const DataRow = ({
                 {description && <HelpIcon text={description} />}
               </div>
             </div>
-            {getCells(config)}
+            {getCells(settings)}
           </div>
           <Divider />
           <Collapse in={expanded} timeout="auto" unmountOnExit>

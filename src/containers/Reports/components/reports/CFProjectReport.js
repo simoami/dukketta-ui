@@ -24,27 +24,36 @@ const styles = () => ({
   loading: {
     position: 'absolute',
     top: '45%',
-    left: 'calc(50% - 12px)',
-  },
+    left: 'calc(50% - 12px)'
+  }
 })
 const mapStateToProps = stores => ({
   report: stores.reportStore.cfReport,
   reportLoading: stores.reportStore.cfReportLoading,
   error: stores.reportStore.error,
   getReport: stores.reportStore.getCFReport,
+  config: stores.reportStore.config
 })
 
 @inject(mapStateToProps)
 @observer
 class CFProjectReport extends React.Component {
-  componentDidMount () {
+  componentDidMount() {
     this.loadData()
   }
 
-  componentDidUpdate (prevProps) {
-    const { projectId: prevProjectId, period: prevPeriod, scope: prevScope } = prevProps
+  componentDidUpdate(prevProps) {
+    const {
+      projectId: prevProjectId,
+      period: prevPeriod,
+      scope: prevScope
+    } = prevProps
     const { projectId, period, scope } = this.props
-    if (projectId !== prevProjectId || period !== prevPeriod || scope !== prevScope) {
+    if (
+      projectId !== prevProjectId ||
+      period !== prevPeriod ||
+      scope !== prevScope
+    ) {
       this.loadData()
     }
   }
@@ -52,15 +61,22 @@ class CFProjectReport extends React.Component {
   loadData = () => {
     const { projectId, period, scope } = this.props
     this.props.getReport('project', projectId, period, scope)
-  };
+  }
 
-  getReport = (report) => {
-    const { startPeriod, fiscalStartMonth, currency, period } = this.props
-    const date = new Date(`${report.date}.000Z`)
+  getReport = report => {
+    const {
+      startPeriod,
+      fiscalStartMonth,
+      currency,
+      period,
+      config
+    } = this.props
+    const date = new Date(report.date + '.000Z')
     const duration = Math.round(report.duration / 10) / 100
     const entries = report.data
     const labels = report.dataLabels
-    const range = labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]]
+    const range =
+      labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]]
 
     return (
       <>
@@ -69,15 +85,27 @@ class CFProjectReport extends React.Component {
           subtitle="Statement of Cash Flows"
           meta={range.join(' — ')}
         />
-        <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
-          {entries.map((entry, index) => <ReportItem key={index} report={entry} />)}
+        <Report
+          startPeriod={startPeriod}
+          fiscalStartMonth={fiscalStartMonth}
+          labels={labels}
+          currency={currency}
+          period={period}
+          config={config}
+        >
+          {entries.map((entry, index) => (
+            <ReportItem key={index} report={entry} />
+          ))}
         </Report>
-        <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
-      </>
+        <ReportFooter>
+          Generated <FormattedDate value={date} format="report-date-time" /> in{' '}
+          {duration}s
+        </ReportFooter>
+      </React.Fragment>
     )
-  };
+  }
 
-  render () {
+  render() {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
@@ -85,14 +113,19 @@ class CFProjectReport extends React.Component {
       description: 'Please try again.',
       image: <BrokenReportImage />,
       imageWidth: 80,
-      imageHeight: 80,
+      imageHeight: 80
     }
 
     return (
       <div className={classes.root}>
-        {reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} />}
-        {!reportLoading && error &&
-          <EmptyState {...emptyStateProps} />}
+        {reportLoading && (
+          <CircularProgress
+            color="inherit"
+            size={24}
+            className={classes.loading}
+          />
+        )}
+        {!reportLoading && error && <EmptyState {...emptyStateProps} />}
         {report && this.getReport(report)}
       </div>
     )
@@ -106,7 +139,7 @@ CFProjectReport.propTypes = {
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 }
 
 export default withStyles(styles)(CFProjectReport)

@@ -24,8 +24,7 @@ const styles = () => ({
   loading: {
     position: 'absolute',
     top: '45%',
-    left: 'calc(50% - 12px)',
-
+    left: 'calc(50% - 12px)'
   },
   notMatching: {
     padding: '0 2px',
@@ -35,9 +34,9 @@ const styles = () => ({
       borderRadius: 2,
       display: 'block',
       fontWeight: 500,
-      height: '100%',
-    },
-  },
+      height: '100%'
+    }
+  }
 })
 
 const mapStateToProps = stores => ({
@@ -45,19 +44,28 @@ const mapStateToProps = stores => ({
   reportLoading: stores.reportStore.bsReportLoading,
   error: stores.reportStore.error,
   getReport: stores.reportStore.getBSReport,
+  config: stores.reportStore.config
 })
 
 @inject(mapStateToProps)
 @observer
 class BSProjectReport extends React.Component {
-  componentDidMount () {
+  componentDidMount() {
     this.loadData()
   }
 
-  componentDidUpdate (prevProps) {
-    const { projectId: prevProjectId, period: prevPeriod, scope: prevScope } = prevProps
+  componentDidUpdate(prevProps) {
+    const {
+      projectId: prevProjectId,
+      period: prevPeriod,
+      scope: prevScope
+    } = prevProps
     const { projectId, period, scope } = this.props
-    if (projectId !== prevProjectId || period !== prevPeriod || scope !== prevScope) {
+    if (
+      projectId !== prevProjectId ||
+      period !== prevPeriod ||
+      scope !== prevScope
+    ) {
       this.loadData()
     }
   }
@@ -65,15 +73,22 @@ class BSProjectReport extends React.Component {
   loadData = () => {
     const { projectId, period, scope } = this.props
     this.props.getReport('project', projectId, period, scope)
-  };
+  }
 
-  getReport = (report) => {
-    const { startPeriod, fiscalStartMonth, currency, period } = this.props
-    const date = new Date(`${report.date}.000Z`)
+  getReport = report => {
+    const {
+      startPeriod,
+      fiscalStartMonth,
+      currency,
+      period,
+      config
+    } = this.props
+    const date = new Date(report.date + '.000Z')
     const duration = Math.round(report.duration / 10) / 100
     const entries = report.data
     const labels = report.dataLabels
-    const range = labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]]
+    const range =
+      labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]]
 
     return (
       <>
@@ -82,15 +97,27 @@ class BSProjectReport extends React.Component {
           subtitle="Balance Sheet"
           meta={range.join(' — ')}
         />
-        <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
-          {entries.map((entry, index) => <ReportItem key={index} report={entry} />)}
+        <Report
+          startPeriod={startPeriod}
+          fiscalStartMonth={fiscalStartMonth}
+          labels={labels}
+          currency={currency}
+          period={period}
+          config={config}
+        >
+          {entries.map((entry, index) => (
+            <ReportItem key={index} report={entry} />
+          ))}
         </Report>
-        <ReportFooter>Generated <FormattedDate value={date} format="report-date-time" /> in {duration}s</ReportFooter>
-      </>
+        <ReportFooter>
+          Generated <FormattedDate value={date} format="report-date-time" /> in{' '}
+          {duration}s
+        </ReportFooter>
+      </React.Fragment>
     )
-  };
+  }
 
-  render () {
+  render() {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
@@ -98,14 +125,19 @@ class BSProjectReport extends React.Component {
       description: 'Please try again.',
       image: <BrokenReportImage />,
       imageWidth: 80,
-      imageHeight: 80,
+      imageHeight: 80
     }
 
     return (
       <div className={classes.root}>
-        {reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} />}
-        {!reportLoading && error &&
-          <EmptyState {...emptyStateProps} />}
+        {reportLoading && (
+          <CircularProgress
+            color="inherit"
+            size={24}
+            className={classes.loading}
+          />
+        )}
+        {!reportLoading && error && <EmptyState {...emptyStateProps} />}
         {report && this.getReport(report)}
       </div>
     )
@@ -119,7 +151,7 @@ BSProjectReport.propTypes = {
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  scope: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
 }
 
 export default withStyles(styles)(BSProjectReport)

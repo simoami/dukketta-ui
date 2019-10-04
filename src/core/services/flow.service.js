@@ -5,7 +5,9 @@ export async function list (parentId) {
 }
 
 export async function get (id) {
-  return await ApiService.getCached(`/flows/${id}?include=project`)
+  return await ApiService.getCached(
+    `/flows/${id}?include=group.entity.project`
+  )
 }
 
 export async function create (body) {
@@ -13,7 +15,10 @@ export async function create (body) {
 }
 
 export async function update (id, body) {
-  return await ApiService.put(`/flows/${id}?include=project`, body)
+  return await ApiService.put(
+    `/flows/${id}?include=group.entity.project`,
+    body
+  )
 }
 
 export async function destroy (id) {

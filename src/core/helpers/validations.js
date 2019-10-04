@@ -223,12 +223,6 @@ export const FlowSchema = Yup.object({
   groupId: Yup.string()
     // .nullable()
     .required(),
-  entityId: Yup.string()
-    // .nullable()
-    .required(),
-  projectId: Yup.string()
-    // .nullable()
-    .required(),
   userId: Yup.string().nullable(),
   // .required() // Backend should override userId with current user on create
 })

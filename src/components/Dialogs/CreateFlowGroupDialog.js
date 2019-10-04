@@ -4,15 +4,18 @@ import { inject, observer } from 'mobx-react'
 import { compose } from 'recompose'
 import FieldDialog from 'components/FieldDialog'
 
-const CreateFlowGroupDialog = ({ viewStore, createGroup, entityId, projectId, ...props }) => {
+const CreateFlowGroupDialog = ({
+  viewStore,
+  createGroup,
+  entityId,
+  ...props
+}) => {
   const onConfirm = name => {
     createGroup({
       name,
       entityId,
-      projectId,
-    })
-      .then(viewStore.toggleCreateGroupDialog)
-  }
+    }).then(viewStore.toggleCreateGroupDialog)
+  };
 
   return (
     <FieldDialog
@@ -32,7 +35,6 @@ const CreateFlowGroupDialog = ({ viewStore, createGroup, entityId, projectId, ..
 CreateFlowGroupDialog.propTypes = {
   viewStore: PropTypes.object.isRequired,
   createGroup: PropTypes.func.isRequired,
-  projectId: PropTypes.string,
   entityId: PropTypes.string,
 }
 

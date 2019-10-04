@@ -130,7 +130,7 @@ export default class GroupStore {
         this.item = item
         this.items = this.items.filter(i => i.id !== item.id)
       })
-      this.projectStore.removeEntityFromProjects(item)
+      // this.entityStore.removeGroupFromEntity(item);
       this.notificationStore.info(`Group "${item.name}" successfully deleted`)
       return item
     } catch (err) {

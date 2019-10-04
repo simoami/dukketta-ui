@@ -23,6 +23,7 @@ import ErrorBoundary from 'components/ErrorBoundary'
 import PLProjectReport from '../reports/PLProjectReport'
 import CFProjectReport from '../reports/CFProjectReport'
 import BSProjectReport from '../reports/BSProjectReport'
+import ReportConfigurePopover from 'components/ReportComponents/ReportConfigurePopover'
 
 const useStyles = makeStyles(theme => ({
   toolbar: {
@@ -133,25 +134,20 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
                 <NavigateBeforeIcon />
                 Back
               </Button>
-
               <span className={classes.separator} />
-
               <ReportTypeButton
                 className={classes.toolbarIcon}
                 onSet={onSetReportType}
                 value={reportType}
                 values={reportTypes}
               />
-
               <ReportScopeButton
                 className={classes.toolbarIcon}
                 onSet={setReportScope}
                 value={reportScope}
                 values={entities}
               />
-
               <div style={{ flex: 1 }} />
-
               <PeriodButton
                 className={classes.toolbarIcon}
                 onSet={setPeriod}
@@ -159,8 +155,20 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
                 years={10}
                 startYear={startYear}
               />
-              {/* <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} /> */}
-              {/* <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} /> */}
+              {/* <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />*/}
+              {/* <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />*/}
+              <ReportConfigurePopover
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'right',
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'right',
+                }}
+                label={false}
+                runButton={false}
+              />
             </Toolbar>
             <CardContent
               className={cn(classes.reportBody, {

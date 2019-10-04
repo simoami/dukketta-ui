@@ -10,12 +10,23 @@ const styles = () => ({
   },
 })
 
-function Report ({ classes, children, startPeriod, labels, currency = 'usd', columnWidth = 100 }) {
-  const config = {
-    columnWidth, startPeriod, currency,
+function Report ({
+  classes,
+  children,
+  startPeriod,
+  labels,
+  currency = 'usd',
+  columnWidth = 100,
+  config,
+}) {
+  const settings = {
+    columnWidth,
+    startPeriod,
+    currency,
+    config,
   }
   return (
-    <Provider value={config}>
+    <Provider value={settings}>
       <div className={classes.root}>
         <ReportHeaderRow labels={labels} />
         {children}
@@ -34,6 +45,7 @@ Report.propTypes = {
   startPeriod: PropTypes.instanceOf(Date),
   currency: PropTypes.oneOf(['usd', 'eur']),
   columnWidth: PropTypes.number,
+  config: PropTypes.object.isRequired,
 }
 
 export default withStyles(styles)(Report)

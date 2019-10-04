@@ -1,6 +1,5 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { FormattedNumber } from 'react-intl'
 import { makeStyles, withTheme } from '@material-ui/styles'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 import Tooltip from '@material-ui/core/Tooltip'
@@ -9,6 +8,7 @@ import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
 import FlowLabel from 'components/FlowLabel'
 import { Link } from 'react-router-dom'
+import FormattedNumeral from 'components/FormattedNumeral'
 import { Consumer } from './ReportConfigContext'
 
 const useStyles = makeStyles(theme => ({
@@ -49,23 +49,23 @@ const indentSpacing = 24
 const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
   const classes = useStyles()
 
-  const getCells = config => {
+  const getCells = settings => {
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: config.columnWidth,
+          width: settings.columnWidth,
         }}
       >
-        <FormattedNumber format="currency-report-no-symbol" value={value} />
+        <FormattedNumeral value={value} config={settings.config} />
       </div>
     ))
   }
 
   return (
     <Consumer>
-      {config => (
+      {settings => (
         <div
           className={classes.root}
           style={{
@@ -93,7 +93,7 @@ const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
                 {flow.description && <HelpIcon text={flow.description} />}
               </div>
             </div>
-            {getCells(config)}
+            {getCells(settings)}
           </div>
           <Divider />
           {children}

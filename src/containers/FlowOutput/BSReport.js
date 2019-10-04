@@ -23,7 +23,6 @@ const styles = () => ({
     position: 'absolute',
     top: '45%',
     left: 'calc(50% - 12px)',
-
   },
 })
 const mapStateToProps = stores => ({
@@ -31,6 +30,7 @@ const mapStateToProps = stores => ({
   reportLoading: stores.reportStore.bsReportLoading,
   error: stores.reportStore.error,
   getReport: stores.reportStore.getBSReport,
+  config: stores.reportStore.config,
 })
 
 @inject(mapStateToProps)
@@ -48,21 +48,36 @@ class BSReport extends React.Component {
     }
   }
 
-  loadData = (id) => {
+  loadData = id => {
     this.props.getReport('flow', id, this.props.period)
-  };
+  }
 
-  getReport = (report) => {
-    const { startPeriod, fiscalStartMonth, currency, period } = this.props
+  getReport = report => {
+    const {
+      startPeriod,
+      fiscalStartMonth,
+      currency,
+      period,
+      config,
+    } = this.props
     const entries = report.data
     const labels = report.dataLabels
 
     return (
-      <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
-        {entries.map((entry, index) => <ReportItem key={index} report={entry} />)}
+      <Report
+        startPeriod={startPeriod}
+        fiscalStartMonth={fiscalStartMonth}
+        labels={labels}
+        currency={currency}
+        period={period}
+        config={config}
+      >
+        {entries.map((entry, index) => (
+          <ReportItem key={index} report={entry} />
+        ))}
       </Report>
     )
-  };
+  }
 
   render () {
     const { classes, report, reportLoading, error } = this.props
@@ -77,9 +92,14 @@ class BSReport extends React.Component {
 
     return (
       <div className={classes.root}>
-        {reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} />}
-        {!reportLoading && error &&
-          <EmptyState {...emptyStateProps} />}
+        {reportLoading && (
+          <CircularProgress
+            color="inherit"
+            size={24}
+            className={classes.loading}
+          />
+        )}
+        {!reportLoading && error && <EmptyState {...emptyStateProps} />}
         {report && this.getReport(report)}
       </div>
     )

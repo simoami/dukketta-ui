@@ -31,6 +31,7 @@ const mapStateToProps = stores => ({
   reportLoading: stores.reportStore.plReportLoading,
   error: stores.reportStore.error,
   getReport: stores.reportStore.getPLReport,
+  config: stores.reportStore.config,
 })
 
 @inject(mapStateToProps)
@@ -48,18 +49,33 @@ class PLReport extends React.Component {
     }
   }
 
-  loadData = (id) => {
+  loadData = id => {
     this.props.getReport('flow', id, this.props.period)
-  };
+  }
 
   getReport (report) {
-    const { startPeriod, fiscalStartMonth, currency, period } = this.props
+    const {
+      startPeriod,
+      fiscalStartMonth,
+      currency,
+      period,
+      config,
+    } = this.props
     const entries = report.data
     const labels = report.dataLabels
 
     return (
-      <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
-        {entries.map((entry, index) => <ReportItem key={index} report={entry} />)}
+      <Report
+        startPeriod={startPeriod}
+        fiscalStartMonth={fiscalStartMonth}
+        labels={labels}
+        currency={currency}
+        period={period}
+        config={config}
+      >
+        {entries.map((entry, index) => (
+          <ReportItem key={index} report={entry} />
+        ))}
       </Report>
     )
   }
@@ -81,13 +97,23 @@ class PLReport extends React.Component {
 
     return (
       <div className={classes.root}>
-        {reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} />}
-        {!reportLoading && error &&
-          <EmptyState {...emptyStateProps} />}
-        {!reportLoading && report && report.data && report.data.length === 0 &&
-          <EmptyState {...noDataProps} />}
-        {!reportLoading && report && report.data && report.data.length > 0 && this.getReport(report)}
-
+        {reportLoading && (
+          <CircularProgress
+            color="inherit"
+            size={24}
+            className={classes.loading}
+          />
+        )}
+        {!reportLoading && error && <EmptyState {...emptyStateProps} />}
+        {!reportLoading &&
+          report &&
+          report.data &&
+          report.data.length === 0 && <EmptyState {...noDataProps} />}
+        {!reportLoading &&
+          report &&
+          report.data &&
+          report.data.length > 0 &&
+          this.getReport(report)}
       </div>
     )
   }

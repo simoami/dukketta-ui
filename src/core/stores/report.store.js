@@ -1,16 +1,26 @@
 import { observable, action, runInAction } from 'mobx'
 import { ReportService } from 'core/services'
+import {
+  formatOptions,
+  negativeOptions,
+} from 'components/ReportComponents/ReportConfigurePopover'
 
 export default class ReportStore {
-  @observable bsReport = null;
-  @observable bsReportLoading = false;
-  @observable cfReport = null;
-  @observable cfReportLoading = false;
-  @observable plReport = null;
-  @observable plReportLoading = false;
-  @observable amortization = null;
-  @observable busy = false;
-  @observable error = null;
+  @observable bsReport = null
+  @observable bsReportLoading = false
+  @observable cfReport = null
+  @observable cfReportLoading = false
+  @observable plReport = null
+  @observable plReportLoading = false
+  @observable amortization = null
+  @observable busy = false
+  @observable error = null
+  @observable config = {
+    displayNumbersIn: formatOptions[0].value,
+    showNegativeNumbersAs: negativeOptions[0].value,
+    hideZeroValues: false,
+    hideEmptyRows: false,
+  }
 
   constructor (notificationStore) {
     this.notificationStore = notificationStore
@@ -37,12 +47,12 @@ export default class ReportStore {
       return report
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message)
       throw err
     } finally {
       runInAction(() => (this.bsReportLoading = false))
     }
-  };
+  }
 
   @action
   getCFReport = async (type, id, period, scope, minYears = 0) => {
@@ -65,12 +75,12 @@ export default class ReportStore {
       return report
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message)
       throw err
     } finally {
       runInAction(() => (this.cfReportLoading = false))
     }
-  };
+  }
 
   @action
   getPLReport = async (type, id, period, scope, minYears = 0) => {
@@ -93,12 +103,12 @@ export default class ReportStore {
       return report
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // this.notificationStore.error(err.message)
       throw err
     } finally {
       runInAction(() => (this.plReportLoading = false))
     }
-  };
+  }
 
   @action
   getAmortizationSchedule = async loanData => {
@@ -120,5 +130,10 @@ export default class ReportStore {
     } finally {
       runInAction(() => (this.cfReportLoading = false))
     }
-  };
+  }
+
+  @action
+  setConfig = config => {
+    this.config = config
+  }
 }

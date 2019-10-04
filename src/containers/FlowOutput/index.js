@@ -13,6 +13,7 @@ import Toolbar from '@material-ui/core/Toolbar'
 import Card from '@material-ui/core/Card'
 import PeriodButton from 'components/PeriodButton'
 import ErrorBoundary from 'components/ErrorBoundary'
+import ReportConfigurePopover from 'components/ReportComponents/ReportConfigurePopover'
 import PLReport from './PLReport'
 import CFReport from './CFReport'
 import BSReport from './BSReport'
@@ -107,6 +108,18 @@ const FlowOutput = ({ flow, flowId }) => {
                       value={period}
                       years={10}
                       startYear={startYear}
+                    />
+                    <ReportConfigurePopover
+                      anchorOrigin={{
+                        vertical: 'bottom',
+                        horizontal: 'right',
+                      }}
+                      transformOrigin={{
+                        vertical: 'top',
+                        horizontal: 'right',
+                      }}
+                      label={false}
+                      runButton={false}
                     />
                   </Toolbar>
 
