@@ -1,12 +1,12 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import {inject, observer} from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-import CircularProgress       from '@material-ui/core/CircularProgress';
-import EmptyState             from 'components/EmptyState';
-import BrokenReportImage      from 'components/SvgIcons/BrokenReport';
-import Report                 from 'components/ReportComponents/Report';
-import ReportItem             from 'components/ReportComponents/ReportItem';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import EmptyState from 'components/EmptyState'
+import BrokenReportImage from 'components/SvgIcons/BrokenReport'
+import Report from 'components/ReportComponents/Report'
+import ReportItem from 'components/ReportComponents/ReportItem'
 
 const styles = () => ({
   root: {
@@ -23,55 +23,64 @@ const styles = () => ({
     position: 'absolute',
     top: '45%',
     left: 'calc(50% - 12px)'
-
   }
-});
+})
 const mapStateToProps = stores => ({
   report: stores.reportStore.bsReport,
   reportLoading: stores.reportStore.bsReportLoading,
   error: stores.reportStore.error,
-  getReport: stores.reportStore.getBSReport
-});
+  getReport: stores.reportStore.getBSReport,
+  config: stores.reportStore.config
+})
 
 @inject(mapStateToProps)
 @observer
 class BSReport extends React.Component {
-
   componentDidMount() {
-
-    this.loadData(this.props.flowId);
+    this.loadData(this.props.flowId)
   }
 
   componentDidUpdate(prevProps) {
-
-    const { flowId: prevFlowId, period: prevPeriod } = prevProps;
-    const { flowId, period } = this.props;
+    const { flowId: prevFlowId, period: prevPeriod } = prevProps
+    const { flowId, period } = this.props
     if (flowId !== prevFlowId || period !== prevPeriod) {
-      this.loadData(this.props.flowId);
+      this.loadData(this.props.flowId)
     }
   }
 
-  loadData = (id) => {
+  loadData = id => {
+    this.props.getReport('flow', id, this.props.period)
+  }
 
-    this.props.getReport('flow', id, this.props.period);
-  };
-
-  getReport = (report) => {
-
-    const { startPeriod, fiscalStartMonth, currency, period } = this.props;
-    const entries = report.data;
-    const labels = report.dataLabels;
+  getReport = report => {
+    const {
+      startPeriod,
+      fiscalStartMonth,
+      currency,
+      period,
+      config
+    } = this.props
+    const entries = report.data
+    const labels = report.dataLabels
 
     return (
-      <Report startPeriod={startPeriod} fiscalStartMonth={fiscalStartMonth} labels={labels} currency={currency} period={period}>
-        { entries.map((entry, index) => <ReportItem key={index} report={entry} />) }
+      <Report
+        startPeriod={startPeriod}
+        fiscalStartMonth={fiscalStartMonth}
+        labels={labels}
+        currency={currency}
+        period={period}
+        config={config}
+      >
+        {entries.map((entry, index) => (
+          <ReportItem key={index} report={entry} />
+        ))}
       </Report>
-    );
-  };
+    )
+  }
 
   render() {
-
-    const { classes, report, reportLoading, error } = this.props;
+    const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
       header: 'Something went wrong :(',
@@ -79,17 +88,21 @@ class BSReport extends React.Component {
       image: <BrokenReportImage />,
       imageWidth: 80,
       imageHeight: 80
-    };
+    }
 
     return (
       <div className={classes.root}>
-        { reportLoading && <CircularProgress color="inherit" size={24} className={classes.loading} /> }
-        {!reportLoading && error &&
-          <EmptyState {...emptyStateProps} />
-        }
-        { report && this.getReport(report) }
+        {reportLoading && (
+          <CircularProgress
+            color="inherit"
+            size={24}
+            className={classes.loading}
+          />
+        )}
+        {!reportLoading && error && <EmptyState {...emptyStateProps} />}
+        {report && this.getReport(report)}
       </div>
-    );
+    )
   }
 }
 
@@ -100,6 +113,6 @@ BSReport.propTypes = {
   fiscalStartMonth: PropTypes.number,
   currency: PropTypes.oneOf(['usd', 'eur']),
   period: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
-};
+}
 
-export default withStyles(styles)(BSReport);
+export default withStyles(styles)(BSReport)

@@ -1,19 +1,19 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
-import Grid from '@material-ui/core/Grid';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemAvatar from '@material-ui/core/ListItemAvatar';
-import Avatar from '@material-ui/core/Avatar';
-import ShowChartIcon from '@material-ui/icons/ShowChart';
-import ListItemText from '@material-ui/core/ListItemText';
-import Typography from '@material-ui/core/Typography';
-import { fade } from '@material-ui/core/styles/colorManipulator';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
+import Grid from '@material-ui/core/Grid'
+import ListItem from '@material-ui/core/ListItem'
+import ListItemAvatar from '@material-ui/core/ListItemAvatar'
+import Avatar from '@material-ui/core/Avatar'
+import ShowChartIcon from '@material-ui/icons/ShowChart'
+import ListItemText from '@material-ui/core/ListItemText'
+import Typography from '@material-ui/core/Typography'
+import { fade } from '@material-ui/core/styles/colorManipulator'
 // import TrendingUpIcon from '@material-ui/icons/TrendingUp';
 // import Counter from 'components/Counter';
 // import Currency from 'components/Currency';
-import green from '@material-ui/core/colors/green';
+import green from '@material-ui/core/colors/green'
 
 const styles = theme => ({
   avatar: {
@@ -65,17 +65,17 @@ const styles = theme => ({
     width: 32,
     height: 32
   }
-});
+})
 
 const mapStateToProps = stores => ({
   project: stores.projectStore.item
-});
+})
 
 @inject(mapStateToProps)
 @observer
 class ReportOverviewHeader extends React.Component {
   render() {
-    const { classes, project } = this.props;
+    const { classes, project } = this.props
 
     // const currency = 'usd';
 
@@ -151,13 +151,13 @@ class ReportOverviewHeader extends React.Component {
           </div>
         </Grid> */}
       </Grid>
-    );
+    )
   }
 }
 
 ReportOverviewHeader.propTypes = {
   classes: PropTypes.object.isRequired,
   project: PropTypes.object
-};
+}
 
-export default withStyles(styles)(ReportOverviewHeader);
+export default withStyles(styles)(ReportOverviewHeader)
