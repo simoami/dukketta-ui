@@ -1,22 +1,20 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { Link, Redirect } from 'react-router-dom';
-import { FormattedMessage } from 'react-intl';
-import { withStyles } from '@material-ui/core/styles';
-
+import React, { Component } from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { Link, Redirect } from 'react-router-dom'
+import { FormattedMessage } from 'react-intl'
+import { withStyles } from '@material-ui/core/styles'
 // Components
-import Paper from '@material-ui/core/Paper';
-import Button from '@material-ui/core/Button';
-import TextField from '@material-ui/core/TextField';
-import InputAdornment from '@material-ui/core/InputAdornment';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import Typography from '@material-ui/core/Typography/Typography';
-import PasswordStrength from 'components/PasswordStrength';
-import Logo from 'components/Logo';
-
+import Paper from '@material-ui/core/Paper'
+import Button from '@material-ui/core/Button'
+import TextField from '@material-ui/core/TextField'
+import InputAdornment from '@material-ui/core/InputAdornment'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import Typography from '@material-ui/core/Typography/Typography'
+import PasswordStrength from 'components/PasswordStrength'
+import Logo from 'components/Logo'
 /* component styles */
-import { styles } from './styles.scss';
+import { styles } from './styles.scss'
 
 const styles1 = theme => ({
   buttonProgress: {
@@ -25,17 +23,17 @@ const styles1 = theme => ({
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
-  }
-});
+    marginLeft: -12,
+  },
+})
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   userStore: stores.userStore,
   notificationStore: stores.notificationStore,
   processing: stores.userStore.busy,
-  error: stores.userStore.error
-});
+  error: stores.userStore.error,
+})
 @inject(mapStateToProps)
 @observer
 class ResetPassword extends Component {
@@ -45,85 +43,85 @@ class ResetPassword extends Component {
     newPasswordError: null,
     repeatNewPasswordError: null,
     processing: false,
-    processed: false
+    processed: false,
   };
 
-  static getDerivedStateFromProps(nextProps, prevState) {
+  static getDerivedStateFromProps (nextProps, prevState) {
     if (prevState.busy && !nextProps.busy && !nextProps.error) {
       // transfer a `processing` transition sequence over to a `processed` state
       return {
-        processed: true
-      };
+        processed: true,
+      }
     }
     return {
-      processing: nextProps.busy
-    };
+      processing: nextProps.busy,
+    }
   }
 
-  componentDidMount() {
-    this.props.viewStore.hideLoadingMask();
+  componentDidMount () {
+    this.props.viewStore.hideLoadingMask()
   }
 
   handleChange = name => ({ target }) => {
     this.setState({
-      [name]: target.value
-    });
+      [name]: target.value,
+    })
   };
 
   validate = () => {
-    const { newPassword, repeatNewPassword } = this.state;
+    const { newPassword, repeatNewPassword } = this.state
     const newState = {
       newPasswordError: null,
-      repeatNewPasswordError: null
-    };
+      repeatNewPasswordError: null,
+    }
     if (!newPassword) {
       newState.newPasswordError = (
         <FormattedMessage id="common.instructions.valueRequired" />
-      );
+      )
     }
     if (!this.validPassword) {
-      newState.newPasswordError = <FormattedMessage id="weakPassword" />;
+      newState.newPasswordError = <FormattedMessage id="weakPassword" />
     }
     if (newPassword !== repeatNewPassword) {
       newState.repeatNewPasswordError = (
         <FormattedMessage id="Repeat password should match new password" />
-      );
+      )
     }
-    this.setState(newState);
-    return !newState.newPasswordError && !newState.repeatNewPasswordError;
+    this.setState(newState)
+    return !newState.newPasswordError && !newState.repeatNewPasswordError
   };
 
-  getToken() {
-    const parts = this.props.location.search.substr(1).split(/[&=]/);
-    const idx = parts.indexOf('access_token');
-    return parts[idx + 1];
+  getToken () {
+    const parts = this.props.location.search.substr(1).split(/[&=]/)
+    const idx = parts.indexOf('access_token')
+    return parts[idx + 1]
   }
 
   handleSubmit = e => {
-    e.preventDefault();
-    const token = this.getToken();
+    e.preventDefault()
+    const token = this.getToken()
     if (!token) {
-      return;
+      return
     }
-    const { newPassword } = this.state;
+    const { newPassword } = this.state
     if (this.validate()) {
-      this.props.userStore.resetPassword(newPassword, token);
+      this.props.userStore.resetPassword(newPassword, token)
     }
   };
 
-  render() {
-    const { loggingIn, loggedIn, classes } = this.props;
+  render () {
+    const { loggingIn, loggedIn, classes } = this.props
     const {
       newPassword,
       repeatNewPassword,
       newPasswordError,
       repeatNewPasswordError,
-      processed
-    } = this.state;
+      processed,
+    } = this.state
 
     if (loggedIn) {
       // registration successful. now take user to login
-      return <Redirect to="/" />;
+      return <Redirect to="/" />
     }
 
     return (
@@ -167,7 +165,7 @@ class ResetPassword extends Component {
                 <PasswordStrength
                   value={newPassword}
                   onStrengthCheck={({ valid }) => {
-                    this.validPassword = valid;
+                    this.validPassword = valid
                   }}
                   render={({ value, StrengthCaption }) => (
                     <TextField
@@ -179,16 +177,14 @@ class ResetPassword extends Component {
                       className="text-md"
                       margin="normal"
                       placeholder="Enter your password"
-                      helperText={
-                        'We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words'
-                      }
+                      helperText="We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"
                       fullWidth
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end" disableTypography>
                             {value && StrengthCaption}
                           </InputAdornment>
-                        )
+                        ),
                       }}
                       error={Boolean(newPasswordError)}
                       value={value}
@@ -235,12 +231,12 @@ class ResetPassword extends Component {
           )}
         </Paper>
       </div>
-    );
+    )
   }
 }
 
 ResetPassword.propTypes = {
-  classes: PropTypes.object.isRequired
-};
+  classes: PropTypes.object.isRequired,
+}
 
-export default withStyles(styles1)(ResetPassword);
+export default withStyles(styles1)(ResetPassword)

@@ -1,39 +1,39 @@
-import React from 'react';
-import Button from '@material-ui/core/Button';
-import PropTypes from 'prop-types';
-import cn from 'classnames';
-import Dialog from '@material-ui/core/Dialog';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogActions from '@material-ui/core/DialogActions';
-import CardHeader from '@material-ui/core/CardHeader';
-import HighlightOffIcon from '@material-ui/icons/HighlightOff';
-import red from '@material-ui/core/colors/red';
-import { makeStyles } from '@material-ui/styles';
-import Typography from '@material-ui/core/Typography';
+import React from 'react'
+import Button from '@material-ui/core/Button'
+import PropTypes from 'prop-types'
+import cn from 'classnames'
+import Dialog from '@material-ui/core/Dialog'
+import DialogContent from '@material-ui/core/DialogContent'
+import DialogActions from '@material-ui/core/DialogActions'
+import CardHeader from '@material-ui/core/CardHeader'
+import HighlightOffIcon from '@material-ui/icons/HighlightOff'
+import red from '@material-ui/core/colors/red'
+import { makeStyles } from '@material-ui/styles'
+import Typography from '@material-ui/core/Typography'
 
 const useStyles = makeStyles(theme => ({
   destructiveButton: {
     background: red['600'],
     color: theme.palette.common.white,
     '&:hover': {
-      background: red['700']
-    }
+      background: red['700'],
+    },
   },
   avatar: {
     width: 60,
-    height: 60
+    height: 60,
   },
   icon: {
     width: 60,
-    height: 60
+    height: 60,
   },
   destructiveColor: {
-    color: red[600]
+    color: red[600],
   },
   cardHeader: {
-    padding: theme.spacing(1)
-  }
-}));
+    padding: theme.spacing(1),
+  },
+}))
 
 const ConfirmationDialog = ({
   open,
@@ -41,12 +41,12 @@ const ConfirmationDialog = ({
   subheading,
   destructive,
   onClose,
-  onConfirm
+  onConfirm,
 }) => {
-  const classes = useStyles();
+  const classes = useStyles()
   const onCloseFn = () => {
-    onClose && onClose();
-  };
+    onClose && onClose()
+  }
 
   return (
     <Dialog
@@ -62,7 +62,7 @@ const ConfirmationDialog = ({
           avatar={
             <HighlightOffIcon
               className={cn(classes.icon, {
-                [classes.destructiveColor]: destructive
+                [classes.destructiveColor]: destructive,
               })}
             />
           }
@@ -91,8 +91,8 @@ const ConfirmationDialog = ({
         </Button>
       </DialogActions>
     </Dialog>
-  );
-};
+  )
+}
 
 ConfirmationDialog.propTypes = {
   open: PropTypes.bool,
@@ -100,7 +100,7 @@ ConfirmationDialog.propTypes = {
   subheading: PropTypes.string,
   destructive: PropTypes.bool,
   onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired
-};
+  onConfirm: PropTypes.func.isRequired,
+}
 
-export default ConfirmationDialog;
+export default ConfirmationDialog

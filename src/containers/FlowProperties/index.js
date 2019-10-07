@@ -1,144 +1,144 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { inject, observer } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { inject, observer } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
 import {
   monthsBetween,
   parseDate,
-  stringDateWithOffset
-} from 'core/helpers/common';
-import { Formik, Form, Field } from 'formik';
-import { fieldToTextField, fieldToMonthField } from 'core/helpers/form';
-import { FormattedMessage, injectIntl } from 'react-intl';
-import { FlowSchema } from 'core/helpers/validations';
+  stringDateWithOffset,
+} from 'core/helpers/common'
+import { Formik, Form, Field } from 'formik'
+import { fieldToTextField, fieldToMonthField } from 'core/helpers/form'
+import { FormattedMessage, injectIntl } from 'react-intl'
+import { FlowSchema } from 'core/helpers/validations'
 // Components
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import Divider from '@material-ui/core/Divider';
-import Typography from '@material-ui/core/Typography';
-import MonthField from 'components/MonthField';
-import HelpIcon from 'components/HelpIcon';
-import NavigateNextIcon from '@material-ui/icons/NavigateNext';
-import Chip from '@material-ui/core/Chip';
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import Button from '@material-ui/core/Button'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import Divider from '@material-ui/core/Divider'
+import Typography from '@material-ui/core/Typography'
+import MonthField from 'components/MonthField'
+import HelpIcon from 'components/HelpIcon'
+import NavigateNextIcon from '@material-ui/icons/NavigateNext'
+import Chip from '@material-ui/core/Chip'
 
 const styles = theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing(2),
     paddingBottom: theme.spacing(2),
-    backgroundColor: theme.palette.common.white
+    backgroundColor: theme.palette.common.white,
   }),
   content: {
     [theme.breakpoints.up('md')]: {
-      maxWidth: 700
-    }
+      maxWidth: 700,
+    },
   },
   field: {
-    width: 150
+    width: 150,
   },
   button: {
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   actionBar: {
-    marginTop: theme.spacing(1)
+    marginTop: theme.spacing(1),
   },
   labelControl: {
-    marginTop: theme.spacing(2)
+    marginTop: theme.spacing(2),
   },
   buttonProgress: {
     position: 'absolute',
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
+    marginLeft: -12,
   },
   avatar: {
-    backgroundColor: theme.standards.colors.gray[400]
+    backgroundColor: theme.standards.colors.gray[400],
   },
   icon: {
     width: 40,
-    height: 40
+    height: 40,
   },
   divider: {
-    margin: theme.spacing(1, 0)
+    margin: theme.spacing(1, 0),
   },
   fsLabel: {
-    marginBottom: -theme.spacing(1)
+    marginBottom: -theme.spacing(1),
   },
   separator: {
-    margin: theme.spacing(0, 0.25)
+    margin: theme.spacing(0, 0.25),
   },
   path: {
     display: 'flex',
-    alignItems: 'center'
-  }
-});
+    alignItems: 'center',
+  },
+})
 
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
   busy: stores.flowStore.busy,
   project: stores.flowStore.item && stores.flowStore.item.project,
   flowStore: stores.flowStore,
-  error: stores.flowStore.error
-});
+  error: stores.flowStore.error,
+})
 
 @inject(mapStateToProps)
 @observer
 class FlowProperties extends React.Component {
   getStringDate = value => {
-    const { project } = this.props;
-    const offset = value || 0;
+    const { project } = this.props
+    const offset = value || 0
     return project && project.startPeriod
       ? stringDateWithOffset(parseDate(project.startPeriod), offset)
-      : '';
+      : ''
   };
 
   getOffset = value => {
     const {
-      project: { startPeriod }
-    } = this.props;
+      project: { startPeriod },
+    } = this.props
     return startPeriod
       ? monthsBetween(parseDate(startPeriod), parseDate(value.stringValue))
-      : 0;
+      : 0
   };
 
   onSubmit = (values, { setSubmitting, resetForm }) => {
-    const { flowStore } = this.props;
+    const { flowStore } = this.props
     flowStore
       .updateById(values.id, values)
       .then(() => resetForm(values))
       .then(() => flowStore.getById(values.id))
-      .finally(() => setSubmitting(false));
+      .finally(() => setSubmitting(false))
   };
 
-  render() {
-    const { classes, flow, project, busy, intl, flowStore } = this.props;
+  render () {
+    const { classes, flow, project, busy, intl, flowStore } = this.props
     const bsSubcategoryLabel =
       flow &&
       (
         flowStore.balanceSheetSubcategoryOptions.find(
           v => v.id === flow.balanceSheetSubcategory
         ) || {}
-      ).name;
+      ).name
     const plSubcategoryLabel =
       flow &&
       (
         flowStore.profitLossSubcategoryOptions.find(
           v => v.id === flow.profitLossSubcategory
         ) || {}
-      ).name;
-    const offset = (flow && flow.startPeriod) || 0;
+      ).name
+    const offset = (flow && flow.startOffset) || 0
     const stringDate =
       project && project.startPeriod
         ? stringDateWithOffset(parseDate(project.startPeriod), offset)
-        : '';
+        : ''
 
     if (!flow) {
       return busy ? (
         <CircularProgress color="inherit" className={classes.buttonProgress} />
-      ) : null;
+      ) : null
     }
 
     return (
@@ -159,7 +159,7 @@ class FlowProperties extends React.Component {
                         margin="none"
                         label={<FormattedMessage id="common.labels.name" />}
                         placeholder={intl.formatMessage({
-                          id: 'common.instructions.provideName'
+                          id: 'common.instructions.provideName',
                         })}
                         {...fieldToTextField(props)}
                       />
@@ -179,7 +179,7 @@ class FlowProperties extends React.Component {
                           <FormattedMessage id="common.labels.description" />
                         }
                         placeholder={intl.formatMessage({
-                          id: 'common.instructions.provideDescription'
+                          id: 'common.instructions.provideDescription',
                         })}
                         {...fieldToTextField(props)}
                       />
@@ -189,7 +189,7 @@ class FlowProperties extends React.Component {
 
                 {stringDate && (
                   <Grid item xs={12} md={6}>
-                    <Field name="startPeriod">
+                    <Field name="startOffset">
                       {props => (
                         <MonthField
                           fullWidth
@@ -198,11 +198,11 @@ class FlowProperties extends React.Component {
                             <FormattedMessage id="common.labels.startPeriod" />
                           }
                           placeholder={intl.formatMessage({
-                            id: 'common.instructions.provideStartPeriod'
+                            id: 'common.instructions.provideStartPeriod',
                           })}
                           {...fieldToMonthField(props, {
                             getStringValue: this.getStringDate,
-                            getOffset: this.getOffset
+                            getOffset: this.getOffset,
                           })}
                         />
                       )}
@@ -214,7 +214,7 @@ class FlowProperties extends React.Component {
                   <div className={classes.divider} />
 
                   <Grid container spacing={3} alignItems="flex-end">
-                    {/*Row 1*/}
+                    {/* Row 1 */}
                     <Grid item xs={12} className={classes.fsLabel}>
                       <Typography variant="subtitle1" paragraph>
                         <FormattedMessage id="flows.common.cashFlow.label" />
@@ -234,7 +234,7 @@ class FlowProperties extends React.Component {
                       />
                     </Grid>
 
-                    {/*Row 2*/}
+                    {/* Row 2 */}
                     <Grid item xs={12} className={classes.fsLabel}>
                       <Typography variant="subtitle1" paragraph>
                         <FormattedMessage id="flows.common.balanceSheet.label" />
@@ -262,7 +262,7 @@ class FlowProperties extends React.Component {
                       </div>
                     </Grid>
 
-                    {/*Row 3*/}
+                    {/* Row 3 */}
                     <Grid item xs={12} className={classes.fsLabel}>
                       <Typography variant="subtitle1" paragraph>
                         <FormattedMessage id="flows.common.profitLoss.label" />
@@ -325,16 +325,16 @@ class FlowProperties extends React.Component {
           </Form>
         )}
       </Formik>
-    );
+    )
   }
 }
 
 FlowProperties.propTypes = {
   classes: PropTypes.object.isRequired,
-  flowId: PropTypes.string
-};
+  flowId: PropTypes.string,
+}
 
 export default compose(
   withStyles(styles),
   injectIntl
-)(FlowProperties);
+)(FlowProperties)

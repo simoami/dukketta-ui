@@ -1,5 +1,5 @@
-import React from 'react';
-import PropTypes from 'prop-types';
+import React from 'react'
+import PropTypes from 'prop-types'
 
 const SelectAll = (props) => {
   return (
@@ -14,12 +14,12 @@ const SelectAll = (props) => {
       />
       <label htmlFor="select-all-checkbox" className="table-checkbox-label" />
     </div>
-  );
-};
+  )
+}
 
 SelectAll.propTypes = {
   onChange: PropTypes.func,
-  inputRef: PropTypes.func
-};
+  inputRef: PropTypes.func,
+}
 
-export default SelectAll;
+export default SelectAll

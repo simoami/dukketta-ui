@@ -1,22 +1,22 @@
-import { getIn } from 'formik';
+import { getIn } from 'formik'
 
 export const fieldToTextField = (
   { field, form: { touched, errors, isSubmitting }, ...props },
   { disabled = false, helperText, ...otherProps } = {}
 ) => {
-  const { name } = field;
+  const { name } = field
 
-  const fieldError = getIn(errors, name);
-  const showError = getIn(touched, name) && !!fieldError;
+  const fieldError = getIn(errors, name)
+  const showError = getIn(touched, name) && !!fieldError
   return {
     ...props,
     ...otherProps,
     ...field,
     error: showError,
     helperText: showError ? fieldError : helperText,
-    disabled: isSubmitting || disabled
-  };
-};
+    disabled: isSubmitting || disabled,
+  }
+}
 
 export const fieldToCheckbox = ({
   field,
@@ -30,9 +30,9 @@ export const fieldToCheckbox = ({
     // TODO handle indeterminate
     disabled: isSubmitting || disabled,
     checked: field.value,
-    value: field.value ? 'checked' : ''
-  };
-};
+    value: field.value ? 'checked' : '',
+  }
+}
 
 export const fieldToMonthField = (
   { field, form: { touched, errors, isSubmitting, setFieldValue }, ...props },
@@ -44,13 +44,13 @@ export const fieldToMonthField = (
     ...otherProps
   } = {}
 ) => {
-  const { name } = field;
+  const { name } = field
   const onChange = e => {
-    const value = getOffset(e.target.value);
-    setFieldValue(name, value);
-  };
-  const fieldError = getIn(errors, name);
-  const showError = getIn(touched, name) && !!fieldError;
+    const value = getOffset(e.target.value)
+    setFieldValue(name, value)
+  }
+  const fieldError = getIn(errors, name)
+  const showError = getIn(touched, name) && !!fieldError
   return {
     ...props,
     ...otherProps,
@@ -59,25 +59,25 @@ export const fieldToMonthField = (
     error: showError,
     helperText: showError ? fieldError : helperText,
     disabled: isSubmitting || disabled,
-    onChange: onChange
-  };
-};
+    onChange: onChange,
+  }
+}
 
 export const fieldToSlider = (
   { field, form: { isSubmitting, setFieldValue, setFieldTouched }, ...props },
   { disabled = false, ...otherProps } = {}
 ) => {
-  const { name } = field;
+  const { name } = field
   const onChange = (e, value) => {
-    setFieldValue(name, value);
-    setFieldTouched(name);
-  };
+    setFieldValue(name, value)
+    setFieldTouched(name)
+  }
 
   return {
     ...props,
     ...otherProps,
     // ...field,
     onChangeCommitted: onChange,
-    disabled: isSubmitting || disabled
-  };
-};
+    disabled: isSubmitting || disabled,
+  }
+}

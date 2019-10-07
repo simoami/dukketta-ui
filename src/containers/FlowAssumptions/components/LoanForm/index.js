@@ -1,89 +1,89 @@
-import React, { useState, useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { FormattedMessage, injectIntl } from 'react-intl';
-import { inject, Observer } from 'mobx-react';
-import { Field } from 'formik';
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Typography from '@material-ui/core/Typography';
-import InputAdornment from '@material-ui/core/InputAdornment';
-import MenuItem from '@material-ui/core/MenuItem';
-import Collapse from '@material-ui/core/Collapse';
-import { makeStyles } from '@material-ui/styles';
-import Chip from '@material-ui/core/Chip';
-import ExpandLessIcon from '@material-ui/icons/ExpandLess';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import FormControl from '@material-ui/core/FormControl';
-import InputLabel from '@material-ui/core/InputLabel';
-import FormGroup from '@material-ui/core/FormGroup';
-import { fieldToTextField, fieldToSlider } from 'core/helpers/form';
-import { useDebounce } from 'core/helpers/hooks';
-import HelpIcon from 'components/HelpIcon';
-import Slider from 'components/Slider';
-import NotificationBar from 'components/NotificationBar';
-import LoanPreview from './LoanPreview';
+import React, { useState, useEffect } from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { FormattedMessage, injectIntl } from 'react-intl'
+import { inject, Observer } from 'mobx-react'
+import { Field } from 'formik'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import Typography from '@material-ui/core/Typography'
+import InputAdornment from '@material-ui/core/InputAdornment'
+import MenuItem from '@material-ui/core/MenuItem'
+import Collapse from '@material-ui/core/Collapse'
+import { makeStyles } from '@material-ui/styles'
+import Chip from '@material-ui/core/Chip'
+import ExpandLessIcon from '@material-ui/icons/ExpandLess'
+import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
+import FormGroup from '@material-ui/core/FormGroup'
+import { fieldToTextField, fieldToSlider } from 'core/helpers/form'
+import { useDebounce } from 'core/helpers/hooks'
+import HelpIcon from 'components/HelpIcon'
+import Slider from 'components/Slider'
+import NotificationBar from 'components/NotificationBar'
+import LoanPreview from './LoanPreview'
 
-const MONTHS_IN_YEAR = 12;
+const MONTHS_IN_YEAR = 12
 
 const useStyles = makeStyles(theme => ({
   root: {
     display: 'flex',
     flexWrap: 'wrap',
     '& $textField:last-child, & $compositeField:last-child': {
-      marginRight: 0
-    }
+      marginRight: 0,
+    },
   },
   textField: {
-    //marginRight: theme.spacing(3),
-    //width: 200
+    // marginRight: theme.spacing(3),
+    // width: 200
   },
   compositeField: {
     display: 'flex',
-    //marginRight: theme.spacing(3),
-    //width: 200,
+    // marginRight: theme.spacing(3),
+    // width: 200,
     '& $textField': {
       width: 'auto',
-      marginRight: theme.spacing(1)
+      marginRight: theme.spacing(1),
     },
     '& $textField:last-child': {
-      marginRight: 0
-    }
+      marginRight: 0,
+    },
   },
   sectionTitle: {
-    marginTop: theme.spacing(2)
+    marginTop: theme.spacing(2),
   },
   advancedBlock: {
-    marginTop: theme.spacing(1)
+    marginTop: theme.spacing(1),
   },
   paper: {
     padding: theme.spacing(2),
-    paddingBottom: 0
+    paddingBottom: 0,
   },
   slider: {
     width: 'calc(100% - 8px)',
-    marginLeft: 4
-  }
-}));
+    marginLeft: 4,
+  },
+}))
 const frequency = [
   { value: 12, label: 'Monthly' },
   { value: 6, label: 'Bi-Monthly' },
   { value: 4, label: 'Quarterly' },
   { value: 3, label: 'Every 4 Months' },
   { value: 2, label: 'Semi-Annually' },
-  { value: 1, label: 'Annually' }
-];
+  { value: 1, label: 'Annually' },
+]
 
 const LoanForm = ({
   values,
   errors,
   intl,
   amortization,
-  getAmortizationSchedule
+  getAmortizationSchedule,
 }) => {
-  const classes = useStyles();
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-  const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen);
+  const classes = useStyles()
+  const [advancedOpen, setAdvancedOpen] = useState(false)
+  const toggleAdvancedOpen = () => setAdvancedOpen(!advancedOpen)
 
   const {
     loanType,
@@ -95,19 +95,19 @@ const LoanForm = ({
     compoundFrequency,
     interestOnlyPeriod,
     finalAmount,
-    extraPayment
-  } = values.loanData; // LoanDataSchema.cast(values.loanData);
+    extraPayment,
+  } = values.loanData // LoanDataSchema.cast(values.loanData);
 
   const [interestOnlyValue, setInterestOnlyValue] = useState(
     interestOnlyPeriod
-  );
-  const loanTerm = loanTermMonths + loanTermYears * MONTHS_IN_YEAR;
+  )
+  const loanTerm = loanTermMonths + loanTermYears * MONTHS_IN_YEAR
   const numberOfPayments =
-    Math.ceil(loanTerm / MONTHS_IN_YEAR) * paymentsPerYear;
+    Math.ceil(loanTerm / MONTHS_IN_YEAR) * paymentsPerYear
   const interestOnlyMonths =
-    (interestOnlyValue / paymentsPerYear) * MONTHS_IN_YEAR;
+    (interestOnlyValue / paymentsPerYear) * MONTHS_IN_YEAR
 
-  const debouncedValues = useDebounce(values, 150);
+  const debouncedValues = useDebounce(values, 150)
 
   useEffect(() => {
     getAmortizationSchedule({
@@ -119,17 +119,17 @@ const LoanForm = ({
       interestOnlyPeriod: interestOnlyPeriod || 0,
       finalAmount: finalAmount || 0,
       extraPayment: extraPayment || 0,
-      loanTerm: loanTerm
-    });
-    setInterestOnlyValue(interestOnlyPeriod);
-  }, [debouncedValues]);
+      loanTerm: loanTerm,
+    })
+    setInterestOnlyValue(interestOnlyPeriod)
+  }, [debouncedValues])
 
   return (
     <Observer>
       {() => (
         <Grid container spacing={3}>
           <Grid item xs={12}>
-            <Typography variant="subtitle1">
+            <Typography variant="h6">
               <FormattedMessage id="flows.loanForm.title" />
               <HelpIcon
                 placement="right"
@@ -167,13 +167,13 @@ const LoanForm = ({
                         </>
                       }
                       placeholder={intl.formatMessage({
-                        id: 'flows.loanForm.amount.placeholder'
+                        id: 'flows.loanForm.amount.placeholder',
                       })}
                       inputProps={{ min: 0, step: 'any' }}
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">$</InputAdornment>
-                        )
+                        ),
                       }}
                       {...fieldToTextField(props)}
                     />
@@ -191,13 +191,13 @@ const LoanForm = ({
                         type="number"
                         label={<FormattedMessage id="flows.loanForm.term" />}
                         placeholder={intl.formatMessage({
-                          id: 'flows.loanForm.term.placeholder'
+                          id: 'flows.loanForm.term.placeholder',
                         })}
                         inputProps={{ min: 0 }}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">Y</InputAdornment>
-                          )
+                          ),
                         }}
                         {...fieldToTextField(props)}
                       />
@@ -210,12 +210,12 @@ const LoanForm = ({
                         fullWidth
                         margin="none"
                         type="number"
-                        label={' '}
+                        label=" "
                         inputProps={{ min: 0 }}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">M</InputAdornment>
-                          )
+                          ),
                         }}
                         {...fieldToTextField(props)}
                       />
@@ -243,13 +243,13 @@ const LoanForm = ({
                         </>
                       }
                       placeholder={intl.formatMessage({
-                        id: 'flows.loanForm.interestRate.placeholder'
+                        id: 'flows.loanForm.interestRate.placeholder',
                       })}
                       inputProps={{ min: 0, max: 100, step: 'any' }}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end">%</InputAdornment>
-                        )
+                        ),
                       }}
                       {...fieldToTextField(props)}
                     />
@@ -267,7 +267,7 @@ const LoanForm = ({
                         <FormattedMessage id="flows.loanForm.paymentsPerYear" />
                       }
                       placeholder={intl.formatMessage({
-                        id: 'flows.loanForm.paymentsPerYear.placeholder'
+                        id: 'flows.loanForm.paymentsPerYear.placeholder',
                       })}
                       {...fieldToTextField(props)}
                     >
@@ -302,7 +302,7 @@ const LoanForm = ({
                           </>
                         }
                         placeholder={intl.formatMessage({
-                          id: 'flows.loanForm.compoundFrequency.placeholder'
+                          id: 'flows.loanForm.compoundFrequency.placeholder',
                         })}
                         {...fieldToTextField(props)}
                       >
@@ -326,13 +326,13 @@ const LoanForm = ({
                           <FormattedMessage id="flows.loanForm.extraPayment" />
                         }
                         placeholder={intl.formatMessage({
-                          id: 'flows.loanForm.extraPayment.placeholder'
+                          id: 'flows.loanForm.extraPayment.placeholder',
                         })}
                         inputProps={{ min: 0, step: 'any' }}
                         InputProps={{
                           startAdornment: (
                             <InputAdornment position="start">$</InputAdornment>
-                          )
+                          ),
                         }}
                         {...fieldToTextField(props)}
                       />
@@ -372,7 +372,7 @@ const LoanForm = ({
                             id="flows.loanForm.interestOnlyPaymentsSummary"
                             values={{
                               payments: interestOnlyValue,
-                              months: interestOnlyMonths
+                              months: interestOnlyMonths,
                             }}
                           />
                         </Typography>
@@ -400,21 +400,21 @@ const LoanForm = ({
         </Grid>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 LoanForm.propTypes = {
   values: PropTypes.object,
-  errors: PropTypes.object
-};
+  errors: PropTypes.object,
+}
 
 const mapToProps = stores => ({
   amortization: stores.reportStore.amortization,
   busy: stores.reportStore.busy,
-  getAmortizationSchedule: stores.reportStore.getAmortizationSchedule
-});
+  getAmortizationSchedule: stores.reportStore.getAmortizationSchedule,
+})
 export default compose(
   inject(mapToProps),
   injectIntl
-)(LoanForm);
+)(LoanForm)
 //

@@ -1,21 +1,21 @@
-import ApiService from './api.service';
+import ApiService from './api.service'
 
-export async function list(parentId) {
-  return await ApiService.getCached(`/projects/${parentId}/entities`);
+export function list (parentId) {
+  return ApiService.getCached(`/projects/${parentId}/entities`)
 }
 
-export async function get(id) {
-  return await ApiService.getCached(`/entities/${id}?include=project`);
+export function get (id) {
+  return ApiService.getCached(`/entities/${id}?include=project`)
 }
 
-export async function create(body) {
-  return await ApiService.post('/entities', body);
+export function create (body) {
+  return ApiService.post('/entities', body)
 }
 
-export async function update(id, body) {
-  return await ApiService.put(`/entities/${id}`, body);
+export function update (id, body) {
+  return ApiService.put(`/entities/${id}`, body)
 }
 
-export async function destroy(id) {
-  return await ApiService.delete(`/entities/${id}`);
+export function destroy (id) {
+  return ApiService.delete(`/entities/${id}`)
 }

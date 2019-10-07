@@ -1,127 +1,142 @@
-import { createMuiTheme } from '@material-ui/core/styles';
+import { createMuiTheme } from '@material-ui/core/styles'
 import {
   fade,
   darken,
   lighten,
-  emphasize
-} from '@material-ui/core/styles/colorManipulator';
-import { gray, natural } from './colors';
+  emphasize,
+} from '@material-ui/core/styles/colorManipulator'
+import { gray, natural } from './colors'
 
-const shadowKeyUmbraOpacity = 0.2 - 0.1;
-const shadowKeyPenumbraOpacity = 0.14 - 0.1;
-const shadowAmbientShadowOpacity = 0.12 - 0.1;
-const tonalOffset = 0.1;
-const contrastThreshold = 2.5;
-const htmlFontSize = 16;
-const fontSize = 14;
-const fontWeightLight = 300;
-const fontWeightRegular = 400;
-const fontWeightMedium = 500;
+const shadowKeyUmbraOpacity = 0.2 - 0.1
+const shadowKeyPenumbraOpacity = 0.14 - 0.1
+const shadowAmbientShadowOpacity = 0.12 - 0.1
+const tonalOffset = 0.1
+const contrastThreshold = 2.5
+const htmlFontSize = 14
+const fontSize = 12
+const fontWeightLight = 300
+const fontWeightRegular = 400
+const fontWeightMedium = 500
 
-const coef = fontSize / 14;
-const pxToRem = size => `${(size / htmlFontSize) * coef}rem`;
+const coef = fontSize / 14
+const pxToRem = size => `${(size / htmlFontSize) * coef}rem`
+const altFontFamily =
+  '-apple-system,system-ui,BlinkMacSystemFont,' +
+  'Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif'
+const numberFontFamily = 'Lato,sans-serif'
 
 let theme = createMuiTheme({
   palette: {
     primary: {
-      main: gray[1000]
+      main: gray[1000],
     },
     secondary: {
-      main: natural.green
+      main: natural.green,
     },
     info: {
       light: lighten(natural.lightBlue, tonalOffset),
       main: natural.lightBlue,
-      dark: darken(natural.lightBlue, tonalOffset * 1.5)
+      dark: darken(natural.lightBlue, tonalOffset * 1.5),
     },
     success: {
       light: lighten(natural.green, tonalOffset),
       main: natural.green,
-      dark: darken(natural.green, tonalOffset * 1.5)
+      dark: darken(natural.green, tonalOffset * 1.5),
     },
     warning: {
       light: lighten(natural.yellow, tonalOffset),
       main: natural.yellow,
-      dark: darken(natural.yellow, tonalOffset * 1.5)
+      dark: darken(natural.yellow, tonalOffset * 1.5),
     },
     error: {
       light: lighten(natural.red, tonalOffset),
       main: natural.red,
-      dark: darken(natural.red, tonalOffset * 1.5)
+      dark: darken(natural.red, tonalOffset * 1.5),
     },
     divider: fade(gray[800], 0.1),
     background: {
-      default: gray[50]
+      default: gray[50],
     },
     action: {
       selected: natural.blue,
-      hover: fade(natural.gray, 0.08)
+      hover: fade(natural.gray, 0.08),
     },
     text: {
       primary: natural.black,
-      secondary: gray[600]
+      secondary: gray[600],
     },
     tonalOffset,
-    contrastThreshold
+    contrastThreshold,
   },
   typography: {
     // Tell Material-UI what the font-size on the html element is.
     htmlFontSize,
     fontSize,
     useNextVariants: true,
+    number: {
+      fontFamily: numberFontFamily,
+      // fontWeight: fontWeightLight
+    },
     h1: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(96),
-      fontWeight: fontWeightLight
+      fontWeight: fontWeightLight,
     },
     h2: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(60),
-      fontWeight: fontWeightLight
+      fontWeight: fontWeightLight,
     },
     h3: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(48),
-      fontWeight: fontWeightRegular
+      fontWeight: fontWeightRegular,
     },
     h4: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(34),
-      fontWeight: fontWeightRegular
+      fontWeight: fontWeightRegular,
     },
     h5: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(24),
-      fontWeight: fontWeightRegular
+      fontWeight: fontWeightRegular,
     },
     h6: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(20),
-      fontWeight: fontWeightRegular
+      fontWeight: fontWeightRegular,
     },
     subtitle1: {
+      fontFamily: altFontFamily,
       fontSize: pxToRem(16),
-      fontWeight: fontWeightRegular
+      fontWeight: fontWeightRegular,
     },
     subtitle2: {
-      fontSize: pxToRem(14),
-      fontWeight: fontWeightMedium
+      // fontSize: pxToRem(14),
+      // fontWeight: fontWeightMedium
     },
     body1: {
-      fontSize: pxToRem(16),
-      fontWeight: fontWeightLight
+      // fontSize: pxToRem(16),
+      fontWeight: fontWeightLight,
     },
     body2: {
-      fontSize: pxToRem(14),
-      fontWeight: fontWeightLight
+      // fontSize: pxToRem(14),
+      // fontWeight: fontWeightRegular
     },
     button: {
       fontSize: pxToRem(14),
-      fontWeight: fontWeightMedium
+      fontWeight: fontWeightMedium,
     },
     caption: {
       color: gray[600],
-      fontSize: pxToRem(12),
-      fontWeight: fontWeightRegular
+      // fontSize: pxToRem(12),
+      // fontWeight: fontWeightRegular
     },
     overline: {
       fontSize: pxToRem(10),
-      fontWeight: fontWeightRegular
-    }
+      // fontWeight: fontWeightRegular
+    },
 
     // display4: {
     //   fontWeight: fontWeightRegular,
@@ -168,8 +183,8 @@ let theme = createMuiTheme({
   },
   mixins: {
     toolbar: {
-      minHeight: 48
-    }
+      minHeight: 48,
+    },
   },
   shadows: [
     'none',
@@ -196,39 +211,39 @@ let theme = createMuiTheme({
     createShadow(0, 10, 13, -6, 0, 21, 33, 3, 0, 8, 40, 7),
     createShadow(0, 10, 14, -6, 0, 22, 35, 3, 0, 8, 42, 7),
     createShadow(0, 11, 14, -7, 0, 23, 36, 3, 0, 9, 44, 8),
-    createShadow(0, 11, 15, -7, 0, 24, 38, 3, 0, 9, 46, 8)
+    createShadow(0, 11, 15, -7, 0, 24, 38, 3, 0, 9, 46, 8),
   ],
   standards: {
     drawerWidth: 240,
     colors: {
       gray,
-      natural
-    }
-  }
-});
+      natural,
+    },
+  },
+})
 
-const light = theme.palette.type === 'light';
+const light = theme.palette.type === 'light'
 
 const gutters = theme.mixins.gutters({
   paddingLeft: theme.spacing(2),
   paddingRight: theme.spacing(2),
   [theme.breakpoints.up('sm')]: {
     paddingLeft: theme.spacing(3),
-    paddingRight: theme.spacing(3)
-  }
-});
+    paddingRight: theme.spacing(3),
+  },
+})
 
-const bottomLineColor = light ? fade(gray[600], 0.25) : fade('white', 0.25);
+const bottomLineColor = light ? fade(gray[600], 0.25) : fade('white', 0.25)
 
 theme = {
   ...theme,
   overrides: {
     MuiCardHeader: {
       root: {
-        padding: '1rem'
+        padding: '1rem',
       },
       avatar: {
-        marginRight: '0.8rem'
+        marginRight: '0.8rem',
       },
       title: {
         // fontWeight: theme.typography.fontWeightLight,
@@ -236,40 +251,40 @@ theme = {
         // lineHeight: '1.4em'
       },
       subheader: {
-        //fontWeight: theme.typography.fontWeightRegular,
-        //fontSize: '0.7rem',
-        //lineHeight: '1.4em',
-        //color: '#6C747D'
-      }
+        // fontWeight: theme.typography.fontWeightRegular,
+        // fontSize: '0.7rem',
+        // lineHeight: '1.4em',
+        // color: '#6C747D'
+      },
     },
     MuiDialogTitle: {
       root: {
         padding: theme.spacing(2),
         marginBottom: 0,
-        borderBottom: `1px solid ${theme.palette.divider}`
-      }
+        borderBottom: `1px solid ${theme.palette.divider}`,
+      },
     },
     MuiDialogContent: {
       root: {
         paddingTop: theme.spacing(2),
         paddingBottom: theme.spacing(2),
         paddingLeft: 20,
-        paddingRight: 20
-      }
+        paddingRight: 20,
+      },
     },
     MuiDialogContentText: {
       root: {
-        color: 'inherit'
+        color: 'inherit',
         // fontSize: 'inherit'
-      }
+      },
     },
     MuiDialogActions: {
-      root: {}
+      root: {},
     },
     MuiButtonBase: {
       root: {
-        color: theme.palette.text.primary
-      }
+        color: theme.palette.text.primary,
+      },
     },
     MuiButton: {
       root: {
@@ -279,19 +294,19 @@ theme = {
         borderRadius: 2,
         lineHeight: 'initial',
         '&:hover': {
-          backgroundColor: fade(natural.gray, 0.12)
-        }
+          backgroundColor: fade(natural.gray, 0.12),
+        },
       },
       colorInherit: {
         color: 'inherit',
-        backgroundColor: 'inherit'
+        backgroundColor: 'inherit',
       },
       contained: {
         backgroundColor: gray[200],
         color: theme.palette.getContrastText(gray[200]),
         '&:hover': {
-          backgroundColor: darken(gray[200], tonalOffset)
-        }
+          backgroundColor: darken(gray[200], tonalOffset),
+        },
       },
       sizeSmall: {
         fontSize: '0.65rem',
@@ -301,44 +316,44 @@ theme = {
         '& svg': {
           height: 19,
           marginTop: -3,
-          marginBottom: -3
-        }
+          marginBottom: -3,
+        },
       },
       sizeLarge: {
-        fontSize: '0.9rem'
-      }
+        fontSize: '0.9rem',
+      },
     },
     MuiIconButton: {
       root: {
-        padding: theme.spacing(1)
-      }
+        padding: theme.spacing(1),
+      },
     },
     MuiToolbar: {
       root: {
         minHeight: theme.mixins.toolbar.minHeight,
         [theme.breakpoints.up('sm')]: {
-          minHeight: theme.mixins.toolbar.minHeight
-        }
+          minHeight: theme.mixins.toolbar.minHeight,
+        },
       },
-      gutters
+      gutters,
     },
     MuiList: {
       root: {
-        backgroundColor: 'inherit'
-      }
+        backgroundColor: 'inherit',
+      },
     },
     MuiListItem: {
-      //gutters,
+      // gutters,
       root: {
-        //height: 'auto'
+        // height: 'auto'
         paddingTop: theme.spacing(1),
-        paddingBottom: theme.spacing(1)
-      }
+        paddingBottom: theme.spacing(1),
+      },
     },
     MuiListItemIcon: {
       root: {
-        marginRight: theme.spacing(1)
-      }
+        marginRight: theme.spacing(1),
+      },
     },
     MuiListSubheader: {
       root: {
@@ -347,118 +362,113 @@ theme = {
         // paddingRight: 0,
         paddingLeft: theme.spacing(2),
         paddingRight: theme.spacing(2),
-        //fontWeight: theme.typography.fontWeightMedium,
-        //fontSize: '0.75rem',
+        // fontWeight: theme.typography.fontWeightMedium,
+        // fontSize: '0.75rem',
         [theme.breakpoints.up('sm')]: {
           // paddingLeft: 0,
           // paddingRight: 0,
           paddingLeft: theme.spacing(2),
-          paddingRight: theme.spacing(2)
-        }
-      }
+          paddingRight: theme.spacing(2),
+        },
+      },
     },
     MuiListItemSecondaryAction: {
       root: {
-        right: 0
-      }
+        right: 0,
+      },
     },
     MuiDrawer: {
       paper: {
-        width: theme.standards.drawerWidth
-      }
+        width: theme.standards.drawerWidth,
+      },
     },
     MuiFormLabel: {
       root: {
-        fontSize: 'inherit'
-      }
+        fontSize: 'inherit',
+      },
     },
     MuiInput: {
       root: {
-        fontSize: 'inherit'
+        fontSize: 'inherit',
       },
       underline: {
         '&:before': {
-          borderBottomColor: bottomLineColor
+          borderBottomColor: bottomLineColor,
         },
         '&:hover:not($disabled):not($focused):not($error):before': {
-          borderBottom: `1px solid ${theme.palette.text.primary}`
-        }
+          borderBottom: `1px solid ${theme.palette.text.primary}`,
+        },
       },
       input: {
-        padding: '6px 0'
+        padding: '6px 0',
       },
       // inputType: {
       //   height: 'inherit'
       // },
       multiline: {
-        padding: 0
-      }
+        padding: 0,
+      },
     },
     MuiInputLabel: {
       root: {
-        fontSize: 'inherit'
+        fontSize: 'inherit',
       },
       shrink: {
         transform: 'translate(0, 1.5px) scale(0.85)',
-        fontWeight: theme.typography.fontWeightRegular
-      }
+        fontWeight: theme.typography.fontWeightRegular,
+      },
     },
     MuiSelect: {
       selectMenu: {
         minHeight: '1em',
-        lineHeight: '1em'
+        lineHeight: '1em',
       },
       select: {
-        paddingRight: 20
+        paddingRight: 20,
       },
       icon: {
         top: 'calc(50% - 10px)',
         color: gray[500],
         width: 20,
-        height: 20
-      }
+        height: 20,
+      },
     },
     MuiFormControlLabel: {
       root: {
         height: 24,
-        marginLeft: -9
+        marginLeft: -9,
       },
       label: {
         fontSize: 'inherit',
-        fontWeight: fontWeightRegular
-      }
+        fontWeight: fontWeightRegular,
+      },
     },
     MuiFormGroup: {
       root: {
         'label + &': {
-          marginTop: theme.spacing(2)
-        }
-      }
-    },
-    MuiRadio: {
-      root: {
-        width: 36
-      }
+          marginTop: theme.spacing(2),
+        },
+      },
     },
     MuiStepLabel: {
       label: {
         fontSize: 'inherit',
         '&$active': {
-          fontWeight: theme.typography.fontWeightRegular
+          fontWeight: theme.typography.fontWeightRegular,
         },
         '&$completed': {
-          fontWeight: theme.typography.fontWeightRegular
-        }
-      }
+          fontWeight: theme.typography.fontWeightRegular,
+        },
+      },
     },
     MuiStepIcon: {
       root: {
         width: 24,
-        height: 24
+        height: 24,
       },
       text: {
-        fontWeight: 400
-      }
+        fontWeight: 400,
+      },
     },
     MuiTooltip: {
       tooltip: {
@@ -468,57 +478,57 @@ theme = {
         boxShadow: theme.shadows[1],
         fontWeight: theme.typography.fontWeightRegular,
         fontSize: theme.typography.pxToRem(12),
-        padding: theme.spacing(1, 1.5)
+        padding: theme.spacing(1, 1.5),
       },
       popper: {
-        pointerEvents: 'none'
-      }
+        pointerEvents: 'none',
+      },
     },
     MuiMenuItem: {
       root: {
         ...theme.typography.overline,
-        minHeight: 24
+        minHeight: 24,
       },
       gutters: {
         paddingLeft: theme.spacing(2),
-        paddingRight: theme.spacing(2)
+        paddingRight: theme.spacing(2),
       },
       selected: {
-        color: theme.palette.common.white
-      }
+        color: theme.palette.common.white,
+      },
     },
     MuiChip: {
       root: {
-        backgroundColor: gray[200]
+        backgroundColor: gray[200],
       },
       clickable: {
         '&:hover, &:focus': {
-          backgroundColor: emphasize(gray[200], 0.08)
+          backgroundColor: emphasize(gray[200], 0.08),
         },
         '&:active': {
-          backgroundColor: emphasize(gray[200], 0.12)
-        }
+          backgroundColor: emphasize(gray[200], 0.12),
+        },
       },
       deleteIcon: {
         color: 'inherit',
-        opacity: 0.26
-      }
+        opacity: 0.26,
+      },
     },
     MuiPaper: {
       rounded: {
-        borderRadius: theme.spacing(1 / 4)
-      }
+        borderRadius: theme.spacing(1 / 4),
+      },
     },
     MuiSvgIcon: {
       root: {
         width: '0.75em',
-        height: '0.75em'
-      }
-    }
-  }
-};
+        height: '0.75em',
+      },
+    },
+  },
+}
 
-function createShadow(...px) {
+function createShadow (...px) {
   return [
     `${px[0]}px ${px[1]}px ${px[2]}px ${
       px[3]
@@ -528,8 +538,8 @@ function createShadow(...px) {
     }px rgba(0, 0, 0, ${shadowKeyPenumbraOpacity})`,
     `${px[8]}px ${px[9]}px ${px[10]}px ${
       px[11]
-    }px rgba(0, 0, 0, ${shadowAmbientShadowOpacity})`
-  ].join(',');
+    }px rgba(0, 0, 0, ${shadowAmbientShadowOpacity})`,
+  ].join(',')
 }
 
 // let theme = createtheme({
@@ -752,4 +762,4 @@ function createShadow(...px) {
 //   }
 // }
 
-export default theme;
+export default theme

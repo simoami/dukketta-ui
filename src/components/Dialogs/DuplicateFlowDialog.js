@@ -1,15 +1,14 @@
-import React from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
-import { compose }            from 'recompose';
-import FieldDialog            from 'components/FieldDialog';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { compose } from 'recompose'
+import FieldDialog from 'components/FieldDialog'
 
-const DuplicateFlowDialog = ({viewStore, duplicateFlow, flowId, ...props}) => {
-
+const DuplicateFlowDialog = ({ viewStore, duplicateFlow, flowId, ...props }) => {
   const onConfirm = (name) => {
     duplicateFlow(flowId, { name })
-      .then(viewStore.toggleDuplicateFlowDialog);
-  };
+      .then(viewStore.toggleDuplicateFlowDialog)
+  }
 
   return (
     <FieldDialog
@@ -23,21 +22,21 @@ const DuplicateFlowDialog = ({viewStore, duplicateFlow, flowId, ...props}) => {
       onClose={viewStore.toggleDuplicateFlowDialog}
       {...props}
     />
-  );
-};
+  )
+}
 
 DuplicateFlowDialog.propTypes = {
   viewStore: PropTypes.object.isRequired,
   duplicateFlow: PropTypes.func.isRequired,
-  flowId: PropTypes.string
-};
+  flowId: PropTypes.string,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  duplicateFlow: stores.flowStore.duplicateById
-});
+  duplicateFlow: stores.flowStore.duplicateById,
+})
 
 export default compose(
   inject(mapStateToProps),
   observer
-)(DuplicateFlowDialog);
+)(DuplicateFlowDialog)

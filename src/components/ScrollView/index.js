@@ -1,93 +1,76 @@
-import React            from 'react'
-import PropTypes        from 'prop-types'
-import { findDOMNode }  from 'react-dom'
-import classnames       from 'classnames';
+import React, { useState, useEffect, useRef } from 'react'
+import PropTypes from 'prop-types'
+import cn from 'classnames'
 
 /**
  * Scrollable Container
  */
-export default class ScrollView extends React.PureComponent {
+const ScrollView = ({ className, styles, children, horizontal = false, initialScrollPos = 0, onScroll }) => {
+  const [scrollPos, setScrollPos] = useState(initialScrollPos)
+  const scrollEl = useRef()
 
-  static defaultProps = { horizontal: false, initialScrollPos: 0 };
-
-  static propTypes = {
-    width: PropTypes.any,
-    height: PropTypes.any,
-    horizontal: PropTypes.bool,
-    initialScrollPos: PropTypes.number
-  };
-
-  constructor(props, context) {
-    super(props, context);
-    this.state = { scrollPos: props.initialScrollPos };
+  const _onScroll = event => {
+    const scrollPos = horizontal ? event.currentTarget.scrollLeft : event.currentTarget.scrollTop
+    // fire a custom onScroll if provided
+    onScroll && onScroll(scrollPos)
+    setScrollPos(scrollPos)
   }
 
-  _onScroll = event => {
+  // const scrollToStart = () => {
+  //   setScrollPos('start')
+  // }
 
-    const scrollPos = this.props.horizontal ? event.currentTarget.scrollLeft : event.currentTarget.scrollTop;
-    // fire a custom onScroll if provided
-    if (this.props.onScroll) {
-      this.props.onScroll(scrollPos)
-    }
-    this.setState({ scrollPos: scrollPos })
-  };
+  // const scrollToEnd = () => {
+  //   setScrollPos('end')
+  // }
 
-  scrollToStart = () => {
+  // const getScrollPosition = () => scrollPos
 
-    this.setState({ scrollPos: 'start' })
-  };
+  // const scrollTo = (pos) => {
+  //   setScrollPos(pos)
+  // }
 
-  scrollToEnd = () => {
-
-    this.setState({ scrollPos: 'end' })
-  };
-
-  getScrollPosition = () => this.state.scrollPos;
-
-  scrollTo = (scrollPosition) => {
-
-    this.setState({ scrollPos: scrollPosition })
-  };
-
-  componentWillUpdate = () => {
-
-    if (this.state.scrollPos === 'end') {
-      const DOMNode = findDOMNode(this)
-
-      if (this.props.horizontal) {
-        DOMNode.scrollLeft = DOMNode.scrollWidth - DOMNode.offsetWidth;
-        this.setState({ scrollPos: DOMNode.scrollLeft })
+  useEffect(() => {
+    const DOMNode = scrollEl.current
+    if (scrollPos === 'end') {
+      if (horizontal) {
+        DOMNode.scrollLeft = DOMNode.scrollWidth - DOMNode.offsetWidth
+        setScrollPos(DOMNode.scrollLeft)
       } else {
-        DOMNode.scrollTop = DOMNode.scrollHeight - DOMNode.offsetHeight;
-        this.setState({ scrollPos: DOMNode.scrollTop })
+        DOMNode.scrollTop = DOMNode.scrollHeight - DOMNode.offsetHeight
+        setScrollPos(DOMNode.scrollTop)
       }
-    } else if (this.state.scrollPos === 'start') {
-      const DOMNode = findDOMNode(this);
-
-      if (this.props.horizontal) {
+    } else if (scrollPos === 'start') {
+      if (horizontal) {
         DOMNode.scrollLeft = 0
       } else {
         DOMNode.scrollTop = 0
       }
-
-      this.setState({ scrollPos: 0 })
+      setScrollPos(0)
     }
-  };
+  }, [scrollPos])
 
-  render() {
-    const props = this.props;
-
-    const styles = {
-      overflowY: props.horizontal ? 'hidden' : 'auto',
-      overflowX: props.horizontal ? 'auto' : 'hidden'
-    };
-
-    const { className, children } = props;
-
-    return <div className={classnames('scroll', className)}
-      style={{ ...styles, ...props.style }}
-      onScroll={this._onScroll}>
+  return (
+    <div
+      ref={scrollEl}
+      className={cn('scroll', className)}
+      style={{
+        overflowY: horizontal ? 'hidden' : 'auto',
+        overflowX: horizontal ? 'auto' : 'hidden',
+        ...styles,
+      }}
+      onScroll={_onScroll}
+    >
       {children}
-    </div>;
-  }
+    </div>
+  )
 }
+
+ScrollView.propTypes = {
+  // width: PropTypes.any,
+  // height: PropTypes.any,
+  horizontal: PropTypes.bool,
+  initialScrollPos: PropTypes.number,
+}
+
+export default ScrollView

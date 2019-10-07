@@ -1,75 +1,75 @@
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { inject, Observer } from 'mobx-react';
-import { makeStyles } from '@material-ui/styles';
-import { sumList, toJson } from 'core/helpers/common';
-import { Formik, Form } from 'formik';
-import { FlowSchema } from 'core/helpers/validations';
-import update from 'immutability-helper';
+import React, { useState } from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { inject, Observer } from 'mobx-react'
+import { makeStyles } from '@material-ui/styles'
+import { sumList, toJson } from 'core/helpers/common'
+import { Formik, Form } from 'formik'
+import { FlowSchema } from 'core/helpers/validations'
+import update from 'immutability-helper'
 // Components
-import { FormattedMessage, injectIntl } from 'react-intl';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import Grid from '@material-ui/core/Grid';
-import Button from '@material-ui/core/Button';
-import Typography from '@material-ui/core/Typography';
-import HelpIcon from 'components/HelpIcon';
+import { FormattedMessage, injectIntl } from 'react-intl'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import Grid from '@material-ui/core/Grid'
+import Button from '@material-ui/core/Button'
+import Typography from '@material-ui/core/Typography'
+import HelpIcon from 'components/HelpIcon'
 // import Currency                         from 'components/Currency';
-import Toolbar from '@material-ui/core/Toolbar';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Switch from 'components/Switch';
-import Card from '@material-ui/core/Card';
-import CardContent from '@material-ui/core/CardContent';
-import GrowthTable from './components/GrowthTable';
-import PricingTable from './components/PricingTable';
-import Seasonality from './components/Seasonality';
-import LoanForm from './components/LoanForm';
+import Toolbar from '@material-ui/core/Toolbar'
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import Switch from 'components/Switch'
+import Card from '@material-ui/core/Card'
+import CardContent from '@material-ui/core/CardContent'
+import GrowthTable from './components/GrowthTable'
+import PricingTable from './components/PricingTable'
+import Seasonality from './components/Seasonality'
+import LoanForm from './components/LoanForm'
 
 const useStyles = makeStyles(theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing(2),
-    paddingBottom: theme.spacing(2)
+    paddingBottom: theme.spacing(2),
   }),
   actionBar: {
-    marginTop: theme.spacing(1)
+    marginTop: theme.spacing(1),
   },
   button: {
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
   tooltip: {
-    maxWidth: 300
+    maxWidth: 300,
   },
   buttonProgress: {
     position: 'absolute',
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
+    marginLeft: -12,
   },
   cellActionIcon: {
     width: 20,
-    height: 20
+    height: 20,
   },
   view: {
     // maxWidth: 768,
-    margin: 'auto'
+    margin: 'auto',
   },
   viewBody: {
     paddingTop: theme.spacing(3),
     position: 'relative',
-    boxSizing: 'border-box'
-  }
-}));
+    boxSizing: 'border-box',
+  },
+}))
 
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
   busy: stores.flowStore.busy,
   flowStore: stores.flowStore,
   applyGrowth: stores.flowForecastingStore.applyGrowth,
-  adjustLength: stores.flowForecastingStore.adjustLength
-});
+  adjustLength: stores.flowForecastingStore.adjustLength,
+})
 
-const isLoan = flow => flow && flow.type === 'loan';
+const isLoan = flow => flow && flow.type === 'loan'
 
 const FlowAssumptions = ({
   flowId,
@@ -77,27 +77,27 @@ const FlowAssumptions = ({
   busy,
   flowStore,
   applyGrowth,
-  adjustLength
+  adjustLength,
 }) => {
-  const [viewType] = useState('yearly');
-  const [preserveGrowth, setPreserveGrowth] = useState(false);
-  const classes = useStyles();
+  const [viewType] = useState('yearly')
+  const [preserveGrowth, setPreserveGrowth] = useState(false)
+  const classes = useStyles()
 
   const onPricingUpdated = ({ values, setFieldValue }) => ({ pricing }) => {
     // the pricing object has already been updated by the caller at this point
     // All we need to do here is sync up the forecast table to reflect the total cash pricing
-    const unitPrice = sumList(pricing.cash);
+    const unitPrice = sumList(pricing.cash)
     if (unitPrice > 0 || !preserveGrowth) {
       // don't pass zero unit when growth is to be maintained
       // because it would reset all values to zero and lose the growth profile
       const forecast = update(values.forecast, {
         price: {
-          $set: applyGrowth(values.forecast.price, 0, unitPrice, preserveGrowth)
-        }
-      });
-      setFieldValue('forecast', adjustLength(forecast));
+          $set: applyGrowth(values.forecast.price, 0, unitPrice, preserveGrowth),
+        },
+      })
+      setFieldValue('forecast', adjustLength(forecast))
     }
-  };
+  }
 
   const onGrowthUpdated = ({ values, setFieldValue }) => (
     data,
@@ -111,48 +111,48 @@ const FlowAssumptions = ({
           dataIndex,
           data.value,
           preserveGrowth
-        )
-      }
-    });
-    setFieldValue('forecast', adjustLength(forecast));
-  };
+        ),
+      },
+    })
+    setFieldValue('forecast', adjustLength(forecast))
+  }
 
   const onSubmit = (values, { setSubmitting, resetForm }) => {
     const update = {
-      ...values
-    };
+      ...values,
+    }
     if (values.type === 'loan') {
       const loanTerm =
-        values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths;
+        values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths
       update.loanData = {
         ...values.loanData,
-        loanTerm
-      };
-      delete update.loanData.loanTermYears;
-      delete update.loanData.loanTermMonths;
+        loanTerm,
+      }
+      delete update.loanData.loanTermYears
+      delete update.loanData.loanTermMonths
     }
 
     flowStore
       .updateById(values.id, update)
       .then(() => resetForm(values))
       .then(() => flowStore.getById(values.id))
-      .finally(() => setSubmitting(false));
-  };
+      .finally(() => setSubmitting(false))
+  }
 
   // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
 
   if (!flow) {
     return busy ? (
       <CircularProgress color="inherit" className={classes.buttonProgress} />
-    ) : null;
+    ) : null
   }
 
-  const initialValues = toJson(flow);
-  const loanData = initialValues.loanData || {};
-  const loanTermYears = Math.floor(loanData.loanTerm / 12);
-  const loanTermMonths = loanData.loanTerm - loanTermYears * 12;
-  loanData.loanTermYears = loanTermYears;
-  loanData.loanTermMonths = loanTermMonths;
+  const initialValues = toJson(flow)
+  const loanData = initialValues.loanData || {}
+  const loanTermYears = Math.floor(loanData.loanTerm / 12)
+  const loanTermMonths = loanData.loanTerm - loanTermYears * 12
+  loanData.loanTermYears = loanTermYears
+  loanData.loanTermMonths = loanTermMonths
 
   return (
     <Observer>
@@ -171,7 +171,7 @@ const FlowAssumptions = ({
             isSubmitting,
             handleReset,
             setFieldValue,
-            setFieldTouched
+            setFieldTouched,
           }) => (
             <Form>
               <div className={classes.root}>
@@ -179,7 +179,7 @@ const FlowAssumptions = ({
                   <CardContent className={classes.viewBody}>
                     <Grid container spacing={3}>
                       <Grid item xs={12}>
-                        <Typography variant="body2">
+                        <Typography variant="body1">
                           Filling out the grid below will translate your
                           business flows into financial statements.
                         </Typography>
@@ -217,7 +217,7 @@ const FlowAssumptions = ({
                                 text="Description tbd."
                               />
                             </Typography>
-                            <Typography variant="body2">
+                            <Typography variant="body1">
                               Define the pricing schedule for a single unit
                               represented by this flow.
                             </Typography>
@@ -229,7 +229,7 @@ const FlowAssumptions = ({
                               setFieldValue={setFieldValue}
                               onRowUpdated={onPricingUpdated({
                                 values,
-                                setFieldValue
+                                setFieldValue,
                               })}
                             />
                           </Grid>
@@ -252,7 +252,7 @@ const FlowAssumptions = ({
                               <Switch
                                 checked={preserveGrowth}
                                 onChange={(e, v) => setPreserveGrowth(v)}
-                                value={true}
+                                value
                               />
                             }
                             label="Preserve growth on change"
@@ -266,11 +266,11 @@ const FlowAssumptions = ({
                           setFieldValue={setFieldValue}
                           rowsToDisplay={[
                             { key: 'price', name: 'Price' },
-                            { key: 'quantity', name: 'Quantity' }
+                            { key: 'quantity', name: 'Quantity' },
                           ]}
                           onRowUpdated={onGrowthUpdated({
                             values,
-                            setFieldValue
+                            setFieldValue,
                           })}
                         />
                       </Grid>
@@ -327,14 +327,14 @@ const FlowAssumptions = ({
         </Formik>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 FlowAssumptions.propTypes = {
-  flowId: PropTypes.string
-};
+  flowId: PropTypes.string,
+}
 
 export default compose(
   inject(mapStateToProps),
   injectIntl
-)(FlowAssumptions);
+)(FlowAssumptions)

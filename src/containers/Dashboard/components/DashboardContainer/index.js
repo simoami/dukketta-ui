@@ -1,9 +1,7 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-
-import Grid from '@material-ui/core/Grid';
-
-import WidgetContainer from '../WidgetContainer';
+import React from 'react'
+import PropTypes from 'prop-types'
+import Grid from '@material-ui/core/Grid'
+import WidgetContainer from '../WidgetContainer'
 
 const DashboardContainer = ({ widgets }) => {
   const sizeToBreakpointMapping = {
@@ -11,27 +9,27 @@ const DashboardContainer = ({ widgets }) => {
       lg: 3,
       md: 6,
       sm: 6,
-      xs: 12
+      xs: 12,
     },
     s: {
       lg: 4,
       md: 6,
       sm: 6,
-      xs: 12
+      xs: 12,
     },
     m: {
       lg: 6,
       md: 6,
       sm: 12,
-      xs: 12
+      xs: 12,
     },
     l: {
       lg: 12,
       md: 12,
       sm: 12,
-      xs: 12
-    }
-  };
+      xs: 12,
+    },
+  }
 
   return (
     <Grid container spacing={3}>
@@ -45,11 +43,11 @@ const DashboardContainer = ({ widgets }) => {
               component={widget.component}
             />
           </Grid>
-        );
+        )
       })}
     </Grid>
-  );
-};
+  )
+}
 
 DashboardContainer.propTypes = {
   widgets: PropTypes.arrayOf(
@@ -58,9 +56,9 @@ DashboardContainer.propTypes = {
       title: PropTypes.string,
       subtitle: PropTypes.string,
       description: PropTypes.string,
-      component: PropTypes.string.isRequired
+      component: PropTypes.string.isRequired,
     })
-  ).isRequired
-};
+  ).isRequired,
+}
 
-export default DashboardContainer;
+export default DashboardContainer

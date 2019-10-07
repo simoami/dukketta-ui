@@ -1,16 +1,16 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import cn from 'classnames';
-import IconButton from '@material-ui/core/IconButton';
-import AddIcon from '@material-ui/icons/Add';
-import Tooltip from '@material-ui/core/Tooltip';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import cn from 'classnames'
+import IconButton from '@material-ui/core/IconButton'
+import AddIcon from '@material-ui/icons/Add'
+import Tooltip from '@material-ui/core/Tooltip'
 
 /* component styles */
 const styles = theme => ({
   titleWrapper: {
     display: 'flex',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   title: {
     textTransform: 'uppercase',
@@ -20,30 +20,30 @@ const styles = theme => ({
     fontWeight: theme.typography.fontWeightMedium,
     fontSize: theme.typography.pxToRem(11),
     letterSpacing: '.05em',
-    marginRight: theme.spacing(1 / 4)
+    marginRight: theme.spacing(1 / 4),
   },
   titleIconButton: {
     padding: theme.spacing(1 / 2),
-    marginLeft: theme.spacing(1 / 4)
+    marginLeft: theme.spacing(1 / 4),
   },
   titleIcon: {
     width: 18,
     height: 18,
-    color: theme.palette.text.secondary
+    color: theme.palette.text.secondary,
   },
   gutters: {
     paddingLeft: theme.spacing(5 / 2),
-    paddingRight: theme.spacing(3)
+    paddingRight: theme.spacing(3),
   },
   showOnHover: {
     '& $titleIconButton': {
-      display: 'none'
+      display: 'none',
     },
     '&:hover $titleIconButton': {
-      display: 'block'
-    }
-  }
-});
+      display: 'block',
+    },
+  },
+})
 
 const DrawerSection = ({
   classes,
@@ -58,7 +58,7 @@ const DrawerSection = ({
   return (
     <section
       className={cn('drawer-section', className, {
-        [classes.showOnHover]: showActionsOnHover
+        [classes.showOnHover]: showActionsOnHover,
       })}
       {...props}
     >
@@ -68,7 +68,7 @@ const DrawerSection = ({
           {actions.map(
             ({ tooltip = 'Action', onClick, icon: Icon = AddIcon }, index) => (
               <Tooltip
-                key={'title-section-action-' + index}
+                key={`title-section-action-${index}`}
                 placement="top"
                 title={tooltip}
               >
@@ -87,8 +87,8 @@ const DrawerSection = ({
         {children}
       </div>
     </section>
-  );
-};
+  )
+}
 DrawerSection.propTypes = {
   /**
    * If `true`, disables gutter padding.
@@ -99,15 +99,15 @@ DrawerSection.propTypes = {
     PropTypes.shape({
       tooltip: PropTypes.string,
       icon: PropTypes.elementType,
-      onClick: PropTypes.func
+      onClick: PropTypes.func,
     })
   ),
-  showActionsOnHover: PropTypes.bool
-};
+  showActionsOnHover: PropTypes.bool,
+}
 
 DrawerSection.defaultProps = {
   disableGutters: false,
-  actions: []
-};
+  actions: [],
+}
 
-export default withStyles(styles, { name: 'DrawerSection' })(DrawerSection);
+export default withStyles(styles, { name: 'DrawerSection' })(DrawerSection)

@@ -1,14 +1,14 @@
-import React from 'react';
-import classNames from 'classnames';
+import React from 'react'
+import classNames from 'classnames'
 // import { FormattedMessage } from 'react-intl';
-import { withStyles } from '@material-ui/core/styles';
-import Chip from '@material-ui/core/Chip';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import PropTypes from 'prop-types';
-import Fade from '@material-ui/core/Fade';
-import Popover from '@material-ui/core/Popover';
-import Typography from '@material-ui/core/Typography';
-import Divider from '@material-ui/core/Divider';
+import { withStyles } from '@material-ui/core/styles'
+import Chip from '@material-ui/core/Chip'
+import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
+import PropTypes from 'prop-types'
+import Fade from '@material-ui/core/Fade'
+import Popover from '@material-ui/core/Popover'
+import Typography from '@material-ui/core/Typography'
+import Divider from '@material-ui/core/Divider'
 
 const styles = theme => ({
   root: {
@@ -16,81 +16,81 @@ const styles = theme => ({
       background: theme.palette.primary.main[500],
       color: theme.palette.common.white,
       '& svg': {
-        fill: theme.palette.common.white
-      }
-    }
+        fill: theme.palette.common.white,
+      },
+    },
   },
   container: {
     margin: theme.spacing(1, 0),
-    minWidth: 100
+    minWidth: 100,
   },
   options: {
     overflow: 'auto',
-    maxHeight: 300
+    maxHeight: 300,
   },
   button: {
     display: 'flex',
     border: 0,
-    margin: theme.spacing(0.5, 2)
+    margin: theme.spacing(0.5, 2),
   },
   label: {
     lineHeight: '32px',
-    padding: theme.spacing(0, 1)
+    padding: theme.spacing(0, 1),
   },
   divider: {
     marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1)
-  }
-});
+    marginBottom: theme.spacing(1),
+  },
+})
 
 class PeriodButton extends React.Component {
   state = {
-    anchorEl: null
+    anchorEl: null,
   };
 
   onClick = event => {
-    this.setState({ anchorEl: event.currentTarget });
+    this.setState({ anchorEl: event.currentTarget })
   };
 
   onClose = () => {
-    this.setState({ anchorEl: null });
+    this.setState({ anchorEl: null })
   };
 
   onSet = period => () => {
-    this.onClose();
+    this.onClose()
     if (this.props.onSet) {
-      this.props.onSet(period);
+      this.props.onSet(period)
     }
   };
 
-  getValues() {
+  getValues () {
     const periods = [
       { value: 'yearly', label: 'Yearly' },
       { value: 'quarterly', label: 'Quarterly' },
       { value: 'monthly', label: 'Monthly' },
-      { value: '--' }
-    ];
+      { value: '--' },
+    ]
 
-    const { startYear, years } = this.props;
+    const { startYear, years } = this.props
 
     for (let i = 0; i < years; i++) {
       periods.push({
         value: i + 1,
-        label: startYear > 0 ? startYear + i : `Y${i + 1}`
-      });
+        label: startYear > 0 ? startYear + i : `Y${i + 1}`,
+      })
     }
-    return periods;
+    return periods
   }
 
-  render() {
-    const { classes, className, value } = this.props;
-    const { anchorEl } = this.state;
+  render () {
+    const { classes, className, value } = this.props
+    const { anchorEl } = this.state
 
-    const values = this.getValues();
-    const selected = values.find(v => v.value === value);
+    const values = this.getValues()
+    const selected = values.find(v => v.value === value)
 
     return (
-      <React.Fragment>
+      <>
         <Chip
           label={selected ? `Period: ${selected.label}` : 'Select Period'}
           variant={anchorEl ? 'default' : 'outlined'}
@@ -120,9 +120,9 @@ class PeriodButton extends React.Component {
                       key={`period-button-${index}`}
                       className={classes.divider}
                     />
-                  );
+                  )
                 }
-                const selected = data.value === value;
+                const selected = data.value === value
                 return (
                   <Chip
                     key={`period-button-${index}`}
@@ -133,13 +133,13 @@ class PeriodButton extends React.Component {
                     size="small"
                     onClick={this.onSet(data.value)}
                   />
-                );
+                )
               })}
             </div>
           </div>
         </Popover>
-      </React.Fragment>
-    );
+      </>
+    )
   }
 }
 
@@ -150,12 +150,11 @@ PeriodButton.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   years: PropTypes.number,
   startYear: PropTypes.number,
-  onClose: PropTypes.func,
-  onSet: PropTypes.func
-};
+  onSet: PropTypes.func,
+}
 
 PeriodButton.defaultProps = {
-  years: 3
-};
+  years: 3,
+}
 
-export default withStyles(styles)(PeriodButton);
+export default withStyles(styles)(PeriodButton)

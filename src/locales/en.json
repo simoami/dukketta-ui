@@ -5,6 +5,15 @@
   "navigation.projects": "Projects",
   "navigation.reports": "Reports",
 
+  "navigation.account.title": "Account",
+  "navigation.profile.title": "Profile",
+  "navigation.general.title": "General",
+  "navigation.users.title": "Users",
+  "navigation.settings.title": "Settings",
+  "navigation.password.title": "Password",
+  "navigation.switchAccount.title": "Switch Account",
+  "navigation.logout.title": "Logout",
+
   "common.actions.close": "Close",
   "common.actions.ok": "Ok",
   "common.actions.cancel": "Cancel",
@@ -149,13 +158,6 @@
   "project.currencies.usd": "USD - US Dollars",
   "project.currencies.eur": "EUR - Euros",
   "project.fiscalStartMonth": "Fiscal Start Month",
-
-  "account.navigation.title": "Account",
-  "account.navigation.profile": "Profile",
-  "account.navigation.settings": "Settings",
-  "account.navigation.password": "Password",
-  "account.navigation.switchAccount": "Switch Account",
-  "account.navigation.logout": "Logout",
 
   "account.profile.section.aboutMe": "About Me",
   "account.profile.section.myPreferences": "My Preferences",

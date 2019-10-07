@@ -1,8 +1,8 @@
-import React from 'react';
+import React from 'react'
 import {
-  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine
-} from 'recharts';
-import { CustomTooltip } from 'core/helpers/charts';
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine,
+} from 'recharts'
+import { CustomTooltip } from 'core/helpers/charts'
 
 const data = [
   { name: '1', uv: 300, pv: 456 },
@@ -43,8 +43,8 @@ const data = [
   { name: '37', uv: -63, pv: 464 },
   { name: '38', uv: -91, pv: -2 },
   { name: '39', uv: -66, pv: 154 },
-  { name: '40', uv: -50, pv: 186 }
-];
+  { name: '40', uv: -50, pv: 186 },
+]
 
 const TestWidget = () => {
   return (
@@ -53,7 +53,7 @@ const TestWidget = () => {
         data={data}
         stackOffset="sign"
         margin={{
-          top: 5, right: 30, left: 20, bottom: 5
+          top: 5, right: 30, left: 20, bottom: 5,
         }}
       >
         <CartesianGrid strokeDasharray="3 3" />
@@ -66,7 +66,7 @@ const TestWidget = () => {
         <Bar dataKey="uv" fill="#82ca9d" />
       </BarChart>
     </ResponsiveContainer>
-  );
-};
+  )
+}
 
-export default TestWidget;
+export default TestWidget

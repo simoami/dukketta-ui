@@ -1,228 +1,261 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { copy } from 'core/helpers/common';
-import { FormattedMessage, injectIntl } from 'react-intl';
-import { compose } from 'recompose';
-import { withStyles } from '@material-ui/core/styles';
-import withMobileDialog from '@material-ui/core/withMobileDialog';
-
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, Observer } from 'mobx-react'
+import { compose } from 'recompose'
+import { FormattedMessage, injectIntl } from 'react-intl'
+import { Formik, Form, Field } from 'formik'
+import { fieldToTextField } from 'core/helpers/form'
+import { makeStyles } from '@material-ui/styles'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
+import { ProjectTemplateSchema } from 'core/helpers/validations'
 // Components
-import Dialog from '@material-ui/core/Dialog';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogTitle from '@material-ui/core/DialogTitle';
-import Button from '@material-ui/core/Button';
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import FormLabel from '@material-ui/core/FormLabel/FormLabel';
-import Typography from '@material-ui/core/Typography/Typography';
-import Divider from '@material-ui/core/Divider/Divider';
-import { omit } from 'core/helpers/common';
+import Dialog from '@material-ui/core/Dialog'
+import DialogContent from '@material-ui/core/DialogContent'
+import DialogActions from '@material-ui/core/DialogActions'
+import DialogTitle from '@material-ui/core/DialogTitle'
+import Button from '@material-ui/core/Button'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import FormLabel from '@material-ui/core/FormLabel/FormLabel'
+import Typography from '@material-ui/core/Typography/Typography'
+import Divider from '@material-ui/core/Divider/Divider'
 
-const styles = () => ({
+const useStyles = makeStyles(() => ({
   buttonProgress: {
     position: 'absolute',
     top: '50%',
     left: '50%',
     marginTop: -12,
-    marginLeft: -12
+    marginLeft: -12,
+  },
+}))
+
+const ProjectTemplateModal = ({
+  project,
+  open,
+  intl,
+  createProjectTemplate,
+  updateProjectTemplate,
+  onClose,
+  ...props
+}) => {
+  const classes = useStyles()
+  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
+  // const [template, setTemplate] = useState({});
+  // state = {
+  //   template: {},
+  //   busy: false,
+  //   open: false,
+  //   monthPickerAnchorEl: null
+  // };
+
+  // componentDidUpdate() {
+  //   if (this.props.open && !this.state.open) {
+  //     this.onClose();
+  //   }
+  // }
+
+  // static getDerivedStateFromProps(nextProps, prevState) {
+  //   const open = !!(prevState && prevState.open);
+  //   if (nextProps.open && !open) {
+  //     // just opening dialog, so copy attributes from passed external prop
+  //     const template = Object.assign(
+  //       {},
+  //       copy(nextProps.project, ['name', 'description', 'currency'])
+  //     );
+  //     template.projectId = nextProps.project.id;
+  //     return {
+  //       template,
+  //       open: nextProps.open
+  //     };
+  //   }
+
+  //   if (
+  //     (prevState.busy && !nextProps.busy) ||
+  //     (prevState.busy && !nextProps.busy)
+  //   ) {
+  //     // transfer a change in busy over to open
+  //     return {
+  //       open: false,
+  //       busy: nextProps.busy
+  //     };
+  //   }
+  //   if (
+  //     nextProps.open != open ||
+  //     nextProps.busy != prevState.busy ||
+  //     nextProps.busy != prevState.busy
+  //   ) {
+  //     // case when open is set to false
+  //     return {
+  //       open: nextProps.open,
+  //       busy: nextProps.busy
+  //     };
+  //   }
+  //   return null;
+  // }
+
+  // const onChangeFn = name => ({ target: { value } }) => {
+  //   const newState = Object.assign({}, this.state);
+  //   if (name === 'startPeriod') {
+  //     const dateString = value
+  //       ? new Date(value.year, value.month, 1).toISOString()
+  //       : '';
+  //     newState.template.startPeriod = dateString.split('T')[0];
+  //   } else {
+  //     newState.template[name] = value;
+  //   }
+  //   this.setState(newState);
+  // };
+
+  // const onConfirmFn = () => {
+  //   onConfirm && onConfirm(template);
+  //   setTemplate({});
+  //   // TODO setState open: false
+  // };
+
+  const onSubmit = (values, { setSubmitting }) => {
+    (values.id ? updateProjectTemplate : createProjectTemplate)(values).finally(
+      () => {
+        setSubmitting(false)
+        onClose()
+      }
+    )
   }
-});
 
-const mapStateToProps = stores => ({
-  projectTemplateStore: stores.projectTemplateStore,
-  viewStore: stores.viewStore,
-  creating: stores.projectTemplateStore.busy,
-  updating: stores.projectTemplateStore.busy,
-  error: stores.projectTemplateStore.error
-});
+  const initialValues = ProjectTemplateSchema.cast(
+    project
+      ? {
+        name: `${project.name} template`,
+        description: project.description,
+        projectId: project.id,
+      }
+      : {}
+  )
+  const isNew = true
 
-@inject(mapStateToProps)
-@observer
-class ProjectTemplateModal extends React.Component {
-  state = {
-    template: {},
-    creating: false,
-    updating: false,
-    open: false,
-    monthPickerAnchorEl: null
-  };
-
-  componentDidUpdate() {
-    if (this.props.open && !this.state.open) {
-      this.onClose();
-    }
-  }
-
-  static getDerivedStateFromProps(nextProps, prevState) {
-    const open = !!(prevState && prevState.open);
-    if (nextProps.open && !open) {
-      // just opening dialog, so copy attributes from passed external prop
-      const template = Object.assign(
-        {},
-        copy(nextProps.project, ['name', 'description', 'currency'])
-      );
-      template.projectId = nextProps.project.id;
-      return {
-        template,
-        open: nextProps.open
-      };
-    }
-
-    if (
-      (prevState.busy && !nextProps.busy) ||
-      (prevState.busy && !nextProps.busy)
-    ) {
-      // transfer a change in creating or updating over to open
-      return {
-        open: false,
-        creating: nextProps.busy,
-        updating: nextProps.busy
-      };
-    }
-    if (
-      nextProps.open != open ||
-      nextProps.busy != prevState.busy ||
-      nextProps.busy != prevState.busy
-    ) {
-      // case when open is set to false
-      return {
-        open: nextProps.open,
-        creating: nextProps.busy,
-        updating: nextProps.busy
-      };
-    }
-    return null;
-  }
-
-  onChange = name => ({ target: { value } }) => {
-    const newState = Object.assign({}, this.state);
-    if (name === 'startPeriod') {
-      const dateString = value
-        ? new Date(value.year, value.month, 1).toISOString()
-        : '';
-      newState.template.startPeriod = dateString.split('T')[0];
-    } else {
-      newState.template[name] = value;
-    }
-    this.setState(newState);
-  };
-
-  onConfirm = () => {
-    this.props.onConfirm(this.state.template);
-    this.state = { template: {}, open: false };
-  };
-
-  onClose = () => {
-    this.props.onClose();
-    this.state = { template: {}, open: false };
-  };
-
-  render() {
-    /* eslint-disable no-unused-vars */
-    const { classes, project, open, creating, updating, error } = this.props;
-
-    const {
-      template: { id, name, description }
-    } = this.state;
-    return (
-      <Dialog
-        open={open}
-        modal="true"
-        aria-labelledby="add-edit-project-template-dialog"
-        onClose={this.onClose}
-        {...omit(
-          this.props,
-          'classes',
-          'intl',
-          'onClose',
-          'onConfirm',
-          'projectTemplateStore',
-          'viewStore',
-          'creating',
-          'updating',
-          'error'
-        )}
-      >
-        <DialogTitle>Add Project Template</DialogTitle>
-        {/*{ error &&*/}
-        {/*<NotificationBar type="error" message={ String(error) } effect="scale" />*/}
-        {/*}*/}
-        <DialogContent>
-          <Grid container spacing={3}>
-            <React.Fragment>
-              <Grid item xs={12}>
-                <FormLabel>From Project</FormLabel>
-                <Typography variant="body1">
-                  {project && project.name}
-                </Typography>
-              </Grid>
-              <Divider className={classes.divider} />
-            </React.Fragment>
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                autoFocus
-                margin="none"
-                label="Template Name"
-                placeholder="Give this template a name"
-                value={name || ''}
-                onChange={this.onChange('name')}
-              />
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                multiline
-                rowsMax={4}
-                margin="none"
-                label="Description"
-                placeholder="Optionally give a description"
-                value={description || ''}
-                onChange={this.onChange('description')}
-              />
-            </Grid>
-          </Grid>
-        </DialogContent>
-        <DialogActions>
-          <Button color="primary" onClick={this.onClose}>
-            <FormattedMessage id="common.actions.cancel" />
-          </Button>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={this.onConfirm}
-            disabled={creating || updating}
+  return (
+    <Observer>
+      {() => (
+        <Dialog
+          open={open}
+          modal="true"
+          fullScreen={fullscreen}
+          aria-labelledby="add-edit-project-template-dialog"
+          onClose={onClose}
+          {...props}
+        >
+          <DialogTitle>Add Project Template</DialogTitle>
+          {/* { error && */}
+          {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
+          {/* } */}
+          <Formik
+            initialValues={initialValues}
+            isInitialValid
+            validationSchema={ProjectTemplateSchema}
+            onSubmit={onSubmit}
           >
-            {creating || updating ? (
-              <CircularProgress
-                color="inherit"
-                size={24}
-                className={classes.buttonProgress}
-              />
-            ) : id ? (
-              <FormattedMessage id="common.actions.save" />
-            ) : (
-              <FormattedMessage id="common.actions.create" />
+            {({ isValid, isSubmitting }) => (
+              <Form>
+                <DialogContent>
+                  <Grid container spacing={3}>
+                    <>
+                      <Grid item xs={12}>
+                        <FormLabel>From Project</FormLabel>
+                        <Typography variant="body1">
+                          {project && project.name}
+                        </Typography>
+                      </Grid>
+                      <Divider className={classes.divider} />
+                    </>
+                    <Grid item xs={12} md={6}>
+                      <Field name="name">
+                        {props => (
+                          <TextField
+                            fullWidth
+                            autoFocus
+                            margin="none"
+                            label={<FormattedMessage id="common.labels.name" />}
+                            placeholder={intl.formatMessage({
+                              id: 'common.instructions.provideName',
+                            })}
+                            {...fieldToTextField(props)}
+                          />
+                        )}
+                      </Field>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Field name="description">
+                        {props => (
+                          <TextField
+                            fullWidth
+                            multiline
+                            rowsMax={4}
+                            margin="none"
+                            label={
+                              <FormattedMessage id="common.labels.description" />
+                            }
+                            placeholder={intl.formatMessage({
+                              id: 'common.instructions.provideDescription',
+                            })}
+                            {...fieldToTextField(props)}
+                          />
+                        )}
+                      </Field>
+                    </Grid>
+                  </Grid>
+                </DialogContent>
+                <DialogActions>
+                  <Button
+                    color="primary"
+                    onClick={onClose}
+                    disabled={isSubmitting}
+                  >
+                    <FormattedMessage id="common.actions.cancel" />
+                  </Button>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    type="submit"
+                    disabled={!isValid || isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <CircularProgress
+                        color="inherit"
+                        size={24}
+                        className={classes.buttonProgress}
+                      />
+                    ) : isNew ? (
+                      <FormattedMessage id="common.actions.create" />
+                    ) : (
+                      <FormattedMessage id="common.actions.save" />
+                    )}
+                  </Button>
+                </DialogActions>
+              </Form>
             )}
-          </Button>
-        </DialogActions>
-      </Dialog>
-    );
-  }
+          </Formik>
+        </Dialog>
+      )}
+    </Observer>
+  )
 }
 
 ProjectTemplateModal.propTypes = {
   project: PropTypes.object,
   open: PropTypes.bool,
+  createProjectTemplate: PropTypes.func,
+  updateProjectTemplate: PropTypes.func,
   onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired
-};
+}
+
+const mapStateToProps = stores => ({
+  createProjectTemplate: stores.projectTemplateStore.create,
+  updateProjectTemplate: stores.projectTemplateStore.update,
+  error: stores.projectTemplateStore.error,
+})
 
 export default compose(
-  withStyles(styles),
   injectIntl,
-  withMobileDialog()
-)(ProjectTemplateModal);
+  inject(mapStateToProps)
+)(ProjectTemplateModal)

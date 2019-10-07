@@ -2,35 +2,39 @@
  * NotificationBar
  */
 
-import React, { useEffect } from 'react';
-import ReactDOM from 'react-dom';
-import PropTypes from 'prop-types';
-import cn from 'classnames';
-import { makeStyles } from '@material-ui/styles';
-import Button from '@material-ui/core/Button';
-import Info from '@material-ui/icons/Info';
-import Success from '@material-ui/icons/CheckCircle';
-import Warning from '@material-ui/icons/Warning';
-import Danger from '@material-ui/icons/Error';
-import Typography from '@material-ui/core/Typography';
-
+import React, { useEffect, useRef } from 'react'
+import PropTypes from 'prop-types'
+import cn from 'classnames'
+import { makeStyles } from '@material-ui/styles'
+import Button from '@material-ui/core/Button'
+import Info from '@material-ui/icons/InfoOutlined'
+import Success from '@material-ui/icons/CheckCircleOutline'
+import Warning from '@material-ui/icons/WarningOutlined'
+import Danger from '@material-ui/icons/ErrorOutline'
+import Typography from '@material-ui/core/Typography'
 /* component styles */
-import { styles } from './styles.scss';
+import { styles } from './styles.scss'
 
 const useStyles = makeStyles(theme => ({
   root: {
-    padding: theme.spacing(1, 2),
-    backgroundColor: '#eeeeee',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'flex-start',
     color: 'gray',
-    position: 'relative'
+    position: 'relative',
+    padding: theme.spacing(1.5, 3),
+    borderTop: `1px solid ${theme.standards.colors.gray[300]}`,
+  },
+  variantDefault: {
+    background: theme.palette.common.white,
+  },
+  variantBoxed: {
+    background: theme.standards.colors.gray[200], // '#f1f2f3'
   },
   gutters: {
-    marginBottom: theme.spacing(2)
-  }
-}));
+    marginBottom: theme.spacing(2),
+  },
+}))
 
 const NotificationBar = ({
   style,
@@ -40,60 +44,62 @@ const NotificationBar = ({
   html,
   closeable,
   disableGutters,
+  variant = 'boxed',
   id,
   timeout,
   onShow,
-  onClose
+  onClose,
 }) => {
-  const classes = useStyles();
-  let closeTimer;
+  const classes = useStyles()
+  const barEl = useRef(null)
+  let closeTimer
   useEffect(() => {
     if (typeof timeout === 'number') {
       closeTimer = setTimeout(() => {
-        handleClose();
-      }, timeout);
+        handleClose()
+      }, timeout)
     }
-    onShow && onShow();
-    return () => clearTimeout(closeTimer);
-  }, []);
+    onShow && onShow()
+    return () => clearTimeout(closeTimer)
+  }, [])
 
   const handleClose = () => {
-    let closingTimeout;
-    const currentElem = ReactDOM.findDOMNode(this);
+    let closingTimeout
+    const currentElem = barEl.current
     const animationClose = () => {
-      currentElem.style.display = 'none';
-      clearTimeout(closingTimeout);
-      onClose && onClose();
-    };
+      currentElem.style.display = 'none'
+      clearTimeout(closingTimeout)
+      onClose && onClose()
+    }
     if (!currentElem.classList.contains('has-effect')) {
-      animationClose();
+      animationClose()
     } else {
-      currentElem.classList.remove('show');
-      closingTimeout = setTimeout(function() {
-        currentElem.classList.add('hide');
-      }, 100);
+      currentElem.classList.remove('show')
+      closingTimeout = setTimeout(function () {
+        currentElem.classList.add('hide')
+      }, 100)
       currentElem.removeEventListener(
         'webkitAnimationEnd',
         animationClose,
         false
-      );
-      currentElem.removeEventListener('animationend', animationClose, false);
-      currentElem.addEventListener('webkitAnimationEnd', animationClose, false);
-      currentElem.addEventListener('animationend', animationClose, false);
+      )
+      currentElem.removeEventListener('animationend', animationClose, false)
+      currentElem.addEventListener('webkitAnimationEnd', animationClose, false)
+      currentElem.addEventListener('animationend', animationClose, false)
     }
-  };
+  }
 
   const classNames = `alert ${styles} ${type} ${
     effect ? `has-effect effect-${effect}` : ''
-  } show`;
+  } show`
   const wrappedMessage = html ? (
     <span dangerouslySetInnerHTML={{ __html: message }} />
   ) : (
     message
-  );
+  )
 
   if (!html && !message) {
-    return null;
+    return null
   }
 
   // <div className='icon-close' onClick={handleClose}><Clear /></div>
@@ -101,8 +107,11 @@ const NotificationBar = ({
   return (
     <div
       id={id}
+      ref={barEl}
       className={cn(classes.root, classNames, {
-        [classes.gutters]: !disableGutters
+        [classes.variantDefault]: variant === 'default',
+        [classes.variantBoxed]: variant === 'boxed',
+        [classes.gutters]: !disableGutters,
       })}
       style={style}
     >
@@ -121,11 +130,12 @@ const NotificationBar = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
 NotificationBar.propTypes = {
   type: PropTypes.oneOf(['info', 'success', 'warning', 'error']).isRequired,
+  variant: PropTypes.oneOf(['default', 'boxed']),
   message: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   timeout: PropTypes.oneOfType([PropTypes.oneOf(['none']), PropTypes.number]),
   effect: PropTypes.string,
@@ -133,7 +143,7 @@ NotificationBar.propTypes = {
   onClose: PropTypes.func,
   html: PropTypes.bool,
   closeable: PropTypes.bool,
-  disableGutters: PropTypes.bool
-};
+  disableGutters: PropTypes.bool,
+}
 
-export default NotificationBar;
+export default NotificationBar

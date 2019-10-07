@@ -1,9 +1,9 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import TableRow from './TableRow';
-import { getPinnedHeaderWidth } from './utils/ColumnUtils';
-import { isRowSelected } from './utils/RowUtils';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import TableRow from './TableRow'
+import { getPinnedHeaderWidth } from './utils/ColumnUtils'
+import { isRowSelected } from './utils/RowUtils'
 
 const styles = () => ({
   tableBody: {
@@ -11,32 +11,32 @@ const styles = () => ({
     width: '100%',
     height: '100%',
     display: 'flex',
-    overflow: 'auto'
+    overflow: 'auto',
   },
   pinnedLeftColsViewport: {
-    overflow: 'hidden'
+    overflow: 'hidden',
   },
   pinnedLeftColsContainer: {
     // display: 'table-row-group',
-    position: 'relative'
+    position: 'relative',
   },
   pinnedRightColsViewport: {
     overflowX: 'hidden',
-    overflowY: 'auto'
+    overflowY: 'auto',
   },
   pinnedRightColsContainer: {
     display: 'inline-block',
-    position: 'relative'
+    position: 'relative',
   },
   bodyViewportWrapper: {
     flex: 1,
-    overflow: 'auto'
+    overflow: 'auto',
   },
   bodyViewport: {},
   bodyContainer: {
-    position: 'relative'
-  }
-});
+    position: 'relative',
+  },
+})
 
 const CellMetaDataShape = {
   selected: PropTypes.object.isRequired,
@@ -45,8 +45,8 @@ const CellMetaDataShape = {
   onCellDoubleClick: PropTypes.func.isRequired,
   onCommit: PropTypes.func.isRequired,
   onCommitCancel: PropTypes.func.isRequired,
-  getCellActions: PropTypes.func
-};
+  getCellActions: PropTypes.func,
+}
 
 class RowContainer extends React.PureComponent {
   static propTypes = {
@@ -63,88 +63,88 @@ class RowContainer extends React.PureComponent {
     rowKey: PropTypes.string,
     rowSelection: PropTypes.oneOfType([
       PropTypes.shape({
-        indexes: PropTypes.arrayOf(PropTypes.number).isRequired
+        indexes: PropTypes.arrayOf(PropTypes.number).isRequired,
       }),
       PropTypes.shape({
-        isSelectedKey: PropTypes.string.isRequired
+        isSelectedKey: PropTypes.string.isRequired,
       }),
       PropTypes.shape({
         keys: PropTypes.shape({
           values: PropTypes.array.isRequired,
-          rowKey: PropTypes.string.isRequired
-        }).isRequired
-      })
+          rowKey: PropTypes.string.isRequired,
+        }).isRequired,
+      }),
     ]),
     isScrolling: PropTypes.bool,
     onContainerKeydown: PropTypes.func.isRequired,
     onContainerKeyup: PropTypes.func,
     onContainerClick: PropTypes.func.isRequired,
-    onContainerDoubleClick: PropTypes.func.isRequired
+    onContainerDoubleClick: PropTypes.func.isRequired,
   };
 
   static defaultProps = {
     rowRenderer: TableRow,
     // onRows: () => { },
-    selectedRows: []
+    selectedRows: [],
   };
 
   state = {
     selectedCell: null,
-    focusRow: -1
+    focusRow: -1,
   };
 
-  componentWillMount() {
-    this.rows = [];
+  componentWillMount () {
+    this.rows = []
   }
 
   onScroll = e => {
     if (this.props.onScroll) {
       this.props.onScroll({
         scrollTop: e.target.scrollTop,
-        scrollLeft: e.target.scrollLeft
-      });
+        scrollLeft: e.target.scrollLeft,
+      })
     }
   };
 
   onFocusRow = params => () => {
-    this.setState({ focusRow: params.row });
+    this.setState({ focusRow: params.row })
   };
 
   isRowSelected = (idx, row) => {
     // Use selectedRows if set
     if (this.props.selectedRows !== null) {
-      let selectedRows = this.props.selectedRows.filter(r => {
-        let rowKeyValue = row.get
+      const selectedRows = this.props.selectedRows.filter(r => {
+        const rowKeyValue = row.get
           ? row.get(this.props.rowKey)
-          : row[this.props.rowKey];
-        return r[this.props.rowKey] === rowKeyValue;
-      });
-      return selectedRows.length > 0 && selectedRows[0].isSelected;
+          : row[this.props.rowKey]
+        return r[this.props.rowKey] === rowKeyValue
+      })
+      return selectedRows.length > 0 && selectedRows[0].isSelected
     }
 
     // Else use new rowSelection props
     if (this.props.rowSelection) {
-      let { keys, indexes, isSelectedKey } = this.props.rowSelection;
-      return isRowSelected(keys, indexes, isSelectedKey, row, idx);
+      const { keys, indexes, isSelectedKey } = this.props.rowSelection
+      return isRowSelected(keys, indexes, isSelectedKey, row, idx)
     }
 
-    return false;
+    return false
   };
 
   renderRow = props => {
-    let RowsRenderer = this.props.rowRenderer;
+    const RowsRenderer = this.props.rowRenderer
     if (typeof RowsRenderer === 'function') {
-      return <RowsRenderer {...props} />;
+      return <RowsRenderer {...props} />
     }
 
     if (React.isValidElement(RowsRenderer)) {
-      return React.cloneElement(RowsRenderer, props);
+      return React.cloneElement(RowsRenderer, props)
     }
   };
 
-  getRows(side) {
-    const { rowHeight, columns } = this.props;
-    const pinned = side && side !== 'center' ? side : false;
+  getRows (side) {
+    const { rowHeight, columns } = this.props
+    const pinned = side && side !== 'center' ? side : false
 
     return this.props.rows.map((r, idx) =>
       this.renderRow({
@@ -161,9 +161,9 @@ class RowContainer extends React.PureComponent {
         extraClasses: this.props.extraClasses,
         isScrolling: this.props.isScrolling,
         pinned: pinned,
-        onFocusRow: this.onFocusRow
+        onFocusRow: this.onFocusRow,
       })
-    );
+    )
   }
 
   getStyle = () => {
@@ -171,27 +171,27 @@ class RowContainer extends React.PureComponent {
       overflow: 'auto',
       outline: 0,
       position: 'relative',
-      height: this.props.height
-    };
+      height: this.props.height,
+    }
   };
 
-  render() {
-    const { classes, columns, defaultColWidth } = this.props;
+  render () {
+    const { classes, columns, defaultColWidth } = this.props
 
     const pinnedLeftWidth = getPinnedHeaderWidth(
       'left',
       columns,
       defaultColWidth
-    );
+    )
     const pinnedRightWidth = getPinnedHeaderWidth(
       'right',
       columns,
       defaultColWidth
-    );
+    )
 
-    const pinnedLeftRows = this.getRows('left');
-    const centerRows = this.getRows('center');
-    const pinnedRightRows = this.getRows('right');
+    const pinnedLeftRows = this.getRows('left')
+    const centerRows = this.getRows('center')
+    const pinnedRightRows = this.getRows('right')
 
     return (
       <div
@@ -231,7 +231,7 @@ class RowContainer extends React.PureComponent {
           </div>
         )}
       </div>
-    );
+    )
   }
 }
-export default withStyles(styles)(RowContainer);
+export default withStyles(styles)(RowContainer)

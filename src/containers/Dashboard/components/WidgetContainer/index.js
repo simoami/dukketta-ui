@@ -1,45 +1,42 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-
-import {makeStyles} from '@material-ui/styles';
-import Card from '@material-ui/core/Card';
-import CardContent from '@material-ui/core/CardContent';
-import CardHeader from '@material-ui/core/CardHeader';
-import Menu from '@material-ui/core/Menu';
-import MenuItem from '@material-ui/core/MenuItem';
-import IconButton from '@material-ui/core/IconButton';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
-import Typography from '@material-ui/core/Typography';
-import Tooltip from '@material-ui/core/Tooltip';
-
-import HelpIcon from 'components/HelpIcon';
-import TestWidget from '../Widgets/TestWidget';
-import TestWidget2 from '../Widgets/TestWidget2';
-
+import React from 'react'
+import PropTypes from 'prop-types'
+import { makeStyles } from '@material-ui/styles'
+import Card from '@material-ui/core/Card'
+import CardContent from '@material-ui/core/CardContent'
+import CardHeader from '@material-ui/core/CardHeader'
+import Menu from '@material-ui/core/Menu'
+import MenuItem from '@material-ui/core/MenuItem'
+import IconButton from '@material-ui/core/IconButton'
+import MoreVertIcon from '@material-ui/icons/MoreVert'
+import Typography from '@material-ui/core/Typography'
+import Tooltip from '@material-ui/core/Tooltip'
+import HelpIcon from 'components/HelpIcon'
+import TestWidget from '../Widgets/TestWidget'
+import TestWidget2 from '../Widgets/TestWidget2'
 
 const widgetComponents = {
   TestWidget,
-  TestWidget2
-};
+  TestWidget2,
+}
 
 const useStyles = makeStyles(() => ({
   headerRoot: {
-    paddingBottom: 0
-  }
-}));
+    paddingBottom: 0,
+  },
+}))
 
 const WidgetContainer = ({
   title,
   subtitle,
   description,
-  component
+  component,
 }) => {
-  const classes = useStyles();
-  const [actionMenuAnchorEl, setActionMenuAnchorEl] = React.useState(null);
-  const openActionMenu = event => setActionMenuAnchorEl(event.currentTarget);
-  const onActionMenuClose = () => setActionMenuAnchorEl(null);
+  const classes = useStyles()
+  const [actionMenuAnchorEl, setActionMenuAnchorEl] = React.useState(null)
+  const openActionMenu = event => setActionMenuAnchorEl(event.currentTarget)
+  const onActionMenuClose = () => setActionMenuAnchorEl(null)
 
-  const WidgetComponent = widgetComponents[component];
+  const WidgetComponent = widgetComponents[component]
 
   const actionButtons = (
     <Tooltip title="More" placement="bottom" enterDelay={500}>
@@ -47,7 +44,7 @@ const WidgetContainer = ({
         <MoreVertIcon />
       </IconButton>
     </Tooltip>
-  );
+  )
 
   const actionMenu = (
     <Menu
@@ -61,7 +58,7 @@ const WidgetContainer = ({
     >
       <MenuItem onClick={onActionMenuClose}>Download as CSV</MenuItem>
     </Menu>
-  );
+  )
 
   return (
     <Card elevation={0}>
@@ -71,8 +68,7 @@ const WidgetContainer = ({
           <>
             {title}
             {description &&
-            <HelpIcon placement="bottom" text={description} className={classes.helpIcon}/>
-            }
+              <HelpIcon placement="bottom" text={description} className={classes.helpIcon} />}
           </>
         }
         titleTypographyProps={{ variant: 'h6' }}
@@ -87,14 +83,14 @@ const WidgetContainer = ({
         </Typography>
       </CardContent>
     </Card>
-  );
-};
+  )
+}
 
 WidgetContainer.propTypes = {
   title: PropTypes.string,
   subtitle: PropTypes.string,
   description: PropTypes.string,
-  component: PropTypes.string.isRequired
-};
+  component: PropTypes.string.isRequired,
+}
 
-export default WidgetContainer;
+export default WidgetContainer

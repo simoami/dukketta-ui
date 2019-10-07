@@ -1,14 +1,14 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import cn from 'classnames';
-import IconButton from '@material-ui/core/IconButton';
-import Tooltip from '@material-ui/core/Tooltip';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemIcon from '@material-ui/core/ListItemIcon';
-import ListItemText from '@material-ui/core/ListItemText';
-import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import cn from 'classnames'
+import IconButton from '@material-ui/core/IconButton'
+import Tooltip from '@material-ui/core/Tooltip'
+import ListItem from '@material-ui/core/ListItem'
+import ListItemIcon from '@material-ui/core/ListItemIcon'
+import ListItemText from '@material-ui/core/ListItemText'
+import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
+import MoreVertIcon from '@material-ui/icons/MoreVert'
 
 /* component styles */
 const styles = theme => ({
@@ -18,17 +18,17 @@ const styles = theme => ({
       background: theme.standards.colors.gray[1000],
       '& $typography, & $listItemIcon, & $actionIcon': {
         color: theme.palette.common.white,
-        fill: theme.palette.common.white
+        fill: theme.palette.common.white,
       },
       '&+div svg': {
-        color: theme.palette.common.white
-      }
-    }
+        color: theme.palette.common.white,
+      },
+    },
   },
   selected: {},
   title: {
     paddingLeft: 0,
-    paddingRight: 22
+    paddingRight: 22,
   },
   typography: {
     display: 'block',
@@ -40,80 +40,100 @@ const styles = theme => ({
     // display: '-webkit-box',
     // '-webkit-line-clamp': 2,
     // '-webkit-box-orient': 'vertical',
+    // fontSize: theme.typography.pxToRem(12),
+    // fontWeight: theme.typography.fontWeightRegular,
+    lineHeight: 1.375,
+  },
+  sizeSmall: {
     fontSize: theme.typography.pxToRem(12),
-    fontWeight: theme.typography.fontWeightRegular,
-    lineHeight: 1.375
   },
   secondaryActions: {
     display: 'flex',
     alignItems: 'center',
-    paddingRight: theme.spacing(0.25)
+    paddingRight: theme.spacing(0.25),
+  },
+  secondaryItem: {
+    marginRight: theme.spacing(1 / 4),
   },
   actionIconButton: {
     padding: theme.spacing(1 / 2),
-    marginRight: theme.spacing(1 / 4)
   },
   actionIcon: {
     width: 18,
     height: 18,
-    color: theme.palette.text.secondary
+    color: theme.palette.text.secondary,
   },
   gutters: {
     paddingLeft: theme.spacing(5 / 2),
-    paddingRight: theme.spacing(1)
+    paddingRight: theme.spacing(1),
   },
   listItemIconWrapper: {
     minWidth: 24,
     color: theme.palette.text.secondary,
-    marginRight: theme.spacing(1 / 2)
+    marginRight: theme.spacing(1 / 2),
   },
   listItemIcon: {
     width: 20,
     height: 20,
-    color: theme.palette.text.secondary
+    color: theme.palette.text.secondary,
   },
   disabled: {
-    opacity: 0.5
+    opacity: 0.5,
   },
   hoverDisplay: {
     '&:not(:hover) .show-on-hover': {
-      display: 'none'
+      display: 'none',
     },
     '&:hover .show-on-hover': {},
     '& .hide-on-hover': {},
     '&:hover .hide-on-hover': {
-      display: 'none'
-    }
-  }
-});
+      display: 'none',
+    },
+  },
+})
 
 const Action = ({
   classes,
   component: Component,
-  tooltip = 'Action',
+  tooltip,
   className,
   icon: Icon = MoreVertIcon,
   ...props
-}) => (
-  <Tooltip placement="top" title={tooltip}>
-    <>
-      {Component && (
+}) => {
+  let component
+  if (Component) {
+    if (React.isValidElement(Component)) {
+      component = React.cloneElement(Component, {
+        className: cn(classes.secondaryItem, className),
+        ...props,
+      })
+    } else {
+      component = (
         <Component
-          className={cn(classes.actionIconButton, className)}
+          className={cn(classes.secondaryItem, className)}
           {...props}
         />
-      )}
-      {!Component && (
-        <IconButton
-          className={cn(classes.actionIconButton, className)}
-          {...props}
-        >
-          <Icon className={classes.actionIcon} />
-        </IconButton>
-      )}
-    </>
-  </Tooltip>
-);
+      )
+    }
+  } else {
+    component = (
+      <IconButton
+        className={cn(classes.secondaryItem, classes.actionIconButton, className)}
+        {...props}
+      >
+        <Icon className={classes.actionIcon} />
+      </IconButton>
+    )
+  }
+
+  return tooltip ? (
+    <Tooltip placement="top" title={tooltip}>
+      {component}
+    </Tooltip>
+  ) : (
+    component
+  )
+}
 
 const DrawerRow = ({
   classes,
@@ -126,21 +146,23 @@ const DrawerRow = ({
   disableGutters,
   primaryTypographyProps,
   secondaryTypographyProps,
+  size = 'medium',
   ...props
 }) => {
-  let icon;
+  let icon
   if (iconProp) {
     if (React.isValidElement(iconProp)) {
       icon = React.cloneElement(iconProp, {
-        className: cn(classes.listItemIcon, iconProp.props.className)
-      });
+        className: cn(classes.listItemIcon, iconProp.props.className),
+      })
     } else {
-      const Icon = iconProp;
-      icon = <Icon className={classes.listItemIcon} />;
+      const Icon = iconProp
+      icon = <Icon className={classes.listItemIcon} />
     }
   }
 
-  const actions = Array.isArray(action) ? action : action ? [action] : [];
+  const actions = Array.isArray(action) ? action : action ? [action] : []
+  const small = size === 'small'
 
   return (
     <ListItem
@@ -149,8 +171,9 @@ const DrawerRow = ({
       classes={{
         container: classes.hoverDisplay,
         gutters: disableGutters ? '' : classes.gutters,
-        selected: classes.selected
+        selected: classes.selected,
       }}
+      disableGutters={disableGutters}
       {...props}
     >
       {icon && (
@@ -170,11 +193,15 @@ const DrawerRow = ({
       >
         <ListItemText
           className={cn(classes.title, {
-            [classes.disabled]: disabled
+            [classes.disabled]: disabled,
           })}
           classes={{
-            primary: classes.typography,
-            secondary: classes.typography
+            primary: cn(classes.typography, {
+              [classes.sizeSmall]: small,
+            }),
+            secondary: cn(classes.typography, {
+              [classes.sizeSmall]: small,
+            }),
           }}
           primary={primary}
           secondary={secondary}
@@ -190,8 +217,8 @@ const DrawerRow = ({
         </ListItemSecondaryAction>
       )}
     </ListItem>
-  );
-};
+  )
+}
 DrawerRow.propTypes = {
   /**
    * If `true`, disables gutter padding.
@@ -204,22 +231,26 @@ DrawerRow.propTypes = {
       tooltip: PropTypes.string,
       icon: PropTypes.elementType,
       onClick: PropTypes.func,
-      buttonProps: PropTypes.object
+      buttonProps: PropTypes.object,
     }),
     PropTypes.arrayOf(
       PropTypes.shape({
         tooltip: PropTypes.string,
         icon: PropTypes.elementType,
         onClick: PropTypes.func,
-        buttonProps: PropTypes.object
+        buttonProps: PropTypes.object,
       })
-    )
+    ),
   ]),
-  disabled: PropTypes.bool
-};
+  disabled: PropTypes.bool,
+  /**
+   * The size of the row text.
+   */
+  size: PropTypes.oneOf(['small', 'medium']),
+}
 
 DrawerRow.defaultProps = {
-  disableGutters: false
-};
+  disableGutters: false,
+}
 
-export default withStyles(styles, { name: 'DrawerRow' })(DrawerRow);
+export default withStyles(styles, { name: 'DrawerRow' })(DrawerRow)

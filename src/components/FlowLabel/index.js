@@ -1,46 +1,48 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { makeStyles } from '@material-ui/styles';
-import classnames from 'classnames';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { makeStyles } from '@material-ui/styles'
+import classnames from 'classnames'
 // Components
-import Tooltip from '@material-ui/core/Tooltip';
-import InflowIcon from 'components/SvgIcons/Inflow';
-import OutflowIcon from 'components/SvgIcons/Outflow';
-import { FormattedMessage } from 'react-intl';
+import Tooltip from '@material-ui/core/Tooltip'
+import InflowIcon from 'components/SvgIcons/Inflow'
+import OutflowIcon from 'components/SvgIcons/Outflow'
+import LoanIcon from 'components/SvgIcons/Loan'
+import { FormattedMessage } from 'react-intl'
 /* component styles */
 const useStyles = makeStyles(theme => ({
   root: {
     display: 'flex',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   icon: {},
   inflow: {
-    color: theme.standards.colors.natural.darkGreen
+    color: theme.standards.colors.natural.darkGreen,
   },
   outflow: {
-    color: theme.standards.colors.natural.lightRed
+    color: theme.standards.colors.natural.lightRed,
   },
   loan: {},
   withLabel: {
-    marginRight: theme.spacing(1 / 2)
-  }
-}));
+    marginRight: theme.spacing(1 / 2),
+  },
+}))
 
-const FlowLabel = React.forwardRef(function FlowLabel(
+const FlowLabel = React.forwardRef(function FlowLabel (
   { type, noLabel, noTooltip, tooltip, children, className, ...props },
   ref
 ) {
-  const classes = useStyles();
-  const typeLabel = <FormattedMessage id={`flows.common.type.${type}`} />;
-  const label = children ? children : typeLabel;
+  const classes = useStyles()
+  const typeLabel = <FormattedMessage id={`flows.common.type.${type}`} />
+  const label = children || typeLabel
   const iconClassName = classnames({
     [classes.icon]: true,
     [classes.inflow]: type === 'inflow',
     [classes.outflow]: type === 'outflow',
     [classes.loan]: type === 'loan',
-    [classes.withLabel]: !noLabel
-  });
-  const Icon = type === 'outflow' ? OutflowIcon : InflowIcon;
+    [classes.withLabel]: !noLabel,
+  })
+  const Icon =
+    type === 'loan' ? LoanIcon : type === 'outflow' ? OutflowIcon : InflowIcon
   return (
     <span className={classnames(classes.root, className)} {...props}>
       {noTooltip && <Icon ref={ref} className={iconClassName} />}
@@ -51,19 +53,19 @@ const FlowLabel = React.forwardRef(function FlowLabel(
       )}
       {!noLabel ? label : null}
     </span>
-  );
-});
+  )
+})
 
 FlowLabel.propTypes = {
   type: PropTypes.string,
   children: PropTypes.node,
   noLabel: PropTypes.bool,
   noTooltip: PropTypes.bool,
-  tooltip: PropTypes.node
-};
+  tooltip: PropTypes.node,
+}
 
 FlowLabel.defaultProps = {
-  type: 'inflow'
-};
+  type: 'inflow',
+}
 
-export default FlowLabel;
+export default FlowLabel

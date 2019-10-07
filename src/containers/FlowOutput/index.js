@@ -1,89 +1,89 @@
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { parseDate } from 'core/helpers/common';
-import { makeStyles, withStyles } from '@material-ui/styles';
-import { inject, Observer } from 'mobx-react';
-import ReportTypeButton from 'components/ReportTypeButton';
-
+import React, { useState } from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { parseDate } from 'core/helpers/common'
+import { makeStyles, withStyles } from '@material-ui/styles'
+import { inject, Observer } from 'mobx-react'
+import ReportTypeButton from 'components/ReportTypeButton'
 // Components
-import Grid from '@material-ui/core/Grid';
-import Divider from '@material-ui/core/Divider';
-import Toolbar from '@material-ui/core/Toolbar';
-import Card from '@material-ui/core/Card';
-import PeriodButton from 'components/PeriodButton';
-import ErrorBoundary from 'components/ErrorBoundary';
-import PLReport from './PLReport';
-import CFReport from './CFReport';
-import BSReport from './BSReport';
+import Grid from '@material-ui/core/Grid'
+import Divider from '@material-ui/core/Divider'
+import Toolbar from '@material-ui/core/Toolbar'
+import Card from '@material-ui/core/Card'
+import PeriodButton from 'components/PeriodButton'
+import ErrorBoundary from 'components/ErrorBoundary'
+import ReportConfigurePopover from 'components/ReportComponents/ReportConfigurePopover'
+import PLReport from './PLReport'
+import CFReport from './CFReport'
+import BSReport from './BSReport'
 
-function TabContainer({ classes, children }) {
-  return <div className={classes.content}>{children}</div>;
+function TabContainer ({ classes, children }) {
+  return <div className={classes.content}>{children}</div>
 }
 
 TabContainer.propTypes = {
-  children: PropTypes.node.isRequired
-};
+  children: PropTypes.node.isRequired,
+}
 
 const styles = theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing(2),
-    paddingBottom: theme.spacing(2)
-    //backgroundColor: theme.palette.common.white
+    paddingBottom: theme.spacing(2),
+    // backgroundColor: theme.palette.common.white
     // maxWidth: 700,
   }),
   content: {
     padding: theme.spacing(3),
     display: 'flex',
     flexDirection: 'column',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   toolbar: {
     padding: theme.spacing(0, 1),
     marginBottom: theme.spacing(1),
-    borderBottom: `1px solid ${theme.standards.colors.gray[200]}`
+    borderBottom: `1px solid ${theme.standards.colors.gray[200]}`,
   },
   toolbarIcon: {
     border: 0,
     '&:not(:last-child)': {
-      marginRight: theme.spacing(1)
-    }
+      marginRight: theme.spacing(1),
+    },
   },
   reportToggle: {
     border: 0,
     '&:not(:last-child)': {
-      marginRight: theme.spacing(1)
-    }
+      marginRight: theme.spacing(1),
+    },
   },
   reportView: {
     // maxWidth: 768,
-    margin: 'auto'
-  }
-});
-const useStyles = makeStyles(styles);
+    margin: 'auto',
+  },
+})
+const useStyles = makeStyles(styles)
 
-const WrappedTabContainer = withStyles(styles)(TabContainer);
+const WrappedTabContainer = withStyles(styles)(TabContainer)
 
 const FlowOutput = ({ flow, flowId }) => {
-  const classes = useStyles();
-  const [tab, setTab] = useState('pl');
-  const [period, setPeriod] = useState('yearly');
+  const classes = useStyles()
+  const [tab, setTab] = useState('pl')
+  const [period, setPeriod] = useState('yearly')
 
-  const project = flow && flow.project;
-  const currency = project && project.currency;
-  let startPeriod =
+  const project = flow && flow.project
+  const currency = project && project.currency
+  const startPeriod =
     (project && project.startPeriod && parseDate(project.startPeriod)) ||
-    new Date();
+    new Date()
   if (flow && flow.startPeriod > 0) {
-    startPeriod.setMonth(startPeriod.getMonth() + flow.startPeriod);
+    startPeriod.setMonth(startPeriod.getMonth() + flow.startOffset)
   }
-  const fiscalStartMonth = (project && project.fiscalStartMonth) || 1;
-  const startYear = startPeriod.getFullYear();
+  const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
+  const startYear = startPeriod.getFullYear()
   const reportTypes = [
     { id: 'pl', name: 'Profit & Loss' },
     { id: 'cf', name: 'Statement of Cash Flows' },
-    { id: 'bs', name: 'Balance Sheet' }
-  ];
+    { id: 'bs', name: 'Balance Sheet' },
+  ]
 
   return (
     <Observer>
@@ -107,6 +107,18 @@ const FlowOutput = ({ flow, flowId }) => {
                       value={period}
                       years={10}
                       startYear={startYear}
+                    />
+                    <ReportConfigurePopover
+                      anchorOrigin={{
+                        vertical: 'bottom',
+                        horizontal: 'right',
+                      }}
+                      transformOrigin={{
+                        vertical: 'top',
+                        horizontal: 'right',
+                      }}
+                      label={false}
+                      runButton={false}
                     />
                   </Toolbar>
 
@@ -153,13 +165,13 @@ const FlowOutput = ({ flow, flowId }) => {
         </>
       )}
     </Observer>
-  );
-};
+  )
+}
 
-FlowOutput.propTypes = {};
+FlowOutput.propTypes = {}
 
 const mapStateToProps = stores => ({
-  flow: stores.flowStore.item
-});
+  flow: stores.flowStore.item,
+})
 
-export default compose(inject(mapStateToProps))(FlowOutput);
+export default compose(inject(mapStateToProps))(FlowOutput)

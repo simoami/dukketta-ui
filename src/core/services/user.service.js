@@ -1,19 +1,19 @@
-import ApiService from './api.service';
+import ApiService from './api.service'
 
-export async function login(email, password) {
+export async function login (email, password) {
   try {
-    return await ApiService.post('/auth/login', { email, password });
+    return await ApiService.post('/auth/login', { email, password })
   } catch (err) {
     const {
-      response: { data, status, statusText }
-    } = err;
-    let message = data ? data.error : statusText;
+      response: { data, status, statusText },
+    } = err
+    let message = data ? data.error : statusText
     if (status === 401) {
-      message = 'Authentication failed';
+      message = 'Authentication failed'
     } else if (status === 404) {
-      message = 'User not found';
+      message = 'User not found'
     }
-    throw new Error(message);
+    throw new Error(message)
   }
   // .then(userId => getById(userId))
   // .then((user) => {
@@ -22,55 +22,55 @@ export async function login(email, password) {
   // });
 }
 
-export async function logout() {
-  await ApiService.get('/auth/logout');
-  return true;
+export async function logout () {
+  await ApiService.get('/auth/logout')
+  return true
 }
 
-export async function getProfile() {
-  return await ApiService.getCached('/profile');
+export function getProfile () {
+  return ApiService.getCached('/profile')
 }
 
-export async function updateProfile(data) {
-  return await ApiService.put('/profile', data);
+export function updateProfile (data) {
+  return ApiService.put('/profile', data)
 }
 
-export async function getById(id) {
-  return await ApiService.getCached(`/users${id}`);
+export function getById (id) {
+  return ApiService.getCached(`/users${id}`)
 }
 
-export async function register(user) {
-  const res = await ApiService.post('/users', user);
+export async function register (user) {
+  const res = await ApiService.post('/users', user)
   if (res.status === 422) {
-    throw new Error('Email already exists');
+    throw new Error('Email already exists')
   }
   if (!res.ok) {
-    throw new Error(res.statusText);
+    throw new Error(res.statusText)
   }
-  return res.data;
+  return res.data
 }
 
-export async function updateById(id, user) {
-  return await ApiService.put(`/users/${id}`, user);
+export function updateById (id, user) {
+  return ApiService.put(`/users/${id}`, user)
 }
 
-export async function changePassword(oldPassword, newPassword) {
-  return await ApiService.post('/users/change-password', {
+export function changePassword (oldPassword, newPassword) {
+  return ApiService.post('/users/change-password', {
     oldPassword,
-    newPassword
-  });
+    newPassword,
+  })
 }
 
-export async function recoverPassword(email) {
-  return await ApiService.post('/users/reset', { email });
+export function recoverPassword (email) {
+  return ApiService.post('/users/reset', { email })
 }
 
-export async function resetPassword(password, token) {
-  return await ApiService.post(`/users/reset-password?access_token=${token}`, {
-    newPassword: password
-  });
+export function resetPassword (password, token) {
+  return ApiService.post(`/users/reset-password?access_token=${token}`, {
+    newPassword: password,
+  })
 }
 
-export async function verifyEmail() {
-  return await ApiService.post('/users/verify');
+export function verifyEmail () {
+  return ApiService.post('/users/verify')
 }

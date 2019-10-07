@@ -1,13 +1,13 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import Tooltip from '@material-ui/core/Tooltip';
-import HelpOutlineIcon from '@material-ui/icons/HelpOutline';
-import { makeStyles } from '@material-ui/styles';
-import cn from 'classnames';
+import React from 'react'
+import PropTypes from 'prop-types'
+import Tooltip from '@material-ui/core/Tooltip'
+import HelpOutlineIcon from '@material-ui/icons/HelpOutline'
+import { makeStyles } from '@material-ui/styles'
+import cn from 'classnames'
 
 const useStyles = makeStyles(theme => ({
   tooltip: {
-    maxWidth: 300
+    maxWidth: 300,
   },
   infoTip: {
     color: theme.standards.colors.gray[500],
@@ -16,12 +16,12 @@ const useStyles = makeStyles(theme => ({
     marginRight: theme.spacing(1 / 2),
     width: 14,
     height: 14,
-    verticalAlign: 'middle'
-  }
-}));
+    verticalAlign: 'middle',
+  },
+}))
 
-function HelpIcon({ className, placement, text }) {
-  const classes = useStyles();
+function HelpIcon ({ className, placement, text }) {
+  const classes = useStyles()
   return (
     <Tooltip
       classes={{ popper: classes.tooltip }}
@@ -33,17 +33,17 @@ function HelpIcon({ className, placement, text }) {
         className={cn(classes.infoTip, className)}
       />
     </Tooltip>
-  );
+  )
 }
 
 HelpIcon.propTypes = {
   className: PropTypes.string,
   placement: PropTypes.string,
-  text: PropTypes.node.isRequired
-};
+  text: PropTypes.node.isRequired,
+}
 
 HelpIcon.defaultProps = {
-  placement: 'top'
-};
+  placement: 'top',
+}
 
-export default HelpIcon;
+export default HelpIcon

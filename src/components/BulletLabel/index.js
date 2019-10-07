@@ -1,12 +1,12 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import Typography from '@material-ui/core/Typography';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
+import Typography from '@material-ui/core/Typography'
 
 const styles = theme => ({
   root: {
     display: 'flex',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   bullet: {
     width: theme.spacing(3),
@@ -16,10 +16,10 @@ const styles = theme => ({
     fontWeight: theme.typography.fontWeightMedium,
     color: theme.palette.common.white,
     backgroundColor: theme.palette.primary.main,
-    marginRight: theme.spacing(1)
+    marginRight: theme.spacing(1),
   },
-  content: {}
-});
+  content: {},
+})
 
 const BulletLabel = ({ number, variant, classes, children }) => {
   return (
@@ -29,18 +29,18 @@ const BulletLabel = ({ number, variant, classes, children }) => {
         <Typography variant={variant}>{children}</Typography>
       </div>
     </div>
-  );
-};
+  )
+}
 
 BulletLabel.propTypes = {
   classes: PropTypes.object.isRequired,
   number: PropTypes.number.isRequired,
-  variant: PropTypes.string
-};
+  variant: PropTypes.string,
+}
 
 BulletLabel.defaultProps = {
   number: 1,
-  variant: 'body1'
-};
+  variant: 'body1',
+}
 
-export default withStyles(styles)(BulletLabel);
+export default withStyles(styles)(BulletLabel)

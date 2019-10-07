@@ -1,4 +1,4 @@
-export function list() {
+export function list () {
   const data = [
     {
       id: 1,
@@ -11,7 +11,7 @@ export function list() {
           subtitle: 'Revenue breakdown by quarter',
           description: 'Revenue breakdown by quarter',
           size: 'm',
-          component: 'TestWidget'
+          component: 'TestWidget',
         },
         {
           id: 2,
@@ -19,7 +19,7 @@ export function list() {
           subtitle: 'Trend of receivables as setup in the projects',
           description: 'Trend of receivables as setup in the projects',
           size: 'm',
-          component: 'TestWidget'
+          component: 'TestWidget',
         },
         {
           id: 3,
@@ -27,9 +27,9 @@ export function list() {
           subtitle: 'Cash flow as setup in the projects',
           description: 'Trend of receivables as setup in the projects',
           size: 'l',
-          component: 'TestWidget2'
-        }
-      ]
+          component: 'TestWidget2',
+        },
+      ],
     },
     {
       id: 2,
@@ -42,7 +42,7 @@ export function list() {
           subtitle: 'Revenue breakdown by quarter',
           description: 'Revenue breakdown by quarter',
           size: 'm',
-          component: 'TestWidget'
+          component: 'TestWidget',
         },
         {
           id: 5,
@@ -50,10 +50,10 @@ export function list() {
           subtitle: 'Trend of receivables as setup in the projects',
           description: 'Trend of receivables as setup in the projects',
           size: 'm',
-          component: 'TestWidget'
-        }
-      ]
-    }
-  ];
-  return new Promise(res => setTimeout(() => res(data), 1000));
+          component: 'TestWidget',
+        },
+      ],
+    },
+  ]
+  return new Promise(resolve => setTimeout(() => resolve(data), 1000))
 }

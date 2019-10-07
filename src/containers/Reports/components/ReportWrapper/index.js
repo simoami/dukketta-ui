@@ -1,49 +1,50 @@
-import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
-import { compose } from 'recompose';
-import { makeStyles } from '@material-ui/styles';
-import { inject, Observer } from 'mobx-react';
-import cn from 'classnames';
-import { Link } from 'react-router-dom';
-import { parseDate } from 'core/helpers/common';
-import Card from '@material-ui/core/Card';
-import CardContent from '@material-ui/core/CardContent';
-import Toolbar from '@material-ui/core/Toolbar';
-import Button from '@material-ui/core/Button';
-import IconButton from '@material-ui/core/IconButton';
+import React, { useEffect, useState } from 'react'
+import PropTypes from 'prop-types'
+import { compose } from 'recompose'
+import { makeStyles } from '@material-ui/styles'
+import { inject, Observer } from 'mobx-react'
+import cn from 'classnames'
+import { Link } from 'react-router-dom'
+import { parseDate } from 'core/helpers/common'
+import Card from '@material-ui/core/Card'
+import CardContent from '@material-ui/core/CardContent'
+import Toolbar from '@material-ui/core/Toolbar'
+import Button from '@material-ui/core/Button'
+import IconButton from '@material-ui/core/IconButton'
 // import Chip                   from '@material-ui/core/Chip';
 // import ExpandMoreIcon         from '@material-ui/icons/ExpandMore';
-import FullscreenIcon from '@material-ui/icons/Fullscreen';
-import FullscreenExitIcon from '@material-ui/icons/FullscreenExit';
-import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore';
-import PeriodButton from 'components/PeriodButton';
-import ReportScopeButton from 'components/ReportScopeButton';
-import ReportTypeButton from 'components/ReportTypeButton';
-import PLProjectReport from '../reports/PLProjectReport';
-import CFProjectReport from '../reports/CFProjectReport';
-import BSProjectReport from '../reports/BSProjectReport';
-import ErrorBoundary from 'components/ErrorBoundary';
+import FullscreenIcon from '@material-ui/icons/Fullscreen'
+import FullscreenExitIcon from '@material-ui/icons/FullscreenExit'
+import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore'
+import PeriodButton from 'components/PeriodButton'
+import ReportScopeButton from 'components/ReportScopeButton'
+import ReportTypeButton from 'components/ReportTypeButton'
+import ErrorBoundary from 'components/ErrorBoundary'
+import ReportConfigurePopover from 'components/ReportComponents/ReportConfigurePopover'
+import PLProjectReport from '../reports/PLProjectReport'
+import CFProjectReport from '../reports/CFProjectReport'
+import BSProjectReport from '../reports/BSProjectReport'
 
 const useStyles = makeStyles(theme => ({
   toolbar: {
     padding: theme.spacing(0, 1),
-    borderBottom: `1px solid ${theme.standards.colors.gray[200]}`
+    borderBottom: `1px solid ${theme.standards.colors.gray[200]}`,
   },
   toolbarIcon: {
     border: 0,
     '&:not(:last-child)': {
-      marginRight: theme.spacing(1)
-    }
+      marginRight: theme.spacing(1),
+    },
   },
   reportView: {
     maxWidth: 768,
     minHeight: 250,
-    margin: 'auto'
+    margin: 'auto',
   },
   reportBody: {
     paddingTop: 0,
     '&:last-child': {
-      paddingBottom: 0
+      paddingBottom: 0,
     },
     position: 'relative',
     boxSizing: 'border-box',
@@ -51,11 +52,11 @@ const useStyles = makeStyles(theme => ({
     flexDirection: 'column',
     alignItems: 'center',
     '& $fullscreenButton': {
-      display: 'none'
+      display: 'none',
     },
     '&:hover $fullscreenButton': {
-      display: 'block'
-    }
+      display: 'block',
+    },
   },
   fullscreen: {
     position: 'absolute',
@@ -65,13 +66,13 @@ const useStyles = makeStyles(theme => ({
     width: '100%',
     height: '100%',
     background: theme.palette.common.white,
-    zIndex: theme.zIndex.drawer + 10
+    zIndex: theme.zIndex.drawer + 10,
   },
   fullscreenButton: {
     position: 'absolute',
     top: theme.spacing(1),
     right: theme.spacing(1),
-    zIndex: theme.zIndex.drawer + 11
+    zIndex: theme.zIndex.drawer + 11,
   },
   separator: {
     userSelect: 'none',
@@ -81,43 +82,43 @@ const useStyles = makeStyles(theme => ({
     lineHeight: '16px',
     marginLeft: theme.spacing(1),
     marginRight: theme.spacing(1),
-    backgroundColor: theme.palette.grey[300]
-  }
-}));
+    backgroundColor: theme.palette.grey[300],
+  },
+}))
 
 const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
-  const classes = useStyles();
+  const classes = useStyles()
 
-  const [period, setPeriod] = useState('yearly');
-  const [reportScope, setReportScope] = useState(null);
-  const [fullscreen, setFullscreen] = useState(false);
+  const [period, setPeriod] = useState('yearly')
+  const [reportScope, setReportScope] = useState(null)
+  const [fullscreen, setFullscreen] = useState(false)
 
   useEffect(() => {
-    getEntities(projectId);
-  }, []);
+    getEntities(projectId)
+  }, [])
 
   const onToggleFullScreen = () => {
-    setFullscreen(!fullscreen);
-  };
+    setFullscreen(!fullscreen)
+  }
 
   const {
-    params: { projectId, reportType }
-  } = match;
+    params: { projectId, reportType },
+  } = match
 
   const onSetReportType = type => {
-    history.push(`/reports/project/${projectId}/report/${type}`);
-  };
-  const currency = project ? project.currency : 'usd';
+    history.push(`/reports/project/${projectId}/report/${type}`)
+  }
+  const currency = project ? project.currency : 'usd'
   const startPeriod =
     (project && project.startPeriod && parseDate(project.startPeriod)) ||
-    new Date();
-  const fiscalStartMonth = (project && project.fiscalStartMonth) || 1;
-  const startYear = startPeriod.getFullYear();
+    new Date()
+  const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
+  const startYear = startPeriod.getFullYear()
   const reportTypes = [
     { id: 'pl', name: 'Profit & Loss' },
     { id: 'cf', name: 'Statement of Cash Flows' },
-    { id: 'bs', name: 'Balance Sheet' }
-  ];
+    { id: 'bs', name: 'Balance Sheet' },
+  ]
 
   return (
     <Observer>
@@ -133,25 +134,20 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
                 <NavigateBeforeIcon />
                 Back
               </Button>
-
               <span className={classes.separator} />
-
               <ReportTypeButton
                 className={classes.toolbarIcon}
                 onSet={onSetReportType}
                 value={reportType}
                 values={reportTypes}
               />
-
               <ReportScopeButton
                 className={classes.toolbarIcon}
                 onSet={setReportScope}
                 value={reportScope}
                 values={entities}
               />
-
               <div style={{ flex: 1 }} />
-
               <PeriodButton
                 className={classes.toolbarIcon}
                 onSet={setPeriod}
@@ -159,12 +155,24 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
                 years={10}
                 startYear={startYear}
               />
-              {/*<Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} />*/}
-              {/*<Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} />*/}
+              {/* <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} /> */}
+              {/* <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} /> */}
+              <ReportConfigurePopover
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'right',
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'right',
+                }}
+                label={false}
+                runButton={false}
+              />
             </Toolbar>
             <CardContent
               className={cn(classes.reportBody, {
-                [classes.fullscreen]: fullscreen
+                [classes.fullscreen]: fullscreen,
               })}
             >
               <IconButton
@@ -210,20 +218,20 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
         </div>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 ReportWrapper.propTypes = {
   match: PropTypes.object,
-  project: PropTypes.object
-};
+  project: PropTypes.object,
+}
 
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
   getEntities: stores.entityStore.getAllByProjectId,
-  entities: stores.entityStore.items
-});
+  entities: stores.entityStore.items,
+})
 
-inject(mapStateToProps);
+inject(mapStateToProps)
 
-export default compose(inject(mapStateToProps))(ReportWrapper);
+export default compose(inject(mapStateToProps))(ReportWrapper)

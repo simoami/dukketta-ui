@@ -1,38 +1,40 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, Observer } from 'mobx-react';
-import { withRouter } from 'react-router-dom';
-import cn from 'classnames';
-import { makeStyles } from '@material-ui/styles';
-import { compose } from 'recompose';
-import { Draggable, Droppable } from 'react-beautiful-dnd';
-import List from '@material-ui/core/List/List';
-import Collapse from '@material-ui/core/Collapse';
-import Typography from '@material-ui/core/Typography';
-import DragIndicatorIcon from '@material-ui/icons/DragHandle';
-import FolderIcon from '@material-ui/icons/Folder';
-import FolderOpenIcon from '@material-ui/icons/FolderOpen';
-import InflowIcon from 'components/SvgIcons/Inflow';
-import OutflowIcon from 'components/SvgIcons/Outflow';
-import DrawerRow from 'components/Drawer/DrawerRow';
-import Switch from 'components/Switch';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, Observer } from 'mobx-react'
+import { withRouter } from 'react-router-dom'
+import cn from 'classnames'
+import { makeStyles } from '@material-ui/styles'
+import { compose } from 'recompose'
+import { Draggable, Droppable } from 'react-beautiful-dnd'
+import List from '@material-ui/core/List/List'
+import Collapse from '@material-ui/core/Collapse'
+import Typography from '@material-ui/core/Typography'
+import DragIndicatorIcon from '@material-ui/icons/DragHandle'
+import FolderIcon from '@material-ui/icons/Folder'
+import FolderOpenIcon from '@material-ui/icons/FolderOpen'
+import InflowIcon from 'components/SvgIcons/Inflow'
+import OutflowIcon from 'components/SvgIcons/Outflow'
+import LoanMonoIcon from 'components/SvgIcons/LoanMono'
+import LoanIcon from 'components/SvgIcons/Loan'
+import DrawerRow from 'components/Drawer/DrawerRow'
+import Switch from 'components/Switch'
 
 const useStyles = makeStyles(theme => ({
   groupContainer: {},
   inflow: {
-    color: theme.standards.colors.natural.darkGreen
+    color: theme.standards.colors.natural.darkGreen,
   },
   outflow: {
-    color: theme.standards.colors.natural.lightRed
+    color: theme.standards.colors.natural.lightRed,
   },
   primary: {
     fontSize: theme.typography.pxToRem(12),
     paddingLeft: 0,
-    paddingRight: 24
+    paddingRight: 24,
   },
   titleBlock: {
     display: 'flex',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   badge: {
     background: theme.palette.text.secondary,
@@ -45,27 +47,27 @@ const useStyles = makeStyles(theme => ({
     color: theme.palette.common.white,
     fontSize: theme.typography.overline.fontSize,
     fontWeight: theme.typography.fontWeightMedium,
-    marginRight: theme.spacing(0.5)
+    marginRight: theme.spacing(0.5),
   },
   activeSwitch: {
-    margin: -theme.spacing()
+    margin: -theme.spacing(),
   },
   elementInDrag: {
     zIndex: theme.zIndex.drawer + 1,
     cursor: 'grabbing',
     boxShadow: theme.shadows[8],
-    backgroundColor: theme.standards.colors.gray[300]
+    backgroundColor: theme.standards.colors.gray[300],
   },
   emptyGroup: {
-    textAlign: 'center'
+    textAlign: 'center',
   },
   addFlowButton: {
-    //background: theme.palette.text.secondary,
-    //color: theme.palette.common.white
+    // background: theme.palette.text.secondary,
+    // color: theme.palette.common.white
   },
   containerInDrag: {},
-  flowContainer: {}
-}));
+  flowContainer: {},
+}))
 
 const Group = ({
   index,
@@ -75,31 +77,31 @@ const Group = ({
   onToggleGroup,
   setFlowStatus,
   viewStore,
-  history
+  history,
 }) => {
-  const classes = useStyles();
-  const Badge = ({ value }) => <div className={classes.badge}>{value}</div>;
+  const classes = useStyles()
+  const Badge = ({ value }) => <div className={classes.badge}>{value}</div>
   const onFlowSelect = flow => {
     if (!selectedFlow || selectedFlow.id !== flow.id) {
-      viewStore.setSelected(flow);
-      history.push(`/flows/${flow.id}`);
+      viewStore.setSelected(flow)
+      history.push(`/flows/${flow.id}`)
     }
-  };
+  }
 
   const onShowGroupMenu = group => event => {
-    viewStore.setSelected(group);
-    viewStore.toggleGroupContextMenu(event.currentTarget);
-  };
+    viewStore.setSelected(group)
+    viewStore.toggleGroupContextMenu(event.currentTarget)
+  }
 
   const onShowFlowMenu = flow => event => {
-    viewStore.setSelected(flow);
-    viewStore.toggleFlowContextMenu(event.currentTarget);
-  };
+    viewStore.setSelected(flow)
+    viewStore.toggleFlowContextMenu(event.currentTarget)
+  }
 
   const onAddFlow = group => () => {
-    viewStore.setSelected(group);
-    viewStore.toggleCreateFlowDialog();
-  };
+    viewStore.setSelected(group)
+    viewStore.toggleCreateFlowDialog()
+  }
 
   // onChangeFlowGroupStatus = group => (event) => {
   // const { target: { checked} } = event;
@@ -109,32 +111,78 @@ const Group = ({
 
   const onChangeFlowStatus = flow => event => {
     const {
-      target: { checked }
-    } = event;
-    event.stopPropagation();
-    setFlowStatus(flow, checked);
-  };
+      target: { checked },
+    } = event
+    event.stopPropagation()
+    setFlowStatus(flow, checked)
+  }
 
-  const { flows = [] } = group;
+  const getFlowIcon = (flow, selected) => {
+    if (flow.type === 'inflow') {
+      return (
+        <InflowIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled,
+            },
+            classes.inflow
+          )}
+        />
+      )
+    } else if (flow.type === 'loan') {
+      return selected ? (
+        <LoanMonoIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled,
+            },
+          // classes.outflow
+          )}
+        />
+      ) : (
+        <LoanIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled,
+            },
+          // classes.outflow
+          )}
+        />
+      )
+    } else {
+      return (
+        <OutflowIcon
+          className={cn(
+            {
+              [classes.disabled]: flow.disabled,
+            },
+            classes.outflow
+          )}
+        />
+      )
+    }
+  }
+
+  const { flows = [] } = group
   const groupActions = [
     {
       tooltip: 'Options',
       className: 'show-on-hover',
-      onClick: onShowGroupMenu(group)
-    }
-  ];
+      onClick: onShowGroupMenu(group),
+    },
+  ]
   if (collapsed && flows.length > 0) {
     groupActions.unshift({
       component: Badge,
-      value: flows.length
-    });
+      value: flows.length,
+    })
   }
 
   return (
     <Observer>
       {() => (
         <Draggable
-          key={'draggable-group-' + group.id}
+          key={`draggable-group-${group.id}`}
           draggableId={group.id}
           index={index}
           type="FLOWGROUP"
@@ -149,25 +197,16 @@ const Group = ({
                 classes.groupContainer,
                 provided.draggableProps.style,
                 {
-                  [classes.elementInDrag]: snapshot.isDragging
+                  [classes.elementInDrag]: snapshot.isDragging,
                 }
               )}
             >
               <DrawerRow
                 primary={group.name}
+                size="small"
                 disabled={group.disabled}
                 icon={
-                  snapshot.isDragging ? (
-                    DragIndicatorIcon
-                  ) : collapsed ? (
-                    <FolderIcon
-                      className={cn({ [classes.disabled]: group.disabled })}
-                    />
-                  ) : (
-                    <FolderOpenIcon
-                      className={cn({ [classes.disabled]: group.disabled })}
-                    />
-                  )
+                  snapshot.isDragging ? DragIndicatorIcon : collapsed ? (<FolderIcon className={cn({ [classes.disabled]: group.disabled })} />) : (<FolderOpenIcon className={cn({ [classes.disabled]: group.disabled })} />)
                 }
                 button
                 action={groupActions}
@@ -175,7 +214,7 @@ const Group = ({
               />
               <Collapse in={!collapsed} timeout="auto" unmountOnExit>
                 <Droppable
-                  key={'droppable-group-' + group.id}
+                  key={`droppable-group-${group.id}`}
                   droppableId={group.id}
                   type="FLOW"
                 >
@@ -185,12 +224,12 @@ const Group = ({
                         component="div"
                         disablePadding
                         className={cn(classes.flowContainer, {
-                          [classes.containerInDrag]: snapshot.isDraggingOver
+                          [classes.containerInDrag]: snapshot.isDraggingOver,
                         })}
                       >
                         {flows.map((flow, index) => (
                           <Draggable
-                            key={'draggable-flow-' + flow.id}
+                            key={`draggable-flow-${flow.id}`}
                             draggableId={flow.id}
                             index={index}
                             type="FLOW"
@@ -202,37 +241,22 @@ const Group = ({
                                 {...provided.draggableProps}
                                 {...provided.dragHandleProps}
                                 className={cn(provided.draggableProps.style, {
-                                  [classes.elementInDrag]: snapshot.isDragging
+                                  [classes.elementInDrag]: snapshot.isDragging,
                                 })}
                               >
                                 <DrawerRow
+                                  size="small"
                                   selected={
                                     !!selectedFlow &&
                                     flow.id === selectedFlow.id
                                   }
                                   disabled={flow.disabled}
                                   primary={flow.name}
-                                  icon={
-                                    flow.type === 'inflow' ? (
-                                      <InflowIcon
-                                        className={cn(
-                                          {
-                                            [classes.disabled]: flow.disabled
-                                          },
-                                          classes.inflow
-                                        )}
-                                      />
-                                    ) : (
-                                      <OutflowIcon
-                                        className={cn(
-                                          {
-                                            [classes.disabled]: flow.disabled
-                                          },
-                                          classes.outflow
-                                        )}
-                                      />
-                                    )
-                                  }
+                                  icon={getFlowIcon(
+                                    flow,
+                                    !!selectedFlow &&
+                                      flow.id === selectedFlow.id
+                                  )}
                                   button
                                   disableRipple
                                   action={[
@@ -249,13 +273,13 @@ const Group = ({
                                       size: 'small',
                                       tooltipPlacement: 'top',
                                       checked: !flow.disabled,
-                                      onClick: onChangeFlowStatus(flow)
+                                      onClick: onChangeFlowStatus(flow),
                                     },
                                     {
                                       tooltip: 'Options',
                                       className: 'show-on-hover',
-                                      onClick: onShowFlowMenu(flow)
-                                    }
+                                      onClick: onShowFlowMenu(flow),
+                                    },
                                   ]}
                                   onClick={() => onFlowSelect(flow)}
                                 />
@@ -265,6 +289,7 @@ const Group = ({
                         ))}
                         {(!group.flows || !group.flows.length) && (
                           <DrawerRow
+                            size="small"
                             secondary={
                               <Typography variant="caption" align="center">
                                 No flows in group
@@ -285,8 +310,8 @@ const Group = ({
         </Draggable>
       )}
     </Observer>
-  );
-};
+  )
+}
 
 Group.propTypes = {
   classes: PropTypes.any,
@@ -297,18 +322,18 @@ Group.propTypes = {
   onToggleGroup: PropTypes.any,
   flowStore: PropTypes.object,
   projectId: PropTypes.string,
-  entityId: PropTypes.string
-};
+  entityId: PropTypes.string,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   flow: stores.flowStore.item,
   setFlowGroupStatus: stores.groupStore.setStatus,
   setGroupFlowStatus: stores.groupStore.setGroupFlowStatus,
-  setFlowStatus: stores.flowStore.setStatus
-});
+  setFlowStatus: stores.flowStore.setStatus,
+})
 
 export default compose(
   inject(mapStateToProps),
   withRouter
-)(Group);
+)(Group)

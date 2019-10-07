@@ -1,130 +1,129 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { inject, observer } from 'mobx-react';
-import { withStyles } from '@material-ui/core/styles';
-import cn from 'classnames';
-import { copy } from 'core/helpers/common';
-import { fieldToTextField } from 'core/helpers/form';
-
+import React from 'react'
+import PropTypes from 'prop-types'
+import { inject, observer } from 'mobx-react'
+import { withStyles } from '@material-ui/core/styles'
+import cn from 'classnames'
+import { copy } from 'core/helpers/common'
+import { fieldToTextField } from 'core/helpers/form'
 // Components
-import { FormattedMessage } from 'react-intl';
-import { Field } from 'formik';
-
-import ExpansionPanel from '@material-ui/core/ExpansionPanel';
-import ExpansionPanelSummary from '@material-ui/core/ExpansionPanelSummary';
-import ExpansionPanelDetails from '@material-ui/core/ExpansionPanelDetails';
-import Typography from '@material-ui/core/Typography';
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Chip from '@material-ui/core/Chip';
-import CheckCircleIcon from '@material-ui/icons/CheckCircle';
-import FlowLabel from 'components/FlowLabel';
-import TreeView from 'components/TreeView';
-import InflowIcon from 'components/SvgIcons/Inflow';
-import OutflowIcon from 'components/SvgIcons/Outflow';
-import HelpIcon from 'components/HelpIcon';
+import { FormattedMessage } from 'react-intl'
+import { Field } from 'formik'
+import ExpansionPanel from '@material-ui/core/ExpansionPanel'
+import ExpansionPanelSummary from '@material-ui/core/ExpansionPanelSummary'
+import ExpansionPanelDetails from '@material-ui/core/ExpansionPanelDetails'
+import Typography from '@material-ui/core/Typography'
+import Grid from '@material-ui/core/Grid'
+import TextField from '@material-ui/core/TextField'
+import Chip from '@material-ui/core/Chip'
+import CheckCircleIcon from '@material-ui/icons/CheckCircle'
+import FlowLabel from 'components/FlowLabel'
+import TreeView from 'components/TreeView'
+import InflowIcon from 'components/SvgIcons/Inflow'
+import OutflowIcon from 'components/SvgIcons/Outflow'
+import LoanIcon from 'components/SvgIcons/Loan'
+import HelpIcon from 'components/HelpIcon'
 
 const styles = theme => ({
   root: {
-    flexGrow: 1
+    flexGrow: 1,
   },
   heading: {
     fontSize: theme.typography.pxToRem(15),
-    fontWeight: theme.typography.fontWeightRegular
+    fontWeight: theme.typography.fontWeightRegular,
   },
   option: {
-    border: '2px solid transparent'
+    border: '2px solid transparent',
   },
   selected: {
-    borderColor: '#34495E'
+    borderColor: '#34495E',
   },
   expansionExpanded: {
-    minHeight: 0
+    minHeight: 0,
   },
   expansionDetails: {
     display: 'block',
     paddingTop: 0,
-    paddingBottom: theme.spacing(2)
+    paddingBottom: theme.spacing(2),
   },
   checkIcon: {
-    //color: theme.palette.success.dark,
+    // color: theme.palette.success.dark,
     position: 'absolute',
     background: 'white',
     marginTop: -30,
     right: -10,
     borderRadius: '50%',
     width: 20,
-    height: 20
+    height: 20,
     // marginLeft: -theme.spacing(1 / 2),
     // marginRight: theme.spacing(1 / 2),
     // marginTop: -theme.spacing(1 / 4)
   },
   instructions: {
     marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1)
+    marginBottom: theme.spacing(1),
   },
   treeView: {
     overflow: 'auto',
     paddingRight: theme.spacing(2),
     minHeight: 100,
-    maxHeight: 200
+    maxHeight: 200,
   },
   helper: {
     borderLeft: `2px solid ${theme.palette.divider}`,
     paddingLeft: theme.spacing(2),
     paddingTop: theme.spacing(1),
-    paddingBottom: theme.spacing(1)
+    paddingBottom: theme.spacing(1),
   },
   searchField: {
     marginBottom: theme.spacing(1 / 2),
     paddingRight: theme.spacing(2),
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
   },
   flowCTA: {
     paddingTop: theme.spacing(2),
     '& .cta': {
-      marginRight: theme.spacing(1)
-    }
+      marginRight: theme.spacing(1),
+    },
   },
   inflow: {
     width: 24,
     height: 24,
     color: theme.standards.colors.natural.darkGreen,
-    marginRight: theme.spacing(1 / 2)
+    marginRight: theme.spacing(1 / 2),
   },
   outflow: {
     width: 24,
     height: 24,
     color: theme.standards.colors.natural.lightRed,
-    marginRight: theme.spacing(1 / 2)
+    marginRight: theme.spacing(1 / 2),
   },
   loan: {
     width: 24,
     height: 24,
-    marginRight: theme.spacing(1 / 2)
+    marginRight: theme.spacing(1 / 2),
   },
   error: {
-    color: theme.palette.error.main
-  }
-});
+    color: theme.palette.error.main,
+  },
+})
 
 @inject('flowPresetStore')
 @observer
 class FlowTemplate extends React.Component {
   state = {
     search: '',
-    selectedPreset: null
+    selectedPreset: null,
   };
 
   selectedClassName = name => {
-    const { option, selected } = this.props.classes;
+    const { option, selected } = this.props.classes
     return this.props.values.template === name
       ? `${option} ${selected}`
-      : option;
+      : option
   };
 
   onFilter = ({ target }) => {
-    this.setState({ search: target.value });
+    this.setState({ search: target.value })
   };
 
   filterTree = keyword => {
@@ -135,12 +134,12 @@ class FlowTemplate extends React.Component {
           String(n.model.tags)
             .toLowerCase()
             .includes(keyword.toLowerCase()))
-    );
+    )
   };
 
   onCustomFlowSelect = type => () => {
-    const { values, setFieldValue, onNext } = this.props;
-    let customPreset;
+    const { values, setFieldValue, onNext } = this.props
+    let customPreset
     if (type === 'inflow') {
       customPreset = {
         name: '',
@@ -150,8 +149,8 @@ class FlowTemplate extends React.Component {
         profitLossSubcategory: '',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        type: 'inflow'
-      };
+        type: 'inflow',
+      }
     } else if (type === 'outflow') {
       customPreset = {
         name: '',
@@ -161,8 +160,8 @@ class FlowTemplate extends React.Component {
         profitLossSubcategory: '',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        type: 'outflow'
-      };
+        type: 'outflow',
+      }
     } else if (type === 'capitalized') {
       customPreset = {
         name: '',
@@ -172,8 +171,8 @@ class FlowTemplate extends React.Component {
         cashFlow: 'investing',
         balanceSheet: 'equity',
         balanceSheetSubcategory: 'retained-earnings',
-        type: 'outflow'
-      };
+        type: 'outflow',
+      }
     } else if (type === 'loan') {
       customPreset = {
         name: '',
@@ -193,23 +192,23 @@ class FlowTemplate extends React.Component {
           compoundFrequency: 12,
           extraPayment: 0,
           finalAmount: 0,
-          interestOnlyPeriod: 0
-        }
-      };
+          interestOnlyPeriod: 0,
+        },
+      }
     }
     setFieldValue('flow', {
       ...customPreset,
       groupId: values.flow.groupId,
       entityId: values.flow.entityId,
       projectId: values.flow.projectId,
-      source: 'custom'
-    });
-    onNext();
+      source: 'custom',
+    })
+    onNext()
   };
 
   onPredefinedFlowSelect = node => {
-    const { values, setFieldValue } = this.props;
-    setFieldValue('selectedPreset', node.model);
+    const { values, setFieldValue } = this.props
+    setFieldValue('selectedPreset', node.model)
     const flow = {
       ...copy(node.model, [
         'type',
@@ -217,47 +216,47 @@ class FlowTemplate extends React.Component {
         'profitLoss',
         'balanceSheet',
         'profitLossSubcategory',
-        'balanceSheetSubcategory'
+        'balanceSheetSubcategory',
       ]),
       groupId: values.flow.groupId,
       entityId: values.flow.entityId,
       projectId: values.flow.projectId,
       name: node.model.title,
-      source: 'preset'
-    };
-    setFieldValue('flow', flow);
+      source: 'preset',
+    }
+    setFieldValue('flow', flow)
   };
 
   onTemplateChange = panel => (event, expanded) => {
     if (!expanded) {
-      return;
+      return
     }
-    this.props.setFieldValue('template', expanded ? panel : null);
-    this.props.setFieldValue('selectedPreset', null);
-    this.props.setFieldValue('flow.type', null);
+    this.props.setFieldValue('template', expanded ? panel : null)
+    this.props.setFieldValue('selectedPreset', null)
+    this.props.setFieldValue('flow.type', null)
   };
 
   getPredefinedFlowIcon = (node, isLeaf) => {
-    const { classes } = this.props;
-    if (!isLeaf) return null;
+    const { classes } = this.props
+    if (!isLeaf) return null
     switch (node.model.type) {
       case 'outflow':
-        return <OutflowIcon className={classes.outflow} />;
+        return <OutflowIcon className={classes.outflow} />
       case 'inflow':
-        return <InflowIcon className={classes.inflow} />;
+        return <InflowIcon className={classes.inflow} />
       case 'loan':
-        return <InflowIcon className={classes.loan} />;
+        return <LoanIcon className={classes.loan} />
       default:
-        return null;
+        return null
     }
   };
 
   getPredefinedFlowTitle = (node, isLeaf) => {
-    if (!isLeaf) return node.model.title;
+    if (!isLeaf) return node.model.title
     return !node.model.description ? (
       node.model.title
     ) : (
-      <React.Fragment>
+      <>
         {node.model.title}
         {node.model.description && (
           <HelpIcon
@@ -265,14 +264,14 @@ class FlowTemplate extends React.Component {
             text={node.model.description}
           />
         )}
-      </React.Fragment>
-    );
+      </>
+    )
   };
 
-  render() {
-    const { classes, values } = this.props;
-    const { template, selectedPreset } = values;
-    const tree = this.filterTree(this.state.search);
+  render () {
+    const { classes, values } = this.props
+    const { template, selectedPreset } = values
+    const tree = this.filterTree(this.state.search)
     return (
       <div className={classes.root}>
         <Field name="flow.type">
@@ -280,7 +279,7 @@ class FlowTemplate extends React.Component {
             <Typography
               variant="body2"
               className={cn(classes.instructions, {
-                [classes.error]: fieldToTextField(props).error
+                [classes.error]: fieldToTextField(props).error,
               })}
             >
               Select a setting:
@@ -439,18 +438,15 @@ class FlowTemplate extends React.Component {
           </ExpansionPanelDetails>
         </ExpansionPanel>
       </div>
-    );
+    )
   }
 }
 
 FlowTemplate.propTypes = {
   classes: PropTypes.object.isRequired,
-  tree: PropTypes.object,
-  getPredefinedFlowIcon: PropTypes.func,
-  getPredefinedFlowTitle: PropTypes.func,
   values: PropTypes.object.isRequired,
   setFieldValue: PropTypes.func.isRequired,
-  onNext: PropTypes.func.isRequired
-};
+  onNext: PropTypes.func.isRequired,
+}
 
-export default withStyles(styles)(FlowTemplate);
+export default withStyles(styles)(FlowTemplate)
