@@ -77,9 +77,11 @@ const EmptyState = ({
       <div className={classes.actionsContainer}>
         {primaryAction}
         {secondaryAction}
-        <div className={classes.spinnerContainer}>
-          {isLoading && <CircularProgress color="inherit" size={24} />}
-        </div>
+        {isLoading && (
+          <div className={classes.spinnerContainer}>
+            <CircularProgress color="inherit" size={24} />
+          </div>
+        )}
       </div>
     ) : null
 
