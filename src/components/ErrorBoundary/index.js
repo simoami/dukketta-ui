@@ -72,8 +72,8 @@ class ErrorBoundary extends React.Component {
           description:
             'Sorry, the link you requested doesnʼt exist. It might have been deleted or made private',
           image: <NotFoundImage />,
-          imageWidth: 170,
-          imageHeight: 76,
+          imageWidth: 200,
+          imageHeight: 90,
           primaryAction: (
             <Button variant="outlined" color="primary" href="/projects">
               Back to Projects
