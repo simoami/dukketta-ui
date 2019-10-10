@@ -64,8 +64,8 @@ const EmptyState = ({
   imageUrl,
   imageWidth,
   imageHeight,
-  maxImageWidth = 160,
-  maxImageHeight = 160,
+  maxImageWidth = 180,
+  maxImageHeight = 180,
   primaryAction,
   secondaryAction,
   tertiaryAction,
@@ -77,9 +77,11 @@ const EmptyState = ({
       <div className={classes.actionsContainer}>
         {primaryAction}
         {secondaryAction}
-        <div className={classes.spinnerContainer}>
-          {isLoading && <CircularProgress color="inherit" size={24} />}
-        </div>
+        {isLoading && (
+          <div className={classes.spinnerContainer}>
+            <CircularProgress color="inherit" size={24} />
+          </div>
+        )}
       </div>
     ) : null
 
