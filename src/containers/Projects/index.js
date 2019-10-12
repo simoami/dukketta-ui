@@ -34,6 +34,12 @@ const ProjectModal = Loadable({
   loading: () => null,
 })
 
+const EntityModal = Loadable({
+  loader: () =>
+    import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+  loading: () => null,
+})
+
 const styles = theme => ({
   root: {
     height: '100%',
@@ -87,6 +93,7 @@ const styles = theme => ({
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
+  selectedItem: stores.viewStore.selected,
   projectStore: stores.projectStore,
   getAllProjects: stores.projectStore.getAll,
   projects: stores.projectStore.items,
@@ -137,7 +144,7 @@ class Projects extends React.Component {
   };
 
   render () {
-    const { classes, projectStore, busy, projects, viewStore } = this.props
+    const { classes, projectStore, busy, projects, selectedItem, viewStore } = this.props
 
     const primaryAction = (
       <Button
@@ -293,6 +300,13 @@ class Projects extends React.Component {
           project={viewStore.selected}
           open={viewStore.isCreateTemplateProjectDialogShown}
           onClose={() => viewStore.toggleCreateProjectTemplateDialog()}
+        />
+
+        <EntityModal
+          key={`entity-modal-${selectedItem && selectedItem.id}`}
+          fullWidth
+          entity={selectedItem}
+          projectId={selectedItem && selectedItem.projectId}
         />
 
         {/* <EntityModal */}
