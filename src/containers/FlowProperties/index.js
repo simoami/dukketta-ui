@@ -79,7 +79,7 @@ const styles = theme => ({
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
   busy: stores.flowStore.busy,
-  project: stores.flowStore.item && stores.flowStore.item.project,
+  project: stores.flowStore.item && stores.flowStore.item.group.entity.project,
   flowStore: stores.flowStore,
   error: stores.flowStore.error,
 })
