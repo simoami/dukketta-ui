@@ -1,13 +1,13 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
-import { withStyles } from '@material-ui/core/styles'
+import { makeStyles } from '@material-ui/styles'
 import classnames from 'classnames'
 import Typography from '@material-ui/core/Typography'
 import HelpIcon from 'components/HelpIcon'
-import Currency from 'components/Currency'
-import { Consumer } from './ReportConfigContext'
+import FormattedNumeral from 'components/FormattedNumeral'
+import { useReportConfig } from './ReportConfigContext'
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     backgroundColor: theme.palette.primary.main,
     borderBottom: `1px solid ${theme.palette.primary.light}`,
@@ -41,13 +41,15 @@ const styles = theme => ({
     textAlign: 'center',
     minWidth: 70,
     fontWeight: theme.typography.fontWeightRegular,
+    fontSize: theme.typography.body2.fontSize,
     color: theme.palette.common.white,
   },
-})
+}))
 
-class GroupTotalRow extends React.PureComponent {
-  getCells (config) {
-    const { classes, data, cellClass } = this.props
+const GroupTotalRow = ({ data, cellClass, title, description, titleWidth }) => {
+  const classes = useStyles()
+  const config = useReportConfig()
+  const getCells = useCallback((settings) => {
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
@@ -56,41 +58,33 @@ class GroupTotalRow extends React.PureComponent {
           typeof cellClass === 'function' ? cellClass(index) : ''
         )}
         style={{
-          width: config.columnWidth,
+          width: settings.columnWidth,
         }}
       >
-        <Currency currency={config.currency} value={value} noDecimals />
+        <FormattedNumeral value={value} settings={settings.config} />
       </div>
     ))
-  }
+  })
 
-  render () {
-    const { classes, title, description, titleWidth } = this.props
-    return (
-      <Consumer>
-        {config => (
-          <div className={classes.root}>
-            <div className={classes.content}>
-              <div
-                className={classes.titleColumn}
-                style={{ width: titleWidth }}
-              >
-                <Typography variant="body2" className={classes.title}>
-                  {title}
-                </Typography>
-                {description && <HelpIcon text={description} />}
-              </div>
-              {this.getCells(config)}
-            </div>
-          </div>
-        )}
-      </Consumer>
-    )
-  }
+  return (
+    <div className={classes.root}>
+      <div className={classes.content}>
+        <div
+          className={classes.titleColumn}
+          style={{ width: titleWidth }}
+        >
+          <Typography variant="body2" className={classes.title}>
+            {title}
+          </Typography>
+          {description && <HelpIcon text={description} />}
+        </div>
+        {getCells(config)}
+      </div>
+    </div>
+  )
 }
 
 GroupTotalRow.propTypes = {
-  classes: PropTypes.object.isRequired,
   // children: PropTypes.oneOfType([
   //   PropTypes.arrayOf(PropTypes.node),
   //   PropTypes.node,
@@ -106,4 +100,4 @@ GroupTotalRow.defaultProps = {
   data: [],
 }
 
-export default withStyles(styles)(GroupTotalRow)
+export default GroupTotalRow

@@ -32,7 +32,7 @@ const styles = theme => ({
     display: 'inline-block',
     textAlign: 'center',
     fontWeight: theme.typography.fontWeightRegular,
-    fontSize: '90%',
+    fontSize: theme.typography.caption.fontSize,
     minWidth: 70,
   },
 })

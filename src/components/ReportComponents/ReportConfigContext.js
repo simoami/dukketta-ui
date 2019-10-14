@@ -1,3 +1,6 @@
-import React from 'react'
+import React, { useContext } from 'react'
 
-export const { Provider, Consumer } = React.createContext({})
+const ReportConfigContext = React.createContext({})
+export const { Provider, Consumer } = ReportConfigContext
+export const useReportConfig = () => useContext(ReportConfigContext)
+export default ReportConfigContext

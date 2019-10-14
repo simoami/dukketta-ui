@@ -85,6 +85,8 @@ class PLProjectReport extends React.Component {
           title={report.name}
           subtitle="Profit & Loss"
           meta={range.join(' — ')}
+          currency={currency}
+          config={config}
         />
         <Report
           startPeriod={startPeriod}
@@ -110,8 +112,8 @@ class PLProjectReport extends React.Component {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
-      header: 'Something went wrong :(',
-      description: 'Please try again.',
+      header: 'Something went wrong',
+      description: 'Please try again',
       image: <BrokenReportImage />,
       imageWidth: 80,
       imageHeight: 80,

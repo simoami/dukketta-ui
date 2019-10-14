@@ -41,6 +41,7 @@ const useStyles = makeStyles(theme => ({
     display: 'inline-block',
     textAlign: 'center',
     minWidth: 70,
+    fontSize: theme.typography.body2.fontSize,
   },
 }))
 

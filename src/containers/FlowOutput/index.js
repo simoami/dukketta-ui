@@ -33,7 +33,7 @@ const styles = theme => ({
     // maxWidth: 700,
   }),
   content: {
-    padding: theme.spacing(3),
+    padding: theme.spacing(0, 3, 3, 3),
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
@@ -81,7 +81,7 @@ const FlowOutput = ({ flow, flowId }) => {
   const startYear = startPeriod.getFullYear()
   const reportTypes = [
     { id: 'pl', name: 'Profit & Loss' },
-    { id: 'cf', name: 'Statement of Cash Flows' },
+    { id: 'cf', name: 'Cash Flow' },
     { id: 'bs', name: 'Balance Sheet' },
   ]
 

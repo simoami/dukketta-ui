@@ -38,6 +38,10 @@ const useStyles = makeStyles(theme => ({
     // marginRight: theme.spacing(3),
     // width: 200
   },
+  inputLabel: {
+    right: -10,
+    whiteSpace: 'nowrap',
+  },
   compositeField: {
     display: 'flex',
     // marginRight: theme.spacing(3),
@@ -175,6 +179,9 @@ const LoanForm = ({
                           <InputAdornment position="start">$</InputAdornment>
                         ),
                       }}
+                      InputLabelProps={{
+                        className: classes.inputLabel,
+                      }}
                       {...fieldToTextField(props)}
                     />
                   )}
@@ -198,6 +205,9 @@ const LoanForm = ({
                           endAdornment: (
                             <InputAdornment position="end">Y</InputAdornment>
                           ),
+                        }}
+                        InputLabelProps={{
+                          className: classes.inputLabel,
                         }}
                         {...fieldToTextField(props)}
                       />
@@ -251,6 +261,9 @@ const LoanForm = ({
                           <InputAdornment position="end">%</InputAdornment>
                         ),
                       }}
+                      InputLabelProps={{
+                        className: classes.inputLabel,
+                      }}
                       {...fieldToTextField(props)}
                     />
                   )}
@@ -269,6 +282,9 @@ const LoanForm = ({
                       placeholder={intl.formatMessage({
                         id: 'flows.loanForm.paymentsPerYear.placeholder',
                       })}
+                      InputLabelProps={{
+                        className: classes.inputLabel,
+                      }}
                       {...fieldToTextField(props)}
                     >
                       {frequency.map((f, i) => (
@@ -304,6 +320,9 @@ const LoanForm = ({
                         placeholder={intl.formatMessage({
                           id: 'flows.loanForm.compoundFrequency.placeholder',
                         })}
+                        InputLabelProps={{
+                          className: classes.inputLabel,
+                        }}
                         {...fieldToTextField(props)}
                       >
                         {frequency.map((f, i) => (
@@ -334,6 +353,9 @@ const LoanForm = ({
                             <InputAdornment position="start">$</InputAdornment>
                           ),
                         }}
+                        InputLabelProps={{
+                          className: classes.inputLabel,
+                        }}
                         {...fieldToTextField(props)}
                       />
                     )}
@@ -343,7 +365,7 @@ const LoanForm = ({
                   <Field name="loanData.interestOnlyPeriod">
                     {props => (
                       <FormControl fullWidth margin="none" component="fieldset">
-                        <InputLabel shrink>
+                        <InputLabel shrink className={classes.inputLabel}>
                           <>
                             <FormattedMessage id="flows.loanForm.interestOnlyPayments" />
                             <HelpIcon

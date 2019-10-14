@@ -5,9 +5,9 @@ import cn from 'classnames'
 import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
-import Currency from 'components/Currency'
 import ExpandMore from '@material-ui/icons/ExpandMore'
 import IconButton from '@material-ui/core/IconButton'
+import FormattedNumeral from 'components/FormattedNumeral'
 import { Consumer } from './ReportConfigContext'
 
 const styles = theme => ({
@@ -38,6 +38,7 @@ const styles = theme => ({
   column: {
     display: 'inline-block',
     textAlign: 'center',
+    fontSize: theme.typography.body2.fontSize,
     minWidth: 70,
   },
   marginBottom: {
@@ -70,17 +71,17 @@ class SectionRow extends React.PureComponent {
     expanded: false,
   };
 
-  getCells (config) {
+  getCells (settings) {
     const { classes, data } = this.props
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: config.columnWidth,
+          width: settings.columnWidth,
         }}
       >
-        <Currency currency={config.currency} value={value} noDecimals />
+        <FormattedNumeral value={value} config={settings.config} />
       </div>
     ))
   }

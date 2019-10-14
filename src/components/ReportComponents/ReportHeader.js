@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
-import { withStyles } from '@material-ui/core/styles'
+import { makeStyles } from '@material-ui/styles'
 import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: 'flex',
     flexDirection: 'column',
@@ -12,9 +12,10 @@ const styles = theme => ({
     paddingTop: theme.spacing(3),
     paddingBottom: theme.spacing(2),
   },
-  title: {},
+  title: {
+    marginBottom: theme.spacing(2),
+  },
   subtitle: {
-    marginTop: theme.spacing(2),
     fontWeight: theme.typography.fontWeightRegular,
     textTransform: 'uppercase',
   },
@@ -26,7 +27,7 @@ const styles = theme => ({
     width: '15%',
     height: 2,
   },
-})
+}))
 
 const alignment = {
   left: 'flex-start',
@@ -34,7 +35,20 @@ const alignment = {
   right: 'flex-end',
 }
 
-function ReportHeader ({ classes, title, subtitle, meta, noDivider, align }) {
+function ReportHeader ({ title, subtitle, meta, noDivider = false, align = 'center', currency = 'usd', config }) {
+  const classes = useStyles()
+  const getScalingMessage = useCallback(() => {
+    const displayCurrency = currency && currency.toUpperCase()
+    switch (config.displayNumbersIn) {
+      case 'millions':
+        return `(amounts in millions, ${displayCurrency})`
+      case 'thousands':
+        return `(amounts in thousands, ${displayCurrency})`
+      default:
+        return `(${displayCurrency})`
+    }
+  })
+
   return (
     <div className={classes.root} style={{ alignItems: alignment[align] }}>
       {title && (
@@ -49,9 +63,10 @@ function ReportHeader ({ classes, title, subtitle, meta, noDivider, align }) {
       )}
       {meta && (
         <Typography className={classes.meta} variant="caption">
-          {meta}
+          {meta} {getScalingMessage()}
         </Typography>
       )}
+
       {noDivider !== true && align === 'center' && (
         <Divider className={classes.divider} />
       )}
@@ -60,16 +75,12 @@ function ReportHeader ({ classes, title, subtitle, meta, noDivider, align }) {
 }
 
 ReportHeader.propTypes = {
-  classes: PropTypes.object.isRequired,
   title: PropTypes.string,
   subtitle: PropTypes.string,
   noDivider: PropTypes.bool,
   align: PropTypes.oneOf(['left', 'center', 'right']),
+  config: PropTypes.object.isRequired,
+  currency: PropTypes.string,
 }
 
-ReportHeader.defaultProps = {
-  align: 'center',
-  noDivider: false,
-}
-
-export default withStyles(styles)(ReportHeader)
+export default ReportHeader

@@ -96,6 +96,8 @@ class BSProjectReport extends React.Component {
           title={report.name}
           subtitle="Balance Sheet"
           meta={range.join(' — ')}
+          currency={currency}
+          config={config}
         />
         <Report
           startPeriod={startPeriod}
@@ -121,8 +123,8 @@ class BSProjectReport extends React.Component {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
-      header: 'Something went wrong :(',
-      description: 'Please try again.',
+      header: 'Something went wrong',
+      description: 'Please try again',
       image: <BrokenReportImage />,
       imageWidth: 80,
       imageHeight: 80,

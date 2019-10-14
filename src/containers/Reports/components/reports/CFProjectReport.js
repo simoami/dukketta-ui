@@ -82,8 +82,10 @@ class CFProjectReport extends React.Component {
       <>
         <ReportHeader
           title={report.name}
-          subtitle="Statement of Cash Flows"
+          subtitle="Cash Flows"
           meta={range.join(' — ')}
+          currency={currency}
+          config={config}
         />
         <Report
           startPeriod={startPeriod}
@@ -109,8 +111,8 @@ class CFProjectReport extends React.Component {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
-      header: 'Something went wrong :(',
-      description: 'Please try again.',
+      header: 'Something went wrong',
+      description: 'Please try again',
       image: <BrokenReportImage />,
       imageWidth: 80,
       imageHeight: 80,

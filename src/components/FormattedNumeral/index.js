@@ -18,13 +18,13 @@ const FormattedNumeral = ({ value, config }) => {
   let val
   switch (displayNumbersIn) {
     case 'thousands':
-      val = numeral(Math.abs(value) / 1000).format('0,0.00')
+      val = numeral(Math.abs(value) / 1000).format('0,0.0')
       break
     case 'millions':
-      val = numeral(Math.abs(value) / 1000000).format('0,0.00')
+      val = numeral(Math.abs(value) / 1000000).format('0,0.0')
       break
     default:
-      val = numeral(Math.abs(value)).format('$0,0.00')
+      val = numeral(Math.abs(value)).format('0,0')
   }
 
   // If the value is a positive number we can bail now

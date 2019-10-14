@@ -116,7 +116,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
   const startYear = startPeriod.getFullYear()
   const reportTypes = [
     { id: 'pl', name: 'Profit & Loss' },
-    { id: 'cf', name: 'Statement of Cash Flows' },
+    { id: 'cf', name: 'Cash Flow' },
     { id: 'bs', name: 'Balance Sheet' },
   ]
 

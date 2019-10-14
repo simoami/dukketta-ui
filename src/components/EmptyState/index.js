@@ -25,12 +25,12 @@ const styles = theme => {
       },
     },
     wideContainer: {
-      margin: '20vh auto 0',
+      margin: '20vh auto',
       textAlign: 'center',
       maxWidth: wideContainerWidth,
     },
     narrowContainer: {
-      margin: '15vh auto 0',
+      margin: '15vh auto',
       textAlign: 'center',
       maxWidth: narrowContainerWidth,
     },

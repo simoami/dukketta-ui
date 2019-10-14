@@ -44,7 +44,7 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
               </Typography>
             </div>
             <div className={classes.cardActions}>
-              <ReportConfigurePopover />
+              <ReportConfigurePopover color="secondary" onRunHref={`${parentUrl}/report/pl`} />
               <Button
                 component={Link}
                 to={`${parentUrl}/report/pl`}
@@ -66,7 +66,7 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
               </Typography>
             </div>
             <div className={classes.cardActions}>
-              <ReportConfigurePopover />
+              <ReportConfigurePopover color="secondary" onRunHref={`${parentUrl}/report/cf`} />
               <Button
                 component={Link}
                 to={`${parentUrl}/report/cf`}
@@ -88,7 +88,7 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
               </Typography>
             </div>
             <div className={classes.cardActions}>
-              <ReportConfigurePopover />
+              <ReportConfigurePopover color="secondary" onRunHref={`${parentUrl}/report/bs`} />
               <Button
                 component={Link}
                 to={`${parentUrl}/report/bs`}
