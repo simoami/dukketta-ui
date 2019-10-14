@@ -1,14 +1,14 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
-import { withStyles } from '@material-ui/core/styles'
+import { makeStyles } from '@material-ui/styles'
 import cn from 'classnames'
 import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
-import Currency from 'components/Currency'
-import { Consumer } from './ReportConfigContext'
+import FormattedNumeral from 'components/FormattedNumeral'
+import { useReportConfig } from './ReportConfigContext'
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     backgroundColor: theme.standards.colors.gray[50],
     display: 'table',
@@ -37,6 +37,7 @@ const styles = theme => ({
     display: 'inline-block',
     textAlign: 'center',
     fontWeight: theme.typography.fontWeightRegular,
+    fontSize: theme.typography.body2.fontSize,
     minWidth: 70,
   },
   alignRight: {
@@ -50,68 +51,61 @@ const styles = theme => ({
     },
   },
   line: {},
-})
+}))
 
-class SectionSubtotalRow extends React.PureComponent {
-  getCells (config) {
-    const { classes, data } = this.props
+const SectionSubtotalRow = ({
+  title,
+  description,
+  titleWidth,
+  align,
+  variant,
+  data,
+}) => {
+  const classes = useStyles()
+  const config = useReportConfig()
+
+  const getCells = useCallback((settings) => {
     return data.map((value, index) => (
       <div
         key={`data-cell-${index}`}
         className={classes.column}
         style={{
-          width: config.columnWidth,
+          width: settings.columnWidth,
         }}
       >
-        <Currency currency={config.currency} value={value} noDecimals />
+        <FormattedNumeral value={value} config={settings.config} />
       </div>
     ))
-  }
+  })
 
-  render () {
-    const {
-      classes,
-      title,
-      description,
-      titleWidth,
-      align,
-      variant,
-    } = this.props
-
-    return (
-      <Consumer>
-        {config => (
-          <div
-            className={cn(classes.root, {
-              [classes.primary]: variant === 'primary',
-              [classes.standalone]: variant === 'standalone',
-            })}
-          >
-            {variant === 'standalone' && <Divider className={classes.line} />}
-            <div className={classes.content}>
-              <div
-                className={cn(classes.titleColumn, {
-                  [classes.alignRight]: align === 'right',
-                })}
-                style={{ width: titleWidth }}
-              >
-                <Typography variant="body2" className={classes.title}>
-                  {title}
-                </Typography>
-                {description && <HelpIcon text={description} />}
-              </div>
-              {this.getCells(config)}
-            </div>
-            <Divider className={classes.line} />
-          </div>
-        )}
-      </Consumer>
-    )
-  }
+  return (
+    <div
+      className={cn(classes.root, {
+        [classes.primary]: variant === 'primary',
+        [classes.standalone]: variant === 'standalone',
+      })}
+    >
+      {variant === 'standalone' && <Divider className={classes.line} />}
+      <div className={classes.content}>
+        <div
+          className={cn(classes.titleColumn, {
+            [classes.alignRight]: align === 'right',
+          })}
+          style={{ width: titleWidth }}
+        >
+          <Typography variant="body2" className={classes.title}>
+            {title}
+          </Typography>
+          {description && <HelpIcon text={description} />}
+        </div>
+        {getCells(config)}
+      </div>
+      <Divider className={classes.line} />
+    </div>
+  )
 }
 
 SectionSubtotalRow.propTypes = {
-  classes: PropTypes.object.isRequired,
   // children: PropTypes.oneOfType([
   //   PropTypes.arrayOf(PropTypes.node),
   //   PropTypes.node,
@@ -131,4 +125,4 @@ SectionSubtotalRow.defaultProps = {
   data: [],
 }
 
-export default withStyles(styles)(SectionSubtotalRow)
+export default SectionSubtotalRow

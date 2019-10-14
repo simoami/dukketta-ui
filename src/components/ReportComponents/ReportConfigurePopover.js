@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import Popover from '@material-ui/core/Popover'
 import SettingsIcon from '@material-ui/icons/Settings'
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
+import IconButton from '@material-ui/core/IconButton'
 import Switch from 'components/Switch'
 import List from '@material-ui/core/List'
 import ListItem from '@material-ui/core/ListItem'
@@ -13,22 +14,30 @@ import Chip from '@material-ui/core/Chip'
 import { makeStyles } from '@material-ui/styles'
 import { inject } from 'mobx-react'
 import { compose } from 'recompose'
-import { withRouter } from 'react-router-dom'
+import { Typography } from '@material-ui/core'
 
 const useStyles = makeStyles(theme => ({
   chipGroup: {
+    borderRadius: 16,
+    overflow: 'hidden',
+    display: 'inline-block',
     '& > *': {
       border: 'none',
+      borderRadius: 0,
     },
     '& > *:not(:first-child)': {
-      marginLeft: 4,
+      // marginLeft: 4,
+    },
+    '& > *:first-child': {
+      paddingLeft: theme.spacing(0.5),
+    },
+    '& > *:last-child': {
+      paddingRight: theme.spacing(0.5),
     },
   },
   popoverContent: {
-    padding: theme.spacing(1),
-  },
-  btnSpan: {
-    marginLeft: theme.spacing(1),
+    minWidth: 300,
+    padding: theme.spacing(0, 1, 1, 1),
   },
 }))
 
@@ -40,7 +49,7 @@ const ChipGroup = ({ options = [], size, onClick, value: v }) => {
         <Chip
           key={`option-${value}-${index}`}
           size={size}
-          variant={value === v ? 'default' : 'outlined'}
+          // variant={value === v ? 'default' : 'outlined'}
           color={value === v ? 'primary' : 'default'}
           label={name}
           onClick={e => onClick(e, value)}
@@ -65,74 +74,70 @@ export const negativeOptions = [
 
 const ReportFormattingOptions = ({ config, setConfig }) => {
   return (
-    <Grid container spacing={2} style={{ maxWidth: 300 }}>
-      <Grid item xs={12}>
-        <List>
-          <ListItem style={{ display: 'block' }}>
-            <ListItemText primary="Display numbers in" />
-            <ChipGroup
-              size="small"
-              value={config.displayNumbersIn}
-              options={formatOptions}
-              aria-label="display unit"
-              onClick={(e, v) =>
-                setConfig({
-                  ...config,
-                  displayNumbersIn: v,
-                })}
-            />
-          </ListItem>
-          <ListItem style={{ display: 'block' }}>
-            <ListItemText primary="Show negative numbers as" />
-            <ChipGroup
-              size="small"
-              value={config.showNegativeNumbersAs}
-              options={negativeOptions}
-              aria-label="negative sign"
-              onClick={(e, v) =>
-                setConfig({
-                  ...config,
-                  showNegativeNumbersAs: v,
-                })}
-            />
-          </ListItem>
-          <ListItem>
-            <ListItemText id="hide-zeroes" primary="Hide zero values" />
-            <ListItemSecondaryAction>
-              <Switch
-                edge="end"
-                onChange={(e, v) =>
-                  setConfig({
-                    ...config,
-                    hideZeroValues: v,
-                  })}
-                checked={config.hideZeroValues}
-                inputProps={{
-                  'aria-labelledby': 'hide-zeroes',
-                }}
-              />
-            </ListItemSecondaryAction>
-          </ListItem>
-          <ListItem>
-            <ListItemText primary="Hide empty rows" />
-            <ListItemSecondaryAction>
-              <Switch
-                edge="end"
-                onChange={(e, v) =>
-                  setConfig({
-                    ...config,
-                    hideEmptyRows: v,
-                  })}
-                checked={config.hideEmptyRows}
-                inputProps={{
-                  'aria-labelledby': 'switch-list-label-bluetooth',
-                }}
-              />
-            </ListItemSecondaryAction>
-          </ListItem>
-        </List>
-      </Grid>
-    </Grid>
+    <List>
+      <ListItem divider style={{ display: 'block' }}>
+        <ListItemText primary={<Typography variant="caption">Display numbers in</Typography>} />
+        <ChipGroup
+          size="small"
+          value={config.displayNumbersIn}
+          options={formatOptions}
+          aria-label="display unit"
+          onClick={(e, v) =>
+            setConfig({
+              ...config,
+              displayNumbersIn: v,
+            })}
+        />
+      </ListItem>
+      <ListItem divider style={{ display: 'block' }}>
+        <ListItemText primary={<Typography variant="caption">Show negative numbers as</Typography>} />
+        <ChipGroup
+          size="small"
+          value={config.showNegativeNumbersAs}
+          options={negativeOptions}
+          aria-label="negative sign"
+          onClick={(e, v) =>
+            setConfig({
+              ...config,
+              showNegativeNumbersAs: v,
+            })}
+        />
+      </ListItem>
+      <ListItem divider>
+        <ListItemText id="hide-zeroes" primary={<Typography variant="body2">Hide zero values</Typography>} />
+        <ListItemSecondaryAction>
+          <Switch
+            edge="end"
+            onChange={(e, v) =>
+              setConfig({
+                ...config,
+                hideZeroValues: v,
+              })}
+            checked={config.hideZeroValues}
+            inputProps={{
+              'aria-labelledby': 'hide-zeroes',
+            }}
+          />
+        </ListItemSecondaryAction>
+      </ListItem>
+      <ListItem>
+        <ListItemText id="hide-empty-rows" primary={<Typography variant="body2">Hide empty rows</Typography>} />
+        <ListItemSecondaryAction>
+          <Switch
+            edge="end"
+            onChange={(e, v) =>
+              setConfig({
+                ...config,
+                hideEmptyRows: v,
+              })}
+            checked={config.hideEmptyRows}
+            inputProps={{
+              'aria-labelledby': 'hide-empty-rows',
+            }}
+          />
+        </ListItemSecondaryAction>
+      </ListItem>
+    </List>
   )
 }
 
@@ -148,42 +153,52 @@ const ReportConfigurePopover = ({
   label = true,
   config,
   setConfig,
-  history,
   match,
-  runButton = true,
+  onRunHref,
+  ...props
 }) => {
   const [anchorEl, setAnchorEl] = useState(null)
 
-  const handleClick = e => setAnchorEl(e.currentTarget)
-  const handleClose = () => setAnchorEl(null)
-  const open = Boolean(anchorEl)
-  const id = open ? 'configure-popover' : undefined
   const classes = useStyles()
+  const handleOpenMenu = useCallback(e => setAnchorEl(e.currentTarget))
+  const handleClose = useCallback(() => setAnchorEl(null))
+  const open = Boolean(anchorEl)
+  const id = open ? 'configure-report-button' : undefined
 
   return (
     <>
-      <Button
-        color="secondary"
-        aria-describedby={id}
-        onClick={e => handleClick(e)}
-      >
-        <SettingsIcon />
-        {label && <span className={classes.btnSpan}>Configure</span>}
-      </Button>
+      {label ? (
+        <Button
+          id={id}
+          onClick={handleOpenMenu}
+          {...props}
+        >
+          Configure
+        </Button>
+      ) : (
+        <IconButton
+          id={id}
+          aria-label="Configure Report"
+          onClick={handleOpenMenu}
+          {...props}
+        >
+          <SettingsIcon />
+        </IconButton>
+      )}
       <Popover
-        id={id}
         open={open}
         anchorEl={anchorEl}
         onClose={() => handleClose()}
         anchorOrigin={anchorOrigin}
         transformOrigin={transformOrigin}
+        aria-labelledby={id}
       >
         <div className={classes.popoverContent}>
           <ReportFormattingOptions config={config} setConfig={setConfig} />
           <Grid container justify="flex-end">
-            <Button onClick={() => handleClose()}>Close</Button>
-            {runButton && (
-              <Button onClick={() => history.push(`${match.url}/report/pl`)}>
+            <Button onClick={handleClose}>Close</Button>
+            {onRunHref && (
+              <Button href={onRunHref}>
                 Run
               </Button>
             )}
@@ -198,7 +213,7 @@ ReportConfigurePopover.propTypes = {
   anchorOrigin: PropTypes.object,
   transformOrigin: PropTypes.object,
   label: PropTypes.bool,
-  runButton: PropTypes.bool,
+  onRunHref: PropTypes.string,
 }
 
 const mapStateToProps = stores => ({
@@ -207,6 +222,5 @@ const mapStateToProps = stores => ({
 })
 
 export default compose(
-  withRouter,
   inject(mapStateToProps)
 )(ReportConfigurePopover)

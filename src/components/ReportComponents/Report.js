@@ -1,17 +1,16 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { withStyles } from '@material-ui/core/styles'
+import { makeStyles } from '@material-ui/styles'
 import ReportHeaderRow from './ReportHeaderRow'
 import { Provider } from './ReportConfigContext'
 
-const styles = () => ({
+const useStyles = makeStyles(theme => ({
   root: {
     overflow: 'auto',
   },
-})
+}))
 
 function Report ({
-  classes,
   children,
   startPeriod,
   labels,
@@ -19,12 +18,14 @@ function Report ({
   columnWidth = 100,
   config,
 }) {
+  const classes = useStyles()
   const settings = {
     columnWidth,
     startPeriod,
     currency,
     config,
   }
+
   return (
     <Provider value={settings}>
       <div className={classes.root}>
@@ -36,7 +37,6 @@ function Report ({
 }
 
 Report.propTypes = {
-  classes: PropTypes.object.isRequired,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node,
@@ -48,4 +48,4 @@ Report.propTypes = {
   config: PropTypes.object.isRequired,
 }
 
-export default withStyles(styles)(Report)
+export default Report

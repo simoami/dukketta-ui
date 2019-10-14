@@ -7,6 +7,9 @@ import EmptyState from 'components/EmptyState'
 import BrokenReportImage from 'components/SvgIcons/BrokenReport'
 import Report from 'components/ReportComponents/Report'
 import ReportItem from 'components/ReportComponents/ReportItem'
+import ReportHeader from 'components/ReportComponents/ReportHeader'
+import ReportFooter from 'components/ReportComponents/ReportFooter'
+import { FormattedDate } from 'react-intl'
 
 const styles = () => ({
   root: {
@@ -63,20 +66,36 @@ class PLReport extends React.Component {
     } = this.props
     const entries = report.data
     const labels = report.dataLabels
+    const date = new Date(`${report.date}.000Z`)
+    const duration = Math.round(report.duration / 10) / 100
+    const range =
+      labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]]
 
     return (
-      <Report
-        startPeriod={startPeriod}
-        fiscalStartMonth={fiscalStartMonth}
-        labels={labels}
-        currency={currency}
-        period={period}
-        config={config}
-      >
-        {entries.map((entry, index) => (
-          <ReportItem key={index} report={entry} />
-        ))}
-      </Report>
+      <>
+        <ReportHeader
+          subtitle="Profit & Loss"
+          meta={range.join(' — ')}
+          currency={currency}
+          config={config}
+        />
+        <Report
+          startPeriod={startPeriod}
+          fiscalStartMonth={fiscalStartMonth}
+          labels={labels}
+          currency={currency}
+          period={period}
+          config={config}
+        >
+          {entries.map((entry, index) => (
+            <ReportItem key={index} report={entry} />
+          ))}
+        </Report>
+        <ReportFooter>
+        Generated <FormattedDate value={date} format="report-date-time" /> in{' '}
+          {duration}s
+        </ReportFooter>
+      </>
     )
   }
 
@@ -84,8 +103,8 @@ class PLReport extends React.Component {
     const { classes, report, reportLoading, error } = this.props
 
     const emptyStateProps = {
-      header: 'Something went wrong :(',
-      description: 'Please try again.',
+      header: 'Something went wrong',
+      description: 'Please try again',
       image: <BrokenReportImage />,
       imageWidth: 80,
       imageHeight: 80,
