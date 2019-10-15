@@ -29,7 +29,7 @@ export const fieldToCheckbox = ({
     ...field,
     // TODO handle indeterminate
     disabled: isSubmitting || disabled,
-    checked: field.value,
+    checked: Boolean(field.value),
     value: field.value ? 'checked' : '',
   }
 }

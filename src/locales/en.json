@@ -127,7 +127,9 @@
   "flows.loanForm.interestOnlyPayments": "Interest-Only Payments",
   "flows.loanForm.interestOnlyPayments.description": "Number of interest-only payments",
   "flows.loanForm.interestOnlyPaymentsSummary": "{payments, plural, =0 {None} one {1 payment} other {# payments}} {months, plural, =0 {} one {— 1 month} other {— # months}}",
-
+  "flows.loanForm.processAsFunding": "Process as funding",
+  "flows.loanForm.processAsFunding.description": "When toggled on, the flow is processed as giving a loan. This affects how the loan is represented in the reports",
+  
   "flows.addFlow.steps.selectSetting": "Select flow setting",
   "flows.addFlow.steps.configure": "Configure flow",
   "flows.addFlow.steps.review": "Review",

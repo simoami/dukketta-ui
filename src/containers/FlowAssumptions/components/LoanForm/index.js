@@ -17,10 +17,11 @@ import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import FormControl from '@material-ui/core/FormControl'
 import InputLabel from '@material-ui/core/InputLabel'
 import FormGroup from '@material-ui/core/FormGroup'
-import { fieldToTextField, fieldToSlider } from 'core/helpers/form'
+import { fieldToTextField, fieldToSlider, fieldToCheckbox } from 'core/helpers/form'
 import { useDebounce } from 'core/helpers/hooks'
 import HelpIcon from 'components/HelpIcon'
 import Slider from 'components/Slider'
+import Switch from 'components/Switch'
 import NotificationBar from 'components/NotificationBar'
 import LoanPreview from './LoanPreview'
 
@@ -67,6 +68,13 @@ const useStyles = makeStyles(theme => ({
   slider: {
     width: 'calc(100% - 8px)',
     marginLeft: 4,
+  },
+  formControlLabel: {
+    marginLeft: 0,
+    width: '100%',
+  },
+  formControlSwitch: {
+    marginLeft: -theme.spacing(1.5),
   },
 }))
 const frequency = [
@@ -402,6 +410,37 @@ const LoanForm = ({
                     )}
                   </Field>
                 </Grid>
+
+                <Grid item xs={12}>
+                  <Field name="loanData.processAsFunding">
+                    {props => (
+                      <FormControl id="process-as-funding" fullWidth margin="none" component="fieldset">
+                        <InputLabel shrink className={classes.inputLabel}>
+                          <>
+                            <FormattedMessage id="flows.loanForm.processAsFunding" />
+                            <HelpIcon
+                              placement="right"
+                              text={
+                                <FormattedMessage id="flows.loanForm.processAsFunding.description" />
+                              }
+                            />
+                          </>
+                        </InputLabel>
+                        <FormGroup>
+                          <Switch
+                            className={classes.formControlSwitch}
+                            edge="end"
+                            inputProps={{
+                              'aria-labelledby': 'process-as-funding',
+                            }}
+                            {...fieldToCheckbox(props)}
+                          />
+                        </FormGroup>
+                      </FormControl>
+                    )}
+                  </Field>
+                </Grid>
+
               </Grid>
             </Collapse>
             <Chip
