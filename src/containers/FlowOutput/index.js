@@ -109,6 +109,7 @@ const FlowOutput = ({ flow, flowId }) => {
                       startYear={startYear}
                     />
                     <ReportConfigurePopover
+                      icon
                       anchorOrigin={{
                         vertical: 'bottom',
                         horizontal: 'right',
@@ -117,8 +118,6 @@ const FlowOutput = ({ flow, flowId }) => {
                         vertical: 'top',
                         horizontal: 'right',
                       }}
-                      label={false}
-                      runButton={false}
                     />
                   </Toolbar>
 

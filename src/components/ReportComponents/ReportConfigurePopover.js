@@ -150,7 +150,7 @@ const ReportConfigurePopover = ({
     vertical: 'top',
     horizontal: 'center',
   },
-  label = true,
+  icon,
   config,
   setConfig,
   match,
@@ -167,7 +167,7 @@ const ReportConfigurePopover = ({
 
   return (
     <>
-      {label ? (
+      {!icon ? (
         <Button
           id={id}
           onClick={handleOpenMenu}
@@ -212,7 +212,7 @@ const ReportConfigurePopover = ({
 ReportConfigurePopover.propTypes = {
   anchorOrigin: PropTypes.object,
   transformOrigin: PropTypes.object,
-  label: PropTypes.bool,
+  icon: PropTypes.bool,
   onRunHref: PropTypes.string,
 }
 
