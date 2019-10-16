@@ -144,12 +144,24 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
     <Observer>
       {() => (
         <div className={cn(classes.root, className)}>
+          <Button
+            className={cn(classes.button, {
+              active: !!anchorEl,
+            })}
+            aria-controls="profile-menu"
+            aria-haspopup="true"
+            aria-label={`profile menu for ${fullName}`}
+            onClick={handleClick}
+          >
+            <div className={classes.avatar}>{initials}</div>
+            <ExpandMoreIcon className={classes.twisty} />
+          </Button>
           <Menu
+            id="profile-menu"
             classes={{ paper: classes.menu }}
             MenuListProps={{ disablePadding: true, dense: true, className: classes.menuList }}
             anchorEl={anchorEl}
             open={Boolean(anchorEl)}
-            disableAutoFocusItem
             onClose={handleClose}
             anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
             getContentAnchorEl={null}
@@ -202,18 +214,6 @@ const ProfileMenuIcon = ({ className, profile, logout }) => {
               <FormattedMessage id="navigation.logout.title" />
             </MenuItem>
           </Menu>
-
-          <Button
-            className={cn(classes.button, {
-              active: !!anchorEl,
-            })}
-            aria-owns={open ? 'menu-appbar' : null}
-            aria-haspopup="true"
-            onClick={handleClick}
-          >
-            <div className={classes.avatar}>{initials}</div>
-            <ExpandMoreIcon className={classes.twisty} />
-          </Button>
         </div>
       )}
     </Observer>

@@ -158,6 +158,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
               {/* <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} /> */}
               {/* <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} /> */}
               <ReportConfigurePopover
+                icon
                 anchorOrigin={{
                   vertical: 'bottom',
                   horizontal: 'right',
@@ -166,8 +167,6 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
                   vertical: 'top',
                   horizontal: 'right',
                 }}
-                label={false}
-                runButton={false}
               />
             </Toolbar>
             <CardContent
