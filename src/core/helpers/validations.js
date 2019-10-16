@@ -105,6 +105,8 @@ export const LoanDataSchema = Yup.object({
   interestOnlyPeriod: Yup.number()
     .min(0)
     .default(0),
+  processAsFunding: Yup.bool()
+    .default(false),
 })
   .noUnknown()
   .test('loanData.interestOnlyPeriod', function (value) {
