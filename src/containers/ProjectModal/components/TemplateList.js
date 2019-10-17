@@ -39,6 +39,9 @@ const useStyles = makeStyles(theme => ({
   leftIcon: {
     marginRight: theme.spacing(2),
   },
+  danger: {
+    color: theme.palette.error.main,
+  },
 }))
 
 const TemplateList = ({
