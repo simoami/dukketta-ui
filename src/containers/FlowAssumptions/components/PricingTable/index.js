@@ -451,7 +451,7 @@ class PricingTable extends React.Component {
           onClose={viewStore.toggleFlowPricingContextMenu}
         >
           <MenuItem onClick={this.onShowAutofill}>Auto-fill...</MenuItem>
-          <Divider />
+          <Divider role="separator" aria-hidden="true" />
           <MenuItem onClick={this.onClearRowValues}>Clear values</MenuItem>
         </Menu>
 

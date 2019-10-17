@@ -186,6 +186,8 @@
   "account.password.repeatNewPassword": "Repeat New Password",
   "account.password.updatePassword": "Update Password",
 
+  "account.users.title": "Users",
+
   "login.title": "Log in to Dukketta",
   "login.email.label": "Email",
   "login.password.label": "Password",

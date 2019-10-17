@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { inject, observer } from 'mobx-react'
+import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import FieldDialog from 'components/FieldDialog'
 
@@ -18,17 +18,21 @@ const CreateFlowGroupDialog = ({
   }
 
   return (
-    <FieldDialog
-      title="Create New Group"
-      subheading="Please enter a name for the group"
-      confirmLabel="Create"
-      fullWidth
-      maxWidth="xs"
-      onConfirm={onConfirm}
-      onClose={viewStore.toggleCreateGroupDialog}
-      open={viewStore.isCreateGroupDialogShown}
-      {...props}
-    />
+    <Observer>
+      {() => (
+        <FieldDialog
+          title="Create New Group"
+          subheading="Please enter a name for the group"
+          confirmLabel="Create"
+          fullWidth
+          maxWidth="xs"
+          onConfirm={onConfirm}
+          onClose={viewStore.toggleCreateGroupDialog}
+          open={viewStore.isCreateGroupDialogShown}
+          {...props}
+        />
+      )}
+    </Observer>
   )
 }
 
@@ -44,6 +48,5 @@ const mapStateToProps = stores => ({
 })
 
 export default compose(
-  inject(mapStateToProps),
-  observer
+  inject(mapStateToProps)
 )(CreateFlowGroupDialog)

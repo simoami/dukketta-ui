@@ -241,7 +241,7 @@ class Projects extends React.Component {
             <NoteAddIcon className={classes.leftIcon} />
             Copy to Template...
           </MenuItem>
-          <Divider />
+          <Divider role="separator" aria-hidden="true" />
           <MenuItem onClick={() => viewStore.toggleDeleteProjectPrompt()}>
             <DeleteIcon className={classes.leftIcon} />
             Remove
@@ -262,7 +262,7 @@ class Projects extends React.Component {
             <EditIcon className={classes.leftIcon} />
             Edit
           </MenuItem>
-          <Divider />
+          <Divider role="separator" aria-hidden="true" />
           <MenuItem onClick={() => viewStore.toggleDeleteEntityPrompt()}>
             <DeleteIcon className={classes.leftIcon} />
             Remove

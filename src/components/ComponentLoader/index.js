@@ -2,6 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import CircularProgress from '@material-ui/core/CircularProgress'
 import { withStyles } from '@material-ui/core/styles'
+import ErrorBoundary from 'components/ErrorBoundary'
 
 const styles = () => ({
   root: {
@@ -18,8 +19,9 @@ const ComponentLoader = ({ isLoading, error, pastDelay, classes }) => {
     return pastDelay ? <CircularProgress color="primary" className={classes.root} /> : null
   }
   if (error) {
+    console.error(error)
     return (
-      <div>Sorry, there was a problem loading the view.</div>
+      <ErrorBoundary error={error} />
     )
   }
   return null

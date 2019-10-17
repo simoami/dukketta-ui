@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
-import { withStyles } from '@material-ui/core/styles'
-import classnames from 'classnames'
+import { makeStyles } from '@material-ui/styles'
+import cn from 'classnames'
 import ScrollView from 'components/ScrollView'
 
 /* component styles */
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     height: '100%',
     flexGrow: 1,
@@ -28,45 +28,38 @@ const styles = theme => ({
     boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
     zIndex: 1,
   },
-})
+}))
 
-class Content extends React.PureComponent {
-  state = {
-    hasShadow: false,
-  };
+const Content = ({ children, topToolbar, ...props }) => {
+  const classes = useStyles()
+  const [shadow, setShadow] = useState(false)
+  const hasShadow = topToolbar && shadow
 
-  onScroll = (pos) => {
+  const onScroll = useCallback((pos) => {
     const hasShadow = pos > 0
-    if (this.props.topToolbar && this.state.hasShadow !== hasShadow) {
-      this.setState({ hasShadow })
+    if (topToolbar && shadow !== hasShadow) {
+      setShadow(hasShadow)
     }
-  };
+  })
 
-  render () {
-    const { children, classes, topToolbar, ...props } = this.props
-
-    const hasShadow = topToolbar && this.state.hasShadow
-
-    return (
-      <main className={classes.root} {...props}>
-        <div className={classes.toolbar} />
-        {topToolbar &&
-          <div className={classnames({ [classes.toolbar]: true, [classes.shadow]: hasShadow })}>
-            {topToolbar}
-          </div>}
-        <ScrollView className={classes.scrollView} onScroll={this.onScroll}>
-          {children}
-        </ScrollView>
-      </main>
-    )
-  }
+  return (
+    <main className={classes.root} {...props}>
+      <div className={classes.toolbar} />
+      {topToolbar &&
+        <div className={cn({ [classes.toolbar]: true, [classes.shadow]: hasShadow })}>
+          {topToolbar}
+        </div>}
+      <ScrollView className={classes.scrollView} onScroll={onScroll}>
+        {children}
+      </ScrollView>
+    </main>
+  )
 }
 
 Content.propTypes = {
-  classes: PropTypes.object.isRequired,
   topToolbar: PropTypes.object,
 }
 
 Content.defaultProps = {}
 
-export default withStyles(styles)(Content)
+export default Content
