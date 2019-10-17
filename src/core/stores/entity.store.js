@@ -28,7 +28,9 @@ export default class EntityStore {
     this.error = null
 
     try {
-      const res = await EntityService.list(projectId)
+      const res = await EntityService.list(projectId, {
+        sort: 'createdAt',
+      })
       const {
         data: { entities },
       } = res
