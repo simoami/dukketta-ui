@@ -1,8 +1,8 @@
 import ApiService from './api.service'
 
-export function list (parentId) {
+export function list (parentId, params) {
   return ApiService.getCached(
-    `/entities/${parentId}/groups?include=flows`
+    `/entities/${parentId}/groups`, { params: { include: 'flows', ...params } }
   )
 }
 

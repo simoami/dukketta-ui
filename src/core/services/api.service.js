@@ -22,24 +22,24 @@ const ApiService = {
     axios.defaults.headers.common = {}
   },
 
-  get (resource) {
-    return axios.get(resource)
+  get (...args) {
+    return axios.get(...args)
   },
 
-  getCached (resource) {
-    return axios.get(resource)
+  getCached (...args) {
+    return axios.get(...args)
   },
 
-  post (resource, data) {
-    return axios.post(resource, data)
+  post (...args) {
+    return axios.post(...args)
   },
 
-  put (resource, data) {
-    return axios.put(resource, data)
+  put (...args) {
+    return axios.put(...args)
   },
 
-  delete (resource) {
-    return axios.delete(resource)
+  delete (...args) {
+    return axios.delete(...args)
   },
 
   /**

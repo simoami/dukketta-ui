@@ -1,7 +1,7 @@
 import ApiService from './api.service'
 
-export function list (parentId) {
-  return ApiService.getCached(`/groups/${parentId}/flows`)
+export function list (parentId, params) {
+  return ApiService.getCached(`/groups/${parentId}/flows`, { params })
 }
 
 export function get (id) {

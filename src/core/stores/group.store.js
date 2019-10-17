@@ -27,7 +27,9 @@ export default class GroupStore {
     this.busy = true
     this.error = null
     try {
-      const res = await GroupService.list(entityId)
+      const res = await GroupService.list(entityId, {
+        sort: 'createdAt',
+      })
       const {
         data: { groups },
       } = res

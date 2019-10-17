@@ -108,7 +108,7 @@ class EntityList extends React.Component {
             <EditIcon className={classes.leftIcon} />
             Rename
           </MenuItem>
-          <Divider />
+          <Divider role="separator" aria-hidden="true" />
           <MenuItem onClick={viewStore.toggleDeleteEntityPrompt}>
             <DeleteIcon className={classes.leftIcon} />
             Remove
@@ -132,7 +132,7 @@ class EntityList extends React.Component {
             <FileCopyIcon className={classes.leftIcon} />
             Duplicate
           </MenuItem>
-          <Divider />
+          <Divider role="separator" aria-hidden="true" />
           <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}>
             <DeleteIcon className={classes.leftIcon} />
             Remove

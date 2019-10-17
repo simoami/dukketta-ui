@@ -188,7 +188,7 @@ class DrawerMoreSection extends React.PureComponent {
       <DrawerSection title="More" disableGutters>
         <DrawerRow
           size="small"
-          primary={<FormattedMessage id="account.navigation.title" />}
+          primary={<FormattedMessage id="navigation.account.title" />}
           button
           component={AdapterNavLink}
           to="/account"
@@ -196,7 +196,7 @@ class DrawerMoreSection extends React.PureComponent {
         />
         <DrawerRow
           size="small"
-          primary={<FormattedMessage id="account.navigation.logout" />}
+          primary={<FormattedMessage id="navigation.logout.title" />}
           button
           onClick={this.onLogout}
         />

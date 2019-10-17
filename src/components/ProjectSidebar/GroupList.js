@@ -128,12 +128,12 @@ const GroupList = ({
               <AddIcon className={classes.leftIcon} />
               Add Flow
             </MenuItem>
-            <Divider />
+            <Divider role="separator" aria-hidden="true" />
             <MenuItem onClick={viewStore.toggleRenameGroupDialog}>
               <EditIcon className={classes.leftIcon} />
               Rename
             </MenuItem>
-            <Divider />
+            <Divider role="separator" aria-hidden="true" />
             <MenuItem onClick={viewStore.toggleDeleteGroupPrompt}>
               <DeleteIcon className={classes.leftIcon} />
               Remove
@@ -157,7 +157,7 @@ const GroupList = ({
               <FileCopyIcon className={classes.leftIcon} />
               Duplicate
             </MenuItem>
-            <Divider />
+            <Divider role="separator" aria-hidden="true" />
             <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}>
               <DeleteIcon className={classes.leftIcon} />
               Remove

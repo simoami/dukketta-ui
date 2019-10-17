@@ -484,7 +484,7 @@ const Seasonality = ({
             <MenuItem onClick={onFillZerosEqually}>
               Fill empty periods equally
             </MenuItem>
-            <Divider />
+            <Divider role="separator" aria-hidden="true" />
             <MenuItem onClick={onClearRowValues}>Clear values</MenuItem>
           </Menu>
         </div>

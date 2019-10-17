@@ -340,7 +340,7 @@ const GrowthTable = ({
             onClose={viewStore.toggleFlowGrowthContextMenu}
           >
             <MenuItem onClick={onShowAutofill}>Auto-fill...</MenuItem>
-            <Divider />
+            <Divider role="separator" aria-hidden="true" />
             <MenuItem onClick={onClearRowValues}>Clear values</MenuItem>
           </Menu>
 
