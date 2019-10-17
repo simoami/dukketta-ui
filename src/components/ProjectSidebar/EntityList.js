@@ -22,6 +22,9 @@ const styles = theme => ({
     marginRight: theme.spacing(2),
   },
   containerInDrag: {},
+  danger: {
+    color: theme.palette.error.main,
+  },
 })
 
 const mapStateToProps = stores => ({
@@ -109,9 +112,9 @@ class EntityList extends React.Component {
             Rename
           </MenuItem>
           <Divider role="separator" aria-hidden="true" />
-          <MenuItem onClick={viewStore.toggleDeleteEntityPrompt}>
+          <MenuItem className={classes.danger} onClick={viewStore.toggleDeleteEntityPrompt}>
             <DeleteIcon className={classes.leftIcon} />
-            Remove
+            Delete
           </MenuItem>
         </Menu>
 
@@ -133,9 +136,9 @@ class EntityList extends React.Component {
             Duplicate
           </MenuItem>
           <Divider role="separator" aria-hidden="true" />
-          <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}>
+          <MenuItem className={classes.danger} onClick={viewStore.toggleDeleteFlowPrompt}>
             <DeleteIcon className={classes.leftIcon} />
-            Remove
+            Delete
           </MenuItem>
         </Menu>
       </>

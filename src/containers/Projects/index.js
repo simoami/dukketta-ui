@@ -89,6 +89,9 @@ const styles = theme => ({
     marginTop: -12,
     marginLeft: -12,
   },
+  danger: {
+    color: theme.palette.error.main,
+  },
 })
 
 const mapStateToProps = stores => ({
@@ -242,9 +245,9 @@ class Projects extends React.Component {
             Copy to Template...
           </MenuItem>
           <Divider role="separator" aria-hidden="true" />
-          <MenuItem onClick={() => viewStore.toggleDeleteProjectPrompt()}>
+          <MenuItem className={classes.danger} onClick={() => viewStore.toggleDeleteProjectPrompt()}>
             <DeleteIcon className={classes.leftIcon} />
-            Remove
+            Delete
           </MenuItem>
         </Menu>
 
@@ -263,15 +266,15 @@ class Projects extends React.Component {
             Edit
           </MenuItem>
           <Divider role="separator" aria-hidden="true" />
-          <MenuItem onClick={() => viewStore.toggleDeleteEntityPrompt()}>
+          <MenuItem className={classes.danger} onClick={() => viewStore.toggleDeleteEntityPrompt()}>
             <DeleteIcon className={classes.leftIcon} />
-            Remove
+            Delete
           </MenuItem>
         </Menu>
 
         <ConfirmationDialog
-          title={`Remove '${viewStore.selectedName}'?`}
-          subheading="Are you sure you want to remove this item?"
+          title={`Delete '${viewStore.selectedName}'?`}
+          subheading="Are you sure you want to delete this project?"
           destructive
           open={viewStore.isDeleteProjectPromptShown}
           onClose={() => viewStore.toggleDeleteProjectPrompt()}
@@ -279,8 +282,8 @@ class Projects extends React.Component {
         />
 
         <ConfirmationDialog
-          title={`Remove '${viewStore.selectedName}'?`}
-          subheading="Are you sure you want to remove this item?"
+          title={`Delete '${viewStore.selectedName}'?`}
+          subheading="Are you sure you want to delete this entity?"
           destructive
           open={viewStore.isDeleteEntityPromptShown}
           onClose={() => viewStore.toggleDeleteEntityPrompt()}

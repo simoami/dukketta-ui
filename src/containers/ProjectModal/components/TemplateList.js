@@ -39,6 +39,9 @@ const useStyles = makeStyles(theme => ({
   leftIcon: {
     marginRight: theme.spacing(2),
   },
+  danger: {
+    color: theme.palette.error.main,
+  },
 }))
 
 const TemplateList = ({
@@ -146,15 +149,15 @@ const TemplateList = ({
             open={Boolean(templateContextMenuEl)}
             onClose={onMenuClose}
           >
-            <MenuItem onClick={viewStore.toggleDeleteProjectTemplatePrompt}>
+            <MenuItem className={classes.danger} onClick={viewStore.toggleDeleteProjectTemplatePrompt}>
               <DeleteIcon className={classes.leftIcon} />
-              Remove
+              Delete
             </MenuItem>
           </Menu>
           <ConfirmationDialog
-            title={`Remove '${contextMenuTemplate &&
+            title={`Delete '${contextMenuTemplate &&
               contextMenuTemplate.name}'?`}
-            subheading="Are you sure you want to remove this template?"
+            subheading="Are you sure you want to delete this template?"
             destructive
             open={viewStore.isDeleteProjectTemplatePromptShown}
             onClose={viewStore.toggleDeleteProjectTemplatePrompt}

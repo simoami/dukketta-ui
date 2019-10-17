@@ -23,6 +23,9 @@ const useStyles = makeStyles(theme => ({
     marginRight: theme.spacing(2),
   },
   containerInDrag: {},
+  danger: {
+    color: theme.palette.error.main,
+  },
 }))
 
 const GroupList = ({
@@ -134,9 +137,9 @@ const GroupList = ({
               Rename
             </MenuItem>
             <Divider role="separator" aria-hidden="true" />
-            <MenuItem onClick={viewStore.toggleDeleteGroupPrompt}>
+            <MenuItem className={classes.danger} onClick={viewStore.toggleDeleteGroupPrompt}>
               <DeleteIcon className={classes.leftIcon} />
-              Remove
+              Delete
             </MenuItem>
           </Menu>
 
@@ -158,9 +161,9 @@ const GroupList = ({
               Duplicate
             </MenuItem>
             <Divider role="separator" aria-hidden="true" />
-            <MenuItem onClick={viewStore.toggleDeleteFlowPrompt}>
+            <MenuItem className={classes.danger} onClick={viewStore.toggleDeleteFlowPrompt}>
               <DeleteIcon className={classes.leftIcon} />
-              Remove
+              Delete
             </MenuItem>
           </Menu>
         </>
