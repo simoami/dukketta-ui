@@ -1,7 +1,7 @@
 import ApiService from './api.service'
 
-export function list () {
-  return ApiService.getCached('/projects?include=entities')
+export function list (params) {
+  return ApiService.getCached('/projects', { params: { include: 'entities', ...params } })
 }
 
 export function get (id, options = {}) {

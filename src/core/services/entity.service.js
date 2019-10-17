@@ -1,7 +1,7 @@
 import ApiService from './api.service'
 
-export function list (parentId) {
-  return ApiService.getCached(`/projects/${parentId}/entities`)
+export function list (parentId, params) {
+  return ApiService.getCached(`/projects/${parentId}/entities`, { params })
 }
 
 export function get (id) {

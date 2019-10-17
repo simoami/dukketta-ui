@@ -27,7 +27,9 @@ export default class ProjectStore {
     this.error = null
 
     try {
-      const res = await ProjectService.list()
+      const res = await ProjectService.list({
+        sort: 'createdAt',
+      })
       const {
         data: { projects },
       } = res
