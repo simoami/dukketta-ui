@@ -17,7 +17,9 @@ class ErrorBoundary extends React.Component {
 
   getPageFromError (err) {
     const { response: { status } = {} } = err
-    if (status === 403) {
+    if (status === 401) {
+      return '401'
+    } else if (status === 403) {
       return '403'
     } else if (status === 404) {
       return '404'
@@ -31,6 +33,11 @@ class ErrorBoundary extends React.Component {
   }
 
   renderErrorPage = page => {
+    const loginUrl = `${__CONFIG__.publicUrl.replace(
+      '{subdomain}',
+      'app'
+    )}/login`
+
     let emptyStateProps = {
       header: 'Something wrong here :(',
       description:
@@ -40,6 +47,23 @@ class ErrorBoundary extends React.Component {
       imageHeight: 89,
     }
     switch (page) {
+      case '401':
+        emptyStateProps = {
+          ...emptyStateProps,
+          header: 'Forbidden',
+          description:
+            'You are not currently logged in. Please log in to access the app',
+          image: <ForbiddenImage />,
+          imageWidth: 170,
+          imageHeight: 90,
+          primaryAction: (
+            <Button variant="outlined" color="primary" href={loginUrl}>
+              Back to login
+            </Button>
+          ),
+        }
+        break
+
       case '403':
         emptyStateProps = {
           ...emptyStateProps,
