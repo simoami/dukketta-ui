@@ -2,13 +2,13 @@ import axios from 'axios'
 
 let loggingOut = false
 let tokenUpdater = null
-const tokenStatuses = {
-  expired: 'expired',
-  bad: 'bad',
-  incorrect: 'incorrect',
-  revoked: 'revoked',
-  badSignature: 'bad-signature',
-}
+// const tokenStatuses = {
+//   expired: 'expired',
+//   bad: 'bad',
+//   incorrect: 'incorrect',
+//   revoked: 'revoked',
+//   badSignature: 'bad-signature',
+// }
 
 const refreshTokenURL = '/auth/refresh'
 
@@ -88,7 +88,7 @@ const ApiService = {
         const isUnauthorized = error &&
           error.response &&
           error.response.status === 401
-        const needRefresh = isUnauthorized && true
+        const needRefresh = isUnauthorized
         // error.response.data &&
         // error.response.data.code === tokenStatuses.expired
         const isLogin = originalRequest.url.indexOf('/login') > -1
