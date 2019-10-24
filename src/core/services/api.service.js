@@ -1,6 +1,16 @@
 import axios from 'axios'
 
 let loggingOut = false
+let tokenUpdater = null
+// const tokenStatuses = {
+//   expired: 'expired',
+//   bad: 'bad',
+//   incorrect: 'incorrect',
+//   revoked: 'revoked',
+//   badSignature: 'bad-signature',
+// }
+
+const refreshTokenURL = '/auth/refresh'
 
 const ApiService = {
   _401interceptor: null,
@@ -8,6 +18,9 @@ const ApiService = {
     axios.defaults.baseURL = baseURL
     this.mount401Interceptor()
     this.setHeader()
+    this.refreshInstance = axios.create({
+      timeout: 1000,
+    })
   },
 
   setLogoutCb (cb) {
@@ -71,23 +84,52 @@ const ApiService = {
     this._401interceptor = axios.interceptors.response.use(
       response => response,
       async error => {
-        if (error.config.url.indexOf('/login') > -1) throw error
-        if (error.response.status === 401) {
+        const originalRequest = error.config
+        const isUnauthorized = error &&
+          error.response &&
+          error.response.status === 401
+        const needRefresh = isUnauthorized
+        // error.response.data &&
+        // error.response.data.code === tokenStatuses.expired
+        const isLogin = originalRequest.url.indexOf('/login') > -1
+        // if error comes from login call, let it thru
+        if (isLogin || !isUnauthorized) {
+          throw error
+        }
+        // if error comes from 401 but not because a refresh is needed not let it thru
+        if (!needRefresh) {
           if (!loggingOut) {
             // prevent duplicate logouts
             loggingOut = true
-            // logout to clear token cookies
+            // call the logout callback to clear token cookies and go to the login page
             await this.logoutCb()
-            // reload allows current url to be captured
-            window.location.reload()
-            return
           }
-          // throw error;
+          return
         }
-        // If error was not 401 just reject as is
-        throw error
+
+        try {
+          await this.refreshToken(refreshTokenURL)
+          // workaround for https://github.com/axios/axios/issues/1628
+          originalRequest.baseURL = originalRequest.url
+          originalRequest.url = ''
+          return axios(originalRequest)
+        } catch (e) {
+          console.error(e)
+          this.logoutCb()
+          // throw error
+        }
       }
     )
+  },
+
+  async refreshToken (refreshTokenURL) {
+    if (!tokenUpdater) {
+      tokenUpdater = this.refreshInstance.post(refreshTokenURL)
+        .finally(() => {
+          tokenUpdater = null
+        })
+    }
+    return tokenUpdater
   },
 
   unmount401Interceptor () {

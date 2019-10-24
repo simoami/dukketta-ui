@@ -1,9 +1,9 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
-import { inject, observer } from 'mobx-react'
-import { withStyles } from '@material-ui/core/styles'
+import { inject, Observer } from 'mobx-react'
+import { compose } from 'recompose'
+import { makeStyles } from '@material-ui/styles'
 import { Link } from 'react-router-dom'
-// Components
 import Loadable from 'react-loadable'
 import Fade from '@material-ui/core/Fade'
 import Button from '@material-ui/core/Button'
@@ -21,6 +21,7 @@ import AddIcon from '@material-ui/icons/AddCircle'
 import BusinessIcon from '@material-ui/icons/Business'
 import ProjectTemplateModal from 'containers/ProjectTemplateModal'
 import Header from 'containers/Header'
+import ErrorBoundary from 'components/ErrorBoundary'
 import Content from 'components/Content'
 import ConfirmationDialog from 'components/ConfirmationDialog'
 import EmptyState from 'components/EmptyState'
@@ -40,7 +41,7 @@ const EntityModal = Loadable({
   loading: () => null,
 })
 
-const styles = theme => ({
+const useStyles = makeStyles(theme => ({
   root: {
     height: '100%',
     zIndex: 1,
@@ -92,7 +93,240 @@ const styles = theme => ({
   danger: {
     color: theme.palette.error.main,
   },
-})
+}))
+
+const Projects = ({ busy, projects, selectedItem, getAllProjects, viewStore, projectStore }) => {
+  const classes = useStyles()
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    loadData()
+    viewStore.hideLoadingMask()
+  }, [])
+
+  const loadData = async () => {
+    try {
+      await getAllProjects()
+    } catch (err) {
+      console.error(err)
+      setError(err)
+    }
+  }
+
+  const onShowCreateProject = () => {
+    viewStore.setSelected(null)
+    viewStore.toggleCreateProjectDialog()
+  }
+
+  const onShowEditProject = () => {
+    viewStore.toggleCreateProjectDialog()
+  }
+
+  const onShowCopyToTemplate = () => {
+    viewStore.toggleCreateProjectTemplateDialog()
+  }
+
+  const onShowEditEntity = () => {
+    viewStore.toggleCreateEntityDialog()
+  }
+
+  const onDeleteProject = () => {
+    projectStore.destroy(viewStore.selected)
+    viewStore.toggleDeleteProjectPrompt()
+  }
+
+  const onDeleteEntity = () => {
+    projectStore.deleteProjectEntity(viewStore.selected)
+    viewStore.toggleDeleteEntityPrompt()
+  }
+
+  const primaryAction = (
+    <Button
+      variant="contained"
+      color="primary"
+      onClick={onShowCreateProject}
+    >
+      Create A Project
+    </Button>
+  )
+  const secondaryAction = (
+    <Button
+      variant="outlined"
+      color="primary"
+      onClick={onShowCreateProject}
+    >
+      Sample Project
+    </Button>
+  )
+
+  const emptyStateProps = {
+    header: 'Create your first project',
+    description:
+      'To start building your financial model, you will need to create a new project. All your projects will be listed here.',
+    image: <NoProjectsImage />,
+    imageWidth: 167,
+    imageHeight: 82,
+    primaryAction,
+    secondaryAction,
+  }
+
+  return (
+    <Observer>
+      {() => (
+        <ErrorBoundary error={error}>
+          <div className={classes.root}>
+            <Header position="absolute" className={classes.appBar} noDrawer />
+
+            <Content
+              topToolbar={
+                <Toolbar className={classes.toolbar}>
+                  <Breadcrumbs style={{ flex: 1 }} aria-label="breadcrumb">
+                    <Typography
+                      color="textPrimary"
+                      variant="body2"
+                      className={classes.bcLink}
+                    >
+                      <BusinessIcon className={classes.bcIcon} />
+                  Projects
+                    </Typography>
+                  </Breadcrumbs>
+                  <Button color="primary" onClick={onShowCreateProject}>
+                    <AddIcon className={classes.iconLeft} />
+              Add Project
+                  </Button>
+                </Toolbar>
+              }
+            >
+              <div className={classes.content}>
+                <ProjectList projects={projects} />
+
+                {!projects.length && !busy && <EmptyState {...emptyStateProps} />}
+              </div>
+            </Content>
+
+            {projectStore.busy && (
+              <CircularProgress
+                color="inherit"
+                className={classes.buttonProgress}
+              />
+            )}
+
+            <Menu
+              MenuListProps={{ disablePadding: true, dense: true }}
+              anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+              getContentAnchorEl={null}
+              transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+              TransitionComponent={Fade}
+              anchorEl={viewStore.projectContextMenuEl}
+              open={viewStore.isProjectContextMenuShown}
+              onClose={() => viewStore.toggleProjectContextMenu()}
+            >
+              <MenuItem
+                onClick={() => viewStore.toggleProjectContextMenu()}
+                component={Link}
+                to={`/reports/project/${viewStore.selected &&
+            viewStore.selected.id}`}
+              >
+                <ReportIcon className={classes.leftIcon} />
+          View Reports
+              </MenuItem>
+              <MenuItem onClick={onShowEditProject}>
+                <EditIcon className={classes.leftIcon} />
+          Edit
+              </MenuItem>
+              <MenuItem onClick={onShowCopyToTemplate}>
+                <NoteAddIcon className={classes.leftIcon} />
+          Copy to Template...
+              </MenuItem>
+              <Divider role="separator" aria-hidden="true" />
+              <MenuItem className={classes.danger} onClick={() => viewStore.toggleDeleteProjectPrompt()}>
+                <DeleteIcon className={classes.leftIcon} />
+          Delete
+              </MenuItem>
+            </Menu>
+
+            <Menu
+              MenuListProps={{ disablePadding: true, dense: true }}
+              anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+              getContentAnchorEl={null}
+              transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+              TransitionComponent={Fade}
+              anchorEl={viewStore.entityContextMenuEl}
+              open={viewStore.isEntityContextMenuShown}
+              onClose={() => viewStore.toggleEntityContextMenu()}
+            >
+              <MenuItem onClick={onShowEditEntity}>
+                <EditIcon className={classes.leftIcon} />
+          Edit
+              </MenuItem>
+              <Divider role="separator" aria-hidden="true" />
+              <MenuItem className={classes.danger} onClick={() => viewStore.toggleDeleteEntityPrompt()}>
+                <DeleteIcon className={classes.leftIcon} />
+          Delete
+              </MenuItem>
+            </Menu>
+
+            <ConfirmationDialog
+              title={`Delete '${viewStore.selectedName}'?`}
+              subheading="Are you sure you want to delete this project?"
+              destructive
+              open={viewStore.isDeleteProjectPromptShown}
+              onClose={() => viewStore.toggleDeleteProjectPrompt()}
+              onConfirm={onDeleteProject}
+            />
+
+            <ConfirmationDialog
+              title={`Delete '${viewStore.selectedName}'?`}
+              subheading="Are you sure you want to delete this entity?"
+              destructive
+              open={viewStore.isDeleteEntityPromptShown}
+              onClose={() => viewStore.toggleDeleteEntityPrompt()}
+              onConfirm={onDeleteEntity}
+            />
+
+            <ProjectModal
+              fullWidth
+              project={viewStore.selected}
+              open={viewStore.isCreateProjectDialogShown}
+              onClose={() => viewStore.toggleCreateProjectDialog()}
+            />
+
+            <ProjectTemplateModal
+              fullWidth
+              project={viewStore.selected}
+              open={viewStore.isCreateTemplateProjectDialogShown}
+              onClose={() => viewStore.toggleCreateProjectTemplateDialog()}
+            />
+
+            <EntityModal
+              key={`entity-modal-${selectedItem && selectedItem.id}`}
+              fullWidth
+              entity={selectedItem}
+              projectId={selectedItem && selectedItem.projectId}
+            />
+
+            {/* <EntityModal */}
+            {/*  key={viewStore.selected && viewStore.selected.id} */}
+            {/*  fullWidth */}
+            {/*  entity={viewStore.selected} */}
+            {/*  open={viewStore.isCreateEntityDialogShown} */}
+            {/*  onClose={() => viewStore.toggleCreateEntityDialog()} */}
+            {/* /> */}
+          </div>
+        </ErrorBoundary>
+      )}
+    </Observer>
+  )
+}
+
+Projects.propTypes = {
+  busy: PropTypes.bool,
+  projects: PropTypes.arrayOf(PropTypes.object),
+  getAllProjects: PropTypes.func,
+  selectedItem: PropTypes.object,
+  viewStore: PropTypes.object.isRequired,
+  projectStore: PropTypes.object.isRequired,
+}
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
@@ -101,237 +335,8 @@ const mapStateToProps = stores => ({
   getAllProjects: stores.projectStore.getAll,
   projects: stores.projectStore.items,
   busy: stores.projectStore.busy,
-  createEntity: stores.entityStore.create,
-  updateEntity: stores.entityStore.update,
 })
 
-@inject(mapStateToProps)
-@observer
-class Projects extends React.Component {
-  componentDidMount () {
-    this.loadData()
-    this.props.viewStore.hideLoadingMask()
-  }
-
-  onShowCreateProject = () => {
-    this.props.viewStore.setSelected(null)
-    this.props.viewStore.toggleCreateProjectDialog()
-  };
-
-  onShowEditProject = () => {
-    this.props.viewStore.toggleCreateProjectDialog()
-  };
-
-  onShowCopyToTemplate = () => {
-    this.props.viewStore.toggleCreateProjectTemplateDialog()
-  };
-
-  onShowEditEntity = () => {
-    this.props.viewStore.toggleCreateEntityDialog()
-  };
-
-  loadData = () => {
-    this.props.getAllProjects()
-  };
-
-  onDeleteProject = () => {
-    const { viewStore, projectStore } = this.props
-    projectStore.destroy(viewStore.selected)
-    viewStore.toggleDeleteProjectPrompt()
-  };
-
-  onDeleteEntity = () => {
-    const { viewStore, projectStore } = this.props
-    projectStore.deleteProjectEntity(viewStore.selected)
-    viewStore.toggleDeleteEntityPrompt()
-  };
-
-  render () {
-    const { classes, projectStore, busy, projects, selectedItem, viewStore } = this.props
-
-    const primaryAction = (
-      <Button
-        variant="contained"
-        color="primary"
-        onClick={this.onShowCreateProject}
-      >
-        Create A Project
-      </Button>
-    )
-    const secondaryAction = (
-      <Button
-        variant="outlined"
-        color="primary"
-        onClick={this.onShowCreateProject}
-      >
-        Sample Project
-      </Button>
-    )
-
-    const emptyStateProps = {
-      header: 'Create your first project',
-      description:
-        'To start building your financial model, you will need to create a new project. All your projects will be listed here.',
-      image: <NoProjectsImage />,
-      imageWidth: 167,
-      imageHeight: 82,
-      primaryAction,
-      secondaryAction,
-    }
-
-    return (
-      <div className={classes.root}>
-        <Header position="absolute" className={classes.appBar} noDrawer />
-
-        <Content
-          topToolbar={
-            <Toolbar className={classes.toolbar}>
-              <Breadcrumbs style={{ flex: 1 }} aria-label="breadcrumb">
-                <Typography
-                  color="textPrimary"
-                  variant="body2"
-                  className={classes.bcLink}
-                >
-                  <BusinessIcon className={classes.bcIcon} />
-                  Projects
-                </Typography>
-              </Breadcrumbs>
-              <Button color="primary" onClick={this.onShowCreateProject}>
-                <AddIcon className={classes.iconLeft} />
-                Add Project
-              </Button>
-            </Toolbar>
-          }
-        >
-          <div className={classes.content}>
-            <ProjectList projects={projects} />
-
-            {!projects.length && !busy && <EmptyState {...emptyStateProps} />}
-          </div>
-        </Content>
-
-        {projectStore.busy && (
-          <CircularProgress
-            color="inherit"
-            className={classes.buttonProgress}
-          />
-        )}
-
-        <Menu
-          MenuListProps={{ disablePadding: true, dense: true }}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          getContentAnchorEl={null}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          TransitionComponent={Fade}
-          anchorEl={viewStore.projectContextMenuEl}
-          open={viewStore.isProjectContextMenuShown}
-          onClose={() => viewStore.toggleProjectContextMenu()}
-        >
-          <MenuItem
-            onClick={() => viewStore.toggleProjectContextMenu()}
-            component={Link}
-            to={`/reports/project/${viewStore.selected &&
-              viewStore.selected.id}`}
-          >
-            <ReportIcon className={classes.leftIcon} />
-            View Reports
-          </MenuItem>
-          <MenuItem onClick={this.onShowEditProject}>
-            <EditIcon className={classes.leftIcon} />
-            Edit
-          </MenuItem>
-          <MenuItem onClick={this.onShowCopyToTemplate}>
-            <NoteAddIcon className={classes.leftIcon} />
-            Copy to Template...
-          </MenuItem>
-          <Divider role="separator" aria-hidden="true" />
-          <MenuItem className={classes.danger} onClick={() => viewStore.toggleDeleteProjectPrompt()}>
-            <DeleteIcon className={classes.leftIcon} />
-            Delete
-          </MenuItem>
-        </Menu>
-
-        <Menu
-          MenuListProps={{ disablePadding: true, dense: true }}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          getContentAnchorEl={null}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          TransitionComponent={Fade}
-          anchorEl={viewStore.entityContextMenuEl}
-          open={viewStore.isEntityContextMenuShown}
-          onClose={() => viewStore.toggleEntityContextMenu()}
-        >
-          <MenuItem onClick={this.onShowEditEntity}>
-            <EditIcon className={classes.leftIcon} />
-            Edit
-          </MenuItem>
-          <Divider role="separator" aria-hidden="true" />
-          <MenuItem className={classes.danger} onClick={() => viewStore.toggleDeleteEntityPrompt()}>
-            <DeleteIcon className={classes.leftIcon} />
-            Delete
-          </MenuItem>
-        </Menu>
-
-        <ConfirmationDialog
-          title={`Delete '${viewStore.selectedName}'?`}
-          subheading="Are you sure you want to delete this project?"
-          destructive
-          open={viewStore.isDeleteProjectPromptShown}
-          onClose={() => viewStore.toggleDeleteProjectPrompt()}
-          onConfirm={this.onDeleteProject}
-        />
-
-        <ConfirmationDialog
-          title={`Delete '${viewStore.selectedName}'?`}
-          subheading="Are you sure you want to delete this entity?"
-          destructive
-          open={viewStore.isDeleteEntityPromptShown}
-          onClose={() => viewStore.toggleDeleteEntityPrompt()}
-          onConfirm={this.onDeleteEntity}
-        />
-
-        <ProjectModal
-          fullWidth
-          project={viewStore.selected}
-          open={viewStore.isCreateProjectDialogShown}
-          onClose={() => viewStore.toggleCreateProjectDialog()}
-          // onConfirm={this.onConfirmCreateEditProject}
-        />
-
-        <ProjectTemplateModal
-          fullWidth
-          project={viewStore.selected}
-          open={viewStore.isCreateTemplateProjectDialogShown}
-          onClose={() => viewStore.toggleCreateProjectTemplateDialog()}
-        />
-
-        <EntityModal
-          key={`entity-modal-${selectedItem && selectedItem.id}`}
-          fullWidth
-          entity={selectedItem}
-          projectId={selectedItem && selectedItem.projectId}
-        />
-
-        {/* <EntityModal */}
-        {/*  key={viewStore.selected && viewStore.selected.id} */}
-        {/*  fullWidth */}
-        {/*  entity={viewStore.selected} */}
-        {/*  open={viewStore.isCreateEntityDialogShown} */}
-        {/*  onClose={() => viewStore.toggleCreateEntityDialog()} */}
-        {/* /> */}
-      </div>
-    )
-  }
-}
-
-Projects.propTypes = {
-  classes: PropTypes.object.isRequired,
-  busy: PropTypes.bool,
-  getAllProjects: PropTypes.func,
-  createProject: PropTypes.func,
-  updateProject: PropTypes.func,
-  createEntity: PropTypes.func,
-  updateEntity: PropTypes.func,
-}
-
-export default withStyles(styles)(Projects)
+export default compose(
+  inject(mapStateToProps)
+)(Projects)
