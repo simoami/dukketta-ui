@@ -13,16 +13,10 @@ import DialogTitle from '@material-ui/core/DialogTitle'
 import Button from '@material-ui/core/Button'
 import IconButton from '@material-ui/core/IconButton'
 import CloseIcon from '@material-ui/icons/Close'
-import Grid from '@material-ui/core/Grid'
-import TextField from '@material-ui/core/TextField'
 import CircularProgress from '@material-ui/core/CircularProgress'
-import Checkbox from '@material-ui/core/Checkbox'
-import FormControlLabel from '@material-ui/core/FormControlLabel'
-import Typography from '@material-ui/core/Typography'
 import MemberSelector from 'components/MemberSelector'
 import EmptyState from 'components/EmptyState'
 import AllDoneImage from 'components/SvgIcons/EmptyStates/AllDone'
-import { green } from '@material-ui/core/colors'
 
 const useStyles = makeStyles(theme => ({
   buttonProgress: {

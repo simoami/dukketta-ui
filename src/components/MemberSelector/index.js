@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import cn from 'classnames'
 import { compose } from 'recompose'
@@ -14,10 +14,6 @@ import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
 import AddIcon from '@material-ui/icons/Add'
 import CheckIcon from '@material-ui/icons/Check'
 import Avatar from 'components/Avatar'
-import { green } from '@material-ui/core/colors'
-
-// import AvatarItemCell from 'components/Table/cells/AvatarItemCell'
-// import { List, AutoSizer } from 'react-virtualized'
 
 const useStyles = makeStyles(theme => ({
   container: {

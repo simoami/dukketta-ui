@@ -50,7 +50,8 @@ const Users = ({ users, getUsers }) => {
 }
 
 Users.propTypes = {
-
+  users: PropTypes.arrayOf(PropTypes.object),
+  getUsers: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
