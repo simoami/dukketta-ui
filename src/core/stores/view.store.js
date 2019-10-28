@@ -45,6 +45,7 @@ export default class ViewStore {
   @observable isAutofillGrowthDialogShown = false;
   @observable isDuplicateFlowDialogShown = false;
   @observable isSecurityProtectionDialogShown = false;
+  @observable isEditProjectMembersDialogShown = false;
 
   @observable isMobileDrawerOpen = false;
 
@@ -230,6 +231,11 @@ export default class ViewStore {
   @action toggleSecurityProtectionDialog = () => {
     this.toggleContextMenus()
     this.isSecurityProtectionDialogShown = !this.isSecurityProtectionDialogShown
+  };
+
+  @action toggleEditProjectMembersDialog = () => {
+    this.toggleContextMenus()
+    this.isEditProjectMembersDialogShown = !this.isEditProjectMembersDialogShown
   };
 
   @action toggleMobileDrawer = () => {

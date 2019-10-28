@@ -26,7 +26,6 @@ import NotificationBar from 'components/NotificationBar'
 import AddIcon from '@material-ui/icons/Add'
 import ErrorBoundary from 'components/ErrorBoundary'
 import MemberList from './components/MemberList'
-
 // import BusinessIcon from '@material-ui/icons/Business';
 
 const ProjectModal = Loadable({
@@ -35,9 +34,15 @@ const ProjectModal = Loadable({
   loading: () => null,
 })
 
-const EntityModal = Loadable({
+// const EntityModal = Loadable({
+//   loader: () =>
+//     import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+//   loading: () => null,
+// })
+
+const MemberModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+    import(/* webpackChunkName: "member-modal" */ 'components/MemberModal'),
   loading: () => null,
 })
 
@@ -164,6 +169,11 @@ const Project = ({
   const onShowEditProject = () => {
     viewStore.setSelected(project)
     viewStore.toggleCreateProjectDialog()
+  }
+
+  const onShowEditMembers = () => {
+    viewStore.setSelected(project)
+    viewStore.toggleEditProjectMembersDialog()
   }
 
   const onChangePublicStatus = (value, checked) => {
@@ -439,7 +449,7 @@ const Project = ({
                         color="primary"
                         size="small"
                         label={<AddIcon />}
-                        // onClick={onShowEditProject}
+                        onClick={onShowEditMembers}
                       />
                     </div>
                     <MemberList project={project} />
@@ -458,16 +468,23 @@ const Project = ({
 
           <ProjectModal
             fullWidth
-            project={selectedItem}
+            project={project}
             open={viewStore.isCreateProjectDialogShown}
             onClose={() => viewStore.toggleCreateProjectDialog()}
           />
 
-          <EntityModal
+          {/* <EntityModal
             key={`entity-modal-${selectedItem && selectedItem.id}`}
             fullWidth
             entity={selectedItem}
             projectId={projectId}
+          /> */}
+
+          <MemberModal
+            fullWidth
+            maxWidth="xs"
+            project={project}
+            open={viewStore.isEditProjectMembersDialogShown}
           />
         </div>
       )}

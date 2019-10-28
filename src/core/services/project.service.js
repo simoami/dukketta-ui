@@ -30,3 +30,7 @@ export function updateVisibility (data) {
     visible,
   })
 }
+
+export function addMembers (id, members) {
+  return ApiService.post(`/projects/${id}/members`, { members })
+}

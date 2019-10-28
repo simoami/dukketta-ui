@@ -30,7 +30,7 @@ const styles = theme => {
       maxWidth: wideContainerWidth,
     },
     narrowContainer: {
-      margin: '15vh auto',
+      margin: '3vh auto',
       textAlign: 'center',
       maxWidth: narrowContainerWidth,
     },
@@ -42,7 +42,13 @@ const styles = theme => {
       marginTop: 0,
       marginBottom: unit * 3,
     },
-    image: {
+    narrowImage: {
+      maxWidth: props => props.maxWidth,
+      maxHeight: props => props.maxHeight,
+      margin: `0 auto ${unit * 2}px`,
+      display: 'block',
+    },
+    wideImage: {
       maxWidth: props => props.maxWidth,
       maxHeight: props => props.maxHeight,
       margin: `0 auto ${unit * 4}px`,
@@ -72,6 +78,7 @@ const EmptyState = ({
   isLoading,
   ...props
 }) => {
+  const isNarrow = size === 'narrow'
   const actionsContainer =
     primaryAction || secondaryAction || isLoading ? (
       <div className={classes.actionsContainer}>
@@ -88,7 +95,10 @@ const EmptyState = ({
   let image = null
   if (imageProp && React.isValidElement(imageProp)) {
     image = React.cloneElement(imageProp, {
-      className: classNames(classes.image, imageProp.props.className),
+      className: classNames(imageProp.props.className, {
+        [classes.narrowImage]: isNarrow,
+        [classes.wideImage]: !isNarrow,
+      }),
       style: {
         width: imageWidth,
         height: imageHeight,
@@ -101,7 +111,7 @@ const EmptyState = ({
   return (
     <div
       className={
-        size === 'narrow' ? classes.narrowContainer : classes.wideContainer
+        isNarrow ? classes.narrowContainer : classes.wideContainer
       }
       {...props}
     >

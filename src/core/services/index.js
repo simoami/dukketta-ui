@@ -1,5 +1,6 @@
 import * as AccountService from './account.service'
 import * as UserService from './user.service'
+import * as MemberService from './member.service'
 import * as DashboardService from './dashboard.service'
 import * as ProjectService from './project.service'
 import * as EntityService from './entity.service'
@@ -19,6 +20,7 @@ export {
   ApiService,
   AccountService,
   UserService,
+  MemberService,
   DashboardService,
   ProjectService,
   EntityService,

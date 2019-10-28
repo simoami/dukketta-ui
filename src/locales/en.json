@@ -24,6 +24,7 @@
   "common.actions.resend": "Resend",
   "common.actions.reset": "Reset",
   "common.actions.save": "Save",
+  "common.actions.add": "Add",
   "common.actions.saveContinue": "Save & Continue",
   "common.labels.name": "Name",
   "common.labels.description": "Description",
@@ -160,7 +161,9 @@
   "project.currencies.usd": "USD - US Dollars",
   "project.currencies.eur": "EUR - Euros",
   "project.fiscalStartMonth": "Fiscal Start Month",
-
+  "project.makePublic": "Make this project public",
+  "project.members.addSelected": "Add {count, plural, one {1 user} other {# users}}",
+  
   "account.profile.section.aboutMe": "About Me",
   "account.profile.section.myPreferences": "My Preferences",
   "account.profile.section.verifyAccount": "Account Verification",

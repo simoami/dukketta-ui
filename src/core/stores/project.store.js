@@ -221,4 +221,24 @@ export default class ProjectStore {
       project.entities.replace(project.entities.filter(e => e.id !== entityId))
     }
   }
+
+  @action
+  addMembers = async (project, members) => {
+    this.busy = true
+    this.error = null
+    try {
+      const res = await ProjectService.addMembers(project.id, members)
+      const {
+        data: { members: added },
+      } = res
+      this.notificationStore.info(`${added.length} members added to ${project.name}`)
+      return members
+    } catch (err) {
+      runInAction(() => (this.error = err))
+      this.notificationStore.error(err.message)
+      throw err
+    } finally {
+      runInAction(() => (this.busy = false))
+    }
+  };
 }

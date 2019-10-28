@@ -4,6 +4,7 @@ import NotificationStore from './notification.store'
 import AuthStore from './auth.store'
 import AccountStore from './account.store'
 import UserStore from './user.store'
+import MemberStore from './member.store'
 import DashboardStore from './dashboard.store'
 import ProjectStore from './project.store'
 import ProjectTemplateStore from './project-template.store'
@@ -21,6 +22,7 @@ configure({ enforceActions: 'always' })
 export const viewStore = new ViewStore()
 export const notificationStore = new NotificationStore()
 export const userStore = new UserStore(notificationStore)
+export const memberStore = new MemberStore(notificationStore)
 export const authStore = new AuthStore(userStore, notificationStore)
 export const accountStore = new AccountStore(authStore, notificationStore)
 export const dashboardStore = new DashboardStore(authStore, notificationStore)
