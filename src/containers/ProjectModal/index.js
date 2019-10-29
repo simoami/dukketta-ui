@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { numberRange, omit } from 'core/helpers/common'
-import { fieldToTextField } from 'core/helpers/form'
+import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
 import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl'
 import { Formik, Form, Field } from 'formik'
 import { compose } from 'recompose'
@@ -16,6 +16,8 @@ import DialogTitle from '@material-ui/core/DialogTitle'
 import Button from '@material-ui/core/Button'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
+import Checkbox from '@material-ui/core/Checkbox'
+import FormControlLabel from '@material-ui/core/FormControlLabel'
 import CircularProgress from '@material-ui/core/CircularProgress'
 import MenuItem from '@material-ui/core/MenuItem'
 import Typography from '@material-ui/core/Typography'
@@ -23,13 +25,17 @@ import MonthField from 'components/MonthField'
 import { ProjectSchema } from 'core/helpers/validations'
 import TemplateList from './components/TemplateList'
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles(theme => ({
   buttonProgress: {
     position: 'absolute',
     top: '50%',
     left: '50%',
     marginTop: -12,
     marginLeft: -12,
+  },
+  radioRow: {
+    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(1 / 2),
   },
 }))
 
@@ -243,6 +249,22 @@ const ProjectModal = ({
                         )}
                       </Field>
                     </Grid>
+                    {isNew && (
+                      <Grid item xs={12} md={6}>
+                        <Field name="public">
+                          {props => (
+                            <FormControlLabel
+                              className={classes.radioRow}
+                              value="true"
+                              control={<Checkbox {...fieldToCheckbox(props)} />}
+                              label={
+                                <FormattedMessage id="project.makePublic" />
+                              }
+                            />
+                          )}
+                        </Field>
+                      </Grid>
+                    )}
                   </Grid>
                 </DialogContent>
                 <DialogActions>
@@ -285,13 +307,15 @@ ProjectModal.propTypes = {
   project: PropTypes.object,
   open: PropTypes.bool,
   onClose: PropTypes.func.isRequired,
+  loadProjects: PropTypes.func.isRequired,
+  createProject: PropTypes.func.isRequired,
+  updateProject: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
   loadProjects: stores.projectStore.getAll,
   createProject: stores.projectStore.create,
   updateProject: stores.projectStore.update,
-  error: stores.projectStore.error,
 })
 
 export default compose(

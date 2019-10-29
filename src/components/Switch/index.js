@@ -17,6 +17,7 @@ const CustomSwitch = withStyles(theme => ({
   switchBase: {
     padding: theme.spacing(1.75),
     '&$checked': {
+      transform: 'translateX(14px)',
       color: theme.palette.common.white,
     },
     '&$checked + $track': {
@@ -47,7 +48,14 @@ const CustomSwitch = withStyles(theme => ({
     },
     '& $switchBase': {
       padding: theme.spacing(1.75),
+      '&$checked': {
+        transform: 'translateX(8px)',
+      },
     },
+  },
+  input: {
+    left: '-50%',
+    width: '150%',
   },
 }))(MuiSwitch)
 

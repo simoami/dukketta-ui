@@ -36,7 +36,7 @@ export function updateProfile (data) {
 }
 
 export function getById (id) {
-  return ApiService.getCached(`/users${id}`)
+  return ApiService.getCached(`/users/${id}`)
 }
 
 export async function register (user) {
@@ -73,4 +73,8 @@ export function resetPassword (password, token) {
 
 export function verifyEmail () {
   return ApiService.post('/users/verify')
+}
+
+export function list (params) {
+  return ApiService.getCached('/users', { params })
 }

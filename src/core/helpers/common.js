@@ -260,3 +260,41 @@ export function getQueryParam (name) {
   const idx = parts.indexOf(name)
   return idx > -1 ? parts[idx + 1] : undefined
 }
+
+/**
+ * Convert a string to a color. Useful for colored avatars
+ *
+ * @param str The string to generate the color from
+ * @param s The saturation of returned color: a number between 0 and 100
+ * @param l The lightness (l) of returned color: a number between 0 and 100
+ * @returns {string} The css color string in hsl format
+ *
+ * Example:
+ *
+ *     stringToHslColor('Simo Moujami', 30, 80);
+ *     // => hsl(98, 30%, 80%)
+ */
+export const stringToHslColor = (str = '', s, l) => {
+  let hash = 0
+  /* eslint-disable no-bitwise */
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash)
+  }
+  /* eslint-enable no-bitwise */
+  const h = Math.abs((hash * 8191) % 360)
+  return `hsl(${h}, ${s}%, ${l}%)`
+}
+
+/**
+ * Get first initials of each word concatenated together, max 2 letters.
+ * @param name
+ * @returns {string}
+ */
+export const getInitials = name =>
+  name
+    .split(' ')
+    .filter(w => w !== '')
+    .slice(0, 2)
+    .map(w => w[0])
+    .join('')
+    .toUpperCase()

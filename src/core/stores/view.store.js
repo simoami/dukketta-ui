@@ -14,6 +14,7 @@ export default class ViewStore {
   @observable breadcrumbEntitiesContextMenuEl = null;
   @observable seasonalityOptionsContextMenuShownEl = null;
   @observable projectTemplateContextMenuShownEl = null;
+  @observable memberContextMenuEl = null;
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
@@ -26,6 +27,7 @@ export default class ViewStore {
   @observable isBreadcrumbEntitiesContextMenuShown = false;
   @observable isSeasonalityOptionsContextMenuShown = false;
   @observable isProjectTemplateContextMenuShown = false;
+  @observable isMemberContextMenuShown = false;
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
@@ -45,6 +47,7 @@ export default class ViewStore {
   @observable isAutofillGrowthDialogShown = false;
   @observable isDuplicateFlowDialogShown = false;
   @observable isSecurityProtectionDialogShown = false;
+  @observable isEditProjectMembersDialogShown = false;
 
   @observable isMobileDrawerOpen = false;
 
@@ -147,6 +150,13 @@ export default class ViewStore {
     this.projectTemplateContextMenuShownEl = el
   };
 
+  @action toggleMemberContextMenu = (el) => {
+    const state = this.isMemberContextMenuShown
+    this.toggleContextMenus()
+    this.isMemberContextMenuShown = !state
+    this.memberContextMenuEl = el
+  };
+
   @action toggleDeleteProjectPrompt = () => {
     this.toggleContextMenus()
     this.isDeleteProjectPromptShown = !this.isDeleteProjectPromptShown
@@ -230,6 +240,11 @@ export default class ViewStore {
   @action toggleSecurityProtectionDialog = () => {
     this.toggleContextMenus()
     this.isSecurityProtectionDialogShown = !this.isSecurityProtectionDialogShown
+  };
+
+  @action toggleEditProjectMembersDialog = () => {
+    this.toggleContextMenus()
+    this.isEditProjectMembersDialogShown = !this.isEditProjectMembersDialogShown
   };
 
   @action toggleMobileDrawer = () => {

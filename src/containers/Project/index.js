@@ -20,10 +20,11 @@ import CardHeader from '@material-ui/core/CardHeader'
 import Avatar from '@material-ui/core/Avatar'
 import Divider from '@material-ui/core/Divider'
 import Typography from '@material-ui/core/Typography'
+import Tooltip from '@material-ui/core/Tooltip'
 import green from '@material-ui/core/colors/green'
+import AddIcon from '@material-ui/icons/Add'
 import DisplayField from 'components/DisplayField'
 import NotificationBar from 'components/NotificationBar'
-import AddIcon from '@material-ui/icons/Add'
 import ErrorBoundary from 'components/ErrorBoundary'
 import MemberList from './components/MemberList'
 
@@ -35,9 +36,15 @@ const ProjectModal = Loadable({
   loading: () => null,
 })
 
-const EntityModal = Loadable({
+// const EntityModal = Loadable({
+//   loader: () =>
+//     import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+//   loading: () => null,
+// })
+
+const MemberModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+    import(/* webpackChunkName: "member-modal" */ 'components/MemberModal'),
   loading: () => null,
 })
 
@@ -73,7 +80,6 @@ const useStyles = makeStyles(theme => ({
     width: 40,
     height: 40,
   },
-
   // bcBox: {
   //   padding: theme.spacing(1, 2)
   // },
@@ -164,6 +170,11 @@ const Project = ({
   const onShowEditProject = () => {
     viewStore.setSelected(project)
     viewStore.toggleCreateProjectDialog()
+  }
+
+  const onShowEditMembers = () => {
+    viewStore.setSelected(project)
+    viewStore.toggleEditProjectMembersDialog()
   }
 
   const onChangePublicStatus = (value, checked) => {
@@ -433,14 +444,17 @@ const Project = ({
                       <Typography className={classes.sectionTitle}>
                         Collaborators
                       </Typography>
-                      <Chip
-                        className={classes.editButton}
-                        variant="outlined"
-                        color="primary"
-                        size="small"
-                        label={<AddIcon />}
-                        // onClick={onShowEditProject}
-                      />
+                      <Tooltip placement="top" title={project && project.public ? 'Add more collaborators' : 'Make the project public to add contributers'}>
+                        <Chip
+                          className={classes.editButton}
+                          variant="outlined"
+                          color="primary"
+                          size="small"
+                          label={<AddIcon />}
+                          disabled={project ? !project.public : true}
+                          onClick={onShowEditMembers}
+                        />
+                      </Tooltip>
                     </div>
                     <MemberList project={project} />
                     <Typography variant="h6">Guests</Typography>
@@ -452,22 +466,29 @@ const Project = ({
 
           <RenameEntityDialog
             fieldValue={viewStore.selectedName}
-            id={selectedItem && selectedItem.id}
+            id={selectedItem && String(selectedItem.id)}
           />
           <DeleteEntityDialog item={selectedItem} />
 
           <ProjectModal
             fullWidth
-            project={selectedItem}
+            project={project}
             open={viewStore.isCreateProjectDialogShown}
             onClose={() => viewStore.toggleCreateProjectDialog()}
           />
 
-          <EntityModal
+          {/* <EntityModal
             key={`entity-modal-${selectedItem && selectedItem.id}`}
             fullWidth
             entity={selectedItem}
             projectId={projectId}
+          /> */}
+
+          <MemberModal
+            fullWidth
+            maxWidth="xs"
+            project={project}
+            open={viewStore.isEditProjectMembersDialogShown}
           />
         </div>
       )}

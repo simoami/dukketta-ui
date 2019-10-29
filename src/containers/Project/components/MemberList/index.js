@@ -7,6 +7,10 @@ import Typography from '@material-ui/core/Typography'
 import List from '@material-ui/core/List'
 // import CloseIcon from '@material-ui/icons/Close';
 import PersonIcon from '@material-ui/icons/Person'
+import Menu from '@material-ui/core/Menu'
+import MenuItem from '@material-ui/core/MenuItem'
+import Fade from '@material-ui/core/Fade'
+import DeleteIcon from '@material-ui/icons/Delete'
 import DrawerRow from 'components/Drawer/DrawerRow'
 
 const useStyles = makeStyles(theme => ({
@@ -26,19 +30,37 @@ const useStyles = makeStyles(theme => ({
   role: {
     marginLeft: theme.spacing(1),
   },
+  leftIcon: {
+    marginRight: theme.spacing(2),
+  },
+  danger: {
+    color: theme.palette.error.main,
+  },
 }))
 
-const MemberList = ({ project, onDelete }) => {
+const MemberList = ({ project, viewStore, getProjectById, removeMember, selectedItem }) => {
   const classes = useStyles()
+
+  const handleMemberContextMenu = member => e => {
+    viewStore.setSelected(member)
+    viewStore.toggleMemberContextMenu(e.currentTarget)
+  }
+
+  const handleRemoveMember = async () => {
+    viewStore.toggleMemberContextMenu()
+    await removeMember(project, selectedItem.id)
+    await getProjectById(project.id)
+  }
 
   return (
     <Observer>
       {() => (
-        <List>
-          {project &&
+        <>
+          <List>
+            {project &&
             project.members.map(m => (
               <DrawerRow
-                key={m.membershipId}
+                key={m.id}
                 primary={m.fullName}
                 icon={
                   <div className={classes.avatar}>
@@ -57,15 +79,15 @@ const MemberList = ({ project, onDelete }) => {
                     </Typography>
                   ),
                 } : {
-                  tooltip: 'Remove from project',
+                  tooltip: 'Options',
                   // className: 'show-on-hover',
                   // icon: CloseIcon,
-                  onClick: onDelete,
+                  onClick: handleMemberContextMenu(m),
                 }}
                 onClick={() => {}}
               />
 
-              // <ListItem key={m.membershipId} disableGutters divider>
+              // <ListItem key={m.id} disableGutters divider>
               //   <ListItemAvatar className={classes.avatarContainer}>
               //     <Avatar aria-label="Entity" className={classes.avatar}>
               //       <PersonIcon />
@@ -95,7 +117,22 @@ const MemberList = ({ project, onDelete }) => {
               //   </ListItemSecondaryAction>
               // </ListItem>
             ))}
-        </List>
+          </List>
+          <Menu
+            MenuListProps={{ disablePadding: true, dense: true }}
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+            TransitionComponent={Fade}
+            anchorEl={viewStore.memberContextMenuEl}
+            open={viewStore.isMemberContextMenuShown}
+            onClose={viewStore.toggleMemberContextMenu}
+          >
+            <MenuItem className={classes.danger} onClick={handleRemoveMember}>
+              <DeleteIcon className={classes.leftIcon} />
+              Remove
+            </MenuItem>
+          </Menu>
+        </>
       )}
     </Observer>
   )
@@ -103,10 +140,18 @@ const MemberList = ({ project, onDelete }) => {
 
 MemberList.propTypes = {
   project: PropTypes.object,
+  selectedItem: PropTypes.object,
+  getProjectById: PropTypes.func.isRequired,
+  removeMember: PropTypes.func.isRequired,
+  viewStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
+  selectedItem: stores.viewStore.selected,
+  getProjectById: stores.projectStore.getById,
+  removeMember: stores.projectStore.removeMember,
+  viewStore: stores.viewStore,
 })
 
 export default compose(inject(mapStateToProps))(MemberList)

@@ -321,6 +321,7 @@ theme = {
       },
       sizeLarge: {
         fontSize: '0.9rem',
+        padding: '0.9rem 2.4rem',
       },
     },
     MuiIconButton: {
@@ -348,6 +349,9 @@ theme = {
         // height: 'auto'
         paddingTop: theme.spacing(1),
         paddingBottom: theme.spacing(1),
+        '&$focusVisible': {
+          backgroundColor: fade(natural.gray, 0.12),
+        },
       },
     },
     MuiListItemIcon: {
@@ -495,6 +499,9 @@ theme = {
       },
       selected: {
         color: theme.palette.common.white,
+      },
+      dense: {
+        ...theme.typography.overline,
       },
     },
     MuiChip: {
