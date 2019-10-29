@@ -307,13 +307,15 @@ ProjectModal.propTypes = {
   project: PropTypes.object,
   open: PropTypes.bool,
   onClose: PropTypes.func.isRequired,
+  loadProjects: PropTypes.func.isRequired,
+  createProject: PropTypes.func.isRequired,
+  updateProject: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
   loadProjects: stores.projectStore.getAll,
   createProject: stores.projectStore.create,
   updateProject: stores.projectStore.update,
-  error: stores.projectStore.error,
 })
 
 export default compose(

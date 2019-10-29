@@ -20,12 +20,14 @@ import CardHeader from '@material-ui/core/CardHeader'
 import Avatar from '@material-ui/core/Avatar'
 import Divider from '@material-ui/core/Divider'
 import Typography from '@material-ui/core/Typography'
+import Tooltip from '@material-ui/core/Tooltip'
 import green from '@material-ui/core/colors/green'
+import AddIcon from '@material-ui/icons/Add'
 import DisplayField from 'components/DisplayField'
 import NotificationBar from 'components/NotificationBar'
-import AddIcon from '@material-ui/icons/Add'
 import ErrorBoundary from 'components/ErrorBoundary'
 import MemberList from './components/MemberList'
+
 // import BusinessIcon from '@material-ui/icons/Business';
 
 const ProjectModal = Loadable({
@@ -78,7 +80,6 @@ const useStyles = makeStyles(theme => ({
     width: 40,
     height: 40,
   },
-
   // bcBox: {
   //   padding: theme.spacing(1, 2)
   // },
@@ -443,14 +444,17 @@ const Project = ({
                       <Typography className={classes.sectionTitle}>
                         Collaborators
                       </Typography>
-                      <Chip
-                        className={classes.editButton}
-                        variant="outlined"
-                        color="primary"
-                        size="small"
-                        label={<AddIcon />}
-                        onClick={onShowEditMembers}
-                      />
+                      <Tooltip placement="top" title={project && project.public ? 'Add more collaborators' : 'Make the project public to add contributers'}>
+                        <Chip
+                          className={classes.editButton}
+                          variant="outlined"
+                          color="primary"
+                          size="small"
+                          label={<AddIcon />}
+                          disabled={project ? !project.public : true}
+                          onClick={onShowEditMembers}
+                        />
+                      </Tooltip>
                     </div>
                     <MemberList project={project} />
                     <Typography variant="h6">Guests</Typography>
@@ -462,7 +466,7 @@ const Project = ({
 
           <RenameEntityDialog
             fieldValue={viewStore.selectedName}
-            id={selectedItem && selectedItem.id}
+            id={selectedItem && String(selectedItem.id)}
           />
           <DeleteEntityDialog item={selectedItem} />
 

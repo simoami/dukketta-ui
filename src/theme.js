@@ -500,6 +500,9 @@ theme = {
       selected: {
         color: theme.palette.common.white,
       },
+      dense: {
+        ...theme.typography.overline,
+      },
     },
     MuiChip: {
       root: {

@@ -34,3 +34,7 @@ export function updateVisibility (data) {
 export function addMembers (id, members) {
   return ApiService.post(`/projects/${id}/members`, { members })
 }
+
+export function removeMember (id, memberId) {
+  return ApiService.delete(`/projects/${id}/members/${memberId}`)
+}

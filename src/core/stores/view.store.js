@@ -14,6 +14,7 @@ export default class ViewStore {
   @observable breadcrumbEntitiesContextMenuEl = null;
   @observable seasonalityOptionsContextMenuShownEl = null;
   @observable projectTemplateContextMenuShownEl = null;
+  @observable memberContextMenuEl = null;
 
   @observable isProjectContextMenuShown = false;
   @observable isEntityContextMenuShown = false;
@@ -26,6 +27,7 @@ export default class ViewStore {
   @observable isBreadcrumbEntitiesContextMenuShown = false;
   @observable isSeasonalityOptionsContextMenuShown = false;
   @observable isProjectTemplateContextMenuShown = false;
+  @observable isMemberContextMenuShown = false;
 
   @observable isDeleteProjectPromptShown = false;
   @observable isDeleteEntityPromptShown = false;
@@ -146,6 +148,13 @@ export default class ViewStore {
     this.toggleContextMenus()
     this.isProjectTemplateContextMenuShown = !state
     this.projectTemplateContextMenuShownEl = el
+  };
+
+  @action toggleMemberContextMenu = (el) => {
+    const state = this.isMemberContextMenuShown
+    this.toggleContextMenus()
+    this.isMemberContextMenuShown = !state
+    this.memberContextMenuEl = el
   };
 
   @action toggleDeleteProjectPrompt = () => {

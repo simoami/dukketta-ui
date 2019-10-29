@@ -59,7 +59,7 @@ const MemberModal = ({
   const [dirty, setDirty] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const count = selected.length
-  const productMembers = project ? project.members.map(m => m.membershipId) : []
+  const productMembers = project ? project.members.map(m => m.id) : []
   const selectableMembers = (members || []).filter(m => !productMembers.includes(m.id))
 
   const loadData = () =>
@@ -72,7 +72,7 @@ const MemberModal = ({
     if (open) {
       loadData()
       setSelected([])
-      // setSelected(project ? project.members.map(m => m.membershipId) : [])
+      // setSelected(project ? project.members.map(m => m.id) : [])
       setDirty(false)
       setIsSubmitting(false)
     }
