@@ -36,11 +36,11 @@ const ProjectModal = Loadable({
   loading: () => null,
 })
 
-// const EntityModal = Loadable({
-//   loader: () =>
-//     import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
-//   loading: () => null,
-// })
+const EntityModal = Loadable({
+  loader: () =>
+    import(/* webpackChunkName: "entity-modal" */ 'containers/EntityModal'),
+  loading: () => null,
+})
 
 const MemberModal = Loadable({
   loader: () =>
@@ -148,6 +148,7 @@ const Project = ({
   useEffect(() => {
     viewStore.hideLoadingMask()
   }, [])
+
   useEffect(() => {
     loadData(projectId)
   }, [projectId])
@@ -477,12 +478,12 @@ const Project = ({
             onClose={() => viewStore.toggleCreateProjectDialog()}
           />
 
-          {/* <EntityModal
-            key={`entity-modal-${selectedItem && selectedItem.id}`}
+          <EntityModal
+            key={`entity-modal-${selectedItem && String(selectedItem.id)}`}
             fullWidth
             entity={selectedItem}
             projectId={projectId}
-          /> */}
+          />
 
           <MemberModal
             fullWidth
