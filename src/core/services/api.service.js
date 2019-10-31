@@ -125,7 +125,7 @@ const ApiService = {
 
   async refreshToken (refreshTokenURL) {
     if (!tokenUpdater) {
-      tokenUpdater = this.refreshInstance.post(refreshTokenURL, { stateful: true })
+      tokenUpdater = this.refreshInstance.post(refreshTokenURL)
         .finally(() => {
           tokenUpdater = null
         })
