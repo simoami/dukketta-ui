@@ -168,15 +168,16 @@ class Table extends React.Component {
     // e.clipboardData.setData('text/plain', text);
   };
 
-  handlePaste = () => {
+  handlePaste = e => {
     // console.debug('handlePaste Called')
     // e.preventDefault()
     // const { topLeft } = this.state
 
     // const newRows = []
-    // const pasteData = defaultParsePaste(e.clipboardData.getData('text/plain'))
+    const pasteData = defaultParsePaste(e.clipboardData.getData('text/plain'))
 
-    // // console.debug('pasteData', pasteData)
+    /* eslint-disable no-console */
+    console.debug('pasteData', pasteData)
 
     // pasteData.forEach((/* row */) => {
     //   const rowData = {}
