@@ -22,7 +22,6 @@ const ApiService = {
     this.refreshInstance = axios.create({
       timeout: 1000,
     })
-    // this.refreshInstance.defaults.headers.common.mode = 'web'
   },
 
   setLogoutCb (cb) {
