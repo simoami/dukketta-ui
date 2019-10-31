@@ -16,11 +16,13 @@ const ApiService = {
   _401interceptor: null,
   init (baseURL) {
     axios.defaults.baseURL = baseURL
+    axios.defaults.headers.common['X-Access-Type'] = 'web'
     this.mount401Interceptor()
     this.setHeader()
     this.refreshInstance = axios.create({
       timeout: 1000,
     })
+    // this.refreshInstance.defaults.headers.common.mode = 'web'
   },
 
   setLogoutCb (cb) {
@@ -124,7 +126,7 @@ const ApiService = {
 
   async refreshToken (refreshTokenURL) {
     if (!tokenUpdater) {
-      tokenUpdater = this.refreshInstance.post(refreshTokenURL)
+      tokenUpdater = this.refreshInstance.post(refreshTokenURL, { stateful: true })
         .finally(() => {
           tokenUpdater = null
         })
