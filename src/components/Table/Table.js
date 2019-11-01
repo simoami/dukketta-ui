@@ -168,30 +168,31 @@ class Table extends React.Component {
     // e.clipboardData.setData('text/plain', text);
   };
 
-  handlePaste = (e) => {
+  handlePaste = e => {
     // console.debug('handlePaste Called')
-    e.preventDefault()
-    const { topLeft } = this.state
+    // e.preventDefault()
+    // const { topLeft } = this.state
 
-    const newRows = []
+    // const newRows = []
     const pasteData = defaultParsePaste(e.clipboardData.getData('text/plain'))
 
-    // console.debug('pasteData', pasteData)
+    /* eslint-disable no-console */
+    console.debug('pasteData', pasteData)
 
-    pasteData.forEach((/* row */) => {
-      const rowData = {}
-      // Merge the values from pasting and the keys from the columns
-      // columns.slice(topLeft.colIdx, topLeft.colIdx + row.length)
-      //   .forEach((col, j) => {
-      //     // Create the key-value pair for the row
-      //     rowData[col.key] = row[j];
-      //   });
-      // Push the new row to the changes
-      newRows.push(rowData)
-    })
-    // console.debug('newRows', newRows)
+    // pasteData.forEach((/* row */) => {
+    //   const rowData = {}
+    //   // Merge the values from pasting and the keys from the columns
+    //   // columns.slice(topLeft.colIdx, topLeft.colIdx + row.length)
+    //   //   .forEach((col, j) => {
+    //   //     // Create the key-value pair for the row
+    //   //     rowData[col.key] = row[j];
+    //   //   });
+    //   // Push the new row to the changes
+    //   newRows.push(rowData)
+    // })
+    // // console.debug('newRows', newRows)
 
-    this.updateRows(topLeft.rowIdx, newRows)
+    // this.updateRows(topLeft.rowIdx, newRows)
   };
 
   updateRows = (startIdx, newRows) => {

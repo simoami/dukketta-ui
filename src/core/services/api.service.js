@@ -16,6 +16,7 @@ const ApiService = {
   _401interceptor: null,
   init (baseURL) {
     axios.defaults.baseURL = baseURL
+    axios.defaults.headers.common['X-Access-Type'] = 'web'
     this.mount401Interceptor()
     this.setHeader()
     this.refreshInstance = axios.create({
