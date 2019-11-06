@@ -579,7 +579,7 @@ export default class FlowStore {
         id: 'funding',
         name: 'Funding',
         selectable: true,
-        flowType: 'inflow',
+        flowType: 'inflow,outflow',
         cashFlow: 'financing',
         profitLoss: '',
         balanceSheet: 'equity',
