@@ -77,7 +77,17 @@ const useStyles = makeStyles(theme => ({
     marginLeft: -theme.spacing(1.5),
   },
 }))
-const frequency = [
+const paymentFrequencies = [
+  { value: 12, label: 'Monthly' },
+  { value: 6, label: 'Bi-Monthly' },
+  { value: 4, label: 'Quarterly' },
+  { value: 3, label: 'Every 4 Months' },
+  { value: 2, label: 'Semi-Annually' },
+  { value: 1, label: 'Annually' },
+]
+
+const compoundFrequencies = [
+  { value: 0, label: 'No Compounding' },
   { value: 12, label: 'Monthly' },
   { value: 6, label: 'Bi-Monthly' },
   { value: 4, label: 'Quarterly' },
@@ -295,7 +305,7 @@ const LoanForm = ({
                       }}
                       {...fieldToTextField(props)}
                     >
-                      {frequency.map((f, i) => (
+                      {paymentFrequencies.map((f, i) => (
                         <MenuItem key={i + 1} value={f.value}>
                           {f.label}
                         </MenuItem>
@@ -333,7 +343,7 @@ const LoanForm = ({
                         }}
                         {...fieldToTextField(props)}
                       >
-                        {frequency.map((f, i) => (
+                        {compoundFrequencies.map((f, i) => (
                           <MenuItem key={i + 1} value={f.value}>
                             {f.label}
                           </MenuItem>

@@ -89,11 +89,11 @@ export const LoanDataSchema = Yup.object({
     .max(100)
     .default(0),
   paymentsPerYear: Yup.number()
-    .min(1)
+    .moreThan(0)
     .max(12)
     .default(12),
   compoundFrequency: Yup.number()
-    .min(1)
+    .min(0)
     .max(12)
     .default(12),
   extraPayment: Yup.number()
@@ -289,3 +289,10 @@ export const ProfileSchema = Yup.object({
   // currentMembership
   // memberships
 })
+
+export const InviteMembersSchema = Yup.object({
+  recipients: Yup.array(Yup.string().email()).ensure().min(1),
+  note: Yup.string().default(''),
+  addToExistingProjects: Yup.bool().default(false),
+  addToFutureProjects: Yup.bool().default(false),
+}).noUnknown()
