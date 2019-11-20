@@ -292,7 +292,21 @@ export const ProfileSchema = Yup.object({
 
 export const InviteMembersSchema = Yup.object({
   recipients: Yup.array(Yup.string().email()).ensure().min(1),
-  note: Yup.string().default(''),
   addToExistingProjects: Yup.bool().default(false),
   addToFutureProjects: Yup.bool().default(false),
+}).noUnknown()
+
+export const AccountSetupMemberSchema = Yup.object({
+  firstName: Yup.string()
+    .default('')
+    .required(),
+  lastName: Yup.string()
+    .default('')
+    .required(),
+  avatar: Yup.string().default(''),
+  password: Yup.string().required(),
+}).noUnknown()
+
+export const AccountSetupTeamSchema = Yup.object({
+  emails: Yup.array(Yup.string().email()).ensure().min(1),
 }).noUnknown()

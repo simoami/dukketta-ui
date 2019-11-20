@@ -49,12 +49,6 @@ const useStyles = makeStyles(theme => ({
   appBar: {
     zIndex: theme.zIndex.drawer + 1,
   },
-  toolbar: {
-    background: 'white',
-    boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
-    minHeight: theme.mixins.toolbar.minHeight,
-    paddingRight: theme.spacing(2),
-  },
   buttonProgress: {
     position: 'absolute',
     top: '50%',

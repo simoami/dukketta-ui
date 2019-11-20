@@ -10,22 +10,14 @@ import Dialog from '@material-ui/core/Dialog'
 import DialogContent from '@material-ui/core/DialogContent'
 import DialogActions from '@material-ui/core/DialogActions'
 import DialogTitle from '@material-ui/core/DialogTitle'
-import Button from '@material-ui/core/Button'
 import IconButton from '@material-ui/core/IconButton'
 import CloseIcon from '@material-ui/icons/Close'
-import CircularProgress from '@material-ui/core/CircularProgress'
+import Button from 'components/Button'
 import MemberSelector from 'components/MemberSelector'
 import EmptyState from 'components/EmptyState'
 import AllDoneImage from 'components/SvgIcons/EmptyStates/AllDone'
 
 const useStyles = makeStyles(theme => ({
-  buttonProgress: {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    marginTop: -12,
-    marginLeft: -12,
-  },
   radioRow: {
     marginTop: theme.spacing(1),
     marginBottom: theme.spacing(1 / 2),
@@ -150,16 +142,11 @@ const MemberModal = ({
                 type="submit"
                 fullWidth
                 size="large"
-                disabled={!dirty || isSubmitting}
+                busy={isSubmitting}
+                disabled={!dirty}
                 onClick={handleClick}
               >
-                {isSubmitting ? (
-                  <CircularProgress
-                    color="inherit"
-                    size={24}
-                    className={classes.buttonProgress}
-                  />
-                ) : <FormattedMessage id={count > 0 ? 'project.members.addSelected' : 'common.actions.add'} values={{ count }} />}
+                <FormattedMessage id={count > 0 ? 'project.members.addSelected' : 'common.actions.add'} values={{ count }} />
               </Button>
             </DialogActions>
           )}

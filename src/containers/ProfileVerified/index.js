@@ -74,7 +74,7 @@ class ProfileVerified extends Component {
       <div className={classes.root}>
         <Paper className={classes.frame} elevation={10}>
           <header>
-            <Logo />
+            <Logo dark />
           </header>
 
           <div className={classes.content}>

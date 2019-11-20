@@ -53,7 +53,7 @@ const AccountSelection = ({ viewStore, profile }) => {
       {() => (
         <Paper className={classes.frame} elevation={10}>
           <header className={classes.header}>
-            <Logo />
+            <Logo dark />
           </header>
           <div className={classes.content}>
             <Typography variant="h6" className={classes.title}>

@@ -52,8 +52,6 @@ const ConfirmationDialog = ({
     <Dialog
       open={!!open}
       onClose={onCloseFn}
-      aria-labelledby="alert-dialog-title"
-      aria-describedby="alert-dialog-description"
     >
       {/* <DialogTitle>{title}</DialogTitle> */}
       <DialogContent>

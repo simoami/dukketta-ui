@@ -27,6 +27,7 @@
   }
   .gradient {
     background: #fafafa;
+    overflow: hidden;
     //background: linear-gradient(135deg,#00b7ea,#8ca246);
     //filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#00b7ea",endColorstr="#8ca246",GradientType=1);
     //background:
@@ -39,7 +40,7 @@
     // 		linear-gradient(135deg, hsla(104, 95%, 47%, 1) 10%, hsla(104, 95%, 47%, 0) 80%),
     // 		linear-gradient(225deg, hsla(205, 95%, 50%, 1) 10%, hsla(205, 95%, 50%, 0) 80%),
     // 		linear-gradient(315deg, hsla(211, 99%, 44%, 1) 100%, hsla(211, 99%, 44%, 0) 70%);
-    background-attachment: fixed;
+    // background-attachment: fixed;
   }
   .overlay {
     //background: url(./triangles.png) 0 0 repeat;

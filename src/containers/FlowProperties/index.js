@@ -15,7 +15,7 @@ import { FlowSchema } from 'core/helpers/validations'
 // Components
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
-import Button from '@material-ui/core/Button'
+import Button from 'components/Button'
 import CircularProgress from '@material-ui/core/CircularProgress'
 import Divider from '@material-ui/core/Divider'
 import Typography from '@material-ui/core/Typography'
@@ -306,17 +306,10 @@ class FlowProperties extends React.Component {
                     variant="contained"
                     color="primary"
                     className={classes.button}
-                    disabled={!isValid || !dirty || isSubmitting}
+                    busy={isSubmitting}
+                    disabled={!isValid || !dirty}
                   >
-                    {!isSubmitting ? (
-                      <FormattedMessage id="common.actions.save" />
-                    ) : (
-                      <CircularProgress
-                        color="inherit"
-                        size={24}
-                        className={classes.buttonProgress}
-                      />
-                    )}
+                    <FormattedMessage id="common.actions.save" />
                   </Button>
                 </Grid>
               </Grid>

@@ -10,8 +10,7 @@ import { ProfileSchema } from 'core/helpers/validations'
 import { toJson } from 'core/helpers/common'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
-import Button from '@material-ui/core/Button'
-import CircularProgress from '@material-ui/core/CircularProgress'
+import Button from 'components/Button'
 import MenuItem from '@material-ui/core/MenuItem'
 import CheckCircleIcon from '@material-ui/icons/CheckCircle'
 
@@ -223,16 +222,9 @@ function Profile ({ profile, busy, getProfile, updateProfile, verifyEmail }) {
                       color="secondary"
                       onClick={onResend}
                       className={classes.button}
+                      busy={busy && action === 'resend'}
                     >
-                      {busy && action === 'resend' ? (
-                        <CircularProgress
-                          color="inherit"
-                          size={24}
-                          className={classes.buttonProgress}
-                        />
-                      ) : (
-                        <FormattedMessage id="account.profile.verifyAccount.resendLink" />
-                      )}
+                      <FormattedMessage id="account.profile.verifyAccount.resendLink" />
                     </Button>
                   </Grid>
                 )}
@@ -253,17 +245,10 @@ function Profile ({ profile, busy, getProfile, updateProfile, verifyEmail }) {
                     variant="contained"
                     color="primary"
                     className={classes.button}
-                    disabled={!isValid || !dirty || isSubmitting}
+                    busy={isSubmitting}
+                    disabled={!isValid || !dirty}
                   >
-                    {isSubmitting ? (
-                      <CircularProgress
-                        color="inherit"
-                        size={24}
-                        className={classes.buttonProgress}
-                      />
-                    ) : (
-                      <FormattedMessage id="common.actions.save" />
-                    )}
+                    <FormattedMessage id="common.actions.save" />
                   </Button>
                 </Grid>
               </Grid>
