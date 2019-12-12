@@ -7,8 +7,7 @@ import Step from '@material-ui/core/Step'
 import StepLabel from '@material-ui/core/StepLabel'
 import Divider from '@material-ui/core/Divider'
 import { FormattedMessage } from 'react-intl'
-import Button from '@material-ui/core/Button'
-import CircularProgress from '@material-ui/core/CircularProgress'
+import Button from 'components/Button'
 
 export const WizardContext = React.createContext()
 
@@ -155,17 +154,10 @@ function Wizard (props) {
                     color="primary"
                     variant="contained"
                     type="submit"
-                    disabled={!formik.isValid || formik.isSubmitting}
+                    busy={formik.isSubmitting}
+                    disabled={!formik.isValid}
                   >
-                    {!formik.isSubmitting ? (
-                      <FormattedMessage id="common.actions.create" />
-                    ) : (
-                      <CircularProgress
-                        color="inherit"
-                        size={24}
-                        className={classes.buttonProgress}
-                      />
-                    )}
+                    <FormattedMessage id="common.actions.create" />
                   </Button>
                 )}
               </ActionsWrapper>

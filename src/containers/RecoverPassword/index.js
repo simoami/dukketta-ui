@@ -5,9 +5,8 @@ import { Link, Redirect } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
 // Components
 import Paper from '@material-ui/core/Paper'
-import Button from '@material-ui/core/Button'
+import Button from 'components/Button'
 import TextField from '@material-ui/core/TextField'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import Typography from '@material-ui/core/Typography/Typography'
 import Logo from 'components/Logo'
 import NotificationBar from 'components/NotificationBar'
@@ -15,21 +14,12 @@ import NotificationBar from 'components/NotificationBar'
 import { styles } from './styles.scss'
 
 const styles1 = theme => ({
-  buttonProgress: {
-    color: theme.palette.common.white,
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    marginTop: -12,
-    marginLeft: -12,
-  },
 })
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   userStore: stores.userStore,
-  notificationStore: stores.notificationStore,
-  processing: stores.userStore.busy,
+  busy: stores.userStore.busy,
   error: stores.userStore.error,
 })
 @inject(mapStateToProps)
@@ -94,7 +84,7 @@ class RecoverPassword extends Component {
   };
 
   render () {
-    const { classes, userStore, error } = this.props
+    const { userStore, error } = this.props
     const { loading, loggedIn } = userStore
     const { email, emailError, submitted, processed } = this.state
 
@@ -107,7 +97,7 @@ class RecoverPassword extends Component {
       <div className={styles}>
         <Paper className="frame" elevation={10}>
           <header>
-            <Logo />
+            <Logo dark />
           </header>
           {error && (
             <NotificationBar
@@ -161,19 +151,12 @@ class RecoverPassword extends Component {
                   variant="contained"
                   color="primary"
                   size="large"
+                  busy={loading}
                   disabled={loading}
                   className="action-button mt20"
                   fullWidth
                 >
-                  {!loading ? (
-                    'Recover Password'
-                  ) : (
-                    <CircularProgress
-                      color="inherit"
-                      size={24}
-                      className={classes.buttonProgress}
-                    />
-                  )}
+                    Recover Password
                 </Button>
               </form>
             </div>
@@ -198,7 +181,10 @@ class RecoverPassword extends Component {
 }
 
 RecoverPassword.propTypes = {
-  classes: PropTypes.object.isRequired,
+  userStore: PropTypes.object.isRequired,
+  viewStore: PropTypes.object.isRequired,
+  busy: PropTypes.bool,
+  error: PropTypes.object,
 }
 
 export default withStyles(styles1)(RecoverPassword)

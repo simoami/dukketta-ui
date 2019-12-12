@@ -257,6 +257,13 @@ export const FlowSchema = Yup.object({
     )
   })
 
+export const FlowPropertiesSchema = Yup.object({
+  id: FlowSchema.fields.id,
+  name: FlowSchema.fields.name,
+  description: FlowSchema.fields.description,
+  startOffset: FlowSchema.fields.startOffset,
+})
+
 export const FlowModalSchema = Yup.object({
   flow: FlowSchema,
   selectedPreset: Yup.object().nullable(),
@@ -292,7 +299,21 @@ export const ProfileSchema = Yup.object({
 
 export const InviteMembersSchema = Yup.object({
   recipients: Yup.array(Yup.string().email()).ensure().min(1),
-  note: Yup.string().default(''),
   addToExistingProjects: Yup.bool().default(false),
   addToFutureProjects: Yup.bool().default(false),
+}).noUnknown()
+
+export const AccountSetupMemberSchema = Yup.object({
+  firstName: Yup.string()
+    .default('')
+    .required(),
+  lastName: Yup.string()
+    .default('')
+    .required(),
+  avatar: Yup.string().default(''),
+  password: Yup.string().required(),
+}).noUnknown()
+
+export const AccountSetupTeamSchema = Yup.object({
+  emails: Yup.array(Yup.string().email()).ensure().min(1),
 }).noUnknown()

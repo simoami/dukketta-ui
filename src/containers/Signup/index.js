@@ -6,31 +6,20 @@ import { withStyles } from '@material-ui/core/styles'
 import { FormattedMessage } from 'react-intl'
 // Components
 import Paper from '@material-ui/core/Paper'
-import Button from '@material-ui/core/Button'
 import TextField from '@material-ui/core/TextField'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import InputAdornment from '@material-ui/core/InputAdornment'
 import Typography from '@material-ui/core/Typography/Typography'
+import Button from 'components/Button'
 import NotificationBar from 'components/NotificationBar'
 import PasswordStrength from 'components/PasswordStrength'
 import Logo from 'components/Logo'
 /* component styles */
 import { styles } from './styles.scss'
 
-const styles1 = theme => ({
-  buttonProgress: {
-    color: theme.palette.common.white,
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    marginTop: -12,
-    marginLeft: -12,
-  },
-})
+const styles1 = theme => ({})
 
 const mapStateToProps = stores => ({
   userStore: stores.userStore,
-  notificationStore: stores.notificationStore,
   viewStore: stores.viewStore,
   registering: stores.userStore.registering,
   registered: stores.userStore.registered,
@@ -104,7 +93,7 @@ class SignupPage extends React.Component {
   };
 
   render () {
-    const { registering, registered, userStore, classes } = this.props
+    const { registering, registered, userStore } = this.props
     const { user, emailError, passwordError, firstNameError, lastNameError } = this.state
 
     // if registration is successful, take user to login
@@ -114,7 +103,7 @@ class SignupPage extends React.Component {
       <div className={styles}>
         <Paper className="frame" elevation={10}>
           <header>
-            <Logo />
+            <Logo dark />
           </header>
           {userStore.error &&
             <NotificationBar type="error" message={userStore.error} effect="scale" />}
@@ -194,11 +183,11 @@ class SignupPage extends React.Component {
                 variant="contained"
                 color="primary"
                 size="large"
-                disabled={registering}
+                busy={registering}
                 className="action-button mt20"
                 fullWidth
               >
-                {!registering ? 'Sign Up' : <CircularProgress color="inherit" size={24} className={classes.buttonProgress} />}
+                Sign Up
               </Button>
             </div>
           </form>
@@ -227,7 +216,11 @@ class SignupPage extends React.Component {
 // }
 
 SignupPage.propTypes = {
-  classes: PropTypes.object.isRequired,
+  userStore: PropTypes.object.isRequired,
+  viewStore: PropTypes.object.isRequired,
+  registering: PropTypes.bool,
+  registered: PropTypes.bool,
+  error: PropTypes.object,
 }
 
 export default withStyles(styles1)(SignupPage)

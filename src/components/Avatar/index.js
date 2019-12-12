@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import cn from 'classnames'
 import { makeStyles } from '@material-ui/styles'
 import Badge from '@material-ui/core/Badge'
 import CheckIcon from '@material-ui/icons/Check'
@@ -57,9 +57,9 @@ const useStyles = makeStyles(theme => ({
     borderRadius: 3,
   },
   primaryBadge: {
-    top: '90%',
-    left: -18,
-    right: 'initial',
+    padding: 0,
+    display: 'flex',
+    alignItems: 'center',
     border: `1px solid ${theme.palette.common.white}`,
     boxShadow: `0 0 2px ${theme.palette.common.white}`,
     opacity: 1,
@@ -69,8 +69,9 @@ const useStyles = makeStyles(theme => ({
     },
   },
   secondaryBadge: {
-    top: '90%',
-    right: theme.spacing(1 / 4),
+    padding: 0,
+    display: 'flex',
+    alignItems: 'center',
     border: `1px solid ${theme.palette.common.white}`,
     boxShadow: `0 0 2px ${theme.palette.common.white}`,
     opacity: 1,
@@ -100,8 +101,8 @@ const Avatar = ({
   avatarProps,
   primaryBadgeIcon,
   secondaryBadgeIcon,
-  primaryBadgeProps,
-  secondaryBadgeProps,
+  primaryBadgeProps: { classes: primaryBadgeClasses, ...primaryBadgeProps } = { classes: {} },
+  secondaryBadgeProps: { classes: secondaryBadgeClasses, ...secondaryBadgeProps } = { classes: {} },
   disabled,
   ...otherProps
 }) => {
@@ -109,7 +110,7 @@ const Avatar = ({
   // Overlay to show when Avatar is selected
   const checkOverlay = (
     <MUIAvatar
-      className={classNames(classes.avatarOverlay, {
+      className={cn(classes.avatarOverlay, {
         [classes.squareAvatar]: variant === 'square',
       })}
     >
@@ -119,7 +120,7 @@ const Avatar = ({
 
   const disabledOverlay = (
     <MUIAvatar
-      className={classNames(classes.disabled, {
+      className={cn(classes.disabled, {
         [classes.squareAvatar]: variant === 'square',
       })}
     >
@@ -132,7 +133,7 @@ const Avatar = ({
   const bgColor = fade(stringToHslColor(name, isLight ? 40 : 48, isLight ? 65 : 40), 0.3)
   const avatar = (
     <MUIAvatar
-      className={classNames(
+      className={cn(
         classes.muiAvatar,
         {
           [classes.squareAvatar]: variant === 'square',
@@ -155,17 +156,25 @@ const Avatar = ({
   const avatarContainer = (
     <div className={classes.avatarContainer}>
       <Badge
-        color="primary"
-        classes={{ badge: classes.primaryBadge }}
+        classes={{ ...primaryBadgeClasses, badge: cn(primaryBadgeClasses.badge, classes.primaryBadge) }}
         badgeContent={primaryBadgeIcon}
         invisible={!primaryBadgeIcon}
+        overlap="circle"
+        anchorOrigin={{
+          horizontal: 'right',
+          vertical: 'bottom',
+        }}
         {...primaryBadgeProps}
       >
         <Badge
-          color="secondary"
-          classes={{ badge: classes.secondaryBadge }}
+          classes={{ ...secondaryBadgeClasses, badge: cn(secondaryBadgeClasses.badge, classes.secondaryBadge) }}
           badgeContent={secondaryBadgeIcon}
           invisible={!secondaryBadgeIcon}
+          overlap="circle"
+          anchorOrigin={{
+            horizontal: 'right',
+            vertical: 'top',
+          }}
           {...secondaryBadgeProps}
         >
           {avatar}
@@ -180,7 +189,7 @@ const Avatar = ({
   return onClick ? (
     <IconButton
       disableRipple
-      className={classNames(classes.iconButton, {
+      className={cn(classes.iconButton, {
         [classes.selected]: selected,
       })}
       onClick={onClick}

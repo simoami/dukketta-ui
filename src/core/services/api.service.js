@@ -89,16 +89,17 @@ const ApiService = {
         const isUnauthorized = error &&
           error.response &&
           error.response.status === 401
-        const needRefresh = isUnauthorized
+        const needRefresh = isUnauthorized && !originalRequest._retry
         // error.response.data &&
         // error.response.data.code === tokenStatuses.expired
         const isLogin = originalRequest.url.indexOf('/login') > -1
-        // if error comes from login call, let it thru
+        // if error is from a login attempt, don't refresh tokens, let it thru
         if (isLogin || !isUnauthorized) {
           throw error
         }
-        // if error comes from 401 but not because a refresh is needed not let it thru
+        // if error comes from 401 but not because a refresh is needed don't let it thru
         if (!needRefresh) {
+          // clear cookies
           if (!loggingOut) {
             // prevent duplicate logouts
             loggingOut = true
@@ -109,6 +110,7 @@ const ApiService = {
         }
 
         try {
+          originalRequest._retry = true
           await this.refreshToken(refreshTokenURL)
           // workaround for https://github.com/axios/axios/issues/1628
           originalRequest.baseURL = originalRequest.url

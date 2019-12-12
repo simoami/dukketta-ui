@@ -6,32 +6,22 @@ import { FormattedMessage } from 'react-intl'
 import { withStyles } from '@material-ui/core/styles'
 // Components
 import Paper from '@material-ui/core/Paper'
-import Button from '@material-ui/core/Button'
 import TextField from '@material-ui/core/TextField'
 import InputAdornment from '@material-ui/core/InputAdornment'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import Typography from '@material-ui/core/Typography/Typography'
 import PasswordStrength from 'components/PasswordStrength'
+import Button from 'components/Button'
 import Logo from 'components/Logo'
 /* component styles */
 import { styles } from './styles.scss'
 
 const styles1 = theme => ({
-  buttonProgress: {
-    color: theme.palette.common.white,
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    marginTop: -12,
-    marginLeft: -12,
-  },
 })
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   userStore: stores.userStore,
-  notificationStore: stores.notificationStore,
-  processing: stores.userStore.busy,
+  busy: stores.userStore.busy,
   error: stores.userStore.error,
 })
 @inject(mapStateToProps)
@@ -110,7 +100,7 @@ class ResetPassword extends Component {
   };
 
   render () {
-    const { loggingIn, loggedIn, classes } = this.props
+    const { loggingIn, loggedIn } = this.props
     const {
       newPassword,
       repeatNewPassword,
@@ -128,7 +118,7 @@ class ResetPassword extends Component {
       <div className={styles}>
         <Paper className="frame" elevation={10}>
           <header>
-            <Logo />
+            <Logo dark />
           </header>
           {processed && (
             <div className="content">
@@ -212,19 +202,11 @@ class ResetPassword extends Component {
                   variant="contained"
                   color="primary"
                   size="large"
-                  disabled={loggingIn}
+                  busy={loggingIn}
                   className="mt20"
                   fullWidth
                 >
-                  {!loggingIn ? (
-                    'Reset Password'
-                  ) : (
-                    <CircularProgress
-                      color="inherit"
-                      size={24}
-                      className={classes.buttonProgress}
-                    />
-                  )}
+                  Reset Password
                 </Button>
               </form>
             </div>
@@ -236,7 +218,10 @@ class ResetPassword extends Component {
 }
 
 ResetPassword.propTypes = {
-  classes: PropTypes.object.isRequired,
+  viewStore: PropTypes.object.isRequired,
+  userStore: PropTypes.object.isRequired,
+  busy: PropTypes.bool,
+  error: PropTypes.object,
 }
 
 export default withStyles(styles1)(ResetPassword)

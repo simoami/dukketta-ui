@@ -5,7 +5,6 @@ import { compose } from 'recompose'
 import { FormattedMessage, injectIntl } from 'react-intl'
 import { Formik, Form, Field } from 'formik'
 import { fieldToTextField } from 'core/helpers/form'
-import { makeStyles } from '@material-ui/styles'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { ProjectTemplateSchema } from 'core/helpers/validations'
 // Components
@@ -13,23 +12,12 @@ import Dialog from '@material-ui/core/Dialog'
 import DialogContent from '@material-ui/core/DialogContent'
 import DialogActions from '@material-ui/core/DialogActions'
 import DialogTitle from '@material-ui/core/DialogTitle'
-import Button from '@material-ui/core/Button'
+import Button from 'components/Button'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import FormLabel from '@material-ui/core/FormLabel/FormLabel'
 import Typography from '@material-ui/core/Typography/Typography'
 import Divider from '@material-ui/core/Divider/Divider'
-
-const useStyles = makeStyles(() => ({
-  buttonProgress: {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    marginTop: -12,
-    marginLeft: -12,
-  },
-}))
 
 const ProjectTemplateModal = ({
   project,
@@ -40,7 +28,6 @@ const ProjectTemplateModal = ({
   onClose,
   ...props
 }) => {
-  const classes = useStyles()
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
   // const [template, setTemplate] = useState({});
   // state = {
@@ -166,7 +153,7 @@ const ProjectTemplateModal = ({
                           {project && project.name}
                         </Typography>
                       </Grid>
-                      <Divider className={classes.divider} />
+                      <Divider />
                     </>
                     <Grid item xs={12} md={6}>
                       <Field name="name">
@@ -217,15 +204,10 @@ const ProjectTemplateModal = ({
                     variant="contained"
                     color="primary"
                     type="submit"
-                    disabled={!isValid || isSubmitting}
+                    busy={isSubmitting}
+                    disabled={!isValid}
                   >
-                    {isSubmitting ? (
-                      <CircularProgress
-                        color="inherit"
-                        size={24}
-                        className={classes.buttonProgress}
-                      />
-                    ) : isNew ? (
+                    {isNew ? (
                       <FormattedMessage id="common.actions.create" />
                     ) : (
                       <FormattedMessage id="common.actions.save" />

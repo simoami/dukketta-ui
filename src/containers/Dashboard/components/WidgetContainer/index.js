@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/styles'
 import Card from '@material-ui/core/Card'
@@ -32,7 +32,7 @@ const WidgetContainer = ({
   component,
 }) => {
   const classes = useStyles()
-  const [actionMenuAnchorEl, setActionMenuAnchorEl] = React.useState(null)
+  const [actionMenuAnchorEl, setActionMenuAnchorEl] = useState(null)
   const openActionMenu = event => setActionMenuAnchorEl(event.currentTarget)
   const onActionMenuClose = () => setActionMenuAnchorEl(null)
 

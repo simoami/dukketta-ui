@@ -142,9 +142,15 @@ const EmptyState = ({
 
 EmptyState.propTypes = {
   /** Title that briefly describes the page to the user. */
-  header: PropTypes.string,
+  header: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.element,
+  ]),
   /** The main block of text that holds some additional information. */
-  description: PropTypes.string,
+  description: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.element,
+  ]),
   /** It affects the width of the main container of this component, "wide" is a default one. */
   size: PropTypes.oneOf(['wide', 'narrow']),
   /** Image that will be shown above the title. The larger side of this image will be shrunk to 160px. */

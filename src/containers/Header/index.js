@@ -248,7 +248,7 @@ class Header extends React.Component {
                 >
                   <MenuIcon />
                 </IconButton>
-                <Logo className={classes.logo} />
+                <Logo dark className={classes.logo} />
               </div>
               <PageNavigation className={classes.navigation} />
               <ProfileMenuIcon className={classes.topRightBar} />

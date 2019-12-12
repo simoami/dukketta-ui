@@ -8,7 +8,7 @@
   "navigation.account.title": "Account",
   "navigation.profile.title": "Profile",
   "navigation.general.title": "General",
-  "navigation.users.title": "Users",
+  "navigation.members.title": "Members",
   "navigation.settings.title": "Settings",
   "navigation.password.title": "Password",
   "navigation.switchAccount.title": "Switch Account",
@@ -25,6 +25,7 @@
   "common.actions.reset": "Reset",
   "common.actions.save": "Save",
   "common.actions.add": "Add",
+  "common.actions.continue": "continue",
   "common.actions.saveContinue": "Save & Continue",
   "common.labels.name": "Name",
   "common.labels.description": "Description",
@@ -189,7 +190,7 @@
   "account.password.repeatNewPassword": "Repeat New Password",
   "account.password.updatePassword": "Update Password",
 
-  "account.users.title": "Users",
+  "account.members.title": "Members",
 
   "login.title": "Log in to Dukketta",
   "login.email.label": "Email",
@@ -203,5 +204,20 @@
   "login.error.attemptsLeft": "Invalid credentials. {count, plural, one {1 attempt} other {# attempts}} left",
   "login.error.invalidCreds": "Invalid credentials. Please try again",
 
-  "accountSelection.title": "Select an account to proceed"
+  "accountSelection.title": "Select an account to proceed",
+  
+  "account.setup.step1.title": "Welcome to Dukketta",
+  "account.setup.step1.description": "Letʼs get your account set up.It will take about a minute.",
+  
+  "account.setup.step2.title": "Set up your profile",
+  "account.setup.step2.summary.setupAccount": "Youʼre signing up as {email}.",
+  "account.setup.step2.summary.joinInvite": "Youʼre joining with the email {email}.",
+  "account.setup.step2.uploadAvatar": "Upload new photo",
+  "account.setup.step2.uploadAvatar.description": "Photos help your teammates recognize you in Dukketta",
+  "account.setup.step2.firstName": "First Name",
+  "account.setup.step2.lastName": "Last Name",
+  "account.setup.step2.password": "Password",
+  
+  "account.setup.step3.title": "Whoʼs on your team",
+  "account.setup.step3.emailAddress": "Email addresses"
 }
