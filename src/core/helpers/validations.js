@@ -257,6 +257,13 @@ export const FlowSchema = Yup.object({
     )
   })
 
+export const FlowPropertiesSchema = Yup.object({
+  id: FlowSchema.fields.id,
+  name: FlowSchema.fields.name,
+  description: FlowSchema.fields.description,
+  startOffset: FlowSchema.fields.startOffset,
+})
+
 export const FlowModalSchema = Yup.object({
   flow: FlowSchema,
   selectedPreset: Yup.object().nullable(),

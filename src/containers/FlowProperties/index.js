@@ -11,7 +11,7 @@ import {
 import { Formik, Form, Field } from 'formik'
 import { fieldToTextField, fieldToMonthField } from 'core/helpers/form'
 import { FormattedMessage, injectIntl } from 'react-intl'
-import { FlowSchema } from 'core/helpers/validations'
+import { FlowPropertiesSchema } from 'core/helpers/validations'
 // Components
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
@@ -144,7 +144,7 @@ class FlowProperties extends React.Component {
     return (
       <Formik
         initialValues={flow}
-        validationSchema={FlowSchema}
+        validationSchema={FlowPropertiesSchema}
         onSubmit={this.onSubmit}
       >
         {({ values, dirty, isValid, isSubmitting, handleReset }) => (
