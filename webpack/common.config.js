@@ -170,12 +170,9 @@ module.exports = ({ production = false, ssr = false } = {}) => {
       // }),
 
       new CopyWebpackPlugin([
-        // {
-        //   from: 'src/manifest.json'
-        // },
         {
-          from: 'src/assets',
-          to: 'assets',
+          context: 'public/',
+          from: '**/*',
         },
       ]),
       new ManifestPlugin({
