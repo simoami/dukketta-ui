@@ -44,7 +44,7 @@ const styles = theme => ({
   },
 })
 
-function DefaultComponent ({
+function DefaultComponent({
   className,
   label,
   icon,
@@ -70,7 +70,7 @@ function DefaultComponent ({
 }
 
 class BreadcrumbItem extends React.PureComponent {
-  render () {
+  render() {
     const {
       classes,
       className,

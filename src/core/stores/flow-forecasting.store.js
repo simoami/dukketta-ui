@@ -41,7 +41,7 @@ export default class FlowForecastingStore {
   };
 
   applyGrowth = (source, index, value, preserveGrowth) => {
-    function calculateNewValue (data, value) {
+    function calculateNewValue(data, value) {
       const newValue =
         data.type === 'percent' ? value * (1 + data.value) : value + data.value
       // round to 3 decimal digits

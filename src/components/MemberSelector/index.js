@@ -56,11 +56,14 @@ const MemberSelector = ({
   const rowCount = members.length
 
   const getAvatar = rowData => {
+    const { user: { name, profilePicture } } = rowData
     return (
       <Avatar
         aria-label="Avatar"
         color="light"
-        name={rowData.fullName}
+        name={name}
+        alt={name}
+        src={profilePicture}
       />
     )
   }
@@ -72,7 +75,7 @@ const MemberSelector = ({
         <ListItemAvatar classes={{ root: classes.listItemIconWrapper }}>
           {getAvatar(member)}
         </ListItemAvatar>
-        <ListItemText primary={member.fullName} secondary={member.role.name} />
+        <ListItemText primary={member.user.name} secondary={member.role.name} />
         <ListItemSecondaryAction className={classes.secondaryActions}>
           {/* <IconButton className={classes.addButton} onClick={onSelectFn(member.id)}> */}
           {isSelected(member)

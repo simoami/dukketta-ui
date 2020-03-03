@@ -76,7 +76,7 @@ const SectionSubtotalRow = ({
         <FormattedNumeral value={value} config={settings.config} />
       </div>
     ))
-  })
+  }, [classes, data])
 
   return (
     <div

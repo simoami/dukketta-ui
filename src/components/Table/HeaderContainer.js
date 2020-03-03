@@ -108,7 +108,7 @@ class HeaderContainer extends React.PureComponent {
       .map(col => this.getHeaderCol(col))
   };
 
-  render () {
+  render() {
     const { classes, headerHeight, columns, defaultColWidth } = this.props
 
     const pinnedLeftWidth = getPinnedHeaderWidth('left', columns, defaultColWidth)

@@ -33,6 +33,7 @@ const styles = theme => ({
   },
   warning: {
     backgroundColor: amber[700],
+    color: theme.palette.common.black,
   },
   icon: {
     fontSize: 20,
@@ -47,7 +48,7 @@ const styles = theme => ({
   },
 })
 
-function NotificationContent (props) {
+function NotificationContent(props) {
   const { classes, className, message, onClose, variant, ...other } = props
   const Icon = variantIcon[variant]
 

@@ -35,7 +35,7 @@ const alignment = {
   right: 'flex-end',
 }
 
-function ReportHeader ({ title, subtitle, meta, noDivider = false, align = 'center', currency = 'usd', config }) {
+function ReportHeader({ title, subtitle, meta, noDivider = false, align = 'center', currency = 'usd', config }) {
   const classes = useStyles()
   const getScalingMessage = useCallback(() => {
     const displayCurrency = currency && currency.toUpperCase()
@@ -47,7 +47,7 @@ function ReportHeader ({ title, subtitle, meta, noDivider = false, align = 'cent
       default:
         return `(${displayCurrency})`
     }
-  })
+  }, [config, currency])
 
   return (
     <div className={classes.root} style={{ alignItems: alignment[align] }}>

@@ -10,7 +10,7 @@ const useStyles = makeStyles(theme => ({
     maxWidth: 300,
   },
   infoTip: {
-    color: theme.standards.colors.gray[500],
+    color: theme.standards.colors.gray[600],
     marginTop: -1,
     marginLeft: theme.spacing(1 / 2),
     marginRight: theme.spacing(1 / 2),
@@ -20,7 +20,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-function HelpIcon ({ className, placement, text }) {
+function HelpIcon({ className, placement, text }) {
   const classes = useStyles()
   return (
     <Tooltip

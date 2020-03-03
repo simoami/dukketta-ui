@@ -12,7 +12,8 @@ import intlFr from 'react-intl/locale-data/fr'
 
 const DEFAULT_LOCALE = 'en'
 const localeMapping = {
-  'en-US': 'en',
+  'en-us': 'en',
+  'fr-fr': 'fr',
   en: 'en',
   fr: 'fr',
 }
@@ -65,7 +66,7 @@ const formats = {
 
 addLocaleData([...intlEn, ...intlFr])
 
-function resolveBrowserLocale (defaultLocale = DEFAULT_LOCALE) {
+function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   // from http://blog.ksol.fr/user-locale-detection-browser-javascript/
   // Rely on the window.navigator object to determine user locale
   const { language, browserLanguage, userLanguage } = window.navigator
@@ -132,18 +133,20 @@ const ConnectedIntlProvider = ({ profile, children }) => {
   return (
     <Observer>
       {() => {
-        return messages ? (
-          <IntlProvider
-            key={locale}
-            locale={locale}
-            formats={formats}
-            messages={messages}
-          >
-            {children}
-          </IntlProvider>
-        ) : (
-          <ComponentLoader isLoading pastDelay />
-        )
+        return messages
+          ? (
+            <IntlProvider
+              key={locale}
+              locale={locale}
+              formats={formats}
+              messages={messages}
+            >
+              {children}
+            </IntlProvider>
+          )
+          : (
+            <ComponentLoader isLoading pastDelay />
+          )
       }}
     </Observer>
   )

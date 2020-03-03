@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 /**
  * allows you to debounce any fast changing value. The debounced value
@@ -48,15 +48,18 @@ export const useDebounce = (value, delay) => {
  * @param {String} key
  * @param {String} initialValue
  */
-export const useLocalStorage = (key, initialValue) => {
+export const useLocalStorage = (key, initialValue, serialize = false) => {
   // State to store our value
   // Pass initial state function to useState so logic is only executed once
   const [storedValue, setStoredValue] = useState(() => {
     try {
       // Get from local storage by key
-      const item = window.localStorage.getItem(key)
+      let item = window.localStorage.getItem(key)
+      if (serialize) {
+        item = JSON.parse(item)
+      }
       // Parse stored json or if none return initialValue
-      return item ? JSON.parse(item) : initialValue
+      return item || initialValue
     } catch (error) {
       // If error also return initialValue
       // console.log(error)
@@ -74,7 +77,7 @@ export const useLocalStorage = (key, initialValue) => {
       // Save state
       setStoredValue(valueToStore)
       // Save to local storage
-      window.localStorage.setItem(key, JSON.stringify(valueToStore))
+      window.localStorage.setItem(key, serialize ? JSON.stringify(valueToStore) : valueToStore)
     } catch (error) {
       // A more advanced implementation would handle the error case
       // console.log(error)
@@ -82,4 +85,14 @@ export const useLocalStorage = (key, initialValue) => {
   }
 
   return [storedValue, setValue]
+}
+
+/**
+ * Augments setState by adding a toggle function
+ * @param {boolean} value Default state
+ */
+export const useToggleState = value => {
+  const [on, setOn] = useState(value)
+  const toggleOn = useCallback(() => setOn(!on), [on])
+  return [on, toggleOn, setOn]
 }

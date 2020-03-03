@@ -145,7 +145,7 @@ class MonthPicker extends React.Component {
     }
   };
 
-  render () {
+  render() {
     const {
       classes,
       open,

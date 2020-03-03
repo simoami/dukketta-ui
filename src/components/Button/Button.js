@@ -90,10 +90,10 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-function capitalize (str) {
+function capitalize(str) {
   return str[0].toUpperCase() + str.substring(1).toLowerCase()
 }
-function Button ({
+function Button({
   children,
   busy = false,
   busyLabel,

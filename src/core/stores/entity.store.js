@@ -1,5 +1,7 @@
 import { observable, action, computed, runInAction } from 'mobx'
 import { EntityService } from 'core/services'
+import { notifyInfo, notifyError } from 'components/Notifications'
+import { extractError } from '../helpers/common'
 
 export default class EntityStore {
   @observable items = [];
@@ -7,17 +9,16 @@ export default class EntityStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor (projectStore, notificationStore) {
+  constructor(projectStore) {
     this.projectStore = projectStore
-    this.notificationStore = notificationStore
   }
 
-  @computed get itemName () {
+  @computed get itemName() {
     return this.item && this.item.name
   }
 
   @action.bound
-  setActive (item) {
+  setActive(item) {
     this.item = item
   }
 
@@ -38,7 +39,7 @@ export default class EntityStore {
       return entities
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -46,7 +47,7 @@ export default class EntityStore {
   };
 
   @action.bound
-  async getById (id) {
+  async getById(id) {
     // this.item = null;
     this.busy = true
     this.error = null
@@ -60,7 +61,7 @@ export default class EntityStore {
       return entity
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -79,13 +80,13 @@ export default class EntityStore {
         data: { entity },
       } = res
       this.projectStore.addEntityToProjects(entity)
-      this.notificationStore.info(
+      notifyInfo(
         `Entity "${entity.name}" successfully created`
       )
       return entity
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -105,13 +106,13 @@ export default class EntityStore {
       } = res
       runInAction(() => (this.item = entity))
       this.projectStore.updateEntityInProjects(entity)
-      this.notificationStore.info(
+      notifyInfo(
         `Entity "${entity.name}" successfully updated`
       )
       return entity
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -131,11 +132,11 @@ export default class EntityStore {
         this.items = this.items.filter(i => i.id !== item.id)
       })
       this.projectStore.removeEntityFromProjects(item)
-      this.notificationStore.info(`Entity "${item.name}" successfully deleted`)
+      notifyInfo(`Entity "${item.name}" successfully deleted`)
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -143,7 +144,7 @@ export default class EntityStore {
   };
 
   @action.bound
-  clear () {
+  clear() {
     this.item = null
     this.busy = false
     this.error = null

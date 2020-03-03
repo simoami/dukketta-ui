@@ -59,7 +59,7 @@ const ReportHeaderRow = ({
       ))
       return cells
     },
-    [labels]
+    [classes.column, labels]
   )
 
   return (

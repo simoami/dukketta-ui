@@ -1,6 +1,6 @@
 import ApiService from './api.service'
 
-export function getBalanceSheetReport (
+export function getBalanceSheetReport(
   model,
   id,
   period,
@@ -13,7 +13,7 @@ export function getBalanceSheetReport (
   )
 }
 
-export function getCashFlowReport (
+export function getCashFlowReport(
   model,
   id,
   period,
@@ -26,7 +26,7 @@ export function getCashFlowReport (
   )
 }
 
-export function getProfitLossReport (
+export function getProfitLossReport(
   model,
   id,
   period,
@@ -39,6 +39,6 @@ export function getProfitLossReport (
   )
 }
 
-export function getAmortizationSchedule (loanData) {
+export function getAmortizationSchedule(loanData) {
   return ApiService.post('/reports/amortizationSchedule', loanData)
 }

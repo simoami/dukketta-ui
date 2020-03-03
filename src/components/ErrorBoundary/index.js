@@ -10,12 +10,12 @@ class ErrorBoundary extends React.Component {
     errorPage: null,
   };
 
-  componentDidCatch (error) {
+  componentDidCatch(error) {
     // Display fallback UI
     this.setState({ error: error })
   }
 
-  getPageFromError (err) {
+  getPageFromError(err) {
     const { response: { status } = {} } = err
     if (status === 401) {
       return '401'
@@ -28,7 +28,7 @@ class ErrorBoundary extends React.Component {
     }
   }
 
-  refreshPage () {
+  refreshPage() {
     window.location.reload()
   }
 
@@ -39,7 +39,7 @@ class ErrorBoundary extends React.Component {
     )}/login`
 
     let emptyStateProps = {
-      header: 'Something wrong here :(',
+      header: 'Something wrong here',
       description:
         'There was a problem on our end. Try refreshing the page. Sometimes it works',
       image: <ServerErrorImage />,
@@ -123,7 +123,7 @@ class ErrorBoundary extends React.Component {
     return <EmptyState {...emptyStateProps} />
   };
 
-  render () {
+  render() {
     const error = this.props.error || this.state.error
     let errorPage = this.props.errorPage
     if (error) {

@@ -1,8 +1,8 @@
 import { observable, action, runInAction } from 'mobx'
-import { UserService, ApiService } from 'core/services'
+import { AuthService, ApiService } from 'core/services'
 import Cookies from 'js-cookie'
-
-// import history from 'core/helpers/history';
+import { notifyWarning, notifyInfo, notifyError } from 'components/Notifications'
+import { extractError } from '../helpers/common'
 
 // let user = JSON.parse(localStorage.getItem('user'));
 // let token = JSON.parse(localStorage.getItem('token'));
@@ -19,71 +19,110 @@ import Cookies from 'js-cookie'
 export default class AuthStore {
   @observable loggingIn = false;
   // @observable loggedIn = initialState.loggedIn;
-  @observable me = null; // initialState.token && initialState.token.userId;
 
-  constructor (userStore, notificationStore) {
+  constructor(userStore) {
     this.userStore = userStore
-    this.notificationStore = notificationStore
     ApiService.setLogoutCb(this.logout)
   }
 
-  get loggedIn () {
+  get loggedIn() {
     return Cookies.get('loggedIn') === 'true'
   }
 
   @action
-  login = async (email, password) => {
+  loginWithEmailPassword = async (email, password) => {
     this.loggingIn = true
-    this.error = null
-
     this.userStore.clearProfile()
     try {
-      const userId = await UserService.login(email, password)
-      runInAction(() => {
-        this.me = userId
-        this.loggingIn = false
-      })
-    } catch (err) {
+      const res = await AuthService.loginWithEmailPassword(email, password)
+      const { data } = res
+
       runInAction(() => {
         this.loggingIn = false
-        this.error = err
       })
-      throw err
+      return data
+    } finally {
+      runInAction(() => {
+        this.loggingIn = false
+      })
     }
-    // .then(() => {
-    // const profile = this.userStore.profile;
-    // if (profile) {
-    //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
-    //   return;
-    // }
-    // return UserService.getProfile().then(profile => {
-    //   this.userStore.setProfile(profile);
-    //   this.notificationStore.info(`Welcome back ${profile.firstName}`);
-    // });
-    // })
+  };
+
+  @action
+  loginWith2FA = async (code, token) => {
+    this.loggingIn = true
+    this.userStore.clearProfile()
+    try {
+      const res = await AuthService.loginWith2FA(code, token)
+      const { data } = res
+
+      runInAction(() => {
+        this.loggingIn = false
+      })
+      return data
+    } finally {
+      runInAction(() => {
+        this.loggingIn = false
+      })
+    }
   };
 
   @action
   logout = async redirect => {
-    this.error = null
-    this.me = null
     // this.loggedIn = false;
     this.userStore.clearProfile()
     // Cookies.remove('loggedIn');
-    await UserService.logout()
+    await AuthService.logout()
     if (!redirect) return
     const redirectUrl = `${__CONFIG__.publicUrl.replace(
       '{subdomain}',
       'app'
-    )}/login`
+    )}/auth/login`
     window.location.replace(redirectUrl)
   };
 
   @action
+  register = async data => {
+    await AuthService.register(data)
+  };
+
+  @action
+  resendVerification = async userId => {
+    try {
+      await AuthService.resendVerification(userId)
+      notifyInfo('Verification resent')
+    } catch (err) {
+      notifyError(extractError(err))
+      throw err
+    }
+  };
+
+  @action
   requireLogin = () => {
-    this.notificationStore.warning(
+    notifyWarning(
       'Your session expired. Please log back in to resume your session.'
     )
     this.logout()
+  };
+
+  @action
+  recoverPassword = async email => {
+    this.error = null
+    this.busy = true
+
+    try {
+      await AuthService.recoverPassword(email)
+    } catch (err) {
+      runInAction(() => (this.error = err))
+      notifyError(extractError(err))
+      throw err
+    } finally {
+      runInAction(() => (this.busy = false))
+    }
+  };
+
+  @action
+  resetPassword = async (password, token) => {
+    return AuthService.resetPassword(password, token)
   };
 }

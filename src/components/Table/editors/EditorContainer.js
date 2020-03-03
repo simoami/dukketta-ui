@@ -30,13 +30,13 @@ class EditorContainer extends React.Component {
   editorRef = React.createRef();
   value = null;
 
-  shouldComponentUpdate (nextProps) {
+  shouldComponentUpdate(nextProps) {
     return nextProps.rowData !== this.props.rowData ||
       nextProps.rowIdx !== this.props.rowIdx ||
       nextProps.value !== this.props.value
   }
 
-  componentDidMount () {
+  componentDidMount() {
     const inputNode = this.getInputNode()
     if (inputNode !== undefined) {
       this.setTextInputFocus()
@@ -47,7 +47,7 @@ class EditorContainer extends React.Component {
     }
   }
 
-  componentWillUnmount () {
+  componentWillUnmount() {
     if (!this.changeCommitted && !this.changeCanceled) {
       this.commit({ key: 'Enter' })
     }
@@ -351,7 +351,7 @@ class EditorContainer extends React.Component {
     }
   };
 
-  render () {
+  render() {
     return (
       <div className={this.getContainerClass()} onBlur={this.handleBlur} onKeyDown={this.onKeyDown} onContextMenu={this.handleRightClick}>
         {this.createEditor()}

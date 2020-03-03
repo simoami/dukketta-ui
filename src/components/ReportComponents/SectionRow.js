@@ -71,7 +71,7 @@ class SectionRow extends React.PureComponent {
     expanded: false,
   };
 
-  getCells (settings) {
+  getCells(settings) {
     const { classes, data } = this.props
     return data.map((value, index) => (
       <div
@@ -90,7 +90,7 @@ class SectionRow extends React.PureComponent {
     this.setState({ expanded: !this.state.expanded })
   };
 
-  render () {
+  render() {
     const {
       classes,
       children,

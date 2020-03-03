@@ -13,7 +13,7 @@ const styles = theme => ({
 class SimpleNumericEditor extends React.Component {
   inputRef = React.createRef();
 
-  componentDidMount () {
+  componentDidMount() {
     this.props.setInputNode(this.inputRef.current)
   }
 
@@ -41,7 +41,7 @@ class SimpleNumericEditor extends React.Component {
   //   return domNode.querySelector('input:not([type=hidden])');
   // }
 
-  render () {
+  render() {
     const { classes } = this.props
     return (
       <input

@@ -13,7 +13,7 @@ const styles = theme => ({
   },
 })
 
-function Group ({
+function Group({
   classes,
   children,
   title,

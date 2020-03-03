@@ -27,7 +27,7 @@ const styles = theme => ({
   },
 })
 
-function DefaultSeparator ({ className, separatorText }) {
+function DefaultSeparator({ className, separatorText }) {
   return <div className={className}>{separatorText}</div>
 }
 
@@ -36,17 +36,17 @@ class Breadcrumb extends React.PureComponent {
     expanded: false,
   };
 
-  expand (e) {
+  expand(e) {
     e.preventDefault()
     this.setState({ expanded: true })
   }
 
-  renderAllItems () {
+  renderAllItems() {
     const allNonEmptyItems = Children.toArray(this.props.children)
     return allNonEmptyItems.map(child => React.cloneElement(child, {}))
   }
 
-  renderItemsBeforeAndAfter () {
+  renderItemsBeforeAndAfter() {
     const { itemsBeforeCollapse, itemsAfterCollapse } = this.props
     const allItems = this.renderAllItems()
     // This defends against someone passing weird data, to ensure that if all
@@ -68,7 +68,7 @@ class Breadcrumb extends React.PureComponent {
     ]
   }
 
-  getSeparator (props) {
+  getSeparator(props) {
     const { separator: Separator } = this.props
     if (Separator) {
       let className = props.className
@@ -86,7 +86,7 @@ class Breadcrumb extends React.PureComponent {
     return <DefaultSeparator {...props} />
   }
 
-  insertSeparators (items) {
+  insertSeparators(items) {
     const { classes, separatorText, separator } = this.props
 
     return items.reduce((arr, v, i, source) => {
@@ -112,7 +112,7 @@ class Breadcrumb extends React.PureComponent {
     }, [])
   }
 
-  render () {
+  render() {
     /* eslint-disable no-unused-vars */
     const {
       classes,

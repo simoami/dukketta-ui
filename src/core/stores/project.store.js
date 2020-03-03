@@ -1,5 +1,7 @@
 import { observable, action, computed, runInAction } from 'mobx'
 import { ProjectService, EntityService } from 'core/services'
+import { notifyInfo, notifyError } from 'components/Notifications'
+import { extractError } from '../helpers/common'
 
 export default class ProjectStore {
   @observable items = [];
@@ -7,17 +9,16 @@ export default class ProjectStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor (notificationStore, authStore) {
-    this.notificationStore = notificationStore
+  constructor(authStore) {
     this.authStore = authStore
   }
 
-  @computed get itemName () {
+  @computed get itemName() {
     return this.item && this.item.name
   }
 
   @action.bound
-  setActive (item) {
+  setActive(item) {
     this.item = item
   }
 
@@ -39,7 +40,7 @@ export default class ProjectStore {
       return projects
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -47,7 +48,7 @@ export default class ProjectStore {
   };
 
   @action.bound
-  async getById (id, options) {
+  async getById(id, options) {
     this.busy = true
     // this.item = null;
     this.error = null
@@ -69,7 +70,7 @@ export default class ProjectStore {
         this.busy = false
         this.error = err
         // const message = err.response.data.error || err.message;
-        // this.notificationStore.error(message);
+        // notifyError(message);
       })
       throw err
     } finally {
@@ -91,13 +92,13 @@ export default class ProjectStore {
         Object.assign(project, { entities: [] })
         this.item = project
       })
-      this.notificationStore.info(
+      notifyInfo(
         `Project "${project.name}" successfully created`
       )
       return project
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -119,13 +120,13 @@ export default class ProjectStore {
         const idx = this.items.findIndex(i => i.id === project.id)
         this.items[idx] = this.item
       })
-      this.notificationStore.info(
+      notifyInfo(
         `Project "${project.name}" successfully updated`
       )
       return project
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -139,11 +140,11 @@ export default class ProjectStore {
 
     try {
       await ProjectService.updateVisibility(item)
-      this.notificationStore.info('Visibility updated')
+      notifyInfo('Visibility updated')
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -161,13 +162,13 @@ export default class ProjectStore {
         this.item = item
         this.items = this.items.filter(i => i.id !== item.id)
       })
-      this.notificationStore.info(
+      notifyInfo(
         `Project "${item.name}" successfully deleted`
       )
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -182,11 +183,11 @@ export default class ProjectStore {
     try {
       await EntityService.destroy(item.id)
       this.removeEntityFromProjects(item)
-      this.notificationStore.info(`Entity "${item.name}" successfully deleted`)
+      notifyInfo(`Entity "${item.name}" successfully deleted`)
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -194,7 +195,7 @@ export default class ProjectStore {
   };
 
   @action.bound
-  addEntityToProjects (item) {
+  addEntityToProjects(item) {
     const projectId = item.projectId
     const project = this.items.find(p => p.id === projectId)
     if (project) {
@@ -203,7 +204,7 @@ export default class ProjectStore {
   }
 
   @action.bound
-  updateEntityInProjects (item) {
+  updateEntityInProjects(item) {
     const projectId = item.projectId
     const project = this.items.find(p => p.id === projectId)
     if (project) {
@@ -213,7 +214,7 @@ export default class ProjectStore {
   }
 
   @action.bound
-  removeEntityFromProjects (item) {
+  removeEntityFromProjects(item) {
     const entityId = item.id
     const projectId = item.projectId
     const project = this.items.find(p => p.id === projectId)
@@ -231,11 +232,11 @@ export default class ProjectStore {
       const {
         data: { members: added },
       } = res
-      this.notificationStore.info(`${added.length} members added to project`)
+      notifyInfo(`${added.length} members added to project`)
       return members
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -243,15 +244,15 @@ export default class ProjectStore {
   };
 
   @action
-  removeMember = async (project, memberId) => {
+  removeMember = async (project, membershipId) => {
     this.busy = true
     this.error = null
     try {
-      await ProjectService.removeMember(project.id, memberId)
-      this.notificationStore.info('Member successfully removed from the project')
+      await ProjectService.removeMember(project.id, membershipId)
+      notifyInfo('Member successfully removed from the project')
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))

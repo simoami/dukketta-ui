@@ -16,8 +16,8 @@ import InflowIcon from 'components/SvgIcons/Inflow'
 import OutflowIcon from 'components/SvgIcons/Outflow'
 import LoanMonoIcon from 'components/SvgIcons/LoanMono'
 import LoanIcon from 'components/SvgIcons/Loan'
-import DrawerRow from 'components/Drawer/DrawerRow'
 import Switch from 'components/Switch'
+import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
 
 const useStyles = makeStyles(theme => ({
   groupContainer: {},
@@ -130,25 +130,24 @@ const Group = ({
         />
       )
     } else if (flow.type === 'loan') {
-      return selected ? (
-        <LoanMonoIcon
-          className={cn(
-            {
+      return selected
+        ? (
+          <LoanMonoIcon
+            className={cn(
+              {
+                [classes.disabled]: flow.disabled,
+              },
+              // classes.outflow
+            )}
+          />
+        )
+        : (
+          <LoanIcon
+            className={cn({
               [classes.disabled]: flow.disabled,
-            },
-          // classes.outflow
-          )}
-        />
-      ) : (
-        <LoanIcon
-          className={cn(
-            {
-              [classes.disabled]: flow.disabled,
-            },
-          // classes.outflow
-          )}
-        />
-      )
+            })}
+          />
+        )
     } else {
       return (
         <OutflowIcon
@@ -201,7 +200,7 @@ const Group = ({
                 }
               )}
             >
-              <DrawerRow
+              <SidebarRow
                 primary={group.name}
                 size="small"
                 disabled={group.disabled}
@@ -244,7 +243,7 @@ const Group = ({
                                   [classes.elementInDrag]: snapshot.isDragging,
                                 })}
                               >
-                                <DrawerRow
+                                <SidebarRow
                                   size="small"
                                   selected={
                                     !!selectedFlow &&
@@ -255,7 +254,7 @@ const Group = ({
                                   icon={getFlowIcon(
                                     flow,
                                     !!selectedFlow &&
-                                      flow.id === selectedFlow.id
+                                    flow.id === selectedFlow.id
                                   )}
                                   button
                                   disableRipple
@@ -288,7 +287,7 @@ const Group = ({
                           </Draggable>
                         ))}
                         {(!group.flows || !group.flows.length) && (
-                          <DrawerRow
+                          <SidebarRow
                             size="small"
                             secondary={
                               <Typography variant="caption" align="center">

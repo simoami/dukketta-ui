@@ -21,22 +21,22 @@ const AccountGate = ({
 
   useEffect(() => {
     if (!profile) return
-    const accounts = profile ? profile.memberships.map(m => m.account) : []
+    const organizations = profile ? profile.memberships.map(m => m.organization) : []
     const currentAccount =
-      profile && profile.currentMembership && profile.currentMembership.account
+      profile && profile.currentMembership && profile.currentMembership.organization
 
     if (currentAccount) return
-    if (accounts.length === 0) setNoAccounts(true)
-    else if (accounts.length > 1 && subdomain === 'app') setSelectAccount(true)
-    else if (accounts.length === 1) setDefaultAccount(accounts[0])
+    if (organizations.length === 0) setNoAccounts(true)
+    else if (organizations.length > 1 && subdomain === 'app') setSelectAccount(true)
+    else if (organizations.length === 1) setDefaultAccount(organizations[0])
     else setInvalidAccount(true)
-  }, [profile])
+  }, [profile, subdomain])
 
   // if (loggingIn || loadingProfile) return null;
   if (noAccounts && path !== '/no-active-account') { return <Redirect to="/no-active-account" /> } else if (defaultAccount) {
     window.location.href = defaultAccount.baseUrl
     return null
-  } else if (selectAccount && subdomain === 'app' && path !== '/select-account') { return <Redirect to="/select-account" /> } else if (invalidAccount && path !== '/invalid-account') { return <Redirect to="/invalid-account" /> }
+  } else if (selectAccount && subdomain === 'app' && path !== '/switch-team') { return <Redirect to="/switch-team" /> } else if (invalidAccount && path !== '/invalid-account') { return <Redirect to="/invalid-account" /> }
   return <Observer>{() => children}</Observer>
 }
 

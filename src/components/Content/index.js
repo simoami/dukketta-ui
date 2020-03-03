@@ -15,10 +15,6 @@ const useStyles = makeStyles(theme => ({
     minWidth: 0, // So the Typography noWrap works
   },
   gutters: theme.mixins.gutters(),
-  toolbar: {
-    minHeight: theme.mixins.toolbar.minHeight,
-    position: 'relative',
-  },
   scrollView: {
     flex: 1,
     boxSizing: 'border-box',
@@ -40,13 +36,12 @@ const Content = ({ children, topToolbar, ...props }) => {
     if (topToolbar && shadow !== hasShadow) {
       setShadow(hasShadow)
     }
-  })
+  }, [shadow, topToolbar])
 
   return (
     <main className={classes.root} {...props}>
-      <div className={classes.toolbar} />
       {topToolbar &&
-        <div className={cn({ [classes.toolbar]: true, [classes.shadow]: hasShadow })}>
+        <div className={cn({ [classes.shadow]: hasShadow })}>
           {topToolbar}
         </div>}
       <ScrollView className={classes.scrollView} onScroll={onScroll}>

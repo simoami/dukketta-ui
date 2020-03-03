@@ -2,31 +2,32 @@ import { observable, action, computed, runInAction } from 'mobx'
 import { createViewModel } from 'mobx-utils'
 import { toJson } from 'core/helpers/common'
 import { FlowService } from 'core/services'
+import { notifyInfo, notifyError } from 'components/Notifications'
+import { extractError } from '../helpers/common'
 
 export default class FlowStore {
   @observable items = [];
-  @observable item = null;
+  @observable item = undefined;
   @observable busy = false;
   @observable deletedRecord = null;
   @observable error = null;
   @observable _viewModel;
 
-  constructor (groupStore, notificationStore, authStore) {
+  constructor(groupStore, authStore) {
     this.groupStore = groupStore
-    this.notificationStore = notificationStore
     this.authStore = authStore
   }
 
   @action
-  setActive (item) {
+  setActive(item) {
     this.item = item
   }
 
-  @computed get itemName () {
+  @computed get itemName() {
     return this.item && this.item.name
   }
 
-  get viewModel () {
+  get viewModel() {
     if (!this._viewModel) {
       runInAction(() => (this._viewModel = createViewModel(this.item || {})))
     }
@@ -46,7 +47,7 @@ export default class FlowStore {
       return flows
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -66,7 +67,7 @@ export default class FlowStore {
       return flow
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -83,11 +84,11 @@ export default class FlowStore {
         data: { flow },
       } = res
       this.groupStore.addFlowToGroups(flow)
-      this.notificationStore.info(`Flow "${flow.name}" successfully created`)
+      notifyInfo(`Flow "${flow.name}" successfully created`)
       return flow
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -109,11 +110,11 @@ export default class FlowStore {
       })
       this.setItem(flow)
       this.groupStore.updateFlowInGroups(flow)
-      this.notificationStore.info(`Flow "${flow.name}" successfully updated`)
+      notifyInfo(`Flow "${flow.name}" successfully updated`)
       return flow
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -133,11 +134,11 @@ export default class FlowStore {
         this.items = this.items.filter(i => i.id !== item.id)
       })
       this.groupStore.removeFlowFromGroups(item)
-      this.notificationStore.info(`Flow "${item.name}" successfully removed`)
+      notifyInfo(`Flow "${item.name}" successfully removed`)
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -155,11 +156,11 @@ export default class FlowStore {
         data: { flow },
       } = res
       this.groupStore.addFlowToGroups(flow)
-      this.notificationStore.info(`Flow "${flow.name}" successfully created`)
+      notifyInfo(`Flow "${flow.name}" successfully created`)
       return flow
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -202,7 +203,7 @@ export default class FlowStore {
       return flow
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -225,7 +226,7 @@ export default class FlowStore {
     this.items = items
   };
 
-  isCapitalizedAsset (flow) {
+  isCapitalizedAsset(flow) {
     if (!flow) {
       return false
     }
@@ -238,7 +239,7 @@ export default class FlowStore {
     )
   }
 
-  get cashFlowOptions () {
+  get cashFlowOptions() {
     return [
       { id: 'operating', label: 'Operating' },
       { id: 'investing', label: 'Investing' },
@@ -246,7 +247,7 @@ export default class FlowStore {
     ]
   }
 
-  get profitLossOptions () {
+  get profitLossOptions() {
     return [
       {
         id: 'direct',
@@ -290,7 +291,7 @@ export default class FlowStore {
     ]
   }
 
-  get profitLossSubcategoryOptions () {
+  get profitLossSubcategoryOptions() {
     return [
       {
         id: 'revenue',
@@ -435,7 +436,7 @@ export default class FlowStore {
     ]
   }
 
-  get balanceSheetOptions () {
+  get balanceSheetOptions() {
     return [
       { id: 'assets', label: 'Assets' },
       { id: 'liabilities', label: 'Liabilities' },
@@ -443,7 +444,7 @@ export default class FlowStore {
     ]
   }
 
-  get balanceSheetSubcategoryOptions () {
+  get balanceSheetSubcategoryOptions() {
     return [
       {
         id: 'cash',

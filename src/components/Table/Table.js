@@ -103,7 +103,7 @@ class Table extends React.Component {
   hStickies = [];
   vStickies = [];
 
-  constructor (props, context) {
+  constructor(props, context) {
     super(props, context)
     const initialState = { selectedRows: [], scrollOffset: 0, lastRowIdxUiSelected: -1 }
     // if (props.enableCellSelect) {
@@ -115,13 +115,13 @@ class Table extends React.Component {
     this.state = initialState
   }
 
-  componentWillReceiveProps (props) {
+  componentWillReceiveProps(props) {
     if (TableColumn.hasChildColumns(props)) {
       this.gridOptions.columns = TableColumn.mapChildColumns(props)
     }
   }
 
-  componentWillMount () {
+  componentWillMount() {
     const gridOptions = this.props.gridOptions || {}
 
     if (TableColumn.hasChildColumns(this.props)) {
@@ -134,7 +134,7 @@ class Table extends React.Component {
     ]))
   }
 
-  componentDidMount () {
+  componentDidMount() {
     this.hStickies = this.gridRef.current.querySelectorAll('[data-sticky-horizontal]')
     this.vStickies = this.gridRef.current.querySelectorAll('[data-sticky-vertical]')
     // Copy paste event handler
@@ -142,7 +142,7 @@ class Table extends React.Component {
     document.addEventListener('paste', this.handlePaste)
   }
 
-  componentWillUnmount () {
+  componentWillUnmount() {
     this.removeAllListeners()
   }
 
@@ -593,7 +593,7 @@ class Table extends React.Component {
     return this.state.selected.rowIdx === 0
   };
 
-  getRows () {
+  getRows() {
     const { rowCount, rowGetter } = this.props
 
     if (Array.isArray(rowGetter)) {
@@ -609,7 +609,7 @@ class Table extends React.Component {
     return rows
   }
 
-  render () {
+  render() {
     const { classes } = this.props
 
     const columns = this.gridOptions.columns

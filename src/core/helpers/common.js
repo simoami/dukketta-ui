@@ -1,6 +1,6 @@
 import { isObservableObject, toJS } from 'mobx'
 
-export function isLocal () {
+export function isLocal() {
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
     return true
   }
@@ -8,7 +8,7 @@ export function isLocal () {
   return false
 }
 
-export function copy (obj, include = [], exclude = []) {
+export function copy(obj, include = [], exclude = []) {
   return Object.keys(obj || {}).reduce((target, k) => {
     if (exclude.length) {
       if (exclude.indexOf(k) < 0) target[k] = obj[k]
@@ -17,7 +17,7 @@ export function copy (obj, include = [], exclude = []) {
   }, {})
 }
 
-export function isFunction (functionToCheck) {
+export function isFunction(functionToCheck) {
   const getType = {}
   return (
     functionToCheck &&
@@ -27,7 +27,7 @@ export function isFunction (functionToCheck) {
 
 export const isDate = date => date instanceof Date && !isNaN(date.valueOf())
 
-export function isKeyPrintable (keycode) {
+export function isKeyPrintable(keycode) {
   return (
     (keycode > 47 && keycode < 58) || // number keys
     keycode === 32 ||
@@ -39,11 +39,11 @@ export function isKeyPrintable (keycode) {
   )
 }
 
-export function isCtrlKeyHeldDown (e) {
+export function isCtrlKeyHeldDown(e) {
   return (e.ctrlKey === true || e.metaKey === true) && e.key !== 'Control'
 }
 
-export function toJson (value) {
+export function toJson(value) {
   if (isObservableObject(value)) {
     return toJS(value)
   }
@@ -55,7 +55,7 @@ export function toJson (value) {
  *
  * @public
  */
-export function getDocument (rootElement) {
+export function getDocument(rootElement) {
   return rootElement && rootElement.ownerDocument
     ? rootElement.ownerDocument
     : document
@@ -68,7 +68,7 @@ export function getDocument (rootElement) {
 // Default to undefined so that we initialize on first read.
 let _isRTL
 
-export function getRTL () {
+export function getRTL() {
   if (_isRTL === undefined) {
     const doc = getDocument()
     if (_isRTL === undefined && doc) {
@@ -79,20 +79,36 @@ export function getRTL () {
 }
 
 /**
- * Omit specific props from a props object. Useful when passing props to nested component
+ * Pick specific props in an object.
  * Example:
  *    <WrappedComponent
  *      {...omit(this.props, 'excludeProp1', 'excludeProp2')}
  *    />
  */
-export function omit (obj, ...keysToOmit) {
+export function pick(obj, ...keysToPick) {
+  if (!obj) return obj
   return Object.keys(obj).reduce((acc, key) => {
-    if (keysToOmit.indexOf(key) === -1) acc[key] = obj[key]
+    if (keysToPick.includes(key)) acc[key] = obj[key]
     return acc
   }, {})
 }
 
-export function monthsBetween (dateFrom, dateTo) {
+/**
+ * Omit specific props from an object. Opposite of pick()
+ * Example:
+ *    <WrappedComponent
+ *      {...omit(this.props, 'excludeProp1', 'excludeProp2')}
+ *    />
+ */
+export function omit(obj, ...keysToOmit) {
+  if (!obj) return obj
+  return Object.keys(obj).reduce((acc, key) => {
+    if (!keysToOmit.includes(key)) acc[key] = obj[key]
+    return acc
+  }, {})
+}
+
+export function monthsBetween(dateFrom, dateTo) {
   return (
     dateTo.getMonth() -
     dateFrom.getMonth() +
@@ -105,7 +121,7 @@ export function monthsBetween (dateFrom, dateTo) {
  * @param value
  * @returns {Date}
  */
-export function parseDate (value) {
+export function parseDate(value) {
   if (isDate(value)) {
     return value
   }
@@ -119,7 +135,7 @@ export function parseDate (value) {
  * @param offset in months
  * @returns {string}
  */
-export function stringDateWithOffset (date, offset = 0) {
+export function stringDateWithOffset(date, offset = 0) {
   date.setMonth(date.getMonth() + offset)
   const year = date.getFullYear()
   const month = date.getMonth() + 1
@@ -132,7 +148,7 @@ export function stringDateWithOffset (date, offset = 0) {
  * @param length
  * @returns {*[]}
  */
-export function numberRange (start, length) {
+export function numberRange(start, length) {
   return Array.from({ length }, (v, k) => k + start)
 }
 
@@ -141,7 +157,7 @@ export function numberRange (start, length) {
  * @param {number} size The size of the array to generate
  * @returns {number[]}
  */
-export function getZeroArray (size) {
+export function getZeroArray(size) {
   return Array.apply(null, new Array(size)).map(Number.prototype.valueOf, 0)
 }
 
@@ -150,7 +166,7 @@ export function getZeroArray (size) {
  * @param {array} list The list to sum up
  * @returns {number} The total of the sum
  */
-export function sumList (list = []) {
+export function sumList(list = []) {
   return list.reduce((a, b) => a + b, 0)
 }
 
@@ -251,11 +267,11 @@ export const getSubdomain = () => {
   return parts.length > 2 ? parts[0] : ''
 }
 
-export const isSubdomainValid = (accounts, subdomain) => {
-  return accounts.map(a => a.subdomain).indexOf(subdomain) > -1
+export const isSubdomainValid = (organizations, subdomain) => {
+  return organizations.map(a => a.subdomain).indexOf(subdomain) > -1
 }
 
-export function getQueryParam (name) {
+export function getQueryParam(name) {
   const parts = window.location.search.substr(1).split(/[&=]/)
   const idx = parts.indexOf(name)
   return idx > -1 ? parts[idx + 1] : undefined
@@ -292,9 +308,38 @@ export const stringToHslColor = (str = '', s, l) => {
  */
 export const getInitials = name =>
   name
-    .split(' ')
-    .filter(w => w !== '')
-    .slice(0, 2)
-    .map(w => w[0])
-    .join('')
-    .toUpperCase()
+    ? name
+      .split(' ')
+      .filter(w => w !== '')
+      .slice(0, 2)
+      .map(w => w[0])
+      .join('')
+      .toUpperCase()
+    : ''
+
+/**
+ * Memoize function for caching past execution given the same parameters
+ * @param {Function} fn The function to memoize
+ */
+export function memoize(fn) {
+  return function () {
+    var args =
+      Array.prototype.slice.call(arguments)
+    fn.cache = fn.cache || {}
+    return fn.cache[args] ? fn.cache[args] : (fn.cache[args] = fn.apply(this, args))
+  }
+}
+
+export function extractError(error, defValue) {
+  let result
+  if (error.response) {
+    if (error.response.data.error) {
+      result = `${error.response.data.error}!`
+    } else if (error.response.data.errors) {
+      result = error.response.data.errors.map(error => error.message).join(', ')
+    } else { result = 'Internal error!' }
+  } else {
+    result = defValue || error.message
+  }
+  return result
+}

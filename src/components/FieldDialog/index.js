@@ -88,14 +88,14 @@ const FieldDialog = ({
 
 FieldDialog.propTypes = {
   open: PropTypes.bool,
-  title: PropTypes.string,
-  subheading: PropTypes.string,
-  fieldTitle: PropTypes.string,
+  title: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+  subheading: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+  fieldTitle: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   fieldType: PropTypes.string,
   fieldValue: PropTypes.string,
-  confirmLabel: PropTypes.string,
-  onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired,
+  confirmLabel: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+  onClose: PropTypes.func,
+  onConfirm: PropTypes.func,
 }
 
 FieldDialog.defaultProps = {

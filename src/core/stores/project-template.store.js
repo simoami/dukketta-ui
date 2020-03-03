@@ -1,5 +1,7 @@
 import { observable, action, computed, runInAction } from 'mobx'
 import { ProjectTemplateService } from 'core/services'
+import { notifyInfo, notifyError } from 'components/Notifications'
+import { extractError } from '../helpers/common'
 
 export default class ProjectTemplateStore {
   @observable items = [];
@@ -7,16 +9,12 @@ export default class ProjectTemplateStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor (notificationStore) {
-    this.notificationStore = notificationStore
-  }
-
-  @computed get itemName () {
+  @computed get itemName() {
     return this.item && this.item.name
   }
 
   @action.bound
-  setActive (item) {
+  setActive(item) {
     this.item = item
   }
 
@@ -34,7 +32,7 @@ export default class ProjectTemplateStore {
       return templates
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -55,13 +53,13 @@ export default class ProjectTemplateStore {
         this.item = item
         this.items = this.items.concat(item)
       })
-      this.notificationStore.info(
+      notifyInfo(
         `Project template "${item.name}" successfully created`
       )
       return template
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -83,13 +81,13 @@ export default class ProjectTemplateStore {
         const idx = this.items.findIndex(i => i.id === template.id)
         this.items[idx] = template
       })
-      this.notificationStore.info(
+      notifyInfo(
         `Project template "${template.name}" successfully updated`
       )
       return template
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -107,13 +105,13 @@ export default class ProjectTemplateStore {
         this.item = item
         this.items = this.items.filter(i => i.id !== item.id)
       })
-      this.notificationStore.info(
+      notifyInfo(
         `Project template "${item.name}" successfully deleted`
       )
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))

@@ -10,17 +10,17 @@ export default class TableColumn extends React.Component {
     hide: false,
   };
 
-  render () {
+  render() {
     return null
   }
 
-  static mapChildColumns (columnProps) {
+  static mapChildColumns(columnProps) {
     return React.Children.map(columnProps.children, (child, index) => {
       return child ? TableColumn.toColDef(child.props, child.key, index) : null
     })
   }
 
-  static toColDef (columnProps, key, index) {
+  static toColDef(columnProps, key, index) {
     const colDef = TableColumn.createColDefFromGridColumn(columnProps, key, index)
     if (TableColumn.hasChildColumns(columnProps)) {
       colDef.children = TableColumn.getChildColDefs(columnProps.children)
@@ -28,24 +28,24 @@ export default class TableColumn extends React.Component {
     return colDef
   }
 
-  static hasChildColumns (columnProps) {
+  static hasChildColumns(columnProps) {
     return React.Children.count(columnProps.children) > 0
   }
 
-  static getChildColDefs (columnChildren) {
+  static getChildColDefs(columnChildren) {
     return React.Children.map(columnChildren, (child) => {
       return TableColumn.createColDefFromGridColumn(child.props)
     })
   }
 
-  static createColDefFromGridColumn (columnProps, key, index) {
+  static createColDefFromGridColumn(columnProps, key, index) {
     const colDef = { key, colIdx: index }
     TableColumn.assign(colDef, columnProps)
     delete colDef.children
     return colDef
   }
 
-  static assign (colDef, from) {
+  static assign(colDef, from) {
     // effectively Object.assign - here for IE compatibility
     return [from].reduce(function (r, o) {
       Object.keys(o).forEach(function (k) {
@@ -56,7 +56,7 @@ export default class TableColumn extends React.Component {
   }
 }
 
-function addProperties (listOfProps, propType) {
+function addProperties(listOfProps, propType) {
   listOfProps.forEach((propKey) => {
     TableColumn[propKey] = propType
   })

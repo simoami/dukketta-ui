@@ -89,9 +89,7 @@ module.exports = ({ production = false, ssr = false } = {}) => {
             {
               loader: 'postcss-loader',
               options: {
-                plugins: function () {
-                  return [precss, autoprefixer]
-                },
+                plugins: () => [precss, autoprefixer],
               },
             },
             {
@@ -100,7 +98,7 @@ module.exports = ({ production = false, ssr = false } = {}) => {
                 sourceMap: true,
                 data: '@import "variables";',
                 includePaths: [
-                  path.join(__dirname, '..', '/src/containers/App/styles'),
+                  path.join(__dirname, '..', '/src/pages/App/styles'),
                 ],
               },
             },
@@ -201,15 +199,16 @@ module.exports = ({ production = false, ssr = false } = {}) => {
     // DEVELOPMENT
     devtool: sourceMap,
     devServer: {
+      hot: true,
       progress: true,
       contentBase: './public',
       host: '0.0.0.0',
-      port: 3000,
-      public: '0.0.0.0:0',
+      port: process.env.PORT || 3000,
+      // public: '0.0.0.0:0',
       disableHostCheck: true,
       proxy: {
         '/api': {
-          target: 'http://localhost:5000',
+          target: 'http://127.0.0.1:5000',
           secure: false,
         },
       },
@@ -230,7 +229,7 @@ module.exports = ({ production = false, ssr = false } = {}) => {
   return webpackConfig
 }
 
-function packinize (obj) {
+function packinize(obj) {
   _.each(obj, (v, i) => {
     if (_.isString(v)) obj[i] = JSON.stringify(v)
     else if (_.isObject(v) && !_.isFunction(v)) packinize(v)

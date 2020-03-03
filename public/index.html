@@ -3,7 +3,7 @@
   <head>
     <title>Dukketta</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5">
     <meta name="theme-color" content="#2d3f52">
     <link rel="manifest" href="/manifest.json">
     <!--<link rel="shortcut icon" type="image/png" href="/src/images/favicon.png"/>-->
@@ -18,144 +18,95 @@
         -webkit-text-size-adjust: 100%;
       }
 
-      .ipl-progress-indicator.available {
-        opacity: 0;
-      }
-      .ipl-progress-indicator {
-        background-color: #fafafa;
+      .preloader {
+        position: fixed;
+        pointer-events: none;
+        left: 0;
+        top: 0;
         width: 100%;
         height: 100%;
-        position: fixed;
-        opacity: 1;
-        pointer-events: none;
-        -webkit-transition: opacity cubic-bezier(.4, 0, .2, 1) 436ms;
-        -moz-transition: opacity cubic-bezier(.4, 0, .2, 1) 436ms;
-        transition: opacity cubic-bezier(.4, 0, .2, 1) 436ms;
         z-index: 9999;
-      }
-      .insp-logo-frame {
-        display: -webkit-flex;
-        display: -moz-flex;
         display: flex;
-        -webkit-flex-direction: column;
-        -moz-flex-direction: column;
-        flex-direction: column;
-        -webkit-justify-content: center;
-        -moz-justify-content: center;
-        justify-content: center;
-        -webkit-animation: fadein 436ms;
-        -moz-animation: fadein 436ms;
-        animation: fadein 436ms;
-        height: 98%;
+        align-items: center;
+        justify-items: center;
+        transition: opacity 0.4s ease-out;
+        background-color: white;
       }
-      .insp-logo-frame-img {
-        width: 80px;
-        height: 80px;
-        -webkit-align-self: center;
-        -moz-align-self: center;
-        align-self: center;
-        border-radius: 50%;
+      .preloader.fade {
+        opacity: 0;
       }
-      .ipl-progress-indicator-head {
-        background-color: #cde8db;
-        height: 4px;
-        overflow: hidden;
-        position: relative;
-      }
-      .ipl-progress-indicator .first-indicator, .ipl-progress-indicator .second-indicator {
-        background-color: #09C199;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        top: 0;
+
+      .blobs {
+        -webkit-filter: url("#goo");
+        filter: url("#goo");
         position: absolute;
-        -webkit-transform-origin: left center;
-        -moz-transform-origin: left center;
-        transform-origin: left center;
-        -webkit-transform: scaleX(0);
-        -moz-transform: scaleX(0);
-        transform: scaleX(0);
+        top:0;
+        left:0;
+        bottom:0;
+        right:0;
       }
-      .ipl-progress-indicator .first-indicator {
-        -webkit-animation: first-indicator 2000ms linear infinite;
-        -moz-animation: first-indicator 2000ms linear infinite;
-        animation: first-indicator 2000ms linear infinite;
-      }
-      .ipl-progress-indicator .second-indicator {
-        -webkit-animation: second-indicator 2000ms linear infinite;
-        -moz-animation: second-indicator 2000ms linear infinite;
-        animation: second-indicator 2000ms linear infinite;
-      }
-      .ipl-progress-indicator .insp-logo {
-        animation: app-logo-spin infinite 20s linear;
+      .blob {
+        position: absolute;
+        margin: auto;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        width: 48px;
+        height: 48px;
         border-radius: 50%;
-        -webkit-align-self: center;
-        -moz-align-self: center;
-        align-self: center;
+        background-color: #09C199;
+        box-shadow: 0 2px 16px rgba(0,100,0,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,255,255, 1);
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 2em;
       }
-      @keyframes app-logo-spin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
+      .blob:nth-child(1) {
+        animation: blob-left-anim cubic-bezier(0.770, 0.000, 0.175, 1.000) 1.8s infinite;
       }
-      @-webkit-keyframes fadein {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
+      .blob:nth-child(2) {
+        animation: blob-right-anim cubic-bezier(0.770, 0.000, 0.175, 1.000) 1.8s infinite;
       }
-      @-moz-keyframes fadein {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
+
+      .logo {
+        position: absolute;
+        height: 28px;
+        width: 28px;
+        left: calc(50% - 14px);
+        top: calc(50% - 14px);
+        animation: logo cubic-bezier(0.770, 0.000, 0.175, 1.000) 1.8s infinite;
       }
-      @keyframes fadein {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
+
+      .logo svg {
+        height: 100%;
+        width: 100%;
       }
-      @keyframes first-indicator {
-        0% {
-          transform: translate(0%) scaleX(0);
-        }
-        25% {
-          transform: translate(0%) scaleX(0.5);
-        }
-        50% {
-          transform: translate(25%) scaleX(0.75);
-        }
-        75% {
-          transform: translate(100%) scaleX(0);
-        }
-        100% {
-          transform: translate(100%) scaleX(0);
-        }
+
+      @keyframes blob-left-anim {
+        0% {transform:scale(1.0) translate(0, 0); }
+        33% {transform:scale(0.55, 0.5) translate(80px, 0); color: rgba(255,255,255,1)}
+        66% {transform:scale(0.8) translate(0, 0); color: rgba(255,255,255,0)}
+        100% {transform:scale(1.0) translate(0, 0);}
       }
-      @keyframes second-indicator {
-        0% {
-          transform: translate(0%) scaleX(0);
-        }
-        60% {
-          transform: translate(0%) scaleX(0);
-        }
-        80% {
-          transform: translate(0%) scaleX(0.6);
-        }
-        100% {
-          transform: translate(100%) scaleX(0.1);
-        }
+
+      @keyframes blob-right-anim {
+        0% {transform:scale(1.0) translate(0, 0); color: rgba(255,255,255,0)}
+        33% {transform:scale(0.55, 0.5) translate(-80px, 0); color: rgba(255,255,255,1)}
+        66% {transform:scale(0.8) translate(0, 0); color: rgba(255,255,255,0)}
+        100% {transform:scale(1.0) translate(0, 0); color: rgba(255,255,255,0)}
       }
+
+      @keyframes logo {
+        0% {transform:scale(1.3); opacity:1;}
+        20% {transform:scale(1.0); opacity:0;}
+        40% {transform:scale(0.5); opacity:0;}
+        66% {transform:scale(0.8); opacity:1;}
+        100% {transform:scale(1.3); opacity:1;}
+      }
+
     </style>
   </head>
 
@@ -169,40 +120,50 @@
       </ul>
     </noscript>
 
-    <header class="header gradient">
-      <div class="overlay"></div>
-
-      <div class="ipl-progress-indicator" id="ipl-progress-indicator">
-        <div class="ipl-progress-indicator-head">
-          <div class="first-indicator"></div>
-          <div class="second-indicator"></div>
-        </div>
-        <div class="insp-logo-frame">
-          <svg width="80" class="insp-logo-frame-img" height="80" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-            <defs>
-              <path id="logo-circle-a" d="M63.3103585,1.79110731 C65.1600748,7.87042615 66.333399,13.7083112 66.8303313,19.3047624 C61.8364407,16.5607629 56.1004882,15 50,15 C30.6700338,15 15,30.6700338 15,50 C15,69.3299662 30.6700338,85 50,85 C69.3299662,85 85,69.3299662 85,50 C85,50.5435738 85,50.0949265 85,48.6540579 C85,33.5489254 78.372872,18.1063811 65.118616,2.32642496 C85.3428725,8.73426283 100,27.6554536 100,50 C100,77.6142375 77.6142375,100 50,100 C22.3857625,100 0,77.6142375 0,50 C0,22.3857625 22.3857625,0 50,0 C54.6090348,0 59.0724134,0.623628209 63.3103585,1.79110731 Z"/>
-              <linearGradient id="logo-circle-c" x1="100%" x2="0%" y1="100%" y2="0%">
-                <stop offset="0%" stop-color="#15E88A"/>
-                <stop offset="100%" stop-color="#09CBC0"/>
-              </linearGradient>
-            </defs>
-            <g fill="none" fill-rule="evenodd">
-              <mask id="logo-circle-b" fill="#fff">
-                <use xlink:href="#logo-circle-a"/>
-              </mask>
-              <use fill="#000" xlink:href="#logo-circle-a"/>
-              <g fill="url(#logo-circle-c)" mask="url(#logo-circle-b)">
-                <rect width="100" height="100"/>
-              </g>
-            </g>
+    <div class="preloader">
+      <div class="blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path
+              d="M63.3 1.8C65.2 7.9 66.3 13.7 66.8 19.3 61.8 16.6 56.1 15 50 15 30.7 15 15 30.7 15 50 15 69.3 30.7 85 50 85 69.3 85 85 69.3 85 50 85 50.5 85 50.1 85 48.7 85 33.5 78.4 18.1 65.1 2.3 85.3 8.7 100 27.7 100 50 100 77.6 77.6 100 50 100 22.4 100 0 77.6 0 50 0 22.4 22.4 0 50 0 54.6 0 59.1 0.6 63.3 1.8Z"
+              fill="#fff" />
           </svg>
         </div>
       </div>
+      
+      <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+            <feBlend in2="goo" in="SourceGraphic" result="mix" />
+          </filter>
+        </defs>
+      </svg>
+      <script type="text/javascript">
+        // script for preloader anim
+        (function () {
+          const chars = ['/', '%', '＋', '＝', '＊', '$'];
+          const getRand = function () {
+            return String(chars[Math.floor(Math.random() * chars.length)]);
+          }
+          const updateBlobs = function (els) {
+            els.forEach(e => e.innerText = getRand());
+          }
+          updateBlobs(document.querySelectorAll('.blob'))
+          const timer = setInterval(function () {
+            const els = document.querySelectorAll('.blob');
+            updateBlobs(els);
+            !els.length && clearInterval(timer);
+          }, 180);
+        })();
+      </script>
+    </div>
 
-      <%= htmlWebpackPlugin.options.markup %>
-
-    </header>
-
+    <%= htmlWebpackPlugin.options.markup %>
+      
     <!--<script>-->
       <!--if ('serviceWorker' in navigator) {-->
         <!--window.addEventListener('load', function() {-->

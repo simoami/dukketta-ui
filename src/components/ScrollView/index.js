@@ -48,7 +48,7 @@ const ScrollView = ({ className, styles, children, horizontal = false, initialSc
       }
       setScrollPos(0)
     }
-  }, [scrollPos])
+  }, [horizontal, scrollPos])
 
   return (
     <div

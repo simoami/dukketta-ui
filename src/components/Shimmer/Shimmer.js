@@ -81,7 +81,7 @@ const styles = theme => {
 const TRANSITION_ANIMATION_INTERVAL = 200 /* ms */
 
 class Shimmer extends React.Component {
-  constructor (props) {
+  constructor(props) {
     super(props)
 
     this.state = {
@@ -89,7 +89,7 @@ class Shimmer extends React.Component {
     }
   }
 
-  componentWillReceiveProps (nextProps) {
+  componentWillReceiveProps(nextProps) {
     const { isDataLoaded } = nextProps
 
     if (this._lastTimeoutId !== undefined) {
@@ -110,7 +110,7 @@ class Shimmer extends React.Component {
     }
   }
 
-  render () {
+  render() {
     const {
       classes,
       shimmerElements,

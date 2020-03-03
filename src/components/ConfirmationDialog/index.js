@@ -1,6 +1,5 @@
-import React from 'react'
+import React, { useEffect, useCallback, useState, useRef } from 'react'
 import Button from '@material-ui/core/Button'
-import PropTypes from 'prop-types'
 import cn from 'classnames'
 import Dialog from '@material-ui/core/Dialog'
 import DialogContent from '@material-ui/core/DialogContent'
@@ -10,6 +9,8 @@ import HighlightOffIcon from '@material-ui/icons/HighlightOff'
 import red from '@material-ui/core/colors/red'
 import { makeStyles } from '@material-ui/styles'
 import Typography from '@material-ui/core/Typography'
+
+let openConfirmDialogFn
 
 const useStyles = makeStyles(theme => ({
   destructiveButton: {
@@ -35,18 +36,35 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const ConfirmationDialog = ({
-  open,
-  title,
-  subheading,
-  destructive,
-  onClose,
-  onConfirm,
-}) => {
+const ConfirmationDialog = () => {
   const classes = useStyles()
-  const onCloseFn = () => {
-    onClose && onClose()
-  }
+  const [open, setOpen] = useState(false)
+  const [title, setTitle] = useState('Are you sure?')
+  const [message, setMessage] = useState('')
+  const [destructive, setDestructive] = useState(false)
+  const confirmFn = useRef(null)
+  const onConfirmFn = useCallback(() => {
+    setOpen(false)
+    typeof confirmFn.current === 'function' && confirmFn.current(true)
+  }, [])
+  const onCloseFn = useCallback(() => {
+    setOpen(false)
+    confirmFn.current = null
+  }, [])
+
+  const openConfirmDialog = useCallback(
+    ({ title, message, destructive, onConfirm }) => {
+      setOpen(true)
+      setTitle(title)
+      setMessage(message)
+      setDestructive(destructive)
+      confirmFn.current = onConfirm
+    },
+    [],
+  )
+  useEffect(() => {
+    openConfirmDialogFn = openConfirmDialog
+  }, [openConfirmDialog])
 
   return (
     <Dialog
@@ -58,30 +76,32 @@ const ConfirmationDialog = ({
         <CardHeader
           className={classes.cardHeader}
           avatar={
-            <HighlightOffIcon
-              className={cn(classes.icon, {
-                [classes.destructiveColor]: destructive,
-              })}
-            />
+            destructive
+              ? (
+                <HighlightOffIcon
+                  className={cn(classes.icon, classes.destructiveColor)}
+                />
+              )
+              : null
           }
           title={<Typography variant="subtitle1">{title}</Typography>}
-          subheader={subheading}
+          subheader={message}
         />
       </DialogContent>
 
       {/* <DialogContent>
           <DialogContentText variant="body1">
-            {subheading}
+            {message}
           </DialogContentText>
         </DialogContent> */}
       <DialogActions>
-        <Button onClick={onClose} color="primary">
+        <Button onClick={onCloseFn} color="primary">
           No
         </Button>
         <Button
           variant="contained"
           className={destructive ? classes.destructiveButton : null}
-          onClick={onConfirm}
+          onClick={onConfirmFn}
           color={destructive ? 'inherit' : 'primary'}
           autoFocus
         >
@@ -92,13 +112,15 @@ const ConfirmationDialog = ({
   )
 }
 
-ConfirmationDialog.propTypes = {
-  open: PropTypes.bool,
-  title: PropTypes.string,
-  subheading: PropTypes.string,
-  destructive: PropTypes.bool,
-  onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired,
+ConfirmationDialog.propTypes = {}
+
+export function openConfirmDialog({
+  title,
+  message,
+  destructive,
+  onConfirm,
+}) {
+  openConfirmDialogFn({ title, message, destructive, onConfirm })
 }
 
 export default ConfirmationDialog

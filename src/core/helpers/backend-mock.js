@@ -142,7 +142,7 @@ if (flowPricing === null) {
   ]
 }
 
-export function configureBackendMock () {
+export function configureBackendMock() {
   const realFetch = window.fetch
   window.fetch = (url, opts) => {
     return new Promise((resolve, reject) => {
@@ -170,9 +170,8 @@ export function configureBackendMock () {
             }
             // {
             //   id: user.id,
-            //     username: user.username,
-            //   firstName: user.firstName,
-            //   lastName: user.lastName,
+            //   username: user.username,
+            //   name: user.name,
             //   token: 'fake-jwt-token',
             // }
             resolve({
