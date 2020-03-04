@@ -37,6 +37,7 @@
   "common.labels.version": "Version",
   "common.labels.role": "Rôle",
   "common.labels.more": "Plus",
+  "common.labels.less": "Moins",
   "common.instructions.valueRequired": "Doit spécifier une valeur",
   "common.instructions.selectOption": "Sélectionnez une option",
   "common.instructions.provideName": "Indiquez un nom",

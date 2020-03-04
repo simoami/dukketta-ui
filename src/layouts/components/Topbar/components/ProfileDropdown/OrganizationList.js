@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject } from 'mobx-react'
 import { compose } from 'recompose'
-import { makeStyles, MenuItem, ListItemText, ListItemIcon, Divider, Collapse } from '@material-ui/core'
+import { makeStyles, MenuItem, ListItemText, ListItemIcon, Divider, Collapse, Menu, ListItem, List } from '@material-ui/core'
 import CheckIcon from '@material-ui/icons/Check'
 import { Link } from 'react-router-dom'
 import { Trans } from 'react-i18next'
@@ -29,6 +29,15 @@ const useStyles = makeStyles(theme => ({
     position: 'absolute',
     right: theme.spacing(2),
     boxSizing: 'border-box',
+  },
+  orgMenu: {
+    width: '100%',
+    maxHeight: 220,
+    overflowY: 'auto',
+  },
+  noSpacing: {
+    padding: 0,
+    margin: 0,
   },
 }))
 const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembership }) => {
@@ -62,33 +71,30 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
 
   return (
     <>
-      {memberships.map(m => (
-        <MenuItem key={`org-${m.organization.id}`} onClick={handleOrgClick(m)}>
-          {currentOrgId === m.organization.id && (
-            <ListItemIcon>
-              <CheckIcon fontSize="small" />
-            </ListItemIcon>
-          )}
-          <ListItemText
-            inset={currentOrgId !== m.organization.id}
-            primary={m.organization.name}
-          />
-          {!m.accepted && <div className={classes.badge}>Join</div>}
-        </MenuItem>
-      ))}
+      <ListItem disableGutters className={classes.noSpacing}>
+        <List disablePadding className={classes.orgMenu}>
+          {memberships.map(m => (
+            <MenuItem dense key={`org-${m.organization.id}`} onClick={handleOrgClick(m)}>
+              {currentOrgId === m.organization.id && (
+                <ListItemIcon>
+                  <CheckIcon fontSize="small" />
+                </ListItemIcon>
+              )}
+              <ListItemText
+                inset={currentOrgId !== m.organization.id}
+                primary={m.organization.name}
+              />
+              {!m.accepted && <div className={classes.badge}>Join</div>}
+            </MenuItem>
+          ))}
+        </List>
+      </ListItem>
       <Divider role="separator" aria-hidden="true" />
       <MenuItem component={Link} to="/organization/settings">
         <ListItemIcon>
           <SettingsIcon />
         </ListItemIcon>
         <Trans i18nKey="navigation.organizations.settings.title" />
-      </MenuItem>
-      <MenuItem onClick={toggleMoreExpanded}>
-        <ListItemText
-          inset
-          primary={<Trans i18nKey="common.labels.more" />}
-        />
-        {moreExpanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
       </MenuItem>
       <Collapse in={moreExpanded} timeout="auto" unmountOnExit>
         <MenuItem button className={classes.nested} onClick={handleLeaveOrganization(membership)}>
@@ -98,6 +104,14 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
           <ListItemText primary="Leave Organization" />
         </MenuItem>
       </Collapse>
+      <MenuItem onClick={toggleMoreExpanded}>
+        <ListItemText
+          inset
+          className={classes.noSpacing}
+          primary={<Trans i18nKey={moreExpanded ? 'common.labels.less' : 'common.labels.more'} />}
+        />
+        {moreExpanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+      </MenuItem>
 
     </>
   )
