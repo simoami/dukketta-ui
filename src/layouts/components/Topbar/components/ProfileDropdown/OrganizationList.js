@@ -10,6 +10,7 @@ import SettingsIcon from '@material-ui/icons/Settings'
 import ExpandLessIcon from '@material-ui/icons/ExpandLess'
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import ExitToAppIcon from '@material-ui/icons/ExitToApp'
+import BusinessIcon from '@material-ui/icons/Business'
 import { useToggleState } from 'core/helpers/hooks'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
 
@@ -38,6 +39,9 @@ const useStyles = makeStyles(theme => ({
   noSpacing: {
     padding: 0,
     margin: 0,
+  },
+  checked: {
+    color: theme.palette.secondary.main,
   },
 }))
 const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembership }) => {
@@ -75,15 +79,16 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
         <List disablePadding className={classes.orgMenu}>
           {memberships.map(m => (
             <MenuItem dense key={`org-${m.organization.id}`} onClick={handleOrgClick(m)}>
-              {currentOrgId === m.organization.id && (
-                <ListItemIcon>
-                  <CheckIcon fontSize="small" />
-                </ListItemIcon>
-              )}
+              <ListItemIcon>
+                <BusinessIcon fontSize="small" />
+              </ListItemIcon>
               <ListItemText
                 inset={currentOrgId !== m.organization.id}
                 primary={m.organization.name}
               />
+              {currentOrgId === m.organization.id && (
+                <CheckIcon fontSize="small" className={classes.checked} />
+              )}
               {!m.accepted && <div className={classes.badge}>Join</div>}
             </MenuItem>
           ))}
