@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react'
 import { NavLink as RouterLink } from 'react-router-dom'
 import cn from 'classnames'
 import PropTypes from 'prop-types'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { List, ListItem, Button, colors } from '@material-ui/core'
 
 const useStyles = makeStyles(theme => ({

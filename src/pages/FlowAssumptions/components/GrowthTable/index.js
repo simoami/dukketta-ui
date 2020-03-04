@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import update from 'immutability-helper'
 import { getZeroArray, getPeriodLabel, parseDate } from 'core/helpers/common'
 // Components

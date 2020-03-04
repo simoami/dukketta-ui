@@ -1,7 +1,7 @@
 import React from 'react'
 import { inject } from 'mobx-react'
 import { compose } from 'recompose'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { NavLink, Route } from 'react-router-dom'
 import Loadable from 'react-loadable'
 // Components

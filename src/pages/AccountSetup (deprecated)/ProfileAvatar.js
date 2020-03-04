@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 import Avatar from '@material-ui/core/Avatar'
 import PersonIcon from '@material-ui/icons/Person'
@@ -62,7 +62,7 @@ const ProfileAvatar = ({
   const classes = useStyles()
   const [, setAvatarFile] = useState(null)
   const [avatarImage, setAvatarImage] = useState('')
-  const init = () => {}
+  const init = () => { }
   const onFileLoad = e => {
     e.preventDefault()
     const reader = new FileReader()

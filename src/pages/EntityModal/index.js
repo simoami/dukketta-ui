@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import { FormattedMessage } from 'react-intl'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { Field, Form, Formik } from 'formik'
 import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
 import { EntitySchema } from 'core/helpers/validations'
@@ -153,8 +153,8 @@ const EntityModal = ({
                     {isNew ? (
                       <FormattedMessage id="common.actions.create" />
                     ) : (
-                      <FormattedMessage id="common.actions.save" />
-                    )}
+                        <FormattedMessage id="common.actions.save" />
+                      )}
                   </Button>
                 </DialogActions>
               </Form>

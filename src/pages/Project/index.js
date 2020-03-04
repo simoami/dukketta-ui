@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import { FormattedMessage, FormattedDate } from 'react-intl'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { parseDate } from 'core/helpers/common'
 // Components
 import Chip from '@material-ui/core/Chip'

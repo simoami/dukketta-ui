@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject } from 'mobx-react'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import SkipToContent from 'components/SkipToContent'
 import { Typography, Grid, IconButton } from '@material-ui/core'
 import ArrowBackIcon from '@material-ui/icons/ArrowBack'

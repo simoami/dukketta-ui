@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import List from '@material-ui/core/List'
 import ListItem from '@material-ui/core/ListItem'
 import ListItemText from '@material-ui/core/ListItemText'

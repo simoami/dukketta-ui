@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { parseDate } from 'core/helpers/common'
-import { makeStyles, withStyles } from '@material-ui/styles'
+import { makeStyles, withStyles } from '@material-ui/core/styles'
 import { inject, Observer } from 'mobx-react'
 import ReportTypeButton from 'components/ReportTypeButton'
 // Components

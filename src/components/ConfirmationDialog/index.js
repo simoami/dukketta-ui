@@ -7,7 +7,7 @@ import DialogActions from '@material-ui/core/DialogActions'
 import CardHeader from '@material-ui/core/CardHeader'
 import HighlightOffIcon from '@material-ui/icons/HighlightOff'
 import red from '@material-ui/core/colors/red'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import Typography from '@material-ui/core/Typography'
 
 let openConfirmDialogFn

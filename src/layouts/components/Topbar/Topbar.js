@@ -1,12 +1,11 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles, fade, darken } from '@material-ui/core/styles'
 import { AppBar, Toolbar, MuiThemeProvider, IconButton, createMuiTheme } from '@material-ui/core'
 import MenuIcon from '@material-ui/icons/Menu'
 import Logo from 'components/Logo'
 import PageNavigation from 'layouts/components/Topbar/components/PageNavigation'
 import ProfileDropdown from 'layouts/components/Topbar/components/ProfileDropdown'
-import { fade, darken } from '@material-ui/core/styles'
 import { blueGrey } from '@material-ui/core/colors'
 import cn from 'classnames'
 
