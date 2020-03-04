@@ -39,6 +39,7 @@
   "common.labels.version": "Version",
   "common.labels.role": "Role",
   "common.labels.more": "More",
+  "common.labels.less": "Less",
   "common.errors.internal": "Something went wrong",
   "common.instructions.valueRequired": "Must specify a value",
   "common.instructions.selectOption": "Select an option",
