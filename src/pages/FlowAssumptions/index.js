@@ -2,7 +2,7 @@ import React, { useState, useMemo, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { sumList, toJson } from 'core/helpers/common'
 import { Formik, Form } from 'formik'
 import { FlowSchema } from 'core/helpers/validations'
@@ -165,19 +165,19 @@ const FlowAssumptions = ({
             setFieldValue,
             setFieldTouched,
           }) => (
-            <Form>
-              <div className={classes.root}>
-                <Card className={classes.view}>
-                  <CardContent className={classes.viewBody}>
-                    <Grid container spacing={3}>
-                      <Grid item xs={12}>
-                        <Typography variant="body1">
+              <Form>
+                <div className={classes.root}>
+                  <Card className={classes.view}>
+                    <CardContent className={classes.viewBody}>
+                      <Grid container spacing={3}>
+                        <Grid item xs={12}>
+                          <Typography variant="body1">
                             Filling out the grid below will translate your
                             business flows into financial statements.
                         </Typography>
-                      </Grid>
+                        </Grid>
 
-                      {/* {capitalizedAsset &&
+                        {/* {capitalizedAsset &&
                     <Grid item xs={12}>
                       <Typography variant="subtitle1"><FormattedMessage id="flows.common.assetUsefulLife.label" /></Typography>
                       <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>
@@ -193,122 +193,122 @@ const FlowAssumptions = ({
                       />
                     </Grid>
                   } */}
-                      {isLoan(values) && (
-                        <Grid item xs={12}>
-                          <LoanForm values={values} errors={errors} />
-                        </Grid>
-                      )}
-
-                      {!isLoan(values) && (
-                        <>
+                        {isLoan(values) && (
                           <Grid item xs={12}>
+                            <LoanForm values={values} errors={errors} />
+                          </Grid>
+                        )}
+
+                        {!isLoan(values) && (
+                          <>
+                            <Grid item xs={12}>
+                              <Typography variant="h6">
+                                <FormattedMessage id="flows.pricing.title" />
+                                <HelpIcon
+                                  placement="right"
+                                  text="Description tbd."
+                                />
+                              </Typography>
+                              <Typography variant="body1">
+                                Define the pricing schedule for a single unit
+                                represented by this flow.
+                            </Typography>
+                            </Grid>
+                            <Grid item xs={12}>
+                              <PricingTable
+                                values={values}
+                                preserveGrowth={preserveGrowth}
+                                setFieldValue={setFieldValue}
+                                onRowUpdated={onPricingUpdated({
+                                  values,
+                                  setFieldValue,
+                                })}
+                              />
+                            </Grid>
+                          </>
+                        )}
+
+                        <Grid item xs={12}>
+                          <Toolbar disableGutters>
                             <Typography variant="h6">
-                              <FormattedMessage id="flows.pricing.title" />
+                              <FormattedMessage id="flows.assumptions.forecating" />
                               <HelpIcon
                                 placement="right"
                                 text="Description tbd."
                               />
                             </Typography>
-                            <Typography variant="body1">
-                                Define the pricing schedule for a single unit
-                                represented by this flow.
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={12}>
-                            <PricingTable
-                              values={values}
-                              preserveGrowth={preserveGrowth}
-                              setFieldValue={setFieldValue}
-                              onRowUpdated={onPricingUpdated({
-                                values,
-                                setFieldValue,
-                              })}
-                            />
-                          </Grid>
-                        </>
-                      )}
+                            <div style={{ flex: 1 }} />
 
-                      <Grid item xs={12}>
-                        <Toolbar disableGutters>
-                          <Typography variant="h6">
-                            <FormattedMessage id="flows.assumptions.forecating" />
-                            <HelpIcon
-                              placement="right"
-                              text="Description tbd."
+                            <FormControlLabel
+                              control={
+                                <Switch
+                                  checked={preserveGrowth}
+                                  onChange={(e, v) => setPreserveGrowth(v)}
+                                  value
+                                />
+                              }
+                              label="Preserve growth on change"
                             />
-                          </Typography>
-                          <div style={{ flex: 1 }} />
+                          </Toolbar>
 
-                          <FormControlLabel
-                            control={
-                              <Switch
-                                checked={preserveGrowth}
-                                onChange={(e, v) => setPreserveGrowth(v)}
-                                value
-                              />
-                            }
-                            label="Preserve growth on change"
+                          <GrowthTable
+                            values={values}
+                            viewType={viewType}
+                            preserveGrowth={preserveGrowth}
+                            setFieldValue={setFieldValue}
+                            rowsToDisplay={[
+                              { key: 'price', name: 'Price' },
+                              { key: 'quantity', name: 'Quantity' },
+                            ]}
+                            onRowUpdated={onGrowthUpdated({
+                              values,
+                              setFieldValue,
+                            })}
                           />
-                        </Toolbar>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Seasonality
+                            flowId={flowId}
+                            error={errors.seasonality}
+                            values={values}
+                            setFieldValue={setFieldValue}
+                            setFieldTouched={setFieldTouched}
+                          />
+                        </Grid>
 
-                        <GrowthTable
-                          values={values}
-                          viewType={viewType}
-                          preserveGrowth={preserveGrowth}
-                          setFieldValue={setFieldValue}
-                          rowsToDisplay={[
-                            { key: 'price', name: 'Price' },
-                            { key: 'quantity', name: 'Quantity' },
-                          ]}
-                          onRowUpdated={onGrowthUpdated({
-                            values,
-                            setFieldValue,
-                          })}
+                        <Grid item xs={12} className={classes.actionBar}>
+                          <Button
+                            color="primary"
+                            onClick={handleReset}
+                            className={classes.button}
+                            disabled={!dirty || isSubmitting}
+                          >
+                            <FormattedMessage id="common.actions.reset" />
+                          </Button>
+                          <Button
+                            type="submit"
+                            variant="contained"
+                            color="primary"
+                            className={classes.button}
+                            busy={isSubmitting}
+                            disabled={!isValid || !dirty}
+                          >
+                            <FormattedMessage id="common.actions.save" />
+                          </Button>
+                        </Grid>
+                      </Grid>
+
+                      {busy && (
+                        <CircularProgress
+                          color="inherit"
+                          className={classes.buttonProgress}
                         />
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Seasonality
-                          flowId={flowId}
-                          error={errors.seasonality}
-                          values={values}
-                          setFieldValue={setFieldValue}
-                          setFieldTouched={setFieldTouched}
-                        />
-                      </Grid>
-
-                      <Grid item xs={12} className={classes.actionBar}>
-                        <Button
-                          color="primary"
-                          onClick={handleReset}
-                          className={classes.button}
-                          disabled={!dirty || isSubmitting}
-                        >
-                          <FormattedMessage id="common.actions.reset" />
-                        </Button>
-                        <Button
-                          type="submit"
-                          variant="contained"
-                          color="primary"
-                          className={classes.button}
-                          busy={isSubmitting}
-                          disabled={!isValid || !dirty}
-                        >
-                          <FormattedMessage id="common.actions.save" />
-                        </Button>
-                      </Grid>
-                    </Grid>
-
-                    {busy && (
-                      <CircularProgress
-                        color="inherit"
-                        className={classes.buttonProgress}
-                      />
-                    )}
-                  </CardContent>
-                </Card>
-              </div>
-            </Form>
-          )}
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              </Form>
+            )}
         </Formik>
       )}
     </Observer>

@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { injectIntl } from 'react-intl'
 import classnames from 'classnames'
 import { lighten } from '@material-ui/core/styles/colorManipulator'

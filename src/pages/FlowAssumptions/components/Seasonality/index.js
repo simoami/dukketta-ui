@@ -6,7 +6,7 @@ import { FormattedNumber } from 'react-intl'
 import { ErrorMessage } from 'formik'
 import { lighten } from '@material-ui/core/styles/colorManipulator'
 import green from '@material-ui/core/colors/green'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import Toolbar from '@material-ui/core/Toolbar'
 import Menu from '@material-ui/core/Menu'
 import Fade from '@material-ui/core/Fade'
@@ -224,8 +224,8 @@ const Seasonality = ({
         />
       </div>
     ) : (
-      '--'
-    )
+        '--'
+      )
   }
 
   const totalRenderer = params => {
@@ -236,8 +236,8 @@ const Seasonality = ({
     const value = total ? (
       <FormattedNumber format="percent" value={total / 100} />
     ) : (
-      '--'
-    )
+        '--'
+      )
     let showWarning = false
     let showValid = false
     let message = ''

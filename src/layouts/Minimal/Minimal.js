@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { inject } from 'mobx-react'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import SkipToContent from 'components/SkipToContent'
 import { PlainTopbar } from '../components'
 

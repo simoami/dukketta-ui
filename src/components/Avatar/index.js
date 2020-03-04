@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import cn from 'classnames'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import Badge from '@material-ui/core/Badge'
 import CheckIcon from '@material-ui/icons/Check'
 import IconButton from '@material-ui/core/IconButton'

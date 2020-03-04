@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
-import { makeStyles, withTheme } from '@material-ui/styles'
+import { makeStyles, withTheme } from '@material-ui/core/styles'
 import classNames from 'classnames'
 import Collapse from '@material-ui/core/Collapse'
 import ExpandMore from '@material-ui/icons/ExpandMore'

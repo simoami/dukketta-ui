@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { Link, Route } from 'react-router-dom'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
 import Toolbar from '@material-ui/core/Toolbar'

@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import Tooltip from '@material-ui/core/Tooltip'
 import HelpOutlineIcon from '@material-ui/icons/HelpOutline'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import cn from 'classnames'
 
 const useStyles = makeStyles(theme => ({

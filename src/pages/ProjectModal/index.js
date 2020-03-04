@@ -6,7 +6,7 @@ import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
 import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl'
 import { Formik, Form, Field } from 'formik'
 import { compose } from 'recompose'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 // Components
 import Dialog from '@material-ui/core/Dialog'

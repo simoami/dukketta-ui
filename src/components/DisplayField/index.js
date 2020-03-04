@@ -1,6 +1,6 @@
 import React from 'react'
 import cn from 'classnames'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { styles as inputStyles } from '@material-ui/core/Input/Input' // this is highlighted by IDE for some reason
 import FormControl from '@material-ui/core/FormControl'
 import InputLabel from '@material-ui/core/InputLabel'

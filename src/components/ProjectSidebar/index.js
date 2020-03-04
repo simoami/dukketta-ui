@@ -2,7 +2,7 @@ import React, { useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { NavLink, withRouter } from 'react-router-dom'
 // Components
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder'

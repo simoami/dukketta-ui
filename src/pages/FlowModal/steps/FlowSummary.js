@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 // Components
 import { FormattedMessage } from 'react-intl'
 import Grid from '@material-ui/core/Grid'

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import PropTypes from 'prop-types'
-import { makeStyles } from '@material-ui/styles'
+import { makeStyles } from '@material-ui/core/styles'
 import { inject } from 'mobx-react'
 import SkipToContent from 'components/SkipToContent'
 import { Sidebar, Topbar } from '../components'

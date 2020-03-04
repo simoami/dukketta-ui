@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import cn from 'classnames'
-import { makeStyles, useTheme } from '@material-ui/styles'
+import { makeStyles, useTheme } from '@material-ui/core/styles'
 import { inject } from 'mobx-react'
 import { useMediaQuery } from '@material-ui/core'
 import SkipToContent from 'components/SkipToContent'
