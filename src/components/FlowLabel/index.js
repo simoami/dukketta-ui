@@ -27,7 +27,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const FlowLabel = React.forwardRef(function FlowLabel (
+const FlowLabel = React.forwardRef(function FlowLabel(
   { type, noLabel, noTooltip, tooltip, children, className, ...props },
   ref
 ) {

@@ -1,19 +1,18 @@
 {
   "projects.title": "Dukketta",
-
   "navigation.dashboard": "Dashboard",
   "navigation.projects": "Projects",
   "navigation.reports": "Reports",
-
+  "navigation.title": "Navigation",
   "navigation.account.title": "Account",
   "navigation.profile.title": "Profile",
-  "navigation.general.title": "General",
+  "navigation.emailAddresses.title": "Email Addresses",
+  "navigation.password.title": "Password & 2FA",
+  "navigation.organization.title": "Organization",
   "navigation.members.title": "Members",
   "navigation.settings.title": "Settings",
-  "navigation.password.title": "Password",
-  "navigation.switchAccount.title": "Switch Account",
+  "navigation.switchTeam.title": "Switch Team",
   "navigation.logout.title": "Logout",
-
   "common.actions.close": "Close",
   "common.actions.ok": "Ok",
   "common.actions.cancel": "Cancel",
@@ -38,7 +37,7 @@
   "common.labels.createdOn": "Created On",
   "common.labels.updatedOn": "Updated On",
   "common.labels.version": "Version",
-
+  "common.labels.role": "Role",
   "common.instructions.valueRequired": "Must specify a value",
   "common.instructions.selectOption": "Select an option",
   "common.instructions.provideName": "Provide a name",
@@ -60,9 +59,7 @@
     "Nov",
     "Dec"
   ],
-
   "projects.addEntity.defaultGroup": "Initialize with default flow group",
-
   "flows.common.type.label": "Type",
   "flows.common.type.inflow": "Income",
   "flows.common.type.outflow": "Expense",
@@ -93,11 +90,8 @@
   "flows.common.subcategory.label": "Subcategory",
   "flows.common.assetUsefulLife.label": "Useful Life",
   "flows.common.assetUsefulLife.value": "{months, plural, one {# month} other {# months}}",
-
   "flows.settings.title": "Settings",
-
   "flows.assumptions.title": "Assumptions",
-
   "flows.pricing.title": "Unit Price",
   "flows.pricing.months.label": "Months",
   "flows.pricing.years.label": "Years",
@@ -108,7 +102,6 @@
   "flows.pricing.recognition.inflow.description": "This is when you incur the cost of delivering your product or service.",
   "flows.pricing.recognition.outflow.description": "This is when you incur the cost of a product or service delivered to you.",
   "flows.pricing.invoice.outflow.description": "This is when you receive the bill.  It can happen anytime during a transaction but often it occurs prior to delivery of the product or service.",
-
   "flows.loanForm.title": "Loan Structure",
   "flows.loanForm.description": "Use the parameters below to customize the loan",
   "flows.loanForm.amount": "Loan Amount",
@@ -131,7 +124,6 @@
   "flows.loanForm.interestOnlyPaymentsSummary": "{payments, plural, =0 {None} one {1 payment} other {# payments}} {months, plural, =0 {} one {— 1 month} other {— # months}}",
   "flows.loanForm.processAsFunding": "Process as funding",
   "flows.loanForm.processAsFunding.description": "When toggled on, the flow is processed as giving a loan. This affects how the loan is represented in the reports",
-  
   "flows.addFlow.steps.selectSetting": "Select flow setting",
   "flows.addFlow.steps.configure": "Configure flow",
   "flows.addFlow.steps.review": "Review",
@@ -142,20 +134,16 @@
   "flows.addFlow.settings.noOptions": "No applicable options",
   "flows.addFlow.settings.noGroups": "No flow groups. Add one?",
   "flows.addFlow.settings.addGroup": "Add new group",
-
   "flows.assumptions.forecating": "Forecasting",
   "flows.assumptions.growth": "Growth",
   "flows.assumptions.priceGrowth": "Price Growth",
   "flows.assumptions.quantityGrowth": "Quantity Growth",
   "flows.assumptions.seasonality": "Seasonality",
-
   "flows.output.title": "Output",
-
   "projects.projects.modal.new.title": "New Project",
   "projects.projects.modal.edit.title": "Edit Project",
   "projects.projects.modal.templates.title": "Templates",
   "projects.projects.modal.properties.title": "Properties",
-
   "project.forecastYears": "Years to forecast",
   "project.startPeriod": "Starting Period",
   "project.currency": "Currency",
@@ -164,60 +152,63 @@
   "project.fiscalStartMonth": "Fiscal Start Month",
   "project.makePublic": "Make this project public",
   "project.members.addSelected": "Add {count, plural, one {1 user} other {# users}}",
-  
-  "account.profile.section.aboutMe": "About Me",
+  "account.profile.section.profile": "Profile",
   "account.profile.section.myPreferences": "My Preferences",
   "account.profile.section.verifyAccount": "Account Verification",
   "account.profile.section.verifyAccount.description": "To guard against spam, we limit communication and features for all unverified accounts. Complete these steps to verify your account",
-  "account.profile.firstName": "First Name",
-  "account.profile.lastName": "Last Name",
+  "account.profile.name": "Full Name",
+  "account.profile.namePlaceholder": "First & Last Name",
+  "account.profile.username": "Username",
   "account.profile.title": "Title",
   "account.profile.company": "Company",
   "account.profile.phone": "Phone",
   "account.profile.email": "Email Address",
   "account.profile.language": "Language",
   "account.profile.language.auto": "Auto-Detect",
-  "account.profile.language.en": "English",
-  "account.profile.language.fr": "Français",
+  "account.profile.language.en-us": "English (US)",
+  "account.profile.language.fr-fr": "Français (France)",
   "account.profile.verifyAccount.label": "Confirm Your Email Address",
   "account.profile.verifyAccount.instructions": "Click the link in the email we sent you to verify your email address.",
   "account.profile.verifyAccount.verified": "Your account is successfully verified.",
   "account.profile.verifyAccount.resendLink": "Resend Link",
-
   "account.password.section.changePassword": "Change My Password",
   "account.password.currentPassword": "Current Password",
   "account.password.newPassword": "New Password",
   "account.password.repeatNewPassword": "Repeat New Password",
   "account.password.updatePassword": "Update Password",
-
+  "account.password.section.2fa": "Two-factor authentication",
+  "account.password.section.2fa.summary": "Adding a second factor increases security while logging in to your account and doing sensitive operations. 2FA is currently {status}.",
   "account.members.title": "Members",
-
   "login.title": "Log in to Dukketta",
   "login.email.label": "Email",
   "login.password.label": "Password",
   "login.actions.logIn": "Log In",
-  "login.actions.forgotPassword": "Forgot you password?",
+  "login.actions.forgotPassword": "Forgot your password?",
   "login.actions.getStarted": "Get started",
   "login.actions.noAccount": "Donʼt have an account?",
   "login.actions.securityProtection": "How We Protect Your Security",
   "login.error.accountLocked": "Account locked. Try again in 5 minutes",
   "login.error.attemptsLeft": "Invalid credentials. {count, plural, one {1 attempt} other {# attempts}} left",
   "login.error.invalidCreds": "Invalid credentials. Please try again",
-
-  "accountSelection.title": "Select an account to proceed",
-  
+  "login.error.notFound": "Account doesn't exist",
+  "login.error.accountUnverified": "This account is not confirmed.",
+  "login.error.resendVerification": "Resend verification",
+  "signup.step1.title": "Create an account",
+  "signup.step1.email": "Email",
+  "signup.step1.uploadAvatar": "Upload new photo",
+  "signup.step1.uploadAvatar.description": "Photos help your teammates recognize you in Dukketta",
+  "signup.step1.name": "Full Name",
+  "signup.step1.password": "Password",
+  "organizationSelection.title": "Select an organization to proceed",
   "account.setup.step1.title": "Welcome to Dukketta",
   "account.setup.step1.description": "Letʼs get your account set up.It will take about a minute.",
-  
   "account.setup.step2.title": "Set up your profile",
   "account.setup.step2.summary.setupAccount": "Youʼre signing up as {email}.",
   "account.setup.step2.summary.joinInvite": "Youʼre joining with the email {email}.",
   "account.setup.step2.uploadAvatar": "Upload new photo",
   "account.setup.step2.uploadAvatar.description": "Photos help your teammates recognize you in Dukketta",
-  "account.setup.step2.firstName": "First Name",
-  "account.setup.step2.lastName": "Last Name",
+  "account.setup.step2.name": "Full Name",
   "account.setup.step2.password": "Password",
-  
   "account.setup.step3.title": "Whoʼs on your team",
   "account.setup.step3.emailAddress": "Email addresses"
 }

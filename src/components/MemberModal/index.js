@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
@@ -51,34 +51,34 @@ const MemberModal = ({
   const [dirty, setDirty] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const count = selected.length
-  const productMembers = project ? project.members.map(m => m.id) : []
+  const productMembers = project ? project.projectMemberships.map(m => m.id) : []
   const selectableMembers = (members || []).filter(m => !productMembers.includes(m.id))
 
-  const loadData = () =>
+  const loadData = useCallback(() =>
     listMembers({
       // sortBy: 'name',
       // sortDirection,
-    })
+    }), [listMembers])
 
   useEffect(() => {
     if (open) {
       loadData()
       setSelected([])
-      // setSelected(project ? project.members.map(m => m.id) : [])
+      // setSelected(project ? project.projectMemberships.map(m => m.id) : [])
       setDirty(false)
       setIsSubmitting(false)
     }
-  }, [project, open])
+  }, [project, open, loadData])
 
   const handleClose = viewStore.toggleEditProjectMembersDialog
 
-  const onSelect = (e, id) => {
+  const onSelect = useCallback((e, id) => {
     const data = [...selected]
     const idx = data.indexOf(id)
     idx > -1 ? data.splice(idx, 1) : data.push(id)
     setSelected(data)
     setDirty(data.length > 0)
-  }
+  }, [selected])
 
   // const onSubmit = (values) => {
   //   (values.id ? updateMember : createMember)(values)
@@ -88,7 +88,7 @@ const MemberModal = ({
   //     })
   // }
 
-  const handleClick = async () => {
+  const handleClick = useCallback(async () => {
     setIsSubmitting(true)
     try {
       await addMembers(project, selected)
@@ -97,11 +97,12 @@ const MemberModal = ({
       setIsSubmitting(false)
       handleClose()
     }
-  }
+  }, [addMembers, getProjectById, handleClose, project, selected])
 
   const emptyStateProps = {
     size: 'narrow',
     description: 'All existing members are collaborating on this project',
+    animate: true,
     image: <AllDoneImage />,
     imageWidth: 120,
     imageHeight: 60,

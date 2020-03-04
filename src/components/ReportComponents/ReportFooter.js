@@ -13,7 +13,7 @@ const styles = theme => ({
   },
 })
 
-function ReportFooter ({ classes, children }) {
+function ReportFooter({ classes, children }) {
   return (
     <div className={classes.root}>
       <Divider />

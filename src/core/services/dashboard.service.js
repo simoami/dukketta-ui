@@ -1,4 +1,4 @@
-export function list () {
+export function list() {
   const data = [
     {
       id: 1,

@@ -95,10 +95,9 @@ const Avatar = ({
   name,
   onClick,
   selected,
-  url,
   color = 'light',
   variant = 'circle',
-  avatarProps,
+  buttonProps,
   primaryBadgeIcon,
   secondaryBadgeIcon,
   primaryBadgeProps: { classes: primaryBadgeClasses, ...primaryBadgeProps } = { classes: {} },
@@ -129,6 +128,7 @@ const Avatar = ({
   )
 
   const isLight = color === 'light'
+  const isDefault = color === 'default'
   const textColor = stringToHslColor(name, isLight ? 30 : 80, isLight ? 30 : 94)
   const bgColor = fade(stringToHslColor(name, isLight ? 40 : 48, isLight ? 65 : 40), 0.3)
   const avatar = (
@@ -140,13 +140,12 @@ const Avatar = ({
         },
         className,
       )}
-      src={url}
       alt={name || 'User Avatar'}
-      style={{
+      style={isDefault ? null : {
         color: textColor,
         backgroundColor: bgColor,
       }}
-      {...avatarProps}
+      {...otherProps}
     >
       {getInitials(name)}
     </MUIAvatar>
@@ -186,34 +185,34 @@ const Avatar = ({
   )
 
   // Wrap in Fab if there is an onClick handler
-  return onClick ? (
-    <IconButton
-      disableRipple
-      className={cn(classes.iconButton, {
-        [classes.selected]: selected,
-      })}
-      onClick={onClick}
-      disabled={disabled}
-      {...otherProps}
-    >
-      {avatarContainer}
-    </IconButton>
-  ) : (
-    avatarContainer
-  )
+  return onClick
+    ? (
+      <IconButton
+        disableRipple
+        className={cn(classes.iconButton, {
+          [classes.selected]: selected,
+        })}
+        onClick={onClick}
+        disabled={disabled}
+        {...buttonProps}
+      >
+        {avatarContainer}
+      </IconButton>
+    )
+    : (avatarContainer)
 }
 
 Avatar.propTypes = {
-  name: PropTypes.string.isRequired,
+  name: PropTypes.string,
   onClick: PropTypes.func,
   selected: PropTypes.bool,
-  url: PropTypes.string,
-  avatarProps: PropTypes.object,
+  src: PropTypes.string,
+  buttonProps: PropTypes.object,
   primaryBadgeIcon: PropTypes.node,
   secondaryBadgeIcon: PropTypes.node,
   primaryBadgeProps: PropTypes.object,
   secondaryBadgeProps: PropTypes.object,
-  color: PropTypes.oneOf(['light', 'dark']),
+  color: PropTypes.oneOf(['light', 'dark', 'default']),
   variant: PropTypes.oneOf(['circle', 'square']),
   disabled: PropTypes.bool,
 }

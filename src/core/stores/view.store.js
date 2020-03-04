@@ -29,20 +29,11 @@ export default class ViewStore {
   @observable isProjectTemplateContextMenuShown = false;
   @observable isMemberContextMenuShown = false;
 
-  @observable isDeleteProjectPromptShown = false;
-  @observable isDeleteEntityPromptShown = false;
-  @observable isDeleteGroupPromptShown = false;
-  @observable isDeleteFlowPromptShown = false;
-  @observable isDeleteProjectTemplatePromptShown = false;
-
   @observable isCreateProjectDialogShown = false;
   @observable isCreateTemplateProjectDialogShown = false;
   @observable isCreateEntityDialogShown = false;
   @observable isCreateGroupDialogShown = false;
-  @observable isRenameEntityDialogShown = false;
-  @observable isRenameGroupDialogShown = false;
   @observable isCreateFlowDialogShown = false;
-  @observable isRenameFlowDialogShown = false;
   @observable isAutofillPricingDialogShown = false;
   @observable isAutofillGrowthDialogShown = false;
   @observable isDuplicateFlowDialogShown = false;
@@ -51,7 +42,7 @@ export default class ViewStore {
 
   @observable isMobileDrawerOpen = false;
 
-  @computed get selectedName () {
+  @computed get selectedName() {
     return this.selected && this.selected.name
   }
 
@@ -157,31 +148,6 @@ export default class ViewStore {
     this.memberContextMenuEl = el
   };
 
-  @action toggleDeleteProjectPrompt = () => {
-    this.toggleContextMenus()
-    this.isDeleteProjectPromptShown = !this.isDeleteProjectPromptShown
-  };
-
-  @action toggleDeleteEntityPrompt = () => {
-    this.toggleContextMenus()
-    this.isDeleteEntityPromptShown = !this.isDeleteEntityPromptShown
-  };
-
-  @action toggleDeleteGroupPrompt = () => {
-    this.toggleContextMenus()
-    this.isDeleteGroupPromptShown = !this.isDeleteGroupPromptShown
-  };
-
-  @action toggleDeleteFlowPrompt = () => {
-    this.toggleContextMenus()
-    this.isDeleteFlowPromptShown = !this.isDeleteFlowPromptShown
-  };
-
-  @action toggleDeleteProjectTemplatePrompt = () => {
-    this.toggleContextMenus()
-    this.isDeleteProjectTemplatePromptShown = !this.isDeleteProjectTemplatePromptShown
-  };
-
   @action toggleCreateProjectDialog = () => {
     this.toggleContextMenus()
     this.isCreateProjectDialogShown = !this.isCreateProjectDialogShown
@@ -202,24 +168,9 @@ export default class ViewStore {
     this.isCreateGroupDialogShown = !this.isCreateGroupDialogShown
   };
 
-  @action toggleRenameEntityDialog = () => {
-    this.toggleContextMenus()
-    this.isRenameEntityDialogShown = !this.isRenameEntityDialogShown
-  };
-
-  @action toggleRenameGroupDialog = () => {
-    this.toggleContextMenus()
-    this.isRenameGroupDialogShown = !this.isRenameGroupDialogShown
-  };
-
   @action toggleCreateFlowDialog = () => {
     this.toggleContextMenus()
     this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown
-  };
-
-  @action toggleRenameFlowDialog = () => {
-    this.toggleContextMenus()
-    this.isRenameFlowDialogShown = !this.isRenameFlowDialogShown
   };
 
   @action toggleAutofillPricingDialog = () => {
@@ -259,15 +210,16 @@ export default class ViewStore {
   showEntity = () => {
   };
 
-  hideLoadingMask () {
-    const el = document.getElementById('ipl-progress-indicator')
+  hideLoadingMask() {
+    // const el = document.getElementById('ipl-progress-indicator')
+    const el = document.getElementsByClassName('preloader')[0]
     if (el) {
       // fade out
-      el.classList.add('available')
+      el.classList.add('fade')
       setTimeout(() => {
         // remove from DOM
         el.parentNode && el.parentNode.removeChild(el)
-      }, 2000)
+      }, 500)
     }
   }
 }

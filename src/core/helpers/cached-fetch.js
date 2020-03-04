@@ -1,7 +1,7 @@
 const cache = new Map()
 const ttl = 5000
 
-export function invalidate (urlPath) {
+export function invalidate(urlPath) {
   if (urlPath) {
     if (cache.has(urlPath)) {
       cache.delete(urlPath)
@@ -12,7 +12,7 @@ export function invalidate (urlPath) {
 }
 
 // TODO move logic to ApiService getCached()
-export function cachingFetch (input, init) {
+export function cachingFetch(input, init) {
   const forced = init && init.force === true
   const req = new Request(input, init)
   const now = new Date().getTime()

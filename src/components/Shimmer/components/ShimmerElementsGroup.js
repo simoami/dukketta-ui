@@ -116,7 +116,7 @@ class ShimmerElementsGroup extends Component {
     return renderedElements
   };
 
-  render () {
+  render() {
     const { classes, flexWrap, rowHeight, width, shimmerElements } = this.props
     const height = rowHeight || this.findMaxElementHeight(shimmerElements || [])
 

@@ -12,22 +12,22 @@ import { parseDate } from 'core/helpers/common'
 /* component styles */
 const styles = theme => ({
   pickerIcon: {
-    color: theme.standards.colors.gray[500],
+    color: theme.standards.colors.gray[600],
   },
 })
 
-function MonthField ({ className, classes, intl, label, value, onChange, ...props }) {
+function MonthField({ className, classes, intl, label, value, onChange, ...props }) {
   const [monthPickerAnchorEl, setMonthPickerAnchorEl] = useState(null)
 
-  function onMonthPickerClick (event) {
+  function onMonthPickerClick(event) {
     setMonthPickerAnchorEl(event.currentTarget)
   }
 
-  function onMonthPickerClose () {
+  function onMonthPickerClose() {
     setMonthPickerAnchorEl(null)
   }
 
-  function onMonthFieldKeyDown (event) {
+  function onMonthFieldKeyDown(event) {
     // 'space', 'up', 'down'
     if ([32, 38, 40].indexOf(event.keyCode) !== -1) {
       event.preventDefault()
@@ -35,7 +35,7 @@ function MonthField ({ className, classes, intl, label, value, onChange, ...prop
     }
   }
 
-  function onSet (value) {
+  function onSet(value) {
     onChange && onChange({ target: { value } })
     onMonthPickerClose()
   }

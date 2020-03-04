@@ -1,0 +1,101 @@
+import React, { useCallback, useState } from 'react'
+import PropTypes from 'prop-types'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
+import { Dialog, DialogTitle, DialogContent, Typography, Button, makeStyles, Grid } from '@material-ui/core'
+import { Trans } from 'react-i18next'
+import copy from 'copy-to-clipboard'
+
+const apiServer = __CONFIG__.apiServer
+const baseUrl = `${apiServer.url}${apiServer.basePath}`
+
+const useStyles = makeStyles(theme => ({
+  summary: {
+    marginBottom: theme.spacing(4),
+  },
+  content: {
+    marginBottom: theme.spacing(4),
+  },
+  codes: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginBottom: theme.spacing(2),
+    padding: 0,
+    '& li': {
+      textAlign: 'center',
+      width: '20%',
+      margin: '0 0 1rem 0',
+      padding: 0,
+      listStyle: 'none',
+    },
+  },
+  button: {
+    marginRight: theme.spacing(2),
+  },
+}))
+
+const BackupCodesDialog = ({ open, backupCodes, onClose, ...props }) => {
+  const classes = useStyles()
+  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
+  const [copied, setCopied] = useState(false)
+  const handleCopyToClipboard = useCallback(() => {
+    copy(`${backupCodes.map(c => c.code).join('\n')}\n\n`)
+    setCopied(true)
+  }, [backupCodes])
+  return (
+    <Dialog
+      open={!!open}
+      onClose={onClose}
+      disableAutoFocus
+      maxWidth="xs"
+      fullScreen={fullscreen}
+      aria-labelledby="alert-dialog-title"
+      aria-describedby="alert-dialog-description"
+      {...props}
+    >
+      <DialogTitle>
+        <Trans i18nKey="account.password.section.2fa.backupCodesDialog.title" />
+      </DialogTitle>
+      <DialogContent>
+        <Grid container spacing={2}>
+          <Grid item xs={12} container justify="center" className={classes.content}>
+            <Typography variant="body1" className={classes.summary}>
+              <Trans i18nKey="account.password.section.2fa.backupCodesDialog.summary" />
+            </Typography>
+            <ul className={classes.codes}>
+              {backupCodes && backupCodes.map((code, i) => (
+                <li key={`k${code.code}${i}`}>
+                  <code>{code.code}</code>
+                </li>
+              ))}
+            </ul>
+            <form target="_blank" method="GET" action={`${baseUrl}/users/me/backup-codes`}>
+              <input type="hidden" name="filename" value="dukketta-backup-codes.txt" />
+
+              <Button type="submit" variant="outlined" onClick={onClose} color="secondary" className={classes.button}>
+                <Trans i18nKey="account.password.section.2fa.backupCodesDialog.downloadButton.label" />
+              </Button>
+              <Button variant="outlined" onClick={handleCopyToClipboard} color="secondary">
+                {copied
+                  ? <Trans i18nKey="account.password.section.2fa.backupCodesDialog.copyButton.copied" />
+                  : <Trans i18nKey="account.password.section.2fa.backupCodesDialog.copyButton.label" />}
+              </Button>
+            </form>
+          </Grid>
+          <Grid item xs={12}>
+            <Button onClick={onClose} fullWidth variant="outlined" color="primary">
+              <Trans i18nKey="account.password.section.2fa.backupCodesDialog.closeButton.label" />
+            </Button>
+          </Grid>
+        </Grid>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+BackupCodesDialog.propTypes = {
+  open: PropTypes.bool,
+  backupCodes: PropTypes.array,
+}
+
+export default BackupCodesDialog

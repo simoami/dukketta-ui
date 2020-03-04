@@ -2,6 +2,7 @@ import { observable, action, runInAction } from 'mobx'
 import FlatToNested from 'flat-to-nested'
 import TreeModel from 'tree-model'
 import { FlowPresetService } from 'core/services'
+// import { extractError } from '../helpers/common'
 
 export default class FlowPresetStore {
   @observable items = [];
@@ -9,12 +10,11 @@ export default class FlowPresetStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor (notificationStore) {
+  constructor() {
     this.flatToNested = new FlatToNested({
       parent: 'parentId',
     })
     this.treeModel = new TreeModel()
-    this.notificationStore = notificationStore
   }
 
   @action
@@ -36,7 +36,7 @@ export default class FlowPresetStore {
       return presets
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -44,18 +44,18 @@ export default class FlowPresetStore {
   };
 
   @action
-  filterTree (predicate) {
+  filterTree(predicate) {
     const filterFunc = node => this.filterNode(node, predicate)
     return this.tree
       .map(node => this.filterNode(node, filterFunc))
       .filter(i => i !== null)
   }
 
-  isLeaf (node) {
+  isLeaf(node) {
     return !!node.model.type
   }
 
-  filterNode (node, predicate) {
+  filterNode(node, predicate) {
     let tree = null
     const self = this
     // to do fix below, hasChildren is meant to be !isLeaf()

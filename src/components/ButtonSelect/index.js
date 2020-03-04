@@ -46,7 +46,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-function ButtonSelect ({
+function ButtonSelect({
   values,
   value,
   labelKey = 'label',

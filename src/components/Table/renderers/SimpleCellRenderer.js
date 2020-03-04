@@ -6,11 +6,11 @@ class SimpleCellRenderer extends React.Component {
     value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.object, PropTypes.bool]).isRequired,
   };
 
-  shouldComponentUpdate (nextProps) {
+  shouldComponentUpdate(nextProps) {
     return nextProps.value !== this.props.value
   }
 
-  render () {
+  render() {
     return <div title={this.props.value}>{this.props.value}</div>
   }
 }

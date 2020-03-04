@@ -1,16 +1,15 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/styles'
 import { NavLink, withRouter } from 'react-router-dom'
 // Components
-import Divider from '@material-ui/core/Divider'
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder'
-import DrawerSection from 'components/Drawer/DrawerSection'
 import VisibilityIcon from '@material-ui/icons/Visibility'
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff'
-import DrawerRow from '../Drawer/DrawerRow'
+import SidebarSection from 'layouts/components/Sidebar/components/SidebarSection'
+import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
 import GroupList from './GroupList'
 import EntityList from './EntityList'
 
@@ -58,35 +57,40 @@ const AdapterNavLink = React.forwardRef((props, ref) => (
 AdapterNavLink.displayName = 'AdapterNavLink'
 
 const ProjectSidebar = ({
-  entityId,
-  projectId,
+  match,
   project,
+  entity,
+  flow,
   groupStore,
   viewStore,
 }) => {
   const classes = useStyles()
-
-  useEffect(() => {
-    loadData(entityId)
-  }, [entityId])
-
-  const loadData = id => {
-    id && groupStore.getAll(id)
+  let { params: { projectId, entityId, flowId } } = match
+  if (flowId && flow) {
+    entityId = flow.group.entity.id
+    projectId = flow.group.entity.project.id
+  }
+  if (entityId && entity) {
+    projectId = entity.projectId
   }
 
-  const onAddEntity = () => {
+  const loadData = useCallback(id => {
+    id && groupStore.getAll(id)
+  }, [groupStore])
+
+  const onAddEntity = useCallback(() => {
     viewStore.setSelected(null)
     viewStore.toggleCreateEntityDialog()
-  }
+  }, [viewStore])
 
-  const onAddFlow = () => {
+  const onAddFlow = useCallback(() => {
     viewStore.setSelected(null)
     viewStore.toggleCreateFlowDialog()
-  }
+  }, [viewStore])
 
-  const onAddGroup = () => {
+  const onAddGroup = useCallback(() => {
     viewStore.toggleCreateGroupDialog()
-  }
+  }, [viewStore])
 
   const entitiesActions = [{ tooltip: 'Add Entity', onClick: onAddEntity }]
 
@@ -99,15 +103,19 @@ const ProjectSidebar = ({
     },
   ]
 
+  useEffect(() => {
+    loadData(entityId)
+  }, [entityId, loadData])
+
   return (
     <Observer>
       {() => (
         <>
-          <DrawerSection title="Project" disableGutters>
-            <DrawerRow
+          <SidebarSection title="Project" disableGutters>
+            <SidebarRow
               primary={
                 <div className={classes.projectRow}>
-                  <span>{project && project.name}</span>
+                  {project && project.name}
                 </div>
               }
               button
@@ -117,31 +125,31 @@ const ProjectSidebar = ({
                   ? {
                     className: classes.visibilityIcon,
                     tooltip:
-                      project && project.public
+                      project.public
                         ? 'This project is public'
                         : 'This project is private',
                     component:
-                      project && project.public
+                      project.public
                         ? VisibilityIcon
                         : VisibilityOffIcon,
                   }
                   : null
               }
               to={`/projects/${projectId}`}
-              onClick={() => {}}
+              onClick={() => { }}
             />
-          </DrawerSection>
+          </SidebarSection>
 
-          <DrawerSection
+          <SidebarSection
             title="Entities"
             actions={entitiesActions}
             showActionsOnHover
             disableGutters
           >
             <EntityList projectId={projectId} entityId={entityId} />
-          </DrawerSection>
+          </SidebarSection>
 
-          <DrawerSection
+          <SidebarSection
             title="Flows"
             actions={entityId ? flowActions : []}
             showActionsOnHover
@@ -155,11 +163,9 @@ const ProjectSidebar = ({
               />
             )}
             {!entityId && (
-              <DrawerRow secondary="Select an Entity to display flows" />
+              <SidebarRow secondary="Select an Entity to display flows" />
             )}
-
-            <Divider className={classes.separation} />
-          </DrawerSection>
+          </SidebarSection>
         </>
       )}
     </Observer>
@@ -168,12 +174,16 @@ const ProjectSidebar = ({
 
 ProjectSidebar.propTypes = {
   project: PropTypes.object,
-  entityId: PropTypes.string,
-  projectId: PropTypes.string,
+  entity: PropTypes.object,
+  flow: PropTypes.object,
+  viewStore: PropTypes.object.isRequired,
+  groupStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
+  entity: stores.entityStore.item,
+  flow: stores.flowStore.item,
   viewStore: stores.viewStore,
   groupStore: stores.groupStore,
 })

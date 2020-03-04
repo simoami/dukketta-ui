@@ -24,7 +24,7 @@ const styles = theme => ({
   gutters: theme.mixins.gutters(),
 })
 
-function Logo ({ className, classes, dark, noGutters, ...props }) {
+function Logo({ className, classes, dark, noGutters, ...props }) {
   return (
     <div
       className={cn(

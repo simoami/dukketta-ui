@@ -23,7 +23,7 @@ const styles = theme => ({
   },
 })
 
-function CollapsedItem ({ classes, onClick }) {
+function CollapsedItem({ classes, onClick }) {
   return <MoreHorizIcon className={classes.collapsed} onClick={onClick} />
 }
 

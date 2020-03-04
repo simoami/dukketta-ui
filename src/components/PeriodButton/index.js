@@ -63,7 +63,7 @@ class PeriodButton extends React.Component {
     }
   };
 
-  getValues () {
+  getValues() {
     const periods = [
       { value: 'yearly', label: 'Yearly' },
       { value: 'quarterly', label: 'Quarterly' },
@@ -82,7 +82,7 @@ class PeriodButton extends React.Component {
     return periods
   }
 
-  render () {
+  render() {
     const { classes, className, value } = this.props
     const { anchorEl } = this.state
 

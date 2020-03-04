@@ -1,0 +1,5 @@
+export { default as Main } from './Main'
+export { default as Wide } from './Wide'
+export { default as Settings } from './Settings'
+export { default as Minimal } from './Minimal'
+export { default as Brand } from './Brand'

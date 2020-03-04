@@ -24,8 +24,10 @@ module.exports = {
     "react",
     "jest",
     "standard",
-    "babel"
+    "babel",
+    "react-hooks"
   ],
+  // ...
   env: {
     "jest/globals": true,
     "es6": true,
@@ -46,7 +48,7 @@ module.exports = {
       "error",
       "always-multiline"
     ],
-    quotes: [
+    "quotes": [
       "error",
       "single"
     ],
@@ -54,7 +56,9 @@ module.exports = {
       "error",
       "prefer-double"
     ],
+    "indent": ["error", 2, { "SwitchCase": 1, "ignoredNodes": ["JSXElement"] }],
     "no-useless-concat": "error",
+    "space-before-function-paren": ["error", { "anonymous": "always", "named": "never", "asyncArrow": "always" }],
     "prefer-template": "error",
     "no-console": [
       "warn",
@@ -90,7 +94,8 @@ module.exports = {
       "condition": "parens-new-line",
       "logical": "ignore",
       "prop": "ignore"
-    }]
-
+    }],
+    "react-hooks/rules-of-hooks": 'error',
+    "react-hooks/exhaustive-deps": 'warn'
   }
 }

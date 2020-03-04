@@ -2,8 +2,7 @@ import { action, observable, runInAction, computed } from 'mobx'
 import { DashboardService } from 'core/services'
 
 export default class DashboardStore {
-  constructor (notificationStore, authStore) {
-    this.notificationStore = notificationStore
+  constructor(authStore) {
     this.authStore = authStore
   }
 
@@ -35,13 +34,13 @@ export default class DashboardStore {
         runInAction(() => {
           this.busy = false
           this.error = error
-          // this.notificationStore.error(error.message);
+          // notifyError(error.message);
         })
       }
     )
   };
 
-  @computed get defaultDashboardId () {
+  @computed get defaultDashboardId() {
     return (
       this.dashboards.length > 0 &&
       (this.dashboards.find(d => d.isDefault === true).id ||

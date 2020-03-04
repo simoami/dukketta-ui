@@ -3,107 +3,133 @@ import { stringDateWithOffset } from 'core/helpers/common'
 
 const MONTHS_IN_YEAR = 12
 
-export const ProjectSchema = Yup.object({
+// private method to cache schema instances
+function cache(fn) {
+  let schema = null
+  return () => {
+    if (!schema) schema = fn()
+    return schema
+  }
+}
+
+function equalTo(ref, msg) {
+  return this.test({
+    name: 'equalTo',
+    exclusive: false,
+    /* eslint-disable-next-line no-template-curly-in-string */
+    message: msg || '${path} must be the same as ${reference}',
+    params: {
+      reference: ref.path,
+    },
+    test(value) {
+      return value === this.resolve(ref)
+    },
+  })
+}
+
+Yup.addMethod(Yup.string, 'equalTo', equalTo)
+
+export const ProjectSchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required(),
+    .required('Required'),
   description: Yup.string()
     .nullable()
     .default(''),
   startPeriod: Yup.string()
     .default(() => stringDateWithOffset(new Date(), 1))
-    .required(),
+    .required('Required'),
   currency: Yup.string()
     .oneOf(['usd', 'eur'])
     .default('usd')
-    .required(),
-  forecastYears: Yup.number()
+    .required('Required'),
+  forecastYears: Yup.number().typeError('Must be a number')
     .min(1)
     .default(1)
-    .required(),
-  fiscalStartMonth: Yup.number()
+    .required('Required'),
+  fiscalStartMonth: Yup.number().typeError('Must be a number')
     .min(1)
     .max(12)
     .default(1),
   public: Yup.bool().default(false),
   templateId: Yup.string().nullable(),
-}).noUnknown()
+}).noUnknown())
 
-export const ProjectTemplateSchema = Yup.object({
+export const ProjectTemplateSchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required(),
+    .required('Required'),
   description: Yup.string()
     .nullable()
     .default(''),
   data: Yup.string(),
   shared: Yup.bool().default(false),
-  projectId: Yup.string().required(),
+  projectId: Yup.string().required('Required'),
   userId: Yup.string(),
   accountId: Yup.string(),
-}).noUnknown()
+}).noUnknown())
 
-export const EntitySchema = Yup.object({
+export const EntitySchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required(),
+    .required('Required'),
   description: Yup.string()
     .nullable()
     .default(''),
-  projectId: Yup.string().required(),
+  projectId: Yup.string().required('Required'),
   createDefaultGroup: Yup.bool().default(true),
-}).noUnknown()
+}).noUnknown())
 
-export const FlowPricingSchema = Yup.object({
-  cash: Yup.array(Yup.number().min(0)),
-  recognition: Yup.array(Yup.number().min(0)),
-  invoice: Yup.array(Yup.number().min(0)),
-}).noUnknown()
+export const FlowPricingSchema = cache(() => Yup.object({
+  cash: Yup.array(Yup.number().typeError('cash values must be a number').min(0, 'cash values must be greater than zero')),
+  recognition: Yup.array(Yup.number().typeError('recognition values must be a number').min(0, 'recognition values must be zero or more')),
+  invoice: Yup.array(Yup.number().typeError('invoice values must be a number').min(0, 'invoice values must be zero or more')),
+}).noUnknown())
 
-export const FlowForecastSchema = Yup.object({
-  price: Yup.array(Yup.number().min(0)),
-  quantity: Yup.array(Yup.number().min(0)),
-}).noUnknown()
+export const FlowForecastSchema = cache(() => Yup.object({
+  price: Yup.array(Yup.number().typeError('Must be a number').min(0, 'must be zero or more')),
+  quantity: Yup.array(Yup.number().typeError('Must be a number').min(0, 'must be zero or more')),
+}).noUnknown())
 
-export const LoanDataSchema = Yup.object({
+export const LoanDataSchema = cache(() => Yup.object({
   loanType: Yup.string()
     .oneOf(['simple'])
     .default('simple'),
-  loanAmount: Yup.number()
-    .min(0)
+  loanAmount: Yup.number().typeError('Loan Amount must be a number')
+    .min(0, 'Loan Amount must be zero or more')
     .default(0),
-  // loanTerm: Yup.number().min(0),
-  loanTermYears: Yup.number()
-    .min(0)
-    .max(30)
+  // loanTerm: Yup.number().typeError('Must be a number').min(0, 'must be zero or more'),
+  loanTermYears: Yup.number().typeError('Loan Term Years must be a number')
+    .min(0, 'Loan Term Years must be zero or more')
+    .max(30, 'Loan Term Years must be less than or equal to 30')
     .default(0),
-  loanTermMonths: Yup.number()
-    .min(0)
-    .max(360)
+  loanTermMonths: Yup.number().typeError('Loan Term Months must be a number')
+    .min(0, 'Loan Term Months must be zero or more')
+    .max(360, 'Loan Term Months must be less than or equal to 360')
     .default(0),
-  interestRate: Yup.number()
-    .min(0)
+  interestRate: Yup.number().typeError('Interest Rate must be a number')
+    .min(0, 'Interest Rate must be zero or more')
     .max(100)
     .default(0),
-  paymentsPerYear: Yup.number()
-    .moreThan(0)
+  paymentsPerYear: Yup.number().typeError('Payments per Year must be a number')
+    .positive('Payments per Year must be positive')
     .max(12)
     .default(12),
-  compoundFrequency: Yup.number()
-    .min(0)
+  compoundFrequency: Yup.number().typeError('Frequency must be a number')
+    .min(0, 'Frequency must be zero or more')
     .max(12)
     .default(12),
-  extraPayment: Yup.number()
-    .min(0)
+  extraPayment: Yup.number().typeError('Extra Payments must be a number')
+    .min(0, 'Extra Payments must be zero or more')
     .default(0),
-  finalAmount: Yup.number()
-    .min(0)
+  finalAmount: Yup.number().typeError('Final Amount must be a number')
+    .min(0, 'Final Amount must be zero or more')
     .default(0),
-  interestOnlyPeriod: Yup.number()
-    .min(0)
+  interestOnlyPeriod: Yup.number().typeError('Interest-Only Period must be a number')
+    .min(0, 'Interest-Only Period must be zero or more')
     .default(0),
   processAsFunding: Yup.bool()
     .default(false),
@@ -128,28 +154,28 @@ export const LoanDataSchema = Yup.object({
       })
     }
     return true
-  })
+  }))
 
-export const FlowSchema = Yup.object({
+export const FlowSchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required(),
+    .required('Required'),
   description: Yup.string()
     .nullable()
     .default(''),
   type: Yup.string()
     .oneOf(['inflow', 'outflow', 'loan'])
-    .required(),
+    .required('Required'),
   cashFlow: Yup.string()
     .oneOf(['operating', 'investing', 'financing'])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required()
+      return type === 'loan' ? schema.nullable() : schema.required('Required')
     }),
   profitLoss: Yup.string()
     .oneOf(['direct', 'indirect', 'taxes', 'dividends', 'none'])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required()
+      return type === 'loan' ? schema.nullable() : schema.required('Required')
     }),
   profitLossSubcategory: Yup.string()
     .oneOf([
@@ -170,12 +196,12 @@ export const FlowSchema = Yup.object({
       'depreciation',
     ])
     .when('profitLoss', (type, schema) => {
-      return type === 'none' ? schema.nullable() : schema.required()
+      return type === 'none' ? schema.nullable() : schema.required('Required')
     }),
   balanceSheet: Yup.string()
     .oneOf(['assets', 'liabilities', 'equity'])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required()
+      return type === 'loan' ? schema.nullable() : schema.required('Required')
     }),
   balanceSheetSubcategory: Yup.string()
     .oneOf([
@@ -197,36 +223,39 @@ export const FlowSchema = Yup.object({
       'funding',
     ])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required()
+      return type === 'loan' ? schema.nullable() : schema.required('Required')
     }),
   // TODO remove this prop. Not in use anywhere
-  // assetUsefulLife: Yup.number()
+  // assetUsefulLife: Yup.number().typeError('Must be a number')
   //   .default(0)
-  //   .min(0),
-  startOffset: Yup.number().default(0),
-  sortOrder: Yup.number().default(0),
+  //   .min(0, 'must be zero or more'),
+  startOffset: Yup.number().typeError('Must be a number').default(0),
+  sortOrder: Yup.number().typeError('Must be a number').default(0),
   source: Yup.string().oneOf(['system', 'custom', 'preset']),
-  pricing: FlowPricingSchema.when('type', (type, schema) => {
-    return type === 'loan' ? schema.nullable() : schema.required()
+  pricing: FlowPricingSchema().when('type', (type, schema) => {
+    return type === 'loan' ? schema.nullable() : schema.required('Required')
   }),
-  forecast: FlowForecastSchema.when('type', (type, schema) => {
-    return type === 'loan' ? schema.nullable() : schema.required()
+  forecast: FlowForecastSchema().when('type', (type, schema) => {
+    return type === 'loan' ? schema.nullable() : schema.required('Required')
   }),
   seasonality: Yup.array()
     .of(
-      Yup.number()
-        .min(0)
+      Yup.number().typeError('Must be a number')
+        .min(0, 'must be zero or more')
         .max(100)
     )
     .nullable(),
-  loanData: LoanDataSchema.when('type', (type, schema) => {
-    return type === 'loan' ? schema.required() : schema.strip()
+  loanData: LoanDataSchema().when('type', (type, schema) => {
+    return type === 'loan' ? schema.required('Required') : schema.strip()
   }),
   groupId: Yup.string()
     // .nullable()
-    .required(),
+    .required('Required'),
   userId: Yup.string().nullable(),
-  // .required() // Backend should override userId with current user on create
+  // .required('Required') // Backend should override userId with current user on create
+  project: Yup.object(),
+  entity: Yup.object(),
+  group: Yup.object(),
 })
   .noUnknown()
   .test('seasonality', function (value) {
@@ -255,65 +284,123 @@ export const FlowSchema = Yup.object({
         message: 'Rows should sum up to 100%',
       })
     )
-  })
+  }))
 
-export const FlowPropertiesSchema = Yup.object({
-  id: FlowSchema.fields.id,
-  name: FlowSchema.fields.name,
-  description: FlowSchema.fields.description,
-  startOffset: FlowSchema.fields.startOffset,
-})
+export const FlowPropertiesSchema = cache(() => Yup.object({
+  id: FlowSchema().fields.id,
+  name: FlowSchema().fields.name,
+  description: FlowSchema().fields.description,
+  startOffset: FlowSchema().fields.startOffset,
+}))
 
-export const FlowModalSchema = Yup.object({
+export const FlowModalSchema = cache(() => Yup.object({
   flow: FlowSchema,
   selectedPreset: Yup.object().nullable(),
   template: Yup.string().nullable(),
-})
+}))
 
-export const LoginSchema = Yup.object({
-  // email: Yup.string().email(),
-  email: Yup.string().required(),
-  password: Yup.string().required(),
-}).noUnknown()
+export const LoginSchema = cache(() => Yup.object({
+  email: Yup.string().required('Required'),
+  password: Yup.string().required('Required'),
+}).noUnknown())
 
-export const ProfileSchema = Yup.object({
-  id: Yup.string().nullable(),
-  firstName: Yup.string()
+export const Login2FASchema = cache(() => Yup.object({
+  code: Yup.string()
+    .required('Required')
+    .matches(/^[0-9]+$/, 'Must be only digits')
+    .min(6, 'Must be exactly 6 digits')
+    .max(6, 'Must be exactly 6 digits'),
+}).noUnknown())
+
+export const RecoverPasswordSchema = cache(() => Yup.object({
+  email: Yup.string().email('Must be a valid email'),
+}).noUnknown())
+
+export const ResetPasswordSchema = cache(() => Yup.object({
+  newPassword: Yup.string().min(2).required('Required'),
+  repeatNewPassword: Yup.string()
+    .equalTo(
+      Yup.ref('newPassword'),
+      'Password does not match',
+    )
+    .required('Required'),
+}).noUnknown())
+
+export const ProfileSchema = cache(() => Yup.object({
+  name: Yup.string()
     .default('')
-    .required(),
-  lastName: Yup.string()
-    .default('')
-    .required(),
+    .required('Required'),
   title: Yup.string().default(''),
-  username: Yup.string().required(),
-  email: Yup.string().default(''),
-  emailVerified: Yup.boolean().default(false),
   phone: Yup.string().default(''),
-  phoneVerified: Yup.boolean().default(false),
-  language: Yup.string()
-    .oneOf(['', 'en', 'fr'])
-    .default(''),
-  // currentMembership
-  // memberships
-})
+  language: Yup.string().default(''),
+  countryCode: Yup.string().default('us'),
+  timezone: Yup.string().default('America/New_York'),
+}))
 
-export const InviteMembersSchema = Yup.object({
-  recipients: Yup.array(Yup.string().email()).ensure().min(1),
+export const SignupProfileSchema = cache(() => Yup.object({
+  email: Yup.string().email('Must be a valid email').required('Required'),
+  name: Yup.string()
+    .default('')
+    .required('Required'),
+  avatar: Yup.string().default(''),
+  password: Yup.string().min(8).required('Required'),
+}).noUnknown())
+
+export const InviteMembersSchema = cache(() => Yup.object({
+  recipients: Yup.array(
+    Yup.object({
+      name: Yup.string().required('Required'),
+      email: Yup.string().email('Must be a valid email').required('Required'),
+    })
+  ).ensure().min(1),
+  role: Yup.string().default('member').required('Required'),
   addToExistingProjects: Yup.bool().default(false),
   addToFutureProjects: Yup.bool().default(false),
-}).noUnknown()
+}).noUnknown())
 
-export const AccountSetupMemberSchema = Yup.object({
-  firstName: Yup.string()
+export const TransferOwnershipSchema = cache(() => Yup.object({
+  membershipId: Yup.number().required('Required'),
+  password: Yup.string().required('Required'),
+}).noUnknown())
+
+export const AccountSetupMemberSchema = cache(() => Yup.object({
+  name: Yup.string()
     .default('')
-    .required(),
-  lastName: Yup.string()
-    .default('')
-    .required(),
+    .required('Required'),
   avatar: Yup.string().default(''),
-  password: Yup.string().required(),
-}).noUnknown()
+  password: Yup.string().required('Required'),
+}).noUnknown())
 
-export const AccountSetupTeamSchema = Yup.object({
-  emails: Yup.array(Yup.string().email()).ensure().min(1),
-}).noUnknown()
+export const AccountSetupTeamSchema = cache(() => Yup.object({
+  emails: Yup.array(Yup.string().email('Must be a valid email')).ensure().min(1),
+}).noUnknown())
+
+export const SetupOrgSchema = cache(() => Yup.object({
+  organizationName: Yup.string().default('').required('Required'),
+  subdomain: Yup.string(),
+}).noUnknown())
+
+export const ChangePasswordSchema = cache(() => Yup.object({
+  currentPassword: Yup.string().required('Required'),
+  newPassword: Yup.string().min(2).required('Required'),
+  repeatNewPassword: Yup.string()
+    .equalTo(
+      Yup.ref('newPassword'),
+      'Password does not match',
+    )
+    .required('Required'),
+}).noUnknown())
+
+export const OTPCodeSchema = cache(() => Yup.object({
+  verificationCode: Yup.string()
+    .required()
+    .matches(/^[0-9]+$/, 'Must be only digits')
+    .min(5, 'Must be al least 5 digits'),
+  // .test('len', 'Must be at least 5 digits', val => String(val).length >= 5),
+}).noUnknown())
+
+export const OrganizationSettingsSchema = cache(() => Yup.object({
+  name: Yup.string().default('').required('Required'),
+  subdomain: Yup.string().required('Required'),
+  onlyAllowDomain: Yup.boolean().default(false),
+}).noUnknown())

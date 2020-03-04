@@ -93,7 +93,7 @@ class RowContainer extends React.PureComponent {
     focusRow: -1,
   };
 
-  componentWillMount () {
+  componentWillMount() {
     this.rows = []
   }
 
@@ -142,7 +142,7 @@ class RowContainer extends React.PureComponent {
     }
   };
 
-  getRows (side) {
+  getRows(side) {
     const { rowHeight, columns } = this.props
     const pinned = side && side !== 'center' ? side : false
 
@@ -175,7 +175,7 @@ class RowContainer extends React.PureComponent {
     }
   };
 
-  render () {
+  render() {
     const { classes, columns, defaultColWidth } = this.props
 
     const pinnedLeftWidth = getPinnedHeaderWidth(

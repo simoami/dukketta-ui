@@ -28,10 +28,10 @@ const numberFontFamily = 'Lato,sans-serif'
 let theme = createMuiTheme({
   palette: {
     primary: {
-      main: gray[1000],
+      main: '#263d48', // gray[1000],
     },
     secondary: {
-      main: natural.green,
+      main: '#17886f', // natural.green,
     },
     info: {
       light: lighten(natural.lightBlue, tonalOffset),
@@ -49,9 +49,9 @@ let theme = createMuiTheme({
       dark: darken(natural.yellow, tonalOffset * 1.5),
     },
     error: {
-      light: lighten(natural.red, tonalOffset),
-      main: natural.red,
-      dark: darken(natural.red, tonalOffset * 1.5),
+      // light: lighten(natural.red, tonalOffset),
+      main: '#AD000F',
+      // dark: darken(natural.red, tonalOffset * 1.5),
     },
     divider: fade(gray[800], 0.1),
     background: {
@@ -137,49 +137,6 @@ let theme = createMuiTheme({
       fontSize: pxToRem(10),
       // fontWeight: fontWeightRegular
     },
-
-    // display4: {
-    //   fontWeight: fontWeightRegular,
-    //   fontSize: '1.6rem',
-    //   color: 'inherit',
-    //   lineHeight: 2
-    // },
-    // display3: {
-    //   fontWeight: fontWeightRegular,
-    //   fontSize: '1.4rem',
-    //   color: 'inherit',
-    //   lineHeight: 2
-    // },
-    // display2: {
-    //   fontWeight: fontWeightRegular,
-    //   fontSize: '1.2rem',
-    //   color: 'inherit',
-    //   lineHeight: 2
-    // },
-    // display1: {
-    //   fontWeight: fontWeightRegular,
-    //   fontSize: '1rem',
-    //   color: 'inherit',
-    //   lineHeight: 2
-    // },
-    // headline: {},
-    // title: {
-    //   fontWeight: fontWeightLight,
-    //   fontSize: '1.2rem'
-    // },
-    // subheading: {
-    //   fontWeight: fontWeightLight,
-    //   fontSize: '0.9rem'
-    // },
-    // body2: {
-    //   fontWeight: fontWeightRegular
-    // },
-    // body1: {
-    //   fontWeight: fontWeightLight
-    // },
-
-    // caption: {},
-    // button: {}
   },
   mixins: {
     toolbar: {
@@ -425,10 +382,6 @@ theme = {
     MuiSelect: {
       selectMenu: {
         minHeight: '1em',
-        lineHeight: '1em',
-      },
-      select: {
-        paddingRight: 20,
       },
       icon: {
         top: 'calc(50% - 10px)',
@@ -535,17 +488,11 @@ theme = {
   },
 }
 
-function createShadow (...px) {
+function createShadow(...px) {
   return [
-    `${px[0]}px ${px[1]}px ${px[2]}px ${
-      px[3]
-    }px rgba(0, 0, 0, ${shadowKeyUmbraOpacity})`,
-    `${px[4]}px ${px[5]}px ${px[6]}px ${
-      px[7]
-    }px rgba(0, 0, 0, ${shadowKeyPenumbraOpacity})`,
-    `${px[8]}px ${px[9]}px ${px[10]}px ${
-      px[11]
-    }px rgba(0, 0, 0, ${shadowAmbientShadowOpacity})`,
+    `${px[0]}px ${px[1]}px ${px[2]}px ${px[3]}px rgba(0, 0, 0, ${shadowKeyUmbraOpacity})`,
+    `${px[4]}px ${px[5]}px ${px[6]}px ${px[7]}px rgba(0, 0, 0, ${shadowKeyPenumbraOpacity})`,
+    `${px[8]}px ${px[9]}px ${px[10]}px ${px[11]}px rgba(0, 0, 0, ${shadowAmbientShadowOpacity})`,
   ].join(',')
 }
 

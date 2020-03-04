@@ -2,7 +2,7 @@
  * NotificationBar
  */
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import cn from 'classnames'
 import { makeStyles } from '@material-ui/styles'
@@ -18,12 +18,13 @@ import { styles } from './styles.scss'
 const useStyles = makeStyles(theme => ({
   root: {
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'flex-start',
     color: 'gray',
     position: 'relative',
-    padding: theme.spacing(1.5, 3),
+    padding: theme.spacing(1.5, 2),
     borderTop: `1px solid ${theme.standards.colors.gray[300]}`,
+    borderRadius: 3,
   },
   variantDefault: {
     background: theme.palette.common.white,
@@ -33,6 +34,22 @@ const useStyles = makeStyles(theme => ({
   },
   gutters: {
     marginBottom: theme.spacing(2),
+  },
+  label: {},
+  icon: {
+    margin: theme.spacing(0.5, 1.5, 0.5, 0),
+  },
+  infoIcon: {
+    fill: '#4171b3',
+  },
+  successIcon: {
+    fill: '#27ae60',
+  },
+  warningIcon: {
+    fill: '#f1c40f',
+  },
+  errorIcon: {
+    fill: '#e74c3c',
   },
 }))
 
@@ -52,18 +69,9 @@ const NotificationBar = ({
 }) => {
   const classes = useStyles()
   const barEl = useRef(null)
-  let closeTimer
-  useEffect(() => {
-    if (typeof timeout === 'number') {
-      closeTimer = setTimeout(() => {
-        handleClose()
-      }, timeout)
-    }
-    onShow && onShow()
-    return () => clearTimeout(closeTimer)
-  }, [])
+  const closeTimer = useRef(null)
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     let closingTimeout
     const currentElem = barEl.current
     const animationClose = () => {
@@ -75,7 +83,7 @@ const NotificationBar = ({
       animationClose()
     } else {
       currentElem.classList.remove('show')
-      closingTimeout = setTimeout(function () {
+      closingTimeout = setTimeout(() => {
         currentElem.classList.add('hide')
       }, 100)
       currentElem.removeEventListener(
@@ -87,16 +95,29 @@ const NotificationBar = ({
       currentElem.addEventListener('webkitAnimationEnd', animationClose, false)
       currentElem.addEventListener('animationend', animationClose, false)
     }
-  }
+  }, [onClose])
 
   const classNames = `alert ${styles} ${type} ${
-    effect ? `has-effect effect-${effect}` : ''
-  } show`
+    effect
+      ? `has-effect effect-${effect}`
+      : ''} show`
+
   const wrappedMessage = html ? (
     <span dangerouslySetInnerHTML={{ __html: message }} />
-  ) : (
-    message
   )
+    : (
+      message
+    )
+
+  useEffect(() => {
+    if (typeof timeout === 'number') {
+      closeTimer.current = setTimeout(() => {
+        handleClose()
+      }, timeout)
+    }
+    onShow && onShow()
+    return () => clearTimeout(closeTimer.current)
+  }, [handleClose, onShow, timeout])
 
   if (!html && !message) {
     return null
@@ -115,11 +136,11 @@ const NotificationBar = ({
       })}
       style={style}
     >
-      {type === 'info' && <Info className="icon" />}
-      {type === 'success' && <Success className="icon" />}
-      {type === 'warning' && <Warning className="icon" />}
-      {type === 'error' && <Danger color="error" className="icon" />}
-      <Typography variant="body2" style={{ flex: 1 }}>
+      {type === 'info' && <Info className={cn(classes.icon, classes.infoIcon)} />}
+      {type === 'success' && <Success className={cn(classes.icon, classes.successIcon)} />}
+      {type === 'warning' && <Warning className={cn(classes.icon, classes.warningIcon)} />}
+      {type === 'error' && <Danger color="error" className={cn(classes.icon, classes.errorIcon)} />}
+      <Typography className={classes.label} variant="body2" style={{ flex: 1 }}>
         {wrappedMessage}
       </Typography>
       {closeable && (

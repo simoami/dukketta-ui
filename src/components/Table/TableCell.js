@@ -138,11 +138,11 @@ class TableCell extends React.Component {
     isLockChanging: false,
   };
 
-  componentDidMount () {
+  componentDidMount() {
     this.checkFocus()
   }
 
-  componentWillReceiveProps (nextProps) {
+  componentWillReceiveProps(nextProps) {
     this.setState({
       isCellValueChanging: this.props.isCellValueChanging(
         this.props.value,
@@ -152,7 +152,7 @@ class TableCell extends React.Component {
     })
   }
 
-  componentDidUpdate () {
+  componentDidUpdate() {
     this.checkFocus()
     if (this.state.isCellValueChanging && this.props.selectedColumn != null) {
       this.applyUpdateClass()
@@ -519,7 +519,7 @@ class TableCell extends React.Component {
     return copy(this.props, ['height', 'tabIndex', 'value'])
   };
 
-  getCellActions () {
+  getCellActions() {
     const { cellMetaData, column, rowData, rowIdx } = this.props
     if (cellMetaData && cellMetaData.getCellActions) {
       const cellActions = cellMetaData.getCellActions(column, rowData, rowIdx)
@@ -561,7 +561,7 @@ class TableCell extends React.Component {
     )
   };
 
-  render () {
+  render() {
     if (this.props.column.hidden) {
       return null
     }

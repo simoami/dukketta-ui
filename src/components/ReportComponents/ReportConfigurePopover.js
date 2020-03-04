@@ -160,31 +160,33 @@ const ReportConfigurePopover = ({
   const [anchorEl, setAnchorEl] = useState(null)
 
   const classes = useStyles()
-  const handleOpenMenu = useCallback(e => setAnchorEl(e.currentTarget))
-  const handleClose = useCallback(() => setAnchorEl(null))
+  const handleOpenMenu = useCallback(e => setAnchorEl(e.currentTarget), [])
+  const handleClose = useCallback(() => setAnchorEl(null), [])
   const open = Boolean(anchorEl)
   const id = open ? 'configure-report-button' : undefined
 
   return (
     <>
-      {!icon ? (
-        <Button
-          id={id}
-          onClick={handleOpenMenu}
-          {...props}
-        >
-          Configure
-        </Button>
-      ) : (
-        <IconButton
-          id={id}
-          aria-label="Configure Report"
-          onClick={handleOpenMenu}
-          {...props}
-        >
-          <SettingsIcon />
-        </IconButton>
-      )}
+      {!icon
+        ? (
+          <Button
+            id={id}
+            onClick={handleOpenMenu}
+            {...props}
+          >
+            Configure
+          </Button>
+        )
+        : (
+          <IconButton
+            id={id}
+            aria-label="Configure Report"
+            onClick={handleOpenMenu}
+            {...props}
+          >
+            <SettingsIcon />
+          </IconButton>
+        )}
       <Popover
         open={open}
         anchorEl={anchorEl}

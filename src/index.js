@@ -3,13 +3,14 @@ import ReactDOM from 'react-dom'
 import { Provider as MobxProvider } from 'mobx-react'
 import { MuiThemeProvider } from '@material-ui/core/styles'
 import { ThemeProvider } from '@material-ui/styles'
-import App from 'containers/App'
+import App from 'pages/App'
 import * as stores from 'core/stores'
 import { isLocal } from 'core/helpers/common'
 import { configureBackendMock } from 'core/helpers/backend-mock'
 import ConnectedIntlProvider from 'components/ConnectedIntlProvider'
 import * as serviceWorker from './serviceWorker'
 import theme from './theme'
+import './i18n'
 
 // if (process.env.NODE_ENV !== 'production') {
 //   const { whyDidYouUpdate } = require('why-did-you-update');
@@ -21,7 +22,12 @@ if (isLocal() && __CONFIG__.mockServer !== false) {
   configureBackendMock()
 }
 
-function renderApp (app) {
+if (process.env.NODE_ENV !== 'production') {
+  // const axe = require('react-axe')
+  // axe(React, ReactDOM, 3000)
+}
+
+function renderApp(app) {
   ReactDOM.render(
     <MobxProvider {...stores}>
       <ConnectedIntlProvider>
@@ -40,7 +46,7 @@ ensureFetch()
   .then(ensureIntl)
   .then(() => renderApp(<App />))
 
-function ensureFetch () {
+function ensureFetch() {
   if ('fetch' in window) {
     return Promise.resolve()
   }
@@ -53,7 +59,7 @@ function ensureFetch () {
     }, 'fetch')
   })
 }
-function ensureIntl () {
+function ensureIntl() {
   if ('Intl' in window) {
     return Promise.resolve()
   }
@@ -70,8 +76,8 @@ function ensureIntl () {
 }
 
 // if (module.hot) {
-//   module.hot.accept('containers/App', () => {
-//     const NextApp = require('containers/App').default;
+//   module.hot.accept('pages/App', () => {
+//     const NextApp = require('pages/App').default;
 //
 //     renderApp(<NextApp />);
 //   });

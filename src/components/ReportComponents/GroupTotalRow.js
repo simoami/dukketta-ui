@@ -64,7 +64,7 @@ const GroupTotalRow = ({ data, cellClass, title, description, titleWidth }) => {
         <FormattedNumeral value={value} settings={settings.config} />
       </div>
     ))
-  })
+  }, [cellClass, classes, data])
 
   return (
     <div className={classes.root}>

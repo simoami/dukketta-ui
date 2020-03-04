@@ -1274,6 +1274,6 @@ const data = [
   },
 ]
 
-export function list () {
+export function list() {
   return Promise.resolve({ data: { presets: data } })
 }

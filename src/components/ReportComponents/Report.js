@@ -10,7 +10,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-function Report ({
+function Report({
   children,
   startPeriod,
   labels,

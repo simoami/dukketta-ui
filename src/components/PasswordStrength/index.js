@@ -1,4 +1,4 @@
-import React, { Component } from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import zxcvbn from 'zxcvbn'
 import { withStyles } from '@material-ui/core/styles'
@@ -38,44 +38,45 @@ const styles = theme => ({
   },
 })
 
-class PasswordStrength extends Component {
-  checkStrength = input => {
-    if (input.length < this.props.thresholdLength) {
-      // Password is short
-      return 0
-    }
-    return zxcvbn(input).score
-  };
+export const checkStrength = (input, minSize) => {
+  // Password is short
+  if (input.length < minSize) return 0
+  const result = zxcvbn(input)
+  return result.score
+}
 
-  render () {
-    const { classes, className, value, onStrengthCheck, minStrength } = this.props
-    const strength = this.checkStrength(value)
-    const valid = strength >= minStrength
-    if (onStrengthCheck) {
-      onStrengthCheck({ strength, valid })
-    }
-    const label = this.props.scoreWords[strength]
-    const StrengthCaption = (
-      <div className={classnames(classes.root, classes[`level${strength}`], className)}>
-        {label}
-      </div>
-    )
+const PasswordStrength = ({ classes, className, scoreWords, value, onStrengthCheck, minStrength, thresholdLength, render }) => {
+  const [strength, setStrength] = useState(0)
 
-    return this.props.render({
-      StrengthCaption,
-      label,
-      strength,
-      value,
-      valid,
-    })
+  useEffect(() => {
+    setStrength(checkStrength(value, thresholdLength))
+  }, [value, thresholdLength])
+
+  const valid = strength >= minStrength
+  if (onStrengthCheck) {
+    onStrengthCheck({ strength, valid })
   }
+  const label = scoreWords[strength]
+  const StrengthCaption = (
+    <div className={classnames(classes.root, classes[`level${strength}`], className)}>
+      {label}
+    </div>
+  )
+
+  return render ? render({
+    StrengthCaption,
+    label,
+    strength,
+    value,
+    valid,
+  }) : StrengthCaption
 }
 
 PasswordStrength.propTypes = {
   classes: PropTypes.object,
   className: PropTypes.string,
   value: PropTypes.string,
-  render: PropTypes.func.isRequired,
+  render: PropTypes.func,
   onStrengthCheck: PropTypes.func,
   scoreWords: PropTypes.arrayOf(PropTypes.string),
   thresholdLength: PropTypes.number,

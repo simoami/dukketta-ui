@@ -1,11 +1,11 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import classNames from 'classnames'
-import { withStyles } from '@material-ui/core/styles'
+import cn from 'classnames'
+import { makeStyles } from '@material-ui/styles'
 import Typography from '@material-ui/core/Typography'
 import CircularProgress from '@material-ui/core/CircularProgress'
 
-const styles = theme => {
+const useStyles = makeStyles(theme => {
   const unit = theme.spacing(1)
   const columnWidth = unit * 8
   const gutter = unit * 2
@@ -54,15 +54,20 @@ const styles = theme => {
       margin: `0 auto ${unit * 4}px`,
       display: 'block',
     },
-    spinnerContainer: {
-      // marginLeft: unit * 2,
-      width: unit * 3,
+    animate: {
+      animation: '$bounce 1s .5s',
+    },
+    '@keyframes bounce': {
+      '0%': { transform: 'scale(1.25); opacity: 1' },
+      '50%': { transform: 'scale(1.75); opacity: 0.7' },
+      '60%': { transform: 'scale(0.75); opacity: 1' },
+      '80%': { transform: 'scale(1.05)' },
+      '100%': { transform: 'scale(1)' },
     },
   }
-}
+})
 
 const EmptyState = ({
-  classes,
   header,
   description,
   size = 'wide',
@@ -76,28 +81,26 @@ const EmptyState = ({
   secondaryAction,
   tertiaryAction,
   isLoading,
+  animate,
   ...props
 }) => {
+  const classes = useStyles()
   const isNarrow = size === 'narrow'
   const actionsContainer =
-    primaryAction || secondaryAction || isLoading ? (
+    primaryAction || secondaryAction ? (
       <div className={classes.actionsContainer}>
         {primaryAction}
         {secondaryAction}
-        {isLoading && (
-          <div className={classes.spinnerContainer}>
-            <CircularProgress color="inherit" size={24} />
-          </div>
-        )}
       </div>
     ) : null
 
   let image = null
   if (imageProp && React.isValidElement(imageProp)) {
     image = React.cloneElement(imageProp, {
-      className: classNames(imageProp.props.className, {
+      className: cn(imageProp.props.className, {
         [classes.narrowImage]: isNarrow,
         [classes.wideImage]: !isNarrow,
+        [classes.animate]: animate,
       }),
       style: {
         width: imageWidth,
@@ -106,6 +109,16 @@ const EmptyState = ({
         maxHeight: maxImageHeight,
       },
     })
+  } else if (isLoading) {
+    image = (
+      <CircularProgress
+        className={cn({
+          [classes.narrowImage]: isNarrow,
+          [classes.wideImage]: !isNarrow,
+        })}
+        size={80}
+      />
+    )
   }
 
   return (
@@ -173,6 +186,8 @@ EmptyState.propTypes = {
   tertiaryAction: PropTypes.element,
   /** Shows spinner next to the action buttons. Primary and secondary action buttons are disabled when this prop is set to true. */
   isLoading: PropTypes.bool,
+  /** Animate the image on first render. defauls to false */
+  animate: PropTypes.bool,
 }
 
-export default withStyles(styles, { name: 'EmptyState' })(EmptyState)
+export default EmptyState

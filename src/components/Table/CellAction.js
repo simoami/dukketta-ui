@@ -79,7 +79,7 @@ class CellAction extends React.Component {
     }
   };
 
-  render () {
+  render() {
     const isActionMenu = this.isActionMenu()
 
     const cellActionClasses = classnames({

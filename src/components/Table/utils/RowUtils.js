@@ -1,5 +1,5 @@
 
-export function isRowSelected (keys, indexes, isSelectedKey, rowData, rowIdx) {
+export function isRowSelected(keys, indexes, isSelectedKey, rowData, rowIdx) {
   if (indexes && Object.prototype.toString.call(indexes) === '[object Array]') {
     return indexes.indexOf(rowIdx) > -1
   } else if (keys && keys.rowKey && keys.values && Object.prototype.toString.call(keys.values) === '[object Array]') {

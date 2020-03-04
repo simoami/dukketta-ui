@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
-import { inject, observer } from 'mobx-react'
+import { inject, Observer } from 'mobx-react'
 import { NavLink } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
 // Components
@@ -13,9 +13,11 @@ import EditIcon from '@material-ui/icons/BorderColor'
 import Divider from '@material-ui/core/Divider'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
 import DeleteIcon from '@material-ui/icons/Delete'
-import FileCopyIcon from '@material-ui/icons/FileCopy'
 import BusinessIcon from '@material-ui/icons/Business'
-import DrawerRow from 'components/Drawer/DrawerRow'
+import { openConfirmDialog } from 'components/ConfirmationDialog'
+import { openRenameDialog } from 'components/Dialogs/RenameDialog'
+import { compose } from 'recompose'
+import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
 
 const styles = theme => ({
   leftIcon: {
@@ -27,123 +29,112 @@ const styles = theme => ({
   },
 })
 
-const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
-  flowStore: stores.flowStore,
-  updateEntityById: stores.entityStore.updateById,
-  destroyEntity: stores.entityStore.destroy,
-  project: stores.projectStore.item,
-  busy: stores.entityStore.busy,
-  entities: stores.entityStore.items,
-})
-
 const AdapterNavLink = React.forwardRef((props, ref) => (
   <NavLink innerRef={ref} {...props} />
 ))
 AdapterNavLink.displayName = 'AdapterNavLink'
 
-@inject(mapStateToProps)
-@observer
-class EntityList extends React.Component {
-  state = {
-    collapsedGroups: {},
-  };
-
-  onAddEntity = () => {
-    const { viewStore } = this.props
+const EntityList = ({
+  classes, selectedItem, deleteEntity, updateEntity, findEntities, viewStore, entities, busy,
+}) => {
+  const handleAddEntity = useCallback(() => {
     viewStore.setSelected(null)
     viewStore.toggleCreateEntityDialog()
-  };
+  }, [viewStore])
 
-  onShowEntityMenu = entity => event => {
-    this.props.viewStore.setSelected(entity)
-    this.props.viewStore.toggleEntityContextMenu(event.currentTarget)
-  };
+  const handleRenameEntity = useCallback(() => {
+    viewStore.toggleEntityContextMenu()
+    openRenameDialog({
+      title: `Rename '${viewStore.selectedName}'?`,
+      value: viewStore.selectedName,
+      onConfirm: async (name) => {
+        const data = {
+          id: selectedItem.id,
+          name,
+        }
+        const entity = await updateEntity(data)
+        await findEntities(entity.projectId)
+      },
+    })
+  }, [findEntities, selectedItem, updateEntity, viewStore])
 
-  render () {
-    const { classes, viewStore, entities, busy } = this.props
+  const handleShowEntityMenu = useCallback(entity => event => {
+    viewStore.setSelected(entity)
+    viewStore.toggleEntityContextMenu(event.currentTarget)
+  }, [viewStore])
 
-    return (
-      <>
-        <List disablePadding>
-          {entities.map((entity, index) => (
-            <DrawerRow
-              key={`entity-${index}`}
-              size="small"
-              primary={entity.name}
-              icon={BusinessIcon}
-              button
-              component={AdapterNavLink}
-              to={`/entities/${entity.id}`}
-              // onClick={() => this.onFlowSelect(flow)}
-              action={{
-                icon: MoreVertIcon,
-                className: 'show-on-hover',
-                tooltip: 'Options',
-                onClick: this.onShowEntityMenu(entity),
-              }}
-            />
-          ))}
-          {entities.length === 0 && !busy && (
-            <DrawerRow
-              size="small"
-              secondary={
-                <Typography variant="caption" align="center">
-                  No entities in project
-                </Typography>
-              }
-              button
-              onClick={this.onAddEntity}
-            />
-          )}
-        </List>
+  const handleDeleteEntity = useCallback(() => {
+    viewStore.toggleEntityContextMenu()
+    openConfirmDialog({
+      title: `Delete '${viewStore.selectedName}'?`,
+      message: 'Are you sure you want to delete this item?',
+      destructive: true,
+      onConfirm: () => deleteEntity(selectedItem),
+    })
+  }, [deleteEntity, selectedItem, viewStore])
 
-        <Menu
-          MenuListProps={{ disablePadding: true, dense: true }}
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          TransitionComponent={Fade}
-          anchorEl={viewStore.entityContextMenuEl}
-          open={viewStore.isEntityContextMenuShown}
-          onClose={viewStore.toggleEntityContextMenu}
-        >
-          <MenuItem onClick={viewStore.toggleRenameEntityDialog}>
-            <EditIcon className={classes.leftIcon} />
-            Rename
-          </MenuItem>
-          <Divider role="separator" aria-hidden="true" />
-          <MenuItem className={classes.danger} onClick={viewStore.toggleDeleteEntityPrompt}>
-            <DeleteIcon className={classes.leftIcon} />
-            Delete
-          </MenuItem>
-        </Menu>
+  return (
+    <Observer>
+      {
+        () => (
+          <>
+            <List disablePadding>
+              {entities.map((entity, index) => (
+                <SidebarRow
+                  key={`entity-${index}`}
+                  size="small"
+                  primary={entity.name}
+                  icon={BusinessIcon}
+                  button
+                  component={AdapterNavLink}
+                  to={`/entities/${entity.id}`}
+                  // onClick={() => onFlowSelect(flow)}
+                  action={{
+                    icon: MoreVertIcon,
+                    className: 'show-on-hover',
+                    tooltip: 'Options',
+                    onClick: handleShowEntityMenu(entity),
+                  }}
+                />
+              ))}
+              {entities.length === 0 && !busy && (
+                <SidebarRow
+                  size="small"
+                  secondary={
+                    <Typography variant="caption" align="center">
+                      No entities in project
+                    </Typography>
+                  }
+                  button
+                  onClick={handleAddEntity}
+                />
+              )}
+            </List>
 
-        <Menu
-          MenuListProps={{ disablePadding: true, dense: true }}
-          getContentAnchorEl={null}
-          anchorOrigin={{ horizontal: 'right', vertical: -4 }}
-          TransitionComponent={Fade}
-          anchorEl={viewStore.flowContextMenuEl}
-          open={viewStore.isFlowContextMenuShown}
-          onClose={viewStore.toggleFlowContextMenu}
-        >
-          <MenuItem onClick={viewStore.toggleRenameFlowDialog}>
-            <EditIcon className={classes.leftIcon} />
-            Rename
-          </MenuItem>
-          <MenuItem onClick={viewStore.toggleDuplicateFlowDialog}>
-            <FileCopyIcon className={classes.leftIcon} />
-            Duplicate
-          </MenuItem>
-          <Divider role="separator" aria-hidden="true" />
-          <MenuItem className={classes.danger} onClick={viewStore.toggleDeleteFlowPrompt}>
-            <DeleteIcon className={classes.leftIcon} />
-            Delete
-          </MenuItem>
-        </Menu>
-      </>
-    )
-  }
+            <Menu
+              MenuListProps={{ disablePadding: true, dense: true }}
+              getContentAnchorEl={null}
+              anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+              TransitionComponent={Fade}
+              anchorEl={viewStore.entityContextMenuEl}
+              open={viewStore.isEntityContextMenuShown}
+              onClose={viewStore.toggleEntityContextMenu}
+            >
+              <MenuItem onClick={handleRenameEntity}>
+                <EditIcon className={classes.leftIcon} />
+                Rename
+              </MenuItem>
+              <Divider role="separator" aria-hidden="true" />
+              <MenuItem className={classes.danger} onClick={handleDeleteEntity}>
+                <DeleteIcon className={classes.leftIcon} />
+                Delete
+              </MenuItem>
+            </Menu>
+          </>
+        )
+      }
+    </Observer>
+  )
 }
 
 EntityList.propTypes = {
@@ -151,8 +142,24 @@ EntityList.propTypes = {
   entities: PropTypes.arrayOf(PropTypes.object),
   busy: PropTypes.bool,
   viewStore: PropTypes.object,
-  // projectId: PropTypes.string,
-  // flowStore: PropTypes.object,
+  selectedItem: PropTypes.object,
+  deleteEntity: PropTypes.func.isRequired,
+  updateEntity: PropTypes.func.isRequired,
+  findEntities: PropTypes.func.isRequired,
 }
 
-export default withStyles(styles)(EntityList)
+const mapStateToProps = stores => ({
+  project: stores.projectStore.item,
+  entities: stores.entityStore.items,
+  busy: stores.entityStore.busy,
+  viewStore: stores.viewStore,
+  selectedItem: stores.viewStore.selected,
+  deleteEntity: stores.entityStore.destroy,
+  updateEntity: stores.entityStore.update,
+  findEntities: stores.entityStore.getAllByProjectId,
+})
+
+export default compose(
+  withStyles(styles),
+  inject(mapStateToProps)
+)(EntityList)

@@ -144,7 +144,7 @@ class TreeView extends React.PureComponent {
     )
   };
 
-  render () {
+  render() {
     const { classes, tree } = this.props
 
     return (

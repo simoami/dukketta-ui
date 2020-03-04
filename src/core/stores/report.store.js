@@ -4,6 +4,8 @@ import {
   formatOptions,
   negativeOptions,
 } from 'components/ReportComponents/ReportConfigurePopover'
+import { notifyError } from 'components/Notifications'
+import { extractError } from '../helpers/common'
 
 export default class ReportStore {
   @observable bsReport = null
@@ -20,10 +22,6 @@ export default class ReportStore {
     showNegativeNumbersAs: negativeOptions[0].value,
     hideZeroValues: false,
     hideEmptyRows: false,
-  }
-
-  constructor (notificationStore) {
-    this.notificationStore = notificationStore
   }
 
   @action
@@ -47,7 +45,7 @@ export default class ReportStore {
       return report
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message)
+      // notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.bsReportLoading = false))
@@ -75,7 +73,7 @@ export default class ReportStore {
       return report
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message)
+      // notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.cfReportLoading = false))
@@ -103,7 +101,7 @@ export default class ReportStore {
       return report
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message)
+      // notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.plReportLoading = false))
@@ -125,7 +123,7 @@ export default class ReportStore {
       return amortization
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.cfReportLoading = false))

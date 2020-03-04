@@ -1,21 +1,5 @@
 :local(.styles) {
 
-  .icon {
-    margin-right: 0.3rem;
-  }
-
-  &.info .icon {
-    fill: #4171b3;
-  }
-  &.success .icon {
-    fill: #27ae60;
-  }
-  &.warning .icon {
-    fill: #f1c40f;
-  }
-  &.error .icon {
-    fill: #e74c3c;
-  }
   .icon-close {
     position: absolute;
     right: 0.5rem;

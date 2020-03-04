@@ -1,80 +1,60 @@
 import ApiService from './api.service'
 
-export async function login (email, password) {
-  try {
-    return await ApiService.post('/auth/login', { email, password })
-  } catch (err) {
-    const {
-      response: { data, status, statusText },
-    } = err
-    let message = data ? data.error : statusText
-    if (status === 401) {
-      message = 'Authentication failed'
-    } else if (status === 404) {
-      message = 'User not found'
-    }
-    throw new Error(message)
-  }
-  // .then(userId => getById(userId))
-  // .then((user) => {
-  //   localStorage.setItem('user', JSON.stringify(user));
-  //   return user;
-  // });
-}
-
-export async function logout () {
-  await ApiService.get('/auth/logout')
-  return true
-}
-
-export function getProfile () {
-  return ApiService.getCached('/profile')
-}
-
-export function updateProfile (data) {
-  return ApiService.put('/profile', data)
-}
-
-export function getById (id) {
+export function getById(id) {
   return ApiService.getCached(`/users/${id}`)
 }
 
-export async function register (user) {
-  const res = await ApiService.post('/users', user)
-  if (res.status === 422) {
-    throw new Error('Email already exists')
-  }
-  if (!res.ok) {
-    throw new Error(res.statusText)
-  }
-  return res.data
-}
-
-export function updateById (id, user) {
+export function updateById(id, user) {
   return ApiService.put(`/users/${id}`, user)
 }
 
-export function changePassword (oldPassword, newPassword) {
-  return ApiService.post('/users/change-password', {
+export function changePassword(id, oldPassword, newPassword) {
+  return ApiService.put(`/users/${id}/password`, {
     oldPassword,
     newPassword,
   })
 }
 
-export function recoverPassword (email) {
-  return ApiService.post('/users/reset', { email })
-}
+// export function verifyEmail() {
+//   return ApiService.post('/users/verify')
+// }
 
-export function resetPassword (password, token) {
-  return ApiService.post(`/users/reset-password?access_token=${token}`, {
-    newPassword: password,
-  })
-}
-
-export function verifyEmail () {
-  return ApiService.post('/users/verify')
-}
-
-export function list (params) {
+export function list(params) {
   return ApiService.getCached('/users', { params })
+}
+
+export function getEmails(id) {
+  return ApiService.get(`/users/${id}/emails`)
+}
+export function getEmail(id, emailId) {
+  return ApiService.get(`/users/${id}/emails/${emailId}`)
+}
+export function resendEmailVerification(id, emailId) {
+  return ApiService.post(`/users/${id}/emails/${emailId}/resend`)
+}
+export function addEmail(id, email) {
+  return ApiService.post(`/users/${id}/emails`, { email })
+}
+export function deleteEmail(id, emailId) {
+  return ApiService.delete(`/users/${id}/emails/${emailId}`)
+}
+
+export function enable2FA() {
+  return ApiService.get('/users/me/2fa/enable')
+}
+
+export function verify2FA(code) {
+  return ApiService.post('/users/me/2fa/verify', { code })
+}
+
+export function disable2FA() {
+  return ApiService.delete('/users/me/2fa')
+}
+
+export function getBackupCodes() {
+  return ApiService.get('/users/me/backup-codes')
+}
+
+export function regenerateBackupCodes() {
+  return ApiService.get('/users/me/backup-codes/regenerate')
 }

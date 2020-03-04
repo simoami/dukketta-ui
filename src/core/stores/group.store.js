@@ -1,6 +1,8 @@
 import { observable, action, computed, runInAction } from 'mobx'
 import { GroupService, FlowService } from 'core/services'
 import { toJson } from 'core/helpers/common'
+import { notifyInfo, notifyError } from 'components/Notifications'
+import { extractError } from '../helpers/common'
 
 export default class GroupStore {
   @observable items = [];
@@ -8,16 +10,12 @@ export default class GroupStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor (notificationStore) {
-    this.notificationStore = notificationStore
-  }
-
-  @computed get itemName () {
+  @computed get itemName() {
     return this.item && this.item.name
   }
 
   @action
-  setActive (item) {
+  setActive(item) {
     this.item = item
   }
 
@@ -37,7 +35,7 @@ export default class GroupStore {
       return groups
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -59,7 +57,7 @@ export default class GroupStore {
       return group
     } catch (err) {
       runInAction(() => (this.error = err))
-      // this.notificationStore.error(err.message);
+      // notifyError(extractError(err));
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -82,11 +80,11 @@ export default class GroupStore {
         items.push(this.item)
         this.items = items
       })
-      this.notificationStore.info(`Group "${group.name}" successfully created`)
+      notifyInfo(`Group "${group.name}" successfully created`)
       return group
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -110,11 +108,11 @@ export default class GroupStore {
         items[idx] = Object.assign({ flows: this.items[idx].flows }, group)
         this.items = items
       })
-      this.notificationStore.info(`Group "${item.name}" successfully updated`)
+      notifyInfo(`Group "${item.name}" successfully updated`)
       return group
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -133,11 +131,11 @@ export default class GroupStore {
         this.items = this.items.filter(i => i.id !== item.id)
       })
       // this.entityStore.removeGroupFromEntity(item);
-      this.notificationStore.info(`Group "${item.name}" successfully deleted`)
+      notifyInfo(`Group "${item.name}" successfully deleted`)
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -160,7 +158,7 @@ export default class GroupStore {
       return group
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     }
   };
@@ -188,11 +186,11 @@ export default class GroupStore {
         this.busy = false
         this.removeFlowFromGroups(item)
       })
-      this.notificationStore.info(`Flow "${item.name}" successfully deleted`)
+      notifyInfo(`Flow "${item.name}" successfully deleted`)
       return item
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -248,7 +246,7 @@ export default class GroupStore {
       await GroupService.rearrange(group.id, fromIndex, toIndex)
     } catch (err) {
       runInAction(() => (this.error = err))
-      this.notificationStore.error(err.message)
+      notifyError(extractError(err))
       throw err
     } finally {
       runInAction(() => (this.busy = false))
@@ -276,7 +274,7 @@ export default class GroupStore {
         await FlowService.rearrange(flow.id, fromIndex, toIndex, toGroupId)
       } catch (err) {
         runInAction(() => (this.error = err))
-        this.notificationStore.error(err.message)
+        notifyError(extractError(err))
         throw err
       } finally {
         runInAction(() => (this.busy = false))

@@ -1,4 +1,6 @@
-import * as AccountService from './account.service'
+import ApiService from './api.service'
+import * as TokenService from './token.service'
+import * as AuthService from './auth.service'
 import * as UserService from './user.service'
 import * as MemberService from './member.service'
 import * as DashboardService from './dashboard.service'
@@ -9,7 +11,7 @@ import * as FlowService from './flow.service'
 import * as FlowPresetService from './flow-preset.service'
 import * as ReportService from './report.service'
 import * as ProjectTemplateService from './project-template.service'
-import ApiService from './api.service'
+import * as OrganizationService from './organization.service'
 
 const apiServer = __CONFIG__.apiServer
 const baseUrl = `${apiServer.url}${apiServer.basePath}`
@@ -18,7 +20,8 @@ ApiService.init(baseUrl)
 
 export {
   ApiService,
-  AccountService,
+  TokenService,
+  AuthService,
   UserService,
   MemberService,
   DashboardService,
@@ -29,4 +32,5 @@ export {
   FlowPresetService,
   ReportService,
   ProjectTemplateService,
+  OrganizationService,
 }

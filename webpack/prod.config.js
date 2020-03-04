@@ -1,14 +1,14 @@
-const { optimize } = require('webpack');
-const path = require('path');
-const ExtractTextPlugin = require('extract-text-webpack-plugin');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
+const path = require('path')
+const { optimize } = require('webpack')
+const ExtractTextPlugin = require('extract-text-webpack-plugin')
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+const CopyWebpackPlugin = require('copy-webpack-plugin')
 
 module.exports = {
   entry: [],
 
   output: {
-    publicPath: ''
+    publicPath: '',
   },
 
   module: {
@@ -18,25 +18,25 @@ module.exports = {
         use: ExtractTextPlugin.extract({
           fallback: 'style-loader',
           use: [
-          {
-            loader: 'css-loader'
-          },
-          {
-            loader: 'postcss-loader'
-          },
-          {
-            loader: 'sass-loader',
-            options: {
-              sourceMap: true,
-              data: '@import "variables";',
-              includePaths: [
-                path.join(__dirname, '..', '/src/containers/App/styles')
-              ]
-            }
-          }
-        ]
-        })
-      }
+            {
+              loader: 'css-loader',
+            },
+            {
+              loader: 'postcss-loader',
+            },
+            {
+              loader: 'sass-loader',
+              options: {
+                sourceMap: true,
+                data: '@import "variables";',
+                includePaths: [
+                  path.join(__dirname, '..', '/src/pages/App/styles'),
+                ],
+              },
+            },
+          ],
+        }),
+      },
     ],
   },
 
@@ -47,7 +47,7 @@ module.exports = {
     //   },
     //   __DEVELOPMENT__: false,
     // }),
-    new ExtractTextPlugin({filename:'bundle.css'}),
+    new ExtractTextPlugin({ filename: 'bundle.css' }),
     new optimize.UglifyJsPlugin({
       compress: {
         warnings: false,
@@ -59,13 +59,13 @@ module.exports = {
     new HtmlWebpackPlugin({
       filename: 'manifest.json',
       template: 'src/manifest.json',
-      inject: false
+      inject: false,
     }),
     new CopyWebpackPlugin([
       {
         from: 'src/assets',
-        to  : 'assets'
-      }
-    ])
-  ]
-};
+        to: 'assets',
+      },
+    ]),
+  ],
+}
