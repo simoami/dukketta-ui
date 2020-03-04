@@ -150,9 +150,11 @@ const EntityModal = ({
                     disabled={!isValid || !dirty}
                     busy={isSubmitting}
                   >
-                    {isNew ? (
-                      <FormattedMessage id="common.actions.create" />
-                    ) : (
+                    {isNew
+                      ? (
+                        <FormattedMessage id="common.actions.create" />
+                      )
+                      : (
                         <FormattedMessage id="common.actions.save" />
                       )}
                   </Button>

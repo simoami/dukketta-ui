@@ -215,15 +215,17 @@ const Seasonality = ({
     let value = Math.min(1, Math.sqrt(params.value) / scale)
     value = neutralValue + (1 - neutralValue) * value
 
-    return params.value ? (
-      <div>
-        <FormattedNumber format="percent" value={params.value / 100} />
-        <div
-          className={classes.percentIndicator}
-          style={{ background: lighten(baseColor, 1 - value) }}
-        />
-      </div>
-    ) : (
+    return params.value
+      ? (
+        <div>
+          <FormattedNumber format="percent" value={params.value / 100} />
+          <div
+            className={classes.percentIndicator}
+            style={{ background: lighten(baseColor, 1 - value) }}
+          />
+        </div>
+      )
+      : (
         '--'
       )
   }
@@ -233,9 +235,11 @@ const Seasonality = ({
       dependentValues: { rowIndex, total = 0 },
     } = params
 
-    const value = total ? (
-      <FormattedNumber format="percent" value={total / 100} />
-    ) : (
+    const value = total
+      ? (
+        <FormattedNumber format="percent" value={total / 100} />
+      )
+      : (
         '--'
       )
     let showWarning = false

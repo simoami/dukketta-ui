@@ -155,16 +155,17 @@ const FlowAssumptions = ({
           validationSchema={FlowSchema()}
           onSubmit={onSubmit}
         >
-          {({
-            values,
-            errors,
-            dirty,
-            isValid,
-            isSubmitting,
-            handleReset,
-            setFieldValue,
-            setFieldTouched,
-          }) => (
+          {
+            ({
+              values,
+              errors,
+              dirty,
+              isValid,
+              isSubmitting,
+              handleReset,
+              setFieldValue,
+              setFieldTouched,
+            }) => (
               <Form>
                 <div className={classes.root}>
                   <Card className={classes.view}>
@@ -174,25 +175,8 @@ const FlowAssumptions = ({
                           <Typography variant="body1">
                             Filling out the grid below will translate your
                             business flows into financial statements.
-                        </Typography>
+                          </Typography>
                         </Grid>
-
-                        {/* {capitalizedAsset &&
-                    <Grid item xs={12}>
-                      <Typography variant="subtitle1"><FormattedMessage id="flows.common.assetUsefulLife.label" /></Typography>
-                      <Typography variant="body1">The estimated lifespan this asset is considered useable before its value is fully depreciated.</Typography>
-                      <TextField
-                        type="number"
-                        margin="none"
-                        InputLabelProps={{ shrink: true }}
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end" disableTypography><Typography variant="caption"><FormattedMessage id="flows.pricing.years.label" /></Typography></InputAdornment>
-                        }}
-                        value={String(flow.assetUsefulLife) || ''}
-                        onChange={onChange('assetUsefulLife')}
-                      />
-                    </Grid>
-                  } */}
                         {isLoan(values) && (
                           <Grid item xs={12}>
                             <LoanForm values={values} errors={errors} />
@@ -212,7 +196,7 @@ const FlowAssumptions = ({
                               <Typography variant="body1">
                                 Define the pricing schedule for a single unit
                                 represented by this flow.
-                            </Typography>
+                              </Typography>
                             </Grid>
                             <Grid item xs={12}>
                               <PricingTable
@@ -308,7 +292,8 @@ const FlowAssumptions = ({
                   </Card>
                 </div>
               </Form>
-            )}
+            )
+          }
         </Formik>
       )}
     </Observer>
