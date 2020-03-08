@@ -83,7 +83,6 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
                 <BusinessIcon fontSize="small" />
               </ListItemIcon>
               <ListItemText
-                inset={currentOrgId !== m.organization.id}
                 primary={m.organization.name}
               />
               {currentOrgId === m.organization.id && (

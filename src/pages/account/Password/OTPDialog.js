@@ -38,8 +38,9 @@ const OTPDialog = ({ open, qrCode, secret, onSubmit, onClose, ...props }) => {
   }
   const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     setSubmitting(false)
-    onSubmit && onSubmit(values.verificationCode)
-  }, [onSubmit])
+    onSubmit && await onSubmit(values.verificationCode)
+    onClose()
+  }, [onClose, onSubmit])
 
   return (
     <Dialog

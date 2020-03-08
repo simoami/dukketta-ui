@@ -36,13 +36,8 @@ export default class UserStore {
     this.error = null
 
     try {
-      const res = await UserService.updateById('me', data)
-      const {
-        data: { profile },
-      } = res
-      runInAction(() => (this.profile = profile))
+      await UserService.updateById('me', data)
       notifyInfo('Profile successfully updated')
-      return profile
     } catch (err) {
       runInAction(() => (this.error = err))
       notifyError(extractError(err))

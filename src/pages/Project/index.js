@@ -368,32 +368,6 @@ const Project = ({
                       <Grid item xs={12} sm={6}>
                         <DisplayField
                           label={
-                            <FormattedMessage id="common.labels.createdBy" />
-                          }
-                          margin="none"
-                          fullWidth
-                        >
-                          {project && project.createdBy
-                            ? project.createdBy.name
-                            : '—'}
-                        </DisplayField>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={
-                            <FormattedMessage id="common.labels.updatedBy" />
-                          }
-                          margin="none"
-                          fullWidth
-                        >
-                          {project && project.updatedBy
-                            ? project.updatedBy.name
-                            : '—'}
-                        </DisplayField>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={
                             <FormattedMessage id="common.labels.version" />
                           }
                           margin="none"

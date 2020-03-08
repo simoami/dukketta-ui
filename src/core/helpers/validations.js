@@ -68,7 +68,7 @@ export const ProjectTemplateSchema = cache(() => Yup.object({
   shared: Yup.bool().default(false),
   projectId: Yup.string().required('Required'),
   userId: Yup.string(),
-  accountId: Yup.string(),
+  organizationId: Yup.string(),
 }).noUnknown())
 
 export const EntitySchema = cache(() => Yup.object({
@@ -359,7 +359,7 @@ export const InviteMembersSchema = cache(() => Yup.object({
 }).noUnknown())
 
 export const TransferOwnershipSchema = cache(() => Yup.object({
-  membershipId: Yup.number().required('Required'),
+  membershipId: Yup.string().required('Required'),
   password: Yup.string().required('Required'),
 }).noUnknown())
 
@@ -401,6 +401,7 @@ export const OTPCodeSchema = cache(() => Yup.object({
 
 export const OrganizationSettingsSchema = cache(() => Yup.object({
   name: Yup.string().default('').required('Required'),
-  subdomain: Yup.string().required('Required'),
+  subdomain: Yup.string().required('Required').default(false),
   onlyAllowDomain: Yup.boolean().default(false),
+  autoJoinDomain: Yup.boolean().default(false),
 }).noUnknown())

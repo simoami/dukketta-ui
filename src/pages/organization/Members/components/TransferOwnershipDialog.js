@@ -11,13 +11,13 @@ import DialogContent from '@material-ui/core/DialogContent'
 import DialogActions from '@material-ui/core/DialogActions'
 import Grid from '@material-ui/core/Grid'
 import { TextField, MenuItem, Typography, Input, InputAdornment } from '@material-ui/core'
+import Alert from '@material-ui/lab/Alert'
 import Button from 'components/Button'
 import { compose } from 'recompose'
 import { inject } from 'mobx-react'
 import { Trans } from 'react-i18next'
 import Avatar from 'components/Avatar'
 import { grey } from '@material-ui/core/colors'
-import NotificationBar from 'components/NotificationBar'
 
 const ROLE_ACCOUNT_OWNER = 'account_owner'
 
@@ -70,7 +70,7 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
       setSubmitting(false)
       handleClose()
     }
-  }, [getMembers, getProfile, handleClose, profile.currentMembership.id, transferOwnership])
+  }, [getMembers, getProfile, handleClose, profile, transferOwnership])
 
   const loadData = useCallback(async () => {
     const members = await getMembers()
@@ -107,13 +107,9 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
             <DialogContent className={classes.content}>
               <Grid container spacing={2}>
                 <Grid item xs={12}>
-                  <NotificationBar
-                    disableGutters
-                    type="warning"
-                    message={
-                      <Trans>You are going to transfer ownership of <strong>{orgName}</strong> to another user, and you will be given Administrator access. Owners and admins have similar privileges but the owner&apos;s access cannot be modified by any other user.</Trans>
-                    }
-                  />
+                  <Alert severity="error" icon={false}>
+                    <div><Trans>You are going to transfer ownership of <strong>{orgName}</strong> to another user, and you will be given Administrator access. Owners and admins have similar privileges but the owner&apos;s access cannot be modified by any other user.</Trans></div>
+                  </Alert>
                 </Grid>
                 <Grid item xs={12} container spacing={2} className={classes.spacedRow}>
                   <Grid item xs={12} sm={6}>
@@ -124,7 +120,7 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
                       className={classes.readOnlyField}
                       fullWidth
                       margin="dense"
-                      value={name}
+                      value={name || ''}
                       readOnly
                       disableUnderline
                       startAdornment={

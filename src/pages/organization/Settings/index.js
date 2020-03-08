@@ -60,8 +60,7 @@ function Settings({ organization, getOrganization, updateOrganization }) {
   }, [subdomain, updateOrganization])
 
   const initialValues = useMemo(() => {
-    const values = toJson(organization)
-    return pick(values,
+    return OrganizationSettingsSchema().cast(pick(toJson(organization) || {},
       'name',
       'subdomain',
       // 'logoUrl',
@@ -69,7 +68,7 @@ function Settings({ organization, getOrganization, updateOrganization }) {
       // 'forceTwoFactor',
       'autoJoinDomain',
       'onlyAllowDomain'
-    )
+    ))
   }, [organization])
 
   useEffect(() => {
