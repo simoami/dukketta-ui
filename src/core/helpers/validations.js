@@ -332,7 +332,7 @@ export const ProfileSchema = cache(() => Yup.object({
     .required('Required'),
   title: Yup.string().default(''),
   phone: Yup.string().default(''),
-  language: Yup.string().default(''),
+  language: Yup.string().default('en-us'),
   countryCode: Yup.string().default('us'),
   timezone: Yup.string().default('America/New_York'),
 }))

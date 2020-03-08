@@ -79,7 +79,7 @@ function Profile({ profile, getProfile, updateProfile }) {
 
   const initialValues = useMemo(() => {
     const values = toJson(profile)
-    return pick(values, 'name', 'username', 'title', 'phone', 'language', 'countryCode', 'timezone')
+    return ProfileSchema().cast(pick(values, 'name', 'username', 'title', 'phone', 'language', 'countryCode', 'timezone'))
   }, [profile])
 
   useEffect(() => {
