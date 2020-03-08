@@ -86,10 +86,10 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
   const userId = profile && profile.id
   const role = selectedItem && selectedItem.role && selectedItem.role.slug
   // cannot deactivate account owners and current user
-  const isCurrentUser = !!(selectedItem && selectedItem.userId && selectedItem.userId === userId)
+  const isCurrentUser = !!(selectedItem && selectedItem.user && selectedItem.user.id === userId)
   const canTransferOwnership = !!(selectedItem && role === ROLE_ACCOUNT_OWNER)
   const canDeactivateOrDelete = !isCurrentUser && role !== ROLE_ACCOUNT_OWNER
-  const canDelete = !!(selectedItem && canDeactivateOrDelete) // && [MEMBER_STATUS_PENDING, MEMBER_STATUS_INACTIVE].includes(selectedItem.status))
+  const canDelete = !!(selectedItem && canDeactivateOrDelete && !isCurrentUser) // && [MEMBER_STATUS_PENDING, MEMBER_STATUS_INACTIVE].includes(selectedItem.status))
   const canDeactivate = canDeactivateOrDelete && !canDelete
   const canReactivate = false // !!(selectedItem && selectedItem.status === MEMBER_STATUS_INACTIVE)
   const canReinvite = !!(selectedItem && !selectedItem.accepted)

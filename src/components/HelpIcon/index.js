@@ -14,8 +14,8 @@ const useStyles = makeStyles(theme => ({
     marginTop: -1,
     marginLeft: theme.spacing(1 / 2),
     marginRight: theme.spacing(1 / 2),
-    width: 14,
-    height: 14,
+    width: 18,
+    height: 18,
     verticalAlign: 'middle',
   },
 }))

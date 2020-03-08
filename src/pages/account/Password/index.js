@@ -133,7 +133,6 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
       await getProfile()
     } finally {
       setLoading('')
-      setShowOTP(false)
       setIsSubmitting2FA(false)
     }
   }, [getBackupCodes, getProfile, verify2FA])

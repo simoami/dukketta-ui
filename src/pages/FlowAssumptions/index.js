@@ -113,6 +113,8 @@ const FlowAssumptions = ({
     const update = {
       ...values,
     }
+    delete update.id
+    delete update.group
     if (values.type === 'loan') {
       const loanTerm =
         values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths

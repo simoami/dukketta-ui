@@ -54,10 +54,9 @@ const InviteMemberDialog = ({ open, viewStore, inviteMembers, getMembers, getMem
     try {
       await inviteMembers(values)
       await getMembers()
-      setSubmitting(false)
+      handleClose()
     } finally {
       setSubmitting(false)
-      handleClose()
     }
   }, [getMembers, handleClose, inviteMembers])
 
