@@ -63,7 +63,7 @@ const OrganizationSettingsPage = Loadable({
 
 const NotFoundPage = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "not-found" */ 'pages/NotFound'),
+    import(/* webpackChunkName: "not-found" */ 'pages/errors/NotFound'),
   loading: ComponentLoader,
 })
 
@@ -135,8 +135,8 @@ const ClientRoutes = () => {
         component={OrganizationSettingsPage}
       />
       <RouteWithLayout
-        component={NotFoundPage}
         layout={WideLayout}
+        component={NotFoundPage}
       />
     </Switch>
   )

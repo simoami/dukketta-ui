@@ -443,18 +443,10 @@ theme = {
     },
     MuiMenuItem: {
       root: {
-        ...theme.typography.overline,
-        minHeight: 24,
-      },
-      gutters: {
-        paddingLeft: theme.spacing(2),
-        paddingRight: theme.spacing(2),
+        ...theme.typography.body2,
       },
       selected: {
         color: theme.palette.common.white,
-      },
-      dense: {
-        ...theme.typography.overline,
       },
     },
     MuiChip: {

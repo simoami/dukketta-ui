@@ -16,6 +16,7 @@ import Button from 'components/Button'
 /* component styles */
 import { Trans, useTranslation } from 'react-i18next'
 import { useLocalStorage } from 'core/helpers/hooks'
+import { Link } from '@material-ui/core'
 
 const userId = null
 
@@ -61,9 +62,12 @@ const useStyles = makeStyles(theme => ({
   securityLink: {
     marginTop: theme.spacing(4),
   },
+  instructions: {
+    marginTop: theme.spacing(2),
+  },
 }))
 
-const MFALogin = ({ profile, getProfile, loginWith2FA, resendVerification }) => {
+const MFALogin = ({ profile, getProfile, loginWith2FA, resendVerification, logout }) => {
   const [error, setError] = useState(null)
   const [token] = useLocalStorage('2faToken')
   const { t } = useTranslation()
@@ -145,6 +149,19 @@ const MFALogin = ({ profile, getProfile, loginWith2FA, resendVerification }) => 
                 >
                   <Trans i18nKey="login.2fa.submitLabel" />
                 </Button>
+                <Typography variant="subtitle1" className={classes.instructions}>
+                  <Trans i18nKey="login.2fa.instructions.noDevice" />
+                </Typography>
+                <Typography variant="body1">
+                  <Link color="secondary">
+                    <Trans i18nKey="login.2fa.instructions.useBackupCodes" />
+                  </Link>
+                </Typography>
+                <Typography variant="body1">
+                  <Link href="#" color="secondary" onClick={logout}>
+                    <Trans i18nKey="navigation.logout.title" />
+                  </Link>
+                </Typography>
               </Form>
             )}
           </Formik>
@@ -160,11 +177,13 @@ MFALogin.propTypes = {
   profile: PropTypes.object,
   getProfile: PropTypes.func,
   resendVerification: PropTypes.func.isRequired,
+  logout: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
   loginWith2FA: stores.authStore.loginWith2FA,
+  logout: stores.authStore.logout,
   profile: stores.userStore.profile,
   getProfile: stores.userStore.getProfile,
   resendVerification: stores.authStore.resendVerification,

@@ -76,9 +76,15 @@ const OnboardingPage = Loadable({
   loading: ComponentLoader,
 })
 
+const UnapprovedLocationPage = Loadable({
+  loader: () =>
+    import(/* webpackChunkName: "unapproved-location" */ 'pages/errors/UnapprovedLocation'),
+  loading: ComponentLoader,
+})
+
 const NotFoundPage = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "not-found" */ 'pages/NotFound'),
+    import(/* webpackChunkName: "not-found" */ 'pages/errors/NotFound'),
   loading: ComponentLoader,
 })
 
@@ -132,8 +138,13 @@ const Routes = () => {
         component={TokensPage}
       />
       <RouteWithLayout
-        component={NotFoundPage}
+        path="/errors/unapproved-location"
         layout={MinimalLayout}
+        component={UnapprovedLocationPage}
+      />
+      <RouteWithLayout
+        layout={MinimalLayout}
+        component={NotFoundPage}
       />
     </Switch>
   )

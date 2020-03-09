@@ -62,7 +62,7 @@ const Tokens = ({ loggedIn, viewStore, tokenStore }) => {
           header: 'Your email is already verified',
           description: 'You probably verified this email before. You should be able to log in using this new email',
         }
-      case 'accept-invite-already-active':
+      case 'invite-already-active':
         return {
           header: 'Your new membership is already active',
           description: 'You probably accepted this invite before. You should be able to access the new team after login',

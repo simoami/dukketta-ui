@@ -17,12 +17,12 @@ import Visibility from '@material-ui/icons/Visibility'
 import VisibilityOff from '@material-ui/icons/VisibilityOff'
 import Typography from '@material-ui/core/Typography'
 import Link from '@material-ui/core/Link'
-import NotificationBar from 'components/NotificationBar'
 import Button from 'components/Button'
 import SecurityProtectionDialog from 'components/SecurityProtectionDialog'
 /* component styles */
 import { ButtonBase } from '@material-ui/core'
 import { useLocalStorage } from 'core/helpers/hooks'
+import { Alert } from '@material-ui/lab'
 
 let userId = null
 
@@ -60,19 +60,23 @@ function getErrorMessage(error, handleAction) {
         return <FormattedMessage id="login.error.invalidCreds" />
       }
     case 403:
-      // retain the userId in case the user clicks resend verification button
-      userId = data.userId
-      return (
-        <>
-          <FormattedMessage id="login.error.accountUnverified" />
-          &nbsp;
-          <ResendVerificationButton
-            onClick={handleAction}
-          >
-            <FormattedMessage id="login.error.resendVerification" />
-          </ResendVerificationButton>
-        </>
-      )
+      if (data && data.message === 'account-not-verified') {
+        // retain the userId in case the user clicks resend verification button
+        userId = data.userId
+        return (
+          <>
+            <FormattedMessage id="login.error.accountUnverified" />
+            &nbsp;
+            <ResendVerificationButton
+              onClick={handleAction}
+            >
+              <FormattedMessage id="login.error.resendVerification" />
+            </ResendVerificationButton>
+          </>
+        )
+      } else {
+        return data ? data.message : error.message
+      }
     case 404:
       return <FormattedMessage id="login.error.notFound" />
     default:
@@ -114,10 +118,9 @@ const useStyles = makeStyles(theme => ({
 
 const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVerification, viewStore }) => {
   const [showPassword, setShowPassword] = useState(false)
-  const [show2FA, setShow2FA] = useState(false)
   const [securityDialogShown, setSecurityDialogShown] = useState(false)
   const [error, setError] = useState(null)
-
+  const [redirectTo, setRedirectTo] = useState(null)
   const [, set2FAToken] = useLocalStorage('2faToken')
 
   const classes = useStyles()
@@ -133,12 +136,16 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
       if (tokens.twoFactorToken) {
         // show 2FA auth
         set2FAToken(tokens.twoFactorToken)
-        setShow2FA(true)
+        setRedirectTo('/auth/2fa')
       } else {
         await getProfile()
       }
     } catch (err) {
-      setError(err)
+      if (err.response && err.response.status === 403 && err.response.data.message === 'unapproved-location') {
+        setRedirectTo('/errors/unapproved-location')
+      } else {
+        setError(err)
+      }
     } finally {
       setSubmitting(false)
     }
@@ -167,9 +174,10 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
     return <Redirect to="/switch-team" />
   }
 
-  if (show2FA) {
-    return <Redirect to="/auth/2fa" />
+  if (redirectTo) {
+    return <Redirect to={redirectTo} />
   }
+
   return (
     <Observer>
       {() => (
@@ -184,11 +192,7 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
                 <Typography variant="h5" className={classes.title}>
                   <FormattedMessage id="login.title" />
                 </Typography>
-                <NotificationBar
-                  type="error"
-                  message={error && getErrorMessage(error, handleResendVerification)}
-                  effect="scale"
-                />
+                {error && <Alert severity="error"><div>{getErrorMessage(error, handleResendVerification)}</div></Alert>}
                 <Field name="email">
                   {props => (
                     <TextField

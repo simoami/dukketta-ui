@@ -1,7 +1,6 @@
 import React, { useCallback, useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import Typography from '@material-ui/core/Typography'
-import { FormattedMessage } from 'react-intl'
 import { Formik, Form, Field } from 'formik'
 import { inject } from 'mobx-react'
 import { makeStyles, withStyles } from '@material-ui/core/styles'
@@ -17,6 +16,7 @@ import { compose } from 'recompose'
 import { ChangePasswordSchema } from 'core/helpers/validations'
 import { Trans } from 'react-i18next'
 import EmptyState from 'components/EmptyState'
+import HelpIcon from 'components/HelpIcon'
 import OTPDialog from './OTPDialog'
 import Disable2FADialog from './Disable2FADialog'
 import BackupCodesDialog from './BackupCodesDialog'
@@ -53,6 +53,9 @@ const useStyles = makeStyles(theme => ({
   actionBar: {
     marginTop: theme.spacing(2),
   },
+  button: {
+    marginLeft: theme.spacing(1),
+  },
   mfaStatus: {
     display: 'flex',
     alignItems: 'center',
@@ -87,7 +90,6 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
   const [isSubmitting2FA, setIsSubmitting2FA] = useState(false)
   const [qrCode, setQrCode] = useState('')
   const [secret, setSecret] = useState('')
-  const [backupCodes, setBackupCodes] = useState([])
   const [showOTP, setShowOTP] = useState(false)
   const [showDisable2FA, setShowDisable2FA] = useState(false)
   const [showBackupCodes, setShowBackupCodes] = useState(false)
@@ -128,14 +130,12 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
     try {
       await verify2FA(code)
       setShowBackupCodes(true)
-      const backupCodes = await getBackupCodes()
-      setBackupCodes(backupCodes)
       await getProfile()
     } finally {
       setLoading('')
       setIsSubmitting2FA(false)
     }
-  }, [getBackupCodes, getProfile, verify2FA])
+  }, [getProfile, verify2FA])
 
   const handleShowDisable2FA = useCallback(() => setShowDisable2FA(true), [])
   const handleDisable2FA = useCallback(async () => {
@@ -178,7 +178,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
             {!loading && (
               <Form>
                 <Typography variant="h6" className={classes.sectionTitle}>
-                  <FormattedMessage id="account.password.section.changePassword" />
+                  <Trans i18nKey="account.password.section.changePassword" />
                 </Typography>
 
                 <Grid container spacing={3} className={classes.sectionContent}>
@@ -200,7 +200,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
                           margin="none"
                           type="password"
                           label={
-                            <FormattedMessage id="account.password.currentPassword" />
+                            <Trans i18nKey="account.password.currentPassword" />
                           }
                           placeholder="Enter your current password"
                           {...fieldToTextField(props)}
@@ -217,7 +217,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
                           margin="none"
                           type="password"
                           label={
-                            <FormattedMessage id="account.password.newPassword" />
+                            <Trans i18nKey="account.password.newPassword" />
                           }
                           InputProps={{
                             endAdornment: (
@@ -245,7 +245,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
                           margin="none"
                           type="password"
                           label={
-                            <FormattedMessage id="account.password.repeatNewPassword" />
+                            <Trans i18nKey="account.password.repeatNewPassword" />
                           }
                           placeholder="Enter your new password again"
                           {...fieldToTextField(props)}
@@ -263,12 +263,12 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
                     busy={isSubmitting}
                     disabled={!dirty}
                   >
-                    <FormattedMessage id="account.password.updatePassword" />
+                    <Trans i18nKey="account.password.updatePassword" />
                   </Button>
                 </div>
 
                 <Typography variant="h6" className={classes.sectionTitle}>
-                  <FormattedMessage id="account.password.section.2fa" />
+                  <Trans i18nKey="account.password.section.2fa" />
                 </Typography>
 
                 <div className={classes.mfaContainer}>
@@ -290,9 +290,11 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
                       : (<Typography variant="body1"><Trans i18nKey="account.password.section.2fa.status.disabled" /></Typography>)}
                   </div>
                   <div>
+                    {twoFactorEnabled && (<Button variant="outlined" className={classes.button} onClick={() => setShowBackupCodes(true)}><Trans i18nKey="account.password.section.2fa.action.viewCodes" /></Button>)}
                     {twoFactorEnabled && (
                       <DangerButton
                         variant="outlined"
+                        className={classes.button}
                         busy={isSubmitting2FA}
                         disabled={isSubmitting2FA}
                         onClick={handleShowDisable2FA}
@@ -302,6 +304,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
                     {!twoFactorEnabled && (
                       <Button
                         variant="outlined"
+                        className={classes.button}
                         type="submit"
                         color="secondary"
                         busy={isSubmitting2FA}
@@ -312,6 +315,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
                       </Button>
                     )}
                   </div>
+
                 </div>
 
               </Form>
@@ -321,7 +325,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
       </Formik>
       <OTPDialog open={showOTP} qrCode={qrCode} secret={secret} onClose={handleCloseOTP} onSubmit={handleVerify2FA} />
       <Disable2FADialog open={showDisable2FA} onConfirm={handleDisable2FA} onClose={handleCloseDisable2FA} />
-      <BackupCodesDialog open={showBackupCodes} backupCodes={backupCodes} onClose={handleCloseBackupCodes} />
+      <BackupCodesDialog open={showBackupCodes} onClose={handleCloseBackupCodes} />
     </div>
   )
 }
@@ -332,7 +336,6 @@ Password.propTypes = {
   enable2FA: PropTypes.func.isRequired,
   verify2FA: PropTypes.func.isRequired,
   disable2FA: PropTypes.func.isRequired,
-  getBackupCodes: PropTypes.func.isRequired,
   changePassword: PropTypes.func.isRequired,
 }
 
@@ -342,7 +345,6 @@ const mapStateToProps = stores => ({
   enable2FA: stores.userStore.enable2FA,
   verify2FA: stores.userStore.verify2FA,
   disable2FA: stores.userStore.disable2FA,
-  getBackupCodes: stores.userStore.getBackupCodes,
   changePassword: stores.userStore.changePassword,
 })
 

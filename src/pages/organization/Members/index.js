@@ -14,6 +14,7 @@ import Tab from '@material-ui/core/Tab'
 import PersonAddIcon from '@material-ui/icons/PersonAdd'
 import ErrorBoundary from 'components/ErrorBoundary'
 import cn from 'classnames'
+import { Alert, AlertTitle } from '@material-ui/lab'
 import MemberList from './components/MemberList'
 import InviteMemberDialog from './components/InviteMemberDialog'
 
@@ -117,6 +118,7 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
   const filterFn = useCallback(m => m.status !== 'inactive', [])
   const [activeMembers, inactiveMembers] = useMemo(() => partition(members, filterFn), [filterFn, members])
   const filteredMembers = filter === 'inactive' ? inactiveMembers : activeMembers
+  const overLimit = activeMembers ? activeMembers.length >= maxUsers : true
 
   const loadData = useCallback(async () => {
     try {
@@ -127,7 +129,6 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
     }
   }, [getMembers])
 
-  const overLimit = activeMembers ? activeMembers.length >= maxUsers : true
   const inviteMembersDialog = (
     <InviteMemberDialog open={inviteMembersShown} onClose={handleCloseInviteMembers} />
   )
@@ -140,11 +141,17 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
     <Observer>
       {() => (
         <div className={cn(classes.content)}>
-
           <ErrorBoundary error={error}>
             <Typography variant="h6" className={classes.sectionTitle}>
               <FormattedMessage id="account.members.title" />
             </Typography>
+            {overLimit && (
+              <Alert variant="standard" severity="info">
+                <AlertTitle>User Limit</AlertTitle>
+                <Typography variant="inherit">You have reached your user limit. If you need extra users please consider upgrading</Typography>
+                <Typography variant="inherit"><strong>Note:</strong> You can always send unlimited invitations, however recipients won&apos;t be able to join if the user limit is met</Typography>
+              </Alert>
+            )}
             <Toolbar disableGutters className={classes.toolbar2}>
               <div className={classes.meterBar}>
                 <Typography variant="subtitle1">Plan Users:</Typography>

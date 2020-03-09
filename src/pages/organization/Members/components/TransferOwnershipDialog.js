@@ -107,7 +107,7 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
             <DialogContent className={classes.content}>
               <Grid container spacing={2}>
                 <Grid item xs={12}>
-                  <Alert severity="error" icon={false}>
+                  <Alert severity="warning" icon={false}>
                     <div><Trans>You are going to transfer ownership of <strong>{orgName}</strong> to another user, and you will be given Administrator access. Owners and admins have similar privileges but the owner&apos;s access cannot be modified by any other user.</Trans></div>
                   </Alert>
                 </Grid>
