@@ -393,7 +393,7 @@ export const ChangePasswordSchema = cache(() => Yup.object({
 
 export const OTPCodeSchema = cache(() => Yup.object({
   verificationCode: Yup.string()
-    .required()
+    .required('Required')
     .matches(/^[0-9]+$/, 'Must be only digits')
     .min(5, 'Must be al least 5 digits'),
   // .test('len', 'Must be at least 5 digits', val => String(val).length >= 5),

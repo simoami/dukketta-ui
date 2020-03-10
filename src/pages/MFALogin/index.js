@@ -18,9 +18,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useLocalStorage } from 'core/helpers/hooks'
 import { Link } from '@material-ui/core'
 
-const userId = null
-
-function getErrorMessage(error, handleAction) {
+function getErrorMessage(error) {
   const { response: { status, data } } = error
   switch (status) {
     case 401:
@@ -67,7 +65,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const MFALogin = ({ profile, getProfile, loginWith2FA, resendVerification, logout }) => {
+const MFALogin = ({ profile, getProfile, loginWith2FA, logout }) => {
   const [error, setError] = useState(null)
   const [token] = useLocalStorage('2faToken')
   const { t } = useTranslation()
@@ -87,8 +85,6 @@ const MFALogin = ({ profile, getProfile, loginWith2FA, resendVerification, logou
       setSubmitting(false)
     }
   }, [getProfile, loginWith2FA, token])
-
-  const handleResendVerification = useCallback(() => resendVerification(userId), [resendVerification])
 
   if (profile) {
     const nextUrl = getQueryParam('next')
@@ -115,7 +111,7 @@ const MFALogin = ({ profile, getProfile, loginWith2FA, resendVerification, logou
                 </Typography>
                 <NotificationBar
                   type="error"
-                  message={error && getErrorMessage(error, handleResendVerification)}
+                  message={error && getErrorMessage(error)}
                   effect="scale"
                 />
                 <Typography variant="body1" className={classes.title}>
@@ -176,7 +172,6 @@ MFALogin.propTypes = {
   loginWith2FA: PropTypes.func.isRequired,
   profile: PropTypes.object,
   getProfile: PropTypes.func,
-  resendVerification: PropTypes.func.isRequired,
   logout: PropTypes.func.isRequired,
 }
 
@@ -186,8 +181,8 @@ const mapStateToProps = stores => ({
   logout: stores.authStore.logout,
   profile: stores.userStore.profile,
   getProfile: stores.userStore.getProfile,
-  resendVerification: stores.authStore.resendVerification,
 })
+
 export default compose(
   inject(mapStateToProps),
 )(MFALogin)

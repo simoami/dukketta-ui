@@ -118,7 +118,7 @@ let theme = createMuiTheme({
     },
     body1: {
       // fontSize: pxToRem(16),
-      fontWeight: fontWeightLight,
+      // fontWeight: fontWeightLight,
     },
     body2: {
       // fontSize: pxToRem(14),
@@ -344,9 +344,9 @@ theme = {
       },
     },
     MuiFormLabel: {
-      root: {
-        fontSize: 'inherit',
-      },
+      // root: {
+      //   fontSize: 'inherit',
+      // },
     },
     MuiInput: {
       root: {
@@ -371,13 +371,13 @@ theme = {
       },
     },
     MuiInputLabel: {
-      root: {
-        fontSize: 'inherit',
-      },
-      shrink: {
-        transform: 'translate(0, 1.5px) scale(0.85)',
-        fontWeight: theme.typography.fontWeightRegular,
-      },
+      // root: {
+      //   fontSize: 'inherit',
+      // },
+      // shrink: {
+      //   transform: 'translate(0, 1.5px) scale(0.85)',
+      //   fontWeight: theme.typography.fontWeightRegular,
+      // },
     },
     MuiSelect: {
       selectMenu: {

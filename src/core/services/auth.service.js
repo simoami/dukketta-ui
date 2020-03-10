@@ -21,14 +21,6 @@ export async function register(user) {
   return res.data
 }
 
-export async function resendVerification(userId) {
-  const res = await ApiService.post('/auth/verification-email', { userId })
-  if (res.status === 404) {
-    throw new Error('User account not found')
-  }
-  return res.data
-}
-
 export function recoverPassword(email) {
   return ApiService.post('/auth/reset-password/request', { email })
 }
