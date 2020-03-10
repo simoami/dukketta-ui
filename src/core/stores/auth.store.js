@@ -1,7 +1,7 @@
 import { observable, action, runInAction } from 'mobx'
 import { AuthService, ApiService } from 'core/services'
 import Cookies from 'js-cookie'
-import { notifyWarning, notifyInfo, notifyError } from 'components/Notifications'
+import { notifyWarning, notifyError } from 'components/Notifications'
 import { extractError } from '../helpers/common'
 
 // let user = JSON.parse(localStorage.getItem('user'));
@@ -84,17 +84,6 @@ export default class AuthStore {
   @action
   register = async data => {
     await AuthService.register(data)
-  };
-
-  @action
-  resendVerification = async userId => {
-    try {
-      await AuthService.resendVerification(userId)
-      notifyInfo('Verification resent')
-    } catch (err) {
-      notifyError(extractError(err))
-      throw err
-    }
   };
 
   @action

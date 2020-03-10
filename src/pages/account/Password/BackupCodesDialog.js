@@ -1,9 +1,11 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { Dialog, DialogTitle, DialogContent, Typography, Button, makeStyles, Grid } from '@material-ui/core'
 import { Trans } from 'react-i18next'
 import copy from 'copy-to-clipboard'
+import { compose } from 'recompose'
+import { inject } from 'mobx-react'
 
 const apiServer = __CONFIG__.apiServer
 const baseUrl = `${apiServer.url}${apiServer.basePath}`
@@ -34,14 +36,25 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const BackupCodesDialog = ({ open, backupCodes, onClose, ...props }) => {
+const BackupCodesDialog = ({ open, onClose, getBackupCodes, ...props }) => {
   const classes = useStyles()
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
   const [copied, setCopied] = useState(false)
+  const [backupCodes, setBackupCodes] = useState([])
   const handleCopyToClipboard = useCallback(() => {
     copy(`${backupCodes.map(c => c.code).join('\n')}\n\n`)
     setCopied(true)
   }, [backupCodes])
+
+  const loadData = useCallback(async () => {
+    const backupCodes = await getBackupCodes()
+    setBackupCodes(backupCodes)
+  }, [getBackupCodes])
+
+  useEffect(() => {
+    open && loadData()
+  }, [open, loadData])
+
   return (
     <Dialog
       open={!!open}
@@ -95,7 +108,13 @@ const BackupCodesDialog = ({ open, backupCodes, onClose, ...props }) => {
 
 BackupCodesDialog.propTypes = {
   open: PropTypes.bool,
-  backupCodes: PropTypes.array,
+  getBackupCodes: PropTypes.func.isRequired,
 }
 
-export default BackupCodesDialog
+const mapStateToProps = stores => ({
+  getBackupCodes: stores.userStore.getBackupCodes,
+})
+
+export default compose(
+  inject(mapStateToProps)
+)(BackupCodesDialog)

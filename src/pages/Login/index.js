@@ -3,8 +3,7 @@ import PropTypes from 'prop-types'
 import { Redirect } from 'react-router-dom'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
-import { makeStyles, withStyles } from '@material-ui/core/styles'
-import { FormattedMessage, injectIntl } from 'react-intl'
+import { makeStyles } from '@material-ui/core/styles'
 import { LoginSchema } from 'core/helpers/validations'
 import { fieldToTextField } from 'core/helpers/form'
 import { getQueryParam } from 'core/helpers/common'
@@ -17,64 +16,42 @@ import Visibility from '@material-ui/icons/Visibility'
 import VisibilityOff from '@material-ui/icons/VisibilityOff'
 import Typography from '@material-ui/core/Typography'
 import Link from '@material-ui/core/Link'
-import NotificationBar from 'components/NotificationBar'
 import Button from 'components/Button'
 import SecurityProtectionDialog from 'components/SecurityProtectionDialog'
 /* component styles */
-import { ButtonBase } from '@material-ui/core'
 import { useLocalStorage } from 'core/helpers/hooks'
+import { Alert } from '@material-ui/lab'
+import { Trans, useTranslation } from 'react-i18next'
 
-let userId = null
-
-const ResendVerificationButton = withStyles(theme => ({
-  root: {
-    ...theme.typography.body2,
-    textDecoration: 'underline',
-  },
-  form: {
-    paddingLeft: 100,
-    paddingRight: 100,
-    paddingBottom: 125,
-    flexBasis: 700,
-    [theme.breakpoints.down('sm')]: {
-      paddingLeft: theme.spacing(2),
-      paddingRight: theme.spacing(2),
-    },
-  },
-}))(ButtonBase)
-
-function getErrorMessage(error, handleAction) {
+function getErrorMessage(error) {
   const { response: { status, data } } = error
   switch (status) {
     case 401:
       if (data.locked) {
-        return <FormattedMessage id="login.error.accountLocked" />
+        return <Trans i18nKey="login.error.accountLocked" />
       } else if (data.attemptsLeft <= 3) {
         return (
-          <FormattedMessage
+          <Trans
             id="login.error.attemptsLeft"
             values={{ count: data.attemptsLeft }}
           />
         )
       } else {
-        return <FormattedMessage id="login.error.invalidCreds" />
+        return <Trans i18nKey="login.error.invalidCreds" />
       }
     case 403:
-      // retain the userId in case the user clicks resend verification button
-      userId = data.userId
-      return (
-        <>
-          <FormattedMessage id="login.error.accountUnverified" />
-          &nbsp;
-          <ResendVerificationButton
-            onClick={handleAction}
-          >
-            <FormattedMessage id="login.error.resendVerification" />
-          </ResendVerificationButton>
-        </>
-      )
+      if (data && data.message === 'email-not-verified') {
+        return <Trans i18nKey="login.error.emailNotVerified" />
+      } else {
+        return data ? data.message : error.message
+      }
     case 404:
-      return <FormattedMessage id="login.error.notFound" />
+      return <Trans i18nKey="login.error.notFound" />
+    case 409:
+      if (data && data.message === 'missing-password') {
+        return <Trans i18nKey="login.error.missingPassword" />
+      }
+      return <Trans i18nKey="login.error.notFound" />
     default:
       return data.message
   }
@@ -112,15 +89,14 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVerification, viewStore }) => {
+const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) => {
+  const classes = useStyles()
+  const { t } = useTranslation()
   const [showPassword, setShowPassword] = useState(false)
-  const [show2FA, setShow2FA] = useState(false)
   const [securityDialogShown, setSecurityDialogShown] = useState(false)
   const [error, setError] = useState(null)
-
+  const [redirectTo, setRedirectTo] = useState(null)
   const [, set2FAToken] = useLocalStorage('2faToken')
-
-  const classes = useStyles()
   const initialValues = {
     email: '',
     password: '',
@@ -133,12 +109,16 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
       if (tokens.twoFactorToken) {
         // show 2FA auth
         set2FAToken(tokens.twoFactorToken)
-        setShow2FA(true)
+        setRedirectTo('/auth/2fa')
       } else {
         await getProfile()
       }
     } catch (err) {
-      setError(err)
+      if (err.response && err.response.status === 403 && err.response.data.message === 'unapproved-location') {
+        setRedirectTo('/errors/unapproved-location')
+      } else {
+        setError(err)
+      }
     } finally {
       setSubmitting(false)
     }
@@ -156,8 +136,6 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
     setSecurityDialogShown(!securityDialogShown)
   }, [securityDialogShown])
 
-  const handleResendVerification = useCallback(() => resendVerification(userId), [resendVerification])
-
   if (profile) {
     const nextUrl = getQueryParam('next')
     if (nextUrl) {
@@ -167,9 +145,10 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
     return <Redirect to="/switch-team" />
   }
 
-  if (show2FA) {
-    return <Redirect to="/auth/2fa" />
+  if (redirectTo) {
+    return <Redirect to={redirectTo} />
   }
+
   return (
     <Observer>
       {() => (
@@ -182,13 +161,9 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
             {({ isSubmitting }) => (
               <Form className={classes.form}>
                 <Typography variant="h5" className={classes.title}>
-                  <FormattedMessage id="login.title" />
+                  <Trans i18nKey="login.title" />
                 </Typography>
-                <NotificationBar
-                  type="error"
-                  message={error && getErrorMessage(error, handleResendVerification)}
-                  effect="scale"
-                />
+                {error && <Alert severity="error"><div>{getErrorMessage(error)}</div></Alert>}
                 <Field name="email">
                   {props => (
                     <TextField
@@ -200,10 +175,8 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
                       autoComplete="username"
                       autoFocus
                       className="text-md"
-                      label={<FormattedMessage id="login.email.label" />}
-                      placeholder={intl.formatMessage({
-                        id: 'common.instructions.provideEmail',
-                      })}
+                      label={<Trans i18nKey="login.email.label" />}
+                      placeholder={t('common.instructions.provideEmail')}
                       {...fieldToTextField(props)}
                     />
                   )}
@@ -219,10 +192,8 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
                       margin="normal"
                       autoComplete="username"
                       className="text-md"
-                      label={<FormattedMessage id="login.password.label" />}
-                      placeholder={intl.formatMessage({
-                        id: 'common.instructions.providePassword',
-                      })}
+                      label={<Trans i18nKey="login.password.label" />}
+                      placeholder={t('common.instructions.providePassword')}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end">
@@ -255,27 +226,27 @@ const LoginPage = ({ intl, profile, getProfile, loginWithEmailPassword, resendVe
                   className="mt20"
                   busy={isSubmitting}
                 >
-                  <FormattedMessage id="login.actions.logIn" />
+                  <Trans i18nKey="login.actions.logIn" />
                 </Button>
 
                 <footer className={classes.footer}>
                   <div>
                     <span>
-                      <FormattedMessage id="login.actions.noAccount" />
+                      <Trans i18nKey="login.actions.noAccount" />
                       &nbsp;
                       <Link color="secondary" href="/auth/signup">
-                        <FormattedMessage id="login.actions.getStarted" />
+                        <Trans i18nKey="login.actions.getStarted" />
                       </Link>
                     </span>
                     <span>
                       <Link color="secondary" href="/auth/recover">
-                        <FormattedMessage id="login.actions.forgotPassword" />
+                        <Trans i18nKey="login.actions.forgotPassword" />
                       </Link>
                     </span>
                   </div>
                   <div>
                     <Button color="secondary" className={classes.securityLink} onClick={toggleSecurityProtectionDialog}>
-                      <FormattedMessage id="login.actions.securityProtection" />
+                      <Trans i18nKey="login.actions.securityProtection" />
                     </Button>
                   </div>
                 </footer>
@@ -297,8 +268,6 @@ LoginPage.propTypes = {
   loginWithEmailPassword: PropTypes.func.isRequired,
   profile: PropTypes.object,
   getProfile: PropTypes.func,
-  intl: PropTypes.object.isRequired,
-  resendVerification: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
@@ -306,9 +275,7 @@ const mapStateToProps = stores => ({
   loginWithEmailPassword: stores.authStore.loginWithEmailPassword,
   profile: stores.userStore.profile,
   getProfile: stores.userStore.getProfile,
-  resendVerification: stores.authStore.resendVerification,
 })
 export default compose(
   inject(mapStateToProps),
-  injectIntl
 )(LoginPage)

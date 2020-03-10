@@ -383,7 +383,7 @@ const Project = ({
                   <Grid item xs={12} sm={4}>
                     {isOwner && (
                       <>
-                        <Typography variant="h6">Sharing</Typography>
+                        <Typography variant="h6">Privacy</Typography>
 
                         <FormControlLabel
                           className={classes.shareSwitch}

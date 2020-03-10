@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import Tooltip from '@material-ui/core/Tooltip'
-import HelpOutlineIcon from '@material-ui/icons/HelpOutline'
+import QuestionIcon from 'components/SvgIcons/Question'
 import { makeStyles } from '@material-ui/core/styles'
 import cn from 'classnames'
 
@@ -14,8 +14,8 @@ const useStyles = makeStyles(theme => ({
     marginTop: -1,
     marginLeft: theme.spacing(1 / 2),
     marginRight: theme.spacing(1 / 2),
-    width: 18,
-    height: 18,
+    width: 14,
+    height: 14,
     verticalAlign: 'middle',
   },
 }))
@@ -28,7 +28,7 @@ function HelpIcon({ className, placement, text }) {
       placement={placement}
       title={text}
     >
-      <HelpOutlineIcon
+      <QuestionIcon
         tabIndex="0"
         className={cn(classes.infoTip, className)}
       />
