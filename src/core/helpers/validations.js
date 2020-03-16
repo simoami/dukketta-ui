@@ -101,7 +101,7 @@ export const LoanDataSchema = cache(() => Yup.object({
   loanAmount: Yup.number().typeError('Loan Amount must be a number')
     .min(0, 'Loan Amount must be zero or more')
     .default(0),
-  // loanTerm: Yup.number().typeError('Must be a number').min(0, 'must be zero or more'),
+  loanTerm: Yup.number().typeError('Must be a number').min(0, 'must be zero or more'),
   loanTermYears: Yup.number().typeError('Loan Term Years must be a number')
     .min(0, 'Loan Term Years must be zero or more')
     .max(30, 'Loan Term Years must be less than or equal to 30')
