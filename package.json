@@ -14,7 +14,9 @@
     "clean": "rimraf build",
     "lint": "eslint src",
     "test": "$npm_execpath run lint && jest",
-    "testonly": "jest"
+    "testonly": "jest",
+    "release": "standard-version -a",
+    "postrelease": "git push --follow-tags origin develop"
   },
   "dependencies": {
     "@material-ui/core": "4.9.5",
@@ -61,6 +63,8 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-decorators": "^7.4.4",
+    "@commitlint/cli": "^8.3.5",
+    "@commitlint/config-conventional": "^8.3.4",
     "autoprefixer": "6.6.1",
     "babel-core": "6.26.0",
     "babel-eslint": "^10.0.3",
@@ -102,6 +106,7 @@
     "file-loader": "0.8.5",
     "html-webpack-plugin": "3.2.0",
     "http-server": "0.11.1",
+    "husky": "^4.2.3",
     "ignore-styles": "2.0.0",
     "imports-loader": "0.6.5",
     "jest": "24.8.0",
@@ -120,6 +125,7 @@
     "rimraf": "2.5.0",
     "sass-extract-loader": "1.1.0",
     "sass-loader": "6.0.3",
+    "standard-version": "^7.1.0",
     "style-loader": "0.13.0",
     "sw-precache-webpack-plugin-loader": "1.0.2",
     "url-loader": "0.5.7",
@@ -132,6 +138,16 @@
     "webpack-manifest-plugin": "2.0.4",
     "webpack-merge": "0.7.3",
     "why-did-you-update": "0.1.1"
+  },
+  "husky": {
+    "hooks": {
+      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+    }
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
   },
   "jest": {
     "setupFilesAfterEnv": [
