@@ -9,7 +9,7 @@ import TextField from '@material-ui/core/TextField'
 import { makeStyles } from '@material-ui/core/styles'
 import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
 import { OrganizationSettingsSchema } from 'core/helpers/validations'
-import { toJson, pick, getSubdomain } from 'core/helpers/common'
+import { toJson, pick, getSubdomain, extractError } from 'core/helpers/common'
 import Button from 'components/Button'
 import NotificationBar from 'components/NotificationBar'
 import { Trans, useTranslation } from 'react-i18next'
@@ -53,8 +53,7 @@ function Settings({ organization, getOrganization, updateOrganization }) {
     } catch (err) {
       setSubmitting(false)
       if (err.response && [400, 409, 422].includes(err.response.status)) {
-        const message = err.response.data.error || err.message
-        setError(message)
+        setError(extractError(err))
       }
     }
   }, [subdomain, updateOrganization])

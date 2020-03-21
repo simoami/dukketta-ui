@@ -10,7 +10,7 @@ import TextField from '@material-ui/core/TextField'
 import InputAdornment from '@material-ui/core/InputAdornment'
 import Typography from '@material-ui/core/Typography/Typography'
 import Grid from '@material-ui/core/Grid'
-import { getQueryParam } from 'core/helpers/common'
+import { getQueryParam, extractError } from 'core/helpers/common'
 import { fieldToTextField } from 'core/helpers/form'
 import { ResetPasswordSchema } from 'core/helpers/validations'
 import NotificationBar from 'components/NotificationBar'
@@ -76,15 +76,10 @@ const ResetPassword = ({ resetPassword, viewStore }) => {
       setSubmitting(false)
       setSubmitted(true)
     } catch (err) {
-      if (err.response) {
-        const { response: { status } } = err
-        if (status === 401) {
-          setError('The password reset link has expired. You will need to make a new request')
-        } else {
-          setError(err.response.data.error)
-        }
+      if (err.response && err.response.status === 401) {
+        setError('The password reset link has expired. You will need to make a new request')
       } else {
-        setError(err.message)
+        setError(extractError(err))
       }
       setSubmitting(false)
     }

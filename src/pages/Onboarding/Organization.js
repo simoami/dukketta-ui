@@ -13,6 +13,7 @@ import { fieldToTextField } from 'core/helpers/form'
 import { SetupOrgSchema } from 'core/helpers/validations'
 import NotificationBar from 'components/NotificationBar'
 import CongratsImage from 'components/SvgIcons/EmptyStates/Congrats'
+import { extractError } from 'core/helpers/common'
 
 const useStyles = makeStyles(theme => ({
   container: {
@@ -71,7 +72,7 @@ const Organization = ({ profile, viewStore, createOrganization }) => {
       setRedirectUrlAfterTimer(organization.baseUrl)
     } catch (err) {
       if (err.response && [400, 409, 422].includes(err.response.status)) {
-        setError(err.response.data.error)
+        setError(extractError(err))
       }
       setSubmitting(false)
     }

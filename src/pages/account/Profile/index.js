@@ -10,7 +10,7 @@ import MenuItem from '@material-ui/core/MenuItem'
 import { makeStyles } from '@material-ui/core/styles'
 import { fieldToTextField } from 'core/helpers/form'
 import { ProfileSchema } from 'core/helpers/validations'
-import { toJson, pick, memoize } from 'core/helpers/common'
+import { toJson, pick, memoize, extractError } from 'core/helpers/common'
 import Button from 'components/Button'
 import NotificationBar from 'components/NotificationBar'
 import { Trans, useTranslation } from 'react-i18next'
@@ -71,8 +71,7 @@ function Profile({ profile, getProfile, updateProfile }) {
     } catch (err) {
       setSubmitting(false)
       if (err.response && [400, 409, 422].includes(err.response.status)) {
-        const message = err.response.data.error || err.message
-        setError(message)
+        setError(extractError(err))
       }
     }
   }, [updateProfile])
