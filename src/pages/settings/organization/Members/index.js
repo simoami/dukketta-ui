@@ -115,14 +115,14 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
 
   const accountPlan = profile ? profile.currentMembership.organization : {}
   const { maxUsers = 0 } = accountPlan
-  const filterFn = useCallback(m => m.status !== 'inactive', [])
+  const filterFn = useCallback(m => !m.deletedAt, [])
   const [activeMembers, inactiveMembers] = useMemo(() => partition(members, filterFn), [filterFn, members])
   const filteredMembers = filter === 'inactive' ? inactiveMembers : activeMembers
   const overLimit = activeMembers ? activeMembers.length >= maxUsers : true
 
   const loadData = useCallback(async () => {
     try {
-      await getMembers()
+      await getMembers({ withArchived: true })
     } catch (err) {
       console.error(err)
       setError(err)

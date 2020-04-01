@@ -8,9 +8,9 @@ import { compose } from 'recompose'
 import Loadable from 'react-loadable'
 import Divider from '@material-ui/core/Divider'
 import CircularProgress from '@material-ui/core/CircularProgress'
-import FlowContainer from 'pages/Flow/FlowContainer'
-import FlowHeader from 'pages/Flow/components/FlowHeader'
-import FlowTabs from 'pages/Flow/components/FlowTabs'
+import FlowContainer from 'pages/flows/Flow/FlowContainer'
+import FlowHeader from 'pages/flows/Flow/components/FlowHeader'
+import FlowTabs from 'pages/flows/Flow/components/FlowTabs'
 import Content from 'components/Content'
 import ComponentLoader from 'components/ComponentLoader'
 import ErrorBoundary from 'components/ErrorBoundary'
@@ -20,7 +20,7 @@ import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
 const FlowProperties = Loadable({
   loader: () =>
     import(
-      /* webpackChunkName: "flow-properties" */ 'pages/FlowProperties'
+      /* webpackChunkName: "flow-properties" */ 'pages/flows/FlowProperties'
     ),
   loading: ComponentLoader,
 })
@@ -28,28 +28,28 @@ const FlowProperties = Loadable({
 const FlowAssumptions = Loadable({
   loader: () =>
     import(
-      /* webpackChunkName: "flow-assumptions" */ 'pages/FlowAssumptions'
+      /* webpackChunkName: "flow-assumptions" */ 'pages/flows/FlowAssumptions'
     ),
   loading: ComponentLoader,
 })
 
 const FlowOutput = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "flow-output" */ 'pages/FlowOutput'),
+    import(/* webpackChunkName: "flow-output" */ 'pages/flows/FlowOutput'),
   loading: ComponentLoader,
 })
 
 const FlowModal = Loadable({
   loader: () =>
     import(
-      /* webpackChunkName: "flow-modal" */ 'pages/FlowModal/FlowModal'
+      /* webpackChunkName: "flow-modal" */ 'pages/flows/components/FlowModal/FlowModal'
     ),
   loading: () => null,
 })
 
 const EntityModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/EntityModal'),
+    import(/* webpackChunkName: "entity-modal" */ 'pages/entities/components/EntityModal'),
   loading: () => null,
 })
 

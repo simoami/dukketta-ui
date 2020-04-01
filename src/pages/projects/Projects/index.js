@@ -19,7 +19,7 @@ import NoteAddIcon from '@material-ui/icons/NoteAdd'
 import DeleteIcon from '@material-ui/icons/Delete'
 import AddIcon from '@material-ui/icons/AddCircle'
 import BusinessIcon from '@material-ui/icons/Business'
-import ProjectTemplateModal from 'pages/ProjectTemplateModal'
+import ProjectTemplateModal from 'pages/projects/ProjectTemplateModal'
 import ErrorBoundary from 'components/ErrorBoundary'
 import Content from 'components/Content'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
@@ -30,13 +30,13 @@ import ProjectList from './components/ProjectList'
 
 const ProjectModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "project-modal" */ 'pages/ProjectModal'),
+    import(/* webpackChunkName: "project-modal" */ 'pages/projects/ProjectModal'),
   loading: () => null,
 })
 
 const EntityModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/EntityModal'),
+    import(/* webpackChunkName: "entity-modal" */ 'pages/entities/components/EntityModal'),
   loading: () => null,
 })
 

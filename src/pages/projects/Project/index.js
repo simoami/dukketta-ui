@@ -29,13 +29,13 @@ import MemberList from './components/MemberList'
 
 const ProjectModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "project-modal" */ 'pages/ProjectModal'),
+    import(/* webpackChunkName: "project-modal" */ 'pages/projects/ProjectModal'),
   loading: () => null,
 })
 
 const EntityModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/EntityModal'),
+    import(/* webpackChunkName: "entity-modal" */ 'pages/entities/components/EntityModal'),
   loading: () => null,
 })
 

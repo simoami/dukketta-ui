@@ -89,11 +89,11 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
   const isCurrentUser = !!(selectedItem && selectedItem.user && selectedItem.user.id === userId)
   const canTransferOwnership = !!(selectedItem && role === ROLE_ACCOUNT_OWNER)
   const canDeactivateOrDelete = !isCurrentUser && role !== ROLE_ACCOUNT_OWNER
-  const canDelete = !!(selectedItem && canDeactivateOrDelete && !isCurrentUser) // && [MEMBER_STATUS_PENDING, MEMBER_STATUS_INACTIVE].includes(selectedItem.status))
+  const canDelete = !!(selectedItem && selectedItem.deletedAt && canDeactivateOrDelete && !isCurrentUser) // && [MEMBER_STATUS_PENDING, MEMBER_STATUS_INACTIVE].includes(selectedItem.status))
   const canDeactivate = canDeactivateOrDelete && !canDelete
-  const canReactivate = false // !!(selectedItem && selectedItem.status === MEMBER_STATUS_INACTIVE)
+  const canReactivate = !!(selectedItem && selectedItem.deletedAt)
   const canReinvite = !!(selectedItem && !selectedItem.accepted)
-
+  const canLeave = false // role !== ROLE_ACCOUNT_OWNER && isCurrentUser
   const [actionMenuAnchorEl, setActionMenuAnchorEl] = useState(null)
   const [transferOwnershipShown, setTransferOwnershipShown] = useState(false)
   const handleCloseTransferOwnership = useCallback(() => setTransferOwnershipShown(false), [])
@@ -106,7 +106,7 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
   const handleReactivateMember = useCallback(async () => {
     handleCloseActionMenu()
     await reactivateMember(selectedItem)
-    await getMembers()
+    await getMembers({ withArchived: true })
   }, [getMembers, handleCloseActionMenu, reactivateMember, selectedItem])
 
   const handleTransferOwnership = useCallback(() => {
@@ -123,7 +123,7 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
     // })
   }, [handleCloseActionMenu])
 
-  const handleDeactivateOrDeleteMember = () => {
+  const handleDeactivateOrDeleteMember = useCallback(() => {
     handleCloseActionMenu()
     openConfirmDialog({
       title: selectedItem && (canDelete ? `Delete '${selectedItem.user.name}'?` : `Deactivate '${selectedItem.user.name}'?`),
@@ -131,10 +131,27 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
       destructive: true,
       onConfirm: async () => {
         canDelete ? await deleteMember(selectedItem) : await deactivateMember(selectedItem)
-        await getMembers()
+        await getMembers({ withArchived: true })
       },
     })
-  }
+  }, [canDelete, deactivateMember, deleteMember, getMembers, handleCloseActionMenu, selectedItem])
+
+  const handleLeaveOrganization = useCallback(
+    async e => {
+      handleCloseActionMenu()
+      const { currentMembership: { organization: { name } } } = profile
+      openConfirmDialog({
+        title: `Leave ${name}?`,
+        message: 'Are you sure you want to leave? Once you leave an Organization, you will no longer have access to its projects. You can only rejoin by invitation from an administrator',
+        destructive: true,
+        onConfirm: async () => {
+          await deleteMember(selectedItem)
+          await getMembers({ withArchived: true })
+        },
+      })
+    },
+    [deleteMember, getMembers, handleCloseActionMenu, profile, selectedItem],
+  )
 
   const handleResendInvitation = async () => {
     handleCloseActionMenu()
@@ -194,6 +211,12 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
         <MenuItem className={classes.danger} onClick={handleDeactivateOrDeleteMember}>
           <DeleteIcon className={classes.leftIcon} />
           Deactivate
+        </MenuItem>
+      )}
+      {canLeave && (
+        <MenuItem className={classes.danger} onClick={handleLeaveOrganization}>
+          <DeleteIcon className={classes.leftIcon} />
+          Leave Organization
         </MenuItem>
       )}
       {canDelete && (

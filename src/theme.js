@@ -396,7 +396,7 @@ theme = {
         marginLeft: -9,
       },
       label: {
-        fontSize: 'inherit',
+        // fontSize: 'inherit',
         fontWeight: fontWeightRegular,
       },
     },

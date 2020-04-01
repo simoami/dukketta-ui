@@ -61,7 +61,7 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
   }
   const onSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
-      const sourceMembershipId = profile.currentMembership.id
+      const sourceMembershipId = accountOwner.id
       await transferOwnership(sourceMembershipId, values.membershipId, values.password)
       await getMembers()
       await getProfile()
@@ -70,7 +70,7 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
       setSubmitting(false)
       handleClose()
     }
-  }, [getMembers, getProfile, handleClose, profile, transferOwnership])
+  }, [accountOwner, getMembers, getProfile, handleClose, transferOwnership])
 
   const loadData = useCallback(async () => {
     const members = await getMembers()

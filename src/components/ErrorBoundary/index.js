@@ -69,7 +69,7 @@ class ErrorBoundary extends React.Component {
           ...emptyStateProps,
           header: 'Forbidden',
           description:
-            'Unfortunately, you do not have permission to view this page. Request access from the resource owner and try again',
+            'Unfortunately, you do not have permission to view this page. Request access from the resource owner or administrator and try again',
           image: <ForbiddenImage />,
           imageWidth: 170,
           imageHeight: 90,

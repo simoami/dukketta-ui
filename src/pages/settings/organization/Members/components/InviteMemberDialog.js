@@ -53,7 +53,7 @@ const InviteMemberDialog = ({ open, viewStore, inviteMembers, getMembers, getMem
   const onSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       await inviteMembers(values)
-      await getMembers()
+      await getMembers({ withArchived: true })
       handleClose()
     } finally {
       setSubmitting(false)
