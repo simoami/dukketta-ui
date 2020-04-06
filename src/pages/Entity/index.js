@@ -7,23 +7,23 @@ import { compose } from 'recompose'
 import Loadable from 'react-loadable'
 import Button from '@material-ui/core/Button'
 import CircularProgress from '@material-ui/core/CircularProgress'
-import Content from './node_modules/components/Content'
-import ErrorBoundary from './node_modules/components/ErrorBoundary'
-import EmptyState from './node_modules/components/EmptyState'
-import CreateFlowGroupDialog from './node_modules/components/Dialogs/CreateFlowGroupDialog'
-import DuplicateFlowDialog from './node_modules/components/Dialogs/DuplicateFlowDialog'
+import Content from 'components/Content'
+import ErrorBoundary from 'components/ErrorBoundary'
+import EmptyState from 'components/EmptyState'
+import CreateFlowGroupDialog from 'components/Dialogs/CreateFlowGroupDialog'
+import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
 
 const FlowModal = Loadable({
   loader: () =>
     import(
-      /* webpackChunkName: "flow-modal" */ './node_modules/pages/flows/components/FlowModal/FlowModal'
+      /* webpackChunkName: "flow-modal" */ 'pages/flows/components/FlowModal/FlowModal'
     ),
   loading: () => null,
 })
 
 const EntityModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ './node_modules/pages/EntityModal'),
+    import(/* webpackChunkName: "entity-modal" */ 'pages/EntityModal'),
   loading: () => null,
 })
 
