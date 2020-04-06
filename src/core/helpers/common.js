@@ -1,4 +1,5 @@
 import { isObservableObject, toJS } from 'mobx'
+import { formatDistanceToNow as formatDistanceToNowFn, parseISO } from 'date-fns'
 
 export function isLocal() {
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
@@ -342,4 +343,15 @@ export function extractError(error, defValue) {
     result = defValue || error.message
   }
   return result
+}
+
+export function formatDistanceToNow(date, options) {
+  if (!date) return ''
+  if (typeof date === 'string') {
+    date = parseISO(date)
+  }
+  if (date.getFullYear() > 2200) {
+    return 'Never'
+  }
+  return formatDistanceToNowFn(date, options)
 }
