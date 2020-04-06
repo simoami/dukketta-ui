@@ -141,7 +141,6 @@ function Button({
 
   variant = destructive && !variant ? 'outlined' : variant
 
-
   return (
     <MuiButton
       // disabled={busy}
