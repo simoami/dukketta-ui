@@ -3,7 +3,8 @@ import PropTypes from 'prop-types'
 import cn from 'classnames'
 import MuiButton from '@material-ui/core/Button'
 import CircularProgress from '@material-ui/core/CircularProgress'
-import { makeStyles } from '@material-ui/core/styles'
+import { makeStyles, fade } from '@material-ui/core/styles'
+import { red } from '@material-ui/core/colors'
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -20,6 +21,22 @@ const useStyles = makeStyles(theme => ({
     '$busy &': {
       opacity: 0,
       transform: 'scale(0.5)',
+    },
+  },
+  destructiveContained: {
+    fontWeight: theme.typography.fontWeightBold,
+    backgroundColor: theme.palette.error.main,
+    color: theme.palette.common.white,
+    '&:hover': {
+      backgroundColor: theme.palette.error.light,
+    },
+  },
+  destructiveOutlined: {
+    color: red[800],
+    borderColor: red[300],
+    '&:hover': {
+      borderColor: red[600],
+      backgroundColor: fade(red[100], 0.2),
     },
   },
   loader: {
@@ -98,8 +115,10 @@ function Button({
   busy = false,
   busyLabel,
   size = 'medium',
+  variant,
   endIcon: endIconProp,
   startIcon: startIconProp,
+  destructive,
   onClick,
   ...rest
 }) {
@@ -120,14 +139,20 @@ function Button({
     </span>
   )
 
+  variant = destructive && !variant ? 'outlined' : variant
+
+
   return (
     <MuiButton
       // disabled={busy}
+      variant={variant}
       disableRipple={busy}
       size={size}
       classes={{
         root: cn(classes.root, {
           [classes.busy]: busy,
+          [classes.destructiveOutlined]: destructive && variant === 'outlined',
+          [classes.destructiveContained]: destructive && variant !== 'outlined',
         }),
       }}
       onClick={busy ? null : onClick}
@@ -156,6 +181,7 @@ Button.propTypes = {
   busy: PropTypes.bool,
   size: PropTypes.oneOf(['small', 'medium', 'large']),
   busyLabel: PropTypes.string,
+  destructive: PropTypes.bool,
   children: PropTypes.node,
 }
 

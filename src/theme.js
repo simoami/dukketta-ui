@@ -99,7 +99,7 @@ let theme = createMuiTheme({
     },
     h5: {
       fontFamily: altFontFamily,
-      fontSize: pxToRem(24),
+      fontSize: pxToRem(22),
       fontWeight: fontWeightRegular,
     },
     h6: {
@@ -267,11 +267,11 @@ theme = {
       },
       sizeSmall: {
         fontSize: '0.65rem',
-        padding: '0.5rem 0.6rem',
-        minWidth: 48,
+        // padding: '0.5rem 0.6rem',
+        // minWidth: 48,
         minHeight: 26,
         '& svg': {
-          height: 19,
+          // height: 19,
           marginTop: -3,
           marginBottom: -3,
         },
