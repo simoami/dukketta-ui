@@ -31,10 +31,10 @@ export function updateVisibility(data) {
   })
 }
 
-export function addMembers(id, members) {
-  return ApiService.post(`/projects/${id}/members`, { members })
+export function addMembers(id, membershipIds) {
+  return ApiService.post(`/projects/${id}/memberships`, { membershipIds })
 }
 
 export function removeMember(id, membershipId) {
-  return ApiService.delete(`/projects/${id}/members/${membershipId}`)
+  return ApiService.delete(`/projects/${id}/memberships/${membershipId}`)
 }
