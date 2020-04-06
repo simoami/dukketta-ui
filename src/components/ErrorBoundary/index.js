@@ -23,6 +23,8 @@ class ErrorBoundary extends React.Component {
       return '403'
     } else if (status === 404) {
       return '404'
+    } else if (status === 504) {
+      return '504'
     } else {
       return '500'
     }
@@ -101,6 +103,26 @@ class ErrorBoundary extends React.Component {
           primaryAction: (
             <Button variant="outlined" color="primary" href="/projects">
               Back to Projects
+            </Button>
+          ),
+        }
+        break
+      case '504':
+        emptyStateProps = {
+          ...emptyStateProps,
+          header: 'Server unreachable',
+          description:
+            'Sorry, the server is temporarily inaccessible. Please try again in 30 seconds',
+          image: <ServerErrorImage />,
+          imageWidth: 170,
+          imageHeight: 89,
+          primaryAction: (
+            <Button
+              variant="outlined"
+              color="primary"
+              onClick={this.refreshPage}
+            >
+              Refresh Page
             </Button>
           ),
         }
