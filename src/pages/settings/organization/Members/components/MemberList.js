@@ -1,9 +1,8 @@
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
-// import { formatDistanceToNow, parseJSON } from 'date-fns'
-import { formatDistanceToNow, parseISO } from 'date-fns'
+import { formatDistanceToNow } from 'core/helpers/common'
 import { makeStyles } from '@material-ui/core/styles'
 import { yellow, grey } from '@material-ui/core/colors'
 import Table from '@material-ui/core/Table'
@@ -24,6 +23,7 @@ import MoreVertIcon from '@material-ui/icons/MoreVert'
 import MailOutlineIcon from '@material-ui/icons/MailOutline'
 import SwapHorizIcon from '@material-ui/icons/SwapHoriz'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
+import { TextField } from '@material-ui/core'
 import TransferOwnershipDialog from './TransferOwnershipDialog'
 
 const ROLE_ACCOUNT_OWNER = 'account_owner'
@@ -81,7 +81,7 @@ const getAvatar = (rowData, classes) => {
   )
 }
 
-const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMember, deactivateMember, deleteMember, reinviteMember, viewStore }) => {
+const MemberList = ({ profile, members, selectedItem, getMembers, updateMember, reactivateMember, deactivateMember, deleteMember, reinviteMember, getMembershipRoles, viewStore }) => {
   const classes = useStyles()
   const userId = profile && profile.id
   const role = selectedItem && selectedItem.role && selectedItem.role.slug
@@ -96,13 +96,25 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
   const canLeave = false // role !== ROLE_ACCOUNT_OWNER && isCurrentUser
   const [actionMenuAnchorEl, setActionMenuAnchorEl] = useState(null)
   const [transferOwnershipShown, setTransferOwnershipShown] = useState(false)
-  const handleCloseTransferOwnership = useCallback(() => setTransferOwnershipShown(false), [])
+  const [roles, setRoles] = useState([])
 
+  const loadData = useCallback(async () => {
+    const userRoles = await getMembershipRoles()
+    setRoles(userRoles.filter(r => r.slug !== ROLE_ACCOUNT_OWNER))
+  }, [getMembershipRoles])
+
+  const canChangeRoleFor = useCallback(member => member.userId !== userId && member.role.slug !== ROLE_ACCOUNT_OWNER, [isCurrentUser])
+  const handleCloseTransferOwnership = useCallback(() => setTransferOwnershipShown(false), [])
   const handleOpenActionMenu = useCallback(member => e => {
     viewStore.setSelected(member)
     setActionMenuAnchorEl(e.currentTarget)
   }, [viewStore])
   const handleCloseActionMenu = useCallback(() => setActionMenuAnchorEl(null), [])
+  const handleChangeRoleFor = useCallback(member => async (e, r) => {
+    await updateMember(member.id, { roleId: e.target.value })
+    await getMembers({ withArchived: true })
+  }, [getMembers, updateMember])
+
   const handleReactivateMember = useCallback(async () => {
     handleCloseActionMenu()
     await reactivateMember(selectedItem)
@@ -157,6 +169,11 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
     handleCloseActionMenu()
     reinviteMember(selectedItem)
   }
+
+  useEffect(() => {
+    loadData()
+  }, [loadData])
+
   // const onSelectFn = id => e => onSelect(e, id)
   const avatarCell = (member, index) => {
     const isOwner = profile && profile.id === member.user.id
@@ -253,11 +270,26 @@ const MemberList = ({ profile, members, selectedItem, getMembers, reactivateMemb
                   <TableCell component="th" scope="row">
                     {avatarCell(member)}
                   </TableCell>
-                  <TableCell>{member.role.name}</TableCell>
+                  <TableCell>
+                    {!canChangeRoleFor(member) ? member.role.name : undefined}
+                    {canChangeRoleFor(member) ? (
+                      <TextField
+                        select
+                        margin="none"
+                        size="small"
+                        value={member.role.id}
+                        onChange={handleChangeRoleFor(member)}
+                      >
+                        {roles.map(role => (
+                          <MenuItem key={`role-${role.id}`} value={role.id}>{role.name}</MenuItem>
+                        ))}
+                      </TextField>
+                    ) : undefined}
+                  </TableCell>
                   <TableCell>
                     {
                       member.user.lastLogin
-                        ? formatDistanceToNow(parseISO(member.user.lastLogin), { addSuffix: true })
+                        ? formatDistanceToNow(member.user.lastLogin, { addSuffix: true })
                         : '—'
                     }
                   </TableCell>
@@ -284,11 +316,13 @@ MemberList.propTypes = {
   selectedItem: PropTypes.object,
   profile: PropTypes.object,
   getMembers: PropTypes.func.isRequired,
+  updateMember: PropTypes.func.isRequired,
   reactivateMember: PropTypes.func.isRequired,
   deactivateMember: PropTypes.func.isRequired,
   deleteMember: PropTypes.func.isRequired,
   reinviteMember: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,
+  getMembershipRoles: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
@@ -296,11 +330,12 @@ const mapStateToProps = stores => ({
   selectedItem: stores.viewStore.selected,
   profile: stores.userStore.profile,
   getMembers: stores.memberStore.list,
+  updateMember: stores.memberStore.update,
   reactivateMember: stores.memberStore.reactivate,
   deactivateMember: stores.memberStore.deactivate,
   deleteMember: stores.memberStore.destroy,
   reinviteMember: stores.memberStore.reinvite,
-  busy: stores.projectStore.busy,
+  getMembershipRoles: stores.memberStore.getMembershipRoles,
 })
 
 export default compose(

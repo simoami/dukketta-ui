@@ -46,9 +46,11 @@ const MeterBar = withStyles({
 
 const useStyles = makeStyles(theme => ({
   content: theme.mixins.gutters({
-    paddingTop: 25,
     paddingBottom: 25,
   }),
+  sectionTitle: {
+    margin: theme.spacing(3.5, 0),
+  },
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
@@ -57,12 +59,6 @@ const useStyles = makeStyles(theme => ({
   },
   toolbar2: {
     margin: theme.spacing(1, 0),
-  },
-  sectionTitle: {
-    marginBottom: theme.spacing(2),
-    '&:not(:first-child)': {
-      marginTop: theme.spacing(6),
-    },
   },
   heading: {
     display: 'flex',
@@ -142,7 +138,7 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
       {() => (
         <div className={cn(classes.content)}>
           <ErrorBoundary error={error}>
-            <Typography variant="h6" className={classes.sectionTitle}>
+            <Typography variant="h5" className={classes.sectionTitle}>
               <FormattedMessage id="account.members.title" />
             </Typography>
             {overLimit && (

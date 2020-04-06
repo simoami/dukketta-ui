@@ -43,21 +43,20 @@ export default class MemberStore {
   }
 
   @action
-  update = async item => {
+  update = async (id, data) => {
     try {
-      const res = await MemberService.update(item.id, item)
-      const {
-        data: { membership },
-      } = res
-      runInAction(() => {
-        this.item = membership
-        const items = this.items.toJSON()
-        const idx = items.findIndex(i => i.id === item.id)
-        items[idx] = membership
-        this.items = items
-      })
-      notifyInfo(`Member "${membership.user.name}" successfully updated`)
-      return membership
+      await MemberService.update(id, data)
+      // const {
+      //   data: { membership },
+      // } = res
+      // runInAction(() => {
+      //   this.item = membership
+      //   const items = this.items.toJSON()
+      //   const idx = items.findIndex(i => i.id === id)
+      //   items[idx] = membership
+      //   this.items = items
+      // })
+      notifyInfo('Membership updated')
     } catch (err) {
       notifyError(extractError(err))
       throw err
