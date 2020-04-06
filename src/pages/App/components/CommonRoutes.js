@@ -20,35 +20,35 @@ import { Minimal as MinimalLayout, Brand as BrandLayout } from 'layouts/'
 // } from './pages'
 
 const LoginPage = Loadable({
-  loader: () => import(/* webpackChunkName: "login" */ 'pages/Login'),
+  loader: () => import(/* webpackChunkName: "login" */ 'pages/auth/Login'),
   loading: ComponentLoader,
 })
 const MFALoginPage = Loadable({
-  loader: () => import(/* webpackChunkName: "login-2fa" */ 'pages/MFALogin'),
+  loader: () => import(/* webpackChunkName: "login-2fa" */ 'pages/auth/MFALogin'),
   loading: ComponentLoader,
 })
 
 const SignupPage = Loadable({
-  loader: () => import(/* webpackChunkName: "signup" */ 'pages/Signup'),
+  loader: () => import(/* webpackChunkName: "signup" */ 'pages/auth/Signup'),
   loading: ComponentLoader,
 })
 
 const RecoverPasswordPage = Loadable({
   loader: () =>
     import(
-      /* webpackChunkName: "recover-password" */ 'pages/RecoverPassword'
+      /* webpackChunkName: "recover-password" */ 'pages/auth/RecoverPassword'
     ),
   loading: ComponentLoader,
 })
 
 const ResetPasswordPage = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "reset-password" */ 'pages/ResetPassword'),
+    import(/* webpackChunkName: "reset-password" */ 'pages/auth/ResetPassword'),
   loading: ComponentLoader,
 })
 
 const TokensPage = Loadable({
-  loader: () => import(/* webpackChunkName: "tokens" */ 'pages/Tokens'),
+  loader: () => import(/* webpackChunkName: "tokens" */ 'pages/auth/Tokens'),
   loading: ComponentLoader,
 })
 

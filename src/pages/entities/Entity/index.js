@@ -16,14 +16,14 @@ import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
 const FlowModal = Loadable({
   loader: () =>
     import(
-      /* webpackChunkName: "flow-modal" */ 'pages/FlowModal/FlowModal'
+      /* webpackChunkName: "flow-modal" */ 'pages/flows/components/FlowModal/FlowModal'
     ),
   loading: () => null,
 })
 
 const EntityModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/EntityModal'),
+    import(/* webpackChunkName: "entity-modal" */ 'pages/entities/components/EntityModal'),
   loading: () => null,
 })
 

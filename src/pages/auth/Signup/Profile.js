@@ -20,6 +20,7 @@ import EmptyState from 'components/EmptyState'
 import EmailSentImage from 'components/SvgIcons/EmptyStates/EmailSent'
 import NotificationBar from 'components/NotificationBar'
 import { useTranslation, Trans } from 'react-i18next'
+import { extractError } from 'core/helpers/common'
 // import ProfileAvatar from './ProfileAvatar'
 
 const useStyles = makeStyles(theme => ({
@@ -61,7 +62,7 @@ const Profile = ({ register }) => {
       setStepComplete(true)
     } catch (err) {
       if (err.response && [400, 409].includes(err.response.status)) {
-        setError(err.response.data.error)
+        setError(extractError(err))
       }
       setSubmitting(false)
     }

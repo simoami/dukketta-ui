@@ -14,22 +14,22 @@ const DashboardPage = Loadable({
 
 const ProjectsPage = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "projects" */ 'pages/Projects'),
+    import(/* webpackChunkName: "projects" */ 'pages/projects/Projects'),
   loading: ComponentLoader,
 })
 
 const ProjectPage = Loadable({
-  loader: () => import(/* webpackChunkName: "project" */ 'pages/Project'),
+  loader: () => import(/* webpackChunkName: "project" */ 'pages/projects/Project'),
   loading: ComponentLoader,
 })
 
 const EntityPage = Loadable({
-  loader: () => import(/* webpackChunkName: "entity" */ 'pages/Entity'),
+  loader: () => import(/* webpackChunkName: "entity" */ 'pages/entities/Entity'),
   loading: ComponentLoader,
 })
 
 const FlowPage = Loadable({
-  loader: () => import(/* webpackChunkName: "entity" */ 'pages/Flow'),
+  loader: () => import(/* webpackChunkName: "entity" */ 'pages/flows/Flow'),
   loading: ComponentLoader,
 })
 
@@ -52,12 +52,12 @@ const ProfilePasswordPage = Loadable({
 })
 
 const MembersPage = Loadable({
-  loader: () => import(/* webpackChunkName: "members" */ 'pages/organization/Members'),
+  loader: () => import(/* webpackChunkName: "members" */ 'pages/settings/organization/Members'),
   loading: ComponentLoader,
 })
 
 const OrganizationSettingsPage = Loadable({
-  loader: () => import(/* webpackChunkName: "organization-settings" */ 'pages/organization/Settings'),
+  loader: () => import(/* webpackChunkName: "organization-settings" */ 'pages/settings/organization/Settings'),
   loading: ComponentLoader,
 })
 
