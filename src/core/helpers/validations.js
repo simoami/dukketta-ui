@@ -327,9 +327,8 @@ export const ResetPasswordSchema = cache(() => Yup.object({
 }).noUnknown())
 
 export const ProfileSchema = cache(() => Yup.object({
-  name: Yup.string()
-    .default('')
-    .required('Required'),
+  name: Yup.string().default('').required('Required'),
+  username: Yup.string().required('Required'),
   title: Yup.string().default(''),
   phone: Yup.string().default(''),
   language: Yup.string().default('en-us'),
@@ -404,4 +403,17 @@ export const OrganizationSettingsSchema = cache(() => Yup.object({
   subdomain: Yup.string().required('Required').default(false),
   onlyAllowDomain: Yup.boolean().default(false),
   autoJoinDomain: Yup.boolean().default(false),
+}).noUnknown())
+
+export const ApiKeySchema = cache(() => Yup.object({
+  name: Yup.string().default('').required('Required'),
+  description: Yup.string().default(''),
+  active: Yup.boolean().default(false),
+  jwtApiKey: Yup.string().required('Required'),
+  // scopes: Yup.string().required('Required'),
+  scopes: Yup.array(Yup.string()).ensure().min(1),
+  organizationId: Yup.string().required('Required'),
+  ipRestrictions: Yup.string(),
+  referrerRestrictions: Yup.string(),
+  expiresAt: Yup.string(),
 }).noUnknown())
