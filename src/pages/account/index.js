@@ -1,10 +1,7 @@
 import React from 'react'
-import { inject } from 'mobx-react'
-import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
-import { NavLink, Route } from 'react-router-dom'
+import { Route } from 'react-router-dom'
 import Loadable from 'react-loadable'
-// Components
 import ComponentLoader from 'components/ComponentLoader'
 import Content from 'components/Content'
 
@@ -31,11 +28,6 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const AdapterNavLink = React.forwardRef((props, ref) => (
-  <NavLink innerRef={ref} {...props} />
-))
-AdapterNavLink.displayName = 'AdapterNavLink'
-
 const Profile = Loadable({
   loader: () =>
     import(
@@ -52,7 +44,7 @@ const Password = Loadable({
   loading: ComponentLoader,
 })
 
-const Account = ({ match, viewStore }) => {
+const Account = ({ match }) => {
   const classes = useStyles()
 
   return (
@@ -67,10 +59,4 @@ const Account = ({ match, viewStore }) => {
   )
 }
 
-const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
-})
-
-export default compose(
-  inject(mapStateToProps),
-)(Account)
+export default Account

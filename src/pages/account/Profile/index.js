@@ -21,10 +21,7 @@ import {
 
 const useStyles = makeStyles(theme => ({
   sectionTitle: {
-    marginBottom: theme.spacing(2),
-    '&:not(:first-child)': {
-      marginTop: theme.spacing(6),
-    },
+    margin: theme.spacing(3.5, 0),
   },
   button: {
     marginRight: theme.spacing(1),
@@ -33,7 +30,6 @@ const useStyles = makeStyles(theme => ({
     marginTop: theme.spacing(2),
   },
   content: theme.mixins.gutters({
-    paddingTop: 25,
     paddingBottom: 25,
   }),
 }))
@@ -78,7 +74,7 @@ function Profile({ profile, getProfile, updateProfile }) {
 
   const initialValues = useMemo(() => {
     const values = toJson(profile)
-    return ProfileSchema().cast(pick(values, 'name', 'username', 'title', 'phone', 'language', 'countryCode', 'timezone'))
+    return ProfileSchema().cast(pick(values || {}, 'name', 'username', 'title', 'phone', 'language', 'countryCode', 'timezone'))
   }, [profile])
 
   useEffect(() => {
@@ -89,7 +85,7 @@ function Profile({ profile, getProfile, updateProfile }) {
     <Observer>
       {() => (
         <div className={classes.content}>
-          <Typography variant="h6" className={classes.sectionTitle}>
+          <Typography variant="h5" className={classes.sectionTitle}>
             <Trans i18nKey="account.profile.section.profile" />
           </Typography>
 
@@ -116,6 +112,8 @@ function Profile({ profile, getProfile, updateProfile }) {
                         <TextField
                           fullWidth
                           margin="none"
+                          size="small"
+                          variant="outlined"
                           label={
                             <Trans i18nKey="account.profile.name" />
                           }
@@ -132,6 +130,8 @@ function Profile({ profile, getProfile, updateProfile }) {
                         <TextField
                           fullWidth
                           margin="none"
+                          size="small"
+                          variant="outlined"
                           label={<Trans i18nKey="account.profile.username" />}
                           {...fieldToTextField(props)}
                         />
@@ -145,6 +145,8 @@ function Profile({ profile, getProfile, updateProfile }) {
                         <TextField
                           fullWidth
                           margin="none"
+                          size="small"
+                          variant="outlined"
                           label={<Trans i18nKey="account.profile.title" />}
                           {...fieldToTextField(props)}
                         />
@@ -171,6 +173,8 @@ function Profile({ profile, getProfile, updateProfile }) {
                         <TextField
                           fullWidth
                           margin="none"
+                          size="small"
+                          variant="outlined"
                           label={<Trans i18nKey="account.profile.phone" />}
                           {...fieldToTextField(props)}
                         />
@@ -179,7 +183,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                   </Grid>
                 </Grid>
 
-                <Typography variant="h6" className={classes.sectionTitle}>
+                <Typography variant="h5" className={classes.sectionTitle}>
                   <Trans i18nKey="account.profile.section.myPreferences" />
                 </Typography>
 
@@ -191,6 +195,8 @@ function Profile({ profile, getProfile, updateProfile }) {
                           fullWidth
                           select
                           margin="none"
+                          size="small"
+                          variant="outlined"
                           label={
                             <Trans i18nKey="account.profile.language" />
                           }
@@ -220,6 +226,8 @@ function Profile({ profile, getProfile, updateProfile }) {
                           fullWidth
                           select
                           margin="none"
+                          size="small"
+                          variant="outlined"
                           label={
                             <Trans i18nKey="account.profile.country" />
                           }
@@ -251,6 +259,8 @@ function Profile({ profile, getProfile, updateProfile }) {
                           fullWidth
                           select
                           margin="none"
+                          size="small"
+                          variant="outlined"
                           label={
                             <Trans i18nKey="account.profile.timezone" />
                           }
