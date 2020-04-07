@@ -294,7 +294,7 @@ export const FlowPropertiesSchema = cache(() => Yup.object({
 }))
 
 export const FlowModalSchema = cache(() => Yup.object({
-  flow: FlowSchema,
+  flow: FlowSchema(),
   selectedPreset: Yup.object().nullable(),
   template: Yup.string().nullable(),
 }))
