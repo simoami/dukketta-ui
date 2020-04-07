@@ -101,8 +101,8 @@ class ErrorBoundary extends React.Component {
           imageWidth: 200,
           imageHeight: 90,
           primaryAction: (
-            <Button variant="outlined" color="primary" href="/projects">
-              Back to Projects
+            <Button variant="outlined" color="primary" href="/">
+              Back to Homepage
             </Button>
           ),
         }

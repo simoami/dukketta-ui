@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { compose } from 'recompose'
 import PropTypes from 'prop-types'
-import { Redirect, withRouter } from 'react-router-dom'
+import { withRouter } from 'react-router-dom'
 import { getSubdomain } from 'core/helpers/common'
 import { inject, Observer } from 'mobx-react'
 
@@ -19,6 +19,14 @@ const AccountGate = ({
   const [defaultAccount, setDefaultAccount] = useState(null)
   const [invalidAccount, setInvalidAccount] = useState(false)
 
+  const gotoPath = useCallback(path => {
+    const url = path.indexOf('http') === 0 ? path : `${__CONFIG__.publicUrl.replace(
+      '{subdomain}',
+      'app'
+    )}${path}`
+    window.location.href = url
+  }, [])
+
   useEffect(() => {
     if (!profile) return
     const organizations = profile ? profile.memberships.map(m => m.organization) : []
@@ -32,11 +40,22 @@ const AccountGate = ({
     else setInvalidAccount(true)
   }, [profile, subdomain])
 
+  if (!profile) return null
+
   // if (loggingIn || loadingProfile) return null;
-  if (noAccounts && path !== '/no-active-account') { return <Redirect to="/no-active-account" /> } else if (defaultAccount) {
-    window.location.href = defaultAccount.baseUrl
+  if (noAccounts && path !== '/no-active-account') {
+    gotoPath('/no-active-account')
     return null
-  } else if (selectAccount && subdomain === 'app' && path !== '/switch-team') { return <Redirect to="/switch-team" /> } else if (invalidAccount && path !== '/invalid-account') { return <Redirect to="/invalid-account" /> }
+  } else if (defaultAccount) {
+    gotoPath(defaultAccount.baseUrl)
+    return null
+  } else if (selectAccount && subdomain === 'app' && path !== '/switch-team') {
+    gotoPath('/switch-team')
+    return null
+  } else if (invalidAccount && path !== '/invalid-account') {
+    gotoPath('/invalid-account')
+    return null
+  }
   return <Observer>{() => children}</Observer>
 }
 
