@@ -109,7 +109,7 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
     setFilter(newValue)
   }, [])
 
-  const accountPlan = profile ? profile.currentMembership.organization : {}
+  const accountPlan = (profile && profile.currentMembership) ? profile.currentMembership.organization : {}
   const { maxUsers = 0 } = accountPlan
   const filterFn = useCallback(m => !m.deletedAt, [])
   const [activeMembers, inactiveMembers] = useMemo(() => partition(members, filterFn), [filterFn, members])

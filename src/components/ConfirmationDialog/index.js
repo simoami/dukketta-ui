@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback, useState, useRef } from 'react'
-import Button from '@material-ui/core/Button'
+import Button from 'components/Button'
 import cn from 'classnames'
 import Dialog from '@material-ui/core/Dialog'
 import DialogContent from '@material-ui/core/DialogContent'
@@ -13,12 +13,8 @@ import Typography from '@material-ui/core/Typography'
 let openConfirmDialogFn
 
 const useStyles = makeStyles(theme => ({
-  destructiveButton: {
-    background: red['600'],
-    color: theme.palette.common.white,
-    '&:hover': {
-      background: red['700'],
-    },
+  destructive: {
+    border: `2px solid ${red[500]}`,
   },
   avatar: {
     width: 60,
@@ -30,6 +26,9 @@ const useStyles = makeStyles(theme => ({
   },
   destructiveColor: {
     color: red[600],
+  },
+  content: {
+    paddingBottom: 0,
   },
   cardHeader: {
     padding: theme.spacing(1),
@@ -68,11 +67,12 @@ const ConfirmationDialog = () => {
 
   return (
     <Dialog
+      classes={{ paper: cn({ [classes.destructive]: destructive }) }}
       open={!!open}
       onClose={onCloseFn}
     >
       {/* <DialogTitle>{title}</DialogTitle> */}
-      <DialogContent>
+      <DialogContent className={classes.content}>
         <CardHeader
           className={classes.cardHeader}
           avatar={
@@ -84,7 +84,8 @@ const ConfirmationDialog = () => {
               )
               : null
           }
-          title={<Typography variant="subtitle1">{title}</Typography>}
+          subheaderTypographyProps={{ variant: 'body1' }}
+          title={<Typography variant="h6" paragraph>{title}</Typography>}
           subheader={message}
         />
       </DialogContent>
@@ -95,15 +96,14 @@ const ConfirmationDialog = () => {
           </DialogContentText>
         </DialogContent> */}
       <DialogActions>
-        <Button onClick={onCloseFn} color="primary">
+        <Button onClick={onCloseFn} color="primary" autoFocus>
           No
         </Button>
         <Button
-          variant="contained"
-          className={destructive ? classes.destructiveButton : null}
+          variant={destructive ? undefined : 'contained'}
+          destructive={destructive}
           onClick={onConfirmFn}
           color={destructive ? 'inherit' : 'primary'}
-          autoFocus
         >
           Yes
         </Button>
