@@ -66,7 +66,7 @@ const useStyles = makeStyles(theme => ({
     width: '100%',
     height: '100%',
     background: theme.palette.common.white,
-    zIndex: theme.zIndex.drawer + 10,
+    zIndex: theme.zIndex.modal + 10,
   },
   fullscreenButton: {
     position: 'absolute',
