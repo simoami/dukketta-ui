@@ -15,6 +15,7 @@ import FlowForecastingStore from './flow-forecasting.store'
 import ReportStore from './report.store'
 import TokenStore from './token.store'
 import OrganizationStore from './organization.store'
+import ApiKeyStore from './api-key.store'
 
 // Force strict mode so mutations are only allowed within actions.
 configure({ enforceActions: 'always' })
@@ -38,3 +39,4 @@ export const flowForecastingStore = new FlowForecastingStore()
 export const reportStore = new ReportStore()
 export const tokenStore = new TokenStore()
 export const organizationStore = new OrganizationStore()
+export const apiKeyStore = new ApiKeyStore()

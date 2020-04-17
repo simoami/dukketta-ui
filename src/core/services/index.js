@@ -12,6 +12,7 @@ import * as FlowPresetService from './flow-preset.service'
 import * as ReportService from './report.service'
 import * as ProjectTemplateService from './project-template.service'
 import * as OrganizationService from './organization.service'
+import * as ApiKeyService from './api-key.service'
 
 const apiServer = __CONFIG__.apiServer
 const baseUrl = `${apiServer.url}${apiServer.basePath}`
@@ -33,4 +34,5 @@ export {
   ReportService,
   ProjectTemplateService,
   OrganizationService,
+  ApiKeyService,
 }

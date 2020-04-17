@@ -1,5 +1,5 @@
 import React from 'react'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import AccountCircleIcon from '@material-ui/icons/AccountCircle'
 import SwapHorizIcon from '@material-ui/icons/SwapHoriz'
 import ExitToAppIcon from '@material-ui/icons/ExitToApp'
@@ -22,19 +22,19 @@ export default ({ noSwitchTeam, noProfile, logout }) => {
   let pages = [
     {
       id: 'account-profile',
-      title: <FormattedMessage id="navigation.account.title" />,
+      title: <Trans i18nKey="navigation.account.title" />,
       href: '/account/profile',
       exact: true,
       icon: <AccountCircleIcon />,
     },
     {
       id: 'switch-team',
-      title: <FormattedMessage id="navigation.switchTeam.title" />,
+      title: <Trans i18nKey="navigation.switchTeam.title" />,
       onClick: gotoSwitchAccounts,
       icon: <SwapHorizIcon />,
     },
     {
-      title: <FormattedMessage id="navigation.logout.title" />,
+      title: <Trans i18nKey="navigation.logout.title" />,
       onClick: () => logout(true),
       icon: <ExitToAppIcon />,
     },

@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
-import { FormattedMessage, injectIntl } from 'react-intl'
+import { injectIntl } from 'react-intl'
 import { inject, Observer } from 'mobx-react'
 import { Field } from 'formik'
+import { Trans } from 'react-i18next'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
 import Typography from '@material-ui/core/Typography'
@@ -149,221 +150,48 @@ const LoanForm = ({
   return (
     <Observer>
       {() => (
-        <Grid container spacing={3}>
-          <Grid item xs={12}>
-            <Typography variant="h6">
-              <FormattedMessage id="flows.loanForm.title" />
-              <HelpIcon
-                placement="right"
-                text={<FormattedMessage id="flows.loanForm.description" />}
-              />
-            </Typography>
-            <NotificationBar
-              type="error"
-              disableGutters
-              message={
-                errors.loanData && Object.values(errors.loanData).join('. ')
-              }
-              effect="scale"
-            />
-          </Grid>
-          <Grid item xs={12} sm={3}>
-            <Grid container spacing={3}>
-              <Grid item xs={12}>
-                <Field name="loanData.loanAmount">
-                  {props => (
-                    <TextField
-                      className={classes.textField}
-                      fullWidth
-                      margin="none"
-                      type="number"
-                      label={
-                        <>
-                          <FormattedMessage id="flows.loanForm.amount" />
-                          <HelpIcon
-                            placement="right"
-                            text={
-                              <FormattedMessage id="flows.loanForm.amount.description" />
-                            }
-                          />
-                        </>
-                      }
-                      placeholder={intl.formatMessage({
-                        id: 'flows.loanForm.amount.placeholder',
-                      })}
-                      inputProps={{ min: 0, step: 'any' }}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start">$</InputAdornment>
-                        ),
-                      }}
-                      InputLabelProps={{
-                        className: classes.inputLabel,
-                      }}
-                      {...fieldToTextField(props)}
-                    />
-                  )}
-                </Field>
-              </Grid>
-              <Grid item xs={12}>
-                <div className={classes.compositeField}>
-                  <Field name="loanData.loanTermYears">
-                    {props => (
-                      <TextField
-                        className={classes.textField}
-                        fullWidth
-                        margin="none"
-                        type="number"
-                        label={<FormattedMessage id="flows.loanForm.term" />}
-                        placeholder={intl.formatMessage({
-                          id: 'flows.loanForm.term.placeholder',
-                        })}
-                        inputProps={{ min: 0 }}
-                        InputProps={{
-                          endAdornment: (
-                            <InputAdornment position="end">Y</InputAdornment>
-                          ),
-                        }}
-                        InputLabelProps={{
-                          className: classes.inputLabel,
-                        }}
-                        {...fieldToTextField(props)}
-                      />
-                    )}
-                  </Field>
-                  <Field name="loanData.loanTermMonths">
-                    {props => (
-                      <TextField
-                        className={classes.textField}
-                        fullWidth
-                        margin="none"
-                        type="number"
-                        label=" "
-                        inputProps={{ min: 0 }}
-                        InputProps={{
-                          endAdornment: (
-                            <InputAdornment position="end">M</InputAdornment>
-                          ),
-                        }}
-                        {...fieldToTextField(props)}
-                      />
-                    )}
-                  </Field>
-                </div>
-              </Grid>
-              <Grid item xs={12}>
-                <Field name="loanData.interestRate">
-                  {props => (
-                    <TextField
-                      className={classes.textField}
-                      fullWidth
-                      margin="none"
-                      type="number"
-                      label={
-                        <>
-                          <FormattedMessage id="flows.loanForm.interestRate" />
-                          <HelpIcon
-                            placement="right"
-                            text={
-                              <FormattedMessage id="flows.loanForm.interestRate.description" />
-                            }
-                          />
-                        </>
-                      }
-                      placeholder={intl.formatMessage({
-                        id: 'flows.loanForm.interestRate.placeholder',
-                      })}
-                      inputProps={{ min: 0, max: 100, step: 'any' }}
-                      InputProps={{
-                        endAdornment: (
-                          <InputAdornment position="end">%</InputAdornment>
-                        ),
-                      }}
-                      InputLabelProps={{
-                        className: classes.inputLabel,
-                      }}
-                      {...fieldToTextField(props)}
-                    />
-                  )}
-                </Field>
-              </Grid>
-              <Grid item xs={12}>
-                <Field name="loanData.paymentsPerYear">
-                  {props => (
-                    <TextField
-                      fullWidth
-                      margin="none"
-                      select
-                      label={
-                        <FormattedMessage id="flows.loanForm.paymentsPerYear" />
-                      }
-                      placeholder={intl.formatMessage({
-                        id: 'flows.loanForm.paymentsPerYear.placeholder',
-                      })}
-                      InputLabelProps={{
-                        className: classes.inputLabel,
-                      }}
-                      {...fieldToTextField(props)}
-                    >
-                      {paymentFrequencies.map((f, i) => (
-                        <MenuItem key={i + 1} value={f.value}>
-                          {f.label}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                </Field>
-              </Grid>
-            </Grid>
-            <Collapse in={advancedOpen} timeout="auto" unmountOnExit>
-              <Grid container spacing={3} className={classes.advancedBlock}>
+        <>
+          <NotificationBar
+            type="error"
+            disableGutters
+            message={
+              errors.loanData && Object.values(errors.loanData).join('. ')
+            }
+            effect="scale"
+          />
+          <Grid container spacing={3}>
+            {/* <Grid item xs={12}>
+              <Typography variant="h6">
+                <Trans i18nKey="flows.loanForm.title" />
+                <HelpIcon
+                  placement="right"
+                  text={<Trans i18nKey="flows.loanForm.description" />}
+                />
+              </Typography>
+            </Grid> */}
+            <Grid item xs={12} sm={3}>
+              <Grid container spacing={3}>
                 <Grid item xs={12}>
-                  <Field name="loanData.compoundFrequency">
+                  <Field name="loanData.loanAmount">
                     {props => (
                       <TextField
+                        className={classes.textField}
                         fullWidth
                         margin="none"
-                        select
+                        type="number"
                         label={
                           <>
-                            <FormattedMessage id="flows.loanForm.compoundFrequency" />
+                            <Trans i18nKey="flows.loanForm.amount" />
                             <HelpIcon
                               placement="right"
                               text={
-                                <FormattedMessage id="flows.loanForm.compoundFrequency.description" />
+                                <Trans i18nKey="flows.loanForm.amount.description" />
                               }
                             />
                           </>
                         }
                         placeholder={intl.formatMessage({
-                          id: 'flows.loanForm.compoundFrequency.placeholder',
-                        })}
-                        InputLabelProps={{
-                          className: classes.inputLabel,
-                        }}
-                        {...fieldToTextField(props)}
-                      >
-                        {compoundFrequencies.map((f, i) => (
-                          <MenuItem key={i + 1} value={f.value}>
-                            {f.label}
-                          </MenuItem>
-                        ))}
-                      </TextField>
-                    )}
-                  </Field>
-                </Grid>
-                <Grid item xs={12}>
-                  <Field name="loanData.extraPayment">
-                    {props => (
-                      <TextField
-                        fullWidth
-                        margin="none"
-                        type="number"
-                        label={
-                          <FormattedMessage id="flows.loanForm.extraPayment" />
-                        }
-                        placeholder={intl.formatMessage({
-                          id: 'flows.loanForm.extraPayment.placeholder',
+                          id: 'flows.loanForm.amount.placeholder',
                         })}
                         inputProps={{ min: 0, step: 'any' }}
                         InputProps={{
@@ -380,95 +208,270 @@ const LoanForm = ({
                   </Field>
                 </Grid>
                 <Grid item xs={12}>
-                  <Field name="loanData.interestOnlyPeriod">
-                    {props => (
-                      <FormControl fullWidth margin="none" component="fieldset">
-                        <InputLabel shrink className={classes.inputLabel}>
-                          <>
-                            <FormattedMessage id="flows.loanForm.interestOnlyPayments" />
-                            <HelpIcon
-                              placement="right"
-                              text={
-                                <FormattedMessage id="flows.loanForm.interestOnlyPayments.description" />
-                              }
-                            />
-                          </>
-                        </InputLabel>
-                        <FormGroup>
-                          {/* <Checkbox {...fieldToCheckbox(props)} /> */}
-                          <Slider
-                            className={classes.slider}
-                            valueLabelDisplay="auto"
-                            value={interestOnlyValue}
-                            onChange={(e, v) => setInterestOnlyValue(v)}
-                            min={0}
-                            max={numberOfPayments}
-                            aria-label="interest-only payments"
-                            {...fieldToSlider(props)}
-                          />
-                        </FormGroup>
-                        <Typography variant="caption">
-                          <FormattedMessage
-                            id="flows.loanForm.interestOnlyPaymentsSummary"
-                            values={{
-                              payments: interestOnlyValue,
-                              months: interestOnlyMonths,
-                            }}
-                          />
-                        </Typography>
-                      </FormControl>
-                    )}
-                  </Field>
+                  <div className={classes.compositeField}>
+                    <Field name="loanData.loanTermYears">
+                      {props => (
+                        <TextField
+                          className={classes.textField}
+                          fullWidth
+                          margin="none"
+                          type="number"
+                          label={<Trans i18nKey="flows.loanForm.term" />}
+                          placeholder={intl.formatMessage({
+                            id: 'flows.loanForm.term.placeholder',
+                          })}
+                          inputProps={{ min: 0 }}
+                          InputProps={{
+                            endAdornment: (
+                              <InputAdornment position="end">Y</InputAdornment>
+                            ),
+                          }}
+                          InputLabelProps={{
+                            className: classes.inputLabel,
+                          }}
+                          {...fieldToTextField(props)}
+                        />
+                      )}
+                    </Field>
+                    <Field name="loanData.loanTermMonths">
+                      {props => (
+                        <TextField
+                          className={classes.textField}
+                          fullWidth
+                          margin="none"
+                          type="number"
+                          label=" "
+                          inputProps={{ min: 0 }}
+                          InputProps={{
+                            endAdornment: (
+                              <InputAdornment position="end">M</InputAdornment>
+                            ),
+                          }}
+                          {...fieldToTextField(props)}
+                        />
+                      )}
+                    </Field>
+                  </div>
                 </Grid>
-
                 <Grid item xs={12}>
-                  <Field name="loanData.processAsFunding">
+                  <Field name="loanData.interestRate">
                     {props => (
-                      <FormControl id="process-as-funding" fullWidth margin="none" component="fieldset">
-                        <InputLabel shrink className={classes.inputLabel}>
+                      <TextField
+                        className={classes.textField}
+                        fullWidth
+                        margin="none"
+                        type="number"
+                        label={
                           <>
-                            <FormattedMessage id="flows.loanForm.processAsFunding" />
+                            <Trans i18nKey="flows.loanForm.interestRate" />
                             <HelpIcon
                               placement="right"
                               text={
-                                <FormattedMessage id="flows.loanForm.processAsFunding.description" />
+                                <Trans i18nKey="flows.loanForm.interestRate.description" />
                               }
                             />
                           </>
-                        </InputLabel>
-                        <FormGroup>
-                          <Switch
-                            className={classes.formControlSwitch}
-                            edge="end"
-                            inputProps={{
-                              'aria-labelledby': 'process-as-funding',
-                            }}
-                            {...fieldToCheckbox(props)}
-                          />
-                        </FormGroup>
-                      </FormControl>
+                        }
+                        placeholder={intl.formatMessage({
+                          id: 'flows.loanForm.interestRate.placeholder',
+                        })}
+                        inputProps={{ min: 0, max: 100, step: 'any' }}
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">%</InputAdornment>
+                          ),
+                        }}
+                        InputLabelProps={{
+                          className: classes.inputLabel,
+                        }}
+                        {...fieldToTextField(props)}
+                      />
                     )}
                   </Field>
                 </Grid>
-
+                <Grid item xs={12}>
+                  <Field name="loanData.paymentsPerYear">
+                    {props => (
+                      <TextField
+                        fullWidth
+                        margin="none"
+                        select
+                        label={
+                          <Trans i18nKey="flows.loanForm.paymentsPerYear" />
+                        }
+                        placeholder={intl.formatMessage({
+                          id: 'flows.loanForm.paymentsPerYear.placeholder',
+                        })}
+                        InputLabelProps={{
+                          className: classes.inputLabel,
+                        }}
+                        {...fieldToTextField(props)}
+                      >
+                        {paymentFrequencies.map((f, i) => (
+                          <MenuItem key={i + 1} value={f.value}>
+                            {f.label}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    )}
+                  </Field>
+                </Grid>
               </Grid>
-            </Collapse>
-            <Chip
-              className={classes.sectionTitle}
-              icon={advancedOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-              label="Advanced options"
-              variant="default"
-              deleteIcon={
-                advancedOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />
-              }
-              onClick={toggleAdvancedOpen}
-            />
+              <Collapse in={advancedOpen} timeout="auto" unmountOnExit>
+                <Grid container spacing={3} className={classes.advancedBlock}>
+                  <Grid item xs={12}>
+                    <Field name="loanData.compoundFrequency">
+                      {props => (
+                        <TextField
+                          fullWidth
+                          margin="none"
+                          select
+                          label={
+                            <>
+                              <Trans i18nKey="flows.loanForm.compoundFrequency" />
+                              <HelpIcon
+                                placement="right"
+                                text={
+                                  <Trans i18nKey="flows.loanForm.compoundFrequency.description" />
+                                }
+                              />
+                            </>
+                          }
+                          placeholder={intl.formatMessage({
+                            id: 'flows.loanForm.compoundFrequency.placeholder',
+                          })}
+                          InputLabelProps={{
+                            className: classes.inputLabel,
+                          }}
+                          {...fieldToTextField(props)}
+                        >
+                          {compoundFrequencies.map((f, i) => (
+                            <MenuItem key={i + 1} value={f.value}>
+                              {f.label}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      )}
+                    </Field>
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Field name="loanData.extraPayment">
+                      {props => (
+                        <TextField
+                          fullWidth
+                          margin="none"
+                          type="number"
+                          label={
+                            <Trans i18nKey="flows.loanForm.extraPayment" />
+                          }
+                          placeholder={intl.formatMessage({
+                            id: 'flows.loanForm.extraPayment.placeholder',
+                          })}
+                          inputProps={{ min: 0, step: 'any' }}
+                          InputProps={{
+                            startAdornment: (
+                              <InputAdornment position="start">$</InputAdornment>
+                            ),
+                          }}
+                          InputLabelProps={{
+                            className: classes.inputLabel,
+                          }}
+                          {...fieldToTextField(props)}
+                        />
+                      )}
+                    </Field>
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Field name="loanData.interestOnlyPeriod">
+                      {props => (
+                        <FormControl fullWidth margin="none" component="fieldset">
+                          <InputLabel shrink className={classes.inputLabel}>
+                            <>
+                              <Trans i18nKey="flows.loanForm.interestOnlyPayments" />
+                              <HelpIcon
+                                placement="right"
+                                text={
+                                  <Trans i18nKey="flows.loanForm.interestOnlyPayments.description" />
+                                }
+                              />
+                            </>
+                          </InputLabel>
+                          <FormGroup>
+                            {/* <Checkbox {...fieldToCheckbox(props)} /> */}
+                            <Slider
+                              className={classes.slider}
+                              valueLabelDisplay="auto"
+                              value={interestOnlyValue}
+                              onChange={(e, v) => setInterestOnlyValue(v)}
+                              min={0}
+                              max={numberOfPayments}
+                              aria-label="interest-only payments"
+                              {...fieldToSlider(props)}
+                            />
+                          </FormGroup>
+                          <Typography variant="caption">
+                            <Trans
+                              i18nKey="flows.loanForm.interestOnlyPaymentsSummary"
+                              values={{
+                                payments: interestOnlyValue,
+                                months: interestOnlyMonths,
+                              }}
+                            />
+                          </Typography>
+                        </FormControl>
+                      )}
+                    </Field>
+                  </Grid>
+
+                  <Grid item xs={12}>
+                    <Field name="loanData.processAsFunding">
+                      {props => (
+                        <FormControl id="process-as-funding" fullWidth margin="none" component="fieldset">
+                          <InputLabel shrink className={classes.inputLabel}>
+                            <>
+                              <Trans i18nKey="flows.loanForm.processAsFunding" />
+                              <HelpIcon
+                                placement="right"
+                                text={
+                                  <Trans i18nKey="flows.loanForm.processAsFunding.description" />
+                                }
+                              />
+                            </>
+                          </InputLabel>
+                          <FormGroup>
+                            <Switch
+                              className={classes.formControlSwitch}
+                              edge="end"
+                              inputProps={{
+                                'aria-labelledby': 'process-as-funding',
+                              }}
+                              {...fieldToCheckbox(props)}
+                            />
+                          </FormGroup>
+                        </FormControl>
+                      )}
+                    </Field>
+                  </Grid>
+
+                </Grid>
+              </Collapse>
+              <Chip
+                className={classes.sectionTitle}
+                icon={advancedOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                label="Advanced options"
+                variant="default"
+                deleteIcon={
+                  advancedOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />
+                }
+                onClick={toggleAdvancedOpen}
+              />
+            </Grid>
+            <Grid item xs={12} sm={9}>
+              {/* Load Summary */}
+              <LoanPreview className={classes.paper} data={amortization} />
+            </Grid>
           </Grid>
-          <Grid item xs={12} sm={9}>
-            {/* Load Summary */}
-            <LoanPreview className={classes.paper} data={amortization} />
-          </Grid>
-        </Grid>
+        </>
       )}
     </Observer>
   )

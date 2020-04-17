@@ -3,26 +3,28 @@ import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import { inject } from 'mobx-react'
 import SkipToContent from 'components/SkipToContent'
-import { Sidebar, Topbar } from '../components'
+import { Sidebar, Topbar, Footer } from '../components'
 import { navSection, moreSection } from '../components/Sidebar/sections'
 
 const useStyles = makeStyles(theme => ({
   root: {
-    paddingTop: 56,
-    height: 'calc(100% - 48px)',
+    marginTop: 56,
+    height: 'calc(100% - 56px)',
     display: 'flex',
     flexDirection: 'column',
+    overflowY: 'auto',
     backgroundColor: theme.palette.background.default,
     [theme.breakpoints.up('sm')]: {
-      paddingTop: 48,
+      height: 'calc(100% - 48px)',
+      marginTop: 48,
     },
   },
   shiftContent: {
     paddingLeft: 240,
   },
   content: {
-    flex: 1,
-    overflow: 'auto',
+    flex: '1 1 auto',
+    // overflow: 'auto',
   },
 }))
 
@@ -66,6 +68,7 @@ const Wide = props => {
         <main id="main-content" className={classes.content}>
           {children}
         </main>
+        <Footer />
       </div>
     </>
   )

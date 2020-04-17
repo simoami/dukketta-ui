@@ -3,7 +3,23 @@ import PropTypes from 'prop-types'
 import { FormattedNumber } from 'react-intl'
 import { BarChart, Bar, Tooltip, Cell } from 'recharts'
 import { CustomTooltip } from 'core/helpers/charts'
+import { Typography, makeStyles } from '@material-ui/core'
 // import MuiTooltip from '@material-ui/core/Tooltip';
+
+const useStyles = makeStyles(theme => ({
+  tinyChart: {
+    background: theme.palette.common.white,
+    border: `1px solid ${theme.palette.divider}`,
+    display: 'flex',
+    alignItems: 'center',
+    marginLeft: theme.spacing(2),
+    borderRadius: 20,
+    padding: theme.spacing(0, 1),
+  },
+  chartYear: {
+    marginRight: theme.spacing(1),
+  },
+}))
 
 const PillBar = props => {
   const { fill, x, y, width, height } = props
@@ -31,7 +47,7 @@ PillBar.propTypes = {
 }
 
 const parseChartData = data => {
-  return data.slice(0, 12).map((p, index) => ({
+  return (data || []).slice(0, 12).map((p, index) => ({
     label: `Y${Math.floor(index / 12) + 1} M${index + 1}`,
     // index: 1,
     value: p,
@@ -48,11 +64,14 @@ const transformTooltipPayload = payload => {
   ]
 }
 
-const SeasonalityChart = ({ data }) => {
+export const SeasonalityChart = ({ data = [] }) => {
   const chartData = parseChartData(data)
-
+  const classes = useStyles()
   return (
-    <div>
+    <div className={classes.tinyChart}>
+      <Typography variant="overline" className={classes.chartYear}>
+        {data.length > 12 ? 'Y1' : 'Y1+'}
+      </Typography>
       <BarChart
         barSize={4}
         width={100}
@@ -89,4 +108,3 @@ const SeasonalityChart = ({ data }) => {
 SeasonalityChart.propTypes = {
   data: PropTypes.arrayOf(PropTypes.number),
 }
-export default SeasonalityChart

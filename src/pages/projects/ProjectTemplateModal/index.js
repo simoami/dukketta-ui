@@ -2,7 +2,8 @@ import React, { useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
-import { FormattedMessage, injectIntl } from 'react-intl'
+import { injectIntl } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { Formik, Form, Field } from 'formik'
 import { fieldToTextField } from 'core/helpers/form'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
@@ -162,7 +163,7 @@ const ProjectTemplateModal = ({
                             fullWidth
                             autoFocus
                             margin="none"
-                            label={<FormattedMessage id="common.labels.name" />}
+                            label={<Trans i18nKey="common.labels.name" />}
                             placeholder={intl.formatMessage({
                               id: 'common.instructions.provideName',
                             })}
@@ -180,7 +181,7 @@ const ProjectTemplateModal = ({
                             rowsMax={4}
                             margin="none"
                             label={
-                              <FormattedMessage id="common.labels.description" />
+                              <Trans i18nKey="common.labels.description" />
                             }
                             placeholder={intl.formatMessage({
                               id: 'common.instructions.provideDescription',
@@ -198,7 +199,7 @@ const ProjectTemplateModal = ({
                     onClick={onClose}
                     disabled={isSubmitting}
                   >
-                    <FormattedMessage id="common.actions.cancel" />
+                    <Trans i18nKey="common.actions.cancel" />
                   </Button>
                   <Button
                     variant="contained"
@@ -208,9 +209,9 @@ const ProjectTemplateModal = ({
                     disabled={!isValid}
                   >
                     {isNew ? (
-                      <FormattedMessage id="common.actions.create" />
+                      <Trans i18nKey="common.actions.create" />
                     ) : (
-                      <FormattedMessage id="common.actions.save" />
+                      <Trans i18nKey="common.actions.save" />
                     )}
                   </Button>
                 </DialogActions>

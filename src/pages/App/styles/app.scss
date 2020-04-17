@@ -9,7 +9,7 @@
 :global(body) {
 
   margin: 0;
-  position: fixed;
+  // position: fixed;
   height: 100%;
   box-sizing: border-box;
   color: map_get($natural-colors, black);
@@ -17,9 +17,11 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  //background: linear-gradient(135deg, #d7d9e4 30%, #f9ede4 80%);
-  //background: linear-gradient(135deg,#00b7ea,#8ca246);
 
+  dt, strong, th {
+    font-weight: 500;
+  }
+  
   .header {
     position: relative;
     height: 100%;
@@ -42,6 +44,8 @@
     // 		linear-gradient(315deg, hsla(211, 99%, 44%, 1) 100%, hsla(211, 99%, 44%, 0) 70%);
     // background-attachment: fixed;
   }
+
+
   .overlay {
     //background: url(./triangles.png) 0 0 repeat;
     //background: url(./bg.gif) 0 0 repeat;
@@ -88,6 +92,8 @@
     position: relative;
     height: 100%;
     box-sizing: border-box;
+    overflow: hidden;
+    // display: flex; // prevents child top margin from affecting this node
   }
 
   .container {

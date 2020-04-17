@@ -6,7 +6,6 @@ import cn from 'classnames'
 import { copy } from 'core/helpers/common'
 import { fieldToTextField } from 'core/helpers/form'
 // Components
-import { FormattedMessage } from 'react-intl'
 import { Field } from 'formik'
 import ExpansionPanel from '@material-ui/core/ExpansionPanel'
 import ExpansionPanelSummary from '@material-ui/core/ExpansionPanelSummary'
@@ -22,6 +21,7 @@ import InflowIcon from 'components/SvgIcons/Inflow'
 import OutflowIcon from 'components/SvgIcons/Outflow'
 import LoanIcon from 'components/SvgIcons/Loan'
 import HelpIcon from 'components/HelpIcon'
+import { Trans } from 'react-i18next'
 
 const styles = theme => ({
   root: {
@@ -300,7 +300,7 @@ class FlowTemplate extends React.Component {
             )}
 
             <Typography variant="subtitle1">
-              <FormattedMessage id="flows.addFlow.predefinedFlow.label" />
+              <Trans i18nKey="flows.addFlow.predefinedFlow.label" />
             </Typography>
           </ExpansionPanelSummary>
           <ExpansionPanelDetails classes={{ root: classes.expansionDetails }}>
@@ -326,14 +326,14 @@ class FlowTemplate extends React.Component {
                 <div>
                   <Typography variant="body2">
                     {selectedPreset ? null : (
-                      <FormattedMessage id="flows.addFlow.predefinedFlow.description" />
+                      <Trans i18nKey="flows.addFlow.predefinedFlow.description" />
                     )}
                   </Typography>
                   {selectedPreset && (
                     <Grid container spacing={1}>
                       <Grid item xs={12}>
                         <Typography variant="overline">
-                          <FormattedMessage id="common.labels.name" />
+                          <Trans i18nKey="common.labels.name" />
                         </Typography>
                         <Typography variant="body2">
                           <FlowLabel type={selectedPreset.type}>
@@ -343,37 +343,31 @@ class FlowTemplate extends React.Component {
                       </Grid>
                       <Grid item xs={12}>
                         <Typography variant="overline">
-                          <FormattedMessage id="flows.common.cashFlow.label" />
+                          <Trans i18nKey="flows.common.cashFlow.label" />
                         </Typography>
                         <Typography variant="body2">
                           {(
-                            <FormattedMessage
-                              id={`flows.common.cashFlow.${selectedPreset.cashFlow}`}
-                            />
+                            <Trans i18nKey={`flows.common.cashFlow.${selectedPreset.cashFlow}`} />
                           ) || '–'}
                         </Typography>
                       </Grid>
                       <Grid item xs={12}>
                         <Typography variant="overline">
-                          <FormattedMessage id="flows.common.profitLoss.label" />
+                          <Trans i18nKey="flows.common.profitLoss.label" />
                         </Typography>
                         <Typography variant="body2">
                           {(
-                            <FormattedMessage
-                              id={`flows.common.profitLoss.${selectedPreset.profitLoss}`}
-                            />
+                            <Trans i18nKey={`flows.common.profitLoss.${selectedPreset.profitLoss}`} />
                           ) || '–'}
                         </Typography>
                       </Grid>
                       <Grid item xs={12}>
                         <Typography variant="overline">
-                          <FormattedMessage id="flows.common.balanceSheet.label" />
+                          <Trans i18nKey="flows.common.balanceSheet.label" />
                         </Typography>
                         <Typography variant="body2">
                           {(
-                            <FormattedMessage
-                              id={`flows.common.balanceSheet.${selectedPreset.balanceSheet}`}
-                            />
+                            <Trans i18nKey={`flows.common.balanceSheet.${selectedPreset.balanceSheet}`} />
                           ) || '–'}
                         </Typography>
                       </Grid>
@@ -396,24 +390,24 @@ class FlowTemplate extends React.Component {
               <CheckCircleIcon className={classes.checkIcon} />
             )}
             <Typography variant="subtitle1">
-              <FormattedMessage id="flows.addFlow.customFlow.label" />
+              <Trans i18nKey="flows.addFlow.customFlow.label" />
             </Typography>
           </ExpansionPanelSummary>
           <ExpansionPanelDetails classes={{ root: classes.expansionDetails }}>
             <Typography variant="body2">
-              <FormattedMessage id="flows.addFlow.customFlow.description" />
+              <Trans i18nKey="flows.addFlow.customFlow.description" />
             </Typography>
             <div className={classes.flowCTA}>
               <Chip
                 className="cta"
-                label={<FormattedMessage id="flows.common.type.inflow" />}
+                label={<Trans i18nKey="flows.common.type.inflow" />}
                 icon={<FlowLabel noLabel noTooltip type="inflow" />}
                 variant="outlined"
                 onClick={this.onCustomFlowSelect('inflow')}
               />
               <Chip
                 className="cta"
-                label={<FormattedMessage id="flows.common.type.outflow" />}
+                label={<Trans i18nKey="flows.common.type.outflow" />}
                 icon={<FlowLabel noLabel noTooltip type="outflow" />}
                 variant="outlined"
                 onClick={this.onCustomFlowSelect('outflow')}
@@ -421,7 +415,7 @@ class FlowTemplate extends React.Component {
               <Chip
                 className="cta"
                 label={
-                  <FormattedMessage id="flows.common.type.capitalizedAsset" />
+                  <Trans i18nKey="flows.common.type.capitalizedAsset" />
                 }
                 icon={<FlowLabel noLabel noTooltip type="outflow" />}
                 variant="outlined"
@@ -429,7 +423,7 @@ class FlowTemplate extends React.Component {
               />
               <Chip
                 className="cta"
-                label={<FormattedMessage id="flows.common.type.loan" />}
+                label={<Trans i18nKey="flows.common.type.loan" />}
                 icon={<FlowLabel noLabel noTooltip type="loan" />}
                 variant="outlined"
                 onClick={this.onCustomFlowSelect('loan')}

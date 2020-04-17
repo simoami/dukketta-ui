@@ -20,10 +20,11 @@ const fontWeightMedium = 500
 
 const coef = fontSize / 14
 const pxToRem = size => `${(size / htmlFontSize) * coef}rem`
-const altFontFamily =
-  '-apple-system,system-ui,BlinkMacSystemFont,' +
-  'Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif'
-const numberFontFamily = 'Lato,sans-serif'
+const defaultFontFamily = '"Rubik", "Helvetica", "Arial", sans-serif'
+const altFontFamily = '"Rubik", "Helvetica", "Arial", sans-serif'
+// '-apple-system,system-ui,BlinkMacSystemFont,' +
+// 'Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif'
+const numberFontFamily = 'Rubik,sans-serif'
 
 let theme = createMuiTheme({
   palette: {
@@ -69,7 +70,7 @@ let theme = createMuiTheme({
     contrastThreshold,
   },
   typography: {
-    // Tell Material-UI what the font-size on the html element is.
+    fontFamily: defaultFontFamily,
     htmlFontSize,
     fontSize,
     useNextVariants: true,
@@ -145,7 +146,7 @@ let theme = createMuiTheme({
   },
   shadows: [
     'none',
-    createShadow(0, 1, 3, 0, 0, 1, 1, 0, 0, 2, 1, -1),
+    'rgba(37, 11, 54, 0.04) 0px 2px 0px', // createShadow(0, 1, 3, 0, 0, 1, 1, 0, 0, 2, 1, -1),
     createShadow(0, 1, 5, 0, 0, 2, 2, 0, 0, 3, 1, -2),
     createShadow(0, 1, 8, 0, 0, 3, 4, 0, 0, 3, 3, -2),
     createShadow(0, 2, 4, -1, 0, 4, 5, 0, 0, 1, 10, 0),
@@ -245,6 +246,7 @@ theme = {
     },
     MuiButton: {
       root: {
+
         fontSize: '0.7rem',
         padding: '0.6rem 1.2rem',
         minHeight: 34,
@@ -350,7 +352,7 @@ theme = {
     },
     MuiInput: {
       root: {
-        fontSize: 'inherit',
+        // fontSize: 'inherit',
       },
       underline: {
         '&:before': {
@@ -378,6 +380,13 @@ theme = {
       //   transform: 'translate(0, 1.5px) scale(0.85)',
       //   fontWeight: theme.typography.fontWeightRegular,
       // },
+    },
+    MuiOutlinedInput: {
+      root: {
+        '&$focused $notchedOutline': {
+          borderWidth: 1,
+        },
+      },
     },
     MuiSelect: {
       selectMenu: {
@@ -434,8 +443,9 @@ theme = {
         color: 'rgba(0, 0, 0, 0.87)',
         boxShadow: theme.shadows[1],
         fontWeight: theme.typography.fontWeightRegular,
-        fontSize: theme.typography.pxToRem(12),
+        fontSize: theme.typography.pxToRem(14),
         padding: theme.spacing(1, 1.5),
+        border: `1px solid ${gray[400]}`,
       },
       popper: {
         pointerEvents: 'none',

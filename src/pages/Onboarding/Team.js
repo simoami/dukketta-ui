@@ -10,13 +10,16 @@ import ArrowForwardIcon from '@material-ui/icons/ArrowForward'
 import InputAdornment from '@material-ui/core/InputAdornment'
 import { fieldToTextField } from 'core/helpers/form'
 import { InviteMembersSchema } from 'core/helpers/validations'
-import EmptyState from 'components/EmptyState'
 import ClearIcon from '@material-ui/icons/Clear'
 // import CongratsImage from 'components/SvgIcons/EmptyStates/Congrats'
 import { compose } from 'recompose'
 import { inject } from 'mobx-react'
+import Loader from 'components/Loader'
 
 const useStyles = makeStyles(theme => ({
+  content: {
+    position: 'relative',
+  },
   container: {
     margin: '7vh auto',
     maxWidth: 400,
@@ -72,109 +75,103 @@ const Team = ({ organization, inviteMembers }) => {
         >
           {({ values, dirty, isValid, isSubmitting, setFieldValue, handleSubmit }) => (
             <Form>
-              {isSubmitting &&
-                <EmptyState
-                  isLoading
-                  header="Sending invitations"
-                />}
+              {isSubmitting && <Loader content="Sending invitations" backdrop />}
 
-              {!isSubmitting && (
-                <Grid
-                  container
-                  justify="center"
-                  spacing={3}
-                  className={classes.container}
-                >
-                  <Grid item xs={12}>
-                    <Typography variant="h5" paragraph>
-                      Invite your team and collaborate on projects
-                    </Typography>
-                    <Typography variant="body1" paragraph>
-                      If you have a team, you can invite them to collaborate.
-                      Everyone you invite will receilve a welcome email.
-                    </Typography>
-                    <FieldArray name="recipients">
-                      {({ push, remove }) => (
-                        <>
-                          {/* using inline conditionals to trigger Array.map() */}
-                          {values.recipients &&
-                            values.recipients.length > 0 &&
-                            values.recipients.map((recipient, index) => (
-                              <Field key={`recipient${index}`} name={`recipients[${index}]`}>
-                                {props => (
-                                  <TextField
-                                    fullWidth
-                                    margin="dense"
-                                    variant="outlined"
-                                    label={`Member ${index + 1}`}
-                                    id={`member-email-${index}`}
-                                    placeholder="user@example.com"
-                                    {...fieldToTextField(props)}
-                                    InputProps={{
-                                      endAdornment: (
-                                        <InputAdornment position="end" disableTypography>
-                                          {index > 0 && (
-                                            <IconButton onClick={() => remove(index)}>
-                                              <ClearIcon />
-                                            </IconButton>
-                                          )}
-                                        </InputAdornment>
-                                      ),
-                                    }}
-
-                                  />
-                                )}
-                              </Field>
-                            ))}
-                          {
-                            values.recipients.length < 10 && (
-                              <div className={classes.linkWrapper}>
-                                <ButtonBase
-                                  className={classes.link}
-                                  onClick={() => push('')}
-                                >
-                                  + Add another email
-                                </ButtonBase>
-                              </div>
-                            )
-                          }
-                        </>
-                      )}
-
-                    </FieldArray>
-                  </Grid>
-                  <Grid item xs={12} sm={12}>
-                    <Button
-                      fullWidth
-                      type="submit"
-                      variant="contained"
-                      color="primary"
-                      endIcon={<ArrowForwardIcon />}
-                      disabled={isSubmitting}
-                    >
-                      Send invitations
-                    </Button>
-                  </Grid>
-                  <Grid item xs={12}>
-                    <Button
-                      fullWidth
-                      type="button"
-                      variant="outlined"
-                      color="primary"
-                      endIcon={<ArrowForwardIcon />}
-                      disabled={isSubmitting}
-                      onClick={skipStep}
-                    >
-                      Skip this step
-                    </Button>
-                  </Grid>
-                  {/* <Grid item xs={12}>
-                  <Typography className={classes.footer}>
-                    <a href="#">Want to join an existing team?</a>
+              <Grid
+                container
+                justify="center"
+                spacing={3}
+                className={classes.container}
+              >
+                <Grid item xs={12}>
+                  <Typography variant="h5" paragraph>
+                    Invite your team and collaborate on projects
                   </Typography>
-                </Grid> */}
+                  <Typography variant="body1" paragraph>
+                    If you have a team, you can invite them to collaborate.
+                    Everyone you invite will receilve a welcome email.
+                  </Typography>
+                  <FieldArray name="recipients">
+                    {({ push, remove }) => (
+                      <>
+                        {/* using inline conditionals to trigger Array.map() */}
+                        {values.recipients &&
+                          values.recipients.length > 0 &&
+                          values.recipients.map((recipient, index) => (
+                            <Field key={`recipient${index}`} name={`recipients[${index}]`}>
+                              {props => (
+                                <TextField
+                                  fullWidth
+                                  margin="dense"
+                                  variant="outlined"
+                                  label={`Member ${index + 1}`}
+                                  id={`member-email-${index}`}
+                                  placeholder="user@example.com"
+                                  {...fieldToTextField(props)}
+                                  InputProps={{
+                                    endAdornment: (
+                                      <InputAdornment position="end" disableTypography>
+                                        {index > 0 && (
+                                          <IconButton onClick={() => remove(index)}>
+                                            <ClearIcon />
+                                          </IconButton>
+                                        )}
+                                      </InputAdornment>
+                                    ),
+                                  }}
+
+                                />
+                              )}
+                            </Field>
+                          ))}
+                        {
+                          values.recipients.length < 10 && (
+                            <div className={classes.linkWrapper}>
+                              <ButtonBase
+                                className={classes.link}
+                                onClick={() => push('')}
+                              >
+                                + Add another email
+                              </ButtonBase>
+                            </div>
+                          )
+                        }
+                      </>
+                    )}
+
+                  </FieldArray>
                 </Grid>
-              )}
+                <Grid item xs={12} sm={12}>
+                  <Button
+                    fullWidth
+                    type="submit"
+                    variant="contained"
+                    color="primary"
+                    endIcon={<ArrowForwardIcon />}
+                    disabled={isSubmitting}
+                  >
+                    Send invitations
+                  </Button>
+                </Grid>
+                <Grid item xs={12}>
+                  <Button
+                    fullWidth
+                    type="button"
+                    variant="outlined"
+                    color="primary"
+                    endIcon={<ArrowForwardIcon />}
+                    disabled={isSubmitting}
+                    onClick={skipStep}
+                  >
+                    Skip this step
+                  </Button>
+                </Grid>
+                {/* <Grid item xs={12}>
+                <Typography className={classes.footer}>
+                  <a href="#">Want to join an existing team?</a>
+                </Typography>
+              </Grid> */}
+              </Grid>
             </Form>
           )}
         </Formik>

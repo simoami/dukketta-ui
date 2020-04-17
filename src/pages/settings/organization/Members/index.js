@@ -1,20 +1,21 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import PropTypes from 'prop-types'
+import cn from 'classnames'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import { makeStyles, withStyles } from '@material-ui/core/styles'
 import Typography from '@material-ui/core/Typography'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import Button from '@material-ui/core/Button'
 import Toolbar from '@material-ui/core/Toolbar'
 import { Paper } from '@material-ui/core'
 import LinearProgress from '@material-ui/core/LinearProgress'
 import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
+import { Alert, AlertTitle } from '@material-ui/lab'
 import PersonAddIcon from '@material-ui/icons/PersonAdd'
 import ErrorBoundary from 'components/ErrorBoundary'
-import cn from 'classnames'
-import { Alert, AlertTitle } from '@material-ui/lab'
+import Loader from 'components/Loader'
 import MemberList from './components/MemberList'
 import InviteMemberDialog from './components/InviteMemberDialog'
 
@@ -28,12 +29,12 @@ const StyledTab = withStyles(theme => ({
   selected: {},
 }))(props => <Tab disableRipple {...props} />)
 
-const StyledTabs = withStyles(theme => ({
+const StyledTabs = withStyles({
   root: {
     minHeight: 0,
     borderRadius: 2,
   },
-}))(Tabs)
+})(Tabs)
 
 const MeterBar = withStyles({
   root: {
@@ -47,6 +48,7 @@ const MeterBar = withStyles({
 const useStyles = makeStyles(theme => ({
   content: theme.mixins.gutters({
     paddingBottom: 25,
+    position: 'relative',
   }),
   sectionTitle: {
     margin: theme.spacing(3.5, 0),
@@ -100,6 +102,7 @@ function partition(array, isValid) {
 
 const Members = ({ profile, members, getMembers, viewStore }) => {
   const classes = useStyles()
+  const [loading, setLoading] = useState('')
   const [error, setError] = useState(null)
   const [filter, setFilter] = React.useState('active')
   const [inviteMembersShown, setInviteMembersShown] = useState(false)
@@ -118,10 +121,13 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
 
   const loadData = useCallback(async () => {
     try {
+      setLoading('Loading members')
       await getMembers({ withArchived: true })
     } catch (err) {
       console.error(err)
       setError(err)
+    } finally {
+      setLoading('')
     }
   }, [getMembers])
 
@@ -137,9 +143,10 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
     <Observer>
       {() => (
         <div className={cn(classes.content)}>
+          {loading && <Loader content={loading} backdrop />}
           <ErrorBoundary error={error}>
             <Typography variant="h5" className={classes.sectionTitle}>
-              <FormattedMessage id="account.members.title" />
+              <Trans i18nKey="account.members.title" />
             </Typography>
             {overLimit && (
               <Alert variant="standard" severity="info">

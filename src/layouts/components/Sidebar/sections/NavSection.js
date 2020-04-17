@@ -1,5 +1,5 @@
 import React from 'react'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 // import SettingsIcon from '@material-ui/icons/Settings'
 // import DashboardIcon from '@material-ui/icons/Dashboard'
 import ShoppingBasketIcon from '@material-ui/icons/ShoppingBasket'
@@ -7,7 +7,7 @@ import ShoppingBasketIcon from '@material-ui/icons/ShoppingBasket'
 
 export default [
   {
-    title: <FormattedMessage id="navigation.title" />,
+    title: <Trans i18nKey="navigation.title" />,
     mobileOnly: true,
     pages: [
       // {
@@ -16,12 +16,12 @@ export default [
       //   icon: <DashboardIcon />,
       // },
       {
-        title: <FormattedMessage id="navigation.projects" />,
+        title: <Trans i18nKey="navigation.projects" />,
         href: '/projects',
         icon: <ShoppingBasketIcon />,
       },
       {
-        title: <FormattedMessage id="navigation.reports" />,
+        title: <Trans i18nKey="navigation.reports" />,
         href: '/reports',
         icon: <ShoppingBasketIcon />,
       },

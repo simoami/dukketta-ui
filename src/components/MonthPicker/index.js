@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { withStyles } from '@material-ui/core/styles'
 import Typography from '@material-ui/core/Typography'
 import Button from '@material-ui/core/Button'
@@ -193,7 +193,7 @@ class MonthPicker extends React.Component {
           />
           <div className={classes.actionBar}>
             <Button onClick={this.onClear} color="primary">
-              <FormattedMessage id="common.actions.clear" />
+              <Trans i18nKey="common.actions.clear" />
             </Button>
           </div>
         </div>

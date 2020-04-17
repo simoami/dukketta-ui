@@ -6,7 +6,7 @@ import classnames from 'classnames'
 import update from 'immutability-helper'
 import { sumList, getZeroArray } from 'core/helpers/common'
 // Components
-import { FormattedMessage, FormattedNumber } from 'react-intl'
+import { FormattedNumber } from 'react-intl'
 import Typography from '@material-ui/core/Typography'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
 import Menu from '@material-ui/core/Menu/Menu'
@@ -20,6 +20,7 @@ import ArrowIcon from '@material-ui/icons/PlayArrow'
 import { red } from '@material-ui/core/colors'
 import HelpIcon from 'components/HelpIcon'
 import Table, { TableColumn } from 'components/Table'
+import { Trans } from 'react-i18next'
 import AutofillPricingDialog from '../AutofillPricingDialog'
 
 const styles = theme => ({
@@ -251,7 +252,7 @@ class PricingTable extends React.Component {
       getYears,
     } = this.props
     const years = getYears(pricing)
-    const description = <FormattedMessage id="flows.pricing.timespan.label" />
+    const description = <Trans i18nKey="flows.pricing.timespan.label" />
     return (
       <Tooltip
         classes={{ popper: classes.tooltip }}
@@ -266,8 +267,8 @@ class PricingTable extends React.Component {
           })}
           onClick={this.onShowYearsMenu}
         >
-          <FormattedMessage
-            id="flows.pricing.years.unit"
+          <Trans
+            i18nKey="flows.pricing.years.unit"
             values={{ count: years }}
           />
           <ArrowIcon viewBox="-4 -4 32 32" />
@@ -286,7 +287,7 @@ class PricingTable extends React.Component {
         <HelpIcon
           key={key}
           placement="right"
-          text={<FormattedMessage id={id} />}
+          text={<Trans i18nKey={id} />}
         />
       </Typography>
     )
@@ -432,7 +433,7 @@ class PricingTable extends React.Component {
           // binding to array properties
           rowGetter={this.rowGetter}
           rowCount={rowCount}
-          rowHeight={64}
+          rowHeight={48}
           headerHeight={26}
           enableCellSelect
           onRowUpdated={this.onPricingUpdated}
@@ -471,50 +472,50 @@ class PricingTable extends React.Component {
           }}
         >
           <MenuItem key={1} onClick={this.onSelectYear(1)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 1 }}
             />
           </MenuItem>
           <MenuItem key={2} onClick={this.onSelectYear(2)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 2 }}
             />
           </MenuItem>
           <MenuItem key={5} onClick={this.onSelectYear(5)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 5 }}
             />
           </MenuItem>
           <MenuItem key={10} onClick={this.onSelectYear(10)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 10 }}
             />
           </MenuItem>
           <MenuItem key={15} onClick={this.onSelectYear(15)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 15 }}
             />
           </MenuItem>
           <MenuItem key={20} onClick={this.onSelectYear(20)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 20 }}
             />
           </MenuItem>
           <MenuItem key={25} onClick={this.onSelectYear(25)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 25 }}
             />
           </MenuItem>
           <MenuItem key={30} onClick={this.onSelectYear(30)}>
-            <FormattedMessage
-              id="flows.pricing.years.unit"
+            <Trans
+              i18nKey="flows.pricing.years.unit"
               values={{ count: 30 }}
             />
           </MenuItem>

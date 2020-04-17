@@ -1,14 +1,14 @@
 import React from 'react'
-import { FormattedMessage } from 'react-intl'
 import SettingsIcon from '@material-ui/icons/Settings'
 import AccountCircleIcon from '@material-ui/icons/AccountCircle'
-import TextboxPasswordIcon from 'components/SvgIcons/TextboxPassword'
+import LockIcon from '@material-ui/icons/Lock'
 import EmailMultipleIcon from 'components/SvgIcons/EmailMultipleOutline'
 import AccountGroupIcon from 'components/SvgIcons/AccountGroup'
+import { Trans } from 'react-i18next'
 
 export default [
   {
-    title: <FormattedMessage id="navigation.account.title" />,
+    title: <Trans i18nKey="navigation.account.title" />,
     pages: [
       // {
       //   title: 'Dashboard',
@@ -16,21 +16,21 @@ export default [
       //   icon: <DashboardIcon />,
       // },
       {
-        title: <FormattedMessage id="navigation.profile.title" />,
+        title: <Trans i18nKey="navigation.profile.title" />,
         href: '/account/profile',
         exact: true,
         icon: <AccountCircleIcon />,
       },
       {
-        title: <FormattedMessage id="navigation.emailAddresses.title" />,
+        title: <Trans i18nKey="navigation.security.title" />,
+        href: '/account/security',
+        icon: <LockIcon />,
+      },
+      {
+        title: <Trans i18nKey="navigation.emailAddresses.title" />,
         href: '/account/emails',
         exact: true,
         icon: <EmailMultipleIcon />,
-      },
-      {
-        title: <FormattedMessage id="navigation.password.title" />,
-        href: '/account/password',
-        icon: <TextboxPasswordIcon />,
       },
       // {
       //   title: 'Settings',
@@ -40,7 +40,7 @@ export default [
     ],
   },
   {
-    title: <FormattedMessage id="navigation.organization.title" />,
+    title: <Trans i18nKey="navigation.organizations.title" />,
     pages: [
       // {
       //   title: 'Dashboard',
@@ -48,18 +48,18 @@ export default [
       //   icon: <DashboardIcon />,
       // },
       {
-        title: <FormattedMessage id="navigation.members.title" />,
+        title: <Trans i18nKey="navigation.organizations.members.title" />,
         href: '/organization/members',
         icon: <AccountGroupIcon />,
       },
       {
-        title: <FormattedMessage id="navigation.settings.title" />,
+        title: <Trans i18nKey="navigation.organizations.settings.title" />,
         href: '/organization/settings',
         icon: <SettingsIcon />,
       },
       // {
-      //   title: 'Settings',
-      //   href: '/settings',
+      //   title: <Trans i18nKey="navigation.organizations.apiKeys.title" />,
+      //   href: '/organization/api-keys',
       //   icon: <SettingsIcon />,
       // },
     ],

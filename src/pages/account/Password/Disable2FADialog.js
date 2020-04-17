@@ -39,7 +39,7 @@ const Disable2FADialog = ({
     let error
     if (!value) {
       error = 'Required'
-    } else if (value !== t('account.password.section.2fa.disableDialog.keyword')) {
+    } else if (value !== t('account.security.section.2fa.disableDialog.keyword')) {
       error = 'value doesn\'t match'
     }
     return error
@@ -60,15 +60,15 @@ const Disable2FADialog = ({
         {({ isValid, dirty, isSubmitting }) => (
           <Form>
             <DialogTitle>
-              <Trans i18nKey="account.password.section.2fa.disableDialog.title" />
+              <Trans i18nKey="account.security.section.2fa.disableDialog.title" />
             </DialogTitle>
             <DialogContent>
               <Typography variant="body1" paragraph>
-                <Trans i18nKey="account.password.section.2fa.disableDialog.summary" />
+                <Trans i18nKey="account.security.section.2fa.disableDialog.summary" />
               </Typography>
               <br />
               <Typography variant="body1">
-                <Trans i18nKey="account.password.section.2fa.disableDialog.fieldLabel" />
+                <Trans i18nKey="account.security.section.2fa.disableDialog.fieldLabel" />
               </Typography>
               <Field name="value" validate={validateValue}>
                 {props => (
@@ -77,7 +77,7 @@ const Disable2FADialog = ({
                     variant="outlined"
                     margin="normal"
                     inputRef={e => e && !dirty && e.select()}
-                    placeholder={t('account.password.section.2fa.disableDialog.placeholder')}
+                    placeholder={t('account.security.section.2fa.disableDialog.placeholder')}
                     {...fieldToTextField(props)}
                   />
                 )}
@@ -86,14 +86,14 @@ const Disable2FADialog = ({
 
             <DialogActions>
               <Button onClick={onClose} color="primary">
-                <Trans i18nKey="account.password.section.2fa.disableDialog.cancelLabel" />
+                <Trans i18nKey="account.security.section.2fa.disableDialog.cancelLabel" />
               </Button>
               <DangerButton
                 variant="contained"
                 type="submit"
                 disabled={!isValid || !dirty || isSubmitting}
               >
-                <Trans i18nKey="account.password.section.2fa.disableDialog.confirmLabel" />
+                <Trans i18nKey="account.security.section.2fa.disableDialog.confirmLabel" />
               </DangerButton>
             </DialogActions>
           </Form>

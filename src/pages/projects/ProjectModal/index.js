@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { numberRange, omit } from 'core/helpers/common'
 import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
-import { FormattedMessage, FormattedDate, injectIntl } from 'react-intl'
+import { FormattedDate, injectIntl } from 'react-intl'
 import { Formik, Form, Field } from 'formik'
 import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
@@ -22,6 +22,7 @@ import Typography from '@material-ui/core/Typography'
 import Button from 'components/Button'
 import MonthField from 'components/MonthField'
 import { ProjectSchema } from 'core/helpers/validations'
+import { Trans } from 'react-i18next'
 import TemplateList from './components/TemplateList'
 
 const useStyles = makeStyles(theme => ({
@@ -88,10 +89,10 @@ const ProjectModal = ({
           <DialogTitle>
             {isNew
               ? (
-                <FormattedMessage id="projects.projects.modal.new.title" />
+                <Trans i18nKey="projects.projects.modal.new.title" />
               )
               : (
-                <FormattedMessage id="projects.projects.modal.edit.title" />
+                <Trans i18nKey="projects.projects.modal.edit.title" />
               )}
           </DialogTitle>
           {/* { error && */}
@@ -123,7 +124,7 @@ const ProjectModal = ({
                           variant="h6"
                           className={classes.sectionTitle}
                         >
-                          <FormattedMessage id="projects.projects.modal.properties.title" />
+                          <Trans i18nKey="projects.projects.modal.properties.title" />
                         </Typography>
                       </Grid>
                     )}
@@ -134,7 +135,7 @@ const ProjectModal = ({
                             fullWidth
                             autoFocus
                             margin="none"
-                            label={<FormattedMessage id="common.labels.name" />}
+                            label={<Trans i18nKey="common.labels.name" />}
                             placeholder={intl.formatMessage({
                               id: 'common.instructions.provideName',
                             })}
@@ -152,7 +153,7 @@ const ProjectModal = ({
                             rowsMax={4}
                             margin="none"
                             label={
-                              <FormattedMessage id="common.labels.description" />
+                              <Trans i18nKey="common.labels.description" />
                             }
                             placeholder={intl.formatMessage({
                               id: 'common.instructions.provideDescription',
@@ -179,8 +180,8 @@ const ProjectModal = ({
                                 key={`year-option-${year}`}
                                 value={year}
                               >
-                                <FormattedMessage
-                                  id="flows.pricing.years.unit"
+                                <Trans
+                                  i18nKey="flows.pricing.years.unit"
                                   values={{ count: year }}
                                 />
                               </MenuItem>
@@ -226,7 +227,7 @@ const ProjectModal = ({
                             fullWidth
                             margin="none"
                             label={
-                              <FormattedMessage id="project.fiscalStartMonth" />
+                              <Trans i18nKey="project.fiscalStartMonth" />
                             }
                             {...fieldToTextField(props)}
                           >
@@ -254,7 +255,7 @@ const ProjectModal = ({
                               value="true"
                               control={<Checkbox {...fieldToCheckbox(props)} />}
                               label={
-                                <FormattedMessage id="project.makePublic" />
+                                <Trans i18nKey="project.makePublic" />
                               }
                             />
                           )}
@@ -269,7 +270,7 @@ const ProjectModal = ({
                     onClick={onClose}
                     disabled={isSubmitting}
                   >
-                    <FormattedMessage id="common.actions.cancel" />
+                    <Trans i18nKey="common.actions.cancel" />
                   </Button>
                   <Button
                     variant="contained"
@@ -280,10 +281,10 @@ const ProjectModal = ({
                   >
                     {isNew
                       ? (
-                        <FormattedMessage id="common.actions.create" />
+                        <Trans i18nKey="common.actions.create" />
                       )
                       : (
-                        <FormattedMessage id="common.actions.save" />
+                        <Trans i18nKey="common.actions.save" />
                       )}
                   </Button>
                 </DialogActions>

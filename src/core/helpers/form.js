@@ -81,3 +81,20 @@ export const fieldToSlider = (
     disabled: isSubmitting || disabled,
   }
 }
+
+export const fieldToPanelField = (
+  { field, form: { touched, errors, isSubmitting }, ...props },
+  { disabled = false, error, helperText, ...otherProps } = {}
+) => {
+  const { name } = field
+
+  const fieldError = getIn(errors, name)
+  const showError = getIn(touched, name) && !!fieldError
+  return {
+    ...props,
+    ...otherProps,
+    ...field,
+    error: (showError ? fieldError : null) || error,
+    disabled: isSubmitting || disabled,
+  }
+}

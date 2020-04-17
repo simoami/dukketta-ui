@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { Formik, Form, Field } from 'formik'
 import { compose } from 'recompose'
-import { FormattedMessage, injectIntl } from 'react-intl'
+import { Trans, useTranslation } from 'react-i18next'
 import { makeStyles } from '@material-ui/core/styles'
 import TextField from '@material-ui/core/TextField'
 import Typography from '@material-ui/core/Typography/Typography'
@@ -25,9 +25,9 @@ const emptyStateProps = {
 
 const useStyles = makeStyles(theme => ({
   form: {
+    marginTop: '-10%',
     paddingLeft: 100,
     paddingRight: 100,
-    paddingBottom: 125,
     flexBasis: 700,
     boxSizing: 'border-box',
     [theme.breakpoints.down('sm')]: {
@@ -52,10 +52,11 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const RecoverPassword = ({ intl, recoverPassword, viewStore }) => {
+const RecoverPassword = ({ recoverPassword, viewStore }) => {
   const classes = useStyles()
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState(null)
+  const { t } = useTranslation()
 
   const initialValues = {
     email: '',
@@ -112,10 +113,8 @@ const RecoverPassword = ({ intl, recoverPassword, viewStore }) => {
                         autoComplete="email"
                         autoFocus
                         className="text-md"
-                        label={<FormattedMessage id="login.email.label" />}
-                        placeholder={intl.formatMessage({
-                          id: 'common.instructions.provideEmail',
-                        })}
+                        label={<Trans i18nKey="login.email.label" />}
+                        placeholder={t('common.instructions.provideEmail')}
                         {...fieldToTextField(props)}
                       />
                     )}
@@ -166,5 +165,4 @@ const mapStateToProps = stores => ({
 
 export default compose(
   inject(mapStateToProps),
-  injectIntl
 )(RecoverPassword)

@@ -81,7 +81,7 @@ const getAvatar = (rowData, classes) => {
   )
 }
 
-const MemberList = ({ profile, members, selectedItem, getMembers, updateMember, reactivateMember, deactivateMember, deleteMember, reinviteMember, getMembershipRoles, viewStore }) => {
+const MemberList = ({ profile, members, selectedItem, getMembers, updateMember, reactivateMember, deactivateMember, deleteMember, reinviteMember, getMembershipRoles, viewStore, ...rest }) => {
   const classes = useStyles()
   const userId = profile && profile.id
   const role = selectedItem && selectedItem.role && selectedItem.role.slug
@@ -103,7 +103,7 @@ const MemberList = ({ profile, members, selectedItem, getMembers, updateMember, 
     setRoles(userRoles.filter(r => r.slug !== ROLE_ACCOUNT_OWNER))
   }, [getMembershipRoles])
 
-  const canChangeRoleFor = useCallback(member => member.userId !== userId && member.role.slug !== ROLE_ACCOUNT_OWNER, [isCurrentUser])
+  const canChangeRoleFor = useCallback(member => member.userId !== userId && member.role.slug !== ROLE_ACCOUNT_OWNER, [userId])
   const handleCloseTransferOwnership = useCallback(() => setTransferOwnershipShown(false), [])
   const handleOpenActionMenu = useCallback(member => e => {
     viewStore.setSelected(member)
@@ -174,7 +174,6 @@ const MemberList = ({ profile, members, selectedItem, getMembers, updateMember, 
     loadData()
   }, [loadData])
 
-  // const onSelectFn = id => e => onSelect(e, id)
   const avatarCell = (member, index) => {
     const isOwner = profile && profile.id === member.user.id
     return (
@@ -255,7 +254,7 @@ const MemberList = ({ profile, members, selectedItem, getMembers, updateMember, 
     <Observer>
       {() => (
         <>
-          <Table size="small" className={classes.table} aria-label="simple table">
+          <Table size="small" className={classes.table} aria-label="organization members" {...rest}>
             <TableHead>
               <TableRow>
                 <TableCell>Name</TableCell>
@@ -302,7 +301,7 @@ const MemberList = ({ profile, members, selectedItem, getMembers, updateMember, 
               ))}
             </TableBody>
           </Table>
-          {!members.length && (<div className={classes.emptyTable}>No records to display</div>)}
+          {!members.length && (<div className={classes.emptyTable}>No members to display</div>)}
           {actionMenu}
           {transferOwnershipDialog}
         </>

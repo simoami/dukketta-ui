@@ -7,18 +7,19 @@ import { makeStyles, withStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
 import InputAdornment from '@material-ui/core/InputAdornment'
-import CheckCircleIcon from '@material-ui/icons/CheckCircle'
-import { fieldToTextField } from 'core/helpers/form'
+import { fieldToTextField, fieldToPanelField } from 'core/helpers/form'
 import Button from 'components/Button'
 import PasswordStrength from 'components/PasswordStrength'
 import NotificationBar from 'components/NotificationBar'
 import { compose } from 'recompose'
 import { ChangePasswordSchema } from 'core/helpers/validations'
 import { Trans } from 'react-i18next'
-import EmptyState from 'components/EmptyState'
+import Loader from 'components/Loader'
+import { Panel, PanelHeader, PanelItem, PanelAlert, PanelField } from 'components/Panel'
 import OTPDialog from './OTPDialog'
 import Disable2FADialog from './Disable2FADialog'
 import BackupCodesDialog from './BackupCodesDialog'
+import AuthenticationPanelItem from './AuthenticationPanelItem'
 
 const DangerButton = withStyles(theme => ({
   root: {
@@ -35,19 +36,16 @@ const DangerButton = withStyles(theme => ({
 
 const useStyles = makeStyles(theme => ({
   content: theme.mixins.gutters({
-    paddingTop: 25,
     paddingBottom: 25,
+    position: 'relative',
   }),
   sectionTitle: {
-    marginBottom: theme.spacing(2),
-    '&:not(:first-child)': {
-      marginTop: theme.spacing(6),
-    },
+    margin: theme.spacing(3.5, 0),
   },
   sectionContent: {
-    [theme.breakpoints.up('md')]: {
-      width: '50%',
-    },
+    // [theme.breakpoints.up('md')]: {
+    //   width: '50%',
+    // },
   },
   actionBar: {
     marginTop: theme.spacing(2),
@@ -76,13 +74,10 @@ const useStyles = makeStyles(theme => ({
   },
   mfaContainer: {
     display: 'flex',
-    [theme.breakpoints.up('lg')]: {
-      width: '50%',
-    },
   },
 }))
 
-const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBackupCodes, changePassword }) => {
+const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, changePassword }) => {
   const classes = useStyles()
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState('')
@@ -160,9 +155,17 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
     repeatNewPassword: '',
   }
 
-  useEffect(() => {
-    !profile && getProfile()
+  const loadData = useCallback(async () => {
+    if (!profile) {
+      setLoading('Loading profile')
+      await getProfile()
+      setLoading('')
+    }
   }, [getProfile, profile])
+
+  useEffect(() => {
+    loadData()
+  }, [loadData])
 
   return (
     <div className={classes.content}>
@@ -173,152 +176,173 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, getBa
       >
         {({ values, dirty, isSubmitting }) => (
           <>
-            {loading && <EmptyState header={loading} isLoading className={classes.loadingMask} />}
-            {!loading && (
-              <Form>
-                <Typography variant="h6" className={classes.sectionTitle}>
-                  <Trans i18nKey="account.password.section.changePassword" />
-                </Typography>
+            {loading && <Loader content={loading} backdrop />}
+            <Form>
+              <Typography variant="h5" className={classes.sectionTitle}>
+                <Trans i18nKey="account.security.title" />
+              </Typography>
 
-                <Grid container spacing={3} className={classes.sectionContent}>
-                  {error && (
-                    <Grid item xs={12}>
-                      <NotificationBar
-                        type="error"
-                        disableGutters
-                        message={error}
-                        effect="scale"
-                      />
-                    </Grid>
-                  )}
+              <Grid container spacing={3} className={classes.sectionContent}>
+                {error && (
                   <Grid item xs={12}>
+                    <NotificationBar
+                      type="error"
+                      disableGutters
+                      message={error}
+                      effect="scale"
+                    />
+                  </Grid>
+                )}
+                <Grid item xs={12}>
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="account.security.section.changePassword" />} />
+                    <PanelAlert type="info">Changing your password will invalidate all logged in sessions.</PanelAlert>
                     <Field name="currentPassword">
                       {props => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          type="password"
-                          label={
-                            <Trans i18nKey="account.password.currentPassword" />
-                          }
+                        <PanelField
+                          required
+                          label={<Trans i18nKey="account.security.currentPassword" />}
+                          help="Your current password"
                           placeholder="Enter your current password"
-                          {...fieldToTextField(props)}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
                         />
                       )}
                     </Field>
-                  </Grid>
-                  <Grid item xs={12}>
-
                     <Field name="newPassword">
                       {props => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          type="password"
-                          label={
-                            <Trans i18nKey="account.password.newPassword" />
+                        <PanelField
+                          required
+                          label={<Trans i18nKey="account.security.newPassword" />}
+                          help="We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"
+                          placeholder="Enter your new password"
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              type="password"
+                              InputProps={{
+                                endAdornment: (
+                                  <InputAdornment position="end" disableTypography>
+                                    {values.newPassword && (
+                                      <PasswordStrength value={values.newPassword} />
+                                    )}
+                                  </InputAdornment>
+                                ),
+                              }}
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
                           }
-                          InputProps={{
-                            endAdornment: (
-                              <InputAdornment position="end" disableTypography>
-                                {values.newPassword && (
-                                  <PasswordStrength
-                                    value={values.newPassword}
-                                  />
-                                )}
-                              </InputAdornment>
-                            ),
-                          }}
-                          placeholder="Enter your current password"
-                          {...fieldToTextField(props)}
-                          helperText="We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"
                         />
                       )}
                     </Field>
-                  </Grid>
-                  <Grid item xs={12}>
                     <Field name="repeatNewPassword">
                       {props => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          type="password"
-                          label={
-                            <Trans i18nKey="account.password.repeatNewPassword" />
+                        <PanelField
+                          required
+                          label={<Trans i18nKey="account.security.repeatNewPassword" />}
+                          help="Verify your new password"
+                          placeholder="Enter your new password"
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              type="password"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
                           }
-                          placeholder="Enter your new password again"
-                          {...fieldToTextField(props)}
                         />
                       )}
                     </Field>
-                  </Grid>
-                </Grid>
-
-                <div className={classes.actionBar}>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    type="submit"
-                    busy={isSubmitting}
-                    disabled={!dirty}
-                  >
-                    <Trans i18nKey="account.password.updatePassword" />
-                  </Button>
-                </div>
-
-                <Typography variant="h6" className={classes.sectionTitle}>
-                  <Trans i18nKey="account.password.section.2fa" />
-                </Typography>
-
-                <div className={classes.mfaContainer}>
-                  <Typography variant="body1" paragraph>
-                    <Trans i18nKey="account.password.section.2fa.summary" />
-                  </Typography>
-                </div>
-                <div className={classes.mfaContainer}>
-                  <div style={{ flex: 1 }}>
-                    {twoFactorEnabled
-                      ? (
-                        <div className={classes.mfaStatus}>
-                          <CheckCircleIcon className={classes.checkIcon} />
-                          <Typography variant="body1">
-                            <Trans i18nKey="account.password.section.2fa.status.enabled" />
-                          </Typography>
-                        </div>
-                      )
-                      : (<Typography variant="body1"><Trans i18nKey="account.password.section.2fa.status.disabled" /></Typography>)}
-                  </div>
-                  <div>
-                    {twoFactorEnabled && (<Button variant="outlined" className={classes.button} onClick={() => setShowBackupCodes(true)}><Trans i18nKey="account.password.section.2fa.action.viewCodes" /></Button>)}
-                    {twoFactorEnabled && (
-                      <DangerButton
-                        variant="outlined"
-                        className={classes.button}
-                        busy={isSubmitting2FA}
-                        disabled={isSubmitting2FA}
-                        onClick={handleShowDisable2FA}
+                    <PanelItem flex alignItems="flex-end">
+                      <Button
+                        variant="contained"
+                        color="primary"
+                        type="submit"
+                        busy={isSubmitting}
+                        disabled={!dirty}
                       >
-                        <Trans i18nKey="account.password.section.2fa.action.disable" />
-                      </DangerButton>)}
-                    {!twoFactorEnabled && (
+                        <Trans i18nKey="account.security.updatePassword" />
+                      </Button>
+                    </PanelItem>
+                  </Panel>
+                </Grid>
+              </Grid>
+
+              <Panel variant="outlined">
+                <PanelHeader title={<Trans i18nKey="account.security.section.2fa" />} />
+                <AuthenticationPanelItem
+                  title="Authenticator App"
+                  description={<Trans i18nKey="account.security.section.2fa.summary" />}
+                  status={twoFactorEnabled}
+                  actions={
+                    <div>
+                      {twoFactorEnabled && (
+                        <DangerButton
+                          variant="outlined"
+                          className={classes.button}
+                          size="small"
+                          busy={isSubmitting2FA}
+                          disabled={isSubmitting2FA}
+                          onClick={handleShowDisable2FA}
+                        >
+                          <Trans i18nKey="account.security.section.2fa.action.disable" />
+                        </DangerButton>)}
+                      {!twoFactorEnabled && (
+                        <Button
+                          variant="outlined"
+                          className={classes.button}
+                          size="small"
+                          type="submit"
+                          color="secondary"
+                          busy={isSubmitting2FA}
+                          disabled={isSubmitting2FA}
+                          onClick={handleEnable2FA}
+                        >
+                          <Trans i18nKey="account.security.section.2fa.action.enable" />
+                        </Button>
+                      )}
+                    </div>
+                  }
+                />
+
+                <AuthenticationPanelItem
+                  title="Recovery Codes"
+                  description="Recovery codes are the only way to access your account if you lose your device and cannot receive two factor authentication codes."
+                  status={twoFactorEnabled}
+                  actions={twoFactorEnabled
+                    ? (
                       <Button
                         variant="outlined"
                         className={classes.button}
-                        type="submit"
-                        color="secondary"
-                        busy={isSubmitting2FA}
-                        disabled={isSubmitting2FA}
-                        onClick={handleEnable2FA}
+                        size="small"
+                        onClick={() => setShowBackupCodes(true)}
                       >
-                        <Trans i18nKey="account.password.section.2fa.action.enable" />
+                        <Trans i18nKey="account.security.section.2fa.action.viewCodes" />
                       </Button>
-                    )}
-                  </div>
+                    )
+                    : 'requires 2FA'}
+                />
 
-                </div>
-
-              </Form>
-            )}
+              </Panel>
+            </Form>
           </>
         )}
       </Formik>

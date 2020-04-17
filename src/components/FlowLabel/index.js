@@ -7,7 +7,7 @@ import Tooltip from '@material-ui/core/Tooltip'
 import InflowIcon from 'components/SvgIcons/Inflow'
 import OutflowIcon from 'components/SvgIcons/Outflow'
 import LoanIcon from 'components/SvgIcons/Loan'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 /* component styles */
 const useStyles = makeStyles(theme => ({
   root: {
@@ -32,7 +32,7 @@ const FlowLabel = React.forwardRef(function FlowLabel(
   ref
 ) {
   const classes = useStyles()
-  const typeLabel = <FormattedMessage id={`flows.common.type.${type}`} />
+  const typeLabel = <Trans i18nKey={`flows.common.type.${type}`} />
   const label = children || typeLabel
   const iconClassName = classnames({
     [classes.icon]: true,

@@ -20,8 +20,8 @@ const Footer = props => {
       {...rest}
       className={cn(classes.root, className)}
     >
-      <Typography component="div" variant="caption" align="center">
-        &copy; {1900 + new Date().getYear()}{' '}
+      <Typography component="div" variant="body2" align="center">
+        Copyright &copy; {1900 + new Date().getYear()}{' '}
         <Link
           color="secondary"
           href="https://dukketta.com/"

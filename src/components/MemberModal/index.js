@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
-import { FormattedMessage } from 'react-intl'
 import { makeStyles } from '@material-ui/core/styles'
 // Components
 import useMediaQuery from '@material-ui/core/useMediaQuery'
@@ -16,6 +15,7 @@ import Button from 'components/Button'
 import MemberSelector from 'components/MemberSelector'
 import EmptyState from 'components/EmptyState'
 import AllDoneImage from 'components/SvgIcons/EmptyStates/AllDone'
+import { Trans } from 'react-i18next'
 
 const useStyles = makeStyles(theme => ({
   radioRow: {
@@ -147,7 +147,7 @@ const MemberModal = ({
                 disabled={!dirty}
                 onClick={handleClick}
               >
-                <FormattedMessage id={count > 0 ? 'project.members.addSelected' : 'common.actions.add'} values={{ count }} />
+                <Trans i18nKey={count > 0 ? 'project.members.addSelected' : 'common.actions.add'} values={{ count }} />
               </Button>
             </DialogActions>
           )}

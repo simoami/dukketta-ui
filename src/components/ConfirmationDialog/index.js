@@ -84,8 +84,8 @@ const ConfirmationDialog = () => {
               )
               : null
           }
-          subheaderTypographyProps={{ variant: 'body1' }}
-          title={<Typography variant="h6" paragraph>{title}</Typography>}
+          // subheaderTypographyProps={{ variant: 'body2' }}
+          title={<Typography variant="subtitle1" gutterBottom>{title}</Typography>}
           subheader={message}
         />
       </DialogContent>

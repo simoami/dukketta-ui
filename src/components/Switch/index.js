@@ -1,5 +1,7 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
+import PropTypes from 'prop-types'
+import cn from 'classnames'
+import { withStyles, makeStyles } from '@material-ui/core/styles'
 import MuiSwitch from '@material-ui/core/Switch'
 import Tooltip from '@material-ui/core/Tooltip'
 
@@ -24,16 +26,31 @@ const CustomSwitch = withStyles(theme => ({
       opacity: 1,
       backgroundColor: '#09C199', // theme.palette.secondary.main
     },
+    '&$disabled': {
+      // color: theme.palette.type === 'light' ? theme.palette.grey[400] : theme.palette.grey[800],
+    },
+    '&$disabled + $track': {
+      backgroundColor: '#9f9f9f',
+      opacity: theme.palette.type === 'light' ? 0.7 : 0.6,
+    },
+    '&$disabled$checked + $track': {
+      backgroundColor: '#09C199',
+    },
+
   },
   checked: {},
+  disabled: { },
   track: {
     boxShadow: 'none',
     borderRadius: 34 / 2,
+    // backgroundColor: '#9f9f9f',
+    // opacity: 1,
   },
   thumb: {
     width: 14,
     height: 14,
     boxShadow: 'none',
+    color: theme.palette.common.white,
   },
   sizeSmall: {
     width: 44,
@@ -59,12 +76,19 @@ const CustomSwitch = withStyles(theme => ({
   },
 }))(MuiSwitch)
 
+const useStyles = makeStyles(theme => ({
+  noSpace: {
+    margin: theme.spacing(0, -1.5),
+  },
+}))
 const Switch = React.forwardRef(
-  ({ tooltip, tooltipPlacement, ...props }, ref) => {
+  ({ tooltip, tooltipPlacement, disableGutters, ...props }, ref) => {
+    const classes = useStyles()
     const tooltipComponent = (
       <CustomSwitch
         ref={ref}
         disableRipple
+        classes={{ root: cn({ [classes.noSpace]: disableGutters }) }}
         {...props}
       />
     )
@@ -79,7 +103,9 @@ const Switch = React.forwardRef(
   }
 )
 
-Switch.propTypes = {}
+Switch.propTypes = {
+  disableGutters: PropTypes.bool,
+}
 
 Switch.displayName = 'Switch'
 export default Switch
