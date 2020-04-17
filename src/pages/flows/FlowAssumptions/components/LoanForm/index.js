@@ -410,13 +410,9 @@ const LoanForm = ({
                             />
                           </FormGroup>
                           <Typography variant="caption">
-                            <Trans
-                              i18nKey="flows.loanForm.interestOnlyPaymentsSummary"
-                              values={{
-                                payments: interestOnlyValue,
-                                months: interestOnlyMonths,
-                              }}
-                            />
+                            <Trans i18nKey="flows.loanForm.interestOnly.payments" values={{ count: interestOnlyValue }} />
+                             &nbsp;—&nbsp;
+                            <Trans i18nKey="flows.loanForm.interestOnly.months" values={{ count: interestOnlyMonths }} />
                           </Typography>
                         </FormControl>
                       )}
