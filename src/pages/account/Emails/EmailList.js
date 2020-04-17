@@ -4,7 +4,7 @@ import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import cn from 'classnames'
 // import { formatDistanceToNow, parseJSON } from 'date-fns'
-import { formatDistanceToNow, parseISO } from 'date-fns'
+import { formatDistanceToNow } from 'core/helpers/common'
 import { makeStyles } from '@material-ui/core/styles'
 import { yellow } from '@material-ui/core/colors'
 import Table from '@material-ui/core/Table'
@@ -137,7 +137,7 @@ const EmailList = ({ emails, deleteEmail, getEmails, updateProfile, resendEmailV
                     </div>
                   </TableCell>
                   <TableCell>
-                    {formatDistanceToNow(parseISO(email.createdAt), { addSuffix: true })}
+                    {formatDistanceToNow(email.createdAt, { addSuffix: true })}
                   </TableCell>
                   <TableCell align="right">
                     {!email.isPrimary && email.isVerified && (

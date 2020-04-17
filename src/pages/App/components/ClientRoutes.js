@@ -61,6 +61,11 @@ const OrganizationSettingsPage = Loadable({
   loading: ComponentLoader,
 })
 
+const ApiKeysPage = Loadable({
+  loader: () => import(/* webpackChunkName: "api-keys" */ 'pages/settings/organization/ApiKeys'),
+  loading: ComponentLoader,
+})
+
 const NotFoundPage = Loadable({
   loader: () =>
     import(/* webpackChunkName: "not-found" */ 'pages/errors/NotFound'),
@@ -120,7 +125,7 @@ const ClientRoutes = () => {
         component={EmailsPage}
       />
       <Authenticated
-        path="/account/password"
+        path="/account/security"
         layout={SettingsLayout}
         component={ProfilePasswordPage}
       />
@@ -133,6 +138,11 @@ const ClientRoutes = () => {
         path="/organization/settings"
         layout={SettingsLayout}
         component={OrganizationSettingsPage}
+      />
+      <Authenticated
+        path="/organization/api-keys"
+        layout={SettingsLayout}
+        component={ApiKeysPage}
       />
       <RouteWithLayout
         layout={WideLayout}

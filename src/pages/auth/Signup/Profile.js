@@ -34,7 +34,6 @@ const useStyles = makeStyles(theme => ({
   form: {
     paddingLeft: 100,
     paddingRight: 100,
-    paddingBottom: 125,
     flexBasis: 700,
     boxSizing: 'border-box',
     [theme.breakpoints.down('sm')]: {

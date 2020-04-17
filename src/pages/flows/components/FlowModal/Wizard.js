@@ -6,7 +6,7 @@ import Stepper from '@material-ui/core/Stepper'
 import Step from '@material-ui/core/Step'
 import StepLabel from '@material-ui/core/StepLabel'
 import Divider from '@material-ui/core/Divider'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import Button from 'components/Button'
 
 export const WizardContext = React.createContext()
@@ -127,14 +127,14 @@ function Wizard(props) {
               <ContentWrapper>{activeStep}</ContentWrapper>
               <ActionsWrapper className="actions">
                 <Button color="primary" onClick={onCancel}>
-                  <FormattedMessage id="common.actions.cancel" />
+                  <Trans i18nKey="common.actions.cancel" />
                 </Button>
                 <Button
                   color="primary"
                   disabled={step === 0}
                   onClick={invalidateAndPrevious(formik)}
                 >
-                  <FormattedMessage id="common.actions.back" />
+                  <Trans i18nKey="common.actions.back" />
                 </Button>
                 {!isLastStep && (
                   <Button
@@ -146,7 +146,7 @@ function Wizard(props) {
                       !isStepValid(activeStep, formik.errors)
                     }
                   >
-                    <FormattedMessage id="common.actions.next" />
+                    <Trans i18nKey="common.actions.next" />
                   </Button>
                 )}
                 {isLastStep && (
@@ -157,7 +157,7 @@ function Wizard(props) {
                     busy={formik.isSubmitting}
                     disabled={!formik.isValid}
                   >
-                    <FormattedMessage id="common.actions.create" />
+                    <Trans i18nKey="common.actions.create" />
                   </Button>
                 )}
               </ActionsWrapper>

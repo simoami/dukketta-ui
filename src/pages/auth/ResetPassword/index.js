@@ -4,7 +4,7 @@ import { inject, Observer } from 'mobx-react'
 import { Link } from 'react-router-dom'
 import { Formik, Form, Field } from 'formik'
 import { compose } from 'recompose'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { makeStyles } from '@material-ui/core/styles'
 import TextField from '@material-ui/core/TextField'
 import InputAdornment from '@material-ui/core/InputAdornment'
@@ -40,9 +40,9 @@ const emptyStateProps = {
 
 const useStyles = makeStyles(theme => ({
   form: {
+    marginTop: '-10%',
     paddingLeft: 100,
     paddingRight: 100,
-    paddingBottom: 125,
     flexBasis: 700,
     boxSizing: 'border-box',
     [theme.breakpoints.down('sm')]: {
@@ -124,7 +124,7 @@ const ResetPassword = ({ resetPassword, viewStore }) => {
                             color="secondary"
                             className="text-md"
                             label={
-                              <FormattedMessage id="account.password.newPassword" />
+                              <Trans i18nKey="account.security.newPassword" />
                             }
                             InputProps={{
                               endAdornment: (
@@ -156,7 +156,7 @@ const ResetPassword = ({ resetPassword, viewStore }) => {
                             color="secondary"
                             className="text-md"
                             label={
-                              <FormattedMessage id="account.password.repeatNewPassword" />
+                              <Trans i18nKey="account.security.repeatNewPassword" />
                             }
                             placeholder="Enter your new password again"
                             {...fieldToTextField(props)}

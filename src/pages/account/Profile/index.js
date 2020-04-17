@@ -8,7 +8,7 @@ import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
 import MenuItem from '@material-ui/core/MenuItem'
 import { makeStyles } from '@material-ui/core/styles'
-import { fieldToTextField } from 'core/helpers/form'
+import { fieldToTextField, fieldToPanelField } from 'core/helpers/form'
 import { ProfileSchema } from 'core/helpers/validations'
 import { toJson, pick, memoize, extractError } from 'core/helpers/common'
 import Button from 'components/Button'
@@ -18,6 +18,9 @@ import {
   getAllCountries,
   getTimezonesForCountry,
 } from 'countries-and-timezones'
+import { Panel, PanelHeader, PanelField } from 'components/Panel'
+import ErrorBoundary from 'components/ErrorBoundary'
+import Loader from 'components/Loader'
 
 const useStyles = makeStyles(theme => ({
   sectionTitle: {
@@ -31,6 +34,7 @@ const useStyles = makeStyles(theme => ({
   },
   content: theme.mixins.gutters({
     paddingBottom: 25,
+    position: 'relative',
   }),
 }))
 
@@ -51,11 +55,14 @@ const getTimezones = memoize((country) => {
 function Profile({ profile, getProfile, updateProfile }) {
   const classes = useStyles()
   const [error, setError] = useState(null)
+  const [loading, setLoading] = useState('')
+
   const { t } = useTranslation()
   const countries = useMemo(() => getCountries(), [])
   const onSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
     try {
       setError(null)
+      setLoading('Saving profile')
       // language == '' is no longer allowed, override with null
       const data = {
         ...values,
@@ -63,12 +70,13 @@ function Profile({ profile, getProfile, updateProfile }) {
       }
       await updateProfile(data)
       resetForm(values)
-      setSubmitting(false)
     } catch (err) {
-      setSubmitting(false)
       if (err.response && [400, 409, 422].includes(err.response.status)) {
         setError(extractError(err))
       }
+    } finally {
+      setSubmitting(false)
+      setLoading('')
     }
   }, [updateProfile])
 
@@ -76,234 +84,254 @@ function Profile({ profile, getProfile, updateProfile }) {
     const values = toJson(profile)
     return ProfileSchema().cast(pick(values || {}, 'name', 'username', 'title', 'phone', 'language', 'countryCode', 'timezone'))
   }, [profile])
+  const loadData = useCallback(async () => {
+    if (!profile) {
+      setLoading('Loading profile')
+      await getProfile()
+      setLoading('')
+    }
+  }, [getProfile, profile])
 
   useEffect(() => {
-    !profile && getProfile()
-  }, [getProfile, profile])
+    loadData()
+  }, [getProfile, loadData, profile])
 
   return (
     <Observer>
       {() => (
         <div className={classes.content}>
-          <Typography variant="h5" className={classes.sectionTitle}>
-            <Trans i18nKey="account.profile.section.profile" />
-          </Typography>
+          {loading && <Loader content={loading} backdrop />}
+          <ErrorBoundary error={error}>
+            <Typography variant="h5" className={classes.sectionTitle}>
+              <Trans i18nKey="account.profile.section.profile" />
+            </Typography>
 
-          <Formik
-            enableReinitialize
-            initialValues={initialValues}
-            validationSchema={ProfileSchema()}
-            onSubmit={onSubmit}
-          >
-            {({ values, dirty, isValid, isSubmitting, handleReset }) => (
-              <Form>
-                <Grid container spacing={3}>
-                  <Grid item xs={12}>
-                    <NotificationBar
-                      type="error"
-                      disableGutters
-                      message={error}
-                      effect="scale"
-                    />
+            <Formik
+              enableReinitialize
+              initialValues={initialValues}
+              validationSchema={ProfileSchema()}
+              onSubmit={onSubmit}
+            >
+              {({ values, dirty, isValid, isSubmitting, handleReset }) => (
+                <Form>
+                  <Grid container spacing={3}>
+                    <Grid item xs={12}>
+                      <NotificationBar
+                        type="error"
+                        disableGutters
+                        message={error}
+                        effect="scale"
+                      />
+                    </Grid>
                   </Grid>
-                  <Grid item xs={12} sm={6}>
+
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="account.profile.section.accountDetails" />} />
                     <Field name="name">
                       {props => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          size="small"
-                          variant="outlined"
-                          label={
-                            <Trans i18nKey="account.profile.name" />
+                        <PanelField
+                          required
+                          label={<Trans i18nKey="account.profile.name" />}
+                          help={<Trans i18nKey="account.profile.name.description" />}
+                          placeholder={t('account.profile.name.placeholder')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
                           }
-                          placeholder={t('account.profile.namePlaceholder')}
-                          {...fieldToTextField(props)}
                         />
                       )}
                     </Field>
-                  </Grid>
-
-                  <Grid item xs={12} sm={6}>
                     <Field name="username">
                       {props => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          size="small"
-                          variant="outlined"
+                        <PanelField
+                          required
                           label={<Trans i18nKey="account.profile.username" />}
-                          {...fieldToTextField(props)}
+                          help={<Trans i18nKey="account.profile.username.description" />}
+                          placeholder={t('account.profile.username.placeholder')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
                         />
                       )}
                     </Field>
-                  </Grid>
-
-                  <Grid item xs={12} sm={6}>
                     <Field name="title">
                       {props => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          size="small"
-                          variant="outlined"
+                        <PanelField
                           label={<Trans i18nKey="account.profile.title" />}
-                          {...fieldToTextField(props)}
+                          help={<Trans i18nKey="account.profile.title.description" />}
+                          placeholder={t('account.profile.title.placeholder')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
                         />
                       )}
                     </Field>
-                  </Grid>
-
-                  {/* <Grid item xs={12} sm={6}>
-              <Field name="company">
-                {props => (
-                  <TextField
-                    fullWidth
-                    margin="none"
-                    label={<Trans i18nKey="account.profile.company" />}
-                    {...fieldToTextField(props)}
-                  />
-                )}
-              </Field>
-            </Grid> */}
-
-                  <Grid item xs={12} sm={6}>
                     <Field name="phone">
                       {props => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          size="small"
-                          variant="outlined"
+                        <PanelField
                           label={<Trans i18nKey="account.profile.phone" />}
-                          {...fieldToTextField(props)}
+                          help={<Trans i18nKey="account.profile.phone.description" />}
+                          placeholder={t('account.profile.phone.placeholder')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
                         />
                       )}
                     </Field>
-                  </Grid>
-                </Grid>
+                  </Panel>
 
-                <Typography variant="h5" className={classes.sectionTitle}>
-                  <Trans i18nKey="account.profile.section.myPreferences" />
-                </Typography>
-
-                <Grid container spacing={3}>
-                  <Grid item xs={12} sm={6}>
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="account.profile.section.preferences" />} />
                     <Field name="language">
                       {props => (
-                        <TextField
-                          fullWidth
-                          select
-                          margin="none"
-                          size="small"
-                          variant="outlined"
-                          label={
-                            <Trans i18nKey="account.profile.language" />
+                        <PanelField
+                          label={<Trans i18nKey="account.profile.language" />}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              select
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            >
+                              <MenuItem value="">
+                                <em>
+                                  <Trans i18nKey="account.profile.language.auto" />
+                                </em>
+                              </MenuItem>
+                              <MenuItem value="en-us">
+                                <Trans i18nKey="account.profile.language.en-us" />
+                              </MenuItem>
+                              <MenuItem value="fr-fr">
+                                <Trans i18nKey="account.profile.language.fr-fr" />
+                              </MenuItem>
+                            </TextField>
                           }
-                          SelectProps={{ displayEmpty: true }}
-                          InputLabelProps={{ shrink: true }}
-                          {...fieldToTextField(props)}
-                        >
-                          <MenuItem value="">
-                            <em>
-                              <Trans i18nKey="account.profile.language.auto" />
-                            </em>
-                          </MenuItem>
-                          <MenuItem value="en-us">
-                            <Trans i18nKey="account.profile.language.en-us" />
-                          </MenuItem>
-                          <MenuItem value="fr-fr">
-                            <Trans i18nKey="account.profile.language.fr-fr" />
-                          </MenuItem>
-                        </TextField>
+                        />
                       )}
                     </Field>
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
                     <Field name="countryCode">
                       {props => (
-                        <TextField
-                          fullWidth
-                          select
-                          margin="none"
-                          size="small"
-                          variant="outlined"
-                          label={
-                            <Trans i18nKey="account.profile.country" />
+                        <PanelField
+                          label={<Trans i18nKey="account.profile.country" />}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              select
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              onChange={e => {
+                                props.form.handleChange(e)
+                                props.form.setFieldValue('timezone', '')
+                              }}
+                              helperText=""
+                            >
+                              <MenuItem value="">
+                                <em>
+                                  <Trans i18nKey="common.instructions.selectOption" />
+                                </em>
+                              </MenuItem>
+                              {countries.map(c => (
+                                <MenuItem key={`country-${c.id}`} value={c.id}>{c.name}</MenuItem>
+                              ))}
+                            </TextField>
                           }
-                          SelectProps={{ displayEmpty: true }}
-                          InputLabelProps={{ shrink: true }}
-                          {...fieldToTextField(props)}
-                          onChange={e => {
-                            props.form.handleChange(e)
-                            props.form.setFieldValue('timezone', '')
-                          }}
-
-                        >
-                          <MenuItem value="">
-                            <em>
-                              <Trans i18nKey="common.instructions.selectOption" />
-                            </em>
-                          </MenuItem>
-                          {countries.map(c => (
-                            <MenuItem key={`country-${c.id}`} value={c.id}>{c.name}</MenuItem>
-                          ))}
-                        </TextField>
+                        />
                       )}
                     </Field>
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
                     <Field name="timezone">
                       {props => (
-                        <TextField
-                          fullWidth
-                          select
-                          margin="none"
-                          size="small"
-                          variant="outlined"
-                          label={
-                            <Trans i18nKey="account.profile.timezone" />
+                        <PanelField
+                          label={<Trans i18nKey="account.profile.timezone" />}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              select
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            >
+                              <MenuItem value="">
+                                <em>
+                                  <Trans i18nKey="common.instructions.selectOption" />
+                                </em>
+                              </MenuItem>
+                              {getTimezones(values.countryCode).map(c => (
+                                <MenuItem key={`country-${c.name}`} value={c.name}>{c.name}</MenuItem>
+                              ))}
+                            </TextField>
                           }
-                          SelectProps={{ displayEmpty: true }}
-                          InputLabelProps={{ shrink: true }}
-                          {...fieldToTextField(props)}
-                        >
-                          <MenuItem value="">
-                            <em>
-                              <Trans i18nKey="common.instructions.selectOption" />
-                            </em>
-                          </MenuItem>
-                          {getTimezones(values.countryCode).map(c => (
-                            <MenuItem key={`country-${c.name}`} value={c.name}>{c.name}</MenuItem>
-                          ))}
-                        </TextField>
+                        />
                       )}
                     </Field>
+                  </Panel>
+
+                  <Grid container spacing={3}>
+                    <Grid item xs={12} className={classes.actionBar}>
+                      <Button
+                        color="primary"
+                        onClick={handleReset}
+                        className={classes.button}
+                        disabled={!dirty || isSubmitting}
+                      >
+                        <Trans i18nKey="common.actions.reset" />
+                      </Button>
+                      <Button
+                        type="submit"
+                        variant="contained"
+                        color="primary"
+                        className={classes.button}
+                        busy={isSubmitting}
+                        disabled={!isValid || !dirty}
+                      >
+                        <Trans i18nKey="common.actions.save" />
+                      </Button>
+                    </Grid>
                   </Grid>
-                  <Grid item xs={12} className={classes.actionBar}>
-                    <Button
-                      color="primary"
-                      onClick={handleReset}
-                      className={classes.button}
-                      disabled={!dirty || isSubmitting}
-                    >
-                      <Trans i18nKey="common.actions.reset" />
-                    </Button>
-                    <Button
-                      type="submit"
-                      variant="contained"
-                      color="primary"
-                      className={classes.button}
-                      busy={isSubmitting}
-                      disabled={!isValid || !dirty}
-                    >
-                      <Trans i18nKey="common.actions.save" />
-                    </Button>
-                  </Grid>
-                </Grid>
-              </Form>
-            )}
-          </Formik>
+                </Form>
+              )}
+            </Formik>
+          </ErrorBoundary>
         </div>
       )}
     </Observer>

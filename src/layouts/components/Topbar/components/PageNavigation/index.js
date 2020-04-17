@@ -3,7 +3,7 @@
  */
 
 import React from 'react'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import Button from '@material-ui/core/Button'
 import { matchPath, NavLink } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
@@ -77,7 +77,7 @@ function PageNavigation({ className, classes, ...rest }) {
   return (
     <div className={classnames(classes.root, className)} {...rest}>
       {/* <Button component={AdapterNavLink} to="/dashboard" classes={{root: classes.button, label: classes.label}}>
-        <FormattedMessage id="navigation.dashboard" />
+        <Trans i18nKey="navigation.dashboard" />
       </Button> */}
       <Button
         component={AdapterNavLink}
@@ -85,14 +85,14 @@ function PageNavigation({ className, classes, ...rest }) {
         isActive={isProjectsTabActive}
         classes={{ root: classes.button, label: classes.label }}
       >
-        <FormattedMessage id="navigation.projects" />
+        <Trans i18nKey="navigation.projects" />
       </Button>
       <Button
         component={AdapterNavLink}
         to="/reports"
         classes={{ root: classes.button, label: classes.label }}
       >
-        <FormattedMessage id="navigation.reports" />
+        <Trans i18nKey="navigation.reports" />
       </Button>
     </div>
   )

@@ -1,22 +1,22 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import Typography from '@material-ui/core/Typography'
 import { makeStyles } from '@material-ui/core/styles'
-import Button from 'components/Button'
-import { Trans } from 'react-i18next'
-import { Paper, Toolbar } from '@material-ui/core'
-import AddIcon from '@material-ui/icons/Add'
+import { Trans, useTranslation } from 'react-i18next'
+import { TextField, InputAdornment, IconButton } from '@material-ui/core'
+import { fieldToPanelField, fieldToTextField } from 'core/helpers/form'
+import KeyboardReturnIcon from '@material-ui/icons/KeyboardReturn'
+import { Panel, PanelHeader, PanelAlert, PanelField, PanelItem } from 'components/Panel'
+import { Field, Formik, Form } from 'formik'
+import ErrorBoundary from 'components/ErrorBoundary'
+import Loader from 'components/Loader'
 import EmailList from './EmailList'
-import AddEmailDialog, { openDialog } from './AddEmailDialog'
 
 const useStyles = makeStyles(theme => ({
   sectionTitle: {
-    marginBottom: theme.spacing(2),
-    '&:not(:first-child)': {
-      marginTop: theme.spacing(6),
-    },
+    margin: theme.spacing(3.5, 0),
   },
   toolbar: {
     margin: theme.spacing(1, 0),
@@ -28,30 +28,39 @@ const useStyles = makeStyles(theme => ({
     marginTop: theme.spacing(2),
   },
   content: theme.mixins.gutters({
-    paddingTop: 25,
     paddingBottom: 25,
+    position: 'relative',
   }),
 }))
 
 function EmailAddresses({ emails, getEmails, addEmail }) {
   const classes = useStyles()
-
+  const { t } = useTranslation()
+  const [error, setError] = useState(null)
+  const [loading, setLoading] = useState('')
   const loadData = useCallback(async () => {
-    await getEmails('me')
+    try {
+      setLoading('Loading emails')
+      await getEmails('me')
+    } catch (err) {
+      setError(err)
+    } finally {
+      setLoading('')
+    }
   }, [getEmails])
 
-  const handleAddEmail = useCallback(
-    () => {
-      openDialog({
-        value: '',
-        onConfirm: async v => {
-          await addEmail('me', v)
-          await getEmails('me')
-        },
-      })
-    },
-    [addEmail, getEmails],
-  )
+  const handleAddEmail = useCallback(async (values, { setSubmitting }) => {
+    try {
+      setSubmitting(false)
+      setLoading('Adding new email')
+      await addEmail('me', values.email)
+      await getEmails('me')
+    } catch (err) {
+      setError(err)
+    } finally {
+      setLoading('')
+    }
+  }, [addEmail, getEmails])
 
   useEffect(() => {
     loadData()
@@ -61,27 +70,61 @@ function EmailAddresses({ emails, getEmails, addEmail }) {
     <Observer>
       {() => (
         <div className={classes.content}>
-          <Typography variant="h6" className={classes.sectionTitle}>
-            <Trans i18nKey="account.profile.section.emailAddresses" />
-          </Typography>
-          <Typography variant="body1">
-            <Trans i18nKey="account.profile.emailAddresses.description" />
-          </Typography>
-          <Toolbar disableGutters className={classes.toolbar}>
-            <span style={{ flex: 1 }} />
-            <Button
-              color="primary"
-              variant="contained"
-              startIcon={<AddIcon />}
-              onClick={handleAddEmail}
+          {loading && <Loader content={loading} backdrop />}
+          <ErrorBoundary error={error}>
+            <Typography variant="h5" className={classes.sectionTitle}>
+              <Trans i18nKey="account.emails.section.emailAddresses" />
+            </Typography>
+            <Panel variant="outlined">
+              <PanelHeader title={<Trans i18nKey="account.emails.section.emailAddresses" />} />
+              <PanelAlert type="info"><Trans i18nKey="account.emails.description" /></PanelAlert>
+              <PanelItem disablePadding>
+                <EmailList emails={emails} />
+              </PanelItem>
+            </Panel>
+
+            <Formik
+              initialValues={{ email: '' }}
+              onSubmit={handleAddEmail}
             >
-              <Trans>Add Email</Trans>
-            </Button>
-          </Toolbar>
-          <Paper>
-            <EmailList emails={emails} />
-          </Paper>
-          <AddEmailDialog />
+              {({ handleSubmit }) => (
+                <Form>
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="account.emails.section.addEmail" />} />
+                    <Field name="email">
+                      {props => (
+                        <PanelField
+                          label={<Trans i18nKey="account.emails.email.name" />}
+                          help={<Trans i18nKey="account.emails.email.name.description" />}
+                          placeholder={t('account.emails.email.name.placeholder')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              InputProps={{
+                                endAdornment: (
+                                  <InputAdornment position="end" disableTypography>
+                                    <IconButton onClick={handleSubmit}>
+                                      <KeyboardReturnIcon />
+                                    </IconButton>
+                                  </InputAdornment>
+                                ),
+                              }}
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                  </Panel>
+                </Form>
+              )}
+            </Formik>
+          </ErrorBoundary>
         </div>
       )}
     </Observer>

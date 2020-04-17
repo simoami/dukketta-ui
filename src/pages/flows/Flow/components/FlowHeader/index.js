@@ -5,7 +5,7 @@ import { withStyles } from '@material-ui/core/styles'
 // Components
 import Typography from '@material-ui/core/Typography'
 import FlowLabel from 'components/FlowLabel'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 
 const styles = theme => ({
   root: theme.mixins.gutters({
@@ -79,7 +79,7 @@ class FlowHeader extends React.Component {
                   className={classes.icon}
                 />
                 <Typography variant="body2" className={classes.iconLabel}>
-                  <FormattedMessage id={`flows.common.type.${flow.type}`} />
+                  <Trans i18nKey={`flows.common.type.${flow.type}`} />
                 </Typography>
               </div>
               <Typography variant="h6">{flow.name}</Typography>

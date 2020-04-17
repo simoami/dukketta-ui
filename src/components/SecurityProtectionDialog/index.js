@@ -6,7 +6,7 @@ import DialogContent from '@material-ui/core/DialogContent'
 import DialogTitle from '@material-ui/core/DialogTitle'
 import Button from '@material-ui/core/Button'
 import Typography from '@material-ui/core/Typography'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 
 const SecurityProtectionDialog = ({ open, onClose }) => {
   return (
@@ -29,7 +29,7 @@ const SecurityProtectionDialog = ({ open, onClose }) => {
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} color="primary" autoFocus>
-          <FormattedMessage id="common.actions.ok" />
+          <Trans i18nKey="common.actions.ok" />
         </Button>
       </DialogActions>
     </Dialog>

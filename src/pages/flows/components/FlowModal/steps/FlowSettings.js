@@ -6,7 +6,7 @@ import { inject, Observer } from 'mobx-react'
 import { Field } from 'formik'
 import { fieldToTextField } from 'core/helpers/form'
 // Components
-import { FormattedMessage, injectIntl } from 'react-intl'
+import { Trans, useTranslation } from 'react-i18next'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
 import Typography from '@material-ui/core/Typography'
@@ -53,10 +53,9 @@ const FlowSettings = ({
   setFieldValue,
   viewStore,
   flowStore,
-  intl,
 }) => {
   const classes = useStyles()
-
+  const { t } = useTranslation()
   const filterPLCategories = option => {
     return (
       option.flowType.split(',').includes(flow.type) &&
@@ -150,20 +149,20 @@ const FlowSettings = ({
     .map(v => {
       return {
         ...v,
-        label: <FormattedMessage id={`flows.common.profitLoss.${v.id}`} />,
+        label: <Trans i18nKey={`flows.common.profitLoss.${v.id}`} />,
         disabled: !filterPLCategories(v),
       }
     })
   const cfOptions = flowStore.cashFlowOptions.map(v => {
     return {
       ...v,
-      label: <FormattedMessage id={`flows.common.cashFlow.${v.id}`} />,
+      label: <Trans i18nKey={`flows.common.cashFlow.${v.id}`} />,
     }
   })
   const bsOptions = flowStore.balanceSheetOptions.map(v => {
     return {
       ...v,
-      label: <FormattedMessage id={`flows.common.balanceSheet.${v.id}`} />,
+      label: <Trans i18nKey={`flows.common.balanceSheet.${v.id}`} />,
     }
   })
   const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(
@@ -184,10 +183,8 @@ const FlowSettings = ({
                   <TextField
                     fullWidth
                     margin="none"
-                    label={<FormattedMessage id="common.labels.name" />}
-                    placeholder={intl.formatMessage({
-                      id: 'common.instructions.provideName',
-                    })}
+                    label={<Trans i18nKey="common.labels.name" />}
+                    placeholder={t('common.instructions.provideName')}
                     {...fieldToTextField(props)}
                   />
                 )}
@@ -202,10 +199,8 @@ const FlowSettings = ({
                     multiline
                     rowsMax={4}
                     margin="none"
-                    label={<FormattedMessage id="common.labels.description" />}
-                    placeholder={intl.formatMessage({
-                      id: 'common.instructions.provideDescription',
-                    })}
+                    label={<Trans i18nKey="common.labels.description" />}
+                    placeholder={t('common.instructions.provideDescription')}
                     {...fieldToTextField(props)}
                   />
                 )}
@@ -215,7 +210,7 @@ const FlowSettings = ({
             <Grid item xs={12} sm={6}>
               <FormControl>
                 <InputLabel shrink>
-                  <FormattedMessage id="flows.common.type.label" />
+                  <Trans i18nKey="flows.common.type.label" />
                 </InputLabel>
               </FormControl>
               <FlowLabel type={flow.type} />
@@ -231,7 +226,7 @@ const FlowSettings = ({
                     select
                     SelectProps={{ displayEmpty: true }}
                     InputLabelProps={{ shrink: true }}
-                    label={<FormattedMessage id="common.labels.group" />}
+                    label={<Trans i18nKey="common.labels.group" />}
                     {...fieldToTextField(props, { disabled: !groups.length })}
                   >
                     {groups.map(option => (
@@ -242,7 +237,7 @@ const FlowSettings = ({
                     {!groups.length && (
                       <MenuItem value="">
                         <em>
-                          <FormattedMessage id="flows.addFlow.settings.noGroups" />
+                          <Trans i18nKey="flows.addFlow.settings.noGroups" />
                         </em>
                       </MenuItem>
                     )}
@@ -253,15 +248,13 @@ const FlowSettings = ({
               <IconButton
                 className={classes.actionButton}
                 color="inherit"
-                aria-label={intl.formatMessage({
-                  id: 'flows.addFlow.settings.addGroup',
-                })}
+                aria-label={t('flows.addFlow.settings.addGroup')}
                 onClick={viewStore.toggleCreateGroupDialog}
               >
                 <Tooltip
                   placement="top"
                   title={
-                    <FormattedMessage id="flows.addFlow.settings.addGroup" />
+                    <Trans i18nKey="flows.addFlow.settings.addGroup" />
                   }
                 >
                   <CreateNewFolderIcon />
@@ -276,11 +269,11 @@ const FlowSettings = ({
             {/* Row 1 */}
             <Grid item xs={12} className={classes.fsLabel}>
               <Typography variant="subtitle1">
-                <FormattedMessage id="flows.common.cashFlow.label" />
+                <Trans i18nKey="flows.common.cashFlow.label" />
                 <HelpIcon
                   placement="right"
                   text={
-                    <FormattedMessage id="flows.common.cashFlow.definition" />
+                    <Trans i18nKey="flows.common.cashFlow.definition" />
                   }
                 />
               </Typography>
@@ -301,11 +294,11 @@ const FlowSettings = ({
             {/* Row 3 */}
             <Grid item xs={12} className={classes.fsLabel}>
               <Typography variant="subtitle1">
-                <FormattedMessage id="flows.common.balanceSheet.label" />
+                <Trans i18nKey="flows.common.balanceSheet.label" />
                 <HelpIcon
                   placement="right"
                   text={
-                    <FormattedMessage id="flows.common.balanceSheet.definition" />
+                    <Trans i18nKey="flows.common.balanceSheet.definition" />
                   }
                 />
               </Typography>
@@ -329,11 +322,9 @@ const FlowSettings = ({
                     SelectProps={{ displayEmpty: true }}
                     InputLabelProps={{ shrink: true }}
                     label={
-                      <FormattedMessage id="flows.common.subcategory.label" />
+                      <Trans i18nKey="flows.common.subcategory.label" />
                     }
-                    placeholder={intl.formatMessage({
-                      id: 'common.instructions.selectOption',
-                    })}
+                    placeholder={t('common.instructions.selectOption')}
                     {...fieldToTextField(props, {
                       disabled: disableBSEdit || !bsSubOptions.length,
                     })}
@@ -352,7 +343,7 @@ const FlowSettings = ({
                     {!bsSubOptions.length && (
                       <MenuItem value="">
                         <em>
-                          <FormattedMessage id="flows.addFlow.settings.noOptions" />
+                          <Trans i18nKey="flows.addFlow.settings.noOptions" />
                         </em>
                       </MenuItem>
                     )}
@@ -364,11 +355,11 @@ const FlowSettings = ({
             {/* Row 5 */}
             <Grid item xs={12} className={classes.fsLabel}>
               <Typography variant="subtitle1">
-                <FormattedMessage id="flows.common.profitLoss.label" />
+                <Trans i18nKey="flows.common.profitLoss.label" />
                 <HelpIcon
                   placement="right"
                   text={
-                    <FormattedMessage id="flows.common.profitLoss.definition" />
+                    <Trans i18nKey="flows.common.profitLoss.definition" />
                   }
                 />
               </Typography>
@@ -395,11 +386,9 @@ const FlowSettings = ({
                     SelectProps={{ displayEmpty: true }}
                     InputLabelProps={{ shrink: true }}
                     label={
-                      <FormattedMessage id="flows.common.subcategory.label" />
+                      <Trans i18nKey="flows.common.subcategory.label" />
                     }
-                    placeholder={intl.formatMessage({
-                      id: 'common.instructions.selectOption',
-                    })}
+                    placeholder={t('common.instructions.selectOption')}
                     {...fieldToTextField(props, {
                       disabled: disablePLEdit || !plSubOptions.length,
                     })}
@@ -417,7 +406,7 @@ const FlowSettings = ({
                     {!plSubOptions.length && (
                       <MenuItem value="">
                         <em>
-                          <FormattedMessage id="flows.addFlow.settings.noOptions" />
+                          <Trans i18nKey="flows.addFlow.settings.noOptions" />
                         </em>
                       </MenuItem>
                     )}
@@ -438,7 +427,6 @@ FlowSettings.propTypes = {
   setFieldValue: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,
   flowStore: PropTypes.object.isRequired,
-  intl: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
@@ -449,5 +437,4 @@ const mapStateToProps = stores => ({
 
 export default compose(
   inject(mapStateToProps),
-  injectIntl
 )(FlowSettings)

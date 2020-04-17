@@ -1,7 +1,7 @@
 import React from 'react'
 // import PropTypes from 'prop-types'
 import Helmet from 'react-helmet'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
@@ -27,8 +27,8 @@ const useStyles = makeStyles(theme => ({
 }))
 
 const emptyStateProps = {
-  header: <FormattedMessage id="account.setup.step1.title" />,
-  description: <FormattedMessage id="account.setup.step1.description" />,
+  header: <Trans i18nKey="account.setup.step1.title" />,
+  description: <Trans i18nKey="account.setup.step1.description" />,
   image: <CongratsImage />,
   imageWidth: 167,
   imageHeight: 91,

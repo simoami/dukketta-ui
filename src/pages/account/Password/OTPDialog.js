@@ -62,7 +62,7 @@ const OTPDialog = ({ open, qrCode, secret, onSubmit, onClose, ...props }) => {
             <DialogContent className={classes.content}>
               <Grid container spacing={2}>
                 <Grid item xs={12}>
-                  <Typography variant="body1"><Trans i18nKey="account.password.section.2fa.otp.summary" /></Typography>
+                  <Typography variant="body1"><Trans i18nKey="account.security.section.2fa.otp.summary" /></Typography>
                 </Grid>
                 <Grid item xs={12} className={classes.qrCode}>
                   <img alt="QR code" src={qrCode} />
@@ -70,7 +70,7 @@ const OTPDialog = ({ open, qrCode, secret, onSubmit, onClose, ...props }) => {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography variant="body1">
-                    <Trans i18nKey="account.password.section.2fa.otp.code.instructions" />
+                    <Trans i18nKey="account.security.section.2fa.otp.code.instructions" />
                   </Typography>
                   <Field name="verificationCode">
                     {props => (
@@ -82,7 +82,7 @@ const OTPDialog = ({ open, qrCode, secret, onSubmit, onClose, ...props }) => {
                         margin="normal"
                         type="number"
                         autoComplete="one-time-code"
-                        placeholder={t('account.password.section.2fa.otp.code.placeholder')}
+                        placeholder={t('account.security.section.2fa.otp.code.placeholder')}
                         {...fieldToTextField(props)}
                       />
                     )}
@@ -96,7 +96,7 @@ const OTPDialog = ({ open, qrCode, secret, onSubmit, onClose, ...props }) => {
                     busy={isSubmitting}
                     disabled={!isValid || !dirty}
                   >
-                    <Trans i18nKey="account.password.section.2fa.action.enable" />
+                    <Trans i18nKey="account.security.section.2fa.action.enable" />
                   </Button>
                 </Grid>
               </Grid>

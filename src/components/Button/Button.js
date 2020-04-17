@@ -110,7 +110,7 @@ const useStyles = makeStyles(theme => ({
 function capitalize(str) {
   return str[0].toUpperCase() + str.substring(1).toLowerCase()
 }
-function Button({
+const Button = React.forwardRef(({
   children,
   busy = false,
   busyLabel,
@@ -121,7 +121,7 @@ function Button({
   destructive,
   onClick,
   ...rest
-}) {
+}, ref) => {
   const classes = useStyles()
 
   const startIcon = startIconProp && (
@@ -143,6 +143,7 @@ function Button({
 
   return (
     <MuiButton
+      ref={ref}
       // disabled={busy}
       variant={variant}
       disableRipple={busy}
@@ -174,7 +175,10 @@ function Button({
       </div>
     </MuiButton>
   )
-}
+})
+
+Button.displayName = MuiButton.displayName
+Button.muiName = MuiButton.muiName
 
 Button.propTypes = {
   busy: PropTypes.bool,

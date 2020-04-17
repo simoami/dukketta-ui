@@ -116,7 +116,9 @@ const EmptyState = ({
           [classes.narrowImage]: isNarrow,
           [classes.wideImage]: !isNarrow,
         })}
-        size={80}
+        disableShrink
+        size={48}
+        thickness={2}
       />
     )
   }

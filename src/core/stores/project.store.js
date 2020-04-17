@@ -152,6 +152,18 @@ export default class ProjectStore {
   };
 
   @action
+  transferProject = async (project, targetMembershipId) => {
+    try {
+      await ProjectService.transferProject(project.id, targetMembershipId)
+      notifyInfo('Project transfer requested')
+      return project
+    } catch (err) {
+      notifyError(extractError(err))
+      throw err
+    }
+  };
+
+  @action
   destroy = async item => {
     this.busy = true
     this.error = null

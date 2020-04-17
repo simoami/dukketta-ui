@@ -1,7 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
-import { FormattedMessage } from 'react-intl'
 import { Field, Form, Formik } from 'formik'
 import { fieldToTextField } from 'core/helpers/form'
 import TextField from '@material-ui/core/TextField'
@@ -11,6 +10,7 @@ import DialogContent from '@material-ui/core/DialogContent'
 import DialogContentText from '@material-ui/core/DialogContentText'
 import DialogActions from '@material-ui/core/DialogActions'
 import DialogTitle from '@material-ui/core/DialogTitle'
+import { Trans } from 'react-i18next'
 
 const FieldDialog = ({
   open,
@@ -68,7 +68,7 @@ const FieldDialog = ({
 
             <DialogActions>
               <Button onClick={onClose} color="primary">
-                <FormattedMessage id="common.actions.cancel" />
+                <Trans i18nKey="common.actions.cancel" />
               </Button>
               <Button
                 type="submit"
@@ -102,7 +102,7 @@ FieldDialog.defaultProps = {
   open: false,
   fieldTitle: '',
   fieldType: 'text',
-  confirmLabel: <FormattedMessage id="common.actions.confirm" />,
+  confirmLabel: <Trans i18nKey="common.actions.confirm" />,
   fieldValue: 'Untitled',
 }
 

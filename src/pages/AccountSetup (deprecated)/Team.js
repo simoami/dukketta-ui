@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import Helmet from 'react-helmet'
 import { Redirect } from 'react-router-dom'
 import { Field, Form, Formik } from 'formik'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
@@ -60,7 +60,7 @@ const Profile = () => {
               className={classes.container}
             >
               <Grid item xs={12}>
-                <Typography variant="h5" paragraph><FormattedMessage id="account.setup.step3.title" /></Typography>
+                <Typography variant="h5" paragraph><Trans i18nKey="account.setup.step3.title" /></Typography>
               </Grid>
               <Grid item xs={12}>
                 <Field name="emails">
@@ -68,7 +68,7 @@ const Profile = () => {
                     <RecipientField
                       fullWidth
                       label={
-                        <FormattedMessage id="account.setup.step3.emailAddress" />
+                        <Trans i18nKey="account.setup.step3.emailAddress" />
                       }
                       placeholder="Teammateʼs email"
                       InputLabelProps={{
@@ -87,7 +87,7 @@ const Profile = () => {
                   type="submit"
                   disabled={!isValid || !dirty || isSubmitting}
                 >
-                  <FormattedMessage id="common.actions.continue" />
+                  <Trans i18nKey="common.actions.continue" />
                 </Button>
               </Grid>
 

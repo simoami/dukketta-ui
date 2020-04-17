@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { inject, observer } from 'mobx-react'
 import { Link, Redirect } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 // Components
 import Paper from '@material-ui/core/Paper'
 import TextField from '@material-ui/core/TextField'
@@ -55,17 +55,17 @@ class SignupPage extends React.Component {
       nameError: null,
     }
     if (!user.email) {
-      newState.emailError = <FormattedMessage id="common.instructions.valueRequired" />
+      newState.emailError = <Trans i18nKey="common.instructions.valueRequired" />
     } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(user.email)) {
       newState.emailError = 'Invalid email address'
     }
     if (!user.password) {
-      newState.passwordError = <FormattedMessage id="common.instructions.valueRequired" />
+      newState.passwordError = <Trans i18nKey="common.instructions.valueRequired" />
     } else if (!this.validPassword) {
       newState.passwordError = 'Weak password. Must contain at least 6 characters, one or more uppercase, one or more lowercase, one or more numeric'
     }
     if (!user.name) {
-      newState.nameError = <FormattedMessage id="common.instructions.valueRequired" />
+      newState.nameError = <Trans i18nKey="common.instructions.valueRequired" />
     }
     this.setState(newState)
     return !newState.emailError && !newState.passwordError && !newState.nameError

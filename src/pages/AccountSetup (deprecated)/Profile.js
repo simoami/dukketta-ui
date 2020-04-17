@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import Helmet from 'react-helmet'
 import { Redirect } from 'react-router-dom'
 import { Field, Form, Formik } from 'formik'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
@@ -70,11 +70,11 @@ const Profile = () => {
               className={classes.container}
             >
               <Grid item xs={12}>
-                <Typography variant="h5" paragraph><FormattedMessage id="account.setup.step2.title" /></Typography>
+                <Typography variant="h5" paragraph><Trans i18nKey="account.setup.step2.title" /></Typography>
                 <Typography variant="body1">
                   {isJoinByInvite
-                    ? <FormattedMessage id="account.setup.step2.summary.joinInvite" values={{ email: accountEmail }} />
-                    : <FormattedMessage id="account.setup.step2.summary.setupAccount" values={{ email: accountEmail }} />}
+                    ? <Trans i18nKey="account.setup.step2.summary.joinInvite" values={{ email: accountEmail }} />
+                    : <Trans i18nKey="account.setup.step2.summary.setupAccount" values={{ email: accountEmail }} />}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
@@ -92,12 +92,12 @@ const Profile = () => {
                         <>
                           <Typography component="a" href="#" variant="body2">
                             <label htmlFor={props.field.name}>
-                              <FormattedMessage id="account.setup.step2.uploadAvatar" />
+                              <Trans i18nKey="account.setup.step2.uploadAvatar" />
                             </label>
                           </Typography>
                           <br />
                           <Typography variant="caption">
-                            <FormattedMessage id="account.setup.step2.uploadAvatar.description" />
+                            <Trans i18nKey="account.setup.step2.uploadAvatar.description" />
                           </Typography>
                         </>
                       }
@@ -112,7 +112,7 @@ const Profile = () => {
                       fullWidth
                       margin="none"
                       label={
-                        <FormattedMessage id="account.setup.step2.name" />
+                        <Trans i18nKey="account.setup.step2.name" />
                       }
                       {...fieldToTextField(props)}
                     />
@@ -134,7 +134,7 @@ const Profile = () => {
                           margin="none"
                           type="password"
                           label={
-                            <FormattedMessage id="account.setup.step2.password" />
+                            <Trans i18nKey="account.setup.step2.password" />
                           }
                           helperText="We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"
                           InputProps={{
@@ -159,7 +159,7 @@ const Profile = () => {
                   type="submit"
                   disabled={!isValid || !dirty || isSubmitting}
                 >
-                  <FormattedMessage id="common.actions.continue" />
+                  <Trans i18nKey="common.actions.continue" />
                 </Button>
               </Grid>
 

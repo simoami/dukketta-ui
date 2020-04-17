@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { makeStyles } from '@material-ui/core/styles'
 import { Field, Form, Formik } from 'formik'
 import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
@@ -26,7 +26,7 @@ const useStyles = makeStyles(theme => ({
     marginBottom: theme.spacing(1 / 2),
   },
   sectionTitle: {
-    marginTop: theme.spacing(2),
+    margin: theme.spacing(3.5, 0),
   },
 }))
 
@@ -88,6 +88,8 @@ const EntityModal = ({
                             fullWidth
                             autoFocus
                             margin="none"
+                            size="small"
+                            variant="outlined"
                             label="Name"
                             placeholder="Give the entity a name"
                             {...fieldToTextField(props)}
@@ -100,9 +102,11 @@ const EntityModal = ({
                         {props => (
                           <TextField
                             fullWidth
+                            margin="none"
+                            size="small"
+                            variant="outlined"
                             multiline
                             rowsMax={4}
-                            margin="none"
                             label="Description"
                             placeholder="Optionally give a description"
                             {...fieldToTextField(props)}
@@ -113,12 +117,12 @@ const EntityModal = ({
                   </Grid>
                   {isNew && (
                     <Typography variant="h6" className={classes.sectionTitle}>
-                      <FormattedMessage id="common.labels.options" />
+                      <Trans i18nKey="common.labels.options" />
                     </Typography>
                   )}
                   {isNew && (
                     <Grid container spacing={3}>
-                      <Grid item xs={12} md={6}>
+                      <Grid item xs={12}>
                         <Field name="createDefaultGroup">
                           {props => (
                             <FormControlLabel
@@ -126,7 +130,7 @@ const EntityModal = ({
                               value="true"
                               control={<Checkbox {...fieldToCheckbox(props)} />}
                               label={
-                                <FormattedMessage id="projects.addEntity.defaultGroup" />
+                                <Trans i18nKey="projects.addEntity.defaultGroup" />
                               }
                             />
                           )}
@@ -141,7 +145,7 @@ const EntityModal = ({
                     onClick={viewStore.toggleCreateEntityDialog}
                     disabled={isSubmitting}
                   >
-                    <FormattedMessage id="common.actions.cancel" />
+                    <Trans i18nKey="common.actions.cancel" />
                   </Button>
                   <Button
                     variant="contained"
@@ -152,10 +156,10 @@ const EntityModal = ({
                   >
                     {isNew
                       ? (
-                        <FormattedMessage id="common.actions.create" />
+                        <Trans i18nKey="common.actions.create" />
                       )
                       : (
-                        <FormattedMessage id="common.actions.save" />
+                        <Trans i18nKey="common.actions.save" />
                       )}
                   </Button>
                 </DialogActions>

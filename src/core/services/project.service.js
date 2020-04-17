@@ -31,6 +31,10 @@ export function updateVisibility(data) {
   })
 }
 
+export function transferProject(id, membershipId) {
+  return ApiService.put(`/projects/${id}/transfer/${membershipId}`)
+}
+
 export function addMembers(id, membershipIds) {
   return ApiService.post(`/projects/${id}/memberships`, { membershipIds })
 }

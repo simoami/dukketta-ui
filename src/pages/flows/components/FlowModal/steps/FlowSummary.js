@@ -2,7 +2,6 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 // Components
-import { FormattedMessage } from 'react-intl'
 import Grid from '@material-ui/core/Grid'
 import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
@@ -10,6 +9,7 @@ import FormLabel from '@material-ui/core/FormLabel'
 import FlowLabel from 'components/FlowLabel'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
+import { Trans } from 'react-i18next'
 
 const useStyles = makeStyles(() => ({
   predefinedFlow: {
@@ -60,20 +60,18 @@ const FlowSummary = ({ values, groups }) => {
           </Grid>
           <Grid item xs={12} md={6}>
             <FormLabel>
-              <FormattedMessage id="flows.common.cashFlow.label" />
+              <Trans i18nKey="flows.common.cashFlow.label" />
             </FormLabel>
             <Typography variant="body1">
-              <FormattedMessage id={`flows.common.cashFlow.${flow.cashFlow}`} />
+              <Trans i18nKey={`flows.common.cashFlow.${flow.cashFlow}`} />
             </Typography>
           </Grid>
           <Grid item xs={12} md={6}>
             <FormLabel>
-              <FormattedMessage id="flows.common.profitLoss.label" />
+              <Trans i18nKey="flows.common.profitLoss.label" />
             </FormLabel>
             <Typography variant="body1">
-              <FormattedMessage
-                id={`flows.common.profitLoss.${flow.profitLoss}`}
-              />
+              <Trans i18nKey={`flows.common.profitLoss.${flow.profitLoss}`} />
               {flow.profitLossSubcategory
                 ? ` > ${flow.profitLossSubcategory}`
                 : ''}
@@ -81,12 +79,10 @@ const FlowSummary = ({ values, groups }) => {
           </Grid>
           <Grid item xs={12} md={6}>
             <FormLabel>
-              <FormattedMessage id="flows.common.balanceSheet.label" />
+              <Trans i18nKey="flows.common.balanceSheet.label" />
             </FormLabel>
             <Typography variant="body1">
-              <FormattedMessage
-                id={`flows.common.balanceSheet.${flow.balanceSheet}`}
-              />
+              <Trans i18nKey={`flows.common.balanceSheet.${flow.balanceSheet}`} />
               {flow.balanceSheetSubcategory
                 ? `> ${flow.balanceSheetSubcategory}`
                 : ''}

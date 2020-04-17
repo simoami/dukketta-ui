@@ -5,26 +5,28 @@ import { makeStyles, useTheme } from '@material-ui/core/styles'
 import { inject } from 'mobx-react'
 import { useMediaQuery } from '@material-ui/core'
 import SkipToContent from 'components/SkipToContent'
-import { Sidebar, Topbar } from '../components'
+import { Sidebar, Topbar, Footer } from '../components'
 import { navSection, settingsSection, moreSection } from '../components/Sidebar/sections'
 
 const useStyles = makeStyles(theme => ({
   root: {
-    paddingTop: 56,
-    height: 'calc(100% - 48px)',
+    marginTop: 56,
+    height: 'calc(100% - 56px)',
     display: 'flex',
     flexDirection: 'column',
+    overflowY: 'auto',
     backgroundColor: theme.palette.background.default,
     [theme.breakpoints.up('sm')]: {
-      paddingTop: 48,
+      marginTop: 48,
+      height: 'calc(100% - 48px)',
     },
   },
   shiftContent: {
     paddingLeft: 240,
   },
   content: {
-    flex: 1,
-    overflow: 'auto',
+    flex: '1 1 auto',
+    // overflow: 'auto',
   },
 }))
 
@@ -76,6 +78,7 @@ const Settings = props => {
         <main id="main-content" className={classes.content}>
           {children}
         </main>
+        <Footer />
       </div>
     </>
   )

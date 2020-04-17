@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { inject, observer } from 'mobx-react'
 import { compose } from 'recompose'
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import { omit } from 'core/helpers/common'
 import { FlowModalSchema } from 'core/helpers/validations'
 import Dialog from '@material-ui/core/Dialog'
@@ -60,7 +60,7 @@ const FlowModal = ({
         onSubmit={onSubmit}
       >
         <WizardStep
-          title={<FormattedMessage id="flows.addFlow.steps.selectSetting" />}
+          title={<Trans i18nKey="flows.addFlow.steps.selectSetting" />}
           fields={['selectedPreset', 'template', 'flow.type']}
           disableNextStepOnInvalid
         >
@@ -74,7 +74,7 @@ const FlowModal = ({
         </WizardStep>
 
         <WizardStep
-          title={<FormattedMessage id="flows.addFlow.steps.configure" />}
+          title={<Trans i18nKey="flows.addFlow.steps.configure" />}
           fields={[
             'flow.name',
             'flow.description',
@@ -92,7 +92,7 @@ const FlowModal = ({
         </WizardStep>
 
         <WizardStep
-          title={<FormattedMessage id="flows.addFlow.steps.review" />}
+          title={<Trans i18nKey="flows.addFlow.steps.review" />}
         >
           {({ values }) => <FlowSummary values={values} />}
         </WizardStep>

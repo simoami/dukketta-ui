@@ -22,13 +22,10 @@ const useStyles = makeStyles(theme => ({
     display: 'flex',
     flexDirection: 'column',
   },
-  contentHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    paddingTop: theme.spacing(5),
-    paddingBototm: theme.spacing(2),
-    paddingLeft: theme.spacing(2),
-    paddingRight: theme.spacing(2),
+  backButton: {
+    position: 'absolute',
+    top: 24,
+    marginLeft: 16,
   },
   contentBody: {
     flexGrow: 1,
@@ -91,9 +88,6 @@ const useStyles = makeStyles(theme => ({
   },
   bio: {
     color: theme.palette.common.white,
-  },
-  iconButton: {
-    fontSize: theme.typography.pxToRem(32),
   },
 }))
 
@@ -158,7 +152,7 @@ const Brand = ({ children, history, viewStore }) => {
                   <QuoteSymbolImage className={classes.quoteImage} />
                   <Typography
                     className={classes.quoteText}
-                    variant="h5"
+                    variant="h6"
                   >
                     {quote.message}
                   </Typography>
@@ -185,11 +179,9 @@ const Brand = ({ children, history, viewStore }) => {
               lg={7}
               xs={12}
             >
-              <div className={classes.contentHeader}>
-                <IconButton onClick={handleBack}>
-                  <ArrowBackIcon className={classes.iconButton} />
-                </IconButton>
-              </div>
+              <IconButton onClick={handleBack} className={classes.backButton}>
+                <ArrowBackIcon style={{ fontSize: 28 }} />
+              </IconButton>
               <div className={classes.contentBody}>
                 {children}
               </div>

@@ -4,7 +4,7 @@ import { inject, observer } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
 import { darken } from '@material-ui/core/styles/colorManipulator'
 // Components
-import { FormattedMessage } from 'react-intl'
+import { Trans } from 'react-i18next'
 import Button from '@material-ui/core/Button'
 import { NavLink } from 'react-router-dom'
 import SettingsIcon from '@material-ui/icons/Settings'
@@ -194,14 +194,14 @@ class FlowTabs extends React.Component {
             exact
             className={classes.tab}
           >
-            <FormattedMessage id="flows.assumptions.title" />
+            <Trans i18nKey="flows.assumptions.title" />
           </Button>
           <Button
             component={AdapterNavLink}
             to={`${match.url}/output`}
             className={classes.tab}
           >
-            <FormattedMessage id="flows.output.title" />
+            <Trans i18nKey="flows.output.title" />
           </Button>
         </div>
         <Button
@@ -211,7 +211,7 @@ class FlowTabs extends React.Component {
         >
           <Tooltip
             placement="top"
-            title={<FormattedMessage id="flows.settings.title" />}
+            title={<Trans i18nKey="flows.settings.title" />}
           >
             <SettingsIcon />
           </Tooltip>

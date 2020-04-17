@@ -33,21 +33,21 @@ export const ProjectSchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required('Required'),
+    .required('Field is required'),
   description: Yup.string()
     .nullable()
     .default(''),
   startPeriod: Yup.string()
     .default(() => stringDateWithOffset(new Date(), 1))
-    .required('Required'),
+    .required('Field is required'),
   currency: Yup.string()
     .oneOf(['usd', 'eur'])
     .default('usd')
-    .required('Required'),
+    .required('Field is required'),
   forecastYears: Yup.number().typeError('Must be a number')
     .min(1)
     .default(1)
-    .required('Required'),
+    .required('Field is required'),
   fiscalStartMonth: Yup.number().typeError('Must be a number')
     .min(1)
     .max(12)
@@ -60,13 +60,13 @@ export const ProjectTemplateSchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required('Required'),
+    .required('Field is required'),
   description: Yup.string()
     .nullable()
     .default(''),
   data: Yup.string(),
   shared: Yup.bool().default(false),
-  projectId: Yup.string().required('Required'),
+  projectId: Yup.string().required('Field is required'),
   userId: Yup.string(),
   organizationId: Yup.string(),
 }).noUnknown())
@@ -75,11 +75,11 @@ export const EntitySchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required('Required'),
+    .required('Field is required'),
   description: Yup.string()
     .nullable()
     .default(''),
-  projectId: Yup.string().required('Required'),
+  projectId: Yup.string().required('Field is required'),
   createDefaultGroup: Yup.bool().default(true),
 }).noUnknown())
 
@@ -160,22 +160,22 @@ export const FlowSchema = cache(() => Yup.object({
   id: Yup.string().nullable(),
   name: Yup.string()
     .default('')
-    .required('Required'),
+    .required('Field is required'),
   description: Yup.string()
     .nullable()
     .default(''),
   type: Yup.string()
     .oneOf(['inflow', 'outflow', 'loan'])
-    .required('Required'),
+    .required('Field is required'),
   cashFlow: Yup.string()
     .oneOf(['operating', 'investing', 'financing'])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required('Required')
+      return type === 'loan' ? schema.nullable() : schema.required('Field is required')
     }),
   profitLoss: Yup.string()
     .oneOf(['direct', 'indirect', 'taxes', 'dividends', 'none'])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required('Required')
+      return type === 'loan' ? schema.nullable() : schema.required('Field is required')
     }),
   profitLossSubcategory: Yup.string()
     .oneOf([
@@ -196,12 +196,12 @@ export const FlowSchema = cache(() => Yup.object({
       'depreciation',
     ])
     .when('profitLoss', (type, schema) => {
-      return type === 'none' ? schema.nullable() : schema.required('Required')
+      return type === 'none' ? schema.nullable() : schema.required('Field is required')
     }),
   balanceSheet: Yup.string()
     .oneOf(['assets', 'liabilities', 'equity'])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required('Required')
+      return type === 'loan' ? schema.nullable() : schema.required('Field is required')
     }),
   balanceSheetSubcategory: Yup.string()
     .oneOf([
@@ -223,7 +223,7 @@ export const FlowSchema = cache(() => Yup.object({
       'funding',
     ])
     .when('type', (type, schema) => {
-      return type === 'loan' ? schema.nullable() : schema.required('Required')
+      return type === 'loan' ? schema.nullable() : schema.required('Field is required')
     }),
   // TODO remove this prop. Not in use anywhere
   // assetUsefulLife: Yup.number().typeError('Must be a number')
@@ -233,10 +233,10 @@ export const FlowSchema = cache(() => Yup.object({
   sortOrder: Yup.number().typeError('Must be a number').default(0),
   source: Yup.string().oneOf(['system', 'custom', 'preset']),
   pricing: FlowPricingSchema().when('type', (type, schema) => {
-    return type === 'loan' ? schema.nullable() : schema.required('Required')
+    return type === 'loan' ? schema.nullable() : schema.required('Field is required')
   }),
   forecast: FlowForecastSchema().when('type', (type, schema) => {
-    return type === 'loan' ? schema.nullable() : schema.required('Required')
+    return type === 'loan' ? schema.nullable() : schema.required('Field is required')
   }),
   seasonality: Yup.array()
     .of(
@@ -246,13 +246,13 @@ export const FlowSchema = cache(() => Yup.object({
     )
     .nullable(),
   loanData: LoanDataSchema().when('type', (type, schema) => {
-    return type === 'loan' ? schema.required('Required') : schema.strip()
+    return type === 'loan' ? schema.required('Field is required') : schema.strip()
   }),
   groupId: Yup.string()
     // .nullable()
-    .required('Required'),
+    .required('Field is required'),
   userId: Yup.string().nullable(),
-  // .required('Required') // Backend should override userId with current user on create
+  // .required('Field is required') // Backend should override userId with current user on create
   project: Yup.object(),
   entity: Yup.object(),
   group: Yup.object(),
@@ -300,13 +300,13 @@ export const FlowModalSchema = cache(() => Yup.object({
 }))
 
 export const LoginSchema = cache(() => Yup.object({
-  email: Yup.string().required('Required'),
-  password: Yup.string().required('Required'),
+  email: Yup.string().required('Field is required'),
+  password: Yup.string().required('Field is required'),
 }).noUnknown())
 
 export const Login2FASchema = cache(() => Yup.object({
   code: Yup.string()
-    .required('Required')
+    .required('Field is required')
     .matches(/^[0-9]+$/, 'Must be only digits')
     .min(6, 'Must be exactly 6 digits')
     .max(6, 'Must be exactly 6 digits'),
@@ -317,18 +317,18 @@ export const RecoverPasswordSchema = cache(() => Yup.object({
 }).noUnknown())
 
 export const ResetPasswordSchema = cache(() => Yup.object({
-  newPassword: Yup.string().min(2).required('Required'),
+  newPassword: Yup.string().min(2).required('Field is required'),
   repeatNewPassword: Yup.string()
     .equalTo(
       Yup.ref('newPassword'),
       'Password does not match',
     )
-    .required('Required'),
+    .required('Field is required'),
 }).noUnknown())
 
 export const ProfileSchema = cache(() => Yup.object({
-  name: Yup.string().default('').required('Required'),
-  username: Yup.string().required('Required'),
+  name: Yup.string().default('').required('Field is required'),
+  username: Yup.string().required('Field is required'),
   title: Yup.string().default(''),
   phone: Yup.string().default(''),
   language: Yup.string().default('en-us'),
@@ -337,37 +337,37 @@ export const ProfileSchema = cache(() => Yup.object({
 }))
 
 export const SignupProfileSchema = cache(() => Yup.object({
-  email: Yup.string().email('Must be a valid email').required('Required'),
+  email: Yup.string().email('Must be a valid email').required('Field is required'),
   name: Yup.string()
     .default('')
-    .required('Required'),
+    .required('Field is required'),
   avatar: Yup.string().default(''),
-  password: Yup.string().min(8).required('Required'),
+  password: Yup.string().min(8).required('Field is required'),
 }).noUnknown())
 
 export const InviteMembersSchema = cache(() => Yup.object({
   recipients: Yup.array(
     Yup.object({
-      name: Yup.string().required('Required'),
-      email: Yup.string().email('Must be a valid email').required('Required'),
+      name: Yup.string().required('Field is required'),
+      email: Yup.string().email('Must be a valid email').required('Field is required'),
     })
   ).ensure().min(1),
-  role: Yup.string().default('member').required('Required'),
+  role: Yup.string().default('member').required('Field is required'),
   addToExistingProjects: Yup.bool().default(false),
   addToFutureProjects: Yup.bool().default(false),
 }).noUnknown())
 
 export const TransferOwnershipSchema = cache(() => Yup.object({
-  membershipId: Yup.string().required('Required'),
-  password: Yup.string().required('Required'),
+  membershipId: Yup.string().required('Field is required'),
+  password: Yup.string().required('Field is required'),
 }).noUnknown())
 
 export const AccountSetupMemberSchema = cache(() => Yup.object({
   name: Yup.string()
     .default('')
-    .required('Required'),
+    .required('Field is required'),
   avatar: Yup.string().default(''),
-  password: Yup.string().required('Required'),
+  password: Yup.string().required('Field is required'),
 }).noUnknown())
 
 export const AccountSetupTeamSchema = cache(() => Yup.object({
@@ -375,45 +375,45 @@ export const AccountSetupTeamSchema = cache(() => Yup.object({
 }).noUnknown())
 
 export const SetupOrgSchema = cache(() => Yup.object({
-  organizationName: Yup.string().default('').required('Required'),
+  organizationName: Yup.string().default('').required('Field is required'),
   subdomain: Yup.string(),
 }).noUnknown())
 
 export const ChangePasswordSchema = cache(() => Yup.object({
-  currentPassword: Yup.string().required('Required'),
-  newPassword: Yup.string().min(2).required('Required'),
+  currentPassword: Yup.string().required('Field is required'),
+  newPassword: Yup.string().min(2).required('Field is required'),
   repeatNewPassword: Yup.string()
     .equalTo(
       Yup.ref('newPassword'),
       'Password does not match',
     )
-    .required('Required'),
+    .required('Field is required'),
 }).noUnknown())
 
 export const OTPCodeSchema = cache(() => Yup.object({
   verificationCode: Yup.string()
-    .required('Required')
+    .required('Field is required')
     .matches(/^[0-9]+$/, 'Must be only digits')
     .min(5, 'Must be al least 5 digits'),
   // .test('len', 'Must be at least 5 digits', val => String(val).length >= 5),
 }).noUnknown())
 
 export const OrganizationSettingsSchema = cache(() => Yup.object({
-  name: Yup.string().default('').required('Required'),
-  subdomain: Yup.string().required('Required').default(false),
+  name: Yup.string().required('Field is required').default(''),
+  subdomain: Yup.string().required('Field is required').default(''),
+  forceTwoFactor: Yup.boolean().default(false),
   onlyAllowDomain: Yup.boolean().default(false),
   autoJoinDomain: Yup.boolean().default(false),
 }).noUnknown())
 
 export const ApiKeySchema = cache(() => Yup.object({
-  name: Yup.string().default('').required('Required'),
-  description: Yup.string().default(''),
+  name: Yup.string().default('').required('Field is required'),
   active: Yup.boolean().default(false),
-  jwtApiKey: Yup.string().required('Required'),
-  // scopes: Yup.string().required('Required'),
+  jwtApiKey: Yup.string(),
+  // scopes: Yup.string().required('Field is required'),
   scopes: Yup.array(Yup.string()).ensure().min(1),
-  organizationId: Yup.string().required('Required'),
-  ipRestrictions: Yup.string(),
-  referrerRestrictions: Yup.string(),
+  organizationId: Yup.string(),
+  ipRestrictions: Yup.array(Yup.string().min(1)).ensure(),
+  referrerRestrictions: Yup.array(Yup.string().min(1)).ensure(),
   expiresAt: Yup.string(),
 }).noUnknown())

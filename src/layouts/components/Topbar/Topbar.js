@@ -10,6 +10,7 @@ import { blueGrey } from '@material-ui/core/colors'
 import cn from 'classnames'
 
 const baseTextColor = blueGrey[200] // emphasize(baseBGColor, 0.75);
+const defaultFontFamily = '"Rubik", "Helvetica", "Arial", sans-serif'
 
 const darkTheme = theme =>
   createMuiTheme({
@@ -30,6 +31,7 @@ const darkTheme = theme =>
       },
     },
     typography: {
+      fontFamily: defaultFontFamily,
       useNextVariants: true,
     },
     overrides: {

@@ -1,31 +1,30 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useEffect, useState, useCallback, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
-import { FormattedMessage, FormattedDate } from 'react-intl'
-import { makeStyles } from '@material-ui/core/styles'
-import { parseDate } from 'core/helpers/common'
-// Components
-import Chip from '@material-ui/core/Chip'
-import CircularProgress from '@material-ui/core/CircularProgress'
-import Grid from '@material-ui/core/Grid'
-import FormControlLabel from '@material-ui/core/FormControlLabel'
-import Content from 'components/Content'
+import { FormattedDate } from 'react-intl'
+import { Redirect } from 'react-router-dom'
 import Loadable from 'react-loadable'
-import Switch from 'components/Switch'
+import { makeStyles } from '@material-ui/core/styles'
+import Grid from '@material-ui/core/Grid'
 import CardHeader from '@material-ui/core/CardHeader'
 import Avatar from '@material-ui/core/Avatar'
-import Divider from '@material-ui/core/Divider'
 import Typography from '@material-ui/core/Typography'
 import Tooltip from '@material-ui/core/Tooltip'
 import green from '@material-ui/core/colors/green'
-import AddIcon from '@material-ui/icons/Add'
+import AddIcon from '@material-ui/icons/AddCircleOutline'
+import { parseDate } from 'core/helpers/common'
+import Content from 'components/Content'
+import Switch from 'components/Switch'
 import DisplayField from 'components/DisplayField'
-import NotificationBar from 'components/NotificationBar'
 import ErrorBoundary from 'components/ErrorBoundary'
+import { PanelHeader, PanelItem, Panel, PanelField, PanelAlert } from 'components/Panel'
+import Button from 'components/Button'
+import { Trans } from 'react-i18next'
+import { openConfirmDialog } from 'components/ConfirmationDialog'
+import Loader from 'components/Loader'
 import MemberList from './components/MemberList'
-
-// import BusinessIcon from '@material-ui/icons/Business';
+import TransferProjectDialog from './components/TransferProject/TransferProjectDialog'
 
 const ProjectModal = Loadable({
   loader: () =>
@@ -45,6 +44,11 @@ const MemberModal = Loadable({
   loading: () => null,
 })
 
+const ROUTE_PROJECTS = '/projects'
+const ROLE_PROJECT_OWNER = 'project_owner'
+const ROLE_COLLABORATOR = 'collaborator'
+// const ROLE_OBSERVER = 'observer'
+
 const useStyles = makeStyles(theme => ({
   root: {
     height: '100%',
@@ -53,6 +57,7 @@ const useStyles = makeStyles(theme => ({
     display: 'flex',
     alignItems: 'stretch',
     boxSizing: 'border-box',
+    position: 'relative',
   },
   content: theme.mixins.gutters({
     paddingTop: 25,
@@ -86,18 +91,6 @@ const useStyles = makeStyles(theme => ({
   //   width: 20,
   //   height: 20
   // },
-  description: {
-    margin: theme.spacing(2, 3, 0, 3),
-    padding: theme.spacing(1.5, 2),
-    borderTop: `1px solid ${theme.standards.colors.gray[300]}`,
-    background: theme.standards.colors.gray[200], // '#f1f2f3'
-  },
-  blockTitle: {
-    marginBottom: theme.spacing(3),
-    '&:not(:first-child)': {
-      marginTop: theme.spacing(3),
-    },
-  },
   shareSwitch: {
     margin: theme.spacing(2, 0),
     marginLeft: theme.spacing(-1.5),
@@ -113,53 +106,68 @@ const useStyles = makeStyles(theme => ({
     ...theme.typography.h6,
     flex: 1,
   },
+  smallPanel: {
+    paddingTop: 0,
+    paddingBottom: 0,
+  },
 }))
-
-const Description = ({ children }) => {
-  const classes = useStyles()
-  return (
-    <>
-      <Divider />
-      <div className={classes.description}>{children}</div>
-    </>
-  )
-}
 
 const Project = ({
   match,
+  profile,
   project,
   busy,
   selectedItem,
   getProjectById,
   findEntities,
   updateProjectVisibility,
+  deleteProject,
+  transferProject,
   viewStore,
 }) => {
   const classes = useStyles()
   const { params: { projectId } } = match
   const [error, setError] = useState(null)
+  const [loading, setLoading] = useState('')
+  const [redirect, setRedirect] = useState(null)
+  const [showTransferProject, setShowTransferProject] = useState(false)
+
+  const membershipRole = useMemo(() => {
+    if (!profile || !project) return ''
+    const membershipId = profile.currentMembership ? profile.currentMembership.id : null
+    const membership = project.projectMemberships.find(pm => pm.membershipId === membershipId)
+    return membership ? membership.role.slug : undefined
+  }, [profile, project])
+
+  const isOwner = membershipRole === ROLE_PROJECT_OWNER
+  const canEdit = !!(isOwner || (project && project.public && membershipRole === ROLE_COLLABORATOR))
+  const canDelete = isOwner
+
   const [publicStatus, setPublicStatus] = useState(false)
 
   const loadData = useCallback(async id => {
     try {
+      setLoading('Loading Project')
       await getProjectById(id)
       await findEntities(id)
     } catch (err) {
       setError(err)
+    } finally {
+      setLoading('')
     }
   }, [findEntities, getProjectById])
 
-  const onShowEditProject = useCallback(() => {
+  const handleShowEditProject = useCallback(() => {
     viewStore.setSelected(project)
     viewStore.toggleCreateProjectDialog()
   }, [project, viewStore])
 
-  const onShowEditMembers = useCallback(() => {
+  const handleShowEditMembers = useCallback(() => {
     viewStore.setSelected(project)
     viewStore.toggleEditProjectMembersDialog()
   }, [project, viewStore])
 
-  const onChangePublicStatus = useCallback((value, checked) => {
+  const handleChangePublicStatus = useCallback((value, checked) => {
     setPublicStatus(checked)
     updateProjectVisibility({
       id: project.id,
@@ -167,7 +175,44 @@ const Project = ({
     }).then(() => getProjectById(project.id, { force: true }))
   }, [getProjectById, project, updateProjectVisibility])
 
-  const isOwner = !!(project && project.isOwner)
+  const handleRemoveProject = useCallback(
+    () => {
+      openConfirmDialog({
+        title: <Trans i18nKey="project.remove.confirmation.title" />,
+        message: <Trans i18nKey="project.remove.confirmation.description" />,
+        destructive: true,
+        onConfirm: async () => {
+          setLoading('Deleting Project')
+          try {
+            await deleteProject(project)
+            setRedirect(ROUTE_PROJECTS)
+          } finally {
+            setLoading('')
+          }
+        },
+      })
+    }, [deleteProject, project])
+
+  const handleTransferProject = useCallback(async values => {
+    try {
+      setShowTransferProject(false)
+      setLoading('Transferring Project')
+      await transferProject(project, values.membershipId)
+      if (project.public) {
+        await loadData(project.id)
+      } else {
+        // not going to see a private project if transferred, so we redirect to projects
+        setRedirect(ROUTE_PROJECTS)
+      }
+    } catch (err) {
+      setError(err)
+    } finally {
+      setLoading('')
+    }
+  }, [transferProject, project, loadData])
+
+  const handleShowTransferProject = useCallback(() => setShowTransferProject(true), [])
+  const handleCloseTransferProject = useCallback(() => setShowTransferProject(false), [])
 
   useEffect(() => {
     loadData(projectId)
@@ -179,11 +224,16 @@ const Project = ({
     }
   }, [project])
 
+  if (redirect) {
+    return <Redirect to={redirect} />
+  }
+
   return (
     <Observer>
       {() => (
         <div className={classes.root}>
           <Content>
+            {loading && <Loader content={loading} backdrop />}
             <ErrorBoundary error={error}>
               {/* <Breadcrumbs
           className={classes.bcBox}
@@ -212,182 +262,187 @@ const Project = ({
                   </Typography>
                 }
               />
-              {project && !project.public && (
-                <NotificationBar
-                  disableGutters
-                  variant="default"
-                  effect="scale"
-                  type="info"
-                  message="This project is visible only to you. Use the settings below to share with your team"
-                />
-              )}
-              {project && project.description && (
-                <Description>{project.description}</Description>
-              )}
-              <div className={classes.content}>
-                {busy && (
-                  <CircularProgress
-                    color="inherit"
-                    className={classes.buttonProgress}
-                  />
-                )}
 
-                <Grid container spacing={3}>
+              <div className={classes.content}>
+
+                <Grid container spacing={2}>
                   {/* Left View */}
                   <Grid item xs={12} sm={8}>
-                    <Typography
-                      variant="h6"
-                      display="block"
-                      className={classes.blockTitle}
-                    >
-                      Properties
-                      <Chip
-                        className={classes.editButton}
-                        variant="outlined"
-                        color="primary"
-                        size="small"
-                        label="Edit"
-                        onClick={onShowEditProject}
-                      />
-                    </Typography>
-
-                    <Grid container spacing={3}>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={
-                            <FormattedMessage id="project.forecastYears" />
-                          }
-                          margin="none"
-                          fullWidth
+                    <Panel variant="outlined">
+                      <PanelHeader title="Properties" hasButtons>
+                        <Button
+                          className={classes.editButton}
+                          size="small"
+                          variant="outlined"
+                          color="primary"
+                          disabled={!canEdit}
+                          onClick={handleShowEditProject}
                         >
-                          {project && (
-                            <FormattedMessage
-                              id="flows.pricing.years.unit"
-                              values={{ count: project.forecastYears }}
-                            />
-                          )}
-                        </DisplayField>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={<FormattedMessage id="project.startPeriod" />}
-                          margin="none"
-                          fullWidth
-                        >
-                          {project && (
-                            <FormattedDate
-                              value={parseDate(project.startPeriod)}
-                              year="numeric"
-                              month="short"
-                            />
-                          )}
-                        </DisplayField>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={<FormattedMessage id="project.currency" />}
-                          margin="none"
-                          fullWidth
-                        >
-                          {project && (
-                            <FormattedMessage
-                              id={`project.currencies.${project.currency}`}
-                            />
-                          )}
-                        </DisplayField>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={
-                            <FormattedMessage id="project.fiscalStartMonth" />
-                          }
-                          margin="none"
-                          fullWidth
-                        >
-                          {project && (
-                            <FormattedDate
-                              value={
-                                new Date(2000, project.fiscalStartMonth - 1, 1)
+                          Edit
+                        </Button>
+                      </PanelHeader>
+                      {project && !project.public && (
+                        <PanelAlert type="warning">
+                          This project is visible only to you. Use the privacy toggle to share with your team
+                        </PanelAlert>
+                      )}
+                      {project && project.description && (
+                        <PanelItem>
+                          {project.description}
+                        </PanelItem>
+                      )}
+                      <PanelItem>
+                        <Grid container spacing={3}>
+                          <Grid item xs={12} sm={6}>
+                            <DisplayField
+                              label={
+                                <Trans i18nKey="project.forecastYears" />
                               }
-                              month="long"
-                            />
-                          )}
-                        </DisplayField>
-                      </Grid>
-                    </Grid>
+                              margin="none"
+                              fullWidth
+                            >
+                              {project && (
+                                <Trans
+                                  i18nKey="flows.pricing.years.unit"
+                                  values={{ count: project.forecastYears }}
+                                />
+                              )}
+                            </DisplayField>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <DisplayField
+                              label={<Trans i18nKey="project.startPeriod" />}
+                              margin="none"
+                              fullWidth
+                            >
+                              {project && (
+                                <FormattedDate
+                                  value={parseDate(project.startPeriod)}
+                                  year="numeric"
+                                  month="short"
+                                />
+                              )}
+                            </DisplayField>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <DisplayField
+                              label={<Trans i18nKey="project.currency" />}
+                              margin="none"
+                              fullWidth
+                            >
+                              {project && (
+                                <Trans i18nKey={`project.currencies.${project.currency}`} />
+                              )}
+                            </DisplayField>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <DisplayField
+                              label={
+                                <Trans i18nKey="project.fiscalStartMonth" />
+                              }
+                              margin="none"
+                              fullWidth
+                            >
+                              {project && (
+                                <FormattedDate
+                                  value={
+                                    new Date(2000, project.fiscalStartMonth - 1, 1)
+                                  }
+                                  month="long"
+                                />
+                              )}
+                            </DisplayField>
+                          </Grid>
+                        </Grid>
+                      </PanelItem>
+                      <PanelItem>
+                        <Grid container spacing={2}>
+                          <Grid item xs={12} sm={6}>
+                            <DisplayField
+                              label={
+                                <Trans i18nKey="common.labels.createdOn" />
+                              }
+                              margin="none"
+                              fullWidth
+                            >
+                              {project && project.createdAt
+                                ? (
+                                  <FormattedDate
+                                    value={project.createdAt}
+                                    format="audit-date-time"
+                                  />
+                                )
+                                : (
+                                  '—'
+                                )}
+                            </DisplayField>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <DisplayField
+                              label={
+                                <Trans i18nKey="common.labels.updatedOn" />
+                              }
+                              margin="none"
+                              fullWidth
+                            >
+                              {project && project.updatedAt
+                                ? (
+                                  <FormattedDate
+                                    value={project.updatedAt}
+                                    format="audit-date-time"
+                                  />
+                                )
+                                : (
+                                  '—'
+                                )}
+                            </DisplayField>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <DisplayField
+                              label={
+                                <Trans i18nKey="common.labels.version" />
+                              }
+                              margin="none"
+                              fullWidth
+                            >
+                              {(project && project.version) || 1}
+                            </DisplayField>
+                          </Grid>
+                        </Grid>
+                      </PanelItem>
+                    </Panel>
 
-                    <Typography
-                      variant="h6"
-                      paragraph
-                      className={classes.blockTitle}
-                    >
-                      Audit Info
-                    </Typography>
-
-                    <Grid container spacing={3}>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={
-                            <FormattedMessage id="common.labels.createdOn" />
-                          }
-                          margin="none"
-                          fullWidth
+                    {canDelete ? (
+                      <Panel variant="outlined">
+                        <PanelHeader title="Project Administration" />
+                        <PanelField
+                          label={<Trans i18nKey="project.remove.label" />}
+                          help={<Trans i18nKey="project.remove.description" values={{ name: project && project.name }} />}
                         >
-                          {project && project.createdAt
-                            ? (
-                              <FormattedDate
-                                value={project.createdAt}
-                                format="audit-date-time"
-                              />
-                            )
-                            : (
-                              '—'
-                            )}
-                        </DisplayField>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={
-                            <FormattedMessage id="common.labels.updatedOn" />
-                          }
-                          margin="none"
-                          fullWidth
+                          <Button destructive color="primary" onClick={handleRemoveProject}><Trans i18nKey="project.remove.label" /></Button>
+                        </PanelField>
+                        <PanelField
+                          label={<Trans i18nKey="project.transfer.label" />}
+                          help={<Trans i18nKey="project.transfer.description" values={{ name: project && project.name }} />}
                         >
-                          {project && project.updatedAt
-                            ? (
-                              <FormattedDate
-                                value={project.updatedAt}
-                                format="audit-date-time"
-                              />
-                            )
-                            : (
-                              '—'
-                            )}
-                        </DisplayField>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <DisplayField
-                          label={
-                            <FormattedMessage id="common.labels.version" />
-                          }
-                          margin="none"
-                          fullWidth
-                        >
-                          {(project && project.version) || 1}
-                        </DisplayField>
-                      </Grid>
-                    </Grid>
+                          <Button destructive color="primary" onClick={handleShowTransferProject}><Trans i18nKey="project.transfer.label" /></Button>
+                        </PanelField>
+                      </Panel>
+                    ) : null}
                   </Grid>
 
                   {/* Right View */}
                   <Grid item xs={12} sm={4}>
-                    {isOwner && (
-                      <>
-                        <Typography variant="h6">Privacy</Typography>
-
-                        <FormControlLabel
-                          className={classes.shareSwitch}
-                          control={
+                    {isOwner ? (
+                      <Panel variant="outlined">
+                        <PanelHeader title="Privacy" />
+                        <PanelField
+                          className={classes.smallPanel}
+                          flexibleControlStateSize
+                          name="public"
+                          label="Project is visible"
+                          alignRight
+                          field={
                             <Switch
                               tooltip={
                                 publicStatus
@@ -395,31 +450,37 @@ const Project = ({
                                   : 'Make this project visible to collaborators'
                               }
                               checked={publicStatus}
-                              onChange={onChangePublicStatus}
+                              onChange={handleChangePublicStatus}
                             />
                           }
-                          label="Project is visible to others"
                         />
-                      </>
-                    )}
+                      </Panel>
+                    ) : null}
 
-                    <div className={classes.sectionHeader}>
-                      <Typography className={classes.sectionTitle}>
-                        Collaborators
-                      </Typography>
-                      <Tooltip placement="top" title={project && project.public ? 'Add more collaborators' : 'Make the project public to add contributers'}>
-                        <Chip
-                          className={classes.editButton}
-                          variant="outlined"
-                          color="primary"
-                          size="small"
-                          label={<AddIcon />}
-                          disabled={project ? !project.public : true}
-                          onClick={onShowEditMembers}
-                        />
-                      </Tooltip>
-                    </div>
-                    <MemberList project={project} />
+                    <Panel variant="outlined">
+                      <PanelHeader title="Collaborators" hasButtons>
+                        <Tooltip placement="top" title={project && project.public ? 'Add more collaborators' : 'Make the project public to add contributers'}>
+                          <Button
+                            size="small"
+                            variant="outlined"
+                            color="primary"
+                            startIcon={<AddIcon />}
+                            disabled={project ? !project.public : true}
+                            onClick={handleShowEditMembers}
+                          >
+                            New
+                          </Button>
+                        </Tooltip>
+                      </PanelHeader>
+                      {project && project.public && project.projectMemberships.length < 2 ? (
+                        <PanelAlert type="info">
+                            Add members to collaborate on the project
+                        </PanelAlert>
+                      ) : undefined}
+                      <PanelItem disablePadding>
+                        <MemberList project={project} style={{ flex: 1 }} />
+                      </PanelItem>
+                    </Panel>
                     {/* <Typography variant="h6">Guests</Typography> */}
                   </Grid>
                 </Grid>
@@ -447,6 +508,13 @@ const Project = ({
             project={project}
             open={viewStore.isEditProjectMembersDialogShown}
           />
+
+          <TransferProjectDialog
+            open={showTransferProject}
+            project={project}
+            onClose={handleCloseTransferProject}
+            onSubmit={handleTransferProject}
+          />
         </div>
       )}
     </Observer>
@@ -454,23 +522,28 @@ const Project = ({
 }
 
 Project.propTypes = {
-  busy: PropTypes.bool,
+  profile: PropTypes.object,
   project: PropTypes.object,
   selectedItem: PropTypes.object,
   match: PropTypes.object,
   getProjectById: PropTypes.func.isRequired,
   updateProjectVisibility: PropTypes.func.isRequired,
+  deleteProject: PropTypes.func.isRequired,
   findEntities: PropTypes.func.isRequired,
+  transferProject: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
+  profile: stores.userStore.profile,
   busy: stores.projectStore.busy,
   project: stores.projectStore.item,
   selectedItem: stores.viewStore.selected,
   getProjectById: stores.projectStore.getById,
   updateProjectVisibility: stores.projectStore.updateVisibility,
+  deleteProject: stores.projectStore.destroy,
   findEntities: stores.entityStore.getAllByProjectId,
+  transferProject: stores.projectStore.transferProject,
   viewStore: stores.viewStore,
 })
 

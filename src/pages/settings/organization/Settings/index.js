@@ -7,22 +7,25 @@ import Typography from '@material-ui/core/Typography'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
 import { makeStyles } from '@material-ui/core/styles'
-import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
+import { fieldToTextField, fieldToCheckbox, fieldToPanelField } from 'core/helpers/form'
 import { OrganizationSettingsSchema } from 'core/helpers/validations'
 import { toJson, pick, getSubdomain, extractError } from 'core/helpers/common'
 import Button from 'components/Button'
 import NotificationBar from 'components/NotificationBar'
 import { Trans, useTranslation } from 'react-i18next'
 import { InputAdornment, Checkbox, FormControlLabel } from '@material-ui/core'
-import HelpIcon from 'components/HelpIcon'
 import ErrorBoundary from 'components/ErrorBoundary'
+import { PanelField, PanelHeader, Panel } from 'components/Panel'
+import Loader from 'components/Loader'
+import { openConfirmDialog } from 'components/ConfirmationDialog'
 
 const useStyles = makeStyles(theme => ({
+  content: theme.mixins.gutters({
+    paddingBottom: 25,
+    position: 'relative',
+  }),
   sectionTitle: {
-    marginBottom: theme.spacing(2),
-    '&:not(:first-child)': {
-      marginTop: theme.spacing(6),
-    },
+    margin: theme.spacing(3.5, 0),
   },
   button: {
     marginRight: theme.spacing(1),
@@ -30,10 +33,6 @@ const useStyles = makeStyles(theme => ({
   actionBar: {
     marginTop: theme.spacing(2),
   },
-  content: theme.mixins.gutters({
-    paddingTop: 25,
-    paddingBottom: 25,
-  }),
   radioRow: {
     marginTop: theme.spacing(1),
     marginBottom: theme.spacing(1 / 2),
@@ -44,18 +43,22 @@ function Settings({ organization, getOrganization, updateOrganization }) {
   const classes = useStyles()
   const subdomain = useMemo(getSubdomain)
   const [error, setError] = useState(null)
+  const [loading, setLoading] = useState('')
+
   const { t } = useTranslation()
   const onSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
     try {
       setError(null)
+      setLoading('Saving organization settings')
       await updateOrganization(subdomain, values)
       resetForm(values)
-      setSubmitting(false)
     } catch (err) {
-      setSubmitting(false)
       if (err.response && [400, 403, 409, 422].includes(err.response.status)) {
         setError(extractError(err))
       }
+    } finally {
+      setSubmitting(false)
+      setLoading('')
     }
   }, [subdomain, updateOrganization])
 
@@ -65,18 +68,41 @@ function Settings({ organization, getOrganization, updateOrganization }) {
       'subdomain',
       // 'logoUrl',
       // 'ipRestrictions',
-      // 'forceTwoFactor',
+      'forceTwoFactor',
       'autoJoinDomain',
       'onlyAllowDomain'
     ))
   }, [organization])
 
+  const handleRemoveOrganization = useCallback(
+    () => {
+      openConfirmDialog({
+        // title: <Trans i18nKey="organization.settings.removeOrganization.confirmation.title" />,
+        message: <Trans i18nKey="organization.settings.removeOrganization.confirmation.description" values={organization} />,
+        destructive: true,
+        onConfirm: async () => {
+          setLoading('Removing Organization')
+          try {
+            // await deleteOrganization(project)
+            // setRedirect(ROUTE_PROJECTS)
+          } finally {
+            setLoading('')
+          }
+        },
+      })
+    }, [organization])
+
   const loadData = useCallback(async () => {
     try {
-      subdomain && !organization && await getOrganization(subdomain)
+      if (subdomain && !organization) {
+        setLoading('Loading organization settings')
+        await getOrganization(subdomain)
+      }
     } catch (err) {
       console.error(err)
       setError(err)
+    } finally {
+      setLoading('')
     }
   }, [getOrganization, organization, subdomain])
 
@@ -88,8 +114,9 @@ function Settings({ organization, getOrganization, updateOrganization }) {
     <Observer>
       {() => (
         <div className={classes.content}>
+          {loading && <Loader content={loading} backdrop />}
           <ErrorBoundary error={error}>
-            <Typography variant="h6" className={classes.sectionTitle}>
+            <Typography variant="h5" className={classes.sectionTitle}>
               <Trans i18nKey="organization.settings.title" />
             </Typography>
             <Formik
@@ -109,89 +136,118 @@ function Settings({ organization, getOrganization, updateOrganization }) {
                         effect="scale"
                       />
                     </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <Field name="name">
-                        {props => (
-                          <TextField
-                            fullWidth
-                            margin="none"
-                            label={
-                              <Trans i18nKey="organization.settings.name" />
-                            }
-                            placeholder={t('organization.settings.name.placeholder')}
-                            {...fieldToTextField(props)}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                      <Field name="subdomain">
-                        {props => (
-                          <TextField
-                            fullWidth
-                            margin="none"
-                            label={<Trans i18nKey="organization.settings.subdomain" />}
-                            placeholder={t('organization.settings.subdomain.placeholder')}
-                            InputProps={{
-                              endAdornment: (
-                                <InputAdornment position="end" disableTypography>
-                                  <Typography variant="body2">.dukketta.com</Typography>
-                                </InputAdornment>
-                              ),
-                            }}
-                            {...fieldToTextField(props, {
-                              helperText: <Trans i18nKey="organization.settings.subdomain.helperText" />,
-                            })}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-
-                    <Grid item xs={12} container>
-                      <Grid item xs={12}>
-                        <Field name="autoJoinDomain">
-                          {props => (
-                            <FormControlLabel
-                              className={classes.radioRow}
-                              value="true"
-                              control={<Checkbox {...fieldToCheckbox(props)} />}
-                              label={
-                                <>
-                                  <Trans i18nKey="organization.settings.autoJoinDomain" />
-                                  <HelpIcon text={
-                                    <Trans i18nKey="organization.settings.autoJoinDomain.helperText" />
-                                  }
-                                  />
-                                </>
-                              }
-                            />
-                          )}
-                        </Field>
-                      </Grid>
-
-                      <Grid item xs={12}>
-                        <Field name="onlyAllowDomain">
-                          {props => (
-                            <FormControlLabel
-                              className={classes.radioRow}
-                              value="true"
-                              control={<Checkbox {...fieldToCheckbox(props)} />}
-                              label={
-                                <>
-                                  <Trans i18nKey="organization.settings.onlyAllowDomain" />
-                                  <HelpIcon text={
-                                    <Trans i18nKey="organization.settings.onlyAllowDomain.helperText" />
-                                  }
-                                  />
-                                </>
-                              }
-                            />
-                          )}
-                        </Field>
-                      </Grid>
-                    </Grid>
                   </Grid>
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="organization.settings.section.general" />} />
+                    <Field name="subdomain">
+                      {props => (
+                        <PanelField
+                          required
+                          label={<Trans i18nKey="organization.settings.subdomain" />}
+                          help={<Trans i18nKey="organization.settings.subdomain.description" />}
+                          placeholder={t('organization.settings.subdomain.placeholder')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              InputProps={{
+                                endAdornment: (
+                                  <InputAdornment position="end" disableTypography>
+                                    <Typography variant="body2">.dukketta.com</Typography>
+                                  </InputAdornment>
+                                ),
+                              }}
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="name">
+                      {props => (
+                        <PanelField
+                          required
+                          label={<Trans i18nKey="organization.settings.name" />}
+                          help={<Trans i18nKey="organization.settings.name.description" />}
+                          placeholder={t('organization.settings.name.placeholder')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                  </Panel>
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="organization.settings.section.security" />} />
+                    <Field name="forceTwoFactor">
+                      {props => (
+                        <PanelField
+                          label={<Trans i18nKey="organization.settings.forceTwoFactor" />}
+                          help={<Trans i18nKey="organization.settings.forceTwoFactor.description" />}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <FormControlLabel
+                              value="true"
+                              control={<Checkbox {...fieldToCheckbox(props)} />}
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="autoJoinDomain">
+                      {props => (
+                        <PanelField
+                          label={<Trans i18nKey="organization.settings.autoJoinDomain" />}
+                          help={<Trans i18nKey="organization.settings.autoJoinDomain.description" />}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <FormControlLabel
+                              value="true"
+                              control={<Checkbox {...fieldToCheckbox(props)} />}
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="onlyAllowDomain">
+                      {props => (
+                        <PanelField
+                          label={<Trans i18nKey="organization.settings.onlyAllowDomain" />}
+                          help={<Trans i18nKey="organization.settings.onlyAllowDomain.description" />}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <FormControlLabel
+                              value="true"
+                              control={<Checkbox {...fieldToCheckbox(props)} />}
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                  </Panel>
+
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="organization.settings.section.removeOrganization" />} />
+                    <PanelField
+                      label={<Trans i18nKey="organization.settings.removeOrganization" />}
+                      help={<Trans i18nKey="organization.settings.removeOrganization.description" />}
+                    >
+                      <Button destructive color="primary" onClick={handleRemoveOrganization}><Trans i18nKey="organization.settings.section.removeOrganization" /></Button>
+                    </PanelField>
+
+                  </Panel>
                   <Grid container spacing={3}>
                     <Grid item xs={12} className={classes.actionBar}>
                       <Button
