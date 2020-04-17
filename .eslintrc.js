@@ -37,6 +37,7 @@ module.exports = {
   globals: {
     "__CONFIG__": true,
     "__DEVELOPMENT__": true,
+    "__VERSION__": true,
     "describe": true,
     "beforeEach": true,
     "afterEach": true,
