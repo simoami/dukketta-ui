@@ -47,6 +47,9 @@ PanelHeader.propTypes = {
     PropTypes.string,
     PropTypes.element,
   ]),
-  help: PropTypes.string,
+  help: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.element,
+  ]),
   hasButtons: PropTypes.bool,
 }
