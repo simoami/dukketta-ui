@@ -17,8 +17,8 @@ i18n
   // init i18next
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
-    fallbackLng: 'en-US',
-    whitelist: ['en-US', 'fr'],
+    fallbackLng: 'en',
+    whitelist: ['en', 'fr'],
     // lowerCaseLng: true,
     debug: !!(__DEVELOPMENT__),
     backend: {
