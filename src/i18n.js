@@ -15,14 +15,19 @@ i18n
   // init i18next
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
-    fallbackLng: 'en',
-    debug: true,
+    fallbackLng: 'en-us',
+    whitelist: ['en-us', 'fr'],
+    lowerCaseLng: true,
+    debug: !!(__DEVELOPMENT__),
     backend: {
-      loadPath: '/locales/{{lng}}.json',
+      loadPath: `/locales/{{lng}}.json?${__VERSION__}`,
     },
     keySeparator: false,
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default
+    },
+    detection: {
+      caches: [],
     },
   })
 

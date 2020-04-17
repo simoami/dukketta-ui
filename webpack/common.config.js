@@ -9,9 +9,9 @@ const precss = require('precss')
 const autoprefixer = require('autoprefixer')
 const _ = require('lodash')
 // const merge = require('webpack-merge');
+const pkg = require('../package.json')
 const paths = require('./paths')
 // const OfflinePlugin = require('offline-plugin');
-// const pkg = require('../package.json');
 
 // Webpack uses `publicPath` to determine where the app is being served from.
 // In development, we always serve from the root. This makes config easier.
@@ -24,11 +24,12 @@ module.exports = ({ production = false, ssr = false } = {}) => {
 
   const envPluginConfig = {
     __CONFIG__: packinize(envConfig),
+    __VERSION__: `"${pkg.version}"`,
+    __DEVELOPMENT__: !production,
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || mode),
     // 'process.env.PUBLIC_URL': JSON.stringify(
     //   process.env.PUBLIC_URL || envConfig.publicUrl
     // ),
-    __DEVELOPMENT__: !production,
   }
 
   // output filenames for main and chunks
