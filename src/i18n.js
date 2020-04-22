@@ -19,6 +19,7 @@ i18n
   .init({
     fallbackLng: 'en',
     whitelist: ['en', 'fr'],
+    load: 'languageOnly',
     // lowerCaseLng: true,
     debug: !!(__DEVELOPMENT__),
     backend: {
@@ -29,7 +30,7 @@ i18n
       escapeValue: false, // not needed for react as it escapes by default
     },
     detection: {
-      order: ['querystring', 'navigator', 'htmlTag'],
+      // order: ['querystring', 'navigator', 'htmlTag'],
       caches: [],
     },
   })
