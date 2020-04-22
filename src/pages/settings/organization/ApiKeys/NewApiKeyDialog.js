@@ -8,9 +8,9 @@ import Dialog from '@material-ui/core/Dialog'
 import DialogTitle from '@material-ui/core/DialogTitle'
 import DialogContent from '@material-ui/core/DialogContent'
 import Grid from '@material-ui/core/Grid'
-import { Typography } from '@material-ui/core'
 import Button from 'components/Button'
 import { Panel, PanelHeader, PanelItem } from 'components/Panel'
+import { Alert } from '@material-ui/lab'
 import ScopeSelector from './components/ScopeSelector'
 
 const useStyles = makeStyles(theme => ({
@@ -54,8 +54,12 @@ const NewApiKeyDialog = ({ open, onSubmit, onClose, ...props }) => {
               </Panel>
               <Grid container spacing={2}>
                 <Grid item xs={12}>
-                  <Typography variant="body2">You can add IP and referrer restrictions after creating the API key.</Typography>
+                  <Alert variant="standard" severity="info">
+                    You can add IP and referrer restrictions after creating the API key.
+                  </Alert>
                 </Grid>
+              </Grid>
+              <Grid container spacing={2}>
                 <Grid item xs={12}>
                   <Button
                     variant="contained"
