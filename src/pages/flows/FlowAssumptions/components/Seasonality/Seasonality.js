@@ -263,7 +263,7 @@ const SeasonalityTable = ({
     // value = Math.round(value * 1000000) / 1000000;
     const oldValue = parseFloat(s[dataIndex]) || 0
     if (value !== oldValue) {
-      setFieldValue[dataIndex] = value
+      s[dataIndex] = value
       setFieldValue('seasonality', s)
       setFieldTouched('seasonality')
     }
