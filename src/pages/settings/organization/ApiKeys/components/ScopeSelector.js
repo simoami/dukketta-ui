@@ -95,6 +95,26 @@ const scopeCategories = [
       { id: 'org:api-key-logs:read', name: 'Read API logs' },
     ],
   },
+  {
+    id: 'projects',
+    name: 'Projects',
+    scopes: [
+      { id: 'projects:create', name: 'Create projects' },
+      { id: 'projects:read', name: 'Read projects' },
+      { id: 'projects:update', name: 'Update projects' },
+      { id: 'projects:delete', name: 'Delete projects' },
+      { id: 'projects:export', name: 'Share & Export projects' },
+      { id: 'projects:transfer', name: 'Transfer projects' },
+    ],
+  },
+  {
+    id: 'reports',
+    name: 'Reports',
+    scopes: [
+      { id: 'reports:read', name: 'Read reports' },
+      { id: 'projects:export', name: 'Share & Export reports' },
+    ],
+  },
 ]
 
 const validate = (values) => {

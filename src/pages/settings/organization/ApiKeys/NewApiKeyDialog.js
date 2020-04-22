@@ -10,6 +10,7 @@ import DialogContent from '@material-ui/core/DialogContent'
 import Grid from '@material-ui/core/Grid'
 import { Typography } from '@material-ui/core'
 import Button from 'components/Button'
+import { Panel, PanelHeader, PanelItem } from 'components/Panel'
 import ScopeSelector from './components/ScopeSelector'
 
 const useStyles = makeStyles(theme => ({
@@ -45,13 +46,13 @@ const NewApiKeyDialog = ({ open, onSubmit, onClose, ...props }) => {
           <Form>
             <DialogTitle>Create API Key</DialogTitle>
             <DialogContent className={classes.content}>
-              <Grid container spacing={2}>
-                <Grid item xs={12}>
-                  <Typography variant="subtitle1">API Restrictions</Typography>
-                </Grid>
-                <Grid item xs={12}>
+              <Panel variant="outlined">
+                <PanelHeader title="API Restrictions" />
+                <PanelItem disablePadding>
                   <ScopeSelector values={values} />
-                </Grid>
+                </PanelItem>
+              </Panel>
+              <Grid container spacing={2}>
                 <Grid item xs={12}>
                   <Typography variant="body2">You can add IP and referrer restrictions after creating the API key.</Typography>
                 </Grid>
