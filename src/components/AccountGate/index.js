@@ -6,6 +6,7 @@ import { getSubdomain } from 'core/helpers/common'
 import { inject, Observer } from 'mobx-react'
 
 const AccountGate = ({
+  loggedIn,
   // loggingIn,
   // loadingProfile,
   profile,
@@ -28,20 +29,22 @@ const AccountGate = ({
   }, [])
 
   useEffect(() => {
-    if (!profile) return
-    const organizations = profile ? profile.memberships.map(m => m.organization) : []
-    const currentAccount =
-      profile && profile.currentMembership && profile.currentMembership.organization
-
-    if (currentAccount) return
-    if (organizations.length === 0) setNoAccounts(true)
-    else if (organizations.length > 1 && subdomain === 'app') setSelectAccount(true)
-    else if (organizations.length === 1) setDefaultAccount(organizations[0])
-    else setInvalidAccount(true)
+    if (profile) {
+      const organizations = profile ? profile.memberships.map(m => m.organization) : []
+      const currentAccount = profile && profile.currentMembership && profile.currentMembership.organization
+      if (currentAccount) return
+      if (organizations.length === 0) setNoAccounts(true)
+      else if (organizations.length > 1 && subdomain === 'app') setSelectAccount(true)
+      else if (organizations.length === 1) setDefaultAccount(organizations[0])
+      else setInvalidAccount(true)
+    }
   }, [profile, subdomain])
 
+  if (!loggedIn) {
+    gotoPath('/auth/login')
+    return null
+  }
   if (!profile) return null
-
   // if (loggingIn || loadingProfile) return null;
   if (noAccounts && path !== '/no-active-account') {
     gotoPath('/no-active-account')
@@ -66,6 +69,7 @@ AccountGate.propTypes = {
 const mapStateToProps = stores => ({
   // loggingIn: stores.authStore.loggingIn,
   // loadingProfile: stores.userStore.busy,
+  loggedIn: stores.authStore.loggedIn,
   profile: stores.userStore.profile,
 })
 export default compose(

@@ -34,14 +34,14 @@ const App = ({ loggedIn, getProfile }) => {
       {() => (
         <Router>
           <>
-            {!isClientPage && <CommonRoutes />}
-            {isClientPage &&
-              (
+            <Helmet title={String(title)} />
+            {isClientPage
+              ? (
                 <AccountGate>
                   <ClientRoutes />
                 </AccountGate>
-              )}
-            <Helmet title={String(title)} />
+              )
+              : <CommonRoutes />}
             <ConfirmationDialog />
             <RenameDialog />
             <Notifications />
