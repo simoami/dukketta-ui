@@ -19,8 +19,8 @@ const useStyles = makeStyles(theme => ({
     marginBottom: 1,
   },
   muted: {
-    backgroundColor: '#FAF9FB',
-    borderColor: '#AFA3BB',
+    backgroundColor: '#F5F9F9',
+    borderColor: '#B2B5B4',
     '& $icon': {
       color: '#545454',
     },

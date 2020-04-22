@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/core/styles'
-import Typography from '@material-ui/core/Typography'
 // import CloseIcon from '@material-ui/icons/Close';
 import MoreVertIcon from '@material-ui/icons/MoreVert'
 import Menu from '@material-ui/core/Menu'
@@ -29,7 +28,9 @@ const useStyles = makeStyles(theme => ({
     marginRight: theme.spacing(1),
   },
   role: {
-    marginLeft: theme.spacing(1),
+    // marginLeft: theme.spacing(1),
+    ...theme.typography.overline,
+    lineHeight: 1.7,
   },
   leftIcon: {
     marginRight: theme.spacing(2),
@@ -61,9 +62,9 @@ const useStyles = makeStyles(theme => ({
 const MemberList = ({ project, profile, viewStore, getProjectById, removeMember, selectedItem, ...rest }) => {
   const classes = useStyles()
   const userId = profile && profile.id
-  const getAvatarCell = useCallback((member, userId) => {
-    const isCurrentUser = userId === member.user.id
-    const { user: { name, profilePicture } } = member
+  const getAvatarCell = useCallback((membership, userId) => {
+    const isCurrentUser = userId === membership.user.id
+    const { user: { name, profilePicture } } = membership
     return (
       <div className={classes.avatarBlock}>
         <Avatar
@@ -74,16 +75,21 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
           alt={name}
           src={profilePicture}
         />
-        <span>{member.user.name}</span>
+        <div>
+          {membership.user.name}
+          <div className={classes.role}>
+            {membership.isOwner ? 'Owner' : membership.role.name}
+          </div>
+        </div>
         {isCurrentUser ? <span className={classes.tag}>You</span> : null}
       </div>
     )
-  }, [classes])
+  }, [classes.avatarBlock, classes.role, classes.smallAvatar, classes.tag])
 
-  const handleMemberContextMenu = member => e => {
+  const handleMemberContextMenu = useCallback(member => e => {
     viewStore.setSelected(member)
     viewStore.toggleMemberContextMenu(e.currentTarget)
-  }
+  }, [viewStore])
 
   const handleRemoveMember = async () => {
     viewStore.toggleMemberContextMenu()
@@ -104,17 +110,13 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
                       {getAvatarCell(membership, userId)}
                     </TableCell>
                     <TableCell align="right">
-                      {membership.isOwner
+                      {!membership.isOwner
                         ? (
-                          <Typography variant="overline" className={classes.role}>
-                            Owner
-                          </Typography>
-                        )
-                        : (
                           <IconButton onClick={handleMemberContextMenu(membership)}>
                             <MoreVertIcon />
                           </IconButton>
-                        )}
+                        )
+                        : null}
                     </TableCell>
                   </TableRow>
                 ))}
