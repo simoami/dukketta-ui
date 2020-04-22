@@ -112,7 +112,7 @@ const scopeCategories = [
     name: 'Reports',
     scopes: [
       { id: 'reports:read', name: 'Read reports' },
-      { id: 'projects:export', name: 'Share & Export reports' },
+      { id: 'reports:export', name: 'Share & Export reports' },
     ],
   },
 ]
