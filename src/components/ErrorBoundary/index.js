@@ -37,7 +37,7 @@ class ErrorBoundary extends React.Component {
     }
   }
 
-  reportError() {
+  reportError = () => {
     const { eventId, error } = this.state
     const id = eventId || Sentry.captureException(error)
     Sentry.showReportDialog({ eventId: id })

@@ -87,12 +87,12 @@ export const FlowPricingSchema = cache(() => Yup.object({
   cash: Yup.array(Yup.number().typeError('cash values must be a number').min(0, 'cash values must be greater than zero')),
   recognition: Yup.array(Yup.number().typeError('recognition values must be a number').min(0, 'recognition values must be zero or more')),
   invoice: Yup.array(Yup.number().typeError('invoice values must be a number').min(0, 'invoice values must be zero or more')),
-}).noUnknown())
+}).transform(v => v || {}).noUnknown())
 
 export const FlowForecastSchema = cache(() => Yup.object({
   price: Yup.array(Yup.number().typeError('Must be a number').min(0, 'must be zero or more')),
   quantity: Yup.array(Yup.number().typeError('Must be a number').min(0, 'must be zero or more')),
-}).noUnknown())
+}).transform(v => v || {}).noUnknown())
 
 export const LoanDataSchema = cache(() => Yup.object({
   loanType: Yup.string()
@@ -134,7 +134,7 @@ export const LoanDataSchema = cache(() => Yup.object({
   processAsFunding: Yup.bool()
     .default(false),
 })
-  .default({})
+  .transform(v => v || {})
   .noUnknown()
   .test('loanData.interestOnlyPeriod', function (value) {
     if (!value) return true
