@@ -1,4 +1,5 @@
 import React from 'react'
+import * as Sentry from '@sentry/browser'
 import EmptyState from 'components/EmptyState'
 import Button from '@material-ui/core/Button'
 import NotFoundImage from 'components/SvgIcons/EmptyStates/NotFound'
@@ -8,11 +9,17 @@ import ForbiddenImage from 'components/SvgIcons/EmptyStates/Forbidden'
 class ErrorBoundary extends React.Component {
   state = {
     errorPage: null,
+    eventId: null,
   };
 
-  componentDidCatch(error) {
+  componentDidCatch(error, errorInfo) {
     // Display fallback UI
     this.setState({ error: error })
+    Sentry.withScope((scope) => {
+      scope.setExtras(errorInfo)
+      const eventId = Sentry.captureException(error)
+      this.setState({ eventId })
+    })
   }
 
   getPageFromError(err) {
@@ -28,6 +35,12 @@ class ErrorBoundary extends React.Component {
     } else {
       return '500'
     }
+  }
+
+  reportError() {
+    const { eventId, error } = this.state
+    const id = eventId || Sentry.captureException(error)
+    Sentry.showReportDialog({ eventId: id })
   }
 
   refreshPage() {
@@ -137,6 +150,15 @@ class ErrorBoundary extends React.Component {
               onClick={this.refreshPage}
             >
               Refresh Page
+            </Button>
+          ),
+          secondaryAction: (
+            <Button
+              variant="outlined"
+              color="secondary"
+              onClick={this.reportError}
+            >
+              Report feedback
             </Button>
           ),
         }

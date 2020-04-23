@@ -167,12 +167,13 @@ const Project = ({
     viewStore.toggleEditProjectMembersDialog()
   }, [project, viewStore])
 
-  const handleChangePublicStatus = useCallback((value, checked) => {
+  const handleChangePublicStatus = useCallback(async (value, checked) => {
     setPublicStatus(checked)
-    updateProjectVisibility({
+    await updateProjectVisibility({
       id: project.id,
       visible: checked,
-    }).then(() => getProjectById(project.id, { force: true }))
+    })
+    await getProjectById(project.id, { force: true })
   }, [getProjectById, project, updateProjectVisibility])
 
   const handleRemoveProject = useCallback(

@@ -1,5 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
+import * as Sentry from '@sentry/browser'
 import { Provider as MobxProvider } from 'mobx-react'
 import { MuiThemeProvider, ThemeProvider } from '@material-ui/core/styles'
 import App from 'pages/App'
@@ -21,7 +22,9 @@ if (isLocal() && __CONFIG__.mockServer !== false) {
   configureBackendMock()
 }
 
-if (process.env.NODE_ENV !== 'production') {
+if (process.env.NODE_ENV === 'production') {
+  Sentry.init({ dsn: '' })
+} else {
   // const axe = require('react-axe')
   // axe(React, ReactDOM, 3000)
 }
