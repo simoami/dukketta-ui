@@ -134,6 +134,7 @@ export const LoanDataSchema = cache(() => Yup.object({
   processAsFunding: Yup.bool()
     .default(false),
 })
+  .default({})
   .noUnknown()
   .test('loanData.interestOnlyPeriod', function (value) {
     if (!value) return true
