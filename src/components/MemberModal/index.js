@@ -51,7 +51,7 @@ const MemberModal = ({
   const [dirty, setDirty] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const count = selected.length
-  const productMembers = project ? project.projectMemberships.map(m => m.id) : []
+  const productMembers = project ? project.projectMemberships.map(m => m.membershipId) : []
   const selectableMembers = (members || []).filter(m => !productMembers.includes(m.id))
 
   const loadData = useCallback(() =>
