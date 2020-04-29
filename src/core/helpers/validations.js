@@ -245,6 +245,7 @@ export const FlowSchema = cache(() => Yup.object({
         .min(0, 'must be zero or more')
         .max(100)
     )
+    .default([])
     .nullable(),
   loanData: LoanDataSchema().when('type', (type, schema) => {
     return type === 'loan' ? schema.required('Field is required') : schema.strip()
@@ -418,3 +419,35 @@ export const ApiKeySchema = cache(() => Yup.object({
   referrerRestrictions: Yup.array(Yup.string().min(1)).ensure(),
   expiresAt: Yup.string(),
 }).noUnknown())
+
+export const PricingAutofillSchema = cache(() => Yup.object({
+  startMonth: Yup.number().typeError('Must be a number')
+    .min(1)
+    .max(12)
+    .default(1)
+    .required('Field is required'),
+  startYear: Yup.number().typeError('Must be a number')
+    .min(1)
+    .default(1)
+    .required('Field is required'),
+  paymentFrequency: Yup.number().typeError('Must be a number')
+    .min(1)
+    .default(1)
+    .required('Field is required'),
+  paymentRepeatType: Yup.string().default('payments').required('Field is required'),
+  totalPayments: Yup.number().typeError('Must be a number')
+    .min(1)
+    .default(1)
+    .required('Field is required'),
+  totalYears: Yup.number().typeError('Must be a number')
+    .min(1)
+    .default(1)
+    .required('Field is required'),
+  totalAmount: Yup.number().typeError('Must be a number')
+    .moreThan(0)
+    .default(0)
+    .required('Field is required'),
+  preserveDecimals: Yup.boolean()
+    .default(true)
+    .required('Field is required'),
+}))

@@ -54,6 +54,9 @@ const useStyles = makeStyles(theme => ({
     position: 'relative',
     boxSizing: 'border-box',
   },
+  growthModeLabel: {
+    ...theme.typography.body2,
+  },
 }))
 
 const isLoan = flow => flow && flow.type === 'loan'
@@ -230,6 +233,7 @@ const FlowAssumptions = ({
                             value
                           />
                         }
+                        classes={{ label: classes.growthModeLabel }}
                         label="Preserve growth on change"
                       />
                     </PanelHeader>
@@ -259,7 +263,7 @@ const FlowAssumptions = ({
 
                   <Panel variant="outlined">
                     <PanelHeader title="Seasonality" hasButtons>
-                      <SeasonalityChart data={values.seasonality} />
+                      <SeasonalityChart data={(values && values.seasonality) || []} />
                     </PanelHeader>
                     <PanelAlert type="info">
                       Configure the monthly seasonality for up to 5 years. Each row must

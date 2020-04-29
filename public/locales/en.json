@@ -314,5 +314,7 @@
   "organization.apiKeys.details.title": "API Key",
   "organization.apiKeys.details.description": "",
   "organization.apiKeys.details.confirmUpdate.title": "Are you sure you want to update and regenerate this API key?",
-  "organization.apiKeys.details.confirmUpdate.description": "Updating your API key will generate a new token, so you'll have to update it wherever you're using it.<br/>The current API key will stop working instantly."
+  "organization.apiKeys.details.confirmUpdate.description": "Updating your API key will generate a new token, so you'll have to update it wherever you're using it.<br/>The current API key will stop working instantly.",
+  "flows.autoFill.paymentStart": "%month% of %year%",
+  "flows.autoFill.makePayment": "Make a payment {{period}}"
 }

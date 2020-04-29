@@ -36,9 +36,9 @@ const styles = theme => ({
     paddingLeft: theme.spacing(1),
   },
   column: {
+    ...theme.typography.number,
     display: 'inline-block',
     textAlign: 'center',
-    fontSize: theme.typography.body2.fontSize,
     minWidth: 70,
   },
   marginBottom: {

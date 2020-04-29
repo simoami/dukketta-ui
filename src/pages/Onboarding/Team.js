@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
-import Helmet from 'react-helmet'
+import { Helmet } from 'react-helmet'
 import { Redirect } from 'react-router-dom'
 import { Field, FieldArray, Form, Formik } from 'formik'
 // import { FormattedMessage } from 'react-intl'

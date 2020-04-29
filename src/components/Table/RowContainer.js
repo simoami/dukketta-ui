@@ -49,53 +49,12 @@ const CellMetaDataShape = {
 }
 
 class RowContainer extends React.PureComponent {
-  static propTypes = {
-    rowRenderer: PropTypes.oneOfType([PropTypes.func, PropTypes.element]),
-    rowHeight: PropTypes.number.isRequired,
-    minHeight: PropTypes.number,
-    rows: PropTypes.arrayOf(PropTypes.object).isRequired,
-    columns: PropTypes.oneOfType([PropTypes.object, PropTypes.array])
-      .isRequired,
-    defaultColWidth: PropTypes.number,
-    onScroll: PropTypes.func,
-    selectedRows: PropTypes.array,
-    cellMetaData: PropTypes.shape(CellMetaDataShape).isRequired,
-    rowKey: PropTypes.string,
-    rowSelection: PropTypes.oneOfType([
-      PropTypes.shape({
-        indexes: PropTypes.arrayOf(PropTypes.number).isRequired,
-      }),
-      PropTypes.shape({
-        isSelectedKey: PropTypes.string.isRequired,
-      }),
-      PropTypes.shape({
-        keys: PropTypes.shape({
-          values: PropTypes.array.isRequired,
-          rowKey: PropTypes.string.isRequired,
-        }).isRequired,
-      }),
-    ]),
-    isScrolling: PropTypes.bool,
-    onContainerKeydown: PropTypes.func.isRequired,
-    onContainerKeyup: PropTypes.func,
-    onContainerClick: PropTypes.func.isRequired,
-    onContainerDoubleClick: PropTypes.func.isRequired,
-  };
-
-  static defaultProps = {
-    rowRenderer: TableRow,
-    // onRows: () => { },
-    selectedRows: [],
-  };
+  rows = []
 
   state = {
     selectedCell: null,
     focusRow: -1,
   };
-
-  componentWillMount() {
-    this.rows = []
-  }
 
   onScroll = e => {
     if (this.props.onScroll) {
@@ -143,23 +102,24 @@ class RowContainer extends React.PureComponent {
   };
 
   getRows(side) {
-    const { rowHeight, columns } = this.props
+    const { rowHeight, columns, rows, cellMetaData, extraClasses, isScrolling } = this.props
     const pinned = side && side !== 'center' ? side : false
+    const { focusRow } = this.state
 
-    return this.props.rows.map((r, idx) =>
+    return rows.map((r, idx) =>
       this.renderRow({
         key: `row-${idx}`,
-        ref: node => (this.rows[idx] = node),
+        // ref: node => (this.rows[idx] = node),
         idx: idx,
         row: r.row,
         height: rowHeight,
         onMouseOver: this.onMouseOver,
         columns: columns || [],
-        hasFocus: this.state.focusRow === idx,
+        hasFocus: focusRow === idx,
         isSelected: this.isRowSelected(idx, r.row),
-        cellMetaData: this.props.cellMetaData,
-        extraClasses: this.props.extraClasses,
-        isScrolling: this.props.isScrolling,
+        cellMetaData: cellMetaData,
+        extraClasses: extraClasses,
+        isScrolling: isScrolling,
         pinned: pinned,
         onFocusRow: this.onFocusRow,
       })
@@ -234,4 +194,44 @@ class RowContainer extends React.PureComponent {
     )
   }
 }
+
+RowContainer.defaultProps = {
+  rowRenderer: TableRow,
+  // onRows: () => { },
+  selectedRows: [],
+}
+
+RowContainer.propTypes = {
+  rowRenderer: PropTypes.oneOfType([PropTypes.func, PropTypes.element]),
+  rowHeight: PropTypes.number.isRequired,
+  minHeight: PropTypes.number,
+  rows: PropTypes.arrayOf(PropTypes.object).isRequired,
+  columns: PropTypes.oneOfType([PropTypes.object, PropTypes.array])
+    .isRequired,
+  defaultColWidth: PropTypes.number,
+  onScroll: PropTypes.func,
+  selectedRows: PropTypes.array,
+  cellMetaData: PropTypes.shape(CellMetaDataShape).isRequired,
+  rowKey: PropTypes.string,
+  rowSelection: PropTypes.oneOfType([
+    PropTypes.shape({
+      indexes: PropTypes.arrayOf(PropTypes.number).isRequired,
+    }),
+    PropTypes.shape({
+      isSelectedKey: PropTypes.string.isRequired,
+    }),
+    PropTypes.shape({
+      keys: PropTypes.shape({
+        values: PropTypes.array.isRequired,
+        rowKey: PropTypes.string.isRequired,
+      }).isRequired,
+    }),
+  ]),
+  isScrolling: PropTypes.bool,
+  onContainerKeydown: PropTypes.func.isRequired,
+  onContainerKeyup: PropTypes.func,
+  onContainerClick: PropTypes.func.isRequired,
+  onContainerDoubleClick: PropTypes.func.isRequired,
+}
+
 export default withStyles(styles)(RowContainer)

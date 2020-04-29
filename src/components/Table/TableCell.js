@@ -142,7 +142,8 @@ class TableCell extends React.Component {
     this.checkFocus()
   }
 
-  componentWillReceiveProps(nextProps) {
+  // eslint-disable-next-line camelcase
+  UNSAFE_componentWillReceiveProps(nextProps) {
     this.setState({
       isCellValueChanging: this.props.isCellValueChanging(
         this.props.value,

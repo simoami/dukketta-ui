@@ -32,7 +32,7 @@ const cellMetaDataShape = {
   getCellActions: PropTypes.func,
 }
 
-const TableRow = ({
+const TableRow = React.forwardRef(({
   columns,
   height,
   cellMetaData,
@@ -47,7 +47,7 @@ const TableRow = ({
   focusRow,
   selectedRow,
   onFocusRow,
-}) => {
+}, ref) => {
   const classes = useStyles()
   const getSelectedColumn = () => {
     if (cellMetaData) {
@@ -158,11 +158,12 @@ const TableRow = ({
       className={className}
       {...events}
       style={style}
+      ref={ref}
     >
       {React.isValidElement(row) ? row : cells}
     </div>
   )
-}
+})
 
 TableRow.propTypes = {
   height: PropTypes.number.isRequired,
