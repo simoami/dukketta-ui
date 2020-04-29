@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { parseDate } from 'core/helpers/common'
@@ -64,17 +64,17 @@ const useStyles = makeStyles(styles)
 
 const WrappedTabContainer = withStyles(styles)(TabContainer)
 
-const FlowOutput = ({ flow, flowId }) => {
+const FlowOutput = ({ flow, flowId, getFlowById }) => {
   const classes = useStyles()
   const [tab, setTab] = useState('pl')
   const [period, setPeriod] = useState('yearly')
 
-  const project = flow && flow.project
+  const project = flow && flow.group && flow.group.entity && flow.group.entity.project
   const currency = project && project.currency
   const startPeriod =
     (project && project.startPeriod && parseDate(project.startPeriod)) ||
     new Date()
-  if (flow && flow.startPeriod > 0) {
+  if (flow && flow.startOffset !== 0) {
     startPeriod.setMonth(startPeriod.getMonth() + flow.startOffset)
   }
   const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
@@ -84,6 +84,19 @@ const FlowOutput = ({ flow, flowId }) => {
     { id: 'cf', name: 'Cash Flow' },
     { id: 'bs', name: 'Balance Sheet' },
   ]
+
+  const loadData = useCallback(async id => {
+    try {
+      await getFlowById(id)
+    } catch (err) {
+      console.error(err)
+      // setError(err)
+    }
+  }, [getFlowById])
+
+  useEffect(() => {
+    loadData(flowId)
+  }, [flowId, loadData])
 
   return (
     <Observer>
@@ -167,10 +180,14 @@ const FlowOutput = ({ flow, flowId }) => {
   )
 }
 
-FlowOutput.propTypes = {}
+FlowOutput.propTypes = {
+  flow: PropTypes.object,
+  getFlowById: PropTypes.func.isRequired,
+}
 
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
+  getFlowById: stores.flowStore.getById,
 })
 
 export default compose(inject(mapStateToProps))(FlowOutput)
