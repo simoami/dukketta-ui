@@ -245,7 +245,6 @@ export const FlowSchema = cache(() => Yup.object({
         .min(0, 'must be zero or more')
         .max(100)
     )
-    .default([])
     .nullable(),
   loanData: LoanDataSchema().when('type', (type, schema) => {
     return type === 'loan' ? schema.required('Field is required') : schema.strip()
