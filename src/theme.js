@@ -76,6 +76,7 @@ let theme = createMuiTheme({
     useNextVariants: true,
     number: {
       fontFamily: numberFontFamily,
+      fontSize: pxToRem(13),
       // fontWeight: fontWeightLight
     },
     h1: {
@@ -406,7 +407,8 @@ theme = {
       },
       label: {
         // fontSize: 'inherit',
-        fontWeight: fontWeightRegular,
+        // ...theme.typography.body2,
+        // fontWeight: fontWeightRegular,
       },
     },
     MuiFormGroup: {

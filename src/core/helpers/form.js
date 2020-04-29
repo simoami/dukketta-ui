@@ -5,7 +5,6 @@ export const fieldToTextField = (
   { disabled = false, helperText, ...otherProps } = {}
 ) => {
   const { name } = field
-
   const fieldError = getIn(errors, name)
   const showError = getIn(touched, name) && !!fieldError
   return {
@@ -15,6 +14,21 @@ export const fieldToTextField = (
     error: showError,
     helperText: showError ? fieldError : helperText,
     disabled: isSubmitting || disabled,
+    // disabled: disabled != undefined ? disabled : isSubmitting,
+  }
+}
+
+export const fieldToRadioGroup = ({
+  field,
+  form: { isSubmitting },
+  disabled = false,
+  ...props
+}) => {
+  return {
+    ...props,
+    ...field,
+    disabled: isSubmitting || disabled,
+    // disabled: disabled != undefined ? disabled : isSubmitting,
   }
 }
 

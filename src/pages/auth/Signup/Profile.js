@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
-import Helmet from 'react-helmet'
+import { Helmet } from 'react-helmet'
 import { Field, Form, Formik } from 'formik'
 import { compose } from 'recompose'
 import { inject } from 'mobx-react'

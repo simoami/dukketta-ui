@@ -89,7 +89,8 @@ class Shimmer extends React.Component {
     }
   }
 
-  componentWillReceiveProps(nextProps) {
+  // eslint-disable-next-line camelcase
+  UNSAFE_componentWillReceiveProps(nextProps) {
     const { isDataLoaded } = nextProps
 
     if (this._lastTimeoutId !== undefined) {

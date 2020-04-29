@@ -4,7 +4,7 @@ import {
   BrowserRouter as Router,
 } from 'react-router-dom'
 import { compose } from 'recompose'
-import Helmet from 'react-helmet'
+import { Helmet } from 'react-helmet'
 import { inject, Observer } from 'mobx-react'
 import { getSubdomain } from 'core/helpers/common'
 // Application containers

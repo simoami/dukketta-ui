@@ -36,10 +36,10 @@ const useStyles = makeStyles(theme => ({
     paddingLeft: theme.spacing(1),
   },
   column: {
+    ...theme.typography.number,
     display: 'inline-block',
     textAlign: 'center',
     minWidth: 70,
-    fontSize: theme.typography.body2.fontSize,
   },
   indentBase: {
     marginLeft: theme.spacing(2),

@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { IntlProvider, addLocaleData } from 'react-intl'
+import { IntlProvider } from 'react-intl'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 // import { setLocale } from 'yup';
 // import { useStore, useObservable } from 'core/contexts';
 import ComponentLoader from 'components/ComponentLoader'
 // Translation
-import intlEn from 'react-intl/locale-data/en'
-import intlFr from 'react-intl/locale-data/fr'
+// import intlEn from 'react-intl/locale-data/en'
+// import intlFr from 'react-intl/locale-data/fr'
 
 const DEFAULT_LOCALE = 'en'
 const localeMapping = {
@@ -64,7 +64,7 @@ const formats = {
   },
 }
 
-addLocaleData([...intlEn, ...intlFr])
+// addLocaleData([...intlEn, ...intlFr])
 
 function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   // from http://blog.ksol.fr/user-locale-detection-browser-javascript/

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 // import PropTypes from 'prop-types'
-import Helmet from 'react-helmet'
+import { Helmet } from 'react-helmet'
 import { Redirect } from 'react-router-dom'
 import { Field, Form, Formik } from 'formik'
 import { Trans } from 'react-i18next'

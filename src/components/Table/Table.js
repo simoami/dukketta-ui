@@ -115,13 +115,15 @@ class Table extends React.Component {
     this.state = initialState
   }
 
-  componentWillReceiveProps(props) {
+  // eslint-disable-next-line camelcase
+  UNSAFE_componentWillReceiveProps(props) {
     if (TableColumn.hasChildColumns(props)) {
       this.gridOptions.columns = TableColumn.mapChildColumns(props)
     }
   }
 
-  componentWillMount() {
+  // eslint-disable-next-line camelcase
+  UNSAFE_componentWillMount() {
     const gridOptions = this.props.gridOptions || {}
 
     if (TableColumn.hasChildColumns(this.props)) {

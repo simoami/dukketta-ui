@@ -38,10 +38,10 @@ const useStyles = makeStyles(theme => ({
     marginLeft: -theme.spacing(3 / 2),
   },
   column: {
+    ...theme.typography.number,
     display: 'inline-block',
     textAlign: 'center',
     minWidth: 70,
-    fontSize: theme.typography.body2.fontSize,
   },
 }))
 
