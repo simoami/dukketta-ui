@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback, useState, useMemo } from 'react'
 import classNames from 'classnames'
 // import { FormattedMessage } from 'react-intl';
 import { withStyles } from '@material-ui/core/styles'
@@ -43,35 +43,29 @@ const styles = theme => ({
   },
 })
 
-class PeriodButton extends React.Component {
-  state = {
-    anchorEl: null,
-  };
+const PeriodButton = ({ classes, className, value, startYear, years, onSet }) => {
+  const [anchorEl, setAnchorEl] = useState(null)
 
-  onClick = event => {
-    this.setState({ anchorEl: event.currentTarget })
-  };
+  const handlePeriodSelect = useCallback(event => {
+    setAnchorEl(event.currentTarget)
+  }, [])
 
-  onClose = () => {
-    this.setState({ anchorEl: null })
-  };
+  const onClose = useCallback(() => {
+    setAnchorEl(null)
+  }, [])
 
-  onSet = period => () => {
-    this.onClose()
-    if (this.props.onSet) {
-      this.props.onSet(period)
-    }
-  };
+  const handleYearSelect = useCallback(period => () => {
+    onClose()
+    onSet && onSet(period)
+  }, [onClose, onSet])
 
-  getValues() {
+  const getValues = useCallback(() => {
     const periods = [
       { value: 'yearly', label: 'Yearly' },
       { value: 'quarterly', label: 'Quarterly' },
       { value: 'monthly', label: 'Monthly' },
       { value: '--' },
     ]
-
-    const { startYear, years } = this.props
 
     for (let i = 0; i < years; i++) {
       periods.push({
@@ -80,67 +74,62 @@ class PeriodButton extends React.Component {
       })
     }
     return periods
-  }
+  }, [startYear, years])
 
-  render() {
-    const { classes, className, value } = this.props
-    const { anchorEl } = this.state
+  const values = useMemo(() => getValues(), [getValues])
+  const selected = useMemo(() => values.find(v => v.value === value), [value, values])
 
-    const values = this.getValues()
-    const selected = values.find(v => v.value === value)
-
-    return (
-      <>
-        <Chip
-          label={selected ? `Period: ${selected.label}` : 'Select Period'}
-          variant={anchorEl ? 'default' : 'outlined'}
-          color={anchorEl ? 'primary' : 'default'}
-          className={classNames(classes.root, { active: anchorEl }, className)}
-          deleteIcon={<ExpandMoreIcon />}
-          onClick={this.onClick}
-          onDelete={this.onClick}
-        />
-        <Popover
-          open={Boolean(anchorEl)}
-          anchorEl={anchorEl}
-          onClose={this.onClose}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          TransitionComponent={Fade}
-        >
-          <div className={classes.container}>
-            <Typography variant="caption" className={classes.label}>
+  return (
+    <>
+      <Chip
+        label={selected ? `Period: ${selected.label}` : 'Select Period'}
+        variant={anchorEl ? 'default' : 'outlined'}
+        color={anchorEl ? 'primary' : 'default'}
+        className={classNames(classes.root, { active: anchorEl }, className)}
+        deleteIcon={<ExpandMoreIcon />}
+        onClick={handlePeriodSelect}
+        onDelete={handlePeriodSelect}
+      />
+      <Popover
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={onClose}
+        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        TransitionComponent={Fade}
+      >
+        <div className={classes.container}>
+          <Typography variant="caption" className={classes.label}>
               Select Period
-            </Typography>
-            <div className={classes.options}>
-              {values.map((data, index) => {
-                if (data.value === '--') {
-                  return (
-                    <Divider
-                      key={`period-button-${index}`}
-                      className={classes.divider}
-                    />
-                  )
-                }
-                const selected = data.value === value
+          </Typography>
+          <div className={classes.options}>
+            {values.map((data, index) => {
+              if (data.value === '--') {
                 return (
-                  <Chip
+                  <Divider
                     key={`period-button-${index}`}
-                    label={data.label}
-                    className={classes.button}
-                    variant={selected ? 'default' : 'outlined'}
-                    color={selected ? 'primary' : 'default'}
-                    size="small"
-                    onClick={this.onSet(data.value)}
+                    className={classes.divider}
                   />
                 )
-              })}
-            </div>
+              }
+              const selected = data.value === value
+              return (
+                <Chip
+                  key={`period-button-${index}`}
+                  label={data.label}
+                  className={classes.button}
+                  variant={selected ? 'default' : 'outlined'}
+                  color={selected ? 'primary' : 'default'}
+                  size="small"
+                  onClick={handleYearSelect(data.value)}
+                />
+              )
+            })}
           </div>
-        </Popover>
-      </>
-    )
-  }
+        </div>
+      </Popover>
+    </>
+  )
 }
 
 PeriodButton.propTypes = {

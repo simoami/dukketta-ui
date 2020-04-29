@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { useMemo, useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
@@ -78,9 +78,12 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const FlowProperties = ({ flow, project, busy, intl, flowStore }) => {
+const FlowProperties = ({ flowId, flow, busy, getFlowById, updateFlowById, flowStore }) => {
   const classes = useStyles()
   const { t } = useTranslation()
+
+  const project = flow && flow.group && flow.group.entity && flow.group.entity.project
+
   const getStringDate = useCallback(value => {
     const offset = value || 0
     return project && project.startPeriod
@@ -95,12 +98,11 @@ const FlowProperties = ({ flow, project, busy, intl, flowStore }) => {
   }, [project])
 
   const handleSubmit = useCallback((values, { setSubmitting, resetForm }) => {
-    flowStore
-      .updateById(flow.id, values)
+    updateFlowById(flowId, values)
       .then(() => resetForm(values))
-      .then(() => flowStore.getById(flow.id))
+      .then(() => getFlowById(flowId))
       .finally(() => setSubmitting(false))
-  }, [flow, flowStore])
+  }, [flowId, getFlowById, updateFlowById])
 
   const bsSubcategoryLabel =
       flow &&
@@ -127,6 +129,19 @@ const FlowProperties = ({ flow, project, busy, intl, flowStore }) => {
     return FlowPropertiesSchema().cast(pick(values || {}, 'name', 'description', 'startOffset'))
   }, [flow])
 
+  const loadData = useCallback(async id => {
+    try {
+      await getFlowById(id)
+    } catch (err) {
+      console.error(err)
+      // setError(err)
+    }
+  }, [getFlowById])
+
+  useEffect(() => {
+    loadData(flowId)
+  }, [flowId, loadData])
+
   if (!flow) {
     return busy ? (
       <CircularProgress color="inherit" className={classes.buttonProgress} />
@@ -140,7 +155,7 @@ const FlowProperties = ({ flow, project, busy, intl, flowStore }) => {
         validationSchema={FlowPropertiesSchema()}
         onSubmit={handleSubmit}
       >
-        {({ values, dirty, isValid, isSubmitting, handleReset }) => (
+        {({ dirty, isValid, isSubmitting, handleReset }) => (
           <Form>
             <div className={classes.root}>
               <Grid container spacing={3} className={classes.content}>
@@ -273,6 +288,8 @@ FlowProperties.propTypes = {
   flow: PropTypes.object,
   busy: PropTypes.bool,
   project: PropTypes.object,
+  getFlowById: PropTypes.func.isRequired,
+  updateFlowById: PropTypes.func.isRequired,
   flowStore: PropTypes.object,
   error: PropTypes.object,
 }
@@ -280,7 +297,8 @@ FlowProperties.propTypes = {
 const mapStateToProps = stores => ({
   flow: stores.flowStore.item,
   busy: stores.flowStore.busy,
-  project: stores.flowStore.item && stores.flowStore.item.group.entity.project,
+  getFlowById: stores.flowStore.getById,
+  updateFlowById: stores.flowStore.updateById,
   flowStore: stores.flowStore,
   error: stores.flowStore.error,
 })
