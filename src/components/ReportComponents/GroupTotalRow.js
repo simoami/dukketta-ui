@@ -2,10 +2,11 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import classnames from 'classnames'
-import Typography from '@material-ui/core/Typography'
 import HelpIcon from 'components/HelpIcon'
 import FormattedNumeral from 'components/FormattedNumeral'
 import { useReportConfig } from './ReportConfigContext'
+import Row from './Row'
+import Cell from './Cell'
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -46,13 +47,15 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const GroupTotalRow = ({ data, cellClass, title, description, titleWidth }) => {
+const GroupTotalRow = ({ data = [], cellClass, title, description, titleWidth = 250 }) => {
   const classes = useStyles()
   const config = useReportConfig()
   const getCells = useCallback((settings) => {
     return data.map((value, index) => (
-      <div
+      <Cell
         key={`data-cell-${index}`}
+        variant="numeric"
+        align="center"
         className={classnames(
           classes.column,
           typeof cellClass === 'function' ? cellClass(index) : ''
@@ -62,42 +65,31 @@ const GroupTotalRow = ({ data, cellClass, title, description, titleWidth }) => {
         }}
       >
         <FormattedNumeral value={value} settings={settings.config} />
-      </div>
+      </Cell>
     ))
   }, [cellClass, classes, data])
 
   return (
-    <div className={classes.root}>
+    <Row className={classes.row} interactive>
       <div className={classes.content}>
-        <div
-          className={classes.titleColumn}
-          style={{ width: titleWidth }}
+        <Cell
+          variant="title"
+          width={titleWidth}
         >
-          <Typography variant="body2" className={classes.title}>
-            {title}
-          </Typography>
+          <span>{title}</span>
           {description && <HelpIcon text={description} />}
-        </div>
+        </Cell>
         {getCells(config)}
       </div>
-    </div>
+    </Row>
   )
 }
 
 GroupTotalRow.propTypes = {
-  // children: PropTypes.oneOfType([
-  //   PropTypes.arrayOf(PropTypes.node),
-  //   PropTypes.node,
-  // ]),
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
   data: PropTypes.arrayOf(PropTypes.number),
-}
-
-GroupTotalRow.defaultProps = {
-  titleWidth: 200,
-  data: [],
 }
 
 export default GroupTotalRow

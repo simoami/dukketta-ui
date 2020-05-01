@@ -36,8 +36,8 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
         <Grid container spacing={3}>
           <Grid item xs={12} sm={6} md={4}>
             <div className={classes.cardContent}>
-              <Typography variant="subtitle1">Profit & Loss</Typography>
-              <Typography variant="body1">
+              <Typography variant="subtitle1" component="h2" gutterBottom>Profit & Loss</Typography>
+              <Typography variant="body2">
                 Shows money you earned (income) and money you spent (expenses)
                 so you can see how profitable you are. Also called an income
                 statement.
@@ -57,10 +57,10 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
 
           <Grid item xs={12} sm={6} md={4}>
             <div className={classes.cardContent}>
-              <Typography variant="subtitle1" component="h2">
+              <Typography variant="subtitle1" component="h2" gutterBottom>
                 Statement of Cash Flows
               </Typography>
-              <Typography variant="body1">
+              <Typography variant="body2">
                 Measures the net amount of cash that the entity receives and
                 disburses.
               </Typography>
@@ -79,10 +79,10 @@ const ReportOverviewList = ({ classes, parentUrl }) => {
 
           <Grid item xs={12} sm={6} md={4}>
             <div className={classes.cardContent}>
-              <Typography variant="subtitle1" component="h2">
+              <Typography variant="subtitle1" component="h2" gutterBottom>
                 Balance Sheet
               </Typography>
-              <Typography variant="body1">
+              <Typography variant="body2">
                 Lists what you own (assets), what your debts are (liabilities),
                 and what you&apos;ve invested in (equity).
               </Typography>

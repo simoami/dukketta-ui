@@ -2,48 +2,20 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import cn from 'classnames'
-import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
 import FormattedNumeral from 'components/FormattedNumeral'
 import { useReportConfig } from './ReportConfigContext'
+import Cell from './Cell'
+import Row from './Row'
 
 const useStyles = makeStyles(theme => ({
-  root: {
+  row: {
     backgroundColor: theme.standards.colors.gray[50],
-    display: 'table',
-  },
-  content: {
-    paddingTop: theme.spacing(1 / 2),
-    paddingBottom: theme.spacing(1 / 2),
-    paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap',
-  },
-  title: {
-    fontWeight: theme.typography.fontWeightRegular,
-    textOverflow: 'ellipsis',
-    overflow: 'hidden',
-    width: '100%',
-    display: 'inline-block',
-    verticalAlign: 'middle',
-  },
-  titleColumn: {
-    display: 'inline-block',
-    boxSizing: 'border-box',
-    paddingLeft: theme.spacing(3),
   },
   column: {
-    ...theme.typography.number,
-    display: 'inline-block',
-    textAlign: 'center',
-    fontWeight: theme.typography.fontWeightRegular,
-    minWidth: 70,
+    backgroundColor: theme.standards.colors.gray[50],
   },
-  alignRight: {
-    textAlign: 'right',
-  },
-  primary: {},
   standalone: {
     // background: 'transparent',
     '& $line': {
@@ -56,27 +28,27 @@ const useStyles = makeStyles(theme => ({
 const SectionSubtotalRow = ({
   title,
   description,
-  titleWidth,
+  titleWidth = 250,
   align,
   variant,
-  data,
+  data = [],
 }) => {
   const classes = useStyles()
   const config = useReportConfig()
 
   const getCells = useCallback((settings) => {
     return data.map((value, index) => (
-      <div
+      <Cell
         key={`data-cell-${index}`}
+        variant="numeric"
+        align="center"
         className={classes.column}
-        style={{
-          width: settings.columnWidth,
-        }}
+        width={config.columnWidth}
       >
         <FormattedNumeral value={value} config={settings.config} />
-      </div>
+      </Cell>
     ))
-  }, [classes, data])
+  }, [classes, data, config])
 
   return (
     <div
@@ -86,43 +58,25 @@ const SectionSubtotalRow = ({
       })}
     >
       {variant === 'standalone' && <Divider className={classes.line} />}
-      <div className={classes.content}>
-        <div
-          className={cn(classes.titleColumn, {
-            [classes.alignRight]: align === 'right',
-          })}
-          style={{ width: titleWidth }}
-        >
-          <Typography variant="body2" className={classes.title}>
-            {title}
-          </Typography>
+      <Row className={classes.row} interactive>
+        <Cell variant="title" align={align} className={classes.column} width={titleWidth}>
+          <span>{title}</span>
           {description && <HelpIcon text={description} />}
-        </div>
+        </Cell>
         {getCells(config)}
-      </div>
+      </Row>
       <Divider className={classes.line} />
     </div>
   )
 }
 
 SectionSubtotalRow.propTypes = {
-  // children: PropTypes.oneOfType([
-  //   PropTypes.arrayOf(PropTypes.node),
-  //   PropTypes.node,
-  // ]),
   title: PropTypes.string.isRequired,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
   align: PropTypes.oneOf(['left', 'right']),
   variant: PropTypes.oneOf(['primary', 'standalone']),
   data: PropTypes.arrayOf(PropTypes.number),
-}
-
-SectionSubtotalRow.defaultProps = {
-  titleWidth: 200,
-  align: 'right',
-  variant: 'primary',
-  data: [],
 }
 
 export default SectionSubtotalRow

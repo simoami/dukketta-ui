@@ -2,50 +2,28 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { withStyles } from '@material-ui/core/styles'
 import cn from 'classnames'
-import Typography from '@material-ui/core/Typography'
-import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
 import ExpandMore from '@material-ui/icons/ExpandMore'
 import IconButton from '@material-ui/core/IconButton'
 import FormattedNumeral from 'components/FormattedNumeral'
-import { Consumer } from './ReportConfigContext'
+import { useToggle } from 'react-use'
+import { Consumer, useReportConfig } from './ReportConfigContext'
+import Cell from './Cell'
+import Row from './Row'
 
 const styles = theme => ({
-  root: {
-    display: 'table',
+  margin: {
+    paddingTop: theme.spacing(2),
   },
-  content: {
-    paddingTop: theme.spacing(1),
-    paddingBottom: theme.spacing(1),
-    paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap',
+  column: {
+    padding: theme.spacing(1, 2),
+  },
+  primary: {
+    backgroundColor: theme.standards.colors.gray[200],
   },
   title: {
     textTransform: 'uppercase',
     fontWeight: theme.typography.fontWeightRegular,
-    textOverflow: 'ellipsis',
-    overflow: 'hidden',
-    width: '100%',
-    display: 'inline-block',
-    verticalAlign: 'middle',
-  },
-  titleColumn: {
-    display: 'inline-block',
-    boxSizing: 'border-box',
-    paddingLeft: theme.spacing(1),
-  },
-  column: {
-    ...theme.typography.number,
-    display: 'inline-block',
-    textAlign: 'center',
-    minWidth: 70,
-  },
-  marginBottom: {
-    marginTop: theme.spacing(2),
-  },
-  primary: {
-    backgroundColor: theme.standards.colors.gray[200],
   },
   secondary: {},
   indentBase: {
@@ -66,95 +44,86 @@ const styles = theme => ({
   },
 })
 
-class SectionRow extends React.PureComponent {
-  state = {
-    expanded: false,
-  };
+const SectionRow = ({
+  classes,
+  data = [],
+  children,
+  title,
+  description,
+  titleWidth = 250,
+  margin,
+  variant = 'primary',
+  collapsible,
+}) => {
+  const [expanded, toggleExpanded] = useToggle(false)
+  const config = useReportConfig()
 
-  getCells(settings) {
-    const { classes, data } = this.props
+  const getCells = (settings) => {
     return data.map((value, index) => (
-      <div
+      <Cell
         key={`data-cell-${index}`}
-        className={classes.column}
-        style={{
-          width: settings.columnWidth,
-        }}
+        variant="numeric"
+        align="center"
+        className={cn(classes.column, {
+          [classes.primary]: variant === 'primary',
+          [classes.secondary]: variant === 'secondary',
+        })}
+        width={config.columnWidth}
       >
-        <FormattedNumeral value={value} config={settings.config} />
-      </div>
+        <div className={cn({ [classes.margin]: margin })}>
+          <FormattedNumeral value={value} config={settings.config} />
+        </div>
+      </Cell>
     ))
   }
 
-  onExpandToggle = () => {
-    this.setState({ expanded: !this.state.expanded })
-  };
+  const isLeaf = !children || children.length === 0
 
-  render() {
-    const {
-      classes,
-      children,
-      title,
-      description,
-      titleWidth,
-      margin,
-      variant,
-      collapsible,
-    } = this.props
-    const { expanded } = this.state
-
-    const isLeaf = !children || children.length === 0
-
-    return (
-      <Consumer>
-        {config => (
-          <div
-            className={cn(classes.root, {
-              [classes.marginBottom]: margin,
+  return (
+    <Consumer>
+      {config => (
+        <div>
+          <Row
+            className={cn({
+              [classes.primary]: variant === 'primary',
+              [classes.secondary]: variant === 'secondary',
             })}
+            topDivider={variant === 'primary'}
+            bottomDivider
           >
-            <div
-              className={cn(classes.content, {
+            <Cell
+              variant="title"
+              className={cn(classes.title, classes.column, {
+                [classes.indentBase]: collapsible && !isLeaf,
                 [classes.primary]: variant === 'primary',
                 [classes.secondary]: variant === 'secondary',
               })}
+              width={titleWidth}
             >
-              <div
-                className={classes.titleColumn}
-                style={{ width: titleWidth }}
-              >
-                <div
-                  className={cn({
-                    [classes.indentBase]: collapsible && !isLeaf,
-                  })}
-                >
-                  {collapsible && !isLeaf && (
-                    <IconButton
-                      className={classes.expandButton}
-                      onClick={this.onExpandToggle}
-                    >
-                      <ExpandMore
-                        className={cn(classes.icon, {
-                          [classes.iconCollapsed]: !expanded,
-                        })}
-                      />
-                    </IconButton>
-                  )}
-                  <Typography variant="body2" className={classes.title}>
-                    {title}
-                  </Typography>
-                  {description && <HelpIcon text={description} />}
-                </div>
+              <div className={cn({ [classes.margin]: margin })}>
+                {collapsible && !isLeaf && (
+                  <IconButton
+                    className={classes.expandButton}
+                    onClick={toggleExpanded}
+                  >
+                    <ExpandMore
+                      className={cn(classes.icon, {
+                        [classes.iconCollapsed]: !expanded,
+                      })}
+                    />
+                  </IconButton>
+                )}
+                <span>{title}</span>
+                {description && <HelpIcon text={description} />}
               </div>
-              {this.getCells(config)}
-            </div>
-            <Divider />
-            {children}
-          </div>
-        )}
-      </Consumer>
-    )
-  }
+            </Cell>
+            {getCells(config)}
+          </Row>
+          {children}
+        </div>
+      )}
+    </Consumer>
+  )
 }
 
 SectionRow.propTypes = {
@@ -171,13 +140,6 @@ SectionRow.propTypes = {
   variant: PropTypes.oneOf(['primary', 'secondary']),
   collapsible: PropTypes.bool,
   // collapsed: PropTypes.bool,
-}
-
-SectionRow.defaultProps = {
-  titleWidth: 200,
-  margin: false,
-  data: [],
-  variant: 'primary',
 }
 
 export default withStyles(styles)(SectionRow)

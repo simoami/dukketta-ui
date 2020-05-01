@@ -1,104 +1,69 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { makeStyles, withTheme } from '@material-ui/core/styles'
-import { fade } from '@material-ui/core/styles/colorManipulator'
+import { lighten } from '@material-ui/core/styles/colorManipulator'
 import Tooltip from '@material-ui/core/Tooltip'
-import Typography from '@material-ui/core/Typography'
-import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
 import FlowLabel from 'components/FlowLabel'
 import { Link } from 'react-router-dom'
 import FormattedNumeral from 'components/FormattedNumeral'
-import { Consumer } from './ReportConfigContext'
+import { Consumer, useReportConfig } from './ReportConfigContext'
+import Cell from './Cell'
+import Row from './Row'
 
 const useStyles = makeStyles(theme => ({
-  root: {
-    display: 'table',
-  },
-  content: {
-    paddingTop: theme.spacing(1 / 2),
-    paddingBottom: theme.spacing(1 / 2),
-    paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap',
-  },
   title: {
-    textOverflow: 'ellipsis',
-    overflow: 'hidden',
-    width: '100%',
-    display: 'inline-block',
-    verticalAlign: 'middle',
-  },
-  titleColumn: {
-    display: 'inline-block',
-    boxSizing: 'border-box',
-    paddingLeft: theme.spacing(1),
-  },
-  indentBase: {
-    marginLeft: -theme.spacing(3 / 2),
-  },
-  column: {
-    ...theme.typography.number,
-    display: 'inline-block',
-    textAlign: 'center',
-    minWidth: 70,
+    color: theme.palette.text.primary,
   },
 }))
 
 const indentSpacing = 24
+const indentBase = 4
 
-const FlowRow = ({ flow, titleWidth, indent, theme, children, data }) => {
+const FlowRow = ({ flow, titleWidth = 250, indent = 0, theme, children, data = [] }) => {
   const classes = useStyles()
+  const config = useReportConfig()
+
+  const bg = lighten(
+    theme.standards.colors.gray[300],
+    1 - indent * 0.3
+  )
 
   const getCells = settings => {
     return data.map((value, index) => (
-      <div
+      <Cell
         key={`data-cell-${index}`}
-        className={classes.column}
-        style={{
-          width: settings.columnWidth,
-        }}
+        variant="numeric"
+        align="center"
+        width={config.columnWidth}
+        style={{ backgroundColor: bg }}
       >
         <FormattedNumeral value={value} config={settings.config} />
-      </div>
+      </Cell>
     ))
   }
 
   return (
     <Consumer>
       {settings => (
-        <div
-          className={classes.root}
-          style={{
-            backgroundColor: fade(
-              theme.standards.colors.gray[300],
-              indent * 0.3
-            ),
-          }}
-        >
-          <div className={classes.content}>
-            <div className={classes.titleColumn} style={{ width: titleWidth }}>
-              <div
-                className={classes.indentBase}
-                style={{ paddingLeft: indent * indentSpacing }}
-              >
-                <Link to={`/flows/${flow.id}`}>
-                  <Typography variant="body2" className={classes.title}>
-                    <Tooltip placement="top" title={flow.name}>
-                      <FlowLabel type={flow.type} noTooltip>
-                        {flow.name || '–'}
-                      </FlowLabel>
-                    </Tooltip>
-                  </Typography>
-                </Link>
-                {flow.description && <HelpIcon text={flow.description} />}
-              </div>
-            </div>
+        <>
+          <Row bottomDivider interactive style={{ backgroundColor: bg }}>
+            <Cell variant="title" width={titleWidth} style={{ paddingLeft: indent * indentSpacing + indentBase, backgroundColor: bg }}>
+              <Link to={`/flows/${flow.id}`}>
+                <Tooltip placement="top" title={flow.name}>
+                  <FlowLabel type={flow.type} noTooltip>
+                    <span className={classes.title}>
+                      {flow.name || '–'}
+                    </span>
+                  </FlowLabel>
+                </Tooltip>
+              </Link>
+              {flow.description && <HelpIcon text={flow.description} />}
+            </Cell>
             {getCells(settings)}
-          </div>
-          <Divider />
+          </Row>
           {children}
-        </div>
+        </>
       )}
     </Consumer>
   )
@@ -113,12 +78,6 @@ FlowRow.propTypes = {
   titleWidth: PropTypes.number,
   indent: PropTypes.number,
   data: PropTypes.arrayOf(PropTypes.number),
-}
-
-FlowRow.defaultProps = {
-  indent: 0,
-  titleWidth: 200,
-  data: [],
 }
 
 export default withTheme(FlowRow)

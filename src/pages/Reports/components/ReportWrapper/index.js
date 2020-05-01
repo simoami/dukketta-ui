@@ -17,6 +17,7 @@ import FullscreenIcon from '@material-ui/icons/Fullscreen'
 import FullscreenExitIcon from '@material-ui/icons/FullscreenExit'
 import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore'
 import PeriodButton from 'components/PeriodButton'
+import ExportButton from 'components/ExportButton'
 import ReportScopeButton from 'components/ReportScopeButton'
 import ReportTypeButton from 'components/ReportTypeButton'
 import ErrorBoundary from 'components/ErrorBoundary'
@@ -37,14 +38,14 @@ const useStyles = makeStyles(theme => ({
     },
   },
   reportView: {
-    maxWidth: 768,
+    // maxWidth: 768,
     minHeight: 250,
     margin: 'auto',
   },
   reportBody: {
     paddingTop: 0,
     '&:last-child': {
-      paddingBottom: 0,
+      paddingBottom: theme.spacing(2),
     },
     position: 'relative',
     boxSizing: 'border-box',
@@ -120,7 +121,12 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
     { id: 'cf', name: 'Cash Flow' },
     { id: 'bs', name: 'Balance Sheet' },
   ]
-
+  const reportBasePaths = {
+    pl: `/api/v1/reports/profitLoss/project/${projectId}`,
+    cf: `/api/v1/reports/cashFlow/project/${projectId}`,
+    bs: `/api/v1/reports/balanceSheet/project/${projectId}`,
+  }
+  const downloadCsvUrl = `${reportBasePaths[reportType]}/export/csv`
   return (
     <Observer>
       {() => (
@@ -155,6 +161,10 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
                 value={period}
                 years={10}
                 startYear={startYear}
+              />
+              <ExportButton
+                className={classes.toolbarIcon}
+                downloadCsvUrl={downloadCsvUrl}
               />
               {/* <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} /> */}
               {/* <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} /> */}

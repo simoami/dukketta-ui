@@ -92,7 +92,7 @@ class BSReport extends React.Component {
           ))}
         </Report>
         <ReportFooter>
-          Generated <FormattedDate value={date} format="report-date-time" /> in{' '}
+          Generated on <FormattedDate value={date} format="report-date-time" /> in{' '}
           {duration}s
         </ReportFooter>
       </>

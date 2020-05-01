@@ -18,9 +18,9 @@ function Group({
   children,
   title,
   description,
-  titleWidth,
+  titleWidth = 250,
   margin,
-  data,
+  data = [],
   collapsible,
   collapsed,
 }) {
@@ -57,12 +57,6 @@ Group.propTypes = {
   margin: PropTypes.bool,
   collapsible: PropTypes.bool,
   collapsed: PropTypes.bool,
-}
-
-Group.defaultProps = {
-  titleWidth: 200,
-  margin: false,
-  data: [],
 }
 
 export default withStyles(styles)(Group)
