@@ -5,48 +5,17 @@ import classNames from 'classnames'
 import Collapse from '@material-ui/core/Collapse'
 import ExpandMore from '@material-ui/icons/ExpandMore'
 import IconButton from '@material-ui/core/IconButton'
-import { fade } from '@material-ui/core/styles/colorManipulator'
-import Typography from '@material-ui/core/Typography'
-import Divider from '@material-ui/core/Divider'
+import { lighten } from '@material-ui/core/styles/colorManipulator'
 import HelpIcon from 'components/HelpIcon'
 import FormattedNumeral from 'components/FormattedNumeral'
-import { Consumer } from './ReportConfigContext'
+import { Consumer, useReportConfig } from './ReportConfigContext'
+import Cell from './Cell'
+import Row from './Row'
 
 const useStyles = makeStyles(theme => ({
-  root: {
-    display: 'table',
-  },
-  content: {
-    paddingTop: theme.spacing(1 / 2),
-    paddingBottom: theme.spacing(1 / 2),
-    paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap',
-  },
-  title: {
-    textOverflow: 'ellipsis',
-    overflow: 'hidden',
-    width: 'calc(100% - 16px)',
-    display: 'inline-block',
-    verticalAlign: 'middle',
-  },
-  titleColumn: {
-    display: 'inline-block',
-    boxSizing: 'border-box',
-    paddingLeft: theme.spacing(1),
-  },
-  column: {
-    ...theme.typography.number,
-    display: 'inline-block',
-    textAlign: 'center',
-    minWidth: 70,
-  },
-  indentBase: {
-    marginLeft: theme.spacing(2),
-  },
   expandButton: {
-    padding: theme.spacing(1 / 2),
-    marginLeft: -theme.spacing(3.5),
+    padding: theme.spacing(0.5),
+    marginLeft: theme.spacing(0.5),
     marginRight: theme.spacing(0.5),
   },
   icon: {
@@ -60,80 +29,70 @@ const useStyles = makeStyles(theme => ({
 }))
 
 const indentSpacing = 24
+const indentBase = 32
 
 const DataRow = ({
   title,
   description,
-  titleWidth,
-  indent,
+  titleWidth = 250,
+  indent = 0,
   theme,
-  data,
+  data = [],
   children,
 }) => {
   const classes = useStyles()
   const [expanded, setExpanded] = useState(false)
+  const config = useReportConfig()
+
+  const bg = lighten(
+    theme.standards.colors.gray[300],
+    1 - indent * 0.2
+  )
+  const isLeaf = !children || children.length === 0
 
   const getCells = settings => {
     return data.map((value, index) => (
-      <div
+      <Cell
         key={`data-cell-${index}`}
-        className={classes.column}
-        style={{
-          width: settings.columnWidth,
-        }}
+        variant="numeric"
+        align="center"
+        width={config.columnWidth}
+        style={{ backgroundColor: bg }}
       >
         <FormattedNumeral value={value} config={settings.config} />
-      </div>
+      </Cell>
     ))
   }
 
   const onExpandToggle = () => setExpanded(!expanded)
 
-  const isLeaf = !children || children.length === 0
-
   return (
     <Consumer>
       {settings => (
-        <div
-          className={classes.root}
-          style={{
-            backgroundColor: fade(
-              theme.standards.colors.gray[300],
-              indent * 0.2
-            ),
-          }}
-        >
-          <div className={classes.content}>
-            <div className={classes.titleColumn} style={{ width: titleWidth }}>
-              <div
-                className={classes.indentBase}
-                style={{ paddingLeft: indent * indentSpacing }}
-              >
-                {!isLeaf && (
-                  <IconButton
-                    className={classes.expandButton}
-                    onClick={onExpandToggle}
-                  >
-                    <ExpandMore
-                      className={classNames(classes.icon, {
-                        [classes.iconCollapsed]: !expanded,
-                      })}
-                    />
-                  </IconButton>
-                )}
-                <Typography variant="body2" className={classes.title}>
-                  {title}
-                </Typography>
-                {description && <HelpIcon text={description} />}
-              </div>
-            </div>
+        <>
+          <Row bottomDivider interactive style={{ backgroundColor: bg }}>
+            <Cell variant="title" width={titleWidth} style={{ paddingLeft: indent * indentSpacing + (isLeaf ? indentBase : 0), backgroundColor: bg }}>
+              {!isLeaf && (
+                <IconButton
+                  className={classes.expandButton}
+                  onClick={onExpandToggle}
+                >
+                  <ExpandMore
+                    className={classNames(classes.icon, {
+                      [classes.iconCollapsed]: !expanded,
+                    })}
+                  />
+                </IconButton>
+              )}
+              <span>{title}</span>
+              {description && <HelpIcon text={description} />}
+            </Cell>
             {getCells(settings)}
-          </div>
-          <Divider />
+          </Row>
           <Collapse in={expanded} timeout="auto" unmountOnExit>
             {children}
           </Collapse>
-        </div>
+        </>
       )}
     </Consumer>
   )
@@ -149,12 +108,6 @@ DataRow.propTypes = {
   description: PropTypes.string,
   indent: PropTypes.number,
   data: PropTypes.arrayOf(PropTypes.number),
-}
-
-DataRow.defaultProps = {
-  indent: 0,
-  titleWidth: 200,
-  data: [],
 }
 
 export default withTheme(DataRow)

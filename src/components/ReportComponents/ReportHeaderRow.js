@@ -1,39 +1,19 @@
 import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { withStyles } from '@material-ui/core/styles'
-import Typography from '@material-ui/core/Typography'
-import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
 import { Consumer } from './ReportConfigContext'
+import Cell from './Cell'
+import Row from './Row'
 
 const styles = theme => ({
-  root: {
-    display: 'table',
-  },
-  content: {
-    paddingTop: theme.spacing(1 / 2),
-    paddingBottom: theme.spacing(1 / 2),
-    paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1),
-    whiteSpace: 'nowrap',
-  },
-  title: {
-    fontWeight: theme.typography.fontWeightRegular,
-    display: 'inline',
-    verticalAlign: 'middle',
-  },
-  titleColumn: {
-    display: 'inline-block',
-    boxSizing: 'border-box',
-    paddingLeft: theme.spacing(1),
-    width: '80%',
+  th: {
+    display: 'table-header-group',
   },
   column: {
-    display: 'inline-block',
-    textAlign: 'center',
     fontWeight: theme.typography.fontWeightRegular,
     fontSize: theme.typography.caption.fontSize,
-    minWidth: 70,
+    lineHeight: 1.4,
   },
 })
 
@@ -42,40 +22,37 @@ const ReportHeaderRow = ({
   title,
   description,
   labels = [],
-  titleWidth,
+  titleWidth = 250,
 }) => {
   const getCells = useCallback(
     config => {
       const cells = labels.map((label, index) => (
-        <div
+        <Cell
           key={`data-cell-${index}`}
           className={classes.column}
-          style={{
-            width: config.columnWidth,
-          }}
+          variant="numeric"
+          align="center"
+          width={config.columnWidth}
         >
           {label}
-        </div>
+        </Cell>
       ))
       return cells
     },
-    [classes.column, labels]
+    [classes, labels]
   )
 
   return (
     <Consumer>
       {config => (
-        <div className={classes.root}>
-          <div className={classes.content}>
-            <div className={classes.titleColumn} style={{ width: titleWidth }}>
-              <Typography variant="body1" className={classes.title}>
-                {title}
-              </Typography>
+        <div className={classes.th}>
+          <Row>
+            <Cell variant="title" noShadow width={titleWidth}>
+              <span>{title}&nbsp;</span>
               {description && <HelpIcon text={description} />}
-            </div>
+            </Cell>
             {getCells(config)}
-          </div>
-          <Divider />
+          </Row>
         </div>
       )}
     </Consumer>
@@ -84,19 +61,10 @@ const ReportHeaderRow = ({
 
 ReportHeaderRow.propTypes = {
   classes: PropTypes.object.isRequired,
-  // children: PropTypes.oneOfType([
-  //   PropTypes.arrayOf(PropTypes.node),
-  //   PropTypes.node,
-  // ]),
   title: PropTypes.string,
   titleWidth: PropTypes.number,
   description: PropTypes.string,
   labels: PropTypes.arrayOf(PropTypes.string),
-}
-
-ReportHeaderRow.defaultProps = {
-  titleWidth: 200,
-  columns: 0,
 }
 
 export default withStyles(styles)(ReportHeaderRow)

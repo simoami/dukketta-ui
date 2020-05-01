@@ -80,7 +80,7 @@ const ReportScopeButton = ({ className, value, values = [], onSet }) => {
       >
         <div className={classes.container}>
           <Typography variant="caption" className={classes.label}>
-            Select scope
+            Select Scope
           </Typography>
           <div className={classes.options}>
             <Chip

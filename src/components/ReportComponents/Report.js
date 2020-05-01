@@ -5,9 +5,43 @@ import ReportHeaderRow from './ReportHeaderRow'
 import { Provider } from './ReportConfigContext'
 
 const useStyles = makeStyles(theme => ({
-  root: {
-    overflow: 'auto',
+  relativeWrapper: {
+    position: 'relative',
   },
+  scrollContainer: {
+    overflowX: 'auto',
+    whiteSpace: 'nowrap',
+  },
+  table: {
+    display: 'inline-table',
+    borderColor: '#e0e4e9',
+    border: 0,
+  },
+  headerRow: {
+    height: 30,
+  },
+  rightShadow: {
+    zIndex: 2,
+    width: theme.spacing(1),
+    position: 'absolute',
+    pointerEvents: 'none',
+    right: 0,
+    bottom: 0,
+    top: 30,
+    background: 'linear-gradient(-90deg,rgba(171,181,186,.1),transparent)',
+    borderRight: '1px solid rgba(171,181,186,.4)',
+  },
+  leftBorder: {
+    zIndex: 2,
+    width: 1,
+    position: 'absolute',
+    pointerEvents: 'none',
+    left: 0,
+    bottom: 0,
+    top: 30,
+    backgroundColor: 'rgba(171,181,186,.4)',
+  },
+
 }))
 
 function Report({
@@ -28,9 +62,15 @@ function Report({
 
   return (
     <Provider value={settings}>
-      <div className={classes.root}>
-        <ReportHeaderRow labels={labels} />
-        {children}
+      <div className={classes.relativeWrapper}>
+        <div className={classes.scrollContainer}>
+          <div className={classes.table}>
+            <ReportHeaderRow className={classes.headerRow} labels={labels} />
+            {children}
+          </div>
+          <div className={classes.leftBorder} />
+          <div className={classes.rightShadow} />
+        </div>
       </div>
     </Provider>
   )
