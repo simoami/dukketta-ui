@@ -126,7 +126,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
     cf: `/api/v1/reports/cashFlow/project/${projectId}`,
     bs: `/api/v1/reports/balanceSheet/project/${projectId}`,
   }
-  const downloadCsvUrl = `${reportBasePaths[reportType]}/export/csv`
+  const downloadCsvUrl = `${reportBasePaths[reportType]}/export/csv?period=${period}`
   return (
     <Observer>
       {() => (

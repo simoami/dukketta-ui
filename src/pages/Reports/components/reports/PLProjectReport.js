@@ -10,6 +10,7 @@ import Report from 'components/ReportComponents/Report'
 import ReportItem from 'components/ReportComponents/ReportItem'
 import ReportHeader from 'components/ReportComponents/ReportHeader'
 import ReportFooter from 'components/ReportComponents/ReportFooter'
+import { parseISO } from 'date-fns'
 
 const styles = () => ({
   root: {
@@ -73,12 +74,11 @@ class PLProjectReport extends React.Component {
       config,
     } = this.props
     const entries = report.data
-    const date = new Date(`${report.date}.000Z`)
+    const reportDate = parseISO(report.date)
     const duration = Math.round(report.duration / 10) / 100
     const labels = report.dataLabels
     const range =
       labels.length > 0 ? [labels[0], labels[labels.length - 1]] : [labels[0]]
-
     return (
       <>
         <ReportHeader
@@ -101,7 +101,7 @@ class PLProjectReport extends React.Component {
           ))}
         </Report>
         <ReportFooter>
-          Generated on <FormattedDate value={date} format="report-date-time" /> in{' '}
+          Generated on <FormattedDate value={reportDate} format="report-date-time" /> in{' '}
           {duration}s
         </ReportFooter>
       </>

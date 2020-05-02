@@ -10,6 +10,7 @@ import ReportItem from 'components/ReportComponents/ReportItem'
 import ReportHeader from 'components/ReportComponents/ReportHeader'
 import ReportFooter from 'components/ReportComponents/ReportFooter'
 import { FormattedDate } from 'react-intl'
+import { parseISO } from 'date-fns'
 
 const styles = () => ({
   root: {
@@ -71,7 +72,7 @@ class CFProjectReport extends React.Component {
       period,
       config,
     } = this.props
-    const date = new Date(`${report.date}.000Z`)
+    const reportDate = parseISO(report.date)
     const duration = Math.round(report.duration / 10) / 100
     const entries = report.data
     const labels = report.dataLabels
@@ -100,7 +101,7 @@ class CFProjectReport extends React.Component {
           ))}
         </Report>
         <ReportFooter>
-          Generated on <FormattedDate value={date} format="report-date-time" /> in{' '}
+          Generated on <FormattedDate value={reportDate} format="report-date-time" /> in{' '}
           {duration}s
         </ReportFooter>
       </>
