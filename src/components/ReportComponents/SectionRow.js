@@ -7,7 +7,7 @@ import ExpandMore from '@material-ui/icons/ExpandMore'
 import IconButton from '@material-ui/core/IconButton'
 import FormattedNumeral from 'components/FormattedNumeral'
 import { useToggle } from 'react-use'
-import { Consumer, useReportConfig } from './ReportConfigContext'
+import { useReportConfig } from './ReportConfigContext'
 import Cell from './Cell'
 import Row from './Row'
 
@@ -54,11 +54,12 @@ const SectionRow = ({
   margin,
   variant = 'primary',
   collapsible,
+  hasLineItems,
 }) => {
   const [expanded, toggleExpanded] = useToggle(false)
-  const config = useReportConfig()
+  const { columnWidth, config } = useReportConfig()
 
-  const getCells = (settings) => {
+  const getCells = () => {
     return data.map((value, index) => (
       <Cell
         key={`data-cell-${index}`}
@@ -68,10 +69,10 @@ const SectionRow = ({
           [classes.primary]: variant === 'primary',
           [classes.secondary]: variant === 'secondary',
         })}
-        width={config.columnWidth}
+        width={columnWidth}
       >
         <div className={cn({ [classes.margin]: margin })}>
-          <FormattedNumeral value={value} config={settings.config} />
+          <FormattedNumeral value={value} config={config} />
         </div>
       </Cell>
     ))
@@ -79,50 +80,48 @@ const SectionRow = ({
 
   const isLeaf = !children || children.length === 0
 
+  if (config.hideEmptyRows && !hasLineItems) return null
+
   return (
-    <Consumer>
-      {config => (
-        <div>
-          <Row
-            className={cn({
-              [classes.primary]: variant === 'primary',
-              [classes.secondary]: variant === 'secondary',
-            })}
-            topDivider={variant === 'primary'}
-            bottomDivider
-          >
-            <Cell
-              variant="title"
-              className={cn(classes.title, classes.column, {
-                [classes.indentBase]: collapsible && !isLeaf,
-                [classes.primary]: variant === 'primary',
-                [classes.secondary]: variant === 'secondary',
-              })}
-              width={titleWidth}
-            >
-              <div className={cn({ [classes.margin]: margin })}>
-                {collapsible && !isLeaf && (
-                  <IconButton
-                    className={classes.expandButton}
-                    onClick={toggleExpanded}
-                  >
-                    <ExpandMore
-                      className={cn(classes.icon, {
-                        [classes.iconCollapsed]: !expanded,
-                      })}
-                    />
-                  </IconButton>
-                )}
-                <span>{title}</span>
-                {description && <HelpIcon text={description} />}
-              </div>
-            </Cell>
-            {getCells(config)}
-          </Row>
-          {children}
-        </div>
-      )}
-    </Consumer>
+    <div>
+      <Row
+        className={cn({
+          [classes.primary]: variant === 'primary',
+          [classes.secondary]: variant === 'secondary',
+        })}
+        topDivider={variant === 'primary'}
+        bottomDivider
+      >
+        <Cell
+          variant="title"
+          className={cn(classes.title, classes.column, {
+            [classes.indentBase]: collapsible && !isLeaf,
+            [classes.primary]: variant === 'primary',
+            [classes.secondary]: variant === 'secondary',
+          })}
+          width={titleWidth}
+        >
+          <div className={cn({ [classes.margin]: margin })}>
+            {collapsible && !isLeaf && (
+              <IconButton
+                className={classes.expandButton}
+                onClick={toggleExpanded}
+              >
+                <ExpandMore
+                  className={cn(classes.icon, {
+                    [classes.iconCollapsed]: !expanded,
+                  })}
+                />
+              </IconButton>
+            )}
+            <span>{title}</span>
+            {description && <HelpIcon text={description} />}
+          </div>
+        </Cell>
+        {getCells(config)}
+      </Row>
+      {children}
+    </div>
   )
 }
 
@@ -140,6 +139,7 @@ SectionRow.propTypes = {
   variant: PropTypes.oneOf(['primary', 'secondary']),
   collapsible: PropTypes.bool,
   // collapsed: PropTypes.bool,
+  hasLineItems: PropTypes.bool,
 }
 
 export default withStyles(styles)(SectionRow)
