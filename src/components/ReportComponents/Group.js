@@ -23,6 +23,7 @@ function Group({
   data = [],
   collapsible,
   collapsed,
+  hasLineItems,
 }) {
   return (
     <div className={classes.root}>
@@ -35,6 +36,7 @@ function Group({
           data={data}
           collapsible={collapsible}
           collapsed={collapsed}
+          hasLineItems
         >
           {children}
         </SectionRow>
@@ -57,6 +59,7 @@ Group.propTypes = {
   margin: PropTypes.bool,
   collapsible: PropTypes.bool,
   collapsed: PropTypes.bool,
+  hasLineItems: PropTypes.bool,
 }
 
 export default withStyles(styles)(Group)

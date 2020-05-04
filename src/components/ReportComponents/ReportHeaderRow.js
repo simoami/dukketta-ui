@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { withStyles } from '@material-ui/core/styles'
 import HelpIcon from 'components/HelpIcon'
-import { Consumer } from './ReportConfigContext'
+import { useReportConfig } from './ReportConfigContext'
 import Cell from './Cell'
 import Row from './Row'
 
@@ -24,38 +24,33 @@ const ReportHeaderRow = ({
   labels = [],
   titleWidth = 250,
 }) => {
+  const { columnWidth } = useReportConfig()
   const getCells = useCallback(
-    config => {
+    () => {
       const cells = labels.map((label, index) => (
         <Cell
           key={`data-cell-${index}`}
           className={classes.column}
           variant="numeric"
           align="center"
-          width={config.columnWidth}
+          width={columnWidth}
         >
           {label}
         </Cell>
       ))
       return cells
-    },
-    [classes, labels]
-  )
+    }, [classes, labels, columnWidth])
 
   return (
-    <Consumer>
-      {config => (
-        <div className={classes.th}>
-          <Row>
-            <Cell variant="title" noShadow width={titleWidth}>
-              <span>{title}&nbsp;</span>
-              {description && <HelpIcon text={description} />}
-            </Cell>
-            {getCells(config)}
-          </Row>
-        </div>
-      )}
-    </Consumer>
+    <div className={classes.th}>
+      <Row>
+        <Cell variant="title" noShadow width={titleWidth}>
+          <span>{title}&nbsp;</span>
+          {description && <HelpIcon text={description} />}
+        </Cell>
+        {getCells()}
+      </Row>
+    </div>
   )
 }
 

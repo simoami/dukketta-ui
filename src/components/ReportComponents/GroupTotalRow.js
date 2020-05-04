@@ -49,8 +49,8 @@ const useStyles = makeStyles(theme => ({
 
 const GroupTotalRow = ({ data = [], cellClass, title, description, titleWidth = 250 }) => {
   const classes = useStyles()
-  const config = useReportConfig()
-  const getCells = useCallback((settings) => {
+  const { config, columnWidth } = useReportConfig()
+  const getCells = useCallback(() => {
     return data.map((value, index) => (
       <Cell
         key={`data-cell-${index}`}
@@ -61,13 +61,13 @@ const GroupTotalRow = ({ data = [], cellClass, title, description, titleWidth = 
           typeof cellClass === 'function' ? cellClass(index) : ''
         )}
         style={{
-          width: settings.columnWidth,
+          width: columnWidth,
         }}
       >
-        <FormattedNumeral value={value} settings={settings.config} />
+        <FormattedNumeral value={value} settings={config} />
       </Cell>
     ))
-  }, [cellClass, classes, data])
+  }, [cellClass, classes, columnWidth, data, config])
 
   return (
     <Row className={classes.row} interactive>
@@ -79,7 +79,7 @@ const GroupTotalRow = ({ data = [], cellClass, title, description, titleWidth = 
           <span>{title}</span>
           {description && <HelpIcon text={description} />}
         </Cell>
-        {getCells(config)}
+        {getCells()}
       </div>
     </Row>
   )

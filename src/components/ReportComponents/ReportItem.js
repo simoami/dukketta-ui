@@ -13,6 +13,7 @@ export default function ReportItem({ report, level = 0 }) {
         title={report.title}
         collapsible={report.collapsible}
         collapsed={report.collapsed}
+        hasLineItems={report.hasLineItems}
       >
         {report.items.map((entry, index) => (
           <ReportItem key={index} report={entry} />
@@ -35,6 +36,7 @@ export default function ReportItem({ report, level = 0 }) {
         variant="secondary"
         collapsible={report.collapsible}
         collapsed={report.collapsed}
+        hasLineItems={report.hasLineItems}
         margin
       >
         {report.items.map((entry, index) => (
@@ -50,12 +52,13 @@ export default function ReportItem({ report, level = 0 }) {
       </SectionRow>
     )
   }
-  if (['item', 'entity', 'group'].indexOf(report.type) > -1) {
+  if (['item', 'entity', 'group'].includes(report.type)) {
     return (
       <DataRow
         key={report.id}
         title={report.title}
         data={report.total.toJS()}
+        hasLineItems={report.type !== 'item' || report.hasLineItems}
         indent={level}
       >
         {(report.flows || report.items).map((entry, index) => (
