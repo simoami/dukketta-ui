@@ -87,7 +87,13 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
+const reportTypes = {
+  pl: 'profitLoss',
+  cf: 'cashFlow',
+  bs: 'balanceSheet',
+}
+
+const ReportWrapper = ({ match, history, project, entities, getEntities, getSignedUrlForDownload }) => {
   const classes = useStyles()
 
   const [period, setPeriod] = useState('yearly')
@@ -102,11 +108,11 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
     getEntities(projectId)
   }, [getEntities, projectId])
 
-  const onToggleFullScreen = useCallback(() => {
+  const handleToggleFullScreen = useCallback(() => {
     setFullscreen(!fullscreen)
   }, [fullscreen])
 
-  const onSetReportType = useCallback(type => {
+  const handleSetReportType = useCallback(type => {
     history.push(`/reports/project/${projectId}/report/${type}`)
   }, [history, projectId])
 
@@ -116,17 +122,23 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
     new Date()
   const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
   const startYear = startPeriod.getFullYear()
-  const reportTypes = [
+  const reportNames = [
     { id: 'pl', name: 'Profit & Loss' },
     { id: 'cf', name: 'Cash Flow' },
     { id: 'bs', name: 'Balance Sheet' },
   ]
-  const reportBasePaths = {
-    pl: `/api/v1/reports/profitLoss/project/${projectId}`,
-    cf: `/api/v1/reports/cashFlow/project/${projectId}`,
-    bs: `/api/v1/reports/balanceSheet/project/${projectId}`,
-  }
-  const downloadCsvUrl = `${reportBasePaths[reportType]}/export/csv?period=${period}`
+  const handleDownload = useCallback(async format => {
+    const url = await getSignedUrlForDownload({
+      id: projectId,
+      reportType: reportTypes[reportType],
+      modelType: 'project',
+      format,
+      period,
+      scope: reportScope,
+    })
+    window.location = url
+  }, [projectId, getSignedUrlForDownload, period, reportScope, reportType])
+
   return (
     <Observer>
       {() => (
@@ -144,9 +156,9 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
               <span className={classes.separator} />
               <ReportTypeButton
                 className={classes.toolbarIcon}
-                onSet={onSetReportType}
+                onSet={handleSetReportType}
                 value={reportType}
-                values={reportTypes}
+                values={reportNames}
               />
               <ReportScopeButton
                 className={classes.toolbarIcon}
@@ -164,7 +176,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
               />
               <ExportButton
                 className={classes.toolbarIcon}
-                downloadCsvUrl={downloadCsvUrl}
+                onDownload={handleDownload}
               />
               {/* <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} /> */}
               {/* <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} /> */}
@@ -187,7 +199,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities }) => {
             >
               <IconButton
                 className={classes.fullscreenButton}
-                onClick={onToggleFullScreen}
+                onClick={handleToggleFullScreen}
               >
                 {fullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}
               </IconButton>
@@ -240,6 +252,7 @@ const mapStateToProps = stores => ({
   project: stores.projectStore.item,
   getEntities: stores.entityStore.getAllByProjectId,
   entities: stores.entityStore.items,
+  getSignedUrlForDownload: stores.reportStore.getSignedUrlForDownload,
 })
 
 inject(mapStateToProps)

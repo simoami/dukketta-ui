@@ -126,7 +126,24 @@ export default class ReportStore {
       notifyError(extractError(err))
       throw err
     } finally {
-      runInAction(() => (this.cfReportLoading = false))
+      runInAction(() => (this.busy = false))
+    }
+  }
+
+  @action
+  getSignedUrlForDownload = async data => {
+    this.error = null
+
+    try {
+      const res = await ReportService.getSignedUrlForDownload(data)
+      const {
+        data: { url },
+      } = res
+      return url
+    } catch (err) {
+      runInAction(() => (this.error = err))
+      notifyError(extractError(err))
+      throw err
     }
   }
 

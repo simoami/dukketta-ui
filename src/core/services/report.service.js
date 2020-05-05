@@ -42,3 +42,7 @@ export function getProfitLossReport(
 export function getAmortizationSchedule(loanData) {
   return ApiService.post('/reports/amortizationSchedule', loanData)
 }
+
+export function getSignedUrlForDownload(data) {
+  return ApiService.post('/reports/download', data)
+}

@@ -3,7 +3,7 @@ import classNames from 'classnames'
 import { withStyles } from '@material-ui/core/styles'
 import PropTypes from 'prop-types'
 import Fade from '@material-ui/core/Fade'
-import { IconButton, Menu, MenuItem, Link } from '@material-ui/core'
+import { IconButton, Menu, MenuItem } from '@material-ui/core'
 import DownloadIcon from 'components/SvgIcons/Download'
 
 const styles = theme => ({
@@ -27,7 +27,7 @@ const styles = theme => ({
   },
 })
 
-const ExportButton = ({ classes, className, downloadCsvUrl }) => {
+const ExportButton = ({ classes, className, onDownload }) => {
   const [anchorEl, setAnchorEl] = useState(null)
 
   const handleOpen = useCallback(event => {
@@ -37,6 +37,11 @@ const ExportButton = ({ classes, className, downloadCsvUrl }) => {
   const handleClose = useCallback(() => {
     setAnchorEl(null)
   }, [])
+
+  const handleClick = useCallback(format => event => {
+    handleClose()
+    onDownload && onDownload(format)
+  }, [handleClose, onDownload])
 
   return (
     <>
@@ -63,7 +68,7 @@ const ExportButton = ({ classes, className, downloadCsvUrl }) => {
         }}
         TransitionComponent={Fade}
       >
-        <MenuItem component={Link} href={downloadCsvUrl} className={classes.link}>
+        <MenuItem onClick={handleClick('csv')} className={classes.link}>
           <DownloadIcon className={classes.leftIcon} fontSize="small" />
           Download as CSV
         </MenuItem>
@@ -75,7 +80,7 @@ const ExportButton = ({ classes, className, downloadCsvUrl }) => {
 ExportButton.propTypes = {
   classes: PropTypes.object.isRequired,
   className: PropTypes.string,
-  downloadCsvUrl: PropTypes.string,
+  onDownload: PropTypes.func.isRequired,
 }
 
 export default withStyles(styles)(ExportButton)
