@@ -185,6 +185,8 @@ const FlowSettings = ({
                     margin="none"
                     label={<Trans i18nKey="common.labels.name" />}
                     placeholder={t('common.instructions.provideName')}
+                    autoFocus
+                    onFocus={e => e.target.select()}
                     {...fieldToTextField(props)}
                   />
                 )}

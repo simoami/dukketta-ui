@@ -131,6 +131,7 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
                         vertical: 'top',
                         horizontal: 'right',
                       }}
+                      noHideRows
                     />
                   </Toolbar>
 
