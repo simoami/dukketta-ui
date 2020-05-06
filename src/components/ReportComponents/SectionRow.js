@@ -55,6 +55,7 @@ const SectionRow = ({
   variant = 'primary',
   collapsible,
   hasLineItems,
+  type,
 }) => {
   const [expanded, toggleExpanded] = useToggle(false)
   const { columnWidth, config } = useReportConfig()
@@ -80,7 +81,7 @@ const SectionRow = ({
 
   const isLeaf = !children || children.length === 0
 
-  if (config.hideEmptyRows && !hasLineItems) return null
+  if ((config.hideEmptyRows || type !== 'project') && !hasLineItems) return null
 
   return (
     <div>
@@ -140,6 +141,7 @@ SectionRow.propTypes = {
   collapsible: PropTypes.bool,
   // collapsed: PropTypes.bool,
   hasLineItems: PropTypes.bool,
+  type: PropTypes.oneOf(['project', 'flow']),
 }
 
 export default withStyles(styles)(SectionRow)

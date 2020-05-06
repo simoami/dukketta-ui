@@ -109,7 +109,7 @@ class BSProjectReport extends React.Component {
           config={config}
         >
           {entries.map((entry, index) => (
-            <ReportItem key={index} report={entry} />
+            <ReportItem key={index} type="project" report={entry} />
           ))}
         </Report>
         <ReportFooter>

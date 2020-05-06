@@ -1,11 +1,12 @@
 import React from 'react'
+import PropTypes from 'prop-types'
 import Group from 'components/ReportComponents/Group'
 import SectionRow from 'components/ReportComponents/SectionRow'
 import DataRow from 'components/ReportComponents/DataRow'
 import FlowRow from 'components/ReportComponents/FlowRow'
 import SectionSubtotalRow from 'components/ReportComponents/SectionSubtotalRow'
 
-export default function ReportItem({ report, level = 0 }) {
+export default function ReportItem({ report, type, level = 0 }) {
   if (report.type === 'category') {
     return (
       <Group
@@ -14,9 +15,10 @@ export default function ReportItem({ report, level = 0 }) {
         collapsible={report.collapsible}
         collapsed={report.collapsed}
         hasLineItems={report.hasLineItems}
+        type={type}
       >
         {report.items.map((entry, index) => (
-          <ReportItem key={index} report={entry} />
+          <ReportItem key={index} type={type} report={entry} />
         ))}
         {report.totalLabel && (
           <SectionSubtotalRow
@@ -37,10 +39,11 @@ export default function ReportItem({ report, level = 0 }) {
         collapsible={report.collapsible}
         collapsed={report.collapsed}
         hasLineItems={report.hasLineItems}
+        type={type}
         margin
       >
         {report.items.map((entry, index) => (
-          <ReportItem key={index} report={entry} level={level} />
+          <ReportItem key={index} type={type} report={entry} level={level} />
         ))}
         {report.totalLabel && (
           <SectionSubtotalRow
@@ -60,6 +63,7 @@ export default function ReportItem({ report, level = 0 }) {
         data={report.total.toJS()}
         hasLineItems={report.type !== 'item' || report.hasLineItems}
         indent={level}
+        type={type}
       >
         {(report.flows || report.items).map((entry, index) => (
           <ReportItem key={index} report={entry} level={level + 1} />
@@ -87,4 +91,10 @@ export default function ReportItem({ report, level = 0 }) {
       indent={level}
     />
   )
+}
+
+ReportItem.propTypes = {
+  report: PropTypes.object,
+  level: PropTypes.number,
+  type: PropTypes.oneOf(['project', 'flow']),
 }

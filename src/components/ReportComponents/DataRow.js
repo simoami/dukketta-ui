@@ -39,6 +39,7 @@ const DataRow = ({
   theme,
   data = [],
   hasLineItems,
+  type,
   children,
 }) => {
   const classes = useStyles()
@@ -67,7 +68,7 @@ const DataRow = ({
 
   const onExpandToggle = () => setExpanded(!expanded)
 
-  if (config.hideEmptyRows && !hasLineItems) return null
+  if ((config.hideEmptyRows || type !== 'project') && !hasLineItems) return null
 
   return (
     <>
@@ -108,6 +109,7 @@ DataRow.propTypes = {
   indent: PropTypes.number,
   data: PropTypes.arrayOf(PropTypes.number),
   hasLineItems: PropTypes.bool,
+  type: PropTypes.oneOf(['project', 'flow']),
 }
 
 export default withTheme(DataRow)

@@ -31,7 +31,7 @@ function Wizard(props) {
   } = props
   const classes = useStyles()
   const [step, setStep] = useState(0)
-  const form = useRef()
+  const formikBagRef = useRef()
   const steps = React.Children.toArray(children)
   const activeStep = steps[step]
 
@@ -93,8 +93,8 @@ function Wizard(props) {
 
   // perform initial form validation
   useEffect(() => {
-    if (form.current) {
-      form.current.getFormikActions().validateForm()
+    if (formikBagRef.current) {
+      formikBagRef.current.validateForm()
     }
   }, [])
 
@@ -105,7 +105,7 @@ function Wizard(props) {
       </Stepper>
       <Divider />
       <Formik
-        ref={form}
+        innerRef={formikBagRef}
         initialValues={initialValues}
         // validate={validate}
         onSubmit={onSubmit}

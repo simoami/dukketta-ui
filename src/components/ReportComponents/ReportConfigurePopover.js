@@ -72,7 +72,7 @@ export const negativeOptions = [
   { name: '(123.00)', value: 'parens-red', style: { color: 'red' }, key: 3 },
 ]
 
-const ReportFormattingOptions = ({ config, setConfig }) => {
+const ReportFormattingOptions = ({ noHideRows, config, setConfig }) => {
   return (
     <List>
       <ListItem divider style={{ display: 'block' }}>
@@ -120,23 +120,27 @@ const ReportFormattingOptions = ({ config, setConfig }) => {
           />
         </ListItemSecondaryAction>
       </ListItem>
-      <ListItem>
-        <ListItemText id="hide-empty-rows" primary={<Typography variant="body2">Hide empty rows</Typography>} />
-        <ListItemSecondaryAction>
-          <Switch
-            edge="end"
-            onChange={(e, v) =>
-              setConfig({
-                ...config,
-                hideEmptyRows: v,
-              })}
-            checked={config.hideEmptyRows}
-            inputProps={{
-              'aria-labelledby': 'hide-empty-rows',
-            }}
-          />
-        </ListItemSecondaryAction>
-      </ListItem>
+      {noHideRows
+        ? null
+        : (
+          <ListItem>
+            <ListItemText id="hide-empty-rows" primary={<Typography variant="body2">Hide empty accounts</Typography>} />
+            <ListItemSecondaryAction>
+              <Switch
+                edge="end"
+                onChange={(e, v) =>
+                  setConfig({
+                    ...config,
+                    hideEmptyRows: v,
+                  })}
+                checked={config.hideEmptyRows}
+                inputProps={{
+                  'aria-labelledby': 'hide-empty-rows',
+                }}
+              />
+            </ListItemSecondaryAction>
+          </ListItem>
+        )}
     </List>
   )
 }
@@ -155,6 +159,7 @@ const ReportConfigurePopover = ({
   setConfig,
   match,
   onRunHref,
+  noHideRows,
   ...props
 }) => {
   const [anchorEl, setAnchorEl] = useState(null)
@@ -196,7 +201,7 @@ const ReportConfigurePopover = ({
         aria-labelledby={id}
       >
         <div className={classes.popoverContent}>
-          <ReportFormattingOptions config={config} setConfig={setConfig} />
+          <ReportFormattingOptions noHideRows={noHideRows} config={config} setConfig={setConfig} />
           <Grid container justify="flex-end">
             <Button onClick={handleClose}>Close</Button>
             {onRunHref && (
@@ -216,6 +221,7 @@ ReportConfigurePopover.propTypes = {
   transformOrigin: PropTypes.object,
   icon: PropTypes.bool,
   onRunHref: PropTypes.string,
+  noHideRows: PropTypes.bool,
 }
 
 const mapStateToProps = stores => ({
