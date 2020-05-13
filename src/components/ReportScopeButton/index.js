@@ -43,7 +43,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const ReportScopeButton = ({ className, value, values = [], onSet }) => {
+const ReportScopeButton = ({ className, value, values = [], onChange }) => {
   const classes = useStyles()
 
   const [anchorEl, setAnchorEl] = useState(null)
@@ -52,9 +52,9 @@ const ReportScopeButton = ({ className, value, values = [], onSet }) => {
 
   const onClose = () => setAnchorEl(null)
 
-  const onSetFn = period => () => {
+  const onChangeFn = period => () => {
     onClose()
-    onSet && onSet(period)
+    onChange && onChange(period)
   }
 
   const selected = values.find(v => v.id === value)
@@ -89,7 +89,7 @@ const ReportScopeButton = ({ className, value, values = [], onSet }) => {
               variant={!selected ? 'default' : 'outlined'}
               color={!selected ? 'primary' : 'default'}
               size="small"
-              onClick={onSetFn(null)}
+              onClick={onChangeFn(null)}
             />
             <Divider className={classes.divider} />
             {values.map((data, index) => {
@@ -110,7 +110,7 @@ const ReportScopeButton = ({ className, value, values = [], onSet }) => {
                   variant={selected ? 'default' : 'outlined'}
                   color={selected ? 'primary' : 'default'}
                   size="small"
-                  onClick={onSetFn(data.id)}
+                  onClick={onChangeFn(data.id)}
                 />
               )
             })}
@@ -132,7 +132,7 @@ ReportScopeButton.propTypes = {
     })
   ),
   // onClose: PropTypes.func,
-  onSet: PropTypes.func,
+  onChange: PropTypes.func,
 }
 
 export default ReportScopeButton

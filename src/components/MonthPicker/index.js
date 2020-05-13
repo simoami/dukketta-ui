@@ -122,7 +122,7 @@ class MonthPicker extends React.Component {
 
   onSelectMonth = month => {
     this.setState({ month })
-    this.onSet(month)
+    this.onChange(month)
   };
 
   onClose = () => {
@@ -132,16 +132,16 @@ class MonthPicker extends React.Component {
   };
 
   onClear = () => {
-    if (this.props.onSet) {
-      this.props.onSet(null)
+    if (this.props.onChange) {
+      this.props.onChange(null)
     }
   };
 
-  onSet = month => {
-    if (this.props.onSet) {
+  onChange = month => {
+    if (this.props.onChange) {
       const { year } = this.state
       const stringValue = `${year}-${month > 9 ? month : `0${month}`}-01`
-      this.props.onSet({ month, year, stringValue })
+      this.props.onChange({ month, year, stringValue })
     }
   };
 
@@ -207,7 +207,7 @@ MonthPicker.propTypes = {
   month: PropTypes.number,
   year: PropTypes.number,
   onClose: PropTypes.func,
-  onSet: PropTypes.func,
+  onChange: PropTypes.func,
 }
 
 export default withStyles(styles)(MonthPicker)

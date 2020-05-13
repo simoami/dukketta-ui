@@ -120,7 +120,7 @@ const ProjectCard = ({ project, viewStore }) => {
             title={
               <Typography variant="h6">
                 {project.name}
-                {!project.public && (
+                {project.visibility === 'private' && (
                   <Tooltip title="This project is private">
                     <VisibilityOffIcon className={classes.visibilityIcon} />
                   </Tooltip>

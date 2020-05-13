@@ -109,14 +109,14 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
                   <Toolbar disableGutters className={classes.toolbar}>
                     <ReportTypeButton
                       className={classes.toolbarIcon}
-                      onSet={setTab}
+                      onChange={setTab}
                       value={tab}
                       values={reportTypes}
                     />
                     <div style={{ flex: 1 }} />
                     <PeriodButton
                       className={classes.toolbarIcon}
-                      onSet={setPeriod}
+                      onChange={setPeriod}
                       value={period}
                       years={10}
                       startYear={startYear}

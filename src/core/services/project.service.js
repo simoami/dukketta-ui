@@ -25,9 +25,9 @@ export function destroy(id) {
 }
 
 export function updateVisibility(data) {
-  const { id, visible } = data
+  const { id, visibility } = data
   return ApiService.put(`/projects/${id}/visibility`, {
-    visible,
+    visibility,
   })
 }
 

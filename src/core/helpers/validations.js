@@ -52,7 +52,7 @@ export const ProjectSchema = cache(() => Yup.object({
     .min(1)
     .max(12)
     .default(1),
-  public: Yup.bool().default(false),
+  visibility: Yup.string().oneOf(['private', 'team', 'collaborators']).default('team'),
   templateId: Yup.string().nullable(),
 }).noUnknown())
 

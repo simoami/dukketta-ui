@@ -43,7 +43,7 @@ const styles = theme => ({
   },
 })
 
-const PeriodButton = ({ classes, className, value, startYear, years = 3, onSet }) => {
+const PeriodButton = ({ classes, className, value, startYear, years = 3, onChange }) => {
   const [anchorEl, setAnchorEl] = useState(null)
 
   const handlePeriodSelect = useCallback(event => {
@@ -56,8 +56,8 @@ const PeriodButton = ({ classes, className, value, startYear, years = 3, onSet }
 
   const handleYearSelect = useCallback(period => () => {
     onClose()
-    onSet && onSet(period)
-  }, [onClose, onSet])
+    onChange && onChange(period)
+  }, [onClose, onChange])
 
   const getValues = useCallback(() => {
     const periods = [
@@ -139,7 +139,7 @@ PeriodButton.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   years: PropTypes.number,
   startYear: PropTypes.number,
-  onSet: PropTypes.func,
+  onChange: PropTypes.func,
 }
 
 export default withStyles(styles)(PeriodButton)

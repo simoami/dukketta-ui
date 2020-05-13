@@ -35,7 +35,7 @@ function MonthField({ className, classes, intl, label, value, onChange, ...props
     }
   }
 
-  function onSet(value) {
+  function handleChange(value) {
     onChange && onChange({ target: { value } })
     onMonthPickerClose()
   }
@@ -68,7 +68,7 @@ function MonthField({ className, classes, intl, label, value, onChange, ...props
         year={parsedDate && parsedDate.getFullYear()}
         month={parsedDate && parsedDate.getMonth() + 1}
         onClose={onMonthPickerClose}
-        onSet={onSet}
+        onChange={handleChange}
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'center',

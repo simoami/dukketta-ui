@@ -2,35 +2,26 @@ import React, { useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { numberRange, omit } from 'core/helpers/common'
-import { fieldToTextField, fieldToCheckbox } from 'core/helpers/form'
+import { fieldToTextField, fieldToPanelField } from 'core/helpers/form'
 import { FormattedDate, injectIntl } from 'react-intl'
 import { Formik, Form, Field } from 'formik'
 import { compose } from 'recompose'
-import { makeStyles } from '@material-ui/core/styles'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 // Components
 import Dialog from '@material-ui/core/Dialog'
 import DialogContent from '@material-ui/core/DialogContent'
 import DialogActions from '@material-ui/core/DialogActions'
 import DialogTitle from '@material-ui/core/DialogTitle'
-import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
-import Checkbox from '@material-ui/core/Checkbox'
-import FormControlLabel from '@material-ui/core/FormControlLabel'
 import MenuItem from '@material-ui/core/MenuItem'
-import Typography from '@material-ui/core/Typography'
 import Button from 'components/Button'
 import MonthField from 'components/MonthField'
 import { ProjectSchema } from 'core/helpers/validations'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import VisibilitySelector from 'components/VisibilitySelector/VisibilitySelector'
+import { Panel, PanelHeader, PanelField } from 'components/Panel'
+import { FormControl } from '@material-ui/core'
 import TemplateList from './components/TemplateList'
-
-const useStyles = makeStyles(theme => ({
-  radioRow: {
-    marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1 / 2),
-  },
-}))
 
 const ProjectModal = ({
   project,
@@ -42,7 +33,7 @@ const ProjectModal = ({
   loadProjects,
   ...props
 }) => {
-  const classes = useStyles()
+  const { t } = useTranslation()
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
   const onSubmit = async (values, { setSubmitting }) => {
     try {
@@ -78,191 +69,226 @@ const ProjectModal = ({
   return (
     <Observer>
       {() => (
-        <Dialog
-          open={open}
-          modal="true"
-          fullScreen={fullscreen}
-          aria-labelledby="add-edit-project-dialog"
-          onClose={onClose}
-          {...omit(props, 'error')}
+        <Formik
+          initialValues={initialValues}
+          validationSchema={ProjectSchema()}
+          onSubmit={onSubmit}
         >
-          <DialogTitle>
-            {isNew
-              ? (
-                <Trans i18nKey="projects.projects.modal.new.title" />
-              )
-              : (
-                <Trans i18nKey="projects.projects.modal.edit.title" />
-              )}
-          </DialogTitle>
-          {/* { error && */}
-          {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
-          {/* } */}
-          <Formik
-            initialValues={initialValues}
-            validationSchema={ProjectSchema()}
-            onSubmit={onSubmit}
-          >
-            {({ values, dirty, isValid, isSubmitting, setFieldValue }) => (
-              <Form>
+          {({ values, dirty, isValid, isSubmitting, setFieldValue }) => (
+            <Form>
+
+              <Dialog
+                open={open}
+                modal="true"
+                fullScreen={fullscreen}
+                aria-labelledby="add-edit-project-dialog"
+                onClose={onClose}
+                {...omit(props, 'error')}
+              >
+                <DialogTitle>
+                  {isNew
+                    ? (
+                      <Trans i18nKey="projects.projects.modal.new.title" />
+                    )
+                    : (
+                      <Trans i18nKey="projects.projects.modal.edit.title" />
+                    )}
+                </DialogTitle>
+                {/* { error && */}
+                {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
+                {/* } */}
                 <DialogContent>
-                  <Grid container spacing={3}>
+
+                  {isNew && (
+                    <Panel variant="outlined">
+                      <PanelHeader title="Project Templates" />
+                      <PanelField
+                        help="Start from scratch or use a project template. You can create a template from an existing project"
+                        inline={false}
+                        field={
+                          <TemplateList
+                            value={values.templateId}
+                            onSelect={onSelectTemplate(setFieldValue)}
+                          />
+                        }
+                      />
+                    </Panel>
+                  )}
+
+                  <Panel variant="outlined">
                     {isNew && (
-                      <Grid item xs={12}>
-                        <Typography component="p" paragraph>
-                          Start from scratch or use a project template
-                        </Typography>
-                        <TemplateList
-                          value={values.templateId}
-                          onSelect={onSelectTemplate(setFieldValue)}
-                        />
-                      </Grid>
+                      <PanelHeader title={<Trans i18nKey="projects.projects.modal.properties.title" />} />
                     )}
-                    {isNew && (
-                      <Grid item xs={12}>
-                        <Typography
-                          variant="h6"
-                          className={classes.sectionTitle}
-                        >
-                          <Trans i18nKey="projects.projects.modal.properties.title" />
-                        </Typography>
-                      </Grid>
-                    )}
-                    <Grid item xs={12} md={6}>
-                      <Field name="name">
-                        {props => (
-                          <TextField
-                            fullWidth
-                            autoFocus
-                            margin="none"
-                            label={<Trans i18nKey="common.labels.name" />}
-                            placeholder={intl.formatMessage({
-                              id: 'common.instructions.provideName',
-                            })}
-                            {...fieldToTextField(props)}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="description">
-                        {props => (
-                          <TextField
-                            fullWidth
-                            multiline
-                            rowsMax={4}
-                            margin="none"
-                            label={
-                              <Trans i18nKey="common.labels.description" />
-                            }
-                            placeholder={intl.formatMessage({
-                              id: 'common.instructions.provideDescription',
-                            })}
-                            {...fieldToTextField(props)}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="forecastYears">
-                        {props => (
-                          <TextField
-                            type="number"
-                            select
-                            fullWidth
-                            margin="none"
-                            label="Years to forecast"
-                            placeholder=""
-                            {...fieldToTextField(props)}
-                          >
-                            {yearCount.map(year => (
-                              <MenuItem
-                                key={`year-option-${year}`}
-                                value={year}
-                              >
-                                <Trans
-                                  i18nKey="flows.pricing.years.unit"
-                                  values={{ count: year }}
-                                />
-                              </MenuItem>
-                            ))}
-                          </TextField>
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="startPeriod">
-                        {props => (
-                          <MonthField
-                            fullWidth
-                            margin="none"
-                            label="Starting Period"
-                            {...fieldToTextField(props)}
-                            onChange={onStartPeriodChange(setFieldValue)}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="currency">
-                        {props => (
-                          <TextField
-                            select
-                            fullWidth
-                            margin="none"
-                            label="Currency"
-                            {...fieldToTextField(props)}
-                          >
-                            <MenuItem value="usd">USD - US Dollars</MenuItem>
-                            <MenuItem value="eur">EUR - Euros</MenuItem>
-                          </TextField>
-                        )}
-                      </Field>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Field name="fiscalStartMonth">
-                        {props => (
-                          <TextField
-                            select
-                            fullWidth
-                            margin="none"
-                            label={
-                              <Trans i18nKey="project.fiscalStartMonth" />
-                            }
-                            {...fieldToTextField(props)}
-                          >
-                            {months.map(m => (
-                              <MenuItem
-                                key={`fiscal-start-month-opt-${m}`}
-                                value={m}
-                              >
-                                <FormattedDate
-                                  value={new Date(2000, m - 1, 1)}
-                                  month="long"
-                                />
-                              </MenuItem>
-                            ))}
-                          </TextField>
-                        )}
-                      </Field>
-                    </Grid>
-                    {isNew && (
-                      <Grid item xs={12} md={6}>
-                        <Field name="public">
-                          {props => (
-                            <FormControlLabel
-                              className={classes.radioRow}
-                              value="true"
-                              control={<Checkbox {...fieldToCheckbox(props)} />}
-                              label={
-                                <Trans i18nKey="project.makePublic" />
-                              }
+                    <Field name="name">
+                      {props => (
+                        <PanelField
+                          required
+                          label={<Trans i18nKey="common.labels.name" />}
+                          placeholder={t('common.instructions.provideName')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              helperText=""
                             />
-                          )}
-                        </Field>
-                      </Grid>
-                    )}
-                  </Grid>
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="description">
+                      {props => (
+                        <PanelField
+                          label={<Trans i18nKey="common.labels.description" />}
+                          placeholder={t('common.instructions.provideDescription')}
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              multiline
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              rowsMax={4}
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="forecastYears">
+                      {props => (
+                        <PanelField
+                          label="Years to forecast"
+                          help="Specify the length of your project forecast timeline. This will not automatically extend the length of the project flows"
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              fullWidth
+                              size="small"
+                              margin="none"
+                              variant="outlined"
+                              type="number"
+                              select
+                              {...fieldToTextField(props)}
+                              helperText=""
+                            >
+                              {yearCount.map(year => (
+                                <MenuItem
+                                  key={`year-option-${year}`}
+                                  value={year}
+                                >
+                                  <Trans
+                                    i18nKey="flows.pricing.years.unit"
+                                    values={{ count: year }}
+                                  />
+                                </MenuItem>
+                              ))}
+                            </TextField>
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="startPeriod">
+                      {props => (
+                        <PanelField
+                          label="Starting Period"
+                          {...fieldToPanelField(props)}
+                          field={
+                            <MonthField
+                              fullWidth
+                              margin="none"
+                              size="small"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                              onChange={onStartPeriodChange(setFieldValue)}
+                            />
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="currency">
+                      {props => (
+                        <PanelField
+                          label="Currency"
+                          help="Set the project's currency symbol. This will not affect any figures and is only used for formatting"
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              select
+                              fullWidth
+                              margin="none"
+                              size="small"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                            >
+                              <MenuItem value="usd">USD - US Dollars</MenuItem>
+                              <MenuItem value="eur">EUR - Euros</MenuItem>
+                            </TextField>
+                          }
+                        />
+                      )}
+                    </Field>
+                    <Field name="fiscalStartMonth">
+                      {props => (
+                        <PanelField
+                          label={<Trans i18nKey="project.fiscalStartMonth" />}
+                          help="Set the starrt month for your fiscal year"
+                          {...fieldToPanelField(props)}
+                          field={
+                            <TextField
+                              select
+                              fullWidth
+                              margin="none"
+                              size="small"
+                              variant="outlined"
+                              {...fieldToTextField(props)}
+                            >
+                              {months.map(m => (
+                                <MenuItem
+                                  key={`fiscal-start-month-opt-${m}`}
+                                  value={m}
+                                >
+                                  <FormattedDate
+                                    value={new Date(2000, m - 1, 1)}
+                                    month="long"
+                                  />
+                                </MenuItem>
+                              ))}
+                            </TextField>
+                          }
+                        />
+                      )}
+                    </Field>
+                  </Panel>
+
+                  {isNew && (
+                    <Panel variant="outlined">
+                      {/* <PanelHeader title="Visibility" /> */}
+                      <Field name="visibility">
+                        {props => (
+                          <PanelField
+                            label="Who has access?"
+                            help="Specify how you want to share this project"
+                            {...fieldToPanelField(props)}
+                            field={
+                              <FormControl variant="outlined" size="small" margin="none">
+                                <VisibilitySelector
+                                  value={props.field.value}
+                                  onChange={e => props.form.setFieldValue(props.field.name, e.target.value)}
+                                />
+                              </FormControl>
+                            }
+                          />
+                        )}
+                      </Field>
+                    </Panel>
+                  )}
+
                 </DialogContent>
                 <DialogActions>
                   <Button
@@ -288,10 +314,10 @@ const ProjectModal = ({
                       )}
                   </Button>
                 </DialogActions>
-              </Form>
-            )}
-          </Formik>
-        </Dialog>
+              </Dialog>
+            </Form>
+          )}
+        </Formik>
       )}
     </Observer>
   )
