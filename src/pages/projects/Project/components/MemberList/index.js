@@ -9,7 +9,7 @@ import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
 import Fade from '@material-ui/core/Fade'
 import DeleteIcon from '@material-ui/icons/Delete'
-import { TableBody, Table, TableRow, TableCell, IconButton } from '@material-ui/core'
+import { IconButton } from '@material-ui/core'
 import Avatar from 'components/Avatar'
 import { grey } from '@material-ui/core/colors'
 
@@ -57,9 +57,24 @@ const useStyles = makeStyles(theme => ({
     height: theme.spacing(3),
     marginRight: theme.spacing(1),
   },
+  row: {
+    borderBottom: `1px solid ${theme.palette.divider}`,
+    '&:last-child': {
+      border: 0,
+    },
+  },
+  nameCell: {
+    display: 'table-cell',
+    width: '100%',
+    padding: theme.spacing(1, 0.5, 1, 1),
+  },
+  actionCell: {
+    display: 'table-cell',
+    paddingRight: theme.spacing(0.5),
+  },
 }))
 
-const MemberList = ({ project, profile, viewStore, getProjectById, removeMember, selectedItem, ...rest }) => {
+const MemberList = ({ project, profile, viewStore, getProjectById, removeMember, selectedItem, roleFilter = () => true, ...rest }) => {
   const classes = useStyles()
   const userId = profile && profile.id
   const getAvatarCell = useCallback((membership, userId) => {
@@ -101,15 +116,14 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
     <Observer>
       {() => (
         <>
-          <Table size="small" className={classes.table} aria-label="project collaborators" {...rest}>
-            <TableBody>
-              {project &&
-                project.projectMemberships.map(membership => (
-                  <TableRow key={membership.id}>
-                    <TableCell component="th" scope="row">
+          <div className={classes.table} aria-label="project collaborators" {...rest}>
+            {project &&
+                project.projectMemberships.filter(roleFilter).map(membership => (
+                  <div className={classes.row} key={membership.id}>
+                    <div className={classes.nameCell}>
                       {getAvatarCell(membership, userId)}
-                    </TableCell>
-                    <TableCell align="right">
+                    </div>
+                    <div className={classes.actionCell}>
                       {!membership.isOwner
                         ? (
                           <IconButton onClick={handleMemberContextMenu(membership)}>
@@ -117,11 +131,10 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
                           </IconButton>
                         )
                         : null}
-                    </TableCell>
-                  </TableRow>
+                    </div>
+                  </div>
                 ))}
-            </TableBody>
-          </Table>
+          </div>
           <Menu
             MenuListProps={{ disablePadding: true, dense: true }}
             getContentAnchorEl={null}
@@ -146,6 +159,7 @@ MemberList.propTypes = {
   profile: PropTypes.object,
   project: PropTypes.object,
   selectedItem: PropTypes.object,
+  roleFilter: PropTypes.func,
   getProjectById: PropTypes.func.isRequired,
   removeMember: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,

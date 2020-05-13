@@ -43,7 +43,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const ReportTypeButton = ({ className, value, values = [], onSet }) => {
+const ReportTypeButton = ({ className, value, values = [], onChange }) => {
   const classes = useStyles()
 
   const [anchorEl, setAnchorEl] = useState(null)
@@ -52,9 +52,9 @@ const ReportTypeButton = ({ className, value, values = [], onSet }) => {
 
   const onClose = () => setAnchorEl(null)
 
-  const onSetFn = period => () => {
+  const onChangeFn = period => () => {
     onClose()
-    onSet && onSet(period)
+    onChange && onChange(period)
   }
 
   const selected = values.find(v => v.id === value)
@@ -101,7 +101,7 @@ const ReportTypeButton = ({ className, value, values = [], onSet }) => {
                   variant={selected ? 'default' : 'outlined'}
                   color={selected ? 'primary' : 'default'}
                   size="small"
-                  onClick={onSetFn(data.id)}
+                  onClick={onChangeFn(data.id)}
                 />
               )
             })}
@@ -123,7 +123,7 @@ ReportTypeButton.propTypes = {
     })
   ),
   // onClose: PropTypes.func,
-  onSet: PropTypes.func,
+  onChange: PropTypes.func,
 }
 
 export default ReportTypeButton

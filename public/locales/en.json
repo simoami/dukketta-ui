@@ -45,8 +45,8 @@
   "common.instructions.valueRequired": "Must specify a value",
   "common.instructions.selectOption": "Select an option",
   "common.instructions.provideName": "Provide a name",
-  "common.instructions.provideDescription": "Provide a description (optional)",
-  "common.instructions.provideStartPeriod": "Provide a start period (optional)",
+  "common.instructions.provideDescription": "Provide a description",
+  "common.instructions.provideStartPeriod": "Provide a start period",
   "common.instructions.provideEmail": "Provide an email",
   "common.instructions.providePassword": "Provide a password",
   "common.calendar.months.short": [

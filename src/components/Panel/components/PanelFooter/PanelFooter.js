@@ -1,5 +1,8 @@
 import React from 'react'
+import PropTypes from 'prop-types'
+import cn from 'classnames'
 import { makeStyles } from '@material-ui/core'
+import { PanelItem } from '../../PanelItem'
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -8,11 +11,19 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-export const PanelFooter = ({ children }) => {
+export const PanelFooter = ({ children, className, disablePadding, ...props }) => {
   const classes = useStyles()
+
   return (
-    <div className={classes.root}>
+    <PanelItem className={cn(classes.root, className)} {...props}>
       {children}
-    </div>
+    </PanelItem>
   )
+}
+
+PanelFooter.propTypes = {
+  className: PropTypes.string,
+  disablePadding: PropTypes.bool,
+  flex: PropTypes.bool,
+  flexDirection: PropTypes.string,
 }

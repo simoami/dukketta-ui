@@ -21,18 +21,19 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-export const PanelItem = ({ disablePadding, flex, flexDirection = 'column', children, ...props }) => {
+export const PanelItem = ({ className, disablePadding, flex, flexDirection = 'column', children, ...props }) => {
   const classes = useStyles()
   const flexProps = flex ? { display: 'flex', alignItems: 'center', flexDirection } : {}
 
   return (
-    <Box className={cn(classes.root, { [classes.noPadding]: disablePadding })} {...flexProps} {...props}>
+    <Box className={cn(classes.root, { [classes.noPadding]: disablePadding }, className)} {...flexProps} {...props}>
       {children}
     </Box>
   )
 }
 
 PanelItem.propTypes = {
+  className: PropTypes.string,
   disablePadding: PropTypes.bool,
   flex: PropTypes.bool,
   flexDirection: PropTypes.string,

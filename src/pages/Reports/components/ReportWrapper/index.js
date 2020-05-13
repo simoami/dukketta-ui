@@ -156,20 +156,20 @@ const ReportWrapper = ({ match, history, project, entities, getEntities, getSign
               <span className={classes.separator} />
               <ReportTypeButton
                 className={classes.toolbarIcon}
-                onSet={handleSetReportType}
+                onChange={handleSetReportType}
                 value={reportType}
                 values={reportNames}
               />
               <ReportScopeButton
                 className={classes.toolbarIcon}
-                onSet={setReportScope}
+                onChange={setReportScope}
                 value={reportScope}
                 values={entities}
               />
               <div style={{ flex: 1 }} />
               <PeriodButton
                 className={classes.toolbarIcon}
-                onSet={setPeriod}
+                onChange={setPeriod}
                 value={period}
                 years={10}
                 startYear={startYear}

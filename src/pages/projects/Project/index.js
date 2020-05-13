@@ -10,19 +10,20 @@ import Grid from '@material-ui/core/Grid'
 import CardHeader from '@material-ui/core/CardHeader'
 import Avatar from '@material-ui/core/Avatar'
 import Typography from '@material-ui/core/Typography'
-import Tooltip from '@material-ui/core/Tooltip'
 import green from '@material-ui/core/colors/green'
 import AddIcon from '@material-ui/icons/AddCircleOutline'
 import { parseDate } from 'core/helpers/common'
 import Content from 'components/Content'
-import Switch from 'components/Switch'
 import DisplayField from 'components/DisplayField'
 import ErrorBoundary from 'components/ErrorBoundary'
-import { PanelHeader, PanelItem, Panel, PanelField, PanelAlert } from 'components/Panel'
+import { PanelHeader, PanelItem, Panel, PanelField, PanelAlert, PanelFooter } from 'components/Panel'
 import Button from 'components/Button'
 import { Trans } from 'react-i18next'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
 import Loader from 'components/Loader'
+import VisibilitySelector from 'components/VisibilitySelector/VisibilitySelector'
+import UsersIcon from 'components/SvgIcons/Users'
+import LockOutlinedIcon from '@material-ui/icons/LockOutlined'
 import MemberList from './components/MemberList'
 import TransferProjectDialog from './components/TransferProject/TransferProjectDialog'
 
@@ -110,6 +111,14 @@ const useStyles = makeStyles(theme => ({
     paddingTop: 0,
     paddingBottom: 0,
   },
+  emptyStateIcon: {
+    fontSize: 32,
+    color: theme.palette.grey[600],
+    marginBottom: theme.spacing(0.5),
+  },
+  panelFooter: {
+    backgroundColor: theme.palette.grey[50],
+  },
 }))
 
 const Project = ({
@@ -140,10 +149,14 @@ const Project = ({
   }, [profile, project])
 
   const isOwner = membershipRole === ROLE_PROJECT_OWNER
-  const canEdit = !!(isOwner || (project && project.public && membershipRole === ROLE_COLLABORATOR))
+  const isPrivate = !!(project && (project.visibility === 'private'))
+  const visibleToCollaborators = !!(project && (project.visibility === 'collaborators'))
+  const visibleToTeam = !!(project && (project.visibility === 'team'))
+  const canEdit = isOwner || visibleToTeam || (visibleToCollaborators && membershipRole === ROLE_COLLABORATOR)
+  const canAddCollaborators = !!(project && visibleToCollaborators && (isOwner || membershipRole === ROLE_COLLABORATOR))
   const canDelete = isOwner
 
-  const [publicStatus, setPublicStatus] = useState(false)
+  const [visibility, setVisibility] = useState('private')
 
   const loadData = useCallback(async id => {
     try {
@@ -167,11 +180,11 @@ const Project = ({
     viewStore.toggleEditProjectMembersDialog()
   }, [project, viewStore])
 
-  const handleChangePublicStatus = useCallback(async (value, checked) => {
-    setPublicStatus(checked)
+  const handleChangeVisibility = useCallback(async (value) => {
+    setVisibility(value)
     await updateProjectVisibility({
       id: project.id,
-      visible: checked,
+      visibility: value,
     })
     await getProjectById(project.id, { force: true })
   }, [getProjectById, project, updateProjectVisibility])
@@ -199,18 +212,18 @@ const Project = ({
       setShowTransferProject(false)
       setLoading('Transferring Project')
       await transferProject(project, values.membershipId)
-      if (project.public) {
-        await loadData(project.id)
-      } else {
+      if (isPrivate) {
         // not going to see a private project if transferred, so we redirect to projects
         setRedirect(ROUTE_PROJECTS)
+      } else {
+        await loadData(project.id)
       }
     } catch (err) {
       setError(err)
     } finally {
       setLoading('')
     }
-  }, [transferProject, project, loadData])
+  }, [transferProject, project, loadData, isPrivate])
 
   const handleShowTransferProject = useCallback(() => setShowTransferProject(true), [])
   const handleCloseTransferProject = useCallback(() => setShowTransferProject(false), [])
@@ -221,7 +234,7 @@ const Project = ({
 
   useEffect(() => {
     if (project) {
-      setPublicStatus(project.public)
+      setVisibility(project.visibility)
     }
   }, [project])
 
@@ -282,9 +295,9 @@ const Project = ({
                           Edit
                         </Button>
                       </PanelHeader>
-                      {project && !project.public && (
+                      {isPrivate && (
                         <PanelAlert type="warning">
-                          This project is visible only to you. Use the privacy toggle to share with your team
+                          This project is visible only to you. Use the visibility setting to share with your team
                         </PanelAlert>
                       )}
                       {project && project.description && (
@@ -436,51 +449,46 @@ const Project = ({
                   <Grid item xs={12} sm={4}>
                     {isOwner ? (
                       <Panel variant="outlined">
-                        <PanelHeader title="Privacy" />
-                        <PanelField
-                          className={classes.smallPanel}
-                          flexibleControlStateSize
-                          name="public"
-                          label="Project is visible"
-                          alignRight
-                          field={
-                            <Switch
-                              tooltip={
-                                publicStatus
-                                  ? 'Make this project private'
-                                  : 'Make this project visible to collaborators'
-                              }
-                              checked={publicStatus}
-                              onChange={handleChangePublicStatus}
-                            />
-                          }
-                        />
+                        <PanelHeader title="Who has access?" />
+                        <PanelFooter flex>
+                          <VisibilitySelector fullWidth size="small" variant="outlined" component="button" value={visibility} onChange={handleChangeVisibility} align="center" />
+                        </PanelFooter>
                       </Panel>
-                    ) : null}
-
+                    )
+                      : null}
                     <Panel variant="outlined">
-                      <PanelHeader title="Collaborators" hasButtons>
-                        <Tooltip placement="top" title={project && project.public ? 'Add more collaborators' : 'Make the project public to add contributers'}>
+                      <PanelHeader title="Collaborators" />
+                      <PanelItem disablePadding>
+                        <MemberList project={project} style={{ flex: 1 }} roleFilter={(m) => visibleToCollaborators || m.role.slug === ROLE_PROJECT_OWNER} />
+                      </PanelItem>
+                      {isPrivate && (
+                        <PanelFooter flex alignItems="center" className={classes.panelFooter}>
+                          <LockOutlinedIcon className={classes.emptyStateIcon} />
+                            Sharing disabled
+                        </PanelFooter>
+                      )}
+                      {visibleToTeam && (
+                        <PanelFooter flex alignItems="center" className={classes.panelFooter}>
+                          <UsersIcon className={classes.emptyStateIcon} />
+                            All team members
+                        </PanelFooter>
+                      )}
+                      {visibleToCollaborators && (
+                        <PanelFooter flex alignItems="center">
                           <Button
+                            fullWidth
                             size="small"
                             variant="outlined"
                             color="primary"
                             startIcon={<AddIcon />}
-                            disabled={project ? !project.public : true}
+                            disabled={!canAddCollaborators}
                             onClick={handleShowEditMembers}
                           >
-                            New
+                            Add Collaborators
                           </Button>
-                        </Tooltip>
-                      </PanelHeader>
-                      {project && project.public && project.projectMemberships.length < 2 ? (
-                        <PanelAlert type="info">
-                            Add members to collaborate on the project
-                        </PanelAlert>
-                      ) : undefined}
-                      <PanelItem disablePadding>
-                        <MemberList project={project} style={{ flex: 1 }} />
-                      </PanelItem>
+                        </PanelFooter>
+                      )}
+
                     </Panel>
                     {/* <Typography variant="h6">Guests</Typography> */}
                   </Grid>

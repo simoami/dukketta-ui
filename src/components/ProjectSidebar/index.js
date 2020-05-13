@@ -125,11 +125,11 @@ const ProjectSidebar = ({
                   ? {
                     className: classes.visibilityIcon,
                     tooltip:
-                      project.public
-                        ? 'This project is public'
+                      project.visibility !== 'private'
+                        ? 'This project is shared'
                         : 'This project is private',
                     component:
-                      project.public
+                      project.visibility !== 'private'
                         ? VisibilityIcon
                         : VisibilityOffIcon,
                   }

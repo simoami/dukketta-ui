@@ -93,6 +93,10 @@ const useStyles = makeStyles(theme => ({
 
 const quotes = [
   {
+    message: 'Never take your eyes off the cash flow because it\'s the life blood of business.',
+    name: 'Richard Branson, billionaire',
+  },
+  {
     message: 'Wisdom is not a product of schooling but of the lifelong attempt to acquire it',
     name: 'Albert Einstein',
   },
