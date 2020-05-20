@@ -104,13 +104,9 @@ const GrowthTable = ({
   const getColumns = () => {
     const columns = []
     // const startYear = startPeriod ? parseInt(startPeriod.split('-')[0], 10) : 0;
-    const startPeriod =
-      (project && project.startPeriod && parseDate(project.startPeriod)) ||
-      new Date()
-    if (values.startOffset > 0) {
-      startPeriod.setMonth(startPeriod.getMonth() + values.startOffset)
-    }
-    const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
+    const startPeriod = project?.startPeriod ? parseDate(project.startPeriod) : new Date()
+    startPeriod.setMonth(startPeriod.getMonth() + values.startOffset)
+    const fiscalStartMonth = project?.fiscalStartMonth ?? 1
 
     columns.push(
       <TableColumn
@@ -123,7 +119,7 @@ const GrowthTable = ({
       />
     )
 
-    const zeroArray = getZeroArray((project && project.forecastYears) || 1)
+    const zeroArray = getZeroArray(project?.forecastYears ?? 1)
     const date = startPeriod ? parseDate(startPeriod) : ''
 
     zeroArray.forEach((v, index) => {
