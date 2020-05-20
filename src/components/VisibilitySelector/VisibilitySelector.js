@@ -51,7 +51,7 @@ const styles = theme => ({
     margin: theme.spacing(0, 0),
     textDecoration: 'none',
     color: theme.palette.text.primary,
-    outline: 0,
+    outline: 'none',
     whiteSpace: 'normal',
     '& .primary': {},
     '& .secondary': {

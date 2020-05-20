@@ -69,35 +69,35 @@ const ProjectModal = ({
   return (
     <Observer>
       {() => (
-        <Formik
-          initialValues={initialValues}
-          validationSchema={ProjectSchema()}
-          onSubmit={onSubmit}
+        <Dialog
+          open={open}
+          modal="true"
+          fullScreen={fullscreen}
+          aria-labelledby="add-edit-project-dialog"
+          onClose={onClose}
+          {...omit(props, 'error')}
         >
-          {({ values, dirty, isValid, isSubmitting, setFieldValue }) => (
-            <Form>
-
-              <Dialog
-                open={open}
-                modal="true"
-                fullScreen={fullscreen}
-                aria-labelledby="add-edit-project-dialog"
-                onClose={onClose}
-                {...omit(props, 'error')}
-              >
-                <DialogTitle>
-                  {isNew
-                    ? (
-                      <Trans i18nKey="projects.projects.modal.new.title" />
-                    )
-                    : (
-                      <Trans i18nKey="projects.projects.modal.edit.title" />
-                    )}
-                </DialogTitle>
-                {/* { error && */}
-                {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
-                {/* } */}
-                <DialogContent>
+          <DialogTitle>
+            {isNew
+              ? (
+                <Trans i18nKey="projects.projects.modal.new.title" />
+              )
+              : (
+                <Trans i18nKey="projects.projects.modal.edit.title" />
+              )}
+          </DialogTitle>
+          {/* { error && */}
+          {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
+          {/* } */}
+          <DialogContent>
+            <Formik
+              enableReinitialize
+              initialValues={initialValues}
+              validationSchema={ProjectSchema()}
+              onSubmit={onSubmit}
+            >
+              {({ values, dirty, isValid, isSubmitting, setFieldValue }) => (
+                <Form>
 
                   {isNew && (
                     <Panel variant="outlined">
@@ -289,35 +289,36 @@ const ProjectModal = ({
                     </Panel>
                   )}
 
-                </DialogContent>
-                <DialogActions>
-                  <Button
-                    color="primary"
-                    onClick={onClose}
-                    disabled={isSubmitting}
-                  >
-                    <Trans i18nKey="common.actions.cancel" />
-                  </Button>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    type="submit"
-                    busy={isSubmitting}
-                    disabled={!isValid || !dirty}
-                  >
-                    {isNew
-                      ? (
-                        <Trans i18nKey="common.actions.create" />
-                      )
-                      : (
-                        <Trans i18nKey="common.actions.save" />
-                      )}
-                  </Button>
-                </DialogActions>
-              </Dialog>
-            </Form>
-          )}
-        </Formik>
+                  <DialogActions>
+                    <Button
+                      color="primary"
+                      onClick={onClose}
+                      disabled={isSubmitting}
+                    >
+                      <Trans i18nKey="common.actions.cancel" />
+                    </Button>
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      type="submit"
+                      busy={isSubmitting}
+                      disabled={!isValid || !dirty}
+                    >
+                      {isNew
+                        ? (
+                          <Trans i18nKey="common.actions.create" />
+                        )
+                        : (
+                          <Trans i18nKey="common.actions.save" />
+                        )}
+                    </Button>
+                  </DialogActions>
+                </Form>
+              )}
+            </Formik>
+
+          </DialogContent>
+        </Dialog>
       )}
     </Observer>
   )

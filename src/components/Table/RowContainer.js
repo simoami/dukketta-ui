@@ -129,7 +129,7 @@ class RowContainer extends React.PureComponent {
   getStyle = () => {
     return {
       overflow: 'auto',
-      outline: 0,
+      outline: 'none',
       position: 'relative',
       height: this.props.height,
     }
