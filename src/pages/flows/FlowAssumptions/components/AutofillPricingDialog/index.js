@@ -131,8 +131,6 @@ const AutofillPricingDialog = ({ open, intl, totalAmount, onClose, onConfirm, ge
       open={open}
       onClose={onClose}
       disableAutoFocus
-      aria-labelledby="alert-dialog-title"
-      aria-describedby="alert-dialog-description"
     >
       <Formik initialValues={initialValues} onSubmit={handleSubmit}>
         {({ values, isValid, dirty }) => (
