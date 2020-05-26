@@ -171,16 +171,16 @@ const SeasonalityTable = ({
     const offset = lastRowIdx * 12
     const lastRowCopy = seasonality.slice(offset, offset + 12)
     const s = seasonality.concat(lastRowCopy)
-    setFieldValue('seasonality', s)
     setFieldTouched('seasonality')
+    setFieldValue('seasonality', s)
   }
 
   const onRemoveRow = rowIndex => () => {
     const offset = rowIndex * 12
     const s = seasonality.slice()
     s.splice(offset, 12)
-    setFieldValue('seasonality', s)
     setFieldTouched('seasonality')
+    setFieldValue('seasonality', s)
   }
 
   const cellRenderer = params => {
@@ -264,8 +264,8 @@ const SeasonalityTable = ({
     const oldValue = parseFloat(s[dataIndex]) || 0
     if (value !== oldValue) {
       s[dataIndex] = value
-      setFieldValue('seasonality', s)
       setFieldTouched('seasonality')
+      setFieldValue('seasonality', s)
     }
   }
 
@@ -315,8 +315,8 @@ const SeasonalityTable = ({
     }
     // fill the last value to tally up to 100%
     s[i] = 100 - sum
-    setFieldValue('seasonality', s)
     setFieldTouched('seasonality')
+    setFieldValue('seasonality', s)
   }
 
   const onFillZerosEqually = () => {
@@ -349,8 +349,8 @@ const SeasonalityTable = ({
     }
     // fill the last value to tally up to 100%
     seasonality[index] = monthValue + 100 - sum
-    setFieldValue('seasonality', seasonality)
     setFieldTouched('seasonality')
+    setFieldValue('seasonality', seasonality)
   }
 
   const onClearRowValues = () => {
@@ -361,8 +361,8 @@ const SeasonalityTable = ({
     for (let i = offset; i < offset + 12; i++) {
       s[i] = 0
     }
-    setFieldValue('seasonality', s)
     setFieldTouched('seasonality')
+    setFieldValue('seasonality', s)
   }
 
   const getTotalByRow = rowIndex => {
