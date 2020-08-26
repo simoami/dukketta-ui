@@ -201,19 +201,21 @@ class PricingTable extends React.Component {
 
   generateRows = () => {
     const {
-      values: { pricing },
+      values: flow,
     } = this.props
+    const { pricing } = flow
     const builderFn = (arr, v, index) => {
       arr[`m${index + 1}`] = v
       return arr
     }
     this.rows = [
-      pricing.cash.reduce(builderFn, { key: 'cash', name: 'Cash' }),
+      pricing.cash.reduce(builderFn, { key: 'cash', name: 'Cash', flow }),
       pricing.recognition.reduce(builderFn, {
         key: 'recognition',
         name: 'Recognition',
+        flow,
       }),
-      pricing.invoice.reduce(builderFn, { key: 'invoice', name: 'Invoice' }),
+      pricing.invoice.reduce(builderFn, { key: 'invoice', name: 'Invoice', flow }),
     ]
     return this.rows
   };
@@ -279,7 +281,7 @@ class PricingTable extends React.Component {
 
   nameCellRenderer = params => {
     const { rowData } = params.dependentValues
-    const id = `flows.pricing.${rowData.key}.outflow.description`
+    const id = `flows.pricing.${rowData.key}.${rowData.flow.type}.description`
     const key = `tooltip-flow-pricing-${rowData.key}`
     return (
       <Typography variant="body1">

@@ -103,10 +103,12 @@
   "flows.pricing.timespan.label": "Pricing Timespan",
   "flows.pricing.years.unit": "{{count}} year",
   "flows.pricing.years.unit_plural": "{{count}} years",
+  "flows.pricing.years.short": "{{count}}Y",
   "flows.pricing.cash.inflow.description": "Input when you actually receive cash for your product or service.  You can receive cash before, during, or after you deliver your product or service.  It can be all at once or in increments.",
   "flows.pricing.cash.outflow.description": "Input when you actually pay cash for the expense.  You can pay cash before, during, or after you receive the product or service.  It can be all at once or in increments.",
   "flows.pricing.recognition.inflow.description": "This is when you incur the cost of delivering your product or service.",
   "flows.pricing.recognition.outflow.description": "This is when you incur the cost of a product or service delivered to you.",
+  "flows.pricing.invoice.inflow.description": "This is when you receive the bill.  It can happen anytime during a transaction but often it occurs prior to delivery of the product or service.",
   "flows.pricing.invoice.outflow.description": "This is when you receive the bill.  It can happen anytime during a transaction but often it occurs prior to delivery of the product or service.",
   "flows.loanForm.title": "Loan Structure",
   "flows.loanForm.description": "Use the parameters below to customize the loan",
@@ -153,7 +155,7 @@
   "projects.projects.modal.edit.title": "Edit Project",
   "projects.projects.modal.templates.title": "Templates",
   "projects.projects.modal.properties.title": "Properties",
-  "project.forecastYears": "Years to forecast",
+  "project.forecastYears": "Forecast Length",
   "project.startPeriod": "Starting Period",
   "project.currency": "Currency",
   "project.currencies.usd": "USD - US Dollars",
@@ -253,7 +255,7 @@
   "login.error.attemptsLeft": "Invalid credentials. {{count}} attempt left",
   "login.error.attemptsLeft_plural": "Invalid credentials. {{count}} attempts left",
   "login.error.invalidCreds": "Invalid credentials. Please try again",
-  "login.error.notFound": "Account not found",
+  "login.error.notFound": "User not found",
   "login.error.emailNotVerified": "Your primary email is not verified. In order to log in, we need to verify that you have access to it. Please click on the verification link sent to your email",
   "login.error.missingPassword": "No password has been set for this account yet. Please check the email we sent you to set your new password",
   "login.2fa.title": "Extra authentication is needed to continue...",
@@ -319,5 +321,6 @@
   "organization.apiKeys.details.confirmUpdate.title": "Are you sure you want to update and regenerate this API key?",
   "organization.apiKeys.details.confirmUpdate.description": "Updating your API key will generate a new token, so you'll have to update it wherever you're using it.<br/>The current API key will stop working instantly.",
   "flows.autoFill.paymentStart": "%month% of %year%",
-  "flows.autoFill.makePayment": "Make a payment {{period}}"
+  "flows.autoFill.makePayment": "Make a payment {{period}}",
+  "globalSidebar.orgMenu.userSettings": "User settings"
 }
