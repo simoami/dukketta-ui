@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import ReactDOM from 'react-dom'
 import * as Sentry from '@sentry/browser'
 import { Provider as MobxProvider } from 'mobx-react'
@@ -35,7 +35,9 @@ function renderApp(app) {
       <ConnectedIntlProvider>
         <MuiThemeProvider theme={theme}>
           <ThemeProvider theme={theme}>
-            {app}
+            <Suspense fallback={<div>Loading Application...</div>}>
+              {app}
+            </Suspense>
           </ThemeProvider>
         </MuiThemeProvider>
       </ConnectedIntlProvider>
