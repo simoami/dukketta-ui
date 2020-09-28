@@ -63,8 +63,8 @@ let theme = createMuiTheme({
       hover: fade(natural.gray, 0.08),
     },
     text: {
-      primary: natural.black,
-      secondary: gray[600],
+      primary: '#293331', // natural.black,
+      secondary: '#7b8483', // gray[600],
     },
     tonalOffset,
     contrastThreshold,
@@ -173,7 +173,11 @@ let theme = createMuiTheme({
     createShadow(0, 11, 15, -7, 0, 24, 38, 3, 0, 9, 46, 8),
   ],
   standards: {
-    drawerWidth: 240,
+    drawerWidth: 220,
+    drawerCollapsedWidth: 56,
+    sidebarWidth: 220,
+    sidebarShrunkWidth: 20,
+    containerWidth: 1440,
     colors: {
       gray,
       natural,
@@ -347,9 +351,9 @@ theme = {
       },
     },
     MuiFormLabel: {
-      // root: {
-      //   fontSize: 'inherit',
-      // },
+      root: {
+        lineHeight: 1.3,
+      },
     },
     MuiInput: {
       root: {
@@ -480,7 +484,7 @@ theme = {
     },
     MuiPaper: {
       rounded: {
-        borderRadius: theme.spacing(1 / 4),
+        borderRadius: theme.shape.borderRadius, // theme.spacing(1 / 4),
       },
     },
     MuiSvgIcon: {
