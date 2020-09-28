@@ -5,6 +5,9 @@ import { initReactI18next } from 'react-i18next'
 
 window.localStorage && window.localStorage.removeItem('i18nextLng')
 
+const query = new URLSearchParams(window.location.search)
+const debug = query.get('debug') !== null || process.env.NODE_ENV !== 'production'
+
 i18n
   // load translation using xhr -> see /public/locales
   // learn more: https://github.com/i18next/i18next-xhr-backend
@@ -21,7 +24,7 @@ i18n
     whitelist: ['en', 'fr'],
     load: 'languageOnly',
     // lowerCaseLng: true,
-    debug: !!(__DEVELOPMENT__),
+    debug,
     backend: {
       loadPath: `/locales/{{lng}}.json?${__VERSION__}`,
     },

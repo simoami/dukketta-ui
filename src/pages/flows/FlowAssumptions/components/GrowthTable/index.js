@@ -231,11 +231,12 @@ const GrowthTable = ({
     const type = 'flat'
     const oldValue = parseFloat(rowValues[dataIndex]) || 0
     const priorPeriodValue = parseFloat(rowValues[dataIndex - 1]) || 0
-    const evaluatedValue = isValidExpression(updated)
-      ? evaluateExpression(updated, priorPeriodValue)
-      : updated
+    let value = String(updated).replace(/\s/, '') // strip white space
+    const evaluatedValue = isValidExpression(value)
+      ? evaluateExpression(value, priorPeriodValue)
+      : value
     // "or zero" prevents NaN from spreading to viewModel and breaking totals
-    let value = Math.max(0, parseFloat(evaluatedValue || 0))
+    value = Math.max(0, parseFloat(evaluatedValue || 0))
     // round to 2 decimal digits
     value = Math.round(value * 100) / 100
     if (isValidNumber(value) && value !== oldValue) {
@@ -255,10 +256,10 @@ const GrowthTable = ({
     return RE_EXPRESSION.test(value) && !RE_UNSAFE_EXPRESSION.test(value)
   }
 
-  const evaluateExpression = (value, oldValue) => {
-    const parsedExpression = String(value).replace(/[+\-0-9.]+%/g, v => {
+  const evaluateExpression = (value, priorPeriodValue) => {
+    const parsedExpression = String(value).replace(/[+\-0-9.]+%/g, function findAndConvertPercentagesInExpression(v) {
       const percent = parseFloat(v)
-      return ((100 + percent) * oldValue) / 100
+      return ((100 + percent) * priorPeriodValue) / 100
     })
     // eslint-disable-next-line no-eval
     return eval(parsedExpression)
