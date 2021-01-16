@@ -5,6 +5,7 @@ import { injectIntl } from 'react-intl'
 import { inject, Observer } from 'mobx-react'
 import { Field } from 'formik'
 import { Trans } from 'react-i18next'
+import { useDebounce } from 'react-use'
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
 import Typography from '@material-ui/core/Typography'
@@ -19,7 +20,6 @@ import FormControl from '@material-ui/core/FormControl'
 import InputLabel from '@material-ui/core/InputLabel'
 import FormGroup from '@material-ui/core/FormGroup'
 import { fieldToTextField, fieldToSlider, fieldToCheckbox } from 'core/helpers/form'
-import { useDebounce } from 'core/helpers/hooks'
 import HelpIcon from 'components/HelpIcon'
 import Slider from 'components/Slider'
 import Switch from 'components/Switch'
@@ -106,7 +106,8 @@ const LoanForm = ({
 }) => {
   const classes = useStyles()
   const [advancedOpen, setAdvancedOpen] = useState(false)
-  const toggleAdvancedOpen = useCallback(() => setAdvancedOpen(!advancedOpen), [advancedOpen])
+  const [debouncedValues, setDebouncedValues] = useState(values)
+  useDebounce(() => setDebouncedValues(values), 150, [values])
 
   const {
     loanType,
@@ -119,18 +120,16 @@ const LoanForm = ({
     interestOnlyPeriod,
     finalAmount,
     extraPayment,
-  } = values.loanData
+  } = debouncedValues.loanData
 
-  const [interestOnlyValue, setInterestOnlyValue] = useState(
-    interestOnlyPeriod
-  )
+  const [interestOnlyValue, setInterestOnlyValue] = useState(interestOnlyPeriod)
+
+  const toggleAdvancedOpen = useCallback(() => setAdvancedOpen(!advancedOpen), [advancedOpen])
   const loanTerm = loanTermMonths + loanTermYears * MONTHS_IN_YEAR
   const numberOfPayments =
     Math.ceil(loanTerm / MONTHS_IN_YEAR) * paymentsPerYear
   const interestOnlyMonths =
     (interestOnlyValue / paymentsPerYear) * MONTHS_IN_YEAR
-
-  const debouncedValues = useDebounce(values, 150)
 
   useEffect(() => {
     getAmortizationSchedule({
