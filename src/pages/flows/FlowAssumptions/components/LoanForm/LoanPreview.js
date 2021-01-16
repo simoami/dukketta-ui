@@ -168,6 +168,7 @@ export default function LoanPreview({ data, ...props }) {
             strokeWidth="2"
             stroke="orange"
             fill="url(#splitColor)"
+            isAnimationActive={false}
             formatter={DollarAmount}
           />
 
