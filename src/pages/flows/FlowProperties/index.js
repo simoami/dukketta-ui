@@ -25,6 +25,7 @@ import HelpIcon from 'components/HelpIcon'
 import NavigateNextIcon from '@material-ui/icons/NavigateNext'
 import Chip from '@material-ui/core/Chip'
 import { Trans, useTranslation } from 'react-i18next'
+import { useRouteMatch } from 'react-router'
 
 const useStyles = makeStyles(theme => ({
   root: theme.mixins.gutters({
@@ -78,11 +79,12 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const FlowProperties = ({ flowId, flow, busy, getFlowById, updateFlowById, flowStore }) => {
+const FlowProperties = ({ flow, busy, getFlowById, updateFlowById, flowStore }) => {
   const classes = useStyles()
   const { t } = useTranslation()
+  const { params: { flowId } } = useRouteMatch()
 
-  const project = flow && flow.group && flow.group.entity && flow.group.entity.project
+  const project = flow?.group?.entity?.project
 
   const getStringDate = useCallback(value => {
     const offset = value || 0
@@ -92,8 +94,8 @@ const FlowProperties = ({ flowId, flow, busy, getFlowById, updateFlowById, flowS
   }, [project])
 
   const getOffset = useCallback(value => {
-    return project.startPeriod
-      ? monthsBetween(parseDate(project.startPeriod), parseDate(value.stringValue))
+    return (project?.startPeriod && value)
+      ? monthsBetween(parseDate(project?.startPeriod), parseDate(value.stringValue))
       : 0
   }, [project])
 

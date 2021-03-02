@@ -50,7 +50,7 @@ const InviteMemberDialog = ({ open, viewStore, inviteMembers, getMembers, getMem
     note: 'I\'d like to invite you to join our team on Dukketta.\nWe use Dukketta to organize finances, run forecasts, and much more.',
   }), [])
 
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       await inviteMembers(values)
       await getMembers({ withArchived: true })
@@ -81,7 +81,7 @@ const InviteMemberDialog = ({ open, viewStore, inviteMembers, getMembers, getMem
       <Formik
         initialValues={initialValues}
         validationSchema={InviteMembersSchema()}
-        onSubmit={onSubmit}
+        onSubmit={handleSubmit}
       >
         {({ values, dirty, isValid, isSubmitting }) => (
           <Form>

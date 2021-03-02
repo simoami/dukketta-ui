@@ -1,10 +1,10 @@
-import React from 'react'
-import { Switch, Redirect } from 'react-router-dom'
-import Loadable from 'react-loadable'
+import Loadable from '@react-loadable/revised'
 import ComponentLoader from 'components/ComponentLoader'
-import { Main as MainLayout, Wide as WideLayout, Settings as SettingsLayout } from 'layouts'
-import RouteWithLayout from 'components/RouteWithLayout'
-import Authenticated from 'components/Authenticated'
+import { Wide as WideLayout } from 'layouts'
+import OrganizationSettingsLayout from 'pages/settings/organization/organizationSettingsLayout'
+import AccountSettingsLayout from 'pages/settings/account/accountSettingsLayout'
+import ProjectsLayout from 'pages/projects/projectsLayout'
+import ProjectLayout from 'pages/projects/projectLayout'
 
 const DashboardPage = Loadable({
   loader: () =>
@@ -23,11 +23,6 @@ const ProjectPage = Loadable({
   loading: ComponentLoader,
 })
 
-const EntityPage = Loadable({
-  loader: () => import(/* webpackChunkName: "entity" */ 'pages/entities/Entity'),
-  loading: ComponentLoader,
-})
-
 const FlowPage = Loadable({
   loader: () => import(/* webpackChunkName: "entity" */ 'pages/flows/Flow'),
   loading: ComponentLoader,
@@ -39,15 +34,15 @@ const ReportsPage = Loadable({
 })
 
 const ProfilePage = Loadable({
-  loader: () => import(/* webpackChunkName: "account-profile" */ 'pages/account/Profile'),
+  loader: () => import(/* webpackChunkName: "account-profile" */ 'pages/settings/account/Profile'),
   loading: ComponentLoader,
 })
 const EmailsPage = Loadable({
-  loader: () => import(/* webpackChunkName: "account-emails" */ 'pages/account/Emails'),
+  loader: () => import(/* webpackChunkName: "account-emails" */ 'pages/settings/account/Emails'),
   loading: ComponentLoader,
 })
 const ProfilePasswordPage = Loadable({
-  loader: () => import(/* webpackChunkName: "account-password" */ 'pages/account/Password'),
+  loader: () => import(/* webpackChunkName: "account-password" */ 'pages/settings/account/Password'),
   loading: ComponentLoader,
 })
 
@@ -62,94 +57,126 @@ const OrganizationSettingsPage = Loadable({
 })
 
 const ApiKeysPage = Loadable({
-  loader: () => import(/* webpackChunkName: "api-keys" */ 'pages/settings/organization/ApiKeys'),
+  loader: () => import(/* webpackChunkName: "api-keys" */ 'pages/settings/organization/ApiKeys/ApiKeys'),
+  loading: ComponentLoader,
+})
+const ApiKeyPage = Loadable({
+  loader: () => import(/* webpackChunkName: "api-key" */ 'pages/settings/organization/ApiKeys/ApiKey'),
   loading: ComponentLoader,
 })
 
-const NotFoundPage = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "not-found" */ 'pages/errors/NotFound'),
-  loading: ComponentLoader,
-})
+export const redirects = [
+  {
+    from: '/',
+    to: '/projects',
+    exact: true,
+  },
+  {
+    from: '/settings',
+    to: '/settings/organization',
+    exact: true,
+  },
+]
 
-const ClientRoutes = () => {
-  return (
-    <Switch>
-      <Redirect
-        exact
-        from="/"
-        to="/projects"
-      />
-      <Authenticated
-        path="/dashboard"
-        layout={WideLayout}
-        component={DashboardPage}
-      />
-      <Authenticated
-        exact
-        path="/projects"
-        layout={WideLayout}
-        component={ProjectsPage}
-      />
-      <Authenticated
-        exact
-        path="/projects/:projectId"
-        layout={MainLayout}
-        component={ProjectPage}
-      />
-      <Authenticated
-        path="/entities/:entityId"
-        layout={MainLayout}
-        component={EntityPage}
-      />
-      <Authenticated
-        path="/flows/:flowId"
-        layout={MainLayout}
-        component={FlowPage}
-      />
-      <Authenticated
-        path="/reports"
-        layout={WideLayout}
-        component={ReportsPage}
-      />
-      <Authenticated
-        path="/account/profile"
-        exact
-        layout={SettingsLayout}
-        component={ProfilePage}
-      />
-      <Authenticated
-        path="/account/emails"
-        exact
-        layout={SettingsLayout}
-        component={EmailsPage}
-      />
-      <Authenticated
-        path="/account/security"
-        layout={SettingsLayout}
-        component={ProfilePasswordPage}
-      />
-      <Authenticated
-        path="/organization/members"
-        layout={SettingsLayout}
-        component={MembersPage}
-      />
-      <Authenticated
-        path="/organization/settings"
-        layout={SettingsLayout}
-        component={OrganizationSettingsPage}
-      />
-      <Authenticated
-        path="/organization/api-keys"
-        layout={SettingsLayout}
-        component={ApiKeysPage}
-      />
-      <RouteWithLayout
-        layout={WideLayout}
-        component={NotFoundPage}
-      />
-    </Switch>
-  )
-}
-
-export default ClientRoutes
+export const routes = [
+  {
+    name: 'Dashboard',
+    path: '/dashboard',
+    exact: true,
+    layout: WideLayout,
+    component: DashboardPage,
+    secured: true,
+  },
+  {
+    name: 'Projects',
+    path: '/projects',
+    exact: true,
+    layout: ProjectsLayout,
+    component: ProjectsPage,
+    secured: true,
+  },
+  {
+    name: 'Project',
+    path: '/projects/:projectId',
+    exact: true,
+    layout: ProjectLayout,
+    component: ProjectPage,
+    secured: true,
+  },
+  {
+    name: 'Flow',
+    path: '/flows/:flowId',
+    layout: ProjectLayout,
+    component: FlowPage,
+    secured: true,
+  },
+  {
+    name: 'Reports',
+    path: '/reports',
+    layout: WideLayout,
+    component: ReportsPage,
+    secured: true,
+  },
+  // {
+  //   name: 'Settings',
+  //   path: '/settings',
+  //   exact: true,
+  //   layout: WideLayout,
+  //   component: SettingsIndexPage,
+  //   secured: true,
+  // },
+  {
+    name: 'Account',
+    path: '/settings/account',
+    exact: true,
+    layout: AccountSettingsLayout,
+    component: ProfilePage,
+    secured: true,
+  },
+  {
+    name: 'Emails',
+    path: '/settings/account/emails',
+    layout: AccountSettingsLayout,
+    component: EmailsPage,
+    secured: true,
+  },
+  {
+    name: 'Security',
+    path: '/settings/account/security',
+    layout: AccountSettingsLayout,
+    component: ProfilePasswordPage,
+    secured: true,
+  },
+  {
+    name: 'Organization',
+    path: '/settings/organization',
+    exact: true,
+    layout: OrganizationSettingsLayout,
+    component: OrganizationSettingsPage,
+    secured: true,
+  },
+  {
+    name: 'Members',
+    path: '/settings/organization/members',
+    layout: OrganizationSettingsLayout,
+    component: MembersPage,
+    secured: true,
+  },
+  {
+    id: 'api-keys',
+    name: 'API Keys',
+    path: '/settings/organization/api-keys',
+    exact: true,
+    layout: OrganizationSettingsLayout,
+    component: ApiKeysPage,
+    secured: true,
+  },
+  {
+    id: 'api-key',
+    name: 'API Key',
+    path: '/settings/organization/api-keys/:apiKey',
+    layout: OrganizationSettingsLayout,
+    component: ApiKeyPage,
+    secured: true,
+  },
+]

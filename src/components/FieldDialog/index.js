@@ -26,7 +26,7 @@ const FieldDialog = ({
 }) => {
   const initialValues = { value: fieldValue }
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
-  const onSubmit = (values, { setSubmitting }) => {
+  const handleSubmit = (values, { setSubmitting }) => {
     onConfirm && onConfirm(values.value)
     setSubmitting(false)
   }
@@ -41,7 +41,7 @@ const FieldDialog = ({
       aria-describedby="alert-dialog-description"
       {...props}
     >
-      <Formik initialValues={initialValues} onSubmit={onSubmit}>
+      <Formik initialValues={initialValues} onSubmit={handleSubmit}>
         {({ isValid, dirty, isSubmitting }) => (
           <Form>
             <DialogTitle>{title}</DialogTitle>

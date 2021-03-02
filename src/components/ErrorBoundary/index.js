@@ -17,6 +17,7 @@ class ErrorBoundary extends React.Component {
     this.setState({ error: error })
     Sentry.withScope((scope) => {
       scope.setExtras(errorInfo)
+      scope.setExtra('url', window.location.href)
       const eventId = Sentry.captureException(error)
       this.setState({ eventId })
     })

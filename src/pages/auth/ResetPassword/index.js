@@ -65,7 +65,7 @@ const ResetPassword = ({ resetPassword, viewStore }) => {
     repeatNewPassword: '',
   }
 
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       setError(null)
       const token = getQueryParam('token')
@@ -91,7 +91,7 @@ const ResetPassword = ({ resetPassword, viewStore }) => {
         <Formik
           initialValues={initialValues}
           validationSchema={ResetPasswordSchema()}
-          onSubmit={onSubmit}
+          onSubmit={handleSubmit}
         >
           {({ values, isSubmitting }) => (
             <Form className={classes.form}>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
@@ -6,13 +6,12 @@ import { Link } from 'react-router-dom'
 import { inject, Observer } from 'mobx-react'
 // Components
 import IconButton from '@material-ui/core/IconButton'
-import Card from '@material-ui/core/Card'
 import CardHeader from '@material-ui/core/CardHeader'
 import CardContent from '@material-ui/core/CardContent'
 import List from '@material-ui/core/List'
 import ListItem from '@material-ui/core/ListItem'
 import ListItemAvatar from '@material-ui/core/ListItemAvatar'
-import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
+// import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
 import ListItemText from '@material-ui/core/ListItemText'
 import ListSubheader from '@material-ui/core/ListSubheader'
 import Typography from '@material-ui/core/Typography'
@@ -22,11 +21,12 @@ import BusinessIcon from '@material-ui/icons/Business'
 import Avatar from '@material-ui/core/Avatar'
 import ShortcutIcon from '@material-ui/icons/CallMade'
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff'
+import { Panel } from 'components/Panel'
 import EntityIcon from './icon-entity.png'
 
 const useStyles = makeStyles(theme => ({
-  card: {
-    marginBottom: theme.spacing(2),
+  root: {
+    height: '100%',
   },
   projectIcon: {
     width: 24,
@@ -67,27 +67,27 @@ const useStyles = makeStyles(theme => ({
     backgroundColor: theme.palette.secondary.light,
   },
   icon: {
-    width: '90%',
-    height: '90%',
+    width: '70%',
+    height: '70%',
   },
 }))
 
 const ProjectCard = ({ project, viewStore }) => {
   const classes = useStyles()
-  const onShowProjectMenu = project => event => {
+  const onShowProjectMenu = useCallback(project => event => {
     viewStore.setSelected(project)
     viewStore.toggleProjectContextMenu(event.currentTarget)
-  }
+  }, [viewStore])
 
-  const onShowEntityMenu = entity => event => {
-    viewStore.setSelected(entity)
-    viewStore.toggleEntityContextMenu(event.currentTarget)
-  }
+  // const onShowEntityMenu = entity => event => {
+  //   viewStore.setSelected(entity)
+  //   viewStore.toggleEntityContextMenu(event.currentTarget)
+  // }
 
   return (
     <Observer>
       {() => (
-        <Card key={project.id} className={classes.card}>
+        <Panel variant="outlined" noSpacing className={classes.root}>
           <CardHeader
             disableTypography
             avatar={
@@ -144,10 +144,8 @@ const ProjectCard = ({ project, viewStore }) => {
               {(project.entities || []).map(entity => (
                 <ListItem
                   key={entity.id}
-                  button
                   className="entity"
-                  component={Link}
-                  to={`/entities/${entity.id}`}
+                  button
                 >
                   <ListItemAvatar>
                     <Avatar aria-label="Project" className={classes.avatar}>
@@ -156,10 +154,10 @@ const ProjectCard = ({ project, viewStore }) => {
                   </ListItemAvatar>
                   <ListItemText
                     className={classes.listItem}
-                    primary={entity.name}
+                    primary={<Typography variant="body2">{entity.name}</Typography>}
                     secondary={entity.description || null}
                   />
-                  <ListItemSecondaryAction className={classes.optionsAction}>
+                  {/* <ListItemSecondaryAction className={classes.optionsAction}>
                     <IconButton
                       aria-label="Options"
                       aria-owns={open ? 'menu-appbar' : null}
@@ -168,17 +166,17 @@ const ProjectCard = ({ project, viewStore }) => {
                     >
                       <MoreVertIcon viewBox="-2 -2 28 28" />
                     </IconButton>
-                  </ListItemSecondaryAction>
+                  </ListItemSecondaryAction> */}
                 </ListItem>
               ))}
               {project.entities.length === 0 && (
                 <ListItem dense className="entity">
-                  <ListItemText secondary="No entities to display" />
+                  <ListItemText secondary="This project is empty" />
                 </ListItem>
               )}
             </List>
           </CardContent>
-        </Card>
+        </Panel>
       )}
     </Observer>
   )

@@ -133,11 +133,11 @@ const VisibilitySelector = ({ classes, component = 'select', className, value, p
     return profile.currentMembership ? profile.currentMembership.organization.name : null
   }, [profile])
 
-  const options = [
+  const options = useMemo(() => [
     { value: 'private', iconClass: classes.iconPrivate, icon: <LockOutlinedIcon className="svg" />, label: 'Private', description: 'Only you can see this project' },
     { value: 'team', icon: <OrganizationIcon className="svg" />, label: 'Team members', description: `All members of the ${organizationName} team can see and edit this project` },
     { value: 'collaborators', icon: <UsersIcon className="svg" />, label: 'Collaborators', description: 'Only designated collaborators can see and edit this project' },
-  ]
+  ], [organizationName, classes])
 
   const selected = useMemo(() => options.find(v => v.value === value), [value, options])
 

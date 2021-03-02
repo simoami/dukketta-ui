@@ -5,7 +5,7 @@ import cn from 'classnames'
 import Divider from '@material-ui/core/Divider'
 import HelpIcon from 'components/HelpIcon'
 import FormattedNumeral from 'components/FormattedNumeral'
-import { useReportConfig } from './ReportConfigContext'
+import { useReportConfig } from 'core/contexts'
 import Cell from './Cell'
 import Row from './Row'
 

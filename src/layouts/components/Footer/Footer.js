@@ -7,7 +7,13 @@ import { Typography, Link } from '@material-ui/core'
 const useStyles = makeStyles(theme => ({
   root: {
     borderTop: `1px solid ${theme.palette.divider}`,
-    padding: theme.spacing(2),
+    padding: theme.spacing(3),
+  },
+  links: {
+    float: 'right',
+  },
+  logo: {
+    margin: '0 auto',
   },
 }))
 
@@ -21,7 +27,7 @@ const Footer = props => {
       {...rest}
       className={cn(classes.root, className)}
     >
-      <Typography component="div" variant="body2" align="center">
+      <Typography component="div" variant="body2" align="right" className={classes.links}>
         Copyright &copy; {1900 + new Date().getYear()}{' '}
         <Link
           color="secondary"

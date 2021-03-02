@@ -4,7 +4,7 @@ import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import { FormattedDate } from 'react-intl'
 import { Redirect } from 'react-router-dom'
-import Loadable from 'react-loadable'
+import Loadable from '@react-loadable/revised'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 import CardHeader from '@material-ui/core/CardHeader'
@@ -24,6 +24,10 @@ import Loader from 'components/Loader'
 import VisibilitySelector from 'components/VisibilitySelector/VisibilitySelector'
 import UsersIcon from 'components/SvgIcons/Users'
 import LockOutlinedIcon from '@material-ui/icons/LockOutlined'
+import { withProject } from 'core/providers/project'
+import { open as openCreateProjectModal } from 'pages/projects/ProjectModal'
+import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
+import CreateFlowGroupDialog from 'components/Dialogs/CreateFlowGroupDialog'
 import MemberList from './components/MemberList'
 import TransferProjectDialog from './components/TransferProject/TransferProjectDialog'
 
@@ -35,7 +39,13 @@ const ProjectModal = Loadable({
 
 const EntityModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/entities/components/EntityModal'),
+    import(/* webpackChunkName: "entity-modal" */ 'pages/projects/EntityModal'),
+  loading: () => null,
+})
+
+const FlowModal = Loadable({
+  loader: () =>
+    import(/* webpackChunkName: "flow-modal" */ 'pages/flows/components/FlowModal/FlowModal'),
   loading: () => null,
 })
 
@@ -50,7 +60,7 @@ const ROLE_PROJECT_OWNER = 'project_owner'
 const ROLE_COLLABORATOR = 'collaborator'
 // const ROLE_OBSERVER = 'observer'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   root: {
     height: '100%',
     zIndex: 1,
@@ -117,7 +127,7 @@ const useStyles = makeStyles(theme => ({
     marginBottom: theme.spacing(0.5),
   },
   panelFooter: {
-    backgroundColor: theme.palette.grey[50],
+    backgroundColor: '#FAFCFC', // theme.palette.grey[50],
   },
 }))
 
@@ -125,10 +135,8 @@ const Project = ({
   match,
   profile,
   project,
-  busy,
   selectedItem,
-  getProjectById,
-  findEntities,
+  getProject,
   updateProjectVisibility,
   deleteProject,
   transferProject,
@@ -158,36 +166,45 @@ const Project = ({
 
   const [visibility, setVisibility] = useState('private')
 
-  const loadData = useCallback(async id => {
-    try {
-      setLoading('Loading Project')
-      await getProjectById(id)
-      await findEntities(id)
-    } catch (err) {
-      setError(err)
-    } finally {
-      setLoading('')
-    }
-  }, [findEntities, getProjectById])
+  const loadData = useCallback(
+    async (id) => {
+      try {
+        setLoading('Loading Project')
+        await getProject(projectId)
+      } catch (err) {
+        setError(err)
+      } finally {
+        setLoading('')
+      }
+    },
+    [getProject, projectId]
+  )
 
   const handleShowEditProject = useCallback(() => {
-    viewStore.setSelected(project)
-    viewStore.toggleCreateProjectDialog()
-  }, [project, viewStore])
+    openCreateProjectModal({
+      projectId: project?.id,
+      onConfirm: async () => {
+        await getProject(project.id)
+      },
+    })
+  }, [project, getProject])
 
   const handleShowEditMembers = useCallback(() => {
     viewStore.setSelected(project)
     viewStore.toggleEditProjectMembersDialog()
   }, [project, viewStore])
 
-  const handleChangeVisibility = useCallback(async (value) => {
-    setVisibility(value)
-    await updateProjectVisibility({
-      id: project.id,
-      visibility: value,
-    })
-    await getProjectById(project.id, { force: true })
-  }, [getProjectById, project, updateProjectVisibility])
+  const handleChangeVisibility = useCallback(
+    async (value) => {
+      setVisibility(value)
+      await updateProjectVisibility({
+        id: projectId,
+        visibility: value,
+      })
+      getProject(projectId)
+    },
+    [getProject, projectId, updateProjectVisibility]
+  )
 
   const handleRemoveProject = useCallback(
     () => {
@@ -206,6 +223,10 @@ const Project = ({
         },
       })
     }, [deleteProject, project])
+
+  const handlePostCreateEntity = useCallback(() => {
+    getProject(projectId)
+  }, [getProject, projectId])
 
   const handleTransferProject = useCallback(async values => {
     try {
@@ -270,15 +291,10 @@ const Project = ({
                     P
                   </Avatar>
                 }
-                title={
-                  <Typography variant="h6">
-                    {project ? project.name : ''}
-                  </Typography>
-                }
+                title={<Typography variant="h6">{project ? project.name : ''}</Typography>}
               />
 
               <div className={classes.content}>
-
                 <Grid container spacing={2}>
                   {/* Left View */}
                   <Grid item xs={12} sm={8}>
@@ -297,21 +313,18 @@ const Project = ({
                       </PanelHeader>
                       {isPrivate && (
                         <PanelAlert type="warning">
-                          This project is visible only to you. Use the visibility setting to share with your team
+                          This project is visible only to you. Use the visibility setting to share
+                          with your team
                         </PanelAlert>
                       )}
                       {project && project.description && (
-                        <PanelItem>
-                          {project.description}
-                        </PanelItem>
+                        <PanelItem>{project.description}</PanelItem>
                       )}
                       <PanelItem>
                         <Grid container spacing={3}>
                           <Grid item xs={12} sm={6}>
                             <DisplayField
-                              label={
-                                <Trans i18nKey="project.forecastYears" />
-                              }
+                              label={<Trans i18nKey="project.forecastYears" />}
                               margin="none"
                               fullWidth
                             >
@@ -351,17 +364,13 @@ const Project = ({
                           </Grid>
                           <Grid item xs={12} sm={6}>
                             <DisplayField
-                              label={
-                                <Trans i18nKey="project.fiscalStartMonth" />
-                              }
+                              label={<Trans i18nKey="project.fiscalStartMonth" />}
                               margin="none"
                               fullWidth
                             >
                               {project && (
                                 <FormattedDate
-                                  value={
-                                    new Date(2000, project.fiscalStartMonth - 1, 1)
-                                  }
+                                  value={new Date(2000, project.fiscalStartMonth - 1, 1)}
                                   month="long"
                                 />
                               )}
@@ -373,49 +382,33 @@ const Project = ({
                         <Grid container spacing={2}>
                           <Grid item xs={12} sm={6}>
                             <DisplayField
-                              label={
-                                <Trans i18nKey="common.labels.createdOn" />
-                              }
+                              label={<Trans i18nKey="common.labels.createdOn" />}
                               margin="none"
                               fullWidth
                             >
-                              {project && project.createdAt
-                                ? (
-                                  <FormattedDate
-                                    value={project.createdAt}
-                                    format="audit-date-time"
-                                  />
-                                )
-                                : (
-                                  '—'
-                                )}
+                              {project && project.createdAt ? (
+                                <FormattedDate value={project.createdAt} format="audit-date-time" />
+                              ) : (
+                                '—'
+                              )}
                             </DisplayField>
                           </Grid>
                           <Grid item xs={12} sm={6}>
                             <DisplayField
-                              label={
-                                <Trans i18nKey="common.labels.updatedOn" />
-                              }
+                              label={<Trans i18nKey="common.labels.updatedOn" />}
                               margin="none"
                               fullWidth
                             >
-                              {project && project.updatedAt
-                                ? (
-                                  <FormattedDate
-                                    value={project.updatedAt}
-                                    format="audit-date-time"
-                                  />
-                                )
-                                : (
-                                  '—'
-                                )}
+                              {project && project.updatedAt ? (
+                                <FormattedDate value={project.updatedAt} format="audit-date-time" />
+                              ) : (
+                                '—'
+                              )}
                             </DisplayField>
                           </Grid>
                           <Grid item xs={12} sm={6}>
                             <DisplayField
-                              label={
-                                <Trans i18nKey="common.labels.version" />
-                              }
+                              label={<Trans i18nKey="common.labels.version" />}
                               margin="none"
                               fullWidth
                             >
@@ -430,16 +423,30 @@ const Project = ({
                       <Panel variant="outlined">
                         <PanelHeader title="Project Administration" />
                         <PanelField
-                          label={<Trans i18nKey="project.remove.label" />}
-                          help={<Trans i18nKey="project.remove.description" values={{ name: project && project.name }} />}
+                          label={<Trans i18nKey="project.archive.label" />}
+                          help={
+                            <Trans
+                              i18nKey="project.remove.description"
+                              values={{ name: project && project.name }}
+                            />
+                          }
                         >
-                          <Button destructive color="primary" onClick={handleRemoveProject}><Trans i18nKey="project.remove.label" /></Button>
+                          <Button destructive color="primary" onClick={handleRemoveProject}>
+                            <Trans i18nKey="project.archive.label" />
+                          </Button>
                         </PanelField>
                         <PanelField
                           label={<Trans i18nKey="project.transfer.label" />}
-                          help={<Trans i18nKey="project.transfer.description" values={{ name: project && project.name }} />}
+                          help={
+                            <Trans
+                              i18nKey="project.transfer.description"
+                              values={{ name: project && project.name }}
+                            />
+                          }
                         >
-                          <Button destructive color="primary" onClick={handleShowTransferProject}><Trans i18nKey="project.transfer.label" /></Button>
+                          <Button destructive color="primary" onClick={handleShowTransferProject}>
+                            <Trans i18nKey="project.transfer.label" />
+                          </Button>
                         </PanelField>
                       </Panel>
                     ) : null}
@@ -451,26 +458,37 @@ const Project = ({
                       <Panel variant="outlined">
                         <PanelHeader title="Who has access?" />
                         <PanelFooter flex>
-                          <VisibilitySelector fullWidth size="small" variant="outlined" component="button" value={visibility} onChange={handleChangeVisibility} align="center" />
+                          <VisibilitySelector
+                            fullWidth
+                            size="small"
+                            variant="outlined"
+                            component="button"
+                            value={visibility}
+                            onChange={handleChangeVisibility}
+                            align="center"
+                          />
                         </PanelFooter>
                       </Panel>
-                    )
-                      : null}
+                    ) : null}
                     <Panel variant="outlined">
                       <PanelHeader title="Collaborators" />
                       <PanelItem disablePadding>
-                        <MemberList project={project} style={{ flex: 1 }} roleFilter={(m) => visibleToCollaborators || m.role.slug === ROLE_PROJECT_OWNER} />
+                        <MemberList
+                          project={project}
+                          style={{ flex: 1 }}
+                          roleFilter={(m) => visibleToCollaborators || m.role.slug === ROLE_PROJECT_OWNER}
+                        />
                       </PanelItem>
                       {isPrivate && (
                         <PanelFooter flex alignItems="center" className={classes.panelFooter}>
                           <LockOutlinedIcon className={classes.emptyStateIcon} />
-                            Sharing disabled
+                          Sharing disabled
                         </PanelFooter>
                       )}
                       {visibleToTeam && (
                         <PanelFooter flex alignItems="center" className={classes.panelFooter}>
                           <UsersIcon className={classes.emptyStateIcon} />
-                            All team members
+                          All team members
                         </PanelFooter>
                       )}
                       {visibleToCollaborators && (
@@ -488,7 +506,6 @@ const Project = ({
                           </Button>
                         </PanelFooter>
                       )}
-
                     </Panel>
                     {/* <Typography variant="h6">Guests</Typography> */}
                   </Grid>
@@ -497,19 +514,20 @@ const Project = ({
             </ErrorBoundary>
           </Content>
 
-          <ProjectModal
-            fullWidth
-            project={project}
-            open={viewStore.isCreateProjectDialogShown}
-            onClose={() => viewStore.toggleCreateProjectDialog()}
-          />
+          <ProjectModal fullWidth />
 
           <EntityModal
             key={`entity-modal-${selectedItem && String(selectedItem.id)}`}
             fullWidth
             entity={selectedItem}
-            projectId={projectId}
+            onSubmit={handlePostCreateEntity}
           />
+
+          <CreateFlowGroupDialog />
+
+          <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
+
+          <FlowModal fullWidth />
 
           <MemberModal
             fullWidth
@@ -533,27 +551,26 @@ const Project = ({
 Project.propTypes = {
   profile: PropTypes.object,
   project: PropTypes.object,
+  getProject: PropTypes.func.isRequired,
   selectedItem: PropTypes.object,
   match: PropTypes.object,
-  getProjectById: PropTypes.func.isRequired,
   updateProjectVisibility: PropTypes.func.isRequired,
   deleteProject: PropTypes.func.isRequired,
-  findEntities: PropTypes.func.isRequired,
   transferProject: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
   profile: stores.userStore.profile,
-  busy: stores.projectStore.busy,
-  project: stores.projectStore.item,
+  // project: stores.projectStore.item,
   selectedItem: stores.viewStore.selected,
-  getProjectById: stores.projectStore.getById,
   updateProjectVisibility: stores.projectStore.updateVisibility,
   deleteProject: stores.projectStore.destroy,
-  findEntities: stores.entityStore.getAllByProjectId,
   transferProject: stores.projectStore.transferProject,
   viewStore: stores.viewStore,
 })
 
-export default compose(inject(mapStateToProps))(Project)
+export default compose(
+  inject(mapStateToProps),
+  withProject,
+)(Project)

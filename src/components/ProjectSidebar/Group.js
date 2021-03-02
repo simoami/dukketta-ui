@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
-import { withRouter } from 'react-router-dom'
+import { withRouter, useParams } from 'react-router-dom'
 import cn from 'classnames'
 import { makeStyles } from '@material-ui/core/styles'
 import { compose } from 'recompose'
@@ -12,15 +12,23 @@ import Typography from '@material-ui/core/Typography'
 import DragIndicatorIcon from '@material-ui/icons/DragHandle'
 import FolderIcon from '@material-ui/icons/Folder'
 import FolderOpenIcon from '@material-ui/icons/FolderOpen'
+import { AiOutlineStop as EmptyIcon } from 'react-icons/ai'
 import InflowIcon from 'components/SvgIcons/Inflow'
 import OutflowIcon from 'components/SvgIcons/Outflow'
-import LoanMonoIcon from 'components/SvgIcons/LoanMono'
 import LoanIcon from 'components/SvgIcons/Loan'
 import Switch from 'components/Switch'
+import Badge from 'components/Badge'
 import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
+import { Track } from './Track'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   groupContainer: {},
+  flow: {
+    paddingLeft: 48,
+  },
+  flowSelected: {
+    fontWeight: theme.typography.fontWeightMedium,
+  },
   inflow: {
     color: theme.standards.colors.natural.darkGreen,
   },
@@ -37,17 +45,17 @@ const useStyles = makeStyles(theme => ({
     alignItems: 'center',
   },
   badge: {
-    background: theme.palette.text.secondary,
-    padding: theme.spacing(0, 0.5),
-    lineHeight: 1.5,
-    borderRadius: 16,
+    // background: theme.palette.text.secondary,
+    padding: theme.spacing(0, 0.25),
     boxSizing: 'border-box',
-    minWidth: 20,
-    textAlign: 'center',
-    color: theme.palette.common.white,
-    fontSize: theme.typography.overline.fontSize,
-    fontWeight: theme.typography.fontWeightMedium,
-    marginRight: theme.spacing(0.5),
+    minWidth: 24,
+    // lineHeight: 1.5,
+    // borderRadius: 16,
+    // textAlign: 'center',
+    // color: theme.palette.common.white,
+    // fontSize: theme.typography.overline.fontSize,
+    // fontWeight: theme.typography.fontWeightMedium,
+    // marginRight: theme.spacing(0.5),
   },
   activeSwitch: {
     margin: -theme.spacing(),
@@ -65,6 +73,18 @@ const useStyles = makeStyles(theme => ({
     // background: theme.palette.text.secondary,
     // color: theme.palette.common.white
   },
+  noFlows: {
+    marginLeft: theme.spacing(8),
+    padding: theme.spacing(1, 0),
+    color: theme.palette.text.secondary,
+    display: 'flex',
+    alignItems: 'center',
+    '& svg': {
+      marginRight: theme.spacing(0.5),
+      width: 16,
+      height: 16,
+    },
+  },
   containerInDrag: {},
   flowContainer: {},
 }))
@@ -72,7 +92,6 @@ const useStyles = makeStyles(theme => ({
 const Group = ({
   index,
   group,
-  flow: selectedFlow,
   collapsed,
   onToggleGroup,
   setFlowStatus,
@@ -80,9 +99,10 @@ const Group = ({
   history,
 }) => {
   const classes = useStyles()
-  const Badge = ({ value }) => <div className={classes.badge}>{value}</div>
+  const { flowId } = useParams()
+
   const onFlowSelect = flow => {
-    if (!selectedFlow || selectedFlow.id !== flow.id) {
+    if (flowId !== flow.id) {
       viewStore.setSelected(flow)
       history.push(`/flows/${flow.id}`)
     }
@@ -96,11 +116,6 @@ const Group = ({
   const onShowFlowMenu = flow => event => {
     viewStore.setSelected(flow)
     viewStore.toggleFlowContextMenu(event.currentTarget)
-  }
-
-  const onAddFlow = group => () => {
-    viewStore.setSelected(group)
-    viewStore.toggleCreateFlowDialog()
   }
 
   // onChangeFlowGroupStatus = group => (event) => {
@@ -130,24 +145,13 @@ const Group = ({
         />
       )
     } else if (flow.type === 'loan') {
-      return selected
-        ? (
-          <LoanMonoIcon
-            className={cn(
-              {
-                [classes.disabled]: flow.disabled,
-              },
-              // classes.outflow
-            )}
-          />
-        )
-        : (
-          <LoanIcon
-            className={cn({
-              [classes.disabled]: flow.disabled,
-            })}
-          />
-        )
+      return (
+        <LoanIcon
+          className={cn({
+            [classes.disabled]: flow.disabled,
+          })}
+        />
+      )
     } else {
       return (
         <OutflowIcon
@@ -173,7 +177,9 @@ const Group = ({
   if (collapsed && flows.length > 0) {
     groupActions.unshift({
       component: Badge,
-      value: flows.length,
+      className: classes.badge,
+      priority: 'strong',
+      text: flows.length,
     })
   }
 
@@ -191,32 +197,27 @@ const Group = ({
               ref={provided.innerRef}
               {...provided.draggableProps}
               {...provided.dragHandleProps}
-              className={cn(
-                'group',
-                classes.groupContainer,
-                provided.draggableProps.style,
-                {
-                  [classes.elementInDrag]: snapshot.isDragging,
-                }
-              )}
+              className={cn('group', classes.groupContainer, provided.draggableProps.style, {
+                [classes.elementInDrag]: snapshot.isDragging,
+              })}
             >
               <SidebarRow
                 primary={group.name}
-                size="small"
+                // size="small"
                 disabled={group.disabled}
                 icon={
-                  snapshot.isDragging ? DragIndicatorIcon : collapsed ? (<FolderIcon className={cn({ [classes.disabled]: group.disabled })} />) : (<FolderOpenIcon className={cn({ [classes.disabled]: group.disabled })} />)
+                  snapshot.isDragging
+                    ? DragIndicatorIcon
+                    : collapsed
+                      ? (<Track><FolderIcon className={cn({ [classes.disabled]: group.disabled })} /></Track>)
+                      : (<Track><FolderOpenIcon className={cn({ [classes.disabled]: group.disabled })} /></Track>)
                 }
                 button
                 action={groupActions}
                 onClick={onToggleGroup}
               />
               <Collapse in={!collapsed} timeout="auto" unmountOnExit>
-                <Droppable
-                  key={`droppable-group-${group.id}`}
-                  droppableId={group.id}
-                  type="FLOW"
-                >
+                <Droppable key={`droppable-group-${group.id}`} droppableId={group.id} type="FLOW">
                   {(provided, snapshot) => (
                     <div ref={provided.innerRef}>
                       <List
@@ -244,18 +245,15 @@ const Group = ({
                                 })}
                               >
                                 <SidebarRow
-                                  size="small"
-                                  selected={
-                                    !!selectedFlow &&
-                                    flow.id === selectedFlow.id
-                                  }
+                                  // size="small"
+                                  selected={flow.id === flowId}
                                   disabled={flow.disabled}
+                                  className={classes.flow}
                                   primary={flow.name}
-                                  icon={getFlowIcon(
-                                    flow,
-                                    !!selectedFlow &&
-                                    flow.id === selectedFlow.id
-                                  )}
+                                  primaryTypographyProps={{
+                                    className: cn({ [classes.flowSelected]: flow.id === flowId }),
+                                  }}
+                                  icon={<Track>{getFlowIcon(flow, flow.id === flowId)}</Track>}
                                   button
                                   disableRipple
                                   action={[
@@ -265,10 +263,7 @@ const Group = ({
                                         ? 'Turn on this flow'
                                         : 'Turn off this flow',
 
-                                      className: cn(
-                                        'show-on-hover',
-                                        classes.activeSwitch
-                                      ),
+                                      className: cn('show-on-hover', classes.activeSwitch),
                                       size: 'small',
                                       tooltipPlacement: 'top',
                                       checked: !flow.disabled,
@@ -287,16 +282,9 @@ const Group = ({
                           </Draggable>
                         ))}
                         {(!group.flows || !group.flows.length) && (
-                          <SidebarRow
-                            size="small"
-                            secondary={
-                              <Typography variant="caption" align="center">
-                                No flows in group
-                              </Typography>
-                            }
-                            button
-                            onClick={onAddFlow(group)}
-                          />
+                          <Typography variant="body2" align="center" className={classes.noFlows}>
+                            <EmptyIcon /> Nothing here yet
+                          </Typography>
                         )}
                       </List>
                       {provided.placeholder}

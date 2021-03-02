@@ -44,7 +44,7 @@ const Team = ({ organization, inviteMembers }) => {
   const classes = useStyles()
   const [stepComplete, setStepComplete] = useState(false)
 
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       await inviteMembers(values, organization.subdomain)
       setSubmitting(false)
@@ -71,7 +71,7 @@ const Team = ({ organization, inviteMembers }) => {
           enableReinitialize
           initialValues={initialValues}
           validationSchema={InviteMembersSchema()}
-          onSubmit={onSubmit}
+          onSubmit={handleSubmit}
         >
           {({ values, dirty, isValid, isSubmitting, setFieldValue, handleSubmit }) => (
             <Form>

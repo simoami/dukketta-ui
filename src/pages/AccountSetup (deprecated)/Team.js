@@ -25,7 +25,7 @@ const Profile = () => {
   const classes = useStyles()
   const [stepComplete, setStepComplete] = useState(false)
 
-  const onSubmit = (values, { setSubmitting, resetForm }) => {
+  const handleSubmit = (values, { setSubmitting, resetForm }) => {
     // updateProfile(values)
     new Promise(resolve => resolve())
       .finally(() => {
@@ -50,7 +50,7 @@ const Profile = () => {
       <Formik
         initialValues={initialValues}
         validationSchema={AccountSetupTeamSchema()}
-        onSubmit={onSubmit}
+        onSubmit={handleSubmit}
       >
         {({ dirty, isValid, isSubmitting, handleReset }) => (
           <Form>

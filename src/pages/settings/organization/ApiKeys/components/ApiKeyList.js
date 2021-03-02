@@ -13,7 +13,7 @@ import VisibilityIcon from '@material-ui/icons/Visibility'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
 import { Trans, useTranslation } from 'react-i18next'
 import { formatDistanceToNow } from 'core/helpers/common'
-import { Link, withRouter } from 'react-router-dom'
+import { Link, withRouter, useRouteMatch } from 'react-router-dom'
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -39,6 +39,7 @@ const useStyles = makeStyles(theme => ({
 const ApiKeyList = ({ keys, onDelete, match }) => {
   const classes = useStyles()
   const { t } = useTranslation()
+  const { path } = useRouteMatch()
   // cannot deactivate account owners and current user
 
   const handleDeleteApiKey = useCallback(apiKey => e => {
@@ -96,7 +97,7 @@ const ApiKeyList = ({ keys, onDelete, match }) => {
                 }
               </TableCell>
               <TableCell align="right">
-                <IconButton className={classes.actionIcon} component={Link} to={`${match.url}/${key.id}`}>
+                <IconButton className={classes.actionIcon} component={Link} to={`${path}/${key.id}`}>
                   <VisibilityIcon />
                 </IconButton>
                 <IconButton className={cn(classes.actionIcon, classes.danger)} onClick={handleDeleteApiKey(key)}>

@@ -111,7 +111,6 @@ export default class ReportStore {
   @action
   getAmortizationSchedule = async loanData => {
     this.busy = true
-    this.amortization = null
     this.error = null
 
     try {
@@ -123,6 +122,7 @@ export default class ReportStore {
       return amortization
     } catch (err) {
       runInAction(() => (this.error = err))
+      runInAction(() => (this.amortization = []))
       notifyError(extractError(err))
       throw err
     } finally {

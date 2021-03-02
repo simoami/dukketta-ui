@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { withStyles } from '@material-ui/core/styles'
 import HelpIcon from 'components/HelpIcon'
-import { useReportConfig } from './ReportConfigContext'
+import { useReportConfig } from 'core/contexts'
 import Cell from './Cell'
 import Row from './Row'
 

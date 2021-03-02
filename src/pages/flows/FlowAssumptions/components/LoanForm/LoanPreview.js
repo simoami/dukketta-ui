@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { makeStyles } from '@material-ui/core/styles'
 import { FormattedNumber } from 'react-intl'
 import Paper from '@material-ui/core/Paper'
@@ -90,7 +90,7 @@ export default function LoanPreview({ data, ...props }) {
     totalPayments = 0,
     schedule = [],
   } = data || {}
-  const loanChartSeries = getLoanChartSeries(schedule)
+  const loanChartSeries = useMemo(() => getLoanChartSeries(schedule), [schedule])
 
   return (
     <Paper {...props}>
@@ -144,7 +144,7 @@ export default function LoanPreview({ data, ...props }) {
             name="Principal"
             _legendType="circle"
             barSize={10}
-            fill="#00e396"
+            fill="#50deae"
             isAnimationActive={false}
             formatter={DollarAmount}
           />
@@ -155,7 +155,7 @@ export default function LoanPreview({ data, ...props }) {
             name="Interest"
             _legendType="circle"
             barSize={10}
-            fill="#008ffb"
+            fill="#61a3d6"
             radius={[2, 2, 0, 0]}
             isAnimationActive={false}
             formatter={DollarAmount}
@@ -168,6 +168,7 @@ export default function LoanPreview({ data, ...props }) {
             strokeWidth="2"
             stroke="orange"
             fill="url(#splitColor)"
+            isAnimationActive={false}
             formatter={DollarAmount}
           />
 

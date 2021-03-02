@@ -1,8 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
+import { ReportConfigContext } from 'core/contexts/ReportConfigContext'
 import ReportHeaderRow from './ReportHeaderRow'
-import { Provider } from './ReportConfigContext'
 
 const useStyles = makeStyles(theme => ({
   relativeWrapper: {
@@ -61,7 +61,7 @@ function Report({
   }
 
   return (
-    <Provider value={settings}>
+    <ReportConfigContext.Provider value={settings}>
       <div className={classes.relativeWrapper}>
         <div className={classes.scrollContainer}>
           <div className={classes.table}>
@@ -72,7 +72,7 @@ function Report({
           <div className={classes.rightShadow} />
         </div>
       </div>
-    </Provider>
+    </ReportConfigContext.Provider>
   )
 }
 

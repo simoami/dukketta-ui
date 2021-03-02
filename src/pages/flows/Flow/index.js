@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/core/styles'
 import { Route } from 'react-router-dom'
 import { compose } from 'recompose'
 // Components
-import Loadable from 'react-loadable'
+import Loadable from '@react-loadable/revised'
 import Divider from '@material-ui/core/Divider'
 import FlowContainer from 'pages/flows/Flow/FlowContainer'
 import FlowHeader from 'pages/flows/Flow/components/FlowHeader'
@@ -15,6 +15,7 @@ import ComponentLoader from 'components/ComponentLoader'
 import ErrorBoundary from 'components/ErrorBoundary'
 import CreateFlowGroupDialog from 'components/Dialogs/CreateFlowGroupDialog'
 import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
+import { withProject } from 'core/providers/project'
 
 const FlowProperties = Loadable({
   loader: () =>
@@ -48,7 +49,7 @@ const FlowModal = Loadable({
 
 const EntityModal = Loadable({
   loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/entities/components/EntityModal'),
+    import(/* webpackChunkName: "entity-modal" */ 'pages/projects/EntityModal'),
   loading: () => null,
 })
 
@@ -89,13 +90,16 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const Flow = ({
-  flow,
-  selectedItem,
-}) => {
+const ROUTE_FLOW = '/flows/:flowId'
+
+const Flow = ({ flow, selectedItem, getProject }) => {
   const classes = useStyles()
-  const entityId = flow && flow.group && flow.group.entityId
-  const projectId = flow && flow.group && flow.group.entity && flow.group.entity.projectId
+  const entityId = flow?.group?.entityId
+  const projectId = flow?.group?.entity?.projectId
+
+  const handlePostCreateEntity = useCallback(() => {
+    getProject(projectId)
+  }, [getProject, projectId])
 
   return (
     <Observer>
@@ -103,8 +107,8 @@ const Flow = ({
         <div className={classes.root}>
           <Content>
             <Route
-              path="/flows/:flowId"
-              render={props => (
+              path={ROUTE_FLOW}
+              render={(props) => (
                 <FlowContainer
                   parentUrl={`/entities/${entityId}`}
                   flowId={props.match.params.flowId}
@@ -116,52 +120,30 @@ const Flow = ({
                   <ErrorBoundary>
                     <Route
                       exact
-                      path={`${props.match.path}`}
-                      render={props => (
-                        <FlowAssumptions
-                          flowId={props.match.params.flowId}
-                          {...props}
-                        />
+                      path={ROUTE_FLOW}
+                      render={(props) => (
+                        <FlowAssumptions flowId={props.match.params.flowId} {...props} />
                       )}
                     />
-                    <Route
-                      path={`${props.match.path}/output`}
-                      render={props => (
-                        <FlowOutput
-                          flowId={props.match.params.flowId}
-                          {...props}
-                        />
-                      )}
-                    />
-                    <Route
-                      path={`${props.match.path}/settings`}
-                      render={props => (
-                        <FlowProperties
-                          flowId={props.match.params.flowId}
-                          {...props}
-                        />
-                      )}
-                    />
+                    <Route path={`${ROUTE_FLOW}/report/:reportType`} component={FlowOutput} />
+                    <Route path={`${ROUTE_FLOW}/settings`} component={FlowProperties} />
                   </ErrorBoundary>
                 </FlowContainer>
               )}
             />
           </Content>
 
-          <CreateFlowGroupDialog entityId={entityId} />
+          <CreateFlowGroupDialog />
           <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
           <EntityModal
             key={`entity-modal-${selectedItem && selectedItem.id}`}
             fullWidth
             entity={selectedItem}
             projectId={projectId}
+            onSubmit={handlePostCreateEntity}
           />
 
-          <FlowModal
-            key={`flow-modal-${selectedItem && selectedItem.id}`}
-            fullWidth
-            groupId={selectedItem && selectedItem.id}
-          />
+          <FlowModal fullWidth />
         </div>
       )}
     </Observer>
@@ -170,6 +152,7 @@ const Flow = ({
 
 Flow.propTypes = {
   flow: PropTypes.object,
+  getProject: PropTypes.func.isRequired,
   selectedItem: PropTypes.object,
   match: PropTypes.object,
   getProjectById: PropTypes.func.isRequired,
@@ -183,4 +166,7 @@ const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
 })
 
-export default compose(inject(mapStateToProps))(Flow)
+export default compose(
+  inject(mapStateToProps),
+  withProject
+)(Flow)

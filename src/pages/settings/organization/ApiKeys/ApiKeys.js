@@ -6,13 +6,14 @@ import { makeStyles, withStyles } from '@material-ui/core/styles'
 import Typography from '@material-ui/core/Typography'
 import Button from '@material-ui/core/Button'
 import Toolbar from '@material-ui/core/Toolbar'
-import { Paper } from '@material-ui/core'
 import LinearProgress from '@material-ui/core/LinearProgress'
 import AddIcon from '@material-ui/icons/AddCircleOutline'
 import ErrorBoundary from 'components/ErrorBoundary'
 import { Alert, AlertTitle } from '@material-ui/lab'
 import { Trans } from 'react-i18next'
 import Loader from 'components/Loader'
+import SettingsPageHeader from 'pages/settings/components/settingsPageHeader'
+import { Panel } from 'components/Panel'
 import ApiKeyList from './components/ApiKeyList'
 import NewApiKeyDialog from './NewApiKeyDialog'
 
@@ -26,10 +27,10 @@ const MeterBar = withStyles({
 })(LinearProgress)
 
 const useStyles = makeStyles(theme => ({
-  content: theme.mixins.gutters({
+  content: {
     paddingBottom: 25,
     position: 'relative',
-  }),
+  },
   toolbar: {
     background: 'white',
     boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
@@ -38,9 +39,6 @@ const useStyles = makeStyles(theme => ({
   },
   toolbar2: {
     margin: theme.spacing(1, 0),
-  },
-  sectionTitle: {
-    margin: theme.spacing(3.5, 0),
   },
   heading: {
     display: 'flex',
@@ -119,9 +117,7 @@ const ApiKeys = ({ profile, keys, getApiKeys, createApiKey, deleteApiKey, viewSt
         <div className={classes.content}>
           {loading && <Loader content={loading} backdrop />}
           <ErrorBoundary error={error}>
-            <Typography variant="h5" className={classes.sectionTitle}>
-              <Trans i18nKey="organization.apiKeys.title" />
-            </Typography>
+            <SettingsPageHeader title={<Trans i18nKey="organization.apiKeys.title" />} />
             <Typography variant="body1" paragraph>
               <Trans i18nKey="organization.apiKeys.description" />
             </Typography>
@@ -156,9 +152,9 @@ const ApiKeys = ({ profile, keys, getApiKeys, createApiKey, deleteApiKey, viewSt
                   Create Api Key
               </Button>
             </Toolbar>
-            <Paper>
+            <Panel variant="outlined">
               <ApiKeyList keys={keys} onDelete={handleDeleteApiKey} />
-            </Paper>
+            </Panel>
           </ErrorBoundary>
           {newApiKeyDialog}
         </div>
@@ -183,4 +179,5 @@ const mapStateToProps = stores => ({
   deleteApiKey: stores.apiKeyStore.destroy,
   viewStore: stores.viewStore,
 })
+
 export default compose(inject(mapStateToProps))(ApiKeys)

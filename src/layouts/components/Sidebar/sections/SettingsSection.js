@@ -54,7 +54,7 @@ export default [
       },
       {
         title: <Trans i18nKey="navigation.organizations.settings.title" />,
-        href: '/organization/settings',
+        href: '/settings/organization',
         icon: <SettingsIcon />,
       },
       // {

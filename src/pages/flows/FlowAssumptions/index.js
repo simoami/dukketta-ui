@@ -117,7 +117,7 @@ const FlowAssumptions = ({
     setFieldValue('forecast', adjustLength(forecast))
   }, [adjustLength, applyGrowth, preserveGrowth])
 
-  const onSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
     const update = {
       ...values,
     }
@@ -146,13 +146,13 @@ const FlowAssumptions = ({
 
   const loadData = useCallback(async id => {
     try {
-      const item = await getFlowById(id)
+      const { flow } = await getFlowById(id)
       // if (
       //   projectId !== item.group.entity.projectId
       // ) {
       // getProjectById(item.group.entity.projectId)
-      findEntities(item.group.entity.projectId)
-      getProjectById(item.group.entity.projectId)
+      findEntities(flow?.group.entity.projectId)
+      getProjectById(flow?.group.entity.projectId)
       // }
     } catch (err) {
       console.error(err)
@@ -171,7 +171,7 @@ const FlowAssumptions = ({
           enableReinitialize
           initialValues={initialValues}
           validationSchema={FlowSchema()}
-          onSubmit={onSubmit}
+          onSubmit={handleSubmit}
         >
           {
             ({

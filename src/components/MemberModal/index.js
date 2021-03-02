@@ -80,7 +80,7 @@ const MemberModal = ({
     setDirty(data.length > 0)
   }, [selected])
 
-  // const onSubmit = (values) => {
+  // const handleSubmit = (values) => {
   //   (values.id ? updateMember : createMember)(values)
   //     // .then(() => findEntities(values.projectId))
   //     .finally(() => {

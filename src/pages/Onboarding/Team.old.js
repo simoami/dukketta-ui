@@ -44,7 +44,7 @@ const Organization = ({ loggedIn, profile, viewStore, tokenStore, createOrganiza
     organizationSlug: '',
     setupMembers: false,
   }
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     setSubmitting(true)
     const name = values.organizationName || `${nickname}'s team`
     const slug = values.organizationSlug
@@ -91,7 +91,7 @@ const Organization = ({ loggedIn, profile, viewStore, tokenStore, createOrganiza
           enableReinitialize
           initialValues={initialValues}
           validationSchema={SetupOrgSchema()}
-          onSubmit={onSubmit}
+          onSubmit={handleSubmit}
         >
           {({ dirty, isValid, isSubmitting, setFieldValue, handleSubmit }) => (
             <Form>

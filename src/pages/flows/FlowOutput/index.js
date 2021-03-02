@@ -13,6 +13,7 @@ import Card from '@material-ui/core/Card'
 import PeriodButton from 'components/PeriodButton'
 import ErrorBoundary from 'components/ErrorBoundary'
 import ReportConfigurePopover from 'components/ReportComponents/ReportConfigurePopover'
+import { useRouteMatch } from 'react-router'
 import PLReport from './PLReport'
 import CFReport from './CFReport'
 import BSReport from './BSReport'
@@ -64,9 +65,9 @@ const useStyles = makeStyles(styles)
 
 const WrappedTabContainer = withStyles(styles)(TabContainer)
 
-const FlowOutput = ({ flow, flowId, getFlowById }) => {
+const FlowOutput = ({ flow, getFlowById, history }) => {
   const classes = useStyles()
-  const [tab, setTab] = useState('pl')
+  const { params: { flowId, reportType } } = useRouteMatch()
   const [period, setPeriod] = useState('yearly')
 
   const project = flow && flow.group && flow.group.entity && flow.group.entity.project
@@ -94,6 +95,10 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
     }
   }, [getFlowById])
 
+  const handleChangeReport = useCallback(type => {
+    history.push(`/flows/${flowId}/report/${type}`)
+  }, [history, flowId])
+
   useEffect(() => {
     loadData(flowId)
   }, [flowId, loadData])
@@ -109,8 +114,8 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
                   <Toolbar disableGutters className={classes.toolbar}>
                     <ReportTypeButton
                       className={classes.toolbarIcon}
-                      onChange={setTab}
-                      value={tab}
+                      onChange={handleChangeReport}
+                      value={reportType}
                       values={reportTypes}
                     />
                     <div style={{ flex: 1 }} />
@@ -136,7 +141,7 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
                   </Toolbar>
 
                   <ErrorBoundary>
-                    {tab === 'pl' && (
+                    {reportType === 'pl' ? (
                       <WrappedTabContainer>
                         <PLReport
                           flowId={flowId}
@@ -146,8 +151,8 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
                           period={period}
                         />
                       </WrappedTabContainer>
-                    )}
-                    {tab === 'cf' && (
+                    ) : null}
+                    {reportType === 'cf' ? (
                       <WrappedTabContainer>
                         <CFReport
                           flowId={flowId}
@@ -157,8 +162,8 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
                           period={period}
                         />
                       </WrappedTabContainer>
-                    )}
-                    {tab === 'bs' && (
+                    ) : null}
+                    {reportType === 'bs' ? (
                       <WrappedTabContainer>
                         <BSReport
                           flowId={flowId}
@@ -168,7 +173,7 @@ const FlowOutput = ({ flow, flowId, getFlowById }) => {
                           period={period}
                         />
                       </WrappedTabContainer>
-                    )}
+                    ) : null}
                   </ErrorBoundary>
                 </Card>
               </Grid>

@@ -11,21 +11,26 @@ const useStyles = makeStyles(theme => ({
     marginBottom: theme.spacing(2.5),
     boxShadow: theme.shadows[1],
   },
+  noSpacing: {
+    marginBottom: 0,
+  },
   destructive: {
     borderColor: red[300],
   },
 }))
 
-export const Panel = ({ children, square, destructive, ...props }) => {
+export const Panel = ({ className, children, square, destructive, noSpacing, elevation = 1, ...props }) => {
   const classes = useStyles()
   return (
-    <Paper className={cn(classes.root, { [classes.destructive]: destructive })} square={square} {...props}>
+    <Paper className={cn(classes.root, { [classes.destructive]: destructive, [classes.noSpacing]: noSpacing }, className)} square={square} elevation={elevation} {...props}>
       {children}
     </Paper>
   )
 }
 
 Panel.propTypes = {
+  noSpacing: PropTypes.bool,
   square: PropTypes.bool,
   destructive: PropTypes.bool,
+  elevation: PropTypes.number, // elevation only applies when variant is elevation
 }

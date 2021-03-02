@@ -1,5 +1,4 @@
 import React, { useState, useCallback } from 'react'
-import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/core/styles'
@@ -14,13 +13,15 @@ import AddIcon from '@material-ui/icons/Add'
 import EditIcon from '@material-ui/icons/BorderColor'
 import DeleteIcon from '@material-ui/icons/Delete'
 import FileCopyIcon from '@material-ui/icons/FileCopy'
+import { AiOutlineStop as EmptyIcon } from 'react-icons/ai'
 import Typography from '@material-ui/core/Typography'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
-import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
 import { openRenameDialog } from 'components/Dialogs/RenameDialog'
+import { open as openCreateFlowModal } from 'pages/flows/components/FlowModal/FlowModal'
+import { withProject } from 'core/providers/project'
 import Group from './Group'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   leftIcon: {
     marginRight: theme.spacing(2),
   },
@@ -28,16 +29,30 @@ const useStyles = makeStyles(theme => ({
   danger: {
     color: theme.palette.error.main,
   },
+  noGroups: {
+    marginLeft: theme.spacing(7),
+    padding: theme.spacing(1, 0),
+    color: theme.palette.text.secondary,
+    display: 'flex',
+    alignItems: 'center',
+    '& svg': {
+      marginRight: theme.spacing(0.5),
+      width: 16,
+      height: 16,
+    },
+  },
 }))
 
 const GroupList = ({
   flow,
-  groups,
   selectedItem,
   viewStore,
   groupStore,
-  projectId,
-  entityId,
+  // projectId,
+  entity,
+  project,
+  getProject,
+
   busy,
   updateFlow,
   deleteFlow,
@@ -50,16 +65,28 @@ const GroupList = ({
     flow ? { [flow.groupId]: true } : {}
   )
 
-  const onToggleGroup = useCallback(id => event => {
-    event.preventDefault()
-    const newState = Object.assign({}, collapsedGroups)
-    newState[id] = !newState[id]
-    setCollapsedGroups(newState)
-  }, [collapsedGroups])
+  const groups = entity?.groups || []
 
-  const onShowCreateFlowDialog = useCallback(() => {
-    viewStore.toggleCreateFlowDialog()
-  }, [viewStore])
+  const onToggleGroup = useCallback(
+    (id) => (event) => {
+      event.preventDefault()
+      const newState = Object.assign({}, collapsedGroups)
+      newState[id] = !newState[id]
+      setCollapsedGroups(newState)
+    },
+    [collapsedGroups]
+  )
+
+  const handleShowCreateFlowDialog = useCallback(() => {
+    viewStore.toggleGroupContextMenu()
+    openCreateFlowModal({
+      projectId: project?.id,
+      groupId: selectedItem?.id,
+      onConfirm: async () => {
+        await getProject(project.id)
+      },
+    })
+  }, [project, selectedItem, getProject, viewStore])
 
   const handleRenameGroup = useCallback(() => {
     viewStore.toggleGroupContextMenu()
@@ -72,9 +99,10 @@ const GroupList = ({
           name,
         }
         await updateFlowGroup(item)
+        await getProject(project.id)
       },
     })
-  }, [selectedItem, updateFlowGroup, viewStore])
+  }, [selectedItem, project, updateFlowGroup, getProject, viewStore])
 
   const handleRenameFlow = useCallback(() => {
     viewStore.toggleFlowContextMenu()
@@ -87,26 +115,29 @@ const GroupList = ({
     })
   }, [selectedItem, updateFlow, viewStore])
 
-  const isCollapsed = useCallback(id => !!collapsedGroups[id], [collapsedGroups])
+  const isCollapsed = useCallback((id) => !!collapsedGroups[id], [collapsedGroups])
 
-  const onDragEnd = useCallback(result => {
-    // dropped outside the list
-    if (!result.destination) {
-      return
-    }
-    const {
-      source: { index: oldIndex, droppableId: fromGroupId },
-      destination: { index: newIndex, droppableId: toGroupId },
-    } = result
-
-    if (oldIndex !== newIndex || fromGroupId !== toGroupId) {
-      if (result.type === 'FLOWGROUP') {
-        groupStore.rearrange(oldIndex, newIndex)
-      } else if (result.type === 'FLOW') {
-        groupStore.rearrangeFlow(oldIndex, newIndex, fromGroupId, toGroupId)
+  const onDragEnd = useCallback(
+    (result) => {
+      // dropped outside the list
+      if (!result.destination) {
+        return
       }
-    }
-  }, [groupStore])
+      const {
+        source: { index: oldIndex, droppableId: fromGroupId },
+        destination: { index: newIndex, droppableId: toGroupId },
+      } = result
+
+      if (oldIndex !== newIndex || fromGroupId !== toGroupId) {
+        if (result.type === 'FLOWGROUP') {
+          groupStore.rearrange(oldIndex, newIndex)
+        } else if (result.type === 'FLOW') {
+          groupStore.rearrangeFlow(oldIndex, newIndex, fromGroupId, toGroupId)
+        }
+      }
+    },
+    [groupStore]
+  )
 
   const handleDeleteFlow = useCallback(() => {
     viewStore.toggleFlowContextMenu()
@@ -114,9 +145,12 @@ const GroupList = ({
       title: `Delete '${viewStore.selectedName}'?`,
       message: 'Are you sure you want to delete this item?',
       destructive: true,
-      onConfirm: () => deleteFlow(selectedItem),
+      onConfirm: async () => {
+        await deleteFlow(selectedItem)
+        await getProject(project.id)
+      },
     })
-  }, [deleteFlow, selectedItem, viewStore])
+  }, [deleteFlow, getProject, project, selectedItem, viewStore])
 
   const handleDeleteGroup = useCallback(() => {
     viewStore.toggleGroupContextMenu()
@@ -124,9 +158,12 @@ const GroupList = ({
       title: `Delete '${viewStore.selectedName}'?`,
       message: 'Are you sure you want to delete this item?',
       destructive: true,
-      onConfirm: () => deleteFlowGroup(selectedItem),
+      onConfirm: async () => {
+        await deleteFlowGroup(selectedItem)
+        await getProject(project.id)
+      },
     })
-  }, [deleteFlowGroup, selectedItem, viewStore])
+  }, [deleteFlowGroup, getProject, project, selectedItem, viewStore])
 
   return (
     <Observer>
@@ -138,9 +175,7 @@ const GroupList = ({
                 <div ref={provided.innerRef}>
                   <List
                     disablePadding
-                    className={
-                      snapshot.isDraggingOver ? classes.containerInDrag : ''
-                    }
+                    className={snapshot.isDraggingOver ? classes.containerInDrag : ''}
                   >
                     {groups.map((group, index) => (
                       <Group
@@ -148,21 +183,15 @@ const GroupList = ({
                         index={index}
                         group={group}
                         collapsed={!isCollapsed(group.id)}
-                        projectId={projectId}
-                        entityId={entityId}
+                        // projectId={projectId}
+                        // entityId={entityId}
                         onToggleGroup={onToggleGroup(group.id)}
                       />
                     ))}
                     {groups.length === 0 && !busy && (
-                      <SidebarRow
-                        size="small"
-                        secondary={
-                          <Typography variant="caption" align="center">
-                            No flows added yet
-                          </Typography>
-                        }
-                        button
-                      />
+                      <Typography variant="body2" align="center" className={classes.noGroups}>
+                        <EmptyIcon /> Nothing here yet
+                      </Typography>
                     )}
                   </List>
                   {provided.placeholder}
@@ -180,7 +209,7 @@ const GroupList = ({
             open={viewStore.isGroupContextMenuShown}
             onClose={viewStore.toggleGroupContextMenu}
           >
-            <MenuItem onClick={onShowCreateFlowDialog}>
+            <MenuItem onClick={handleShowCreateFlowDialog}>
               <AddIcon className={classes.leftIcon} />
               Add Flow
             </MenuItem>
@@ -225,25 +254,9 @@ const GroupList = ({
   )
 }
 
-GroupList.propTypes = {
-  selectedItem: PropTypes.object,
-  busy: PropTypes.bool,
-  flow: PropTypes.object,
-  groups: PropTypes.arrayOf(PropTypes.object),
-  projectId: PropTypes.string,
-  entityId: PropTypes.string,
-  updateFlow: PropTypes.func.isRequired,
-  deleteFlow: PropTypes.func.isRequired,
-  updateFlowGroup: PropTypes.func.isRequired,
-  deleteFlowGroup: PropTypes.func.isRequired,
-  viewStore: PropTypes.object.isRequired,
-  groupStore: PropTypes.object.isRequired,
-}
-
 const mapStateToProps = stores => ({
   selectedItem: stores.viewStore.selected,
   busy: stores.groupStore.busy,
-  groups: stores.groupStore.items,
   flow: stores.flowStore.item,
   updateFlow: stores.flowStore.updateById,
   deleteFlow: stores.flowStore.destroy,
@@ -253,4 +266,4 @@ const mapStateToProps = stores => ({
   groupStore: stores.groupStore,
 })
 
-export default compose(inject(mapStateToProps))(GroupList)
+export default compose(inject(mapStateToProps), withProject)(GroupList)

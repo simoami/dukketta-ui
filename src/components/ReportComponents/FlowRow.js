@@ -7,7 +7,7 @@ import HelpIcon from 'components/HelpIcon'
 import FlowLabel from 'components/FlowLabel'
 import { Link } from 'react-router-dom'
 import FormattedNumeral from 'components/FormattedNumeral'
-import { useReportConfig } from './ReportConfigContext'
+import { useReportConfig } from 'core/contexts'
 import Cell from './Cell'
 import Row from './Row'
 

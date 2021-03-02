@@ -16,7 +16,6 @@ import ExitToAppIcon from '@material-ui/icons/ExitToApp'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 import ListItem from '@material-ui/core/ListItem'
 import Avatar from 'components/Avatar'
-import red from '@material-ui/core/colors/red'
 import { Trans } from 'react-i18next'
 import { ListItemIcon } from '@material-ui/core'
 import OrganizationList from './OrganizationList'
@@ -95,22 +94,6 @@ const useStyles = makeStyles(theme => ({
     fontSize: theme.typography.pxToRem(13),
     lineHeight: '1.2em',
   },
-  badge: {
-    backgroundColor: fade(red.A400, 0.6), // '#f44336b8',
-    fontSize: theme.typography.pxToRem(8),
-    color: theme.palette.common.white,
-    paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1),
-    borderRadius: 12,
-    display: 'inline-block',
-    lineHeight: '1.8em',
-    textTransform: 'uppercase',
-    fontWeight: '500',
-    letterSpacing: '1px',
-    position: 'absolute',
-    right: theme.spacing(2),
-    boxSizing: 'border-box',
-  },
 }))
 
 const ProfileDropdown = ({ className, profile, logout }) => {
@@ -157,9 +140,6 @@ const ProfileDropdown = ({ className, profile, logout }) => {
                 <AccountCircleIcon />
               </ListItemIcon>
               <Trans i18nKey="navigation.profile.title" />
-              {profile && !profile.emailVerified && (
-                <div className={classes.badge}>Unverified</div>
-              )}
             </MenuItem>
 
             <ListItem className={classes.logoutButton}>

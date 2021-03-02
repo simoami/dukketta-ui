@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
@@ -19,6 +19,8 @@ import Tooltip from '@material-ui/core/Tooltip'
 import FlowLabel from 'components/FlowLabel'
 import ButtonSelect from 'components/ButtonSelect'
 import HelpIcon from 'components/HelpIcon'
+import { open as openCreateGroupDialog } from 'components/Dialogs/CreateFlowGroupDialog'
+import { withProject } from 'core/providers/project'
 
 const useStyles = makeStyles(theme => ({
   leftIcon: {
@@ -48,10 +50,9 @@ const useStyles = makeStyles(theme => ({
 }))
 
 const FlowSettings = ({
-  groups,
+  project,
   values: { flow },
   setFieldValue,
-  viewStore,
   flowStore,
 }) => {
   const classes = useStyles()
@@ -96,6 +97,10 @@ const FlowSettings = ({
   const onFieldChange = name => ({ target }) =>
     onValueChange(name, target.value)
   const onTabChange = name => (e, value) => onValueChange(name, value)
+  const handleShowAddGroup = useCallback(() => {
+    const entityId = flow.entityId
+    openCreateGroupDialog({ entityId: entityId })
+  }, [flow])
   const onValueChange = (name, value) => {
     const flowState = {
       ...flow,
@@ -171,6 +176,8 @@ const FlowSettings = ({
   const bsSubOptions = flowStore.balanceSheetSubcategoryOptions.filter(
     filterBSSubcategories
   )
+
+  const groups = useMemo(() => project.entities.map(entity => entity.groups).flat(), [project])
 
   return (
     <Observer>
@@ -251,7 +258,7 @@ const FlowSettings = ({
                 className={classes.actionButton}
                 color="inherit"
                 aria-label={t('flows.addFlow.settings.addGroup')}
-                onClick={viewStore.toggleCreateGroupDialog}
+                onClick={handleShowAddGroup}
               >
                 <Tooltip
                   placement="top"
@@ -425,18 +432,16 @@ const FlowSettings = ({
 
 FlowSettings.propTypes = {
   values: PropTypes.object.isRequired,
-  groups: PropTypes.arrayOf(PropTypes.object).isRequired,
+  project: PropTypes.object.isRequired,
   setFieldValue: PropTypes.func.isRequired,
-  viewStore: PropTypes.object.isRequired,
   flowStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
   flowStore: stores.flowStore,
-  groups: stores.groupStore.items,
 })
 
 export default compose(
   inject(mapStateToProps),
+  withProject,
 )(FlowSettings)

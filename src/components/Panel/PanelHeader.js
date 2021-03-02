@@ -14,7 +14,7 @@ const useStyles = makeStyles(theme => ({
     position: 'relative',
     borderBottom: `1px solid ${theme.palette.grey[300]}`,
     borderRadius: theme.spacing(0.5, 0.5, 0, 0),
-    backgroundColor: theme.standards.colors.gray[100],
+    backgroundColor: '#f2f6f7', // theme.standards.colors.gray[100],
     padding: theme.spacing(1.5, 2),
     minHeight: 48,
     boxSizing: 'border-box',

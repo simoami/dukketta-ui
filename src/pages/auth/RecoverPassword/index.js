@@ -62,7 +62,7 @@ const RecoverPassword = ({ recoverPassword, viewStore }) => {
     email: '',
   }
 
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       setError(null)
       await recoverPassword(values.email, values.password)
@@ -80,7 +80,7 @@ const RecoverPassword = ({ recoverPassword, viewStore }) => {
         <Formik
           initialValues={initialValues}
           validationSchema={RecoverPasswordSchema()}
-          onSubmit={onSubmit}
+          onSubmit={handleSubmit}
         >
           {({ isSubmitting }) => (
             <Form className={classes.form}>

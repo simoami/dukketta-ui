@@ -42,11 +42,11 @@ const ConfirmationDialog = () => {
   const [message, setMessage] = useState('')
   const [destructive, setDestructive] = useState(false)
   const confirmFn = useRef(null)
-  const onConfirmFn = useCallback(() => {
+  const handleConfirm = useCallback(() => {
     setOpen(false)
     typeof confirmFn.current === 'function' && confirmFn.current(true)
   }, [])
-  const onCloseFn = useCallback(() => {
+  const handleClose = useCallback(() => {
     setOpen(false)
     confirmFn.current = null
   }, [])
@@ -69,7 +69,7 @@ const ConfirmationDialog = () => {
     <Dialog
       classes={{ paper: cn({ [classes.destructive]: destructive }) }}
       open={!!open}
-      onClose={onCloseFn}
+      onClose={handleClose}
     >
       {/* <DialogTitle>{title}</DialogTitle> */}
       <DialogContent className={classes.content}>
@@ -96,13 +96,13 @@ const ConfirmationDialog = () => {
           </DialogContentText>
         </DialogContent> */}
       <DialogActions>
-        <Button onClick={onCloseFn} color="primary" autoFocus>
+        <Button onClick={handleClose} color="primary" autoFocus>
           No
         </Button>
         <Button
           variant={destructive ? undefined : 'contained'}
           destructive={destructive}
-          onClick={onConfirmFn}
+          onClick={handleConfirm}
           color={destructive ? 'inherit' : 'primary'}
         >
           Yes

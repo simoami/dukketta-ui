@@ -27,9 +27,9 @@ const useStyles = makeStyles(theme => ({
   },
   info: {
     backgroundColor: '#f5fafe',
-    borderColor: '#628bd6',
+    borderColor: '#a6bbce',
     '& $icon': {
-      color: '#3B6ECC',
+      color: '#5688b5',
     },
   },
   success: {
