@@ -1,4 +1,4 @@
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: __APPNAME__
@@ -17,27 +17,27 @@ spec:
         tier: frontend
     spec:
       containers:
-      - name: __APPNAME__
-        image: __DOCKER_IMAGE__
-        envFrom:
-          - configMapRef:
-              name: service-config
-        ports:
-        - containerPort: 80
-          protocol: TCP
-        livenessProbe:
-          httpGet:
-            path: /
-            port: 80
-          initialDelaySeconds: 10
-          timeoutSeconds: 10
-        resources:
-          requests:
-            cpu: 80m
-            memory: 100Mi
-          limits:
-            cpu: 100m
-            memory: 120Mi
+        - name: __APPNAME__
+          image: __DOCKER_IMAGE__
+          envFrom:
+            - configMapRef:
+                name: service-config
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            timeoutSeconds: 10
+          resources:
+            requests:
+              cpu: 80m
+              memory: 100Mi
+            limits:
+              cpu: 100m
+              memory: 120Mi
 ---
 kind: Service
 apiVersion: v1

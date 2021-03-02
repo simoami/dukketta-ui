@@ -219,12 +219,17 @@ const useStyles = makeStyles((theme) => ({
       duration: theme.transitions.duration.short,
     }),
     '&:hover,&:focus': {
-      borderColor: theme.palette.secondary.main,
+      borderColor: theme.palette.grey[400],
+      '& $linkIcon': {
+        opacity: 1,
+      },
     },
   },
   row: {
     display: 'flex',
     alignItems: 'center',
+    width: '100%',
+    textAlign: 'left',
     minHeight: 70,
   },
   cell: {
@@ -261,16 +266,14 @@ const useStyles = makeStyles((theme) => ({
     textAlign: 'right',
   },
   link: {
-    // display: 'flex',
-    // alignItems: 'center',
-    // justifyContent: 'flex-start',
     '&:hover,&:focus': {
       textDecoration: 'underline',
     },
   },
   linkIcon: {
+    opacity: 0,
     color: theme.palette.text.secondary,
-    marginLeft: theme.spacing(1),
+    marginLeft: theme.spacing(0.5),
   },
   description: {
     padding: theme.spacing(1, 1.5),
@@ -282,6 +285,14 @@ const useStyles = makeStyles((theme) => ({
   icon: {
     width: 18,
     height: 18,
+  },
+  toggleButton: {
+    marginLeft: theme.spacing(1.5),
+    marginRight: theme.spacing(0.5),
+    background: theme.palette.grey[100],
+    '&:hover': {
+      background: theme.palette.grey[200],
+    },
   },
   twisty: {
     width: 18,
@@ -308,6 +319,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
   const collaborators = project.projectMemberships
 
   const handleToggleProjectMenu = useCallback(event => {
+    event.stopPropagation()
     viewStore.setSelected(project)
     viewStore.toggleProjectContextMenu(event.currentTarget)
   }, [project, viewStore])
@@ -321,7 +333,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
     <Observer>
       {() => (
         <Panel variant="outlined" noSpacing className={classes.root}>
-          <div className={classes.row}>
+          <ButtonBase disableRipple disableTouchRipple onClick={toggleCollapsed} className={classes.row}>
             <div className={cn(classes.cell, classes.nameColumn)}>
               <ButtonBase className={classes.link} component={Link} to={`/projects/${project?.id}`}>
                 <Typography variant="subtitle1">{project.name}</Typography>
@@ -364,13 +376,13 @@ const ProjectRow = ({ project, profile, viewStore }) => {
               <IconButton onClick={handleToggleProjectMenu}>
                 <MoreVertIcon />
               </IconButton>
-              <IconButton onClick={toggleCollapsed}>
+              <IconButton disabled>
                 <ExpandMoreIcon
                   className={cn(classes.twisty, { [classes.twistyExpanded]: !collapsed })}
                 />
               </IconButton>
             </div>
-          </div>
+          </ButtonBase>
           <Collapse in={!collapsed} timeout="auto" unmountOnExit>
             <div className={classes.detailSection}>
               {project.description ? (
