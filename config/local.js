@@ -2,7 +2,7 @@ module.exports = {
   mockServer: false,
   apiServer: {
     url: '',
-    basePath: '/api/v1'
+    basePath: '/api/v1',
   },
-  publicUrl: 'https://{subdomain}.dukketta.local:3000'
-};
+  publicUrl: 'https://{subdomain}.dukketta.local:3000',
+}

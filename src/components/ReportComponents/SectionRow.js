@@ -7,7 +7,7 @@ import ExpandMore from '@material-ui/icons/ExpandMore'
 import IconButton from '@material-ui/core/IconButton'
 import FormattedNumeral from 'components/FormattedNumeral'
 import { useToggle } from 'react-use'
-import { useReportConfig } from './ReportConfigContext'
+import { useReportConfig } from 'core/contexts'
 import Cell from './Cell'
 import Row from './Row'
 

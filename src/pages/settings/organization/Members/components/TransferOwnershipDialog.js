@@ -59,7 +59,7 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
     membershipId: '',
     password: '',
   }
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       const sourceMembershipId = accountOwner.id
       await transferOwnership(sourceMembershipId, values.membershipId, values.password)
@@ -99,7 +99,7 @@ const TransferOwnershipDialog = ({ open, profile, getProfile, getMembers, transf
       <Formik
         initialValues={initialValues}
         validationSchema={TransferOwnershipSchema()}
-        onSubmit={onSubmit}
+        onSubmit={handleSubmit}
       >
         {({ values, dirty, isValid, isSubmitting }) => (
           <Form>

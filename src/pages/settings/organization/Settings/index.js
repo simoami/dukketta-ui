@@ -18,14 +18,12 @@ import ErrorBoundary from 'components/ErrorBoundary'
 import { PanelField, PanelHeader, Panel } from 'components/Panel'
 import Loader from 'components/Loader'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
+import SettingsPageHeader from 'pages/settings/components/settingsPageHeader'
 
 const useStyles = makeStyles(theme => ({
-  content: theme.mixins.gutters({
+  content: {
     paddingBottom: 25,
     position: 'relative',
-  }),
-  sectionTitle: {
-    margin: theme.spacing(3.5, 0),
   },
   button: {
     marginRight: theme.spacing(1),
@@ -39,14 +37,16 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
+// const crumbItem = { id: 'org-settings', path: '/settings/organization', title: 'General' }
+
 function Settings({ organization, getOrganization, updateOrganization }) {
   const classes = useStyles()
-  const subdomain = useMemo(getSubdomain)
+  const subdomain = useMemo(getSubdomain, [])
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState('')
 
   const { t } = useTranslation()
-  const onSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
     try {
       setError(null)
       setLoading('Saving organization settings')
@@ -116,14 +116,12 @@ function Settings({ organization, getOrganization, updateOrganization }) {
         <div className={classes.content}>
           {loading && <Loader content={loading} backdrop />}
           <ErrorBoundary error={error}>
-            <Typography variant="h5" className={classes.sectionTitle}>
-              <Trans i18nKey="organization.settings.title" />
-            </Typography>
+            <SettingsPageHeader title={<Trans i18nKey="organization.settings.title" />} />
             <Formik
               enableReinitialize
               initialValues={initialValues}
               validationSchema={OrganizationSettingsSchema()}
-              onSubmit={onSubmit}
+              onSubmit={handleSubmit}
             >
               {({ values, dirty, isValid, isSubmitting, handleReset }) => (
                 <Form>

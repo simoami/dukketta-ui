@@ -76,9 +76,9 @@ export default class GroupStore {
       } = res
       runInAction(() => {
         this.item = Object.assign({ flows: [] }, group)
-        const items = this.items.toJSON()
-        items.push(this.item)
-        this.items = items
+        // const items = this.items.toJSON()
+        // items.push(this.item)
+        // this.items = items
       })
       notifyInfo(`Group "${group.name}" successfully created`)
       return group
@@ -103,10 +103,10 @@ export default class GroupStore {
       } = res
       runInAction(() => {
         this.item = group
-        const items = this.items.toJSON()
-        const idx = items.findIndex(i => i.id === item.id)
-        items[idx] = Object.assign({ flows: this.items[idx].flows }, group)
-        this.items = items
+        // const items = this.items.toJSON()
+        // const idx = items.findIndex(i => i.id === item.id)
+        // items[idx] = Object.assign({ flows: this.items[idx].flows }, group)
+        // this.items = items
       })
       notifyInfo(`Group "${item.name}" successfully updated`)
       return group

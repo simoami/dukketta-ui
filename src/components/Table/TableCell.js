@@ -441,8 +441,9 @@ class TableCell extends React.Component {
 
   isFocusedOnCell = () => {
     return (
-      document.activeElement &&
-      document.activeElement.className.indexOf('table-cell') !== -1
+      document.activeElement?.className
+        ? document.activeElement?.className.indexOf('table-cell') !== -1
+        : false
     )
   };
 

@@ -1,20 +1,18 @@
-import React from 'react'
-import { Route, Switch } from 'react-router-dom'
-import PropTypes from 'prop-types'
-import ApiKeys from './ApiKeys'
-import ApiKey from './ApiKey'
+// import React from 'react'
+// import { Route, Switch, useRouteMatch } from 'react-router-dom'
+// import ApiKeys from './ApiKeys'
 
-const ApiKeysIndex = ({ match }) => {
-  return (
-    <Switch>
-      <Route exact path="/organization/api-keys" component={ApiKeys} />
-      <Route path="/organization/api-keys/:apiKey" component={ApiKey} />
-    </Switch>
-  )
-}
+// export { default as ApiKey } from './ApiKey'
+// export { default as ApiKeys } from './ApiKeys'
+// export default ApiKeys
+// const ApiKeysIndex = () => {
+//   const { path } = useRouteMatch()
+//   return (
+//     <Switch>
+//       <Route exact path={`${path}`} component={ApiKeys} />
+//       <Route path={`${path}/:apiKey`} component={ApiKey} />
+//     </Switch>
+//   )
+// }
 
-ApiKeysIndex.propTypes = {
-  match: PropTypes.object.isRequired,
-}
-
-export default ApiKeysIndex
+// export default ApiKeysIndex

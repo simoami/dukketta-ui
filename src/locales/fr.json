@@ -101,6 +101,7 @@
   "projects.projects.modal.edit.title": "Modifier projet",
   "projects.projects.modal.templates.title": "Modèles",
   "projects.projects.modal.properties.title": "Propriétés",
+  "project.stats.flowCount": "Flow Count",
   "account.navigation.title": "Compte",
   "account.navigation.profile": "Profil",
   "account.navigation.settings": "Paramètres",

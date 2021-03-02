@@ -8,7 +8,7 @@ import IconButton from '@material-ui/core/IconButton'
 import { lighten } from '@material-ui/core/styles/colorManipulator'
 import HelpIcon from 'components/HelpIcon'
 import FormattedNumeral from 'components/FormattedNumeral'
-import { useReportConfig } from './ReportConfigContext'
+import { useReportConfig } from 'core/contexts'
 import Cell from './Cell'
 import Row from './Row'
 

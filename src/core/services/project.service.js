@@ -1,13 +1,13 @@
 import ApiService from './api.service'
 
 export function list(params) {
-  return ApiService.getCached('/projects', { params: { include: 'entities', ...params } })
+  return ApiService.getCached('/projects', { params: { include: 'entities.groups.flows', ...params } })
 }
 
 export function get(id, options = {}) {
   // TODO use options.force
   return ApiService.getCached(
-    `/projects/${id}?include=entities`,
+    `/projects/${id}`,
     options
   )
 }

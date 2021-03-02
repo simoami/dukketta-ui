@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import FieldDialog from 'components/FieldDialog'
+
+let openFn
 
 const CreateFlowGroupDialog = ({
   viewStore,
@@ -10,12 +12,36 @@ const CreateFlowGroupDialog = ({
   entityId,
   ...props
 }) => {
-  const onConfirm = name => {
-    createGroup({
-      name,
-      entityId,
-    }).then(viewStore.toggleCreateGroupDialog)
-  }
+  const [open, setOpen] = useState(false)
+  const confirmFn = useRef(null)
+  const entityIdRef = useRef(null)
+
+  const handleConfirmFn = useCallback(
+    async (name) => {
+      setOpen(false)
+      await createGroup({
+        name,
+        entityId: entityIdRef.current,
+      })
+      typeof confirmFn.current === 'function' && confirmFn.current(name)
+    },
+    [createGroup]
+  )
+
+  const handleClose = useCallback(() => {
+    setOpen(false)
+    confirmFn.current = null
+  }, [])
+
+  const openDialog = useCallback(({ entityId, onConfirm }) => {
+    setOpen(true)
+    entityIdRef.current = entityId
+    confirmFn.current = onConfirm
+  }, [])
+
+  useEffect(() => {
+    openFn = openDialog
+  }, [openDialog])
 
   return (
     <Observer>
@@ -26,9 +52,9 @@ const CreateFlowGroupDialog = ({
           confirmLabel="Create"
           fullWidth
           maxWidth="xs"
-          onConfirm={onConfirm}
-          onClose={viewStore.toggleCreateGroupDialog}
-          open={viewStore.isCreateGroupDialogShown}
+          onConfirm={handleConfirmFn}
+          onClose={handleClose}
+          open={open}
           {...props}
         />
       )}
@@ -39,7 +65,10 @@ const CreateFlowGroupDialog = ({
 CreateFlowGroupDialog.propTypes = {
   viewStore: PropTypes.object.isRequired,
   createGroup: PropTypes.func.isRequired,
-  entityId: PropTypes.string,
+}
+
+export function open({ entityId, onConfirm }) {
+  openFn({ entityId, onConfirm })
 }
 
 const mapStateToProps = stores => ({

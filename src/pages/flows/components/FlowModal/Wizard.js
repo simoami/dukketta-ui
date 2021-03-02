@@ -75,7 +75,7 @@ function Wizard(props) {
     onPrevious()
   }
 
-  const onSubmit = (values, bag) => {
+  const handleSubmit = (values, bag) => {
     if (isLastStep) {
       return onSubmitProp(values, bag)
     } else {
@@ -108,7 +108,7 @@ function Wizard(props) {
         innerRef={formikBagRef}
         initialValues={initialValues}
         // validate={validate}
-        onSubmit={onSubmit}
+        onSubmit={handleSubmit}
         {...rest}
       >
         {formik => (
@@ -121,7 +121,7 @@ function Wizard(props) {
                 onPrevious,
                 onNext,
                 onCancel,
-                onSubmit,
+                onSubmit: handleSubmit,
               }}
             >
               <ContentWrapper>{activeStep}</ContentWrapper>

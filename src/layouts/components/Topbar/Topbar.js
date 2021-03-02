@@ -1,81 +1,13 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { makeStyles, fade, darken } from '@material-ui/core/styles'
-import { AppBar, Toolbar, MuiThemeProvider, IconButton, createMuiTheme } from '@material-ui/core'
+import { makeStyles } from '@material-ui/core/styles'
+import { AppBar, Toolbar, MuiThemeProvider, IconButton } from '@material-ui/core'
 import MenuIcon from '@material-ui/icons/Menu'
 import Logo from 'components/Logo'
 import PageNavigation from 'layouts/components/Topbar/components/PageNavigation'
 import ProfileDropdown from 'layouts/components/Topbar/components/ProfileDropdown'
-import { blueGrey } from '@material-ui/core/colors'
 import cn from 'classnames'
-
-const baseTextColor = blueGrey[200] // emphasize(baseBGColor, 0.75);
-const defaultFontFamily = '"Rubik", "Helvetica", "Arial", sans-serif'
-
-const darkTheme = theme =>
-  createMuiTheme({
-    palette: {
-      type: 'dark',
-      // background: { paper: baseBGColor, default: baseBGColor },
-      primary: {
-        main: '#263d48', // blue[500]
-      },
-      secondary: theme.palette.secondary,
-      action: {
-        disabled: fade(baseTextColor, 0.3),
-        hover: darken(theme.standards.colors.gray[1000], 0.3),
-      },
-      text: {
-        primary: baseTextColor,
-        secondary: fade(baseTextColor, 0.6),
-      },
-    },
-    typography: {
-      fontFamily: defaultFontFamily,
-      useNextVariants: true,
-    },
-    overrides: {
-      MuiAppBar: {
-        root: {
-          // background: baseBGColor,
-          // color: baseTextColor,
-          // height: 50
-        },
-      },
-      MuiToolbar: {
-        root: {
-          background: '#263d48', // theme.standards.colors.gray[1000],
-          color: baseTextColor,
-        },
-      },
-      MuiPaper: {
-        root: {
-          backgroundColor: '#263d48', // theme.standards.colors.gray[1000],
-        },
-      },
-      MuiMenuItem: {
-        root: {
-          paddingTop: 8,
-          paddingBottom: 8,
-          fontSize: 'inherit',
-          // fontWeight: 300
-        },
-      },
-      MuiButton: {
-        root: { fontWeight: 400 },
-      },
-      MuiListItemText: {
-        inset: {
-          paddingLeft: 36,
-        },
-      },
-      MuiListItemIcon: {
-        root: {
-          minWidth: 36,
-        },
-      },
-    },
-  })
+import { darkTheme } from '../DarkTheme'
 
 const useStyles = makeStyles(theme => ({
   root: {

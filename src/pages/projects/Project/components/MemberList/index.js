@@ -11,7 +11,7 @@ import Fade from '@material-ui/core/Fade'
 import DeleteIcon from '@material-ui/icons/Delete'
 import { IconButton } from '@material-ui/core'
 import Avatar from 'components/Avatar'
-import { grey } from '@material-ui/core/colors'
+import Badge from 'components/Badge'
 
 const useStyles = makeStyles(theme => ({
   avatarContainer: {
@@ -39,14 +39,7 @@ const useStyles = makeStyles(theme => ({
     color: theme.palette.error.main,
   },
   tag: {
-    ...theme.typography.overline,
-    fontWeight: theme.typography.fontWeightMedium,
-    display: 'inline-block',
-    background: grey[200],
-    borderRadius: 16,
-    marginLeft: theme.spacing(1),
-    padding: theme.spacing(0, 1),
-    lineHeight: 2,
+    marginLeft: theme.spacing(1.5),
   },
   avatarBlock: {
     display: 'flex',
@@ -86,9 +79,9 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
           className={classes.smallAvatar}
           aria-label="Avatar"
           color="light"
-          // name={name}
-          alt={name}
+          name={name}
           src={profilePicture}
+          size="small"
         />
         <div>
           {membership.user.name}
@@ -96,7 +89,8 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
             {membership.isOwner ? 'Owner' : membership.role.name}
           </div>
         </div>
-        {isCurrentUser ? <span className={classes.tag}>You</span> : null}
+
+        {isCurrentUser ? <Badge className={classes.tag} priority="neutral" size="small" caps text="You" /> : null}
       </div>
     )
   }, [classes.avatarBlock, classes.role, classes.smallAvatar, classes.tag])

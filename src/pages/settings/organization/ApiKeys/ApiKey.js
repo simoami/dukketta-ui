@@ -20,18 +20,16 @@ import ClipboardField from 'components/ClipboardField'
 import Switch from 'components/Switch'
 import Loader from 'components/Loader'
 import BackButton from 'components/BackButton'
+import SettingsPageHeader from 'pages/settings/components/settingsPageHeader'
 import ScopeSelector from './components/ScopeSelector'
 import RestrictionPanel from './components/RestrictionPanel'
 
-const ROUTE_API_KEYS = '/organization/api-keys'
+const ROUTE_API_KEYS = '/settings/organization/api-keys'
 
 const useStyles = makeStyles(theme => ({
-  content: theme.mixins.gutters({
+  content: {
     paddingBottom: 25,
     position: 'relative',
-  }),
-  sectionTitle: {
-    margin: theme.spacing(1.5, 0, 3.5),
   },
   loadingMask: {
     textAlign: 'center',
@@ -55,6 +53,7 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
   const [loading, setLoading] = useState('')
   const [redirect, setRedirect] = useState(null)
   const [csActive, setCsActive] = useState({ saving: false, saved: false })
+
   const loadData = useCallback(async () => {
     try {
       setLoading('Loading API Key')
@@ -143,9 +142,7 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
           {loading && <Loader content={loading} backdrop />}
           <ErrorBoundary error={error}>
             <BackButton label="Back to API keys" to={ROUTE_API_KEYS} />
-            <Typography variant="h5" className={classes.sectionTitle}>
-              <Trans i18nKey="organization.apiKeys.details.title" />
-            </Typography>
+            <SettingsPageHeader title={<Trans i18nKey="organization.apiKeys.details.title" />} />
             <Typography variant="body1" paragraph>
               <Trans i18nKey="organization.apiKeys.details.description" />
             </Typography>

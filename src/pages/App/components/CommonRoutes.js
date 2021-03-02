@@ -1,23 +1,6 @@
-import React from 'react'
-import { Switch, Redirect } from 'react-router-dom'
-import RouteWithLayout from 'components/RouteWithLayout'
-import Authenticated from 'components/Authenticated'
-import Unauthenticated from 'components/Unauthenticated'
-import Loadable from 'react-loadable'
+import Loadable from '@react-loadable/revised'
 import ComponentLoader from 'components/ComponentLoader'
 import { Minimal as MinimalLayout, Brand as BrandLayout } from 'layouts/'
-// import {
-//   Dashboard as DashboardView,
-//   ProductList as ProductListView,
-//   UserList as UserListView,
-//   Typography as TypographyView,
-//   Icons as IconsView,
-//   Account as AccountView,
-//   Settings as SettingsView,
-//   SignUp as SignUpView,
-//   SignIn as SignInView,
-//   NotFound as NotFoundView,
-// } from './pages'
 
 const LoginPage = Loadable({
   loader: () => import(/* webpackChunkName: "login" */ 'pages/auth/Login'),
@@ -82,72 +65,81 @@ const UnapprovedLocationPage = Loadable({
   loading: ComponentLoader,
 })
 
-const NotFoundPage = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "not-found" */ 'pages/errors/NotFound'),
-  loading: ComponentLoader,
-})
+export const redirects = [
+  {
+    from: '/',
+    to: '/switch-team',
+    exact: true,
+  },
+]
 
-const Routes = () => {
-  return (
-    <Switch>
-      <Redirect exact from="/" to="/switch-team" />
-      <Authenticated
-        path="/switch-team"
-        layout={MinimalLayout}
-        component={AccountSelectionPage}
-      />
-      <Authenticated
-        path="/onboarding"
-        layout={MinimalLayout}
-        component={OnboardingPage}
-      />
-      <Unauthenticated
-        path="/auth/login"
-        layout={BrandLayout}
-        component={LoginPage}
-      />
-      <Unauthenticated
-        path="/auth/2fa"
-        layout={BrandLayout}
-        component={MFALoginPage}
-      />
-      <Unauthenticated
-        path="/auth/signup"
-        layout={MinimalLayout}
-        component={SignupPage}
-      />
-      <RouteWithLayout
-        path="/auth/recover"
-        layout={BrandLayout}
-        component={RecoverPasswordPage}
-      />
-      <RouteWithLayout
-        path="/auth/reset"
-        layout={BrandLayout}
-        component={ResetPasswordPage}
-      />
-      <RouteWithLayout
-        path="/verified"
-        layout={MinimalLayout}
-        component={ProfileVerifiedPage}
-      />
-      <RouteWithLayout
-        path="/auth/token"
-        layout={MinimalLayout}
-        component={TokensPage}
-      />
-      <RouteWithLayout
-        path="/errors/unapproved-location"
-        layout={MinimalLayout}
-        component={UnapprovedLocationPage}
-      />
-      <RouteWithLayout
-        layout={MinimalLayout}
-        component={NotFoundPage}
-      />
-    </Switch>
-  )
-}
-
-export default Routes
+export const routes = [
+  {
+    name: 'Switch Team',
+    path: '/switch-team',
+    layout: MinimalLayout,
+    component: AccountSelectionPage,
+    secured: true,
+  },
+  {
+    name: 'Onboarding',
+    path: '/onboarding',
+    layout: MinimalLayout,
+    component: OnboardingPage,
+    secured: true,
+  },
+  {
+    name: 'Login',
+    path: '/auth/login',
+    layout: BrandLayout,
+    component: LoginPage,
+  },
+  {
+    name: 'MFA Login',
+    path: '/auth/2fa',
+    layout: BrandLayout,
+    component: MFALoginPage,
+  },
+  {
+    name: 'Sign Up',
+    path: '/auth/signup',
+    layout: MinimalLayout,
+    component: SignupPage,
+  },
+  {
+    name: 'Sign Up',
+    path: '/auth/signup',
+    layout: MinimalLayout,
+    component: SignupPage,
+  },
+  {
+    name: 'Password Recovery',
+    path: '/auth/recover',
+    layout: BrandLayout,
+    component: RecoverPasswordPage,
+  },
+  {
+    name: 'Password Reset',
+    path: '/auth/reset',
+    layout: BrandLayout,
+    component: ResetPasswordPage,
+  },
+  {
+    name: 'Profile Verified',
+    path: '/verified',
+    layout: MinimalLayout,
+    component: ProfileVerifiedPage,
+  },
+  {
+    name: 'Token Verification',
+    path: '/auth/token',
+    layout: MinimalLayout,
+    component: TokensPage,
+  },
+  {
+    name: 'Unapproved Location',
+    path: '/errors/unapproved-location',
+    layout: MinimalLayout,
+    component: UnapprovedLocationPage,
+  },
+]

@@ -102,7 +102,7 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
     password: '',
   }
 
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       setError(null)
       const tokens = await loginWithEmailPassword(values.email, values.password)
@@ -156,7 +156,7 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
           <Formik
             initialValues={initialValues}
             validationSchema={LoginSchema()}
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit}
           >
             {({ isSubmitting }) => (
               <Form className={classes.form}>

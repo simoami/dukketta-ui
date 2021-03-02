@@ -198,7 +198,7 @@ class FlowTabs extends React.Component {
           </Button>
           <Button
             component={AdapterNavLink}
-            to={`${match.url}/output`}
+            to={`${match.url}/report/pl`}
             className={classes.tab}
           >
             <Trans i18nKey="flows.output.title" />

@@ -4,7 +4,7 @@ import { makeStyles } from '@material-ui/core/styles'
 import classnames from 'classnames'
 import HelpIcon from 'components/HelpIcon'
 import FormattedNumeral from 'components/FormattedNumeral'
-import { useReportConfig } from './ReportConfigContext'
+import { useReportConfig } from 'core/contexts'
 import Row from './Row'
 import Cell from './Cell'
 

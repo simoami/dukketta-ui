@@ -2,13 +2,15 @@ import React from 'react'
 import { Route } from 'react-router-dom'
 import PropTypes from 'prop-types'
 
-const RouteWithLayout = ({ layout: Layout, component: Component, ...rest }) => {
+const RouteWithLayout = ({ layout: Layout, component: Component, children, ...rest }) => {
   return (
     <Route
       {...rest}
       render={matchProps => (
         <Layout>
-          <Component {...matchProps} />
+          {Component
+            ? <Component {...matchProps} />
+            : children}
         </Layout>
       )}
     />
@@ -16,9 +18,13 @@ const RouteWithLayout = ({ layout: Layout, component: Component, ...rest }) => {
 }
 
 RouteWithLayout.propTypes = {
-  component: PropTypes.any.isRequired,
-  layout: PropTypes.any.isRequired,
   path: PropTypes.string,
+  layout: PropTypes.elementType.isRequired,
+  component: PropTypes.elementType,
+  children: PropTypes.oneOfType([
+    PropTypes.arrayOf(PropTypes.node),
+    PropTypes.node,
+  ]),
 }
 
 export default RouteWithLayout

@@ -9,11 +9,11 @@ const RenameDialog = (props) => {
   const [value, setValue] = useState('')
   const confirmFn = useRef(null)
 
-  const onConfirmFn = useCallback(value => {
+  const handleConfirm = useCallback(value => {
     setOpen(false)
     typeof confirmFn.current === 'function' && confirmFn.current(value)
   }, [])
-  const onCloseFn = useCallback(() => {
+  const handleClose = useCallback(() => {
     setOpen(false)
     confirmFn.current = null
   }, [])
@@ -40,8 +40,8 @@ const RenameDialog = (props) => {
       maxWidth="xs"
       fieldValue={value}
       open={!!open}
-      onClose={onCloseFn}
-      onConfirm={onConfirmFn}
+      onClose={handleClose}
+      onConfirm={handleConfirm}
       {...props}
     />
   )

@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { withStyles } from '@material-ui/core/styles'
+import { fade, withStyles } from '@material-ui/core/styles'
 import cn from 'classnames'
 import IconButton from '@material-ui/core/IconButton'
 import Tooltip from '@material-ui/core/Tooltip'
@@ -11,28 +11,46 @@ import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
 
 /* component styles */
-const styles = theme => ({
+const styles = (theme) => ({
   root: {
     minHeight: 32,
     '&$selected, &$selected:hover, &.active': {
-      background: theme.palette.secondary.main,
-      '& $typography, & $listItemIcon, & $actionIcon': {
-        color: theme.palette.common.white,
-        fill: theme.palette.common.white,
+      background: fade(theme.palette.secondary.main, 0.06), // 'transparent',
+      color: theme.palette.text.primary,
+      // background: theme.palette.secondary.main,
+      // '& $typography, & $listItemIcon, & $actionIcon': {
+      //   color: theme.palette.common.white,
+      //   fill: theme.palette.common.white,
+      // },
+      // '&+div svg': {
+      //   color: theme.palette.common.white,
+      // },
+      '&:before': {
+        background: theme.palette.secondary.main,
       },
-      '&+div svg': {
-        color: theme.palette.common.white,
-      },
+    },
+    '&:before': {
+      position: 'absolute',
+      content: '""',
+      display: 'block',
+      pointerEvents: 'none',
+      top: 4,
+      left: 0,
+      height: 20,
+      width: 4,
+      background: 'transparent',
+      borderRadius: '0 2px 2px 0',
     },
   },
   selected: {
     '& $typography': {
-      fontWeight: theme.typography.fontWeightMedium,
+      // fontWeight: theme.typography.fontWeightMedium,
     },
   },
   title: {
     paddingLeft: 0,
     paddingRight: 22,
+    margin: 0,
   },
   typography: {
     display: 'block',
@@ -68,7 +86,7 @@ const styles = theme => ({
     color: theme.palette.text.secondary,
   },
   gutters: {
-    paddingLeft: theme.spacing(5 / 2),
+    paddingLeft: theme.spacing(7 / 2),
     paddingRight: theme.spacing(1),
   },
   listItemIconWrapper: {

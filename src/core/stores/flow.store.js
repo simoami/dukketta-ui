@@ -64,7 +64,7 @@ export default class FlowStore {
         data: { flow },
       } = res
       this.setItem(flow)
-      return flow
+      return res.data
     } catch (err) {
       runInAction(() => (this.error = err))
       // notifyError(extractError(err));

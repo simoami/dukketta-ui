@@ -96,13 +96,13 @@ const ProjectTemplateModal = ({
   //   this.setState(newState);
   // };
 
-  // const onConfirmFn = () => {
+  // const handleConfirm = () => {
   //   onConfirm && onConfirm(template);
   //   setTemplate({});
   //   // TODO setState open: false
   // };
 
-  const onSubmit = (values, { setSubmitting }) => {
+  const handleSubmit = (values, { setSubmitting }) => {
     (values.id ? updateProjectTemplate : createProjectTemplate)(values).finally(
       () => {
         setSubmitting(false)
@@ -141,7 +141,7 @@ const ProjectTemplateModal = ({
             initialValues={initialValues}
             isInitialValid
             validationSchema={ProjectTemplateSchema()}
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit}
           >
             {({ isValid, isSubmitting }) => (
               <Form>

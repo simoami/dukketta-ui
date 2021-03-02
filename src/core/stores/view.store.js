@@ -1,4 +1,9 @@
 import { observable, action, computed } from 'mobx'
+import Cookies from 'js-cookie'
+
+const GLOBAL_SIDEBAR_COOKIE_KEY = 'sidebarExpanded'
+const COOKIE_ENABLED = '1'
+const COOKIE_DISABLED = '0'
 
 export default class ViewStore {
   @observable selected = null;
@@ -29,11 +34,7 @@ export default class ViewStore {
   @observable isProjectTemplateContextMenuShown = false;
   @observable isMemberContextMenuShown = false;
 
-  @observable isCreateProjectDialogShown = false;
   @observable isCreateTemplateProjectDialogShown = false;
-  @observable isCreateEntityDialogShown = false;
-  @observable isCreateGroupDialogShown = false;
-  @observable isCreateFlowDialogShown = false;
   @observable isAutofillPricingDialogShown = false;
   @observable isAutofillGrowthDialogShown = false;
   @observable isDuplicateFlowDialogShown = false;
@@ -41,6 +42,9 @@ export default class ViewStore {
   @observable isEditProjectMembersDialogShown = false;
 
   @observable isMobileDrawerOpen = false;
+
+  @observable isGlobalSidebarTemporary = true;
+  @observable isGlobalSidebarCollapsed = Cookies.get(GLOBAL_SIDEBAR_COOKIE_KEY) !== COOKIE_ENABLED;
 
   @computed get selectedName() {
     return this.selected && this.selected.name
@@ -148,29 +152,9 @@ export default class ViewStore {
     this.memberContextMenuEl = el
   };
 
-  @action toggleCreateProjectDialog = () => {
-    this.toggleContextMenus()
-    this.isCreateProjectDialogShown = !this.isCreateProjectDialogShown
-  };
-
   @action toggleCreateProjectTemplateDialog = () => {
     this.toggleContextMenus()
     this.isCreateTemplateProjectDialogShown = !this.isCreateTemplateProjectDialogShown
-  };
-
-  @action toggleCreateEntityDialog = () => {
-    this.toggleContextMenus()
-    this.isCreateEntityDialogShown = !this.isCreateEntityDialogShown
-  };
-
-  @action toggleCreateGroupDialog = () => {
-    this.toggleContextMenus()
-    this.isCreateGroupDialogShown = !this.isCreateGroupDialogShown
-  };
-
-  @action toggleCreateFlowDialog = () => {
-    this.toggleContextMenus()
-    this.isCreateFlowDialogShown = !this.isCreateFlowDialogShown
   };
 
   @action toggleAutofillPricingDialog = () => {
@@ -200,6 +184,17 @@ export default class ViewStore {
 
   @action toggleMobileDrawer = () => {
     this.isMobileDrawerOpen = !this.isMobileDrawerOpen
+  };
+
+  @action toggleGlobalSidebarCollapsed = () => {
+    this.isGlobalSidebarCollapsed = !this.isGlobalSidebarCollapsed
+    const cookieUrl = `${__CONFIG__.publicUrl.replace('{subdomain}', '')}`
+    const cookieDomain = new URL(cookieUrl).hostname
+    Cookies.set(GLOBAL_SIDEBAR_COOKIE_KEY, this.isGlobalSidebarCollapsed ? COOKIE_DISABLED : COOKIE_ENABLED, { path: '/', domain: cookieDomain })
+  };
+
+  @action toggleGlobalSidebarTemporary = () => {
+    this.isGlobalSidebarTemporary = !this.isGlobalSidebarTemporary
   };
 
   @action

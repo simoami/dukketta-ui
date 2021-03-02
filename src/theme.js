@@ -175,7 +175,7 @@ let theme = createMuiTheme({
   standards: {
     drawerWidth: 220,
     drawerCollapsedWidth: 56,
-    sidebarWidth: 220,
+    sidebarWidth: 280,
     sidebarShrunkWidth: 20,
     containerWidth: 1440,
     colors: {
@@ -255,7 +255,7 @@ theme = {
         fontSize: '0.7rem',
         padding: '0.6rem 1.2rem',
         minHeight: 34,
-        borderRadius: 2,
+        // borderRadius: 2,
         lineHeight: 'initial',
         '&:hover': {
           backgroundColor: fade(natural.gray, 0.12),

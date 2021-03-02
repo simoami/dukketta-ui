@@ -1,7 +1,6 @@
-import React, { useMemo } from 'react'
-import PropTypes from 'prop-types'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { inject, Observer } from 'mobx-react'
-import { numberRange, omit } from 'core/helpers/common'
+import { extractError, numberRange, omit } from 'core/helpers/common'
 import { fieldToTextField, fieldToPanelField } from 'core/helpers/form'
 import { FormattedDate, injectIntl } from 'react-intl'
 import { Formik, Form, Field } from 'formik'
@@ -14,39 +13,64 @@ import DialogActions from '@material-ui/core/DialogActions'
 import DialogTitle from '@material-ui/core/DialogTitle'
 import TextField from '@material-ui/core/TextField'
 import MenuItem from '@material-ui/core/MenuItem'
+import { FormControl } from '@material-ui/core'
 import Button from 'components/Button'
 import MonthField from 'components/MonthField'
 import { ProjectSchema } from 'core/helpers/validations'
 import { Trans, useTranslation } from 'react-i18next'
 import VisibilitySelector from 'components/VisibilitySelector/VisibilitySelector'
 import { Panel, PanelHeader, PanelField } from 'components/Panel'
-import { FormControl } from '@material-ui/core'
+import { notifyError } from 'components/Notifications'
+import { useProject } from 'core/providers/project'
 import TemplateList from './components/TemplateList'
 
+let openFn
+
 const ProjectModal = ({
-  project,
-  open,
+  // open,
   intl,
-  onClose,
-  createProject,
-  updateProject,
-  loadProjects,
+  // onClose,
+  // createProject,
+  // updateProject,
+  // deleteProject,
   ...props
 }) => {
+  const [open, setOpen] = useState(false)
+  const confirmFn = useRef(null)
+  const projectIdRef = useRef(null)
+
   const { t } = useTranslation()
+  const { project, createProject, updateProject, getProject } = useProject()
+
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
-  const onSubmit = async (values, { setSubmitting }) => {
+
+  const handleClose = useCallback(() => {
+    setOpen(false)
+    confirmFn.current = null
+  }, [])
+
+  const openModal = useCallback(({ projectId, onConfirm }) => {
+    setOpen(true)
+    projectIdRef.current = projectId
+    confirmFn.current = onConfirm
+  }, [])
+
+  const handleEnter = useCallback(() => projectIdRef?.current && getProject(projectIdRef.current), [getProject])
+
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
-      await (values.id ? updateProject : createProject)(values)
-      await loadProjects()
-      setSubmitting(false)
-      onClose()
+      const project = await (values.id ? updateProject : createProject)(values)
+      setOpen(false)
+      typeof confirmFn.current === 'function' && confirmFn.current(project)
     } catch (err) {
+      notifyError(extractError(err))
+      throw err
+    } finally {
       setSubmitting(false)
     }
-  }
+  }, [createProject, updateProject])
 
-  const onSelectTemplate = setFieldValue => template => {
+  const onSelectTemplate = useCallback(setFieldValue => template => {
     if (template && template.data) {
       const data = JSON.parse(atob(template.data))
       setFieldValue('name', data.name)
@@ -55,7 +79,7 @@ const ProjectModal = ({
     } else {
       setFieldValue('templateId', '')
     }
-  }
+  }, [])
 
   const initialValues = useMemo(() => ProjectSchema().cast(project || {}), [project])
   const yearCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -66,6 +90,10 @@ const ProjectModal = ({
     )
   const isNew = !project || !project.id
 
+  useEffect(() => {
+    openFn = openModal
+  }, [openModal])
+
   return (
     <Observer>
       {() => (
@@ -74,17 +102,16 @@ const ProjectModal = ({
           modal="true"
           fullScreen={fullscreen}
           aria-labelledby="add-edit-project-dialog"
-          onClose={onClose}
+          onClose={handleClose}
+          onEnter={handleEnter}
           {...omit(props, 'error')}
         >
           <DialogTitle>
-            {isNew
-              ? (
-                <Trans i18nKey="projects.projects.modal.new.title" />
-              )
-              : (
-                <Trans i18nKey="projects.projects.modal.edit.title" />
-              )}
+            {isNew ? (
+              <Trans i18nKey="projects.projects.modal.new.title" />
+            ) : (
+              <Trans i18nKey="projects.projects.modal.edit.title" />
+            )}
           </DialogTitle>
           {/* { error && */}
           {/* <NotificationBar type="error" message={ String(error) } effect="scale" /> */}
@@ -94,11 +121,10 @@ const ProjectModal = ({
               enableReinitialize
               initialValues={initialValues}
               validationSchema={ProjectSchema()}
-              onSubmit={onSubmit}
+              onSubmit={handleSubmit}
             >
               {({ values, dirty, isValid, isSubmitting, setFieldValue }) => (
                 <Form>
-
                   {isNew && (
                     <Panel variant="outlined">
                       <PanelHeader title="Project Templates" />
@@ -117,10 +143,12 @@ const ProjectModal = ({
 
                   <Panel variant="outlined">
                     {isNew && (
-                      <PanelHeader title={<Trans i18nKey="projects.projects.modal.properties.title" />} />
+                      <PanelHeader
+                        title={<Trans i18nKey="projects.projects.modal.properties.title" />}
+                      />
                     )}
                     <Field name="name">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="common.labels.name" />}
@@ -140,7 +168,7 @@ const ProjectModal = ({
                       )}
                     </Field>
                     <Field name="description">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="common.labels.description" />}
                           placeholder={t('common.instructions.provideDescription')}
@@ -161,7 +189,7 @@ const ProjectModal = ({
                       )}
                     </Field>
                     <Field name="forecastYears">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label="Years to forecast"
                           help="Specify the length of your project forecast timeline. This will not automatically extend the length of the project flows"
@@ -177,11 +205,8 @@ const ProjectModal = ({
                               {...fieldToTextField(props)}
                               helperText=""
                             >
-                              {yearCount.map(year => (
-                                <MenuItem
-                                  key={`year-option-${year}`}
-                                  value={year}
-                                >
+                              {yearCount.map((year) => (
+                                <MenuItem key={`year-option-${year}`} value={year}>
                                   <Trans
                                     i18nKey="flows.pricing.years.unit"
                                     values={{ count: year }}
@@ -194,7 +219,7 @@ const ProjectModal = ({
                       )}
                     </Field>
                     <Field name="startPeriod">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label="Starting Period"
                           {...fieldToPanelField(props)}
@@ -212,7 +237,7 @@ const ProjectModal = ({
                       )}
                     </Field>
                     <Field name="currency">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label="Currency"
                           help="Set the project's currency symbol. This will not affect any figures and is only used for formatting"
@@ -234,7 +259,7 @@ const ProjectModal = ({
                       )}
                     </Field>
                     <Field name="fiscalStartMonth">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="project.fiscalStartMonth" />}
                           help="Set the starrt month for your fiscal year"
@@ -248,15 +273,9 @@ const ProjectModal = ({
                               variant="outlined"
                               {...fieldToTextField(props)}
                             >
-                              {months.map(m => (
-                                <MenuItem
-                                  key={`fiscal-start-month-opt-${m}`}
-                                  value={m}
-                                >
-                                  <FormattedDate
-                                    value={new Date(2000, m - 1, 1)}
-                                    month="long"
-                                  />
+                              {months.map((m) => (
+                                <MenuItem key={`fiscal-start-month-opt-${m}`} value={m}>
+                                  <FormattedDate value={new Date(2000, m - 1, 1)} month="long" />
                                 </MenuItem>
                               ))}
                             </TextField>
@@ -270,7 +289,7 @@ const ProjectModal = ({
                     <Panel variant="outlined">
                       {/* <PanelHeader title="Visibility" /> */}
                       <Field name="visibility">
-                        {props => (
+                        {(props) => (
                           <PanelField
                             label="Who has access?"
                             help="Specify how you want to share this project"
@@ -279,7 +298,7 @@ const ProjectModal = ({
                               <FormControl variant="outlined" size="small" margin="none">
                                 <VisibilitySelector
                                   value={props.field.value}
-                                  onChange={e => props.form.setFieldValue(props.field.name, e.target.value)}
+                                  onChange={(e) => props.form.setFieldValue(props.field.name, e.target.value)}
                                 />
                               </FormControl>
                             }
@@ -290,11 +309,7 @@ const ProjectModal = ({
                   )}
 
                   <DialogActions>
-                    <Button
-                      color="primary"
-                      onClick={onClose}
-                      disabled={isSubmitting}
-                    >
+                    <Button color="primary" onClick={handleClose} disabled={isSubmitting}>
                       <Trans i18nKey="common.actions.cancel" />
                     </Button>
                     <Button
@@ -304,19 +319,16 @@ const ProjectModal = ({
                       busy={isSubmitting}
                       disabled={!isValid || !dirty}
                     >
-                      {isNew
-                        ? (
-                          <Trans i18nKey="common.actions.create" />
-                        )
-                        : (
-                          <Trans i18nKey="common.actions.save" />
-                        )}
+                      {isNew ? (
+                        <Trans i18nKey="common.actions.create" />
+                      ) : (
+                        <Trans i18nKey="common.actions.save" />
+                      )}
                     </Button>
                   </DialogActions>
                 </Form>
               )}
             </Formik>
-
           </DialogContent>
         </Dialog>
       )}
@@ -324,22 +336,18 @@ const ProjectModal = ({
   )
 }
 
+export function open({ projectId, onConfirm }) {
+  openFn({ projectId, onConfirm })
+}
+
 ProjectModal.propTypes = {
-  project: PropTypes.object,
-  open: PropTypes.bool,
-  onClose: PropTypes.func.isRequired,
-  loadProjects: PropTypes.func.isRequired,
-  createProject: PropTypes.func.isRequired,
-  updateProject: PropTypes.func.isRequired,
+  // createProject: PropTypes.func.isRequired,
+  // updateProject: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
-  loadProjects: stores.projectStore.getAll,
-  createProject: stores.projectStore.create,
-  updateProject: stores.projectStore.update,
+  // createProject: stores.projectStore.create,
+  // updateProject: stores.projectStore.update,
 })
 
-export default compose(
-  inject(mapStateToProps),
-  injectIntl
-)(ProjectModal)
+export default compose(inject(mapStateToProps), injectIntl)(ProjectModal)

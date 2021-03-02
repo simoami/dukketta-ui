@@ -74,7 +74,7 @@ const MFALogin = ({ profile, getProfile, loginWith2FA, logout }) => {
     code: '',
   }
 
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
       setError(null)
       await loginWith2FA(values.code, token)
@@ -102,7 +102,7 @@ const MFALogin = ({ profile, getProfile, loginWith2FA, logout }) => {
           <Formik
             initialValues={initialValues}
             validationSchema={Login2FASchema()}
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit}
           >
             {({ isValid, isSubmitting }) => (
               <Form className={classes.form}>

@@ -8,6 +8,7 @@ import IconButton from '@material-ui/core/IconButton'
 import MUIAvatar from '@material-ui/core/Avatar'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 import { getInitials, stringToHslColor } from 'core/helpers/common'
+import { Tooltip } from '@material-ui/core'
 
 const useStyles = makeStyles(theme => ({
   avatarContainer: {
@@ -15,8 +16,8 @@ const useStyles = makeStyles(theme => ({
     display: 'inline-block',
   },
   muiAvatar: {
-    fontSize: theme.typography.body2.fontSize,
-    fontWeight: theme.typography.fontWeightMedium,
+    fontSize: theme.typography.subtitle1.fontSize,
+    fontWeight: theme.typography.fontWeightRegular,
     backfaceVisibility: 'hidden',
     willChange: 'transform',
     transition: theme.transitions.create('transform', {
@@ -46,15 +47,28 @@ const useStyles = makeStyles(theme => ({
       transform: 'rotateY(0deg)',
     },
   },
+  /* Styles applied to the root element if `variant="circle"`. */
+  circle: {
+    borderRadius: '50%',
+  },
+  /* Styles applied to the root element if `variant="circular"`. */
+  circular: {
+    borderRadius: '50%',
+  },
+  /* Styles applied to the root element if `variant="rounded"`. */
+  rounded: {
+    borderRadius: theme.shape.borderRadius,
+  },
+  /* Styles applied to the root element if `variant="square"`. */
+  square: {
+    borderRadius: 0,
+  },
   disabled: {
     backgroundColor: theme.palette.grey[400],
     position: 'absolute',
     left: 0,
     top: 0,
     opacity: '0.9',
-  },
-  squareAvatar: {
-    borderRadius: 3,
   },
   primaryBadge: {
     padding: 0,
@@ -84,6 +98,16 @@ const useStyles = makeStyles(theme => ({
   iconButton: {
     padding: 0,
   },
+  small: {
+    width: theme.spacing(3),
+    height: theme.spacing(3),
+    fontSize: '80%', // theme.typography.body2.fontSize,
+    fontWeight: theme.typography.fontWeightMedium,
+  },
+  large: {
+    width: theme.spacing(7),
+    height: theme.spacing(7),
+  },
 }))
 
 /**
@@ -92,11 +116,14 @@ const useStyles = makeStyles(theme => ({
  */
 const Avatar = ({
   className,
+  // style,
   name,
   onClick,
   selected,
   color = 'light',
   variant = 'circle',
+  size = 'medium',
+  src,
   buttonProps,
   primaryBadgeIcon,
   secondaryBadgeIcon,
@@ -109,9 +136,8 @@ const Avatar = ({
   // Overlay to show when Avatar is selected
   const checkOverlay = (
     <MUIAvatar
-      className={cn(classes.avatarOverlay, {
-        [classes.squareAvatar]: variant === 'square',
-      })}
+      className={classes.avatarOverlay}
+      variant={variant}
     >
       <CheckIcon fontSize="small" />
     </MUIAvatar>
@@ -119,9 +145,8 @@ const Avatar = ({
 
   const disabledOverlay = (
     <MUIAvatar
-      className={cn(classes.disabled, {
-        [classes.squareAvatar]: variant === 'square',
-      })}
+      className={classes.disabled}
+      variant={variant}
     >
       <CheckIcon fontSize="small" />
     </MUIAvatar>
@@ -130,22 +155,23 @@ const Avatar = ({
   const isLight = color === 'light'
   const isDefault = color === 'default'
   const textColor = stringToHslColor(name, isLight ? 30 : 80, isLight ? 30 : 94)
-  const bgColor = fade(stringToHslColor(name, isLight ? 40 : 48, isLight ? 65 : 40), 0.3)
+  const bgColor = fade(stringToHslColor(name, isLight ? 40 : 38, isLight ? 86 : 50), 1)
   const avatar = (
     <MUIAvatar
       className={cn(
         classes.muiAvatar,
         {
-          [classes.squareAvatar]: variant === 'square',
+          [classes.small]: size === 'small',
+          [classes.large]: size === 'large',
         },
-        className,
       )}
-      alt={name || 'User Avatar'}
+      // alt={name || 'User Avatar'}
+      src={src}
       style={isDefault ? null : {
         color: textColor,
         backgroundColor: bgColor,
       }}
-      {...otherProps}
+      variant={variant}
     >
       {getInitials(name)}
     </MUIAvatar>
@@ -153,7 +179,7 @@ const Avatar = ({
 
   // Compose the avatar w/ the overlay
   const avatarContainer = (
-    <div className={classes.avatarContainer}>
+    <div className={cn(className, classes.avatarContainer)} {...otherProps}>
       <Badge
         classes={{ ...primaryBadgeClasses, badge: cn(primaryBadgeClasses.badge, classes.primaryBadge) }}
         badgeContent={primaryBadgeIcon}
@@ -176,7 +202,7 @@ const Avatar = ({
           }}
           {...secondaryBadgeProps}
         >
-          {avatar}
+          <Tooltip title={name}>{avatar}</Tooltip>
           {checkOverlay}
           {disabled && disabledOverlay}
         </Badge>
@@ -189,7 +215,7 @@ const Avatar = ({
     ? (
       <IconButton
         disableRipple
-        className={cn(classes.iconButton, {
+        className={cn(classes.iconButton, classes[variant], {
           [classes.selected]: selected,
         })}
         onClick={onClick}
@@ -213,7 +239,8 @@ Avatar.propTypes = {
   primaryBadgeProps: PropTypes.object,
   secondaryBadgeProps: PropTypes.object,
   color: PropTypes.oneOf(['light', 'dark', 'default']),
-  variant: PropTypes.oneOf(['circle', 'square']),
+  variant: PropTypes.oneOf(['circle', 'circular', 'square', 'rounded']),
+  size: PropTypes.oneOf(['small', 'medium', 'large']),
   disabled: PropTypes.bool,
 }
 

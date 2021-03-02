@@ -112,7 +112,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities, getSign
     setFullscreen(!fullscreen)
   }, [fullscreen])
 
-  const handleSetReportType = useCallback(type => {
+  const handleChangeReport = useCallback(type => {
     history.push(`/reports/project/${projectId}/report/${type}`)
   }, [history, projectId])
 
@@ -156,7 +156,7 @@ const ReportWrapper = ({ match, history, project, entities, getEntities, getSign
               <span className={classes.separator} />
               <ReportTypeButton
                 className={classes.toolbarIcon}
-                onChange={handleSetReportType}
+                onChange={handleChangeReport}
                 value={reportType}
                 values={reportNames}
               />

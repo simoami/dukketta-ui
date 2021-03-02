@@ -16,7 +16,9 @@ const useStyles = makeStyles(theme => ({
     paddingRight: theme.spacing(2),
     marginBottom: theme.spacing(1),
   },
-  primary: {},
+  primary: {
+    lineHeight: 1.3,
+  },
   secondary: {
     color: theme.palette.text.secondary,
     marginTop: theme.spacing(1),

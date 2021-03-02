@@ -18,6 +18,7 @@ import { Trans } from 'react-i18next'
 import Avatar from 'components/Avatar'
 import { grey } from '@material-ui/core/colors'
 import { Panel, PanelItem, PanelField } from 'components/Panel'
+import Badge from 'components/Badge'
 
 const ROLE_PROJECT_OWNER = 'project_owner'
 
@@ -121,7 +122,7 @@ const TransferProjectDialog = ({ open, profile, project, getProfile, getProject,
                       <Grid container spacing={2}>
                         <Grid item xs={12} sm={6}>
                           <Typography variant="body2">
-                            <Trans>Current Owner</Trans> {isProjectOwner && <span className={classes.tag}>You</span>}
+                            <Trans>Current Owner</Trans> {isProjectOwner ? <Badge className={classes.tag} priority="neutral" size="small" caps text="You" /> : null}
                           </Typography>
                           <Input
                             className={classes.readOnlyField}
@@ -132,7 +133,7 @@ const TransferProjectDialog = ({ open, profile, project, getProfile, getProject,
                             disableUnderline
                             startAdornment={
                               <InputAdornment position="start">
-                                <Avatar className={classes.avatar} name={name} src={profilePicture} />
+                                <Avatar className={classes.avatar} name={name} src={profilePicture} size="small" />
                               </InputAdornment>
                             }
                           />

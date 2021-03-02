@@ -60,7 +60,7 @@ export default class ProjectStore {
       } = res
       runInAction(() => {
         this.busy = false
-        this.item = Object.assign(project, { entities: [] })
+        this.item = project
         // const idx = this.items.findIndex(i => i.id === item.id);
         // this.items[idx] = item;
       })

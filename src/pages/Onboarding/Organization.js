@@ -58,7 +58,7 @@ const Organization = ({ profile, viewStore, createOrganization }) => {
     subdomain: '',
     setupMembers: false,
   }
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     setError(null)
     const name = values.organizationName || `${nickname}'s team`
     const subdomain = values.subdomain
@@ -114,7 +114,7 @@ const Organization = ({ profile, viewStore, createOrganization }) => {
               enableReinitialize
               initialValues={initialValues}
               validationSchema={SetupOrgSchema()}
-              onSubmit={onSubmit}
+              onSubmit={handleSubmit}
             >
               {({ dirty, errors, isValid, isSubmitting, setFieldValue, handleSubmit }) => (
                 <Form className={classes.form}>

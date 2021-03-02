@@ -53,7 +53,7 @@ const Profile = ({ register }) => {
   const [stepComplete, setStepComplete] = useState(false)
   const [error, setError] = useState(null)
   const { t } = useTranslation()
-  const onSubmit = useCallback(async (values, { setSubmitting }) => {
+  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     setError(null)
     try {
       await register(values)
@@ -91,7 +91,7 @@ const Profile = ({ register }) => {
           <Formik
             initialValues={initialValues}
             validationSchema={SignupProfileSchema()}
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit}
           >
             {({ dirty, isValid, isSubmitting }) => (
               <Form className={classes.form}>

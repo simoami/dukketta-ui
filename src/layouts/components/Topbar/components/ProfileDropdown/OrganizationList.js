@@ -2,17 +2,17 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject } from 'mobx-react'
 import { compose } from 'recompose'
-import { makeStyles, MenuItem, ListItemText, ListItemIcon, Divider, Collapse, ListItem, List } from '@material-ui/core'
+import { makeStyles, MenuItem, ListItemText, ListItemIcon, Divider, Collapse, ListItem, List, fade } from '@material-ui/core'
 import CheckIcon from '@material-ui/icons/Check'
 import { Link } from 'react-router-dom'
 import { Trans } from 'react-i18next'
-import SettingsIcon from '@material-ui/icons/Settings'
+import { FiSettings as SettingsIcon, FiLogOut as LogoutIcon, FiUsers as MembersIcon } from 'react-icons/fi'
+import { BsArrowLeftRight as SwitchIcon } from 'react-icons/bs'
 import ExpandLessIcon from '@material-ui/icons/ExpandLess'
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
-import ExitToAppIcon from '@material-ui/icons/ExitToApp'
-import BusinessIcon from '@material-ui/icons/Business'
 import { useToggleState } from 'core/helpers/hooks'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
+import Avatar from 'components/Avatar'
 
 const useStyles = makeStyles(theme => ({
   badge: {
@@ -43,10 +43,22 @@ const useStyles = makeStyles(theme => ({
   checked: {
     color: theme.palette.secondary.main,
   },
+  avatar: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 24,
+    height: 24,
+    borderRadius: 3,
+    margin: theme.spacing(0.25, 0),
+    color: theme.palette.common.white,
+    backgroundColor: fade(theme.palette.common.white, 0.1),
+  },
 }))
 const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembership }) => {
   const classes = useStyles()
   const [moreExpanded, toggleMoreExpanded] = useToggleState(false)
+  const [switchOrgExpanded, toggleSwitchOrgExpanded] = useToggleState(false)
   const memberships = profile ? profile.memberships : []
   const membership = profile && profile.currentMembership
   const currentOrgId = membership ? profile.currentMembership.organization.id : null
@@ -73,37 +85,59 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
     [deleteMembership, getProfile],
   )
 
+  const switchOrgBlock = (
+    <>
+      <MenuItem onClick={toggleSwitchOrgExpanded}>
+        <ListItemIcon>
+          <SwitchIcon fontSize="large" />
+        </ListItemIcon>
+        <ListItemText
+          inset
+          className={classes.noSpacing}
+          primary={<Trans i18nKey="navigation.organizations.switchOrg.title" />}
+        />
+        {switchOrgExpanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+      </MenuItem>
+      <Collapse in={switchOrgExpanded} timeout="auto" unmountOnExit>
+        <ListItem disableGutters className={classes.noSpacing}>
+          <List disablePadding className={classes.orgMenu}>
+            {memberships.map(m => (
+              <MenuItem dense key={`org-${m.organization.id}`} onClick={handleOrgClick(m)}>
+                <ListItemIcon>
+                  <Avatar className={classes.avatar} size="small" variant="rounded" name={m.organization.name} alt={m.organization.name} color="dark" />
+                </ListItemIcon>
+                <ListItemText
+                  primary={m.organization.name}
+                />
+                {currentOrgId === m.organization.id && (
+                  <CheckIcon fontSize="small" className={classes.checked} />
+                )}
+                {!m.accepted && <div className={classes.badge}>Join</div>}
+              </MenuItem>
+            ))}
+          </List>
+        </ListItem>
+      </Collapse>
+    </>
+  )
   return (
     <>
-      <ListItem disableGutters className={classes.noSpacing}>
-        <List disablePadding className={classes.orgMenu}>
-          {memberships.map(m => (
-            <MenuItem dense key={`org-${m.organization.id}`} onClick={handleOrgClick(m)}>
-              <ListItemIcon>
-                <BusinessIcon fontSize="small" />
-              </ListItemIcon>
-              <ListItemText
-                primary={m.organization.name}
-              />
-              {currentOrgId === m.organization.id && (
-                <CheckIcon fontSize="small" className={classes.checked} />
-              )}
-              {!m.accepted && <div className={classes.badge}>Join</div>}
-            </MenuItem>
-          ))}
-        </List>
-      </ListItem>
-      <Divider role="separator" aria-hidden="true" />
-      <MenuItem component={Link} to="/organization/settings">
+      <MenuItem component={Link} to="/settings/organization">
         <ListItemIcon>
-          <SettingsIcon />
+          <SettingsIcon fontSize="large" />
         </ListItemIcon>
         <Trans i18nKey="navigation.organizations.settings.title" />
+      </MenuItem>
+      <MenuItem component={Link} to="/settings/organization/members">
+        <ListItemIcon>
+          <MembersIcon fontSize="large" />
+        </ListItemIcon>
+        <Trans i18nKey="navigation.organizations.members.title" />
       </MenuItem>
       <Collapse in={moreExpanded} timeout="auto" unmountOnExit>
         <MenuItem button className={classes.nested} onClick={handleLeaveOrganization(membership)}>
           <ListItemIcon>
-            <ExitToAppIcon />
+            <LogoutIcon fontSize="large" />
           </ListItemIcon>
           <ListItemText primary="Leave Organization" />
         </MenuItem>
@@ -116,7 +150,8 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
         />
         {moreExpanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
       </MenuItem>
-
+      <Divider role="separator" aria-hidden="true" />
+      {switchOrgBlock}
     </>
   )
 }

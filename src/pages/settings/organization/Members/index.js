@@ -8,7 +8,6 @@ import Typography from '@material-ui/core/Typography'
 import { Trans } from 'react-i18next'
 import Button from '@material-ui/core/Button'
 import Toolbar from '@material-ui/core/Toolbar'
-import { Paper } from '@material-ui/core'
 import LinearProgress from '@material-ui/core/LinearProgress'
 import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
@@ -16,6 +15,8 @@ import { Alert, AlertTitle } from '@material-ui/lab'
 import PersonAddIcon from '@material-ui/icons/PersonAdd'
 import ErrorBoundary from 'components/ErrorBoundary'
 import Loader from 'components/Loader'
+import SettingsPageHeader from 'pages/settings/components/settingsPageHeader'
+import { Panel } from 'components/Panel'
 import MemberList from './components/MemberList'
 import InviteMemberDialog from './components/InviteMemberDialog'
 
@@ -46,12 +47,9 @@ const MeterBar = withStyles({
 })(LinearProgress)
 
 const useStyles = makeStyles(theme => ({
-  content: theme.mixins.gutters({
+  content: {
     paddingBottom: 25,
     position: 'relative',
-  }),
-  sectionTitle: {
-    margin: theme.spacing(3.5, 0),
   },
   toolbar: {
     background: 'white',
@@ -100,12 +98,15 @@ function partition(array, isValid) {
   }, [[], []])
 }
 
+// const crumbItem = { id: 'api-keys', path: '/settings/organization/members', title: 'Members' }
+
 const Members = ({ profile, members, getMembers, viewStore }) => {
   const classes = useStyles()
   const [loading, setLoading] = useState('')
   const [error, setError] = useState(null)
   const [filter, setFilter] = React.useState('active')
   const [inviteMembersShown, setInviteMembersShown] = useState(false)
+
   const handleShowInviteMembers = useCallback(() => setInviteMembersShown(true), [])
   const handleCloseInviteMembers = useCallback(() => setInviteMembersShown(false), [])
   const handleFilterChange = useCallback((event, newValue) => {
@@ -145,9 +146,7 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
         <div className={cn(classes.content)}>
           {loading && <Loader content={loading} backdrop />}
           <ErrorBoundary error={error}>
-            <Typography variant="h5" className={classes.sectionTitle}>
-              <Trans i18nKey="account.members.title" />
-            </Typography>
+            <SettingsPageHeader title={<Trans i18nKey="account.members.title" />} />
             {overLimit && (
               <Alert variant="standard" severity="info">
                 <AlertTitle>User Limit</AlertTitle>
@@ -180,7 +179,7 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
                 Invite Members
               </Button>
             </Toolbar>
-            <Paper>
+            <Panel variant="outlined">
               <div className={classes.heading}>
                 <Typography variant="subtitle1">{filter === 'active' ? 'Active Members' : 'Inactive Members'}</Typography>
                 <span style={{ flex: 1 }} />
@@ -211,7 +210,7 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
                 </StyledTabs>
               </div>
               <MemberList members={filteredMembers} />
-            </Paper>
+            </Panel>
           </ErrorBoundary>
           {inviteMembersDialog}
         </div>

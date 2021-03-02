@@ -6,7 +6,7 @@ import { initReactI18next } from 'react-i18next'
 window.localStorage && window.localStorage.removeItem('i18nextLng')
 
 const query = new URLSearchParams(window.location.search)
-const debug = query.get('debug') !== null || process.env.NODE_ENV !== 'production'
+const debug = query.get('debug') !== null
 
 i18n
   // load translation using xhr -> see /public/locales
