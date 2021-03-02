@@ -6,6 +6,9 @@ metadata:
     app: __APPNAME__
 spec:
   replicas: __REPLICA__
+  selector:
+    matchLabels:
+      service: __APPNAME__
   revisionHistoryLimit: 1
   strategy:
     type: RollingUpdate
