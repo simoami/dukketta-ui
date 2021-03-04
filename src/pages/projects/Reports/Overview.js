@@ -7,7 +7,7 @@ import { inject, Observer } from 'mobx-react'
 import Content from 'components/Content'
 import ErrorBoundary from 'components/ErrorBoundary'
 import ReportWrapper from '../../Reports/components/ReportWrapper'
-import ReportOverviewList from '../../Reports/components/ReportOverview/ReportOverviewList'
+import OverviewList from './OverviewList'
 
 const useStyles = makeStyles((theme) => ({
   content: theme.mixins.gutters({
@@ -48,7 +48,6 @@ const Overview = ({ match, project, getProjectById }) => {
   useEffect(() => {
     loadData(projectId)
   }, [loadData, projectId])
-
   return (
     <Observer>
       {() => (
@@ -61,11 +60,11 @@ const Overview = ({ match, project, getProjectById }) => {
                 render={() => (
                   <div className={classes.overviewHeader}>
                     {/* <ReportOverviewHeader /> */}
-                    <ReportOverviewList parentUrl={match.url} />
+                    <OverviewList parentUrl={match.url} />
                   </div>
                 )}
               />
-              <Route path={`${match.path}/report/:reportType`} component={ReportWrapper} />
+              <Route path={`${match.path}/:reportType`} component={ReportWrapper} />
             </div>
           </ErrorBoundary>
         </Content>
