@@ -12,11 +12,11 @@ import Tooltip from '@material-ui/core/Tooltip'
 
 const angleWidth = 10
 const styles = theme => ({
-  root: theme.mixins.gutters({
-    paddingBottom: 12,
+  root: {
+    marginBottom: theme.spacing(2),
     display: 'flex',
     alignItems: 'stretch',
-  }),
+  },
   settings: {
     backgroundColor: theme.standards.colors.gray[200],
     color: theme.palette.getContrastText(theme.standards.colors.gray[200]),

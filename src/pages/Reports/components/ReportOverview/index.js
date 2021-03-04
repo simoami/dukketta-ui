@@ -32,7 +32,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const ReportOverview = ({ match, project, viewStore, getProjectById }) => {
+const ReportOverview = ({ match, project, getProjectById }) => {
   const classes = useStyles()
   const [error, setError] = useState(null)
 
@@ -102,12 +102,10 @@ const ReportOverview = ({ match, project, viewStore, getProjectById }) => {
 
 ReportOverview.propTypes = {
   project: PropTypes.object,
-  viewStore: PropTypes.object.isRequired,
   getProjectById: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
   getProjectById: stores.projectStore.getById,
   project: stores.projectStore.item,
 })
