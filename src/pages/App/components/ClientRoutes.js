@@ -119,6 +119,7 @@ export const routes = [
     secured: true,
   },
   {
+    id: 'flow',
     name: 'Flow',
     path: '/flows/:flowId',
     layout: ProjectLayout,

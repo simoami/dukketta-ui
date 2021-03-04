@@ -7,6 +7,7 @@ import { BreadcrumbConsumer } from 'core/contexts/BreadcrumbContext'
 import Crumb from './crumbs/crumb'
 import Divider from './divider'
 import ProjectCrumb from './crumbs/ProjectCrumb'
+import FlowCrumb from './crumbs/FlowCrumb'
 
 // import OrganizationCrumb from 'app/views/settings/components/settingsBreadcrumb/organizationCrumb';
 // import ProjectCrumb from 'app/views/settings/components/settingsBreadcrumb/projectCrumb';
@@ -20,6 +21,7 @@ const MENUS = {
   // Organization: OrganizationCrumb,
   // Project: ProjectCrumb,
   // Team: TeamCrumb,
+  flow: FlowCrumb,
   project: ProjectCrumb,
 }
 
