@@ -6,7 +6,6 @@ import { Route } from 'react-router-dom'
 import { compose } from 'recompose'
 // Components
 import Loadable from '@react-loadable/revised'
-import Divider from '@material-ui/core/Divider'
 import FlowContainer from 'pages/flows/Flow/FlowContainer'
 import FlowHeader from 'pages/flows/Flow/components/FlowHeader'
 import FlowTabs from 'pages/flows/Flow/components/FlowTabs'
@@ -116,7 +115,6 @@ const Flow = ({ flow, selectedItem, getProject }) => {
                 >
                   <FlowHeader {...props} />
                   <FlowTabs {...props} />
-                  <Divider />
                   <ErrorBoundary>
                     <Route
                       exact

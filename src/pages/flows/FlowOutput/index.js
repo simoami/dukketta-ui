@@ -7,7 +7,6 @@ import { inject, Observer } from 'mobx-react'
 import ReportTypeButton from 'components/ReportTypeButton'
 // Components
 import Grid from '@material-ui/core/Grid'
-import Divider from '@material-ui/core/Divider'
 import Toolbar from '@material-ui/core/Toolbar'
 import Card from '@material-ui/core/Card'
 import PeriodButton from 'components/PeriodButton'
@@ -27,12 +26,11 @@ TabContainer.propTypes = {
 }
 
 const styles = theme => ({
-  root: theme.mixins.gutters({
-    paddingTop: theme.spacing(2),
-    paddingBottom: theme.spacing(2),
+  root: {
+    margin: theme.spacing(2, 0),
     // backgroundColor: theme.palette.common.white
     // maxWidth: 700,
-  }),
+  },
   content: {
     padding: theme.spacing(0, 3, 3, 3),
     display: 'flex',
@@ -179,7 +177,6 @@ const FlowOutput = ({ flow, getFlowById, history }) => {
               </Grid>
             </Grid>
           </div>
-          <Divider />
         </>
       )}
     </Observer>

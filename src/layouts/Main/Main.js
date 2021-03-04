@@ -3,13 +3,12 @@ import PropTypes from 'prop-types'
 import { inject } from 'mobx-react'
 import cn from 'classnames'
 import { useToggle, useKeyPressEvent } from 'react-use'
+import { compose } from 'recompose'
+import { Trans } from 'react-i18next'
 import { withStyles, IconButton, Tooltip } from '@material-ui/core'
 import { MdChevronLeft as ArrowLeftIcon, MdChevronRight as ArrowRightIcon } from 'react-icons/md'
 import MainHeader from 'pages/settings/components/settingsHeader'
-import SettingsBreadcrumb from 'pages/settings/components/settingsBreadcrumb'
-import { compose } from 'recompose'
 import ContainerWithSidebar from 'layouts/components/ContainerWithSidebar'
-import { Trans } from 'react-i18next'
 
 const MaxWidthContainer = withStyles(theme => ({
   root: {
@@ -126,11 +125,8 @@ const Content = withStyles(theme => ({
 }))(function Content({ classes, children, ...props }) { return <main id="main-content" className={classes.root} {...props}>{children}</main> })
 
 const Main = props => {
-  const { params, routes, route, renderNavigation, children, hideLoadingMask } = props
+  const { renderNavigation, headerContent, children, hideLoadingMask } = props
   // We want child's view's props
-  const childProps = children && React.isValidElement(children) ? children.props : props
-  const childRoutes = childProps.routes || routes || []
-  const childRoute = childProps.route || route || {}
   const [sidebarCollapsed, toggleSidebarCollapsed] = useToggle(false)
 
   useKeyPressEvent(']', toggleSidebarCollapsed)
@@ -144,12 +140,7 @@ const Main = props => {
       <MainColumn>
         <MainHeader>
           <HeaderContent>
-            <SettingsBreadcrumb
-              style={{ flex: 1 }}
-              params={params}
-              routes={childRoutes}
-              route={childRoute}
-            />
+            {headerContent}
             {/* <SettingsSearch routes={routes} router={router} params={params} /> */}
           </HeaderContent>
         </MainHeader>
@@ -173,9 +164,7 @@ const Main = props => {
 Main.propTypes = {
   children: PropTypes.node,
   renderNavigation: PropTypes.func,
-  route: PropTypes.object,
-  // router: PropTypes.object,
-  routes: PropTypes.array,
+  headerContent: PropTypes.node,
   hideLoadingMask: PropTypes.func.isRequired,
 }
 

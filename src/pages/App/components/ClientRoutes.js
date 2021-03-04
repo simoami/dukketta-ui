@@ -23,6 +23,11 @@ const ProjectPage = Loadable({
   loading: ComponentLoader,
 })
 
+const ReportOverviewPage = Loadable({
+  loader: () => import(/* webpackChunkName: "project" */ 'pages/projects/Reports/Overview'),
+  loading: ComponentLoader,
+})
+
 const FlowPage = Loadable({
   loader: () => import(/* webpackChunkName: "entity" */ 'pages/flows/Flow'),
   loading: ComponentLoader,
@@ -88,6 +93,7 @@ export const routes = [
     secured: true,
   },
   {
+    id: 'projects',
     name: 'Projects',
     path: '/projects',
     exact: true,
@@ -96,11 +102,20 @@ export const routes = [
     secured: true,
   },
   {
+    id: 'project',
     name: 'Project',
     path: '/projects/:projectId',
     exact: true,
     layout: ProjectLayout,
     component: ProjectPage,
+    secured: true,
+  },
+  {
+    name: 'Reports',
+    path: '/projects/:projectId/reports',
+    exact: true,
+    layout: ProjectLayout,
+    component: ReportOverviewPage,
     secured: true,
   },
   {

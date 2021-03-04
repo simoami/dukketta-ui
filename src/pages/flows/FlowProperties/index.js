@@ -18,7 +18,6 @@ import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
 import Button from 'components/Button'
 import CircularProgress from '@material-ui/core/CircularProgress'
-import Divider from '@material-ui/core/Divider'
 import Typography from '@material-ui/core/Typography'
 import MonthField from 'components/MonthField'
 import HelpIcon from 'components/HelpIcon'
@@ -151,136 +150,157 @@ const FlowProperties = ({ flow, busy, getFlowById, updateFlowById, flowStore }) 
   }
 
   return (
-    <Observer>{() => (
-      <Formik
-        initialValues={initialValues}
-        validationSchema={FlowPropertiesSchema()}
-        onSubmit={handleSubmit}
-      >
-        {({ dirty, isValid, isSubmitting, handleReset }) => (
-          <Form>
-            <div className={classes.root}>
-              <Grid container spacing={3} className={classes.content}>
-                <Grid item xs={12} md={6}>
-                  <Field name="name">
-                    {props => (
-                      <TextField
-                        fullWidth
-                        margin="none"
-                        label={<Trans i18nKey="common.labels.name" />}
-                        placeholder={t('common.instructions.provideName')}
-                        {...fieldToTextField(props)}
-                      />
-                    )}
-                  </Field>
-                </Grid>
-
-                <Grid item xs={12} md={6}>
-                  <Field name="description">
-                    {props => (
-                      <TextField
-                        fullWidth
-                        multiline
-                        rowsMax={4}
-                        margin="none"
-                        label={<Trans i18nKey="common.labels.description" />}
-                        placeholder={t('common.instructions.provideDescription')}
-                        {...fieldToTextField(props)}
-                      />
-                    )}
-                  </Field>
-                </Grid>
-
-                {stringDate && (
+    <Observer>
+      {() => (
+        <Formik
+          initialValues={initialValues}
+          validationSchema={FlowPropertiesSchema()}
+          onSubmit={handleSubmit}
+        >
+          {({ dirty, isValid, isSubmitting, handleReset }) => (
+            <Form>
+              <div className={classes.root}>
+                <Grid container spacing={3} className={classes.content}>
                   <Grid item xs={12} md={6}>
-                    <Field name="startOffset">
-                      {props => (
-                        <MonthField
+                    <Field name="name">
+                      {(props) => (
+                        <TextField
                           fullWidth
                           margin="none"
-                          label={<Trans i18nKey="common.labels.startPeriod" />}
-                          placeholder={t('common.instructions.provideStartPeriod')}
-                          {...fieldToMonthField(props, {
-                            getStringValue: getStringDate,
-                            getOffset,
-                          })}
+                          label={<Trans i18nKey="common.labels.name" />}
+                          placeholder={t('common.instructions.provideName')}
+                          {...fieldToTextField(props)}
                         />
                       )}
                     </Field>
                   </Grid>
-                )}
 
-                <Grid item xs={12}>
-                  <div className={classes.divider} />
-                  <Grid container spacing={3} alignItems="flex-end">
-                    {/* Row 1 */}
-                    <Grid item xs={12} className={classes.fsLabel}>
-                      <Typography variant="subtitle1" paragraph>
-                        <Trans i18nKey="flows.common.cashFlow.label" />
-                        <HelpIcon placement="right" text={<Trans i18nKey="flows.common.cashFlow.definition" />} />
-                      </Typography>
-                      <Chip label={<Trans i18nKey={`flows.common.cashFlow.${flow && flow.cashFlow}`} />} />
-                    </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Field name="description">
+                      {(props) => (
+                        <TextField
+                          fullWidth
+                          multiline
+                          rowsMax={4}
+                          margin="none"
+                          label={<Trans i18nKey="common.labels.description" />}
+                          placeholder={t('common.instructions.provideDescription')}
+                          {...fieldToTextField(props)}
+                        />
+                      )}
+                    </Field>
+                  </Grid>
 
-                    {/* Row 2 */}
-                    <Grid item xs={12} className={classes.fsLabel}>
-                      <Typography variant="subtitle1" paragraph>
-                        <Trans i18nKey="flows.common.balanceSheet.label" />
-                        <HelpIcon placement="right" text={<Trans i18nKey="flows.common.balanceSheet.definition" />} />
-                      </Typography>
-                      <div className={classes.path}>
-                        <Chip label={<Trans i18nKey={`flows.common.balanceSheet.${flow && flow.balanceSheet}`} />} />
-                        {bsSubcategoryLabel && (
-                          <NavigateNextIcon className={classes.separator} />
+                  {stringDate && (
+                    <Grid item xs={12} md={6}>
+                      <Field name="startOffset">
+                        {(props) => (
+                          <MonthField
+                            fullWidth
+                            margin="none"
+                            label={<Trans i18nKey="common.labels.startPeriod" />}
+                            placeholder={t('common.instructions.provideStartPeriod')}
+                            {...fieldToMonthField(props, {
+                              getStringValue: getStringDate,
+                              getOffset,
+                            })}
+                          />
                         )}
-                        {bsSubcategoryLabel && (
-                          <Chip label={bsSubcategoryLabel} />
-                        )}
-                      </div>
+                      </Field>
                     </Grid>
+                  )}
 
-                    {/* Row 3 */}
-                    <Grid item xs={12} className={classes.fsLabel}>
-                      <Typography variant="subtitle1" paragraph>
-                        <Trans i18nKey="flows.common.profitLoss.label" />
-                        <HelpIcon placement="right" text={<Trans i18nKey="flows.common.profitLoss.definition" />} />
-                      </Typography>
-                      <div className={classes.path}>
-                        <Chip label={<Trans i18nKey={`flows.common.profitLoss.${flow && flow.profitLoss}`} />} />
-                        {plSubcategoryLabel && (<NavigateNextIcon className={classes.separator} />)}
-                        {plSubcategoryLabel && (<Chip label={plSubcategoryLabel} />)}
-                      </div>
+                  <Grid item xs={12}>
+                    <div className={classes.divider} />
+                    <Grid container spacing={3} alignItems="flex-end">
+                      {/* Row 1 */}
+                      <Grid item xs={12} sm={4} className={classes.fsLabel}>
+                        <Typography variant="subtitle1" paragraph>
+                          <Trans i18nKey="flows.common.profitLoss.label" />
+                          <HelpIcon
+                            placement="right"
+                            text={<Trans i18nKey="flows.common.profitLoss.definition" />}
+                          />
+                        </Typography>
+                        <div className={classes.path}>
+                          <Chip
+                            label={
+                              <Trans
+                                i18nKey={`flows.common.profitLoss.${flow && flow.profitLoss}`}
+                              />
+                            }
+                          />
+                          {plSubcategoryLabel && <NavigateNextIcon className={classes.separator} />}
+                          {plSubcategoryLabel && <Chip label={plSubcategoryLabel} />}
+                        </div>
+                      </Grid>
+
+                      {/* Row 2 */}
+                      <Grid item xs={12} sm={4} className={classes.fsLabel}>
+                        <Typography variant="subtitle1" paragraph>
+                          <Trans i18nKey="flows.common.cashFlow.label" />
+                          <HelpIcon
+                            placement="right"
+                            text={<Trans i18nKey="flows.common.cashFlow.definition" />}
+                          />
+                        </Typography>
+                        <Chip
+                          label={
+                            <Trans i18nKey={`flows.common.cashFlow.${flow && flow.cashFlow}`} />
+                          }
+                        />
+                      </Grid>
+
+                      {/* Row 3 */}
+                      <Grid item xs={12} sm={4} className={classes.fsLabel}>
+                        <Typography variant="subtitle1" paragraph>
+                          <Trans i18nKey="flows.common.balanceSheet.label" />
+                          <HelpIcon
+                            placement="right"
+                            text={<Trans i18nKey="flows.common.balanceSheet.definition" />}
+                          />
+                        </Typography>
+                        <div className={classes.path}>
+                          <Chip
+                            label={
+                              <Trans
+                                i18nKey={`flows.common.balanceSheet.${flow && flow.balanceSheet}`}
+                              />
+                            }
+                          />
+                          {bsSubcategoryLabel && <NavigateNextIcon className={classes.separator} />}
+                          {bsSubcategoryLabel && <Chip label={bsSubcategoryLabel} />}
+                        </div>
+                      </Grid>
                     </Grid>
                   </Grid>
-                </Grid>
 
-                <Grid item xs={12} className={classes.actionBar}>
-                  <Button
-                    color="primary"
-                    onClick={handleReset}
-                    className={classes.button}
-                    disabled={!dirty || isSubmitting}
-                  >
-                    <Trans i18nKey="common.actions.reset" />
-                  </Button>
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    color="primary"
-                    className={classes.button}
-                    busy={isSubmitting}
-                    disabled={!isValid || !dirty}
-                  >
-                    <Trans i18nKey="common.actions.save" />
-                  </Button>
+                  <Grid item xs={12} className={classes.actionBar}>
+                    <Button
+                      color="primary"
+                      onClick={handleReset}
+                      className={classes.button}
+                      disabled={!dirty || isSubmitting}
+                    >
+                      <Trans i18nKey="common.actions.reset" />
+                    </Button>
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      color="primary"
+                      className={classes.button}
+                      busy={isSubmitting}
+                      disabled={!isValid || !dirty}
+                    >
+                      <Trans i18nKey="common.actions.save" />
+                    </Button>
+                  </Grid>
                 </Grid>
-              </Grid>
-            </div>
-            <Divider />
-          </Form>
-        )}
-      </Formik>
-    )}
+              </div>
+            </Form>
+          )}
+        </Formik>
+      )}
     </Observer>
   )
 }

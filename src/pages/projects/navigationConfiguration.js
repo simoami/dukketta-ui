@@ -18,8 +18,8 @@ const navigation = ({ t, project }) => {
         },
         {
           id: 'reports',
-          // path: `${pathPrefix}/${project?.id}/reports`,
-          path: `/reports/project/${project?.id}`,
+          path: `${pathPrefix}/${project?.id}/reports`,
+          // path: `/reports/project/${project?.id}`,
           title: t('Reports'),
           description: t('Access project reports'),
         },

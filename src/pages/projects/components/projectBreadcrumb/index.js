@@ -6,7 +6,7 @@ import { withStyles, makeStyles } from '@material-ui/core'
 import { BreadcrumbConsumer } from 'core/contexts/BreadcrumbContext'
 import Crumb from './crumbs/crumb'
 import Divider from './divider'
-import ApiKeyCrumb from './crumbs/ApiKeyCrumb'
+import ProjectCrumb from './crumbs/ProjectCrumb'
 
 // import OrganizationCrumb from 'app/views/settings/components/settingsBreadcrumb/organizationCrumb';
 // import ProjectCrumb from 'app/views/settings/components/settingsBreadcrumb/projectCrumb';
@@ -20,7 +20,7 @@ const MENUS = {
   // Organization: OrganizationCrumb,
   // Project: ProjectCrumb,
   // Team: TeamCrumb,
-  'api-key': ApiKeyCrumb,
+  project: ProjectCrumb,
 }
 
 const useStyles = makeStyles(theme => ({
@@ -30,7 +30,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const SettingsBreadcrumb = (props) => {
+const ProjectBreadcrumb = (props) => {
   const { className } = props
   const classes = useStyles()
   const params = useParams()
@@ -75,11 +75,11 @@ const SettingsBreadcrumb = (props) => {
   )
 }
 
-SettingsBreadcrumb.propTypes = {
+ProjectBreadcrumb.propTypes = {
   className: PropTypes.string,
 }
 
-export default SettingsBreadcrumb
+export default ProjectBreadcrumb
 
 // export default createReactClass({
 //   displayName: 'ConnectedSettingsBreadcrumb',

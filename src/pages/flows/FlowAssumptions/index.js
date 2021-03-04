@@ -21,10 +21,9 @@ import { Seasonality, SeasonalityChart } from './components/Seasonality'
 import LoanForm from './components/LoanForm'
 
 const useStyles = makeStyles(theme => ({
-  root: theme.mixins.gutters({
-    paddingTop: theme.spacing(2),
-    paddingBottom: theme.spacing(2),
-  }),
+  root: {
+    margin: theme.spacing(2, 0),
+  },
   actionBar: {
     marginTop: theme.spacing(1),
   },

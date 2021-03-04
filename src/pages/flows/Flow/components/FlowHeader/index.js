@@ -7,11 +7,10 @@ import Typography from '@material-ui/core/Typography'
 import FlowLabel from 'components/FlowLabel'
 import { Trans } from 'react-i18next'
 
-const styles = theme => ({
-  root: theme.mixins.gutters({
-    paddingTop: 12,
-    paddingBottom: 12,
-  }),
+const styles = (theme) => ({
+  root: {
+    marginBottom: theme.spacing(3),
+  },
   left: {
     flex: 1,
   },

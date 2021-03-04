@@ -8,7 +8,6 @@ import Loadable from '@react-loadable/revised'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 import CardHeader from '@material-ui/core/CardHeader'
-import Avatar from '@material-ui/core/Avatar'
 import Typography from '@material-ui/core/Typography'
 import green from '@material-ui/core/colors/green'
 import AddIcon from '@material-ui/icons/AddCircleOutline'
@@ -70,13 +69,12 @@ const useStyles = makeStyles((theme) => ({
     boxSizing: 'border-box',
     position: 'relative',
   },
-  content: theme.mixins.gutters({
-    paddingTop: 25,
-    paddingBottom: 25,
+  content: {
+    margin: theme.spacing(3, 0),
     // [theme.breakpoints.up('md')]: {
     //   // maxWidth: 700
     // }
-  }),
+  },
   buttonProgress: {
     position: 'absolute',
     top: '50%',
@@ -88,6 +86,9 @@ const useStyles = makeStyles((theme) => ({
     backgroundColor: green[400],
     width: 40,
     height: 40,
+  },
+  header: {
+    padding: 0,
   },
   // bcBox: {
   //   padding: theme.spacing(1, 2)
@@ -286,11 +287,12 @@ const Project = ({
         </Breadcrumbs> */}
 
               <CardHeader
-                avatar={
-                  <Avatar aria-label="avatar" className={classes.avatar}>
-                    P
-                  </Avatar>
-                }
+                // avatar={
+                //   <Avatar aria-label="avatar" className={classes.avatar}>
+                //     P
+                //   </Avatar>
+                // }
+                className={classes.header}
                 title={<Typography variant="h6">{project ? project.name : ''}</Typography>}
               />
 
