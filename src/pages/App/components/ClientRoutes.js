@@ -113,7 +113,7 @@ export const routes = [
   {
     name: 'Reports',
     path: '/projects/:projectId/reports',
-    exact: true,
+    // exact: true,
     layout: ProjectLayout,
     component: ReportOverviewPage,
     secured: true,
