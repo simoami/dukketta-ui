@@ -1,5 +1,5 @@
-import React, { Component, useCallback, useEffect } from 'react'
-import { inject, observer } from 'mobx-react'
+import React, { useCallback, useEffect } from 'react'
+import { inject } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
 import { Link, Redirect } from 'react-router-dom'
 // Components
@@ -73,7 +73,7 @@ const emptyStateProps = {
     <Button variant="outlined" color="primary" href="/projects">
       Back to Projects
     </Button>
-  )
+  ),
 }
 
 const ReportList = ({ classes, projects, busy, getAllProjects }) => {
