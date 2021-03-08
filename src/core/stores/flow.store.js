@@ -182,7 +182,7 @@ export default class FlowStore {
       this.setItem(item)
     }
     // make state change ahead of api to get fast visual feedback when toggling ui switch
-    this.groupStore.setGroupFlowStatus(data, enabled)
+    // this.groupStore.setGroupFlowStatus(data, enabled)
 
     try {
       const res = await FlowService.update(data.id, {
