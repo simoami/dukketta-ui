@@ -78,6 +78,37 @@ export default class ProjectStore {
     }
   }
 
+  @action.bound
+  async getByFlowId(flowId, options) {
+    this.busy = true
+    // this.item = null;
+    this.error = null
+
+    try {
+      const res = await ProjectService.getByFlowId(flowId, options)
+      const {
+        data: { project },
+      } = res
+      runInAction(() => {
+        this.busy = false
+        this.item = project
+        // const idx = this.items.findIndex(i => i.id === item.id);
+        // this.items[idx] = item;
+      })
+      return res.data
+    } catch (err) {
+      runInAction(() => {
+        this.busy = false
+        this.error = err
+        // const message = err.response.data.error || err.message;
+        // notifyError(message);
+      })
+      throw err
+    } finally {
+      runInAction(() => (this.busy = false))
+    }
+  }
+
   @action
   create = async item => {
     this.busy = true

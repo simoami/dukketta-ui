@@ -12,6 +12,14 @@ export function get(id, options = {}) {
   )
 }
 
+export function getByFlowId(flowId, options = {}) {
+  // TODO use options.force
+  return ApiService.getCached(
+    `/projects/by-flow/${flowId}`,
+    options
+  )
+}
+
 export function create(body) {
   return ApiService.post('/projects?include=entities&options=groups,flows,data', body)
 }
