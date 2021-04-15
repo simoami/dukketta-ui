@@ -25,6 +25,7 @@ import ReportConfigurePopover from 'components/ReportComponents/ReportConfigureP
 import PLProjectReport from '../reports/PLProjectReport'
 import CFProjectReport from '../reports/CFProjectReport'
 import BSProjectReport from '../reports/BSProjectReport'
+import { useEntities } from 'core/api/entities'
 
 const useStyles = makeStyles(theme => ({
   toolbar: {
@@ -93,8 +94,10 @@ const reportTypes = {
   bs: 'balanceSheet',
 }
 
-const ReportWrapper = ({ match, history, project, entities, getEntities, getSignedUrlForDownload }) => {
+const ReportWrapper = ({ match, history, project, getSignedUrlForDownload }) => {
   const classes = useStyles()
+
+  const { data: entities } = useEntities(project?.id)
 
   const [period, setPeriod] = useState('yearly')
   const [reportScope, setReportScope] = useState(null)
@@ -103,10 +106,6 @@ const ReportWrapper = ({ match, history, project, entities, getEntities, getSign
   const {
     params: { projectId, reportType },
   } = match
-
-  useEffect(() => {
-    getEntities(projectId)
-  }, [getEntities, projectId])
 
   const handleToggleFullScreen = useCallback(() => {
     setFullscreen(!fullscreen)
@@ -250,8 +249,6 @@ ReportWrapper.propTypes = {
 
 const mapStateToProps = stores => ({
   project: stores.projectStore.item,
-  getEntities: stores.entityStore.getAllByProjectId,
-  entities: stores.entityStore.items,
   getSignedUrlForDownload: stores.reportStore.getSignedUrlForDownload,
 })
 

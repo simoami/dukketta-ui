@@ -12,6 +12,7 @@ import DeleteIcon from '@material-ui/icons/Delete'
 import { IconButton } from '@material-ui/core'
 import Avatar from 'components/Avatar'
 import Badge from 'components/Badge'
+import { useRemoveMember } from 'core/api/projects'
 
 const useStyles = makeStyles(theme => ({
   avatarContainer: {
@@ -67,9 +68,11 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const MemberList = ({ project, profile, viewStore, getProjectById, removeMember, selectedItem, roleFilter = () => true, ...rest }) => {
+const MemberList = ({ project, profile, viewStore, selectedItem, roleFilter = () => true, ...rest }) => {
   const classes = useStyles()
   const userId = profile && profile.id
+  const { mutate: removeMember } = useRemoveMember()
+
   const getAvatarCell = useCallback((membership, userId) => {
     const isCurrentUser = userId === membership.user.id
     const { user: { name, profilePicture } } = membership
@@ -102,8 +105,7 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
 
   const handleRemoveMember = async () => {
     viewStore.toggleMemberContextMenu()
-    await removeMember(project, selectedItem.membershipId)
-    await getProjectById(project.id)
+    await removeMember({ id: project.id, membershipId: selectedItem.membershipId })
   }
 
   return (
@@ -111,23 +113,24 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
       {() => (
         <>
           <div className={classes.table} aria-label="project collaborators" {...rest}>
-            {project &&
-                project.projectMemberships.filter(roleFilter).map(membership => (
-                  <div className={classes.row} key={membership.id}>
-                    <div className={classes.nameCell}>
-                      {getAvatarCell(membership, userId)}
-                    </div>
-                    <div className={classes.actionCell}>
-                      {!membership.isOwner
-                        ? (
-                          <IconButton onClick={handleMemberContextMenu(membership)}>
-                            <MoreVertIcon />
-                          </IconButton>
-                        )
-                        : null}
-                    </div>
+            {project
+              ? project.projectMemberships.filter(roleFilter).map(membership => (
+                <div className={classes.row} key={membership.id}>
+                  <div className={classes.nameCell}>
+                    {getAvatarCell(membership, userId)}
                   </div>
-                ))}
+                  <div className={classes.actionCell}>
+                    {!membership.isOwner
+                      ? (
+                        <IconButton onClick={handleMemberContextMenu(membership)}>
+                          <MoreVertIcon />
+                        </IconButton>
+                      )
+                      : null}
+                  </div>
+                </div>
+              ))
+              : null}
           </div>
           <Menu
             MenuListProps={{ disablePadding: true, dense: true }}
@@ -151,20 +154,14 @@ const MemberList = ({ project, profile, viewStore, getProjectById, removeMember,
 
 MemberList.propTypes = {
   profile: PropTypes.object,
-  project: PropTypes.object,
   selectedItem: PropTypes.object,
   roleFilter: PropTypes.func,
-  getProjectById: PropTypes.func.isRequired,
-  removeMember: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
   profile: stores.userStore.profile,
-  project: stores.projectStore.item,
   selectedItem: stores.viewStore.selected,
-  getProjectById: stores.projectStore.getById,
-  removeMember: stores.projectStore.removeMember,
   viewStore: stores.viewStore,
 })
 

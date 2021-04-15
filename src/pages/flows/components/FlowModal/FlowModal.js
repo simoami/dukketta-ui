@@ -9,6 +9,7 @@ import DialogTitle from '@material-ui/core/DialogTitle'
 import DialogContent from '@material-ui/core/DialogContent'
 import DialogActions from '@material-ui/core/DialogActions'
 import { notifyError } from 'components/Notifications'
+import { useCreateFlow } from 'core/api/flows'
 import FlowTemplate from './steps/FlowTemplate'
 import FlowSummary from './steps/FlowSummary'
 import FlowSettings from './steps/FlowSettings'
@@ -20,13 +21,13 @@ let openFn
 const FlowModal = ({
   viewStore,
   flowPresetStore,
-  createFlow,
   ...props
 }) => {
   const [open, setOpen] = useState(false)
   const confirmFn = useRef(null)
   const projectIdRef = useRef(null)
   const groupIdRef = useRef(null)
+  const { mutate: createFlow } = useCreateFlow()
 
   const handleClose = useCallback(() => {
     setOpen(false)
@@ -59,9 +60,9 @@ const FlowModal = ({
 
   const handleSubmit = useCallback(async (values, { setSubmitting }) => {
     try {
-      const entity = await createFlow(values.flow)
+      const flow = await createFlow({ flow: values.flow, projectId: projectIdRef.current })
       setOpen(false)
-      typeof confirmFn.current === 'function' && confirmFn.current(entity)
+      typeof confirmFn.current === 'function' && confirmFn.current(flow)
     } catch (err) {
       notifyError(extractError(err))
       throw err
@@ -115,7 +116,11 @@ const FlowModal = ({
               ]}
             >
               {({ values, setFieldValue }) => (
-                <FlowSettings values={values} setFieldValue={setFieldValue} />
+                <FlowSettings
+                  projectId={projectIdRef.current}
+                  values={values}
+                  setFieldValue={setFieldValue}
+                />
               )}
             </WizardStep>
 
@@ -135,7 +140,6 @@ export function open({ projectId, groupId, onConfirm }) {
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  createFlow: stores.flowStore.create,
   flowPresetStore: stores.flowPresetStore,
 })
 

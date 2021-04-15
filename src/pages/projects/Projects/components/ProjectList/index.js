@@ -43,8 +43,4 @@ ProjectList.propTypes = {
   viewMode: PropTypes.oneOf(['list', 'grid']),
 }
 
-const mapStateToProps = stores => ({
-  projects: stores.projectStore.items,
-})
-
-export default compose(inject(mapStateToProps))(ProjectList)
+export default ProjectList

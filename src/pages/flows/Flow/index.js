@@ -1,8 +1,8 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/core/styles'
-import { Route } from 'react-router-dom'
+import { Route, useParams } from 'react-router-dom'
 import { compose } from 'recompose'
 // Components
 import Loadable from '@react-loadable/revised'
@@ -14,7 +14,7 @@ import ComponentLoader from 'components/ComponentLoader'
 import ErrorBoundary from 'components/ErrorBoundary'
 import CreateFlowGroupDialog from 'components/Dialogs/CreateFlowGroupDialog'
 import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
-import { withProject } from 'core/providers/project'
+import { useFlow } from 'core/api/flows'
 
 const FlowProperties = Loadable({
   loader: () =>
@@ -91,14 +91,12 @@ const useStyles = makeStyles(theme => ({
 
 const ROUTE_FLOW = '/flows/:flowId'
 
-const Flow = ({ flow, selectedItem, getProject }) => {
+const Flow = ({ selectedItem }) => {
   const classes = useStyles()
-  const entityId = flow?.group?.entityId
-  const projectId = flow?.group?.entity?.projectId
+  const { flowId } = useParams()
+  const { data: flow } = useFlow(flowId)
 
-  const handlePostCreateEntity = useCallback(() => {
-    getProject(projectId)
-  }, [getProject, projectId])
+  const entityId = flow?.group?.entityId
 
   return (
     <Observer>
@@ -132,15 +130,8 @@ const Flow = ({ flow, selectedItem, getProject }) => {
           </Content>
 
           <CreateFlowGroupDialog />
-          <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
-          <EntityModal
-            key={`entity-modal-${selectedItem && selectedItem.id}`}
-            fullWidth
-            entity={selectedItem}
-            projectId={projectId}
-            onSubmit={handlePostCreateEntity}
-          />
-
+          <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} projectId={flow?.group?.entity?.projectId} />
+          <EntityModal fullWidth />
           <FlowModal fullWidth />
         </div>
       )}
@@ -149,22 +140,17 @@ const Flow = ({ flow, selectedItem, getProject }) => {
 }
 
 Flow.propTypes = {
-  flow: PropTypes.object,
-  getProject: PropTypes.func.isRequired,
   selectedItem: PropTypes.object,
-  match: PropTypes.object,
-  getProjectById: PropTypes.func.isRequired,
-  viewStore: PropTypes.object.isRequired,
+}
+
+export function open({ entityId, projectId, onConfirm }) {
+  openFn({ entityId, projectId, onConfirm })
 }
 
 const mapStateToProps = stores => ({
-  flow: stores.flowStore.item,
   selectedItem: stores.viewStore.selected,
-  getProjectById: stores.projectStore.getById,
-  viewStore: stores.viewStore,
 })
 
 export default compose(
   inject(mapStateToProps),
-  withProject
 )(Flow)

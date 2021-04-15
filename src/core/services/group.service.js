@@ -22,9 +22,6 @@ export function destroy(id) {
   return ApiService.delete(`/groups/${id}`)
 }
 
-export function rearrange(id, fromIndex, toIndex) {
-  return ApiService.put(`/groups/${id}/rearrange`, {
-    fromIndex,
-    toIndex,
-  })
+export function rearrange(id, entityId, position) {
+  return ApiService.put(`/groups/${id}/rearrange?position=${position}&entityId=${entityId}`)
 }

@@ -1,7 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import withOrganization from 'core/helpers/hoc/withOrganization'
-import { withProject } from 'core/providers/project'
 import { useTranslation } from 'react-i18next'
 import { compose } from 'recompose'
 import InnerProjectNavigation from './components/projectNavigation'
@@ -30,5 +29,4 @@ ProjectNavigation.propTypes = {
 
 export default compose(
   withOrganization,
-  withProject
 )(ProjectNavigation)

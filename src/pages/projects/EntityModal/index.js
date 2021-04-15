@@ -21,6 +21,7 @@ import Typography from '@material-ui/core/Typography'
 import Button from 'components/Button'
 import { notifyError } from 'components/Notifications'
 import { extractError } from 'core/helpers/common'
+import { useCreateEntity, useUpdateEntity } from 'core/api/entities'
 
 const useStyles = makeStyles(theme => ({
   radioRow: {
@@ -35,27 +36,33 @@ const useStyles = makeStyles(theme => ({
 let openFn
 
 const EntityModal = ({
-  entity,
   viewStore,
-  createEntity,
-  updateEntity,
   ...props
 }) => {
   const classes = useStyles()
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
-
   const [open, setOpen] = useState(false)
   const confirmFn = useRef(null)
   const projectIdRef = useRef(null)
+  const entityRef = useRef(null)
+  const { mutate: createEntity } = useCreateEntity()
+  const { mutate: updateEntity } = useUpdateEntity()
+
+  const isNew = !entityRef.current?.id
+  const initialValues = useMemo(
+    () => EntitySchema().cast(entityRef.current || { projectId: projectIdRef.current || '' }),
+    [entityRef.current, projectIdRef.current]
+  )
 
   const handleClose = useCallback(() => {
     setOpen(false)
     confirmFn.current = null
   }, [])
 
-  const openModal = useCallback(({ projectId, onConfirm }) => {
+  const openModal = useCallback(({ projectId, entity, onConfirm }) => {
     setOpen(true)
     projectIdRef.current = projectId
+    entityRef.current = entity
     confirmFn.current = onConfirm
   }, [])
 
@@ -75,12 +82,6 @@ const EntityModal = ({
       setSubmitting(false)
     }
   }, [createEntity, updateEntity])
-
-  const initialValues = useMemo(() => EntitySchema().cast(
-    entity || { projectId: projectIdRef?.current || '' }
-  ), [entity, projectIdRef])
-
-  const isNew = !entity || !entity.id
 
   return (
     <Observer>
@@ -190,19 +191,14 @@ const EntityModal = ({
 }
 
 EntityModal.propTypes = {
-  entity: PropTypes.object,
   viewStore: PropTypes.object.isRequired,
-  createEntity: PropTypes.func.isRequired,
-  updateEntity: PropTypes.func.isRequired,
 }
 
-export function open({ projectId, onConfirm }) {
-  openFn({ projectId, onConfirm })
+export function open({ projectId, entity, onConfirm }) {
+  openFn({ projectId, entity, onConfirm })
 }
 
 const mapStateToProps = stores => ({
-  createEntity: stores.entityStore.create,
-  updateEntity: stores.entityStore.update,
   viewStore: stores.viewStore,
 })
 

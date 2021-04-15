@@ -1,14 +1,40 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { inject, observer } from 'mobx-react'
-import { compose } from 'recompose'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import FieldDialog from 'components/FieldDialog'
+import { useDuplicateFlow } from 'core/api/flows'
 
-const DuplicateFlowDialog = ({ viewStore, duplicateFlow, flowId, ...props }) => {
-  const onConfirm = (name) => {
-    duplicateFlow(flowId, { name })
-      .then(viewStore.toggleDuplicateFlowDialog)
-  }
+let openFn
+
+const DuplicateFlowDialog = ({ viewStore, ...props }) => {
+  const [open, setOpen] = useState(false)
+  const confirmFn = useRef(null)
+  const flowRef = useRef(null)
+  const projectIdRef = useRef(null)
+  const { mutate: duplicateFlow } = useDuplicateFlow()
+
+  const handleConfirmFn = useCallback(
+    (name) => {
+      setOpen(false)
+      duplicateFlow({ flowId: flowRef.current.id, projectId: projectIdRef.current, name })
+      typeof confirmFn.current === 'function' && confirmFn.current(name)
+    },
+    [flowRef, projectIdRef, duplicateFlow]
+  )
+
+  const handleClose = useCallback(() => {
+    setOpen(false)
+    confirmFn.current = null
+  }, [])
+
+  const openDialog = useCallback(({ flow, projectId, onConfirm }) => {
+    setOpen(true)
+    flowRef.current = flow
+    projectIdRef.current = projectId
+    confirmFn.current = onConfirm
+  }, [])
+
+  useEffect(() => {
+    openFn = openDialog
+  }, [openDialog])
 
   return (
     <FieldDialog
@@ -16,27 +42,17 @@ const DuplicateFlowDialog = ({ viewStore, duplicateFlow, flowId, ...props }) => 
       confirmLabel="Duplicate"
       fullWidth
       maxWidth="xs"
-      fieldValue={`${viewStore.selectedName} copy`}
-      open={viewStore.isDuplicateFlowDialogShown}
-      onConfirm={onConfirm}
-      onClose={viewStore.toggleDuplicateFlowDialog}
+      fieldValue={`${flowRef.current?.name} copy`}
+      onConfirm={handleConfirmFn}
+      onClose={handleClose}
+      open={open}
       {...props}
     />
   )
 }
 
-DuplicateFlowDialog.propTypes = {
-  viewStore: PropTypes.object.isRequired,
-  duplicateFlow: PropTypes.func.isRequired,
-  flowId: PropTypes.string,
+export function open({ flow, projectId, onConfirm }) {
+  openFn({ flow, projectId, onConfirm })
 }
 
-const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
-  duplicateFlow: stores.flowStore.duplicateById,
-})
-
-export default compose(
-  inject(mapStateToProps),
-  observer
-)(DuplicateFlowDialog)
+export default DuplicateFlowDialog

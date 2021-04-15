@@ -23,10 +23,14 @@ import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
 import SidebarSection from 'layouts/components/Sidebar/components/SidebarSection'
 import EmptyInboxImage from 'components/SvgIcons/EmptyStates/EmptyInbox'
 import EmptyState from 'components/EmptyState'
-import { withProject } from 'core/providers/project'
 import { open as openCreateGroupDialog } from 'components/Dialogs/CreateFlowGroupDialog'
 import { open as openCreateEntityModal } from 'pages/projects/EntityModal'
 import { open as openCreateFlowModal } from 'pages/flows/components/FlowModal/FlowModal'
+import { useProject } from 'core/api/projects'
+import { useDeleteEntity, useUpdateEntity } from 'core/api/entities'
+import { DragDropContext } from 'react-beautiful-dnd'
+import { useRearrangeGroup } from 'core/api/groups'
+import { useRearrangeFlow } from 'core/api/flows'
 import GroupList from './GroupList'
 
 const AdapterNavLink = React.forwardRef((props, ref) => (
@@ -112,8 +116,15 @@ const styles = (theme) => ({
 })
 
 const EntityList = ({
-  classes, project, showControls, selectedItem, getProject, deleteEntity, updateEntity, viewStore, busy,
+  classes, projectId, showControls, selectedItem, viewStore,
 }) => {
+  const { data: project } = useProject(projectId)
+  const { mutate: updateEntity, isLoading: isUpdating } = useUpdateEntity()
+  const { mutate: deleteEntity, isLoading: isDeleting } = useDeleteEntity()
+  const { mutate: rearrangeGroup } = useRearrangeGroup()
+  const { mutate: rearrangeFlow } = useRearrangeFlow()
+
+  const busy = isUpdating || isDeleting
   const entities = project?.entities || []
   const hasEntities = entities.length > 0
   const [entitiesCollapsed, setEntitiesCollapsed] = useState(new Set())
@@ -129,11 +140,13 @@ const EntityList = ({
   const handleAddEntity = useCallback(project => () => {
     openCreateEntityModal({
       projectId: project?.id,
+      entity: selectedItem,
       onConfirm: async () => {
-        await getProject(project.id)
+        // TODO refresh project directly in react query
+        // await getProject(project.id)
       },
     })
-  }, [getProject])
+  }, [selectedItem])
 
   const handleRenameEntity = useCallback(() => {
     viewStore.toggleEntityContextMenu()
@@ -144,12 +157,14 @@ const EntityList = ({
         const data = {
           id: selectedItem.id,
           name,
+          projectId: selectedItem.projectId,
         }
         await updateEntity(data)
-        await getProject(project.id)
+        // TODO refresh project directly in react query
+        // await getProject(project.id)
       },
     })
-  }, [project, getProject, selectedItem, updateEntity, viewStore])
+  }, [selectedItem, updateEntity, viewStore])
 
   const handleShowEntityMenu = useCallback(entity => event => {
     viewStore.setSelected(entity)
@@ -164,25 +179,64 @@ const EntityList = ({
       destructive: true,
       onConfirm: async () => {
         await deleteEntity(selectedItem)
-        await getProject(project.id)
+        // TODO refresh project directly in react query
+        // await getProject(project.id)
       },
     })
-  }, [project, deleteEntity, getProject, selectedItem, viewStore])
+  }, [deleteEntity, selectedItem, viewStore])
 
   const handleAddFlow = useCallback(entity => () => {
     openCreateFlowModal({
       projectId: project?.id,
       onConfirm: async () => {
-        await getProject(project.id)
+        // TODO refresh project directly in react query
+        // await getProject(project.id)
       },
     })
-  }, [project, getProject])
+  }, [project])
 
   const handleAddGroup = useCallback(
     entity => () => {
-      openCreateGroupDialog({ entityId: entity.id, onConfirm: () => getProject(project.id) })
+      openCreateGroupDialog({
+        projectId: entity.projectId,
+        entityId: entity.id,
+      })
     },
-    [project, getProject]
+    []
+  )
+
+  const handleDragEnd = useCallback(
+    (result) => {
+      // dropped outside the list
+      if (!result.destination) {
+        return
+      }
+      const {
+        source: { index: oldIndex, droppableId: oldParentId },
+        destination: { index: newIndex, droppableId: newParentId },
+        draggableId,
+      } = result
+
+      if (oldIndex !== newIndex || oldParentId !== newParentId) {
+        if (result.type === 'FLOWGROUP') {
+          rearrangeGroup({
+            groupId: draggableId,
+            entityId: newParentId,
+            projectId: project?.id,
+            position: newIndex,
+          })
+        } else if (result.type === 'FLOW') {
+          rearrangeFlow({
+            flowId: draggableId,
+            oldIndex,
+            newIndex,
+            fromGroupId: oldParentId,
+            toGroupId: newParentId,
+          })
+        }
+      }
+    },
+    [project, rearrangeGroup, rearrangeFlow]
   )
 
   const entityActions = project => ([
@@ -220,48 +274,50 @@ const EntityList = ({
     <Observer>
       {() => (
         <>
-          {hasEntities ? (
-            <List disablePadding>
-              {entities.map((entity, index) => (
-                <Fragment key={`entity-${index}`}>
-                  <SidebarRow
-                    // size="small"
-                    primary={entity.name}
-                    icon={BusinessIcon}
-                    button
-                    onClick={handleToggleEntity(entity)}
-                    action={{
-                      icon: MoreVertIcon,
-                      className: 'show-on-hover',
-                      tooltip: 'Options',
-                      onClick: handleShowEntityMenu(entity),
-                    }}
-                  />
-                  <Collapse in={!entitiesCollapsed.has(entity.id)} timeout="auto" unmountOnExit>
-                    <SidebarSection
-                      title=" "
-                      showActionsOnHover
-                      disableGutters
-                      className={classes.flowSection}
-                    >
-                      <GroupList pressDelay={200} entity={entity} />
-                      <Collapse in={showControls} timeout="auto" unmountOnExit>
-                        <ActionBar
-                          actions={
-                            entity?.groups?.length
-                              ? [...groupActions(entity), ...flowActions(entity)]
-                              : groupActions(entity)
-                          }
-                        />
-                      </Collapse>
-                    </SidebarSection>
-                  </Collapse>
-                </Fragment>
-              ))}
-            </List>
-          ) : !busy ? (
-            <EmptyState {...emptyStateProps} />
-          ) : null}
+          <DragDropContext onDragEnd={handleDragEnd}>
+            {hasEntities ? (
+              <List disablePadding>
+                {entities.map((entity, index) => (
+                  <Fragment key={`entity-${index}`}>
+                    <SidebarRow
+                      // size="small"
+                      primary={entity.name}
+                      icon={BusinessIcon}
+                      button
+                      onClick={handleToggleEntity(entity)}
+                      action={{
+                        icon: MoreVertIcon,
+                        className: 'show-on-hover',
+                        tooltip: 'Options',
+                        onClick: handleShowEntityMenu(entity),
+                      }}
+                    />
+                    <Collapse in={!entitiesCollapsed.has(entity.id)} timeout="auto" unmountOnExit>
+                      <SidebarSection
+                        title=" "
+                        showActionsOnHover
+                        disableGutters
+                        className={classes.flowSection}
+                      >
+                        <GroupList pressDelay={200} entity={entity} />
+                        <Collapse in={showControls} timeout="auto" unmountOnExit>
+                          <ActionBar
+                            actions={
+                              entity?.groups?.length
+                                ? [...groupActions(entity), ...flowActions(entity)]
+                                : groupActions(entity)
+                            }
+                          />
+                        </Collapse>
+                      </SidebarSection>
+                    </Collapse>
+                  </Fragment>
+                ))}
+              </List>
+            ) : !busy ? (
+              <EmptyState {...emptyStateProps} />
+            ) : null}
+          </DragDropContext>
           <Collapse in={showControls} timeout="auto" unmountOnExit>
             <ActionBar actions={entityActions(project)} />
           </Collapse>
@@ -292,27 +348,18 @@ const EntityList = ({
 
 EntityList.propTypes = {
   classes: PropTypes.object.isRequired,
-  project: PropTypes.object,
-  getProject: PropTypes.func.isRequired,
+  projectId: PropTypes.string,
   showControls: PropTypes.bool,
-  busy: PropTypes.bool,
   viewStore: PropTypes.object,
   selectedItem: PropTypes.object,
-  deleteEntity: PropTypes.func.isRequired,
-  updateEntity: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
-  entities: stores.entityStore.items,
-  busy: stores.entityStore.busy,
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
-  deleteEntity: stores.entityStore.destroy,
-  updateEntity: stores.entityStore.update,
 })
 
 export default compose(
   withStyles(styles),
   inject(mapStateToProps),
-  withProject,
 )(EntityList)

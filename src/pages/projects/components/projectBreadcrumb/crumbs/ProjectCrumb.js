@@ -1,11 +1,10 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { compose } from 'recompose'
-import { inject } from 'mobx-react'
-import { withProject } from 'core/providers/project'
+import { useProject } from 'core/api/projects'
 import Crumb from './crumb'
 
-const ProjectCrumb = ({ project, params }) => {
+const ProjectCrumb = ({ params }) => {
+  const { data: project } = useProject(params?.projectId)
   return (
     <Crumb>
       {project?.name || 'Project'}
@@ -14,10 +13,7 @@ const ProjectCrumb = ({ project, params }) => {
 }
 
 ProjectCrumb.propTypes = {
-  project: PropTypes.object,
+  params: PropTypes.object,
 }
 
-const mapStateToProps = stores => ({
-  // apiKey: stores.apiKeyStore.item,
-})
-export default compose(inject(mapStateToProps), withProject)(ProjectCrumb)
+export default ProjectCrumb

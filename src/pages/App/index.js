@@ -6,6 +6,8 @@ import {
 import { compose } from 'recompose'
 import { Helmet } from 'react-helmet'
 import { inject, Observer } from 'mobx-react'
+import { QueryClient, QueryClientProvider } from 'react-query'
+import { ReactQueryDevtools } from 'react-query/devtools'
 import { getSubdomain } from 'core/helpers/common'
 import Notifications from 'components/Notifications'
 import ConfirmationDialog from 'components/ConfirmationDialog'
@@ -29,6 +31,8 @@ const NotFoundPage = Loadable({
   loading: ComponentLoader,
 })
 
+const queryClient = new QueryClient()
+
 const App = ({ loggedIn, getProfile }) => {
   const subdomain = getSubdomain()
   const isClientPage = subdomain !== 'app'
@@ -48,37 +52,44 @@ const App = ({ loggedIn, getProfile }) => {
         <Router>
           <BreadcrumbProvider routes={routes}>
             <ProjectProvider>
-              <Helmet title={String(title)} />
-              {isClientPage
-                ? (
+              <QueryClientProvider client={queryClient}>
+                <Helmet title={String(title)} />
+                {isClientPage ? (
                   <AccountGate>
                     <Switch>
-                      {redirects.map((redirect, idx) => <Redirect key={idx} {...redirect} />)}
-                      {routes.map(route => route.secured
-                        ? <Authenticated key={route.name} {...route} />
-                        : <RouteWithLayout key={route.name} {...route} />)}
-                      <RouteWithLayout
-                        layout={WideLayout}
-                        component={NotFoundPage}
-                      />
+                      {redirects.map((redirect, idx) => (
+                        <Redirect key={idx} {...redirect} />
+                      ))}
+                      {routes.map((route) =>
+                        route.secured ? (
+                          <Authenticated key={route.name} {...route} />
+                        ) : (
+                          <RouteWithLayout key={route.name} {...route} />
+                        )
+                      )}
+                      <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
                     </Switch>
                   </AccountGate>
-                )
-                : (
+                ) : (
                   <Switch>
-                    {redirects.map((redirect, idx) => <Redirect key={idx} {...redirect} />)}
-                    {routes.map(route => route.secured
-                      ? <Authenticated key={route.name} {...route} />
-                      : <RouteWithLayout key={route.name} {...route} />)}
-                    <RouteWithLayout
-                      layout={WideLayout}
-                      component={NotFoundPage}
-                    />
+                    {redirects.map((redirect, idx) => (
+                      <Redirect key={idx} {...redirect} />
+                    ))}
+                    {routes.map((route) =>
+                      route.secured ? (
+                        <Authenticated key={route.name} {...route} />
+                      ) : (
+                        <RouteWithLayout key={route.name} {...route} />
+                      )
+                    )}
+                    <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
                   </Switch>
                 )}
-              <ConfirmationDialog />
-              <RenameDialog />
-              <Notifications />
+                <ConfirmationDialog />
+                <RenameDialog />
+                <Notifications />
+                <ReactQueryDevtools initialIsOpen={false} />
+              </QueryClientProvider>
             </ProjectProvider>
           </BreadcrumbProvider>
         </Router>

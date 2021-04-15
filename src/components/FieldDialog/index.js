@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { Field, Form, Formik } from 'formik'
@@ -26,10 +26,20 @@ const FieldDialog = ({
 }) => {
   const initialValues = { value: fieldValue }
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
-  const handleSubmit = (values, { setSubmitting }) => {
+  const handleSubmit = useCallback((values, { setSubmitting }) => {
     onConfirm && onConfirm(values.value)
     setSubmitting(false)
-  }
+  }, [onConfirm])
+  const validate = useCallback(
+    (values) => {
+      const errors = {}
+      if (!values.value) {
+        errors.value = 'Required'
+      }
+      return errors
+    },
+    []
+  )
 
   return (
     <Dialog
@@ -41,7 +51,7 @@ const FieldDialog = ({
       aria-describedby="alert-dialog-description"
       {...props}
     >
-      <Formik initialValues={initialValues} onSubmit={handleSubmit}>
+      <Formik initialValues={initialValues} validate={validate} onSubmit={handleSubmit}>
         {({ isValid, dirty, isSubmitting }) => (
           <Form>
             <DialogTitle>{title}</DialogTitle>
@@ -74,7 +84,7 @@ const FieldDialog = ({
                 type="submit"
                 variant="contained"
                 color="primary"
-                disabled={!isValid || !dirty || isSubmitting}
+                disabled={!isValid || isSubmitting}
               >
                 {confirmLabel}
               </Button>

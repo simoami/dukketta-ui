@@ -457,7 +457,6 @@ SeasonalityTable.propTypes = {
 }
 
 const mapStateToProps = stores => ({
-  flow: stores.flowStore.item,
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
 })

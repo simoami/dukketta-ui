@@ -6,7 +6,6 @@ import MemberStore from './member.store'
 import DashboardStore from './dashboard.store'
 import ProjectStore from './project.store'
 import ProjectTemplateStore from './project-template.store'
-import EntityStore from './entity.store'
 import GroupStore from './group.store'
 import FlowStore from './flow.store'
 import FlowPresetStore from './flow-preset.store'
@@ -27,7 +26,6 @@ export const authStore = new AuthStore(userStore)
 export const dashboardStore = new DashboardStore(authStore)
 export const projectStore = new ProjectStore()
 export const projectTemplateStore = new ProjectTemplateStore()
-export const entityStore = new EntityStore(projectStore)
 export const groupStore = new GroupStore()
 export const flowStore = new FlowStore(
   groupStore,

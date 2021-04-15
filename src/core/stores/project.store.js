@@ -1,5 +1,5 @@
 import { observable, action, computed, runInAction } from 'mobx'
-import { ProjectService, EntityService } from 'core/services'
+import { ProjectService } from 'core/services'
 import { notifyInfo, notifyError } from 'components/Notifications'
 import { extractError } from '../helpers/common'
 
@@ -11,11 +11,6 @@ export default class ProjectStore {
 
   @computed get itemName() {
     return this.item && this.item.name
-  }
-
-  @action.bound
-  setActive(item) {
-    this.item = item
   }
 
   @action.bound
@@ -214,53 +209,34 @@ export default class ProjectStore {
     }
   };
 
-  @action
-  deleteProjectEntity = async item => {
-    this.busy = true
-    this.error = null
+  // @action.bound
+  // addEntityToProjects(item) {
+  //   const projectId = item.projectId
+  //   const project = this.items.find(p => p.id === projectId)
+  //   if (project) {
+  //     project.entities = (project.entities || []).concat(item)
+  //   }
+  // }
 
-    try {
-      await EntityService.destroy(item.id)
-      this.removeEntityFromProjects(item)
-      notifyInfo(`Entity "${item.name}" successfully deleted`)
-      return item
-    } catch (err) {
-      runInAction(() => (this.error = err))
-      notifyError(extractError(err))
-      throw err
-    } finally {
-      runInAction(() => (this.busy = false))
-    }
-  };
+  // @action.bound
+  // updateEntityInProjects(item) {
+  //   const projectId = item.projectId
+  //   const project = this.items.find(p => p.id === projectId)
+  //   if (project) {
+  //     const idx = project.entities.findIndex(i => i.id === item.id)
+  //     project.entities[idx] = item
+  //   }
+  // }
 
-  @action.bound
-  addEntityToProjects(item) {
-    const projectId = item.projectId
-    const project = this.items.find(p => p.id === projectId)
-    if (project) {
-      project.entities = (project.entities || []).concat(item)
-    }
-  }
-
-  @action.bound
-  updateEntityInProjects(item) {
-    const projectId = item.projectId
-    const project = this.items.find(p => p.id === projectId)
-    if (project) {
-      const idx = project.entities.findIndex(i => i.id === item.id)
-      project.entities[idx] = item
-    }
-  }
-
-  @action.bound
-  removeEntityFromProjects(item) {
-    const entityId = item.id
-    const projectId = item.projectId
-    const project = this.items.find(p => p.id === projectId)
-    if (project) {
-      project.entities.replace(project.entities.filter(e => e.id !== entityId))
-    }
-  }
+  // @action.bound
+  // removeEntityFromProjects(item) {
+  //   const entityId = item.id
+  //   const projectId = item.projectId
+  //   const project = this.items.find(p => p.id === projectId)
+  //   if (project) {
+  //     project.entities.replace(project.entities.filter(e => e.id !== entityId))
+  //   }
+  // }
 
   @action
   addMembers = async (project, members) => {

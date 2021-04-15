@@ -7,8 +7,7 @@ import Typography from '@material-ui/core/Typography'
 import Divider from '@material-ui/core/Divider'
 import FormLabel from '@material-ui/core/FormLabel'
 import FlowLabel from 'components/FlowLabel'
-import { compose } from 'recompose'
-import { inject, Observer } from 'mobx-react'
+import { Observer } from 'mobx-react'
 import { Trans } from 'react-i18next'
 
 const useStyles = makeStyles(() => ({
@@ -21,7 +20,8 @@ const useStyles = makeStyles(() => ({
   },
 }))
 
-const FlowSummary = ({ values, groups }) => {
+const FlowSummary = ({ values, groups = [] }) => {
+  // TODO Populate groups
   const classes = useStyles()
   const { flow, template, selectedPreset } = values
   const getSelectedGroupName = id => {
@@ -103,8 +103,4 @@ FlowSummary.propTypes = {
   groups: PropTypes.array.isRequired,
 }
 
-const mapStateToProps = stores => ({
-  groups: stores.groupStore.items,
-})
-
-export default compose(inject(mapStateToProps))(FlowSummary)
+export default FlowSummary
