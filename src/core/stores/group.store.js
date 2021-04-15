@@ -1,6 +1,5 @@
 import { observable, action, computed, runInAction } from 'mobx'
 import { GroupService, FlowService } from 'core/services'
-import { toJson } from 'core/helpers/common'
 import { notifyInfo, notifyError } from 'components/Notifications'
 import { extractError } from '../helpers/common'
 
@@ -13,56 +12,6 @@ export default class GroupStore {
   @computed get itemName() {
     return this.item && this.item.name
   }
-
-  @action
-  setActive(item) {
-    this.item = item
-  }
-
-  @action
-  getAll = async entityId => {
-    this.items = []
-    this.busy = true
-    this.error = null
-    try {
-      const res = await GroupService.list(entityId, {
-        sort: 'createdAt',
-      })
-      const {
-        data: { groups },
-      } = res
-      runInAction(() => (this.items = groups))
-      return groups
-    } catch (err) {
-      runInAction(() => (this.error = err))
-      // notifyError(extractError(err));
-      throw err
-    } finally {
-      runInAction(() => (this.busy = false))
-    }
-  };
-
-  @action
-  getById = async id => {
-    this.item = null
-    this.busy = true
-    this.error = null
-
-    try {
-      const res = await GroupService.get(id)
-      const {
-        data: { group },
-      } = res
-      runInAction(() => (this.item = group))
-      return group
-    } catch (err) {
-      runInAction(() => (this.error = err))
-      // notifyError(extractError(err));
-      throw err
-    } finally {
-      runInAction(() => (this.busy = false))
-    }
-  };
 
   @action
   create = async item => {
@@ -130,7 +79,6 @@ export default class GroupStore {
         this.item = item
         this.items = this.items.filter(i => i.id !== item.id)
       })
-      // this.entityStore.removeGroupFromEntity(item);
       notifyInfo(`Group "${item.name}" successfully deleted`)
       return item
     } catch (err) {
@@ -161,18 +109,6 @@ export default class GroupStore {
       notifyError(extractError(err))
       throw err
     }
-  };
-
-  @action
-  setGroupFlowStatus = (flow, enabled) => {
-    // flow.disabled = !enabled;
-    const items = this.items.toJSON()
-    const idx = items.findIndex(i => i.id === flow.groupId)
-    const group = toJson(items[idx])
-    const oldFlow = group.flows.find(i => i.id === flow.id)
-    oldFlow.disabled = !enabled
-    items[idx] = group
-    this.items = items
   };
 
   @action

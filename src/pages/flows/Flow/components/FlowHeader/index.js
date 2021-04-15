@@ -1,11 +1,12 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { inject, observer } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
+import { useParams } from 'react-router-dom'
 // Components
 import Typography from '@material-ui/core/Typography'
 import FlowLabel from 'components/FlowLabel'
 import { Trans } from 'react-i18next'
+import { useFlow } from 'core/api/flows'
 
 const styles = (theme) => ({
   root: {
@@ -35,7 +36,7 @@ const styles = (theme) => ({
     textTransform: 'uppercase',
     transition: 'max-width 0.3s ease-out',
     '& > *': {
-      marginRight: theme.spacing(1 / 2),
+      marginRight: theme.spacing(0.5),
     },
   },
   icon: {
@@ -48,59 +49,50 @@ const styles = (theme) => ({
   inactiveBadge: {
     background: theme.palette.grey[300],
     padding: theme.spacing(0, 1),
-    borderRadius: theme.spacing(1 / 2),
+    borderRadius: theme.spacing(0.5),
     lineHeight: 1.9,
     marginLeft: theme.spacing(1),
   },
 })
 
-const mapStateToProps = stores => ({
-  flowStore: stores.flowStore,
-  flow: stores.flowStore.item,
-})
+const FlowHeader = ({ classes }) => {
+  const { flowId } = useParams()
+  const { data: flow } = useFlow(flowId)
 
-@inject(mapStateToProps)
-@observer
-class FlowHeader extends React.Component {
-  render() {
-    const { classes, flow } = this.props
-
-    return (
-      <div className={classes.root}>
-        <div className={classes.left}>
-          {flow && (
-            <div className={classes.title}>
-              <div className={classes.expandingIcon}>
-                <FlowLabel
-                  noTooltip
-                  noLabel
-                  type={flow.type}
-                  className={classes.icon}
-                />
-                <Typography variant="body2" className={classes.iconLabel}>
-                  <Trans i18nKey={`flows.common.type.${flow.type}`} />
-                </Typography>
-              </div>
-              <Typography variant="h6">{flow.name}</Typography>
-              {flow.disabled && (
-                <Typography
-                  variant="overline"
-                  className={classes.inactiveBadge}
-                >
-                  Inactive
-                </Typography>
-              )}
+  return (
+    <div className={classes.root}>
+      <div className={classes.left}>
+        {flow && (
+          <div className={classes.title}>
+            <div className={classes.expandingIcon}>
+              <FlowLabel
+                noTooltip
+                noLabel
+                type={flow.type}
+                className={classes.icon}
+              />
+              <Typography variant="body2" className={classes.iconLabel}>
+                <Trans i18nKey={`flows.common.type.${flow.type}`} />
+              </Typography>
             </div>
-          )}
-        </div>
+            <Typography variant="h6">{flow.name}</Typography>
+            {flow.disabled && (
+              <Typography
+                variant="overline"
+                className={classes.inactiveBadge}
+              >
+                Inactive
+              </Typography>
+            )}
+          </div>
+        )}
       </div>
-    )
-  }
+    </div>
+  )
 }
 
 FlowHeader.propTypes = {
   classes: PropTypes.object.isRequired,
-  flow: PropTypes.object,
 }
 
 export default withStyles(styles)(FlowHeader)

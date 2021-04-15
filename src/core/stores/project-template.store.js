@@ -13,11 +13,6 @@ export default class ProjectTemplateStore {
     return this.item && this.item.name
   }
 
-  @action.bound
-  setActive(item) {
-    this.item = item
-  }
-
   @action
   getAll = async () => {
     this.busy = true

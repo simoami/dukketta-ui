@@ -1,27 +1,25 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import { inject, Observer } from 'mobx-react'
-import { compose } from 'recompose'
 import FieldDialog from 'components/FieldDialog'
+import { useCreateGroup } from 'core/api/groups'
 
 let openFn
 
-const CreateFlowGroupDialog = ({
-  viewStore,
-  createGroup,
-  entityId,
-  ...props
-}) => {
+const CreateFlowGroupDialog = (props) => {
   const [open, setOpen] = useState(false)
   const confirmFn = useRef(null)
+  const projectIdRef = useRef(null)
   const entityIdRef = useRef(null)
+  const { mutate: createGroup } = useCreateGroup()
 
   const handleConfirmFn = useCallback(
     async (name) => {
       setOpen(false)
       await createGroup({
-        name,
-        entityId: entityIdRef.current,
+        group: {
+          name,
+          entityId: entityIdRef.current,
+        },
+        projectId: projectIdRef.current,
       })
       typeof confirmFn.current === 'function' && confirmFn.current(name)
     },
@@ -33,9 +31,10 @@ const CreateFlowGroupDialog = ({
     confirmFn.current = null
   }, [])
 
-  const openDialog = useCallback(({ entityId, onConfirm }) => {
+  const openDialog = useCallback(({ entityId, projectId, onConfirm }) => {
     setOpen(true)
     entityIdRef.current = entityId
+    projectIdRef.current = projectId
     confirmFn.current = onConfirm
   }, [])
 
@@ -44,38 +43,22 @@ const CreateFlowGroupDialog = ({
   }, [openDialog])
 
   return (
-    <Observer>
-      {() => (
-        <FieldDialog
-          title="Create New Group"
-          subheading="Please enter a name for the group"
-          confirmLabel="Create"
-          fullWidth
-          maxWidth="xs"
-          onConfirm={handleConfirmFn}
-          onClose={handleClose}
-          open={open}
-          {...props}
-        />
-      )}
-    </Observer>
+    <FieldDialog
+      title="Create New Group"
+      subheading="Please enter a name for the group"
+      confirmLabel="Create"
+      fullWidth
+      maxWidth="xs"
+      onConfirm={handleConfirmFn}
+      onClose={handleClose}
+      open={open}
+      {...props}
+    />
   )
 }
 
-CreateFlowGroupDialog.propTypes = {
-  viewStore: PropTypes.object.isRequired,
-  createGroup: PropTypes.func.isRequired,
+export function open({ entityId, projectId, onConfirm }) {
+  openFn({ entityId, projectId, onConfirm })
 }
 
-export function open({ entityId, onConfirm }) {
-  openFn({ entityId, onConfirm })
-}
-
-const mapStateToProps = stores => ({
-  viewStore: stores.viewStore,
-  createGroup: stores.groupStore.create,
-})
-
-export default compose(
-  inject(mapStateToProps)
-)(CreateFlowGroupDialog)
+export default CreateFlowGroupDialog

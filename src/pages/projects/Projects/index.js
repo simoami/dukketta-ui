@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
@@ -24,6 +24,7 @@ import NoProjectsImage from 'components/SvgIcons/EmptyStates/NoProjects'
 import { Trans } from 'react-i18next'
 import Loader from 'components/Loader'
 import withOrganization from 'core/helpers/hoc/withOrganization'
+import { useDeleteProject, useProjects } from 'core/api/projects'
 import { open as openCreateProjectModal } from 'pages/projects/ProjectModal'
 import ProjectPageHeader from '../components/projectPageHeader'
 import ProjectList from './components/ProjectList'
@@ -72,26 +73,16 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const Projects = ({ organization, projects, getAllProjects, deleteProject, viewStore, projectStore }) => {
+const Projects = ({ organization, viewStore }) => {
   const classes = useStyles()
-  const [error, setError] = useState(null)
-  const [loading, setLoading] = useState('')
+  // const [error, setError] = useState(null)
+  const [loading] = useState('Loading projects')
   const [viewMode, setViewMode] = useState('list')
 
+  const { data: projects, isLoading, error } = useProjects()
+  const { mutate: deleteProject } = useDeleteProject()
   const overLimit = organization?.maxProjects <= projects?.length
   const hasRows = projects?.length > 0
-
-  const loadData = useCallback(async () => {
-    try {
-      setLoading('Loading projects')
-      await getAllProjects()
-    } catch (err) {
-      console.error(err)
-      setError(err)
-    } finally {
-      setLoading('')
-    }
-  }, [getAllProjects])
 
   const handleViewModeChange = useCallback((event, viewMode) => {
     viewMode && setViewMode(viewMode)
@@ -100,20 +91,22 @@ const Projects = ({ organization, projects, getAllProjects, deleteProject, viewS
   const onShowCreateProject = useCallback(() => {
     openCreateProjectModal({
       onConfirm: async () => {
-        await getAllProjects()
+        // TODO: make sure list is invalidated
+        // await getAllProjects()
       },
     })
-  }, [getAllProjects])
+  }, [])
 
   const onShowEditProject = useCallback(() => {
     viewStore.toggleProjectContextMenu()
     openCreateProjectModal({
       projectId: viewStore.selected?.id,
       onConfirm: async () => {
-        await getAllProjects()
+        // TODO: make sure list is invalidated
+        // await getAllProjects()
       },
     })
-  }, [viewStore, getAllProjects])
+  }, [viewStore])
 
   const onShowCopyToTemplate = useCallback(() => {
     viewStore.toggleCreateProjectTemplateDialog()
@@ -129,9 +122,9 @@ const Projects = ({ organization, projects, getAllProjects, deleteProject, viewS
     })
   }, [deleteProject, viewStore])
 
-  useEffect(() => {
-    loadData()
-  }, [loadData, viewStore])
+  // useEffect(() => {
+  //   loadData()
+  // }, [loadData, viewStore])
 
   const primaryAction = (
     <Button
@@ -167,7 +160,7 @@ const Projects = ({ organization, projects, getAllProjects, deleteProject, viewS
     <Observer>
       {() => (
         <div className={classes.content}>
-          {loading && <Loader content={loading} backdrop />}
+          {isLoading && <Loader content={loading} backdrop />}
           <ErrorBoundary error={error}>
             <ProjectPageHeader
               title={<Trans i18nKey="navigation.projects" />}
@@ -187,7 +180,7 @@ const Projects = ({ organization, projects, getAllProjects, deleteProject, viewS
             {hasRows ? <ProjectList projects={projects} viewMode={viewMode} /> : null}
             {!hasRows ? !loading && <EmptyState {...emptyStateProps} /> : null}
 
-            {projectStore.busy && (
+            {isLoading && (
               <CircularProgress
                 color="inherit"
                 className={classes.buttonProgress}
@@ -246,19 +239,12 @@ const Projects = ({ organization, projects, getAllProjects, deleteProject, viewS
 
 Projects.propTypes = {
   organization: PropTypes.object,
-  projects: PropTypes.arrayOf(PropTypes.object),
-  getAllProjects: PropTypes.func,
-  deleteProject: PropTypes.func.isRequired,
   viewStore: PropTypes.object.isRequired,
-  projectStore: PropTypes.object.isRequired,
+  // projectStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  projectStore: stores.projectStore,
-  deleteProject: stores.projectStore.destroy,
-  getAllProjects: stores.projectStore.getAll,
-  projects: stores.projectStore.items,
 })
 
 export default compose(

@@ -1,5 +1,5 @@
-import ProjectSidebar from 'components/ProjectSidebar'
 import React from 'react'
+import ProjectSidebar from 'components/ProjectSidebar'
 
 const pathPrefix = '/projects'
 
@@ -32,7 +32,7 @@ const navigation = ({ t, project }) => {
         {
           id: 'projecttree',
           // component: <ProjectTree project={project} />,
-          component: <ProjectSidebar />,
+          component: <ProjectSidebar project={project} />,
         },
       ],
     },

@@ -19,6 +19,7 @@ import LoanIcon from 'components/SvgIcons/Loan'
 import Switch from 'components/Switch'
 import Badge from 'components/Badge'
 import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
+import { useUpdateFlow } from 'core/api/flows'
 import { Track } from './Track'
 
 const useStyles = makeStyles((theme) => ({
@@ -92,14 +93,16 @@ const useStyles = makeStyles((theme) => ({
 const Group = ({
   index,
   group,
+  projectId,
   collapsed,
   onToggleGroup,
-  setFlowStatus,
   viewStore,
   history,
 }) => {
   const classes = useStyles()
   const { flowId } = useParams()
+
+  const { mutate: updateFlow } = useUpdateFlow()
 
   const onFlowSelect = flow => {
     if (flowId !== flow.id) {
@@ -118,18 +121,18 @@ const Group = ({
     viewStore.toggleFlowContextMenu(event.currentTarget)
   }
 
-  // onChangeFlowGroupStatus = group => (event) => {
-  // const { target: { checked} } = event;
-  //   event.stopPropagation();
-  //   setFlowGroupStatus(group, value);
-  // };
-
   const onChangeFlowStatus = flow => event => {
     const {
       target: { checked },
     } = event
     event.stopPropagation()
-    setFlowStatus(flow, checked)
+    updateFlow({
+      flow: {
+        id: flow.id,
+        disabled: !checked,
+      },
+      projectId,
+    })
   }
 
   const getFlowIcon = (flow, selected) => {
@@ -304,20 +307,13 @@ Group.propTypes = {
   classes: PropTypes.any,
   index: PropTypes.number,
   group: PropTypes.any,
-  flow: PropTypes.object,
   collapsed: PropTypes.any,
   onToggleGroup: PropTypes.any,
-  flowStore: PropTypes.object,
   projectId: PropTypes.string,
-  entityId: PropTypes.string,
 }
 
 const mapStateToProps = stores => ({
   viewStore: stores.viewStore,
-  flow: stores.flowStore.item,
-  setFlowGroupStatus: stores.groupStore.setStatus,
-  setGroupFlowStatus: stores.groupStore.setGroupFlowStatus,
-  setFlowStatus: stores.flowStore.setStatus,
 })
 
 export default compose(

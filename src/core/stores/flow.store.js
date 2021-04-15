@@ -9,18 +9,12 @@ export default class FlowStore {
   @observable items = [];
   @observable item = undefined;
   @observable busy = false;
-  @observable deletedRecord = null;
   @observable error = null;
   @observable _viewModel;
 
   constructor(groupStore, authStore) {
     this.groupStore = groupStore
     this.authStore = authStore
-  }
-
-  @action
-  setActive(item) {
-    this.item = item
   }
 
   @computed get itemName() {
@@ -128,9 +122,6 @@ export default class FlowStore {
     try {
       await FlowService.destroy(item.id)
       runInAction(() => {
-        // this will allow us to modify state for the sake of redirecting record
-        // if it was selected as the active record
-        this.deletedRecord = item
         this.items = this.items.filter(i => i.id !== item.id)
       })
       this.groupStore.removeFlowFromGroups(item)
@@ -181,8 +172,6 @@ export default class FlowStore {
     if (isSelected) {
       this.setItem(item)
     }
-    // make state change ahead of api to get fast visual feedback when toggling ui switch
-    this.groupStore.setGroupFlowStatus(data, enabled)
 
     try {
       const res = await FlowService.update(data.id, {

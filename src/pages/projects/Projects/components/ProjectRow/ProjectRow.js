@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { Observer, inject } from 'mobx-react'
-import { makeStyles, Typography, IconButton, Collapse, ButtonBase, Divider, withStyles, Grid, Tooltip } from '@material-ui/core'
+import { makeStyles, Typography, IconButton, Collapse, ButtonBase, Divider, withStyles, Grid, Tooltip, Box } from '@material-ui/core'
 import { compose } from 'recompose'
 import cn from 'classnames'
 import { useToggle } from 'react-use'
@@ -333,7 +333,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
     <Observer>
       {() => (
         <Panel variant="outlined" noSpacing className={classes.root}>
-          <ButtonBase disableRipple disableTouchRipple onClick={toggleCollapsed} className={classes.row}>
+          <Box tabIndex="0" onClick={toggleCollapsed} className={classes.row}>
             <div className={cn(classes.cell, classes.nameColumn)}>
               <ButtonBase className={classes.link} component={Link} to={`/projects/${project?.id}`}>
                 <Typography variant="subtitle1">{project.name}</Typography>
@@ -382,7 +382,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
                 />
               </IconButton>
             </div>
-          </ButtonBase>
+          </Box>
           <Collapse in={!collapsed} timeout="auto" unmountOnExit>
             <div className={classes.detailSection}>
               {project.description ? (

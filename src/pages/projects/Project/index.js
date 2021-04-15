@@ -23,12 +23,15 @@ import Loader from 'components/Loader'
 import VisibilitySelector from 'components/VisibilitySelector/VisibilitySelector'
 import UsersIcon from 'components/SvgIcons/Users'
 import LockOutlinedIcon from '@material-ui/icons/LockOutlined'
-import { withProject } from 'core/providers/project'
+import { useDeleteProject, useProject, useUpdateProjectVisibility } from 'core/api/projects'
 import { open as openCreateProjectModal } from 'pages/projects/ProjectModal'
+import { open as openEditMembersModal } from 'components/MemberModal'
 import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
 import CreateFlowGroupDialog from 'components/Dialogs/CreateFlowGroupDialog'
 import MemberList from './components/MemberList'
-import TransferProjectDialog from './components/TransferProject/TransferProjectDialog'
+import TransferProjectDialog, {
+  open as openTransferProjectModal,
+} from './components/TransferProject/TransferProjectDialog'
 
 const ProjectModal = Loadable({
   loader: () =>
@@ -135,25 +138,18 @@ const useStyles = makeStyles((theme) => ({
 const Project = ({
   match,
   profile,
-  project,
-  selectedItem,
-  getProject,
-  updateProjectVisibility,
-  deleteProject,
-  transferProject,
-  viewStore,
 }) => {
   const classes = useStyles()
   const { params: { projectId } } = match
-  const [error, setError] = useState(null)
-  const [loading, setLoading] = useState('')
+  const [loading, setLoading] = useState('Loading Project')
   const [redirect, setRedirect] = useState(null)
-  const [showTransferProject, setShowTransferProject] = useState(false)
-
+  const { data: project, isLoading, error } = useProject(projectId)
+  const { mutate: updateProjectVisibility } = useUpdateProjectVisibility()
+  const { mutate: deleteProject } = useDeleteProject()
   const membershipRole = useMemo(() => {
     if (!profile || !project) return ''
     const membershipId = profile.currentMembership ? profile.currentMembership.id : null
-    const membership = project.projectMemberships.find(pm => pm.membershipId === membershipId)
+    const membership = project?.projectMemberships?.find(pm => pm.membershipId === membershipId)
     return membership ? membership.role.slug : undefined
   }, [profile, project])
 
@@ -167,44 +163,22 @@ const Project = ({
 
   const [visibility, setVisibility] = useState('private')
 
-  const loadData = useCallback(
-    async (id) => {
-      try {
-        setLoading('Loading Project')
-        await getProject(projectId)
-      } catch (err) {
-        setError(err)
-      } finally {
-        setLoading('')
-      }
-    },
-    [getProject, projectId]
-  )
-
   const handleShowEditProject = useCallback(() => {
-    openCreateProjectModal({
-      projectId: project?.id,
-      onConfirm: async () => {
-        await getProject(project.id)
-      },
-    })
-  }, [project, getProject])
+    openCreateProjectModal({ projectId })
+  }, [projectId])
 
   const handleShowEditMembers = useCallback(() => {
-    viewStore.setSelected(project)
-    viewStore.toggleEditProjectMembersDialog()
-  }, [project, viewStore])
+    openEditMembersModal({
+      projectId,
+    })
+  }, [projectId])
 
   const handleChangeVisibility = useCallback(
     async (value) => {
       setVisibility(value)
-      await updateProjectVisibility({
-        id: projectId,
-        visibility: value,
-      })
-      getProject(projectId)
+      await updateProjectVisibility({ id: projectId, visibility: value })
     },
-    [getProject, projectId, updateProjectVisibility]
+    [projectId, updateProjectVisibility]
   )
 
   const handleRemoveProject = useCallback(
@@ -225,34 +199,17 @@ const Project = ({
       })
     }, [deleteProject, project])
 
-  const handlePostCreateEntity = useCallback(() => {
-    getProject(projectId)
-  }, [getProject, projectId])
-
-  const handleTransferProject = useCallback(async values => {
-    try {
-      setShowTransferProject(false)
-      setLoading('Transferring Project')
-      await transferProject(project, values.membershipId)
-      if (isPrivate) {
-        // not going to see a private project if transferred, so we redirect to projects
-        setRedirect(ROUTE_PROJECTS)
-      } else {
-        await loadData(project.id)
-      }
-    } catch (err) {
-      setError(err)
-    } finally {
-      setLoading('')
-    }
-  }, [transferProject, project, loadData, isPrivate])
-
-  const handleShowTransferProject = useCallback(() => setShowTransferProject(true), [])
-  const handleCloseTransferProject = useCallback(() => setShowTransferProject(false), [])
-
-  useEffect(() => {
-    loadData(projectId)
-  }, [loadData, projectId])
+  const handleShowTransferProject = useCallback(() => {
+    openTransferProjectModal({
+      projectId,
+      onConfirm: () => {
+        if (isPrivate) {
+          // not going to see a private project if transferred, so we redirect to projects
+          setRedirect(ROUTE_PROJECTS)
+        }
+      },
+    })
+  }, [isPrivate, projectId])
 
   useEffect(() => {
     if (project) {
@@ -269,7 +226,7 @@ const Project = ({
       {() => (
         <div className={classes.root}>
           <Content>
-            {loading && <Loader content={loading} backdrop />}
+            {isLoading && <Loader content={loading} backdrop />}
             <ErrorBoundary error={error}>
               {/* <Breadcrumbs
           className={classes.bcBox}
@@ -517,33 +474,15 @@ const Project = ({
           </Content>
 
           <ProjectModal fullWidth />
-
-          <EntityModal
-            key={`entity-modal-${selectedItem && String(selectedItem.id)}`}
-            fullWidth
-            entity={selectedItem}
-            onSubmit={handlePostCreateEntity}
-          />
-
+          <EntityModal fullWidth />
           <CreateFlowGroupDialog />
-
-          <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} />
-
+          <DuplicateFlowDialog />
           <FlowModal fullWidth />
-
           <MemberModal
             fullWidth
             maxWidth="xs"
-            project={project}
-            open={viewStore.isEditProjectMembersDialogShown}
           />
-
-          <TransferProjectDialog
-            open={showTransferProject}
-            project={project}
-            onClose={handleCloseTransferProject}
-            onSubmit={handleTransferProject}
-          />
+          <TransferProjectDialog />
         </div>
       )}
     </Observer>
@@ -552,27 +491,13 @@ const Project = ({
 
 Project.propTypes = {
   profile: PropTypes.object,
-  project: PropTypes.object,
-  getProject: PropTypes.func.isRequired,
-  selectedItem: PropTypes.object,
   match: PropTypes.object,
-  updateProjectVisibility: PropTypes.func.isRequired,
-  deleteProject: PropTypes.func.isRequired,
-  transferProject: PropTypes.func.isRequired,
-  viewStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
   profile: stores.userStore.profile,
-  // project: stores.projectStore.item,
-  selectedItem: stores.viewStore.selected,
-  updateProjectVisibility: stores.projectStore.updateVisibility,
-  deleteProject: stores.projectStore.destroy,
-  transferProject: stores.projectStore.transferProject,
-  viewStore: stores.viewStore,
 })
 
 export default compose(
   inject(mapStateToProps),
-  withProject,
 )(Project)

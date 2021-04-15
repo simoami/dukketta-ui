@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react'
+import React, { useState, useMemo, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
@@ -15,6 +15,7 @@ import FormControlLabel from '@material-ui/core/FormControlLabel'
 import Switch from 'components/Switch'
 import { Panel, PanelHeader, PanelItem, PanelAlert } from 'components/Panel'
 import Loader from 'components/Loader'
+import { useFlow, useUpdateFlow } from 'core/api/flows'
 import GrowthTable from './components/GrowthTable'
 import PricingTable from './components/PricingTable'
 import { Seasonality, SeasonalityChart } from './components/Seasonality'
@@ -62,11 +63,6 @@ const isLoan = flow => flow && flow.type === 'loan'
 
 const FlowAssumptions = ({
   flowId,
-  flow,
-  getFlowById,
-  updateFlowById,
-  findEntities,
-  getProjectById,
   applyGrowth,
   adjustLength,
 }) => {
@@ -74,7 +70,8 @@ const FlowAssumptions = ({
   const [loading, setLoading] = useState('')
   const [viewType] = useState('yearly')
   const [preserveGrowth, setPreserveGrowth] = useState(false)
-  // const capitalizedAsset = flowStore.isCapitalizedAsset(flow);
+  const { data: flow } = useFlow(flowId)
+  const { mutate: updateFlow } = useUpdateFlow()
   const initialValues = useMemo(() => flow ? FlowSchema().cast(toJson(flow)) : null, [flow])
   const loanData = (initialValues && initialValues.loanData) || {}
   const loanTermYears = typeof loanData.loanTerm === 'number' ? Math.floor(loanData.loanTerm / 12) : 0
@@ -116,7 +113,7 @@ const FlowAssumptions = ({
     setFieldValue('forecast', adjustLength(forecast))
   }, [adjustLength, applyGrowth, preserveGrowth])
 
-  const handleSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
+  const handleSubmit = useCallback((values, { setSubmitting }) => {
     const update = {
       ...values,
     }
@@ -132,36 +129,21 @@ const FlowAssumptions = ({
       delete update.loanData.loanTermYears
       delete update.loanData.loanTermMonths
     }
-    try {
-      setLoading('Saving Flow')
-      await updateFlowById(values.id, update)
-      resetForm(values)
-      await getFlowById(values.id)
-    } finally {
-      setLoading('')
-      setSubmitting(false)
+    setLoading('Saving Flow')
+    const data = {
+      ...update,
+      id: flow.id,
     }
-  }, [getFlowById, updateFlowById])
-
-  const loadData = useCallback(async id => {
-    try {
-      const { flow } = await getFlowById(id)
-      // if (
-      //   projectId !== item.group.entity.projectId
-      // ) {
-      // getProjectById(item.group.entity.projectId)
-      findEntities(flow?.group.entity.projectId)
-      getProjectById(flow?.group.entity.projectId)
-      // }
-    } catch (err) {
-      console.error(err)
-      // setError(err)
-    }
-  }, [findEntities, getFlowById, getProjectById])
-
-  useEffect(() => {
-    loadData(flowId)
-  }, [flowId, loadData])
+    updateFlow(
+      { flow: data, projectId: flow.group?.entity?.projectId },
+      {
+        onSettled: () => {
+          setLoading('')
+          setSubmitting(false)
+        },
+      }
+    )
+  }, [flow, updateFlow])
 
   return (
     <Observer>
@@ -172,86 +154,47 @@ const FlowAssumptions = ({
           validationSchema={FlowSchema()}
           onSubmit={handleSubmit}
         >
-          {
-            ({
-              values,
-              errors,
-              dirty,
-              isValid,
-              isSubmitting,
-              handleReset,
-              setFieldValue,
-              setFieldTouched,
-            }) => (
-              <Form>
-                <div className={classes.root}>
-                  {loading && <Loader content={loading} backdrop />}
-                  {/* <Typography variant="body1" paragraph>
+          {({
+            values,
+            errors,
+            dirty,
+            isSubmitting,
+            handleReset,
+            setFieldValue,
+            setFieldTouched,
+          }) => (
+            <Form>
+              <div className={classes.root}>
+                {loading && <Loader content={loading} backdrop />}
+                {/* <Typography variant="body1" paragraph>
                       Filling out the grid below will translate your
                       business flows into financial statements.
                   </Typography> */}
-
-                  {isLoan(values) && (
-                    <Panel variant="outlined">
-                      <PanelHeader title={<Trans i18nKey="flows.loanForm.title" />} help={<Trans i18nKey="flows.loanForm.description" />} />
-                      <PanelItem>
-                        <LoanForm values={values} errors={errors} />
-                      </PanelItem>
-                    </Panel>
-                  )}
-
-                  {!isLoan(values) && (
-                    <Panel variant="outlined">
-                      <PanelHeader title={<Trans i18nKey="flows.pricing.title" />} />
-                      <PanelAlert type="info">
-                        Define the pricing schedule for a single unit.
-                      </PanelAlert>
-                      <PanelItem disablePadding>
-                        {values && values.pricing && (
-                          <PricingTable
-                            values={values}
-                            preserveGrowth={preserveGrowth}
-                            setFieldValue={setFieldValue}
-                            onRowUpdated={handlePricingUpdated({
-                              values,
-                              setFieldValue,
-                            })}
-                          />
-                        )}
-                      </PanelItem>
-                    </Panel>
-                  )}
-
+                {isLoan(values) && (
                   <Panel variant="outlined">
-                    <PanelHeader title={<Trans i18nKey="flows.assumptions.forecating" />} hasButtons>
-                      <FormControlLabel
-                        control={
-                          <Switch
-                            checked={preserveGrowth}
-                            onChange={(e, v) => setPreserveGrowth(v)}
-                            value
-                          />
-                        }
-                        classes={{ label: classes.growthModeLabel }}
-                        label="Preserve growth on change"
-                      />
-                    </PanelHeader>
+                    <PanelHeader
+                      title={<Trans i18nKey="flows.loanForm.title" />}
+                      help={<Trans i18nKey="flows.loanForm.description" />}
+                    />
+                    <PanelItem>
+                      <LoanForm values={values} errors={errors} />
+                    </PanelItem>
+                  </Panel>
+                )}
+
+                {!isLoan(values) && (
+                  <Panel variant="outlined">
+                    <PanelHeader title={<Trans i18nKey="flows.pricing.title" />} />
                     <PanelAlert type="info">
-                      Select from different parameters you wish to forecast.
-                      You can either enter a percentage like +3% increase or -1% decrease relative to the prior period or a fixed total.
+                      Define the pricing schedule for a single unit.
                     </PanelAlert>
                     <PanelItem disablePadding>
-                      {values && values.forecast && (
-                        <GrowthTable
+                      {values && values.pricing && (
+                        <PricingTable
                           values={values}
-                          viewType={viewType}
                           preserveGrowth={preserveGrowth}
                           setFieldValue={setFieldValue}
-                          rowsToDisplay={[
-                            { key: 'price', name: 'Price' },
-                            { key: 'quantity', name: 'Quantity' },
-                          ]}
-                          onRowUpdated={handleGrowthUpdated({
+                          onRowUpdated={handlePricingUpdated({
                             values,
                             setFieldValue,
                           })}
@@ -259,50 +202,88 @@ const FlowAssumptions = ({
                       )}
                     </PanelItem>
                   </Panel>
+                )}
 
-                  <Panel variant="outlined">
-                    <PanelHeader title="Seasonality" hasButtons>
-                      <SeasonalityChart data={(values && values.seasonality) || []} />
-                    </PanelHeader>
-                    <PanelAlert type="info">
-                      Configure the monthly seasonality for up to 5 years. Each row must
-                      sum up to 100%. The last row applies to subsequent years.
-                    </PanelAlert>
-                    <PanelItem disablePadding>
-                      <Seasonality
-                        flowId={flowId}
-                        error={errors.seasonality}
+                <Panel variant="outlined">
+                  <PanelHeader title={<Trans i18nKey="flows.assumptions.forecating" />} hasButtons>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={preserveGrowth}
+                          onChange={(e, v) => setPreserveGrowth(v)}
+                          value
+                        />
+                      }
+                      classes={{ label: classes.growthModeLabel }}
+                      label="Preserve growth on change"
+                    />
+                  </PanelHeader>
+                  <PanelAlert type="info">
+                    Select from different parameters you wish to forecast. You can either enter a
+                    percentage like +3% increase or -1% decrease relative to the prior period or a
+                    fixed total.
+                  </PanelAlert>
+                  <PanelItem disablePadding>
+                    {values && values.forecast && (
+                      <GrowthTable
                         values={values}
+                        viewType={viewType}
+                        preserveGrowth={preserveGrowth}
                         setFieldValue={setFieldValue}
-                        setFieldTouched={setFieldTouched}
+                        rowsToDisplay={[
+                          { key: 'price', name: 'Price' },
+                          { key: 'quantity', name: 'Quantity' },
+                        ]}
+                        onRowUpdated={handleGrowthUpdated({
+                          values,
+                          setFieldValue,
+                        })}
                       />
-                    </PanelItem>
-                  </Panel>
-                  <div className={classes.actionBar}>
-                    <Button
-                      color="primary"
-                      onClick={handleReset}
-                      className={classes.button}
-                      disabled={!dirty || isSubmitting}
-                    >
-                      <Trans i18nKey="common.actions.reset" />
-                    </Button>
-                    <Button
-                      type="submit"
-                      variant="contained"
-                      color="primary"
-                      className={classes.button}
-                      busy={isSubmitting}
-                      disabled={!isValid || !dirty}
-                    >
-                      <Trans i18nKey="common.actions.save" />
-                    </Button>
-                  </div>
+                    )}
+                  </PanelItem>
+                </Panel>
 
+                <Panel variant="outlined">
+                  <PanelHeader title="Seasonality" hasButtons>
+                    <SeasonalityChart data={(values && values.seasonality) || []} />
+                  </PanelHeader>
+                  <PanelAlert type="info">
+                    Configure the monthly seasonality for up to 5 years. Each row must sum up to
+                    100%. The last row applies to subsequent years.
+                  </PanelAlert>
+                  <PanelItem disablePadding>
+                    <Seasonality
+                      flowId={flowId}
+                      error={errors.seasonality}
+                      values={values}
+                      setFieldValue={setFieldValue}
+                      setFieldTouched={setFieldTouched}
+                    />
+                  </PanelItem>
+                </Panel>
+                <div className={classes.actionBar}>
+                  <Button
+                    color="primary"
+                    onClick={handleReset}
+                    className={classes.button}
+                    disabled={!dirty || isSubmitting}
+                  >
+                    <Trans i18nKey="common.actions.reset" />
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    color="primary"
+                    className={classes.button}
+                    busy={isSubmitting}
+                    disabled={!dirty || isSubmitting}
+                  >
+                    <Trans i18nKey="common.actions.save" />
+                  </Button>
                 </div>
-              </Form>
-            )
-          }
+              </div>
+            </Form>
+          )}
         </Formik>
       )}
     </Observer>
@@ -311,21 +292,14 @@ const FlowAssumptions = ({
 
 FlowAssumptions.propTypes = {
   flowId: PropTypes.string,
-  flow: PropTypes.object,
-  getFlowById: PropTypes.func.isRequired,
-  updateFlowById: PropTypes.func.isRequired,
-  findEntities: PropTypes.func.isRequired,
-  getProjectById: PropTypes.func.isRequired,
+  // flow: PropTypes.object,
+  // getFlowById: PropTypes.func.isRequired,
+  // updateFlowById: PropTypes.func.isRequired,
   applyGrowth: PropTypes.func.isRequired,
   adjustLength: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
-  flow: stores.flowStore.item,
-  getFlowById: stores.flowStore.getById,
-  updateFlowById: stores.flowStore.updateById,
-  findEntities: stores.entityStore.getAllByProjectId,
-  getProjectById: stores.projectStore.getById,
   applyGrowth: stores.flowForecastingStore.applyGrowth,
   adjustLength: stores.flowForecastingStore.adjustLength,
 })

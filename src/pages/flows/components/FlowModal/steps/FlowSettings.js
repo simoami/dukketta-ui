@@ -1,8 +1,6 @@
 import React, { useCallback, useMemo } from 'react'
 import PropTypes from 'prop-types'
-import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
-import { inject, Observer } from 'mobx-react'
 import { Field } from 'formik'
 import { fieldToTextField } from 'core/helpers/form'
 // Components
@@ -20,7 +18,8 @@ import FlowLabel from 'components/FlowLabel'
 import ButtonSelect from 'components/ButtonSelect'
 import HelpIcon from 'components/HelpIcon'
 import { open as openCreateGroupDialog } from 'components/Dialogs/CreateFlowGroupDialog'
-import { withProject } from 'core/providers/project'
+import { useProject } from 'core/api/projects'
+import { useFlowCategories } from 'core/api/flows'
 
 const useStyles = makeStyles(theme => ({
   leftIcon: {
@@ -50,13 +49,14 @@ const useStyles = makeStyles(theme => ({
 }))
 
 const FlowSettings = ({
-  project,
   values: { flow },
+  projectId,
   setFieldValue,
-  flowStore,
 }) => {
   const classes = useStyles()
   const { t } = useTranslation()
+  const { data: project } = useProject(projectId)
+  const { profitLossOptions, profitLossSubcategoryOptions, cashFlowOptions, balanceSheetOptions, balanceSheetSubcategoryOptions } = useFlowCategories()
   const filterPLCategories = option => {
     return (
       option.flowType.split(',').includes(flow.type) &&
@@ -94,13 +94,13 @@ const FlowSettings = ({
     )
   }
 
-  const onFieldChange = name => ({ target }) =>
+  const handleFieldChange = name => ({ target }) =>
     onValueChange(name, target.value)
-  const onTabChange = name => (e, value) => onValueChange(name, value)
+  const handleTabChange = name => (e, value) => onValueChange(name, value)
   const handleShowAddGroup = useCallback(() => {
     const entityId = flow.entityId
-    openCreateGroupDialog({ entityId: entityId })
-  }, [flow])
+    openCreateGroupDialog({ entityId, projectId })
+  }, [flow, projectId])
   const onValueChange = (name, value) => {
     const flowState = {
       ...flow,
@@ -149,7 +149,7 @@ const FlowSettings = ({
   const disableBSEdit = flow.source === 'preset' || flow.type === 'loan'
   const disablePLEdit = flow.source === 'preset' || flow.type === 'loan'
 
-  const plOptions = flowStore.profitLossOptions
+  const plOptions = profitLossOptions
     // .filter(filterPLCategories)
     .map(v => {
       return {
@@ -158,290 +158,278 @@ const FlowSettings = ({
         disabled: !filterPLCategories(v),
       }
     })
-  const cfOptions = flowStore.cashFlowOptions.map(v => {
+  const cfOptions = cashFlowOptions.map(v => {
     return {
       ...v,
       label: <Trans i18nKey={`flows.common.cashFlow.${v.id}`} />,
     }
   })
-  const bsOptions = flowStore.balanceSheetOptions.map(v => {
+  const bsOptions = balanceSheetOptions.map(v => {
     return {
       ...v,
       label: <Trans i18nKey={`flows.common.balanceSheet.${v.id}`} />,
     }
   })
-  const plSubOptions = flowStore.profitLossSubcategoryOptions.filter(
+  const plSubOptions = profitLossSubcategoryOptions.filter(
     filterProfitLossSubcategories
   )
-  const bsSubOptions = flowStore.balanceSheetSubcategoryOptions.filter(
+  const bsSubOptions = balanceSheetSubcategoryOptions.filter(
     filterBSSubcategories
   )
 
   const groups = useMemo(() => project.entities.map(entity => entity.groups).flat(), [project])
 
   return (
-    <Observer>
-      {() => (
-        <>
-          <Grid container spacing={3}>
-            <Grid item xs={12} sm={6}>
-              <Field name="flow.name">
-                {props => (
-                  <TextField
-                    fullWidth
-                    margin="none"
-                    label={<Trans i18nKey="common.labels.name" />}
-                    placeholder={t('common.instructions.provideName')}
-                    autoFocus
-                    onFocus={e => e.target.select()}
-                    {...fieldToTextField(props)}
-                  />
-                )}
-              </Field>
-            </Grid>
+    <>
+      <Grid container spacing={3}>
+        <Grid item xs={12} sm={6}>
+          <Field name="flow.name">
+            {props => (
+              <TextField
+                fullWidth
+                margin="none"
+                label={<Trans i18nKey="common.labels.name" />}
+                placeholder={t('common.instructions.provideName')}
+                autoFocus
+                onFocus={e => e.target.select()}
+                {...fieldToTextField(props)}
+              />
+            )}
+          </Field>
+        </Grid>
 
-            <Grid item xs={12} sm={6}>
-              <Field name="flow.description">
-                {props => (
-                  <TextField
-                    fullWidth
-                    multiline
-                    rowsMax={4}
-                    margin="none"
-                    label={<Trans i18nKey="common.labels.description" />}
-                    placeholder={t('common.instructions.provideDescription')}
-                    {...fieldToTextField(props)}
-                  />
-                )}
-              </Field>
-            </Grid>
+        <Grid item xs={12} sm={6}>
+          <Field name="flow.description">
+            {props => (
+              <TextField
+                fullWidth
+                multiline
+                rowsMax={4}
+                margin="none"
+                label={<Trans i18nKey="common.labels.description" />}
+                placeholder={t('common.instructions.provideDescription')}
+                {...fieldToTextField(props)}
+              />
+            )}
+          </Field>
+        </Grid>
 
-            <Grid item xs={12} sm={6}>
-              <FormControl>
-                <InputLabel shrink>
-                  <Trans i18nKey="flows.common.type.label" />
-                </InputLabel>
-              </FormControl>
-              <FlowLabel type={flow.type} />
-            </Grid>
+        <Grid item xs={12} sm={6}>
+          <FormControl>
+            <InputLabel shrink>
+              <Trans i18nKey="flows.common.type.label" />
+            </InputLabel>
+          </FormControl>
+          <FlowLabel type={flow.type} />
+        </Grid>
 
-            <Grid item xs={12} sm={6} className={classes.flexContainer}>
-              <Field name="flow.groupId" disabled={!groups.length}>
-                {props => (
-                  <TextField
-                    fullWidth
-                    width={150}
-                    margin="none"
-                    select
-                    SelectProps={{ displayEmpty: true }}
-                    InputLabelProps={{ shrink: true }}
-                    label={<Trans i18nKey="common.labels.group" />}
-                    {...fieldToTextField(props, { disabled: !groups.length })}
-                  >
-                    {groups.map(option => (
-                      <MenuItem key={option.id} value={option.id}>
-                        {option.name}
-                      </MenuItem>
-                    ))}
-                    {!groups.length && (
-                      <MenuItem value="">
-                        <em>
-                          <Trans i18nKey="flows.addFlow.settings.noGroups" />
-                        </em>
-                      </MenuItem>
-                    )}
-                  </TextField>
-                )}
-              </Field>
-
-              <IconButton
-                className={classes.actionButton}
-                color="inherit"
-                aria-label={t('flows.addFlow.settings.addGroup')}
-                onClick={handleShowAddGroup}
+        <Grid item xs={12} sm={6} className={classes.flexContainer}>
+          <Field name="flow.groupId" disabled={!groups.length}>
+            {props => (
+              <TextField
+                fullWidth
+                width={150}
+                margin="none"
+                select
+                SelectProps={{ displayEmpty: true }}
+                InputLabelProps={{ shrink: true }}
+                label={<Trans i18nKey="common.labels.group" />}
+                {...fieldToTextField(props, { disabled: !groups.length })}
               >
-                <Tooltip
-                  placement="top"
-                  title={
-                    <Trans i18nKey="flows.addFlow.settings.addGroup" />
-                  }
-                >
-                  <CreateNewFolderIcon />
-                </Tooltip>
-              </IconButton>
-            </Grid>
-          </Grid>
-
-          <div className={classes.divider} />
-
-          <Grid container spacing={3} alignItems="flex-end">
-            {/* Row 1 */}
-            <Grid item xs={12} className={classes.fsLabel}>
-              <Typography variant="subtitle1">
-                <Trans i18nKey="flows.common.cashFlow.label" />
-                <HelpIcon
-                  placement="right"
-                  text={
-                    <Trans i18nKey="flows.common.cashFlow.definition" />
-                  }
-                />
-              </Typography>
-            </Grid>
-
-            {/* Row 2 */}
-            <Grid item xs={12}>
-              <ButtonSelect
-                variant="fullWidth"
-                values={cfOptions}
-                valueKey="id"
-                value={flow.cashFlow}
-                disabled={disableCFEdit}
-                onChange={onTabChange('cashFlow')}
-              />
-            </Grid>
-
-            {/* Row 3 */}
-            <Grid item xs={12} className={classes.fsLabel}>
-              <Typography variant="subtitle1">
-                <Trans i18nKey="flows.common.balanceSheet.label" />
-                <HelpIcon
-                  placement="right"
-                  text={
-                    <Trans i18nKey="flows.common.balanceSheet.definition" />
-                  }
-                />
-              </Typography>
-            </Grid>
-
-            {/* Row 4 */}
-            <Grid item xs={12}>
-              <ButtonSelect
-                variant="fullWidth"
-                values={bsOptions}
-                valueKey="id"
-                value={flow.balanceSheet}
-                disabled={disableBSEdit}
-                onChange={onTabChange('balanceSheet')}
-              />
-              <Field name="flow.balanceSheetSubcategory">
-                {props => (
-                  <TextField
-                    margin="none"
-                    select
-                    SelectProps={{ displayEmpty: true }}
-                    InputLabelProps={{ shrink: true }}
-                    label={
-                      <Trans i18nKey="flows.common.subcategory.label" />
-                    }
-                    placeholder={t('common.instructions.selectOption')}
-                    {...fieldToTextField(props, {
-                      disabled: disableBSEdit || !bsSubOptions.length,
-                    })}
-                    onChange={onFieldChange('balanceSheetSubcategory')}
-                  >
-                    {bsSubOptions.length > 0 &&
-                      bsSubOptions.map(option => (
-                        <MenuItem
-                          key={`bs-cat-option-${option.id}`}
-                          value={option.id}
-                        >
-                          {option.name}
-                        </MenuItem>
-                      ))}
-
-                    {!bsSubOptions.length && (
-                      <MenuItem value="">
-                        <em>
-                          <Trans i18nKey="flows.addFlow.settings.noOptions" />
-                        </em>
-                      </MenuItem>
-                    )}
-                  </TextField>
+                {groups.map(option => (
+                  <MenuItem key={option.id} value={option.id}>
+                    {option.name}
+                  </MenuItem>
+                ))}
+                {!groups.length && (
+                  <MenuItem value="">
+                    <em>
+                      <Trans i18nKey="flows.addFlow.settings.noGroups" />
+                    </em>
+                  </MenuItem>
                 )}
-              </Field>
-            </Grid>
+              </TextField>
+            )}
+          </Field>
 
-            {/* Row 5 */}
-            <Grid item xs={12} className={classes.fsLabel}>
-              <Typography variant="subtitle1">
-                <Trans i18nKey="flows.common.profitLoss.label" />
-                <HelpIcon
-                  placement="right"
-                  text={
-                    <Trans i18nKey="flows.common.profitLoss.definition" />
-                  }
-                />
-              </Typography>
-            </Grid>
+          <IconButton
+            className={classes.actionButton}
+            color="inherit"
+            aria-label={t('flows.addFlow.settings.addGroup')}
+            onClick={handleShowAddGroup}
+          >
+            <Tooltip
+              placement="top"
+              title={
+                <Trans i18nKey="flows.addFlow.settings.addGroup" />
+              }
+            >
+              <CreateNewFolderIcon />
+            </Tooltip>
+          </IconButton>
+        </Grid>
+      </Grid>
 
-            {/* Row 6 */}
-            <Grid item xs={12}>
-              <ButtonSelect
-                variant="fullWidth"
-                values={plOptions}
-                valueKey="id"
-                value={flow.profitLoss}
-                disabled={disablePLEdit}
-                onChange={onTabChange('profitLoss')}
-              />
-              <Field
-                name="flow.profitLossSubcategory"
-                disabled={disableEdit || !plSubOptions.length}
+      <div className={classes.divider} />
+
+      <Grid container spacing={3} alignItems="flex-end">
+        {/* Row 1 */}
+        <Grid item xs={12} className={classes.fsLabel}>
+          <Typography variant="subtitle1">
+            <Trans i18nKey="flows.common.cashFlow.label" />
+            <HelpIcon
+              placement="right"
+              text={
+                <Trans i18nKey="flows.common.cashFlow.definition" />
+              }
+            />
+          </Typography>
+        </Grid>
+
+        {/* Row 2 */}
+        <Grid item xs={12}>
+          <ButtonSelect
+            variant="fullWidth"
+            values={cfOptions}
+            valueKey="id"
+            value={flow.cashFlow}
+            disabled={disableCFEdit}
+            onChange={handleTabChange('cashFlow')}
+          />
+        </Grid>
+
+        {/* Row 3 */}
+        <Grid item xs={12} className={classes.fsLabel}>
+          <Typography variant="subtitle1">
+            <Trans i18nKey="flows.common.balanceSheet.label" />
+            <HelpIcon
+              placement="right"
+              text={
+                <Trans i18nKey="flows.common.balanceSheet.definition" />
+              }
+            />
+          </Typography>
+        </Grid>
+
+        {/* Row 4 */}
+        <Grid item xs={12}>
+          <ButtonSelect
+            variant="fullWidth"
+            values={bsOptions}
+            valueKey="id"
+            value={flow.balanceSheet}
+            disabled={disableBSEdit}
+            onChange={handleTabChange('balanceSheet')}
+          />
+          <Field name="flow.balanceSheetSubcategory">
+            {props => (
+              <TextField
+                margin="none"
+                select
+                SelectProps={{ displayEmpty: true }}
+                InputLabelProps={{ shrink: true }}
+                label={
+                  <Trans i18nKey="flows.common.subcategory.label" />
+                }
+                placeholder={t('common.instructions.selectOption')}
+                {...fieldToTextField(props, {
+                  disabled: disableBSEdit || !bsSubOptions.length,
+                })}
+                onChange={handleFieldChange('balanceSheetSubcategory')}
               >
-                {props => (
-                  <TextField
-                    margin="none"
-                    select
-                    SelectProps={{ displayEmpty: true }}
-                    InputLabelProps={{ shrink: true }}
-                    label={
-                      <Trans i18nKey="flows.common.subcategory.label" />
-                    }
-                    placeholder={t('common.instructions.selectOption')}
-                    {...fieldToTextField(props, {
-                      disabled: disablePLEdit || !plSubOptions.length,
-                    })}
-                    onChange={onFieldChange('profitLossSubcategory')}
-                  >
-                    {plSubOptions.length > 0 &&
-                      plSubOptions.map(option => (
-                        <MenuItem
-                          key={`profit-loss-cat-option-${option.id}`}
-                          value={option.id}
-                        >
-                          {option.name}
-                        </MenuItem>
-                      ))}
-                    {!plSubOptions.length && (
-                      <MenuItem value="">
-                        <em>
-                          <Trans i18nKey="flows.addFlow.settings.noOptions" />
-                        </em>
-                      </MenuItem>
-                    )}
-                  </TextField>
+                {bsSubOptions.length > 0 &&
+                  bsSubOptions.map(option => (
+                    <MenuItem
+                      key={`bs-cat-option-${option.id}`}
+                      value={option.id}
+                    >
+                      {option.name}
+                    </MenuItem>
+                  ))}
+
+                {!bsSubOptions.length && (
+                  <MenuItem value="">
+                    <em>
+                      <Trans i18nKey="flows.addFlow.settings.noOptions" />
+                    </em>
+                  </MenuItem>
                 )}
-              </Field>
-            </Grid>
-          </Grid>
-        </>
-      )}
-    </Observer>
+              </TextField>
+            )}
+          </Field>
+        </Grid>
+
+        {/* Row 5 */}
+        <Grid item xs={12} className={classes.fsLabel}>
+          <Typography variant="subtitle1">
+            <Trans i18nKey="flows.common.profitLoss.label" />
+            <HelpIcon
+              placement="right"
+              text={
+                <Trans i18nKey="flows.common.profitLoss.definition" />
+              }
+            />
+          </Typography>
+        </Grid>
+
+        {/* Row 6 */}
+        <Grid item xs={12}>
+          <ButtonSelect
+            variant="fullWidth"
+            values={plOptions}
+            valueKey="id"
+            value={flow.profitLoss}
+            disabled={disablePLEdit}
+            onChange={handleTabChange('profitLoss')}
+          />
+          <Field
+            name="flow.profitLossSubcategory"
+            disabled={disableEdit || !plSubOptions.length}
+          >
+            {props => (
+              <TextField
+                margin="none"
+                select
+                SelectProps={{ displayEmpty: true }}
+                InputLabelProps={{ shrink: true }}
+                label={
+                  <Trans i18nKey="flows.common.subcategory.label" />
+                }
+                placeholder={t('common.instructions.selectOption')}
+                {...fieldToTextField(props, {
+                  disabled: disablePLEdit || !plSubOptions.length,
+                })}
+                onChange={handleFieldChange('profitLossSubcategory')}
+              >
+                {plSubOptions.length > 0 &&
+                  plSubOptions.map(option => (
+                    <MenuItem
+                      key={`profit-loss-cat-option-${option.id}`}
+                      value={option.id}
+                    >
+                      {option.name}
+                    </MenuItem>
+                  ))}
+                {!plSubOptions.length && (
+                  <MenuItem value="">
+                    <em>
+                      <Trans i18nKey="flows.addFlow.settings.noOptions" />
+                    </em>
+                  </MenuItem>
+                )}
+              </TextField>
+            )}
+          </Field>
+        </Grid>
+      </Grid>
+    </>
   )
 }
 
 FlowSettings.propTypes = {
   values: PropTypes.object.isRequired,
-  project: PropTypes.object.isRequired,
+  projectId: PropTypes.string,
   setFieldValue: PropTypes.func.isRequired,
-  flowStore: PropTypes.object.isRequired,
 }
 
-const mapStateToProps = stores => ({
-  flowStore: stores.flowStore,
-})
-
-export default compose(
-  inject(mapStateToProps),
-  withProject,
-)(FlowSettings)
+export default FlowSettings

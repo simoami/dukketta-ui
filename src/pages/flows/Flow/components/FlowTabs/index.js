@@ -1,6 +1,5 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { inject, observer } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
 import { darken } from '@material-ui/core/styles/colorManipulator'
 // Components
@@ -24,7 +23,7 @@ const styles = theme => ({
     paddingRight: 14,
     paddingTop: 0,
     paddingBottom: 0,
-    marginRight: theme.spacing(1 / 2),
+    marginRight: theme.spacing(0.5),
     minWidth: 0,
     minHeight: 0,
     '&.active': {
@@ -99,7 +98,7 @@ const styles = theme => ({
     },
     '&:last-of-type': {
       borderRadius: '0 2px 2px 0',
-      marginRight: theme.spacing(1 / 2),
+      marginRight: theme.spacing(0.5),
       paddingRight: 15,
       '&:after': {
         display: 'none',
@@ -174,51 +173,40 @@ const AdapterNavLink = React.forwardRef((props, ref) => (
 ))
 AdapterNavLink.displayName = 'AdapterNavLink'
 
-const mapStateToProps = stores => ({
-  flowStore: stores.flowStore,
-  flow: stores.flowStore.item,
-})
-
-@inject(mapStateToProps)
-@observer
-class FlowTabs extends React.Component {
-  render() {
-    const { classes, match } = this.props
-
-    return (
-      <div className={classes.root}>
-        <div className={classes.tabs}>
-          <Button
-            component={AdapterNavLink}
-            to={`${match.url}`}
-            exact
-            className={classes.tab}
-          >
-            <Trans i18nKey="flows.assumptions.title" />
-          </Button>
-          <Button
-            component={AdapterNavLink}
-            to={`${match.url}/report/pl`}
-            className={classes.tab}
-          >
-            <Trans i18nKey="flows.output.title" />
-          </Button>
-        </div>
+const FlowTabs = ({ classes, match }) => {
+  return (
+    <div className={classes.root}>
+      <div className={classes.tabs}>
         <Button
           component={AdapterNavLink}
-          to={`${match.url}/settings`}
-          className={classes.settings}
+          to={`${match.url}`}
+          exact
+          className={classes.tab}
         >
-          <Tooltip
-            placement="top"
-            title={<Trans i18nKey="flows.settings.title" />}
-          >
-            <SettingsIcon />
-          </Tooltip>
+          <Trans i18nKey="flows.assumptions.title" />
+        </Button>
+        <Button
+          component={AdapterNavLink}
+          to={`${match.url}/report/pl`}
+          className={classes.tab}
+        >
+          <Trans i18nKey="flows.output.title" />
         </Button>
       </div>
-    )
-  }
+      <Button
+        component={AdapterNavLink}
+        to={`${match.url}/settings`}
+        className={classes.settings}
+      >
+        <Tooltip
+          placement="top"
+          title={<Trans i18nKey="flows.settings.title" />}
+        >
+          <SettingsIcon />
+        </Tooltip>
+      </Button>
+    </div>
+  )
 }
 
 FlowTabs.propTypes = {

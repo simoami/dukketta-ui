@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, useMemo } from 'react'
+import React, { useCallback, useEffect, useState, useMemo, useRef } from 'react'
 import PropTypes from 'prop-types'
 import { Formik, Form, Field } from 'formik'
 import { fieldToTextField, fieldToPanelField } from 'core/helpers/form'
@@ -19,6 +19,7 @@ import Avatar from 'components/Avatar'
 import { grey } from '@material-ui/core/colors'
 import { Panel, PanelItem, PanelField } from 'components/Panel'
 import Badge from 'components/Badge'
+import { useProject, useTransferProject } from 'core/api/projects'
 
 const ROLE_PROJECT_OWNER = 'project_owner'
 
@@ -48,14 +49,24 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const TransferProjectDialog = ({ open, profile, project, getProfile, getProject, transferProject, getMembers, onSubmit: handleSubmit, onClose: handleClose, ...props }) => {
+let openFn
+
+const TransferProjectDialog = ({ profile, getProfile, getMembers, ...props }) => {
   const classes = useStyles()
+  const [open, setOpen] = useState(false)
+  const confirmFn = useRef(null)
+  const projectIdRef = useRef(null)
+
+  const { data: project } = useProject(projectIdRef.current)
+  const { mutate: transferProject } = useTransferProject()
+
   const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
   const [eligibleMembers, setEligibleMembers] = useState([])
   const projectOwner = useMemo(() => {
     if (!profile || !project) return null
     return project.projectMemberships.find(pm => pm.role.slug === ROLE_PROJECT_OWNER)
   }, [profile, project])
+
   const { name, profilePicture } = projectOwner ? projectOwner.user : {}
   const isProjectOwner = !!(profile && projectOwner && profile.id === projectOwner.user.id)
 
@@ -63,6 +74,30 @@ const TransferProjectDialog = ({ open, profile, project, getProfile, getProject,
     membershipId: '',
     name: '',
   }
+
+  const handleClose = useCallback(() => {
+    setOpen(false)
+    confirmFn.current = null
+  }, [])
+
+  const handleSubmit = useCallback(
+    async (values, { setSubmitting }) => {
+      try {
+        await transferProject({ id: project.id, targetMembershipId: values.membershipId })
+        typeof confirmFn.current === 'function' && confirmFn.current(project)
+      } finally {
+        setSubmitting(false)
+        handleClose()
+      }
+    },
+    [project, transferProject, handleClose]
+  )
+
+  const openModal = useCallback(({ projectId, onConfirm }) => {
+    setOpen(true)
+    projectIdRef.current = projectId
+    confirmFn.current = onConfirm
+  }, [])
 
   const validateTargetMembership = useCallback(value => {
     let error
@@ -89,6 +124,10 @@ const TransferProjectDialog = ({ open, profile, project, getProfile, getProject,
   useEffect(() => {
     open && loadData()
   }, [loadData, open])
+
+  useEffect(() => {
+    openFn = openModal
+  }, [openModal])
 
   return (
     <Dialog
@@ -214,21 +253,19 @@ const TransferProjectDialog = ({ open, profile, project, getProfile, getProject,
 
 TransferProjectDialog.propTypes = {
   profile: PropTypes.object,
-  project: PropTypes.object,
   getProfile: PropTypes.func.isRequired,
-  getProject: PropTypes.func.isRequired,
   getMembers: PropTypes.func.isRequired,
-  onClose: PropTypes.func.isRequired,
-  onSubmit: PropTypes.func.isRequired,
 }
 
 const mapStateToProps = stores => ({
   profile: stores.userStore.profile,
-  project: stores.projectStore.item,
   getProfile: stores.userStore.getProfile,
-  getProject: stores.projectStore.getById,
   getMembers: stores.memberStore.list,
 })
+
+export function open({ projectId, onConfirm }) {
+  openFn({ projectId, onConfirm })
+}
 
 export default compose(
   inject(mapStateToProps),

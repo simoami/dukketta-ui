@@ -1,7 +1,4 @@
-import React, { useMemo, useEffect, useCallback } from 'react'
-import PropTypes from 'prop-types'
-import { compose } from 'recompose'
-import { inject, Observer } from 'mobx-react'
+import React, { useMemo, useCallback } from 'react'
 import { makeStyles } from '@material-ui/core/styles'
 import {
   monthsBetween,
@@ -13,6 +10,7 @@ import {
 import { Formik, Form, Field } from 'formik'
 import { fieldToTextField, fieldToMonthField } from 'core/helpers/form'
 import { FlowPropertiesSchema } from 'core/helpers/validations'
+import { useParams } from 'react-router-dom'
 // Components
 import Grid from '@material-ui/core/Grid'
 import TextField from '@material-ui/core/TextField'
@@ -24,7 +22,8 @@ import HelpIcon from 'components/HelpIcon'
 import NavigateNextIcon from '@material-ui/icons/NavigateNext'
 import Chip from '@material-ui/core/Chip'
 import { Trans, useTranslation } from 'react-i18next'
-import { useRouteMatch } from 'react-router'
+import { useFlow, useFlowCategories, useUpdateFlow } from 'core/api/flows'
+import { useProjectByFlowId } from 'core/api/projects'
 
 const useStyles = makeStyles(theme => ({
   root: theme.mixins.gutters({
@@ -78,12 +77,14 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const FlowProperties = ({ flow, busy, getFlowById, updateFlowById, flowStore }) => {
+const FlowProperties = () => {
   const classes = useStyles()
   const { t } = useTranslation()
-  const { params: { flowId } } = useRouteMatch()
-
-  const project = flow?.group?.entity?.project
+  const { flowId } = useParams()
+  const { data: flow, isLoading } = useFlow(flowId)
+  const { data: project } = useProjectByFlowId(flowId)
+  const { mutate: updateFlow } = useUpdateFlow()
+  const { profitLossSubcategoryOptions, balanceSheetSubcategoryOptions } = useFlowCategories()
 
   const getStringDate = useCallback(value => {
     const offset = value || 0
@@ -98,24 +99,27 @@ const FlowProperties = ({ flow, busy, getFlowById, updateFlowById, flowStore }) 
       : 0
   }, [project])
 
-  const handleSubmit = useCallback((values, { setSubmitting, resetForm }) => {
-    updateFlowById(flowId, values)
-      .then(() => resetForm(values))
-      .then(() => getFlowById(flowId))
-      .finally(() => setSubmitting(false))
-  }, [flowId, getFlowById, updateFlowById])
+  const handleSubmit = useCallback((values, { setSubmitting }) => {
+    const data = {
+      ...values,
+      id: flow.id,
+    }
+    updateFlow({ flow: data, projectId: project.id }, {
+      onSettled: () => setSubmitting(false),
+    })
+  }, [flow, project, updateFlow])
 
   const bsSubcategoryLabel =
       flow &&
       (
-        flowStore.balanceSheetSubcategoryOptions.find(
+        balanceSheetSubcategoryOptions.find(
           v => v.id === flow.balanceSheetSubcategory
         ) || {}
       ).name
   const plSubcategoryLabel =
       flow &&
       (
-        flowStore.profitLossSubcategoryOptions.find(
+        profitLossSubcategoryOptions.find(
           v => v.id === flow.profitLossSubcategory
         ) || {}
       ).name
@@ -130,199 +134,162 @@ const FlowProperties = ({ flow, busy, getFlowById, updateFlowById, flowStore }) 
     return FlowPropertiesSchema().cast(pick(values || {}, 'name', 'description', 'startOffset'))
   }, [flow])
 
-  const loadData = useCallback(async id => {
-    try {
-      await getFlowById(id)
-    } catch (err) {
-      console.error(err)
-      // setError(err)
-    }
-  }, [getFlowById])
-
-  useEffect(() => {
-    loadData(flowId)
-  }, [flowId, loadData])
-
   if (!flow) {
-    return busy ? (
-      <CircularProgress color="inherit" className={classes.buttonProgress} />
-    ) : null
+    return isLoading
+      ? (<CircularProgress color="inherit" className={classes.buttonProgress} />)
+      : null
   }
 
   return (
-    <Observer>
-      {() => (
-        <Formik
-          initialValues={initialValues}
-          validationSchema={FlowPropertiesSchema()}
-          onSubmit={handleSubmit}
-        >
-          {({ dirty, isValid, isSubmitting, handleReset }) => (
-            <Form>
-              <div className={classes.root}>
-                <Grid container spacing={3} className={classes.content}>
-                  <Grid item xs={12} md={6}>
-                    <Field name="name">
-                      {(props) => (
-                        <TextField
-                          fullWidth
-                          margin="none"
-                          label={<Trans i18nKey="common.labels.name" />}
-                          placeholder={t('common.instructions.provideName')}
-                          {...fieldToTextField(props)}
-                        />
-                      )}
-                    </Field>
-                  </Grid>
-
-                  <Grid item xs={12} md={6}>
-                    <Field name="description">
-                      {(props) => (
-                        <TextField
-                          fullWidth
-                          multiline
-                          rowsMax={4}
-                          margin="none"
-                          label={<Trans i18nKey="common.labels.description" />}
-                          placeholder={t('common.instructions.provideDescription')}
-                          {...fieldToTextField(props)}
-                        />
-                      )}
-                    </Field>
-                  </Grid>
-
-                  {stringDate && (
-                    <Grid item xs={12} md={6}>
-                      <Field name="startOffset">
-                        {(props) => (
-                          <MonthField
-                            fullWidth
-                            margin="none"
-                            label={<Trans i18nKey="common.labels.startPeriod" />}
-                            placeholder={t('common.instructions.provideStartPeriod')}
-                            {...fieldToMonthField(props, {
-                              getStringValue: getStringDate,
-                              getOffset,
-                            })}
-                          />
-                        )}
-                      </Field>
-                    </Grid>
+    <Formik
+      initialValues={initialValues}
+      validationSchema={FlowPropertiesSchema()}
+      onSubmit={handleSubmit}
+    >
+      {({ dirty, isValid, isSubmitting, handleReset }) => (
+        <Form>
+          <div className={classes.root}>
+            <Grid container spacing={3} className={classes.content}>
+              <Grid item xs={12} md={6}>
+                <Field name="name">
+                  {(props) => (
+                    <TextField
+                      fullWidth
+                      margin="none"
+                      label={<Trans i18nKey="common.labels.name" />}
+                      placeholder={t('common.instructions.provideName')}
+                      {...fieldToTextField(props)}
+                    />
                   )}
+                </Field>
+              </Grid>
 
-                  <Grid item xs={12}>
-                    <div className={classes.divider} />
-                    <Grid container spacing={3} alignItems="flex-end">
-                      {/* Row 1 */}
-                      <Grid item xs={12} sm={4} className={classes.fsLabel}>
-                        <Typography variant="subtitle1" paragraph>
-                          <Trans i18nKey="flows.common.profitLoss.label" />
-                          <HelpIcon
-                            placement="right"
-                            text={<Trans i18nKey="flows.common.profitLoss.definition" />}
-                          />
-                        </Typography>
-                        <div className={classes.path}>
-                          <Chip
-                            label={
-                              <Trans
-                                i18nKey={`flows.common.profitLoss.${flow && flow.profitLoss}`}
-                              />
-                            }
-                          />
-                          {plSubcategoryLabel && <NavigateNextIcon className={classes.separator} />}
-                          {plSubcategoryLabel && <Chip label={plSubcategoryLabel} />}
-                        </div>
-                      </Grid>
+              <Grid item xs={12} md={6}>
+                <Field name="description">
+                  {(props) => (
+                    <TextField
+                      fullWidth
+                      multiline
+                      rowsMax={4}
+                      margin="none"
+                      label={<Trans i18nKey="common.labels.description" />}
+                      placeholder={t('common.instructions.provideDescription')}
+                      {...fieldToTextField(props)}
+                    />
+                  )}
+                </Field>
+              </Grid>
 
-                      {/* Row 2 */}
-                      <Grid item xs={12} sm={4} className={classes.fsLabel}>
-                        <Typography variant="subtitle1" paragraph>
-                          <Trans i18nKey="flows.common.cashFlow.label" />
-                          <HelpIcon
-                            placement="right"
-                            text={<Trans i18nKey="flows.common.cashFlow.definition" />}
-                          />
-                        </Typography>
-                        <Chip
-                          label={
-                            <Trans i18nKey={`flows.common.cashFlow.${flow && flow.cashFlow}`} />
-                          }
-                        />
-                      </Grid>
+              {stringDate && (
+                <Grid item xs={12} md={6}>
+                  <Field name="startOffset">
+                    {(props) => (
+                      <MonthField
+                        fullWidth
+                        margin="none"
+                        label={<Trans i18nKey="common.labels.startPeriod" />}
+                        placeholder={t('common.instructions.provideStartPeriod')}
+                        {...fieldToMonthField(props, {
+                          getStringValue: getStringDate,
+                          getOffset,
+                        })}
+                      />
+                    )}
+                  </Field>
+                </Grid>
+              )}
 
-                      {/* Row 3 */}
-                      <Grid item xs={12} sm={4} className={classes.fsLabel}>
-                        <Typography variant="subtitle1" paragraph>
-                          <Trans i18nKey="flows.common.balanceSheet.label" />
-                          <HelpIcon
-                            placement="right"
-                            text={<Trans i18nKey="flows.common.balanceSheet.definition" />}
+              <Grid item xs={12}>
+                <div className={classes.divider} />
+                <Grid container spacing={3} alignItems="flex-end">
+                  {/* Row 1 */}
+                  <Grid item xs={12} sm={4} className={classes.fsLabel}>
+                    <Typography variant="subtitle1" paragraph>
+                      <Trans i18nKey="flows.common.profitLoss.label" />
+                      <HelpIcon
+                        placement="right"
+                        text={<Trans i18nKey="flows.common.profitLoss.definition" />}
+                      />
+                    </Typography>
+                    <div className={classes.path}>
+                      <Chip
+                        label={
+                          <Trans
+                            i18nKey={`flows.common.profitLoss.${flow && flow.profitLoss}`}
                           />
-                        </Typography>
-                        <div className={classes.path}>
-                          <Chip
-                            label={
-                              <Trans
-                                i18nKey={`flows.common.balanceSheet.${flow && flow.balanceSheet}`}
-                              />
-                            }
-                          />
-                          {bsSubcategoryLabel && <NavigateNextIcon className={classes.separator} />}
-                          {bsSubcategoryLabel && <Chip label={bsSubcategoryLabel} />}
-                        </div>
-                      </Grid>
-                    </Grid>
+                        }
+                      />
+                      {plSubcategoryLabel && <NavigateNextIcon className={classes.separator} />}
+                      {plSubcategoryLabel && <Chip label={plSubcategoryLabel} />}
+                    </div>
                   </Grid>
 
-                  <Grid item xs={12} className={classes.actionBar}>
-                    <Button
-                      color="primary"
-                      onClick={handleReset}
-                      className={classes.button}
-                      disabled={!dirty || isSubmitting}
-                    >
-                      <Trans i18nKey="common.actions.reset" />
-                    </Button>
-                    <Button
-                      type="submit"
-                      variant="contained"
-                      color="primary"
-                      className={classes.button}
-                      busy={isSubmitting}
-                      disabled={!isValid || !dirty}
-                    >
-                      <Trans i18nKey="common.actions.save" />
-                    </Button>
+                  {/* Row 2 */}
+                  <Grid item xs={12} sm={4} className={classes.fsLabel}>
+                    <Typography variant="subtitle1" paragraph>
+                      <Trans i18nKey="flows.common.cashFlow.label" />
+                      <HelpIcon
+                        placement="right"
+                        text={<Trans i18nKey="flows.common.cashFlow.definition" />}
+                      />
+                    </Typography>
+                    <Chip
+                      label={
+                        <Trans i18nKey={`flows.common.cashFlow.${flow && flow.cashFlow}`} />
+                      }
+                    />
+                  </Grid>
+
+                  {/* Row 3 */}
+                  <Grid item xs={12} sm={4} className={classes.fsLabel}>
+                    <Typography variant="subtitle1" paragraph>
+                      <Trans i18nKey="flows.common.balanceSheet.label" />
+                      <HelpIcon
+                        placement="right"
+                        text={<Trans i18nKey="flows.common.balanceSheet.definition" />}
+                      />
+                    </Typography>
+                    <div className={classes.path}>
+                      <Chip
+                        label={
+                          <Trans
+                            i18nKey={`flows.common.balanceSheet.${flow && flow.balanceSheet}`}
+                          />
+                        }
+                      />
+                      {bsSubcategoryLabel && <NavigateNextIcon className={classes.separator} />}
+                      {bsSubcategoryLabel && <Chip label={bsSubcategoryLabel} />}
+                    </div>
                   </Grid>
                 </Grid>
-              </div>
-            </Form>
-          )}
-        </Formik>
+              </Grid>
+
+              <Grid item xs={12} className={classes.actionBar}>
+                <Button
+                  color="primary"
+                  onClick={handleReset}
+                  className={classes.button}
+                  disabled={!dirty || isSubmitting}
+                >
+                  <Trans i18nKey="common.actions.reset" />
+                </Button>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  color="primary"
+                  className={classes.button}
+                  busy={isSubmitting}
+                  disabled={!dirty || isSubmitting}
+                >
+                  <Trans i18nKey="common.actions.save" />
+                </Button>
+              </Grid>
+            </Grid>
+          </div>
+        </Form>
       )}
-    </Observer>
+    </Formik>
   )
 }
 
-FlowProperties.propTypes = {
-  flowId: PropTypes.string,
-  flow: PropTypes.object,
-  busy: PropTypes.bool,
-  project: PropTypes.object,
-  getFlowById: PropTypes.func.isRequired,
-  updateFlowById: PropTypes.func.isRequired,
-  flowStore: PropTypes.object,
-  error: PropTypes.object,
-}
-
-const mapStateToProps = stores => ({
-  flow: stores.flowStore.item,
-  busy: stores.flowStore.busy,
-  getFlowById: stores.flowStore.getById,
-  updateFlowById: stores.flowStore.updateById,
-  flowStore: stores.flowStore,
-  error: stores.flowStore.error,
-})
-
-export default compose(inject(mapStateToProps))(FlowProperties)
+export default FlowProperties
