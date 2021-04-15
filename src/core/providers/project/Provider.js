@@ -80,7 +80,7 @@ const Provider = ({ children, get, getByFlowId, list, create, update }) => {
         return null
       }
     },
-    [get]
+    [getByFlowId]
   )
 
   const listProjects = useCallback(async () => {

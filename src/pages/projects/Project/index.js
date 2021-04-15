@@ -138,9 +138,6 @@ const useStyles = makeStyles((theme) => ({
 const Project = ({
   match,
   profile,
-  selectedItem,
-  transferProject,
-  viewStore,
 }) => {
   const classes = useStyles()
   const { params: { projectId } } = match
@@ -479,7 +476,7 @@ const Project = ({
           <ProjectModal fullWidth />
           <EntityModal fullWidth />
           <CreateFlowGroupDialog />
-          <DuplicateFlowDialog flowId={selectedItem && selectedItem.id} projectId={projectId} />
+          <DuplicateFlowDialog />
           <FlowModal fullWidth />
           <MemberModal
             fullWidth
@@ -494,17 +491,11 @@ const Project = ({
 
 Project.propTypes = {
   profile: PropTypes.object,
-  selectedItem: PropTypes.object,
   match: PropTypes.object,
-  transferProject: PropTypes.func.isRequired,
-  viewStore: PropTypes.object.isRequired,
 }
 
 const mapStateToProps = stores => ({
   profile: stores.userStore.profile,
-  selectedItem: stores.viewStore.selected,
-  transferProject: stores.projectStore.transferProject,
-  viewStore: stores.viewStore,
 })
 
 export default compose(

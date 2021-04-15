@@ -1,7 +1,6 @@
 import React from 'react'
-import { compose } from 'recompose'
 import PropTypes from 'prop-types'
-import { inject, Observer } from 'mobx-react'
+import { Observer } from 'mobx-react'
 // Components
 import { Grid } from '@material-ui/core'
 import ProjectCard from '../ProjectCard'

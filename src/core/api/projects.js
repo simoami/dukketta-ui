@@ -41,9 +41,8 @@ export function useProject(id, options) {
   }
   return useQuery(cacheKey, query, {
     enabled: !!id,
-    // staleTime: 5 * 1000,
+    staleTime: 5 * 1000,
     refetchOnWindowFocus: false,
-    // refetchInterval: REFRESH_INTERVAL,
   })
 }
 
@@ -57,6 +56,7 @@ export function useProjectByFlowId(flowId, options) {
   }
   return useQuery(cacheKey, query, {
     enabled: !!flowId,
+    refetchOnWindowFocus: false,
     staleTime: 5 * 1000,
   })
 }
@@ -88,6 +88,7 @@ export function useCreateProject() {
     },
     onError: (error, _variables, context) => {
       queryClient.setQueryData('projects', context.oldItems)
+      notifyError(extractError(error))
       throw extractError(error)
     },
   })
@@ -118,6 +119,7 @@ export function useUpdateProject() {
     },
     onError: (error, _variables, context) => {
       queryClient.setQueryData('projects', context.oldItems)
+      notifyError(extractError(error))
       throw extractError(error)
     },
   })
@@ -143,6 +145,7 @@ export function useDeleteProject() {
     },
     onError: (error, _variables, context) => {
       queryClient.setQueryData('projects', context.oldItems)
+      notifyError(extractError(error))
       throw extractError(error)
     },
   })
@@ -173,6 +176,7 @@ export function useUpdateProjectVisibility() {
     onError: (error, variables, context) => {
       const cacheKey = ['project', { id: variables.id }]
       queryClient.setQueryData(cacheKey, context.oldItem)
+      notifyError(extractError(error))
       throw extractError(error)
     },
   })
@@ -198,9 +202,10 @@ export function useTransferProject() {
       const cacheKey = ['project', { id: variables.id }]
       queryClient.invalidateQueries(cacheKey, data)
     },
-    onError: (error, variables, context) => {
+    onError: (error) => {
       // const cacheKey = ['project', { id: variables.id }]
       // queryClient.setQueryData(cacheKey, context.oldItem)
+      notifyError(extractError(error))
       throw extractError(error)
     },
   })
@@ -229,9 +234,10 @@ export function useAddMembers(id, members) {
       const cacheKey = ['project', { id: variables.id }]
       queryClient.invalidateQueries(cacheKey, data)
     },
-    onError: (error, variables, context) => {
+    onError: (error) => {
       // const cacheKey = ['project', { id: variables.id }]
       // queryClient.setQueryData(cacheKey, context.oldItem)
+      notifyError(extractError(error))
       throw extractError(error)
     },
   })
@@ -258,9 +264,10 @@ export function useRemoveMember() {
       queryClient.invalidateQueries(cacheKey, data)
       notifyInfo('Member successfully removed from the project')
     },
-    onError: (error, variables, context) => {
+    onError: (error) => {
       // const cacheKey = ['project', { id: variables.id }]
       // queryClient.setQueryData(cacheKey, context.oldItem)
+      notifyError(extractError(error))
       throw extractError(error)
     },
   })

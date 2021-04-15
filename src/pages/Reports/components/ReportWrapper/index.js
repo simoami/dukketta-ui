@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
@@ -22,10 +22,10 @@ import ReportScopeButton from 'components/ReportScopeButton'
 import ReportTypeButton from 'components/ReportTypeButton'
 import ErrorBoundary from 'components/ErrorBoundary'
 import ReportConfigurePopover from 'components/ReportComponents/ReportConfigurePopover'
+import { useEntities } from 'core/api/entities'
 import PLProjectReport from '../reports/PLProjectReport'
 import CFProjectReport from '../reports/CFProjectReport'
 import BSProjectReport from '../reports/BSProjectReport'
-import { useEntities } from 'core/api/entities'
 
 const useStyles = makeStyles(theme => ({
   toolbar: {
