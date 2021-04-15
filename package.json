@@ -161,6 +161,15 @@
     ]
   },
   "jest": {
+    "globals": {
+      "__CONFIG__": {
+          "apiServer": {
+            "url": "",
+            "basePath": "/api/v1"
+          },
+          "publicUrl": "https://{subdomain}.dev-dukketta.com"
+      }
+    },
     "setupFilesAfterEnv": [
       "<rootDir>/test/setupTests.js"
     ],
