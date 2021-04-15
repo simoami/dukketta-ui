@@ -9,10 +9,6 @@ export default class ProjectStore {
   @observable busy = false;
   @observable error = null;
 
-  constructor(authStore) {
-    this.authStore = authStore
-  }
-
   @computed get itemName() {
     return this.item && this.item.name
   }
