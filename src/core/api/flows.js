@@ -40,6 +40,7 @@ export function useFlow(id) {
   return useQuery(cacheKey, query, {
     enabled: !!id,
     refetchOnWindowFocus: false,
+    staleTime: 5 * 1000,
   })
 }
 

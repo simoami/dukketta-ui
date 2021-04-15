@@ -18,7 +18,6 @@ import RouteWithLayout from 'components/RouteWithLayout'
 import Loadable from '@react-loadable/revised'
 import ComponentLoader from 'components/ComponentLoader'
 import { BreadcrumbProvider } from 'core/contexts/BreadcrumbContext'
-import ProjectProvider from 'core/providers/project'
 import AccountGate from '../../components/AccountGate'
 import { routes as commonRoutes, redirects as commonRedirects } from './components/CommonRoutes'
 import { routes as clientRoutes, redirects as clientRedirects } from './components/ClientRoutes'
@@ -51,26 +50,10 @@ const App = ({ loggedIn, getProfile }) => {
       {() => (
         <Router>
           <BreadcrumbProvider routes={routes}>
-            <ProjectProvider>
-              <QueryClientProvider client={queryClient}>
-                <Helmet title={String(title)} />
-                {isClientPage ? (
-                  <AccountGate>
-                    <Switch>
-                      {redirects.map((redirect, idx) => (
-                        <Redirect key={idx} {...redirect} />
-                      ))}
-                      {routes.map((route) =>
-                        route.secured ? (
-                          <Authenticated key={route.name} {...route} />
-                        ) : (
-                          <RouteWithLayout key={route.name} {...route} />
-                        )
-                      )}
-                      <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
-                    </Switch>
-                  </AccountGate>
-                ) : (
+            <QueryClientProvider client={queryClient}>
+              <Helmet title={String(title)} />
+              {isClientPage ? (
+                <AccountGate>
                   <Switch>
                     {redirects.map((redirect, idx) => (
                       <Redirect key={idx} {...redirect} />
@@ -84,13 +67,27 @@ const App = ({ loggedIn, getProfile }) => {
                     )}
                     <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
                   </Switch>
-                )}
-                <ConfirmationDialog />
-                <RenameDialog />
-                <Notifications />
-                <ReactQueryDevtools initialIsOpen={false} />
-              </QueryClientProvider>
-            </ProjectProvider>
+                </AccountGate>
+              ) : (
+                <Switch>
+                  {redirects.map((redirect, idx) => (
+                    <Redirect key={idx} {...redirect} />
+                  ))}
+                  {routes.map((route) =>
+                    route.secured ? (
+                      <Authenticated key={route.name} {...route} />
+                    ) : (
+                      <RouteWithLayout key={route.name} {...route} />
+                    )
+                  )}
+                  <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
+                </Switch>
+              )}
+              <ConfirmationDialog />
+              <RenameDialog />
+              <Notifications />
+              <ReactQueryDevtools initialIsOpen={false} />
+            </QueryClientProvider>
           </BreadcrumbProvider>
         </Router>
       )}
