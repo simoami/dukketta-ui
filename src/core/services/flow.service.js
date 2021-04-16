@@ -25,12 +25,8 @@ export function destroy(id) {
   return ApiService.delete(`/flows/${id}`)
 }
 
-export function rearrange(id, fromIndex, toIndex, toGroupId) {
-  return ApiService.put(`/flows/${id}/rearrange`, {
-    fromIndex,
-    toIndex,
-    toGroupId,
-  })
+export function rearrange(id, groupId, position) {
+  return ApiService.put(`/flows/${id}/rearrange?position=${position}&groupId=${groupId}`)
 }
 
 export function duplicate(id, body) {

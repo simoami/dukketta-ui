@@ -302,10 +302,9 @@ const EntityList = ({
         } else if (result.type === 'FLOW') {
           rearrangeFlow({
             flowId: draggableId,
-            oldIndex,
-            newIndex,
-            fromGroupId: oldParentId,
-            toGroupId: newParentId,
+            groupId: newParentId,
+            projectId: project?.id,
+            position: newIndex,
           })
         }
       }
