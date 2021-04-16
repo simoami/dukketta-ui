@@ -1,7 +1,7 @@
 import React, { Fragment, useCallback, useState } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, Redirect, useParams } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
 import { Chip, Collapse, fade } from '@material-ui/core'
 import List from '@material-ui/core/List'
@@ -9,13 +9,14 @@ import Typography from '@material-ui/core/Typography'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
 import Fade from '@material-ui/core/Fade'
-import EditIcon from '@material-ui/icons/BorderColor'
 import Divider from '@material-ui/core/Divider'
-import MoreVertIcon from '@material-ui/icons/MoreVert'
+import AddIcon from '@material-ui/icons/Add'
+import EditIcon from '@material-ui/icons/BorderColor'
 import DeleteIcon from '@material-ui/icons/Delete'
+import FileCopyIcon from '@material-ui/icons/FileCopy'
+import MoreVertIcon from '@material-ui/icons/MoreVert'
 import BusinessIcon from '@material-ui/icons/Business'
 import CreateNewFolderIcon from '@material-ui/icons/CreateNewFolder'
-import AddIcon from '@material-ui/icons/Add'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
 import { openRenameDialog } from 'components/Dialogs/RenameDialog'
 import { compose } from 'recompose'
@@ -23,14 +24,15 @@ import SidebarRow from 'layouts/components/Sidebar/components/SidebarRow'
 import SidebarSection from 'layouts/components/Sidebar/components/SidebarSection'
 import EmptyInboxImage from 'components/SvgIcons/EmptyStates/EmptyInbox'
 import EmptyState from 'components/EmptyState'
+import { DragDropContext } from 'react-beautiful-dnd'
 import { open as openCreateGroupDialog } from 'components/Dialogs/CreateFlowGroupDialog'
 import { open as openCreateEntityModal } from 'pages/projects/EntityModal'
 import { open as openCreateFlowModal } from 'pages/flows/components/FlowModal/FlowModal'
+import { open as openDuplicateFlowDialog } from 'components/Dialogs/DuplicateFlowDialog'
 import { useProject } from 'core/api/projects'
 import { useDeleteEntity, useUpdateEntity } from 'core/api/entities'
-import { DragDropContext } from 'react-beautiful-dnd'
-import { useRearrangeGroup } from 'core/api/groups'
-import { useRearrangeFlow } from 'core/api/flows'
+import { useDeleteGroup, useRearrangeGroup, useUpdateGroup } from 'core/api/groups'
+import { useDeleteFlow, useRearrangeFlow, useUpdateFlow } from 'core/api/flows'
 import GroupList from './GroupList'
 
 const AdapterNavLink = React.forwardRef((props, ref) => (
@@ -118,13 +120,20 @@ const styles = (theme) => ({
 const EntityList = ({
   classes, projectId, showControls, selectedItem, viewStore,
 }) => {
+  const [redirectToProject, setRedirectToProject] = useState(false)
+  const { flowId } = useParams()
   const { data: project } = useProject(projectId)
-  const { mutate: updateEntity, isLoading: isUpdating } = useUpdateEntity()
-  const { mutate: deleteEntity, isLoading: isDeleting } = useDeleteEntity()
+  const { mutate: updateEntity, isLoading: isUpdatingEntity } = useUpdateEntity()
+  const { mutate: deleteEntity, isLoading: isDeletingEntity } = useDeleteEntity()
   const { mutate: rearrangeGroup } = useRearrangeGroup()
   const { mutate: rearrangeFlow } = useRearrangeFlow()
+  const { mutate: updateGroup, isLoading: isUpdatingGroup } = useUpdateGroup()
+  const { mutate: deleteGroup, isLoading: isDeletingGroup } = useDeleteGroup()
+  const { mutate: updateFlow, isLoading: isUpdatingFlow } = useUpdateFlow()
+  const { mutate: deleteFlow, isLoading: isDeletingFlow } = useDeleteFlow()
 
-  const busy = isUpdating || isDeleting
+  const busy = isUpdatingEntity || isDeletingEntity || isUpdatingGroup || isDeletingGroup || isUpdatingFlow || isDeletingFlow
+
   const entities = project?.entities || []
   const hasEntities = entities.length > 0
   const [entitiesCollapsed, setEntitiesCollapsed] = useState(new Set())
@@ -141,10 +150,6 @@ const EntityList = ({
     openCreateEntityModal({
       projectId: project?.id,
       entity: selectedItem,
-      onConfirm: async () => {
-        // TODO refresh project directly in react query
-        // await getProject(project.id)
-      },
     })
   }, [selectedItem])
 
@@ -160,8 +165,6 @@ const EntityList = ({
           projectId: selectedItem.projectId,
         }
         await updateEntity(data)
-        // TODO refresh project directly in react query
-        // await getProject(project.id)
       },
     })
   }, [selectedItem, updateEntity, viewStore])
@@ -179,8 +182,6 @@ const EntityList = ({
       destructive: true,
       onConfirm: async () => {
         await deleteEntity(selectedItem)
-        // TODO refresh project directly in react query
-        // await getProject(project.id)
       },
     })
   }, [deleteEntity, selectedItem, viewStore])
@@ -188,10 +189,6 @@ const EntityList = ({
   const handleAddFlow = useCallback(entity => () => {
     openCreateFlowModal({
       projectId: project?.id,
-      onConfirm: async () => {
-        // TODO refresh project directly in react query
-        // await getProject(project.id)
-      },
     })
   }, [project])
 
@@ -204,6 +201,83 @@ const EntityList = ({
     },
     []
   )
+
+  const handleShowCreateFlowDialog = useCallback(() => {
+    viewStore.toggleGroupContextMenu()
+    openCreateFlowModal({
+      projectId: project?.id,
+      groupId: selectedItem?.id,
+    })
+  }, [project, selectedItem, viewStore])
+
+  const handleRenameGroup = useCallback(() => {
+    viewStore.toggleGroupContextMenu()
+    openRenameDialog({
+      title: `Rename '${viewStore.selectedName}'?`,
+      value: viewStore.selectedName,
+      onConfirm: async (name) => {
+        const group = {
+          id: selectedItem.id,
+          name,
+        }
+        await updateGroup({ group, projectId: project?.id })
+      },
+    })
+  }, [selectedItem, project, updateGroup, viewStore])
+
+  const handleRenameFlow = useCallback(() => {
+    viewStore.toggleFlowContextMenu()
+    openRenameDialog({
+      title: `Rename '${viewStore.selectedName}'?`,
+      value: viewStore.selectedName,
+      onConfirm: async (name) => {
+        const flow = {
+          id: selectedItem.id,
+          name,
+        }
+        await updateFlow({ flow, projectId: project?.id })
+      },
+    })
+  }, [selectedItem, project, updateFlow, viewStore])
+
+  const handleDuplicateFlow = useCallback(() => {
+    viewStore.toggleFlowContextMenu()
+    openDuplicateFlowDialog({
+      flow: selectedItem,
+      projectId: project.id,
+    })
+  }, [selectedItem, project, viewStore])
+
+  const handleDeleteFlow = useCallback(() => {
+    viewStore.toggleFlowContextMenu()
+    openConfirmDialog({
+      title: `Delete '${viewStore.selectedName}'?`,
+      message: 'Are you sure you want to delete this item?',
+      destructive: true,
+      onConfirm: async () => {
+        await deleteFlow({
+          flow: selectedItem,
+          projectId: project.id,
+        })
+        if (flowId === selectedItem.id) setRedirectToProject(true)
+      },
+    })
+  }, [flowId, project, selectedItem, deleteFlow, viewStore])
+
+  const handleDeleteGroup = useCallback(() => {
+    viewStore.toggleGroupContextMenu()
+    openConfirmDialog({
+      title: `Delete '${viewStore.selectedName}'?`,
+      message: 'Are you sure you want to delete this item?',
+      destructive: true,
+      onConfirm: async () => {
+        await deleteGroup({
+          group: selectedItem,
+          projectId: project?.id,
+        })
+      },
+    })
+  }, [project, selectedItem, deleteGroup, viewStore])
 
   const handleDragEnd = useCallback(
     (result) => {
@@ -269,6 +343,8 @@ const EntityList = ({
     isLoading: busy,
     // primaryAction: <Chip className={classes.chip} icon={<AddIcon />} size="small" variant="outlined" label="Add New Entity" onClick={handleAddEntity(project)} />,
   }
+
+  if (redirectToProject) return <Redirect to={`/projects/${project.id}`} />
 
   return (
     <Observer>
@@ -336,6 +412,54 @@ const EntityList = ({
             </MenuItem>
             <Divider role="separator" aria-hidden="true" />
             <MenuItem className={classes.danger} onClick={handleDeleteEntity}>
+              <DeleteIcon className={classes.leftIcon} />
+              Delete
+            </MenuItem>
+          </Menu>
+          <Menu
+            MenuListProps={{ disablePadding: true, dense: true }}
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+            TransitionComponent={Fade}
+            anchorEl={viewStore.groupContextMenuEl}
+            open={viewStore.isGroupContextMenuShown}
+            onClose={viewStore.toggleGroupContextMenu}
+          >
+            <MenuItem onClick={handleShowCreateFlowDialog}>
+              <AddIcon className={classes.leftIcon} />
+              Add Flow
+            </MenuItem>
+            <Divider role="separator" aria-hidden="true" />
+            <MenuItem onClick={handleRenameGroup}>
+              <EditIcon className={classes.leftIcon} />
+              Rename
+            </MenuItem>
+            <Divider role="separator" aria-hidden="true" />
+            <MenuItem className={classes.danger} onClick={handleDeleteGroup}>
+              <DeleteIcon className={classes.leftIcon} />
+              Delete
+            </MenuItem>
+          </Menu>
+
+          <Menu
+            MenuListProps={{ disablePadding: true, dense: true }}
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: -4 }}
+            TransitionComponent={Fade}
+            anchorEl={viewStore.flowContextMenuEl}
+            open={viewStore.isFlowContextMenuShown}
+            onClose={viewStore.toggleFlowContextMenu}
+          >
+            <MenuItem onClick={handleRenameFlow}>
+              <EditIcon className={classes.leftIcon} />
+              Rename
+            </MenuItem>
+            <MenuItem onClick={handleDuplicateFlow}>
+              <FileCopyIcon className={classes.leftIcon} />
+              Duplicate
+            </MenuItem>
+            <Divider role="separator" aria-hidden="true" />
+            <MenuItem className={classes.danger} onClick={handleDeleteFlow}>
               <DeleteIcon className={classes.leftIcon} />
               Delete
             </MenuItem>

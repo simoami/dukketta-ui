@@ -457,6 +457,11 @@ theme = {
         pointerEvents: 'none',
       },
     },
+    MuiMenu: {
+      paper: {
+        border: `1px solid ${gray[400]}`,
+      },
+    },
     MuiMenuItem: {
       root: {
         ...theme.typography.body2,

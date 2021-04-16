@@ -1,22 +1,24 @@
-/*
-import React                  from 'react';
-import PropTypes              from 'prop-types';
-import { inject, observer }   from 'mobx-react';
-import { withStyles }         from '@material-ui/core/styles';
-
+import React, { useEffect, useRef } from 'react'
+import PropTypes from 'prop-types'
+import { withStyles } from '@material-ui/core/styles'
 // Components
-import { FormattedMessage, FormattedNumber, injectIntl } from 'react-intl';
-import Button                              from '@material-ui/core/Button';
-import Grid                                from '@material-ui/core/Grid';
-import Typography                          from '@material-ui/core/Typography';
+import { FormattedNumber, injectIntl } from 'react-intl'
+import Button from '@material-ui/core/Button'
+import Grid from '@material-ui/core/Grid'
+import Typography from '@material-ui/core/Typography'
+import { Trans } from 'react-i18next'
+import { CircularProgress } from '@material-ui/core'
+import { compose } from 'recompose'
+import { useFlow } from 'core/api/flows'
+import { useParams } from 'react-router'
 
 const styles = theme => ({
   root: theme.mixins.gutters({
     paddingTop: theme.spacing(2),
-    paddingBottom: theme.spacing(2)
+    paddingBottom: theme.spacing(2),
   }),
   scrollContainer: {
-    overflow: 'auto'
+    overflow: 'auto',
   },
   sectionWrapper: {
     display: 'inline-block',
@@ -25,20 +27,20 @@ const styles = theme => ({
     marginBottom: theme.spacing(2),
     '& [data-sticky-horizontal]': {
       position: 'absolute',
-      top: 0
-    }
+      top: 0,
+    },
   },
   tableWrapper: {
     marginTop: theme.spacing(1),
     borderBottom: `1px solid ${theme.palette.divider}`,
-    display: 'inline-flex'
+    display: 'inline-flex',
   },
   cellWrapper: {
     width: 70,
     minWidth: 70,
     '&:hover': {
-      backgroundColor: theme.standards.colors.gray[200]
-    }
+      backgroundColor: theme.standards.colors.gray[200],
+    },
   },
   cellHeader: {
     ...theme.typography.caption,
@@ -47,137 +49,117 @@ const styles = theme => ({
     justifyContent: 'center',
     backgroundColor: theme.standards.colors.gray[200],
     lineHeight: '1.6rem',
-    fontSize: '75%'
+    fontSize: '75%',
   },
   cellValue: {
     cursor: 'default',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 40
+    height: 40,
   },
   actionBar: {
-    marginTop: theme.spacing(1)
-  }
-});
+    marginTop: theme.spacing(1),
+  },
+})
 
-const mapStateToProps = stores => ({
-  item: stores.flowStore.viewModel,
-  flowStore: stores.flowStore,
-  updating: stores.flowStore.busy,
-  error: stores.flowStore.error
-});
+const FlowPricing = ({ classes, updating, intl }) => {
+  // const [viewType, setViewType] = useState('monthly')
+  const { flowId } = useParams()
+  const { data: flow } = useFlow(flowId)
+  const hStickies = useRef([])
+  const vStickies = useRef([])
 
-@inject(mapStateToProps)
-@observer
-class FlowPricing extends React.Component {
-
-  state = {
-    viewType: 'monthly'
-  };
-
-  hStickies = [];
-  vStickies = [];
-
-  getCell = ({ header, value }) => {
-
-    const { classes } = this.props;
+  const getCell = ({ header, value }) => {
     return (
-      <div key={header} className={ classes.cellWrapper}>
-        <div className={ classes.cellHeader}>{header}</div>
-        <div className={ classes.cellValue}>{ value ? <FormattedNumber format="decimal" value={value} /> : '-' }</div>
+      <div key={header} className={classes.cellWrapper}>
+        <div className={classes.cellHeader}>{header}</div>
+        <div className={classes.cellValue}>{value ? <FormattedNumber format="decimal" value={value} /> : '-'}</div>
       </div>
-    );
-  };
-
-  componentDidMount() {
-    this.hStickies = document.querySelectorAll('[data-sticky-horizontal]');
-    this.vStickies = document.querySelectorAll('[data-sticky-vertical]');
+    )
   }
 
-  onScroll = (e) => {
-    if (this.hStickies) {
-      this.hStickies.forEach((el) => el.style.left = `${e.target.scrollLeft}px`);
+  useEffect(() => {
+    hStickies.current = document.querySelectorAll('[data-sticky-horizontal]')
+    vStickies.current = document.querySelectorAll('[data-sticky-vertical]')
+  }, [])
+
+  const onScroll = (e) => {
+    if (hStickies.current) {
+      hStickies.current.forEach((el) => { el.style.left = `${e.target.scrollLeft}px` })
     }
-    if (this.vStickies) {
-      this.vStickies.forEach((el) => el.style.top = `${e.target.scrollLeft}px`);
+    if (vStickies.current) {
+      vStickies.current.forEach((el) => { el.style.top = `${e.target.scrollLeft}px` })
     }
-  };
+  }
 
-  render() {
+  const recognitionValues = flow?.pricing.recognition
+  const cashValues = flow?.pricing.cash
+  const invoiceValues = flow?.pricing.invoice
+  return (
+    <div className={classes.root}>
+      <Grid container spacing={3}>
+        <Grid item xs={12} onScroll={onScroll} className={classes.scrollContainer}>
+          <section className={classes.sectionWrapper}>
+            <div data-sticky-horizontal>
+              <Typography variant="subtitle1">Recognition</Typography>
+              <Typography variant="caption">Some description</Typography>
+            </div>
+            <div className={classes.tableWrapper}>
+              {recognitionValues.map((value, i) => getCell({ header: `M${i + 1}`, value }))}
+            </div>
+          </section>
 
-    const {
-      viewType
-    } = this.state;
+          <section className={classes.sectionWrapper}>
+            <div data-sticky-horizontal>
+              <Typography variant="subtitle1">Cash</Typography>
+              <Typography variant="caption">
+                Identifies how the work gets paid according to the timeline below
+              </Typography>
+            </div>
+            <div className={classes.tableWrapper}>
+              {cashValues.map((value, i) => getCell({ header: `M${i + 1}`, value }))}
+            </div>
+          </section>
 
-    const {classes, item, updating, intl} = this.props;
-
-    const year = Array.apply(null, Array(12)).map(Number.prototype.valueOf,0);
-    const cashValues = [0,120,0,0,0,0,0,0,0,0,0,0].concat(year);
-    const recognitionValues = [0,0,120,0,0,0,0,0,0,0,0,0].concat(year);
-    const invoiceValues = [120,0,0,0,0,0,0,0,0,0,0,0].concat(year);
-
-    return (
-      <div className={classes.root}>
-        <Grid container spacing={3}>
-
-          <Grid item xs={12} onScroll={this.onScroll} className={classes.scrollContainer}>
-
-              <section className={classes.sectionWrapper}>
-                <div data-sticky-horizontal>
-                  <Typography variant="subtitle1">Cash</Typography>
-                  <Typography variant="caption">Identifies how the work gets paid according to the timeline below</Typography>
-                </div>
-                <div className={classes.tableWrapper}>
-                  { cashValues.map((value, i) => this.getCell({ header: `M${i+1}`, value }) )}
-                </div>
-              </section>
-
-              <section className={classes.sectionWrapper}>
-                <div data-sticky-horizontal>
-                  <Typography variant="subtitle1">Recognition</Typography>
-                  <Typography variant="caption">Some description</Typography>
-                </div>
-                <div className={classes.tableWrapper}>
-                  { recognitionValues.map((value, i) => this.getCell({ header: `M${i+1}`, value }) )}
-                </div>
-              </section>
-
-              <section className={classes.sectionWrapper}>
-                <div data-sticky-horizontal>
-                  <Typography variant="subtitle1">Invoice</Typography>
-                  <Typography variant="caption">some description</Typography>
-                </div>
-                <div className={classes.tableWrapper}>
-                  { invoiceValues.map((value, i) => this.getCell({ header: `M${i+1}`, value }) )}
-                </div>
-              </section>
-
-          </Grid>
-
-          <Grid item xs={12} className={classes.actionBar}>
-            <Button color="primary" onClick={this.onReset} className={classes.button} disabled={!item.isDirty}>
-              <Trans i18nKey="common.actions.reset" />
-            </Button>
-            <Button variant="contained" color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>
-              {!updating ? <Trans i18nKey="common.actions.save" /> : <CircularProgress size={24} className={classes.buttonProgress} />}
-            </Button>
-            {/!*<Button color="primary" onClick={this.onSave} className={classes.button} disabled={!item.isDirty}>*!/}
-            {/!*{!updating ? (<Trans i18nKey="common.actions.saveContinue" defaultMessage="Save & Continue" />) : <CircularProgress size={24} className={classes.buttonProgress} />}*!/}
-            {/!*</Button>*!/}
-          </Grid>
-
+          <section className={classes.sectionWrapper}>
+            <div data-sticky-horizontal>
+              <Typography variant="subtitle1">Invoice</Typography>
+              <Typography variant="caption">some description</Typography>
+            </div>
+            <div className={classes.tableWrapper}>
+              {invoiceValues.map((value, i) => getCell({ header: `M${i + 1}`, value }))}
+            </div>
+          </section>
         </Grid>
 
-      </div>
-    );
-  }
+        <Grid item xs={12} className={classes.actionBar}>
+          <Button color="primary" className={classes.button} disabled={!flow.isDirty}>
+            <Trans i18nKey="common.actions.reset" />
+          </Button>
+          <Button
+            variant="contained"
+            color="primary"
+            className={classes.button}
+            disabled={!flow.isDirty}
+          >
+            {!updating ? (
+              <Trans i18nKey="common.actions.save" />
+            ) : (
+              <CircularProgress size={24} className={classes.buttonProgress} />
+            )}
+          </Button>
+        </Grid>
+      </Grid>
+    </div>
+  )
 }
 
 FlowPricing.propTypes = {
   classes: PropTypes.object.isRequired,
-  flowId: PropTypes.string
-};
+}
 
-export default withStyles(styles)(injectIntl(FlowPricing));
-*/
+export default compose(
+  withStyles(styles),
+  injectIntl
+)(FlowPricing)
