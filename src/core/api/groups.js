@@ -142,19 +142,20 @@ export function useRearrangeGroup() {
     onMutate: async (variables) => {
       const cacheKey = ['project', { id: variables.projectId }]
       const project = queryClient.getQueryData(cacheKey)
-      if (!project) return { oldProject: project }
+      if (!project) return
       // rearrange group to provide instant D'n'D feedback
       let group, targetEntity
       for (let i = 0, len = project.entities.length; i < len; i++) {
         const entity = project.entities[i]
         const groups = entity.groups
         const oldIndex = groups.findIndex(g => g.id === variables.groupId)
-        if (oldIndex === -1) continue
-        [group] = groups.splice(oldIndex, 1)
-        targetEntity = group.entityId === variables.entityId
-          ? entity
-          : project.entities.find((entity) => entity.id === variables.entityId)
-        break
+        if (oldIndex > -1) {
+          [group] = groups.splice(oldIndex, 1)
+          targetEntity = group.entityId === variables.entityId
+            ? entity
+            : project.entities.find((entity) => entity.id === variables.entityId)
+          break
+        }
       }
       targetEntity.groups.splice(variables.position, 0, group)
       queryClient.setQueryData(cacheKey, () => ({ ...project }))

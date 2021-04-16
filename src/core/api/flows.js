@@ -159,24 +159,44 @@ export function useDuplicateFlow() {
 
 export function useRearrangeFlow() {
   const queryClient = useQueryClient()
-  const mutator = async ({ flowId, fromIndex, toIndex }) => {
-    await FlowService.rearrange(flowId, fromIndex, toIndex)
+  const mutator = async ({ flowId, groupId, position }) => {
+    await FlowService.rearrange(flowId, groupId, position)
   }
   return useMutation(mutator, {
+    onMutate: async (variables) => {
+      const cacheKey = ['project', { id: variables.projectId }]
+      const project = queryClient.getQueryData(cacheKey)
+      if (!project) return
+      // rearrange group to provide instant D'n'D feedback
+      let flow, targetGroup
+      for (let i = 0, len = project.entities.length; i < len; i++) {
+        const entity = project.entities[i]
+        const groups = entity.groups
+        for (let j = 0, groupLen = groups.length; j < groupLen; j++) {
+          const group = groups[j]
+          const oldIndex = group.flows.findIndex((f) => f.id === variables.flowId)
+          if (oldIndex > -1) {
+            [flow] = group.flows.splice(oldIndex, 1)
+            if (flow.groupId === variables.groupId) {
+              targetGroup = group
+            } else {
+              targetGroup = project.entities.map(entity => entity.groups).flat().find((group) => group.id === variables.groupId)
+            }
+            break
+          }
+        }
+      }
+      targetGroup.flows.splice(variables.position, 0, flow)
+      queryClient.setQueryData(cacheKey, () => ({ ...project }))
+    },
     onSuccess: (data, variables) => {
-      // update cache for flow by id
-      const cacheKey = ['flow', { id: data.id }]
-      queryClient.setQueryData(cacheKey, data)
-      // invalidate cache for project by flow.projectId
+      // invalidate cache for project
       const projectCacheKey = ['project', { id: variables.projectId }]
       queryClient.invalidateQueries(projectCacheKey)
       // invalidate cache for projects list
       queryClient.invalidateQueries('projects')
-      notifyInfo(`Flow "${data.name}" successfully updated`)
     },
     onError: (error) => {
-      // const cacheKey = ['project', { id: variables.id }]
-      // queryClient.setQueryData(cacheKey, context.oldProject)
       notifyError(extractError(error))
       throw extractError(error)
     },
