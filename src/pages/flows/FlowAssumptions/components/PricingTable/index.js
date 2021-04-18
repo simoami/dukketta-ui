@@ -119,8 +119,8 @@ class PricingTable extends React.Component {
   rows = [];
 
   pricingKeys = {
-    0: 'cash',
-    1: 'recognition',
+    0: 'recognition',
+    1: 'cash',
     2: 'invoice',
   };
 
@@ -209,12 +209,12 @@ class PricingTable extends React.Component {
       return arr
     }
     this.rows = [
-      pricing.cash.reduce(builderFn, { key: 'cash', name: 'Cash', flow }),
       pricing.recognition.reduce(builderFn, {
         key: 'recognition',
         name: 'Recognition',
         flow,
       }),
+      pricing.cash.reduce(builderFn, { key: 'cash', name: 'Cash', flow }),
       pricing.invoice.reduce(builderFn, { key: 'invoice', name: 'Invoice', flow }),
     ]
     return this.rows
