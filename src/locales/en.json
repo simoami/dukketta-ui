@@ -136,7 +136,7 @@
   "flows.addFlow.settings.noOptions": "No applicable options",
   "flows.addFlow.settings.noGroups": "No flow groups. Add one?",
   "flows.addFlow.settings.addGroup": "Add new group",
-  "flows.assumptions.forecating": "Forecasting",
+  "flows.assumptions.forecating": "Forecast Details",
   "flows.assumptions.growth": "Growth",
   "flows.assumptions.priceGrowth": "Price Growth",
   "flows.assumptions.quantityGrowth": "Quantity Growth",

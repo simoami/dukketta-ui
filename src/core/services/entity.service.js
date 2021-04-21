@@ -19,3 +19,7 @@ export function update(id, body) {
 export function destroy(id) {
   return ApiService.delete(`/entities/${id}`)
 }
+
+export function rearrange(id, position) {
+  return ApiService.put(`/entities/${id}/rearrange?position=${position}`)
+}

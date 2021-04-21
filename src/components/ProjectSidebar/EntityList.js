@@ -1,5 +1,6 @@
-import React, { Fragment, useCallback, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import PropTypes from 'prop-types'
+import cn from 'classnames'
 import { inject, Observer } from 'mobx-react'
 import { NavLink } from 'react-router-dom'
 import { withStyles } from '@material-ui/core/styles'
@@ -28,7 +29,8 @@ import { open as openCreateEntityModal } from 'pages/projects/EntityModal'
 import { open as openCreateFlowModal } from 'pages/flows/components/FlowModal/FlowModal'
 import { useProject } from 'core/api/projects'
 import { useDeleteEntity, useUpdateEntity } from 'core/api/entities'
-import { DragDropContext } from 'react-beautiful-dnd'
+import { DragDropContext, Draggable, Droppable } from 'react-beautiful-dnd'
+import { useRearrangeEntity } from 'core/api/entities'
 import { useRearrangeGroup } from 'core/api/groups'
 import { useRearrangeFlow } from 'core/api/flows'
 import GroupList from './GroupList'
@@ -83,6 +85,13 @@ const styles = (theme) => ({
     marginRight: theme.spacing(2),
   },
   containerInDrag: {},
+  entityContainer: {},
+  elementInDrag: {
+    zIndex: theme.zIndex.drawer + 1,
+    cursor: 'grabbing',
+    boxShadow: theme.shadows[8],
+    backgroundColor: theme.standards.colors.gray[300],
+  },
   danger: {
     color: theme.palette.error.main,
   },
@@ -121,6 +130,7 @@ const EntityList = ({
   const { data: project } = useProject(projectId)
   const { mutate: updateEntity, isLoading: isUpdating } = useUpdateEntity()
   const { mutate: deleteEntity, isLoading: isDeleting } = useDeleteEntity()
+  const { mutate: rearrangeEntity } = useRearrangeEntity()
   const { mutate: rearrangeGroup } = useRearrangeGroup()
   const { mutate: rearrangeFlow } = useRearrangeFlow()
 
@@ -218,7 +228,13 @@ const EntityList = ({
       } = result
 
       if (oldIndex !== newIndex || oldParentId !== newParentId) {
-        if (result.type === 'FLOWGROUP') {
+        if (result.type === 'ENTITY') {
+          rearrangeEntity({
+            entityId: draggableId,
+            projectId: project?.id,
+            position: newIndex,
+          })
+        } else if (result.type === 'FLOWGROUP') {
           rearrangeGroup({
             groupId: draggableId,
             entityId: newParentId,
@@ -235,7 +251,7 @@ const EntityList = ({
         }
       }
     },
-    [project, rearrangeGroup, rearrangeFlow]
+    [project, rearrangeEntity, rearrangeGroup, rearrangeFlow]
   )
 
   const entityActions = project => ([
@@ -275,44 +291,73 @@ const EntityList = ({
         <>
           <DragDropContext onDragEnd={handleDragEnd}>
             {hasEntities ? (
-              <List disablePadding>
-                {entities.map((entity, index) => (
-                  <Fragment key={`entity-${index}`}>
-                    <SidebarRow
-                      // size="small"
-                      primary={entity.name}
-                      icon={BusinessIcon}
-                      button
-                      onClick={handleToggleEntity(entity)}
-                      action={{
-                        icon: MoreVertIcon,
-                        className: 'show-on-hover',
-                        tooltip: 'Options',
-                        onClick: handleShowEntityMenu(entity),
-                      }}
-                    />
-                    <Collapse in={!entitiesCollapsed.has(entity.id)} timeout="auto" unmountOnExit>
-                      <SidebarSection
-                        title=" "
-                        showActionsOnHover
-                        disableGutters
-                        className={classes.flowSection}
-                      >
-                        <GroupList pressDelay={200} entity={entity} />
-                        <Collapse in={showControls} timeout="auto" unmountOnExit>
-                          <ActionBar
-                            actions={
-                              entity?.groups?.length
-                                ? [...groupActions(entity), ...flowActions(entity)]
-                                : groupActions(entity)
-                            }
-                          />
-                        </Collapse>
-                      </SidebarSection>
-                    </Collapse>
-                  </Fragment>
-                ))}
-              </List>
+              <Droppable droppableId={projectId} type="ENTITY">
+                {(provided, snapshot) => (
+                  <div ref={provided.innerRef}>
+                    <List
+                      disablePadding
+                      className={snapshot.isDraggingOver ? classes.containerInDrag : ''}
+                    >
+                      {entities.map((entity, index) => (
+                        <Draggable
+                          key={`draggable-entity-${entity.id}`}
+                          draggableId={entity.id}
+                          index={index}
+                          type="ENTITY"
+                        >
+                          {(provided, snapshot) => (
+                            <div
+                              ref={provided.innerRef}
+                              {...provided.draggableProps}
+                              {...provided.dragHandleProps}
+                              className={cn('entity', classes.groupContainer, provided.draggableProps.style, {
+                                [classes.elementInDrag]: snapshot.isDragging,
+                              })}
+                            >
+                              <SidebarRow
+                                // size="small"
+                                primary={entity.name}
+                                icon={BusinessIcon}
+                                button
+                                onClick={handleToggleEntity(entity)}
+                                action={{
+                                  icon: MoreVertIcon,
+                                  className: 'show-on-hover',
+                                  tooltip: 'Options',
+                                  onClick: handleShowEntityMenu(entity),
+                                }}
+                              />
+                              <Collapse
+                                in={!entitiesCollapsed.has(entity.id)}
+                                timeout="auto"
+                                unmountOnExit
+                              >
+                                <SidebarSection
+                                  title=" "
+                                  showActionsOnHover
+                                  disableGutters
+                                  className={classes.flowSection}
+                                >
+                                  <GroupList pressDelay={200} entity={entity} />
+                                  <Collapse in={showControls} timeout="auto" unmountOnExit>
+                                    <ActionBar
+                                      actions={
+                                        entity?.groups?.length
+                                          ? [...groupActions(entity), ...flowActions(entity)]
+                                          : groupActions(entity)
+                                      }
+                                    />
+                                  </Collapse>
+                                </SidebarSection>
+                              </Collapse>
+                            </div>
+                          )}
+                        </Draggable>
+                      ))}
+                    </List>
+                  </div>
+                )}
+              </Droppable>
             ) : !busy ? (
               <EmptyState {...emptyStateProps} />
             ) : null}

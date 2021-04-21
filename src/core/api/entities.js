@@ -132,3 +132,35 @@ export function useDeleteEntity() {
     },
   })
 }
+
+export function useRearrangeEntity() {
+  const queryClient = useQueryClient()
+  const mutator = async ({ entityId, position }) => {
+    await EntityService.rearrange(entityId, position)
+  }
+  return useMutation(mutator, {
+    onMutate: async (variables) => {
+      const cacheKey = ['project', { id: variables.projectId }]
+      const project = queryClient.getQueryData(cacheKey)
+      if (!project) return
+      // rearrange group to provide instant D'n'D feedback
+      const oldIndex = project.entities.findIndex((g) => g.id === variables.entityId)
+      if (oldIndex > -1) {
+        const [entity] = project.entities.splice(oldIndex, 1)
+        project.entities.splice(variables.position, 0, entity)
+      }
+      queryClient.setQueryData(cacheKey, () => ({ ...project }))
+    },
+    onSuccess: (data, variables) => {
+      // invalidate cache for project
+      const projectCacheKey = ['project', { id: variables.projectId }]
+      queryClient.invalidateQueries(projectCacheKey)
+      // invalidate cache for projects list
+      queryClient.invalidateQueries('projects')
+    },
+    onError: (error) => {
+      notifyError(extractError(error))
+      throw extractError(error)
+    },
+  })
+}

@@ -345,6 +345,20 @@ export function extractError(error, defValue) {
   return result
 }
 
+/**
+ * Splits an array into chunks of set size.
+ * @param {*[]} arr
+ * @param {number} size
+ * @returns {*[][]}
+ */
+export function chunkArray(arr, size = 1) {
+  const arrCopy = arr.slice(0)
+  const chunks = []
+  if (size <= 0) return []
+  while (arrCopy.length) chunks.push(arrCopy.splice(0, size))
+  return chunks
+}
+
 export function formatDistanceToNow(date, options) {
   if (!date) return ''
   if (typeof date === 'string') {
