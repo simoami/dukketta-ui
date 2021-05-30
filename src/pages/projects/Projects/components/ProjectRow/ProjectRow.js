@@ -47,6 +47,7 @@ const AuditInfo = withStyles(theme => ({
     },
   },
 }))(function AuditInfo({ classes, project, owner, isOwner }) {
+  const name = owner?.name || owner?.title || '?'
   return (
     <div className={classes.properties}>
       <Grid container spacing={2}>
@@ -55,8 +56,8 @@ const AuditInfo = withStyles(theme => ({
           {owner
             ? (
               <div className={classes.avatarRow}>
-                <Avatar name={owner?.name} src={owner?.profilePicture} size="small" />
-                {owner?.name}
+                <Avatar name={name} src={owner?.profilePicture} size="small" />
+                {name}
                 {isOwner ? <Badge priority="neutral" text="YOU" marginLeft /> : null}
               </div>
             )
@@ -354,7 +355,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
                       key={collaborator.id}
                       size="small"
                       color="light"
-                      name={collaborator.user.name}
+                      name={collaborator.user.name || collaborator.user.title || '?'}
                       src={collaborator.user.profilePicture}
                     />
                   ))}
