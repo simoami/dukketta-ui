@@ -135,13 +135,13 @@ const AvatarRow = ({ avatar, primary, secondary, primaryTypography, secondaryTyp
     </div>
   )
 }
-const SidebarDropdown = ({ className, profile, logout, api, orientation, collapsed, config }) => {
+const SidebarDropdown = ({ className, profile, logout, orientation, collapsed }) => {
   const classes = useStyles()
   const [anchorEl, setAnchorEl] = useState(null)
-  const org = profile.currentMembership?.organization
+  const org = profile?.currentMembership?.organization
   const hasOrganization = !!org
   // const hasUser = !!user
-  const name = hasOrganization ? org.name : profile.fullName
+  const name = hasOrganization ? org.name : profile?.fullName
 
   // const hasOrgRead = org?.access?.includes('org:read');
   // const hasMemberRead = org?.access?.includes('member:read');
@@ -174,7 +174,7 @@ const SidebarDropdown = ({ className, profile, logout, api, orientation, collaps
                   <ExpandMoreIcon className={cn(classes.twisty, { [classes.twistyExpanded]: anchorEl })} />
                 </div>
                 <div className={classes.usernameOrEmail}>
-                  {hasOrganization ? profile.name : profile.email}
+                  {hasOrganization ? profile?.name : profile?.email}
                 </div>
               </div>
             )}
