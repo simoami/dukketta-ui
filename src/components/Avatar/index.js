@@ -202,7 +202,7 @@ const Avatar = ({
           }}
           {...secondaryBadgeProps}
         >
-          <Tooltip title={name}>{avatar}</Tooltip>
+          <Tooltip title={name || ' '}>{avatar}</Tooltip>
           {checkOverlay}
           {disabled && disabledOverlay}
         </Badge>

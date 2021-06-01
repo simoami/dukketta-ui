@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { inject } from 'mobx-react'
 import { compose } from 'recompose'
@@ -58,10 +58,11 @@ const useStyles = makeStyles(theme => ({
 const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembership }) => {
   const classes = useStyles()
   const [moreExpanded, toggleMoreExpanded] = useToggleState(false)
-  const [switchOrgExpanded, toggleSwitchOrgExpanded] = useToggleState(false)
+  const [switchOrgExpanded, toggleSwitchOrgExpanded, setSwitchOrgBlock] = useToggleState(false)
   const memberships = profile ? profile.memberships : []
   const membership = profile && profile.currentMembership
   const currentOrgId = membership ? profile.currentMembership.organization.id : null
+  const hasOrganization = !!currentOrgId
 
   const handleOrgClick = useCallback(membership => async () => {
     if (!membership.accepted) await joinMembership(membership.id)
@@ -85,6 +86,11 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
     [deleteMembership, getProfile],
   )
 
+  useEffect(() => {
+    if (!hasOrganization) {
+      setSwitchOrgBlock(true)
+    }
+  }, [hasOrganization, setSwitchOrgBlock])
   const switchOrgBlock = (
     <>
       <MenuItem onClick={toggleSwitchOrgExpanded}>
@@ -120,6 +126,9 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
       </Collapse>
     </>
   )
+  if (!hasOrganization) {
+    return switchOrgBlock
+  }
   return (
     <>
       <MenuItem component={Link} to="/settings/organization">

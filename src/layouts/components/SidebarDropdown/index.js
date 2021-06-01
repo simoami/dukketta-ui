@@ -141,8 +141,7 @@ const SidebarDropdown = ({ className, profile, logout, orientation, collapsed })
   const org = profile?.currentMembership?.organization
   const hasOrganization = !!org
   // const hasUser = !!user
-  const name = hasOrganization ? org.name : profile?.fullName
-
+  const name = hasOrganization ? org.name : profile?.name
   // const hasOrgRead = org?.access?.includes('org:read');
   // const hasMemberRead = org?.access?.includes('member:read');
   // const hasTeamRead = org?.access?.includes('team:read');
@@ -192,9 +191,11 @@ const SidebarDropdown = ({ className, profile, logout, orientation, collapsed })
               anchorOrigin={{ horizontal: 'left', vertical: 42 }}
               getContentAnchorEl={null}
             >
-              <ListItem className={classes.avatarRowWrapper}>
-                <AvatarRow avatar={<Avatar className={classes.avatar} name={org?.name} alt={org?.name} color="dark" variant="rounded" />} primary={org?.name} secondary={null} />
-              </ListItem>
+              {hasOrganization && (
+                <ListItem className={classes.avatarRowWrapper}>
+                  <AvatarRow avatar={<Avatar className={classes.avatar} name={org?.name} alt={org?.name} color="dark" variant="rounded" />} primary={org?.name} secondary={null} />
+                </ListItem>
+              )}
               <OrganizationList />
               <Divider role="separator" aria-hidden="true" />
 
