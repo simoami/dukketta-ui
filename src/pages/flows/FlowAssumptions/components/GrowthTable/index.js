@@ -16,12 +16,12 @@ import Menu from '@material-ui/core/Menu/Menu'
 import Fade from '@material-ui/core/Fade/Fade'
 import MenuItem from '@material-ui/core/MenuItem/MenuItem'
 import Divider from '@material-ui/core/Divider/Divider'
-import AutofillGrowthDialog from '../AutofillGrowthDialog/index'
+// import AutofillGrowthDialog from '../AutofillGrowthDialog/index'
 
 const RE_UNSAFE_EXPRESSION = /[^0-9./*\-+()%\s]/
 const RE_EXPRESSION = /^[0-9./*\-+()%\s]+$/
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   headerYear: {
     color: theme.palette.common.white,
     display: 'inline-block',
@@ -116,7 +116,7 @@ const GrowthTable = ({
         pinned
         cellRenderer={nameRenderer}
         suppressSelection
-      />
+      />,
     )
 
     const zeroArray = getZeroArray(project?.forecastYears ?? 1)
@@ -139,7 +139,7 @@ const GrowthTable = ({
     return columns
   }
 
-  const rowGetter = i => {
+  const rowGetter = (i) => {
     return growthRows[i]
   }
 
@@ -147,7 +147,7 @@ const GrowthTable = ({
 
   const generateRows = () => {
     const { forecast } = values
-    growthRows = rowsToDisplay.map(r => {
+    growthRows = rowsToDisplay.map((r) => {
       const row = Object.assign({}, r)
       forecast[row.key].forEach((v, index) => {
         row[`data${index + 1}`] = {
@@ -159,11 +159,11 @@ const GrowthTable = ({
     })
   }
 
-  const nameRenderer = params => {
+  const nameRenderer = (params) => {
     return <Typography variant="body1">{params.value}</Typography>
   }
 
-  const cellRenderer = params => {
+  const cellRenderer = (params) => {
     const value = <FormattedNumber format="decimal" value={params.value} />
     // Determine growth
     const {
@@ -172,17 +172,13 @@ const GrowthTable = ({
     } = params.dependentValues
     const isFirst = colIdx === 1
     const previousValue = rowData[`p${colIdx - 1}`]
-    const formattedGrowth = isFirst
-      ? '--'
-      : renderGrowth(params.value, previousValue)
+    const formattedGrowth = isFirst ? '--' : renderGrowth(params.value, previousValue)
 
     return (
       <div className={classes.growthValue}>
         <Typography
           variant="body2"
-          color={
-            isFirst && rowData.key === 'price' ? 'textSecondary' : 'textPrimary'
-          }
+          color={isFirst && rowData.key === 'price' ? 'textSecondary' : 'textPrimary'}
         >
           {value}
         </Typography>
@@ -248,19 +244,22 @@ const GrowthTable = ({
     return !(col.key === 'p1' && rowData.key === 'price')
   }
 
-  const isValidNumber = value => {
+  const isValidNumber = (value) => {
     return !isNaN(value) && value !== Infinity
   }
 
-  const isValidExpression = value => {
+  const isValidExpression = (value) => {
     return RE_EXPRESSION.test(value) && !RE_UNSAFE_EXPRESSION.test(value)
   }
 
   const evaluateExpression = (value, priorPeriodValue) => {
-    const parsedExpression = String(value).replace(/[+\-0-9.]+%/g, function findAndConvertPercentagesInExpression(v) {
-      const percent = parseFloat(v)
-      return ((100 + percent) * priorPeriodValue) / 100
-    })
+    const parsedExpression = String(value).replace(
+      /[+\-0-9.]+%/g,
+      function findAndConvertPercentagesInExpression(v) {
+        const percent = parseFloat(v)
+        return ((100 + percent) * priorPeriodValue) / 100
+      },
+    )
     // eslint-disable-next-line no-eval
     return eval(parsedExpression)
   }
@@ -276,24 +275,24 @@ const GrowthTable = ({
     }
   }
 
-  const onShowGrowthMenu = rowIdx => event => {
+  const onShowGrowthMenu = (rowIdx) => (event) => {
     viewStore.setSelected({ rowIdx })
     viewStore.toggleFlowGrowthContextMenu(event.currentTarget)
   }
 
-  const onShowAutofill = () => {
-    viewStore.toggleAutofillGrowthDialog()
-    viewStore.toggleFlowGrowthContextMenu()
-  }
+  // const onShowAutofill = () => {
+  //   viewStore.toggleAutofillGrowthDialog()
+  //   viewStore.toggleFlowGrowthContextMenu()
+  // }
 
-  const onApplyGrowth = schedule => {
-    const key = viewStore.selected.key
-    setGrowthValues(key, schedule)
-    const forecast = update(values.forecast, {
-      [key]: { $set: schedule },
-    })
-    setFieldValue('forecast', adjustLength(forecast))
-  }
+  // const onApplyGrowth = (schedule) => {
+  //   const key = viewStore.selected.key
+  //   setGrowthValues(key, schedule)
+  //   const forecast = update(values.forecast, {
+  //     [key]: { $set: schedule },
+  //   })
+  //   setFieldValue('forecast', adjustLength(forecast))
+  // }
 
   const onClearRowValues = () => {
     const { rowIdx } = selectedItem
@@ -336,16 +335,16 @@ const GrowthTable = ({
             open={viewStore.isFlowGrowthContextMenuShown}
             onClose={viewStore.toggleFlowGrowthContextMenu}
           >
-            <MenuItem onClick={onShowAutofill}>Auto-fill...</MenuItem>
+            {/* <MenuItem onClick={onShowAutofill}>Auto-fill...</MenuItem> */}
             <Divider role="separator" aria-hidden="true" />
             <MenuItem onClick={onClearRowValues}>Clear values</MenuItem>
           </Menu>
 
-          <AutofillGrowthDialog
+          {/* <AutofillGrowthDialog
             open={viewStore.isAutofillGrowthDialogShown}
             onClose={viewStore.toggleAutofillGrowthDialog}
             onConfirm={onApplyGrowth}
-          />
+          /> */}
         </>
       )}
     </Observer>
@@ -366,7 +365,7 @@ GrowthTable.propTypes = {
   setFieldValue: PropTypes.func,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
   getGrowthChange: stores.flowForecastingStore.getGrowthChange,
