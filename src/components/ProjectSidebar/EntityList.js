@@ -211,7 +211,7 @@ const EntityList = ({
         entityId: entity.id,
       })
     },
-    []
+    [],
   )
 
   const handleDragEnd = useCallback(
@@ -250,7 +250,7 @@ const EntityList = ({
         }
       }
     },
-    [project, rearrangeEntity, rearrangeGroup, rearrangeFlow]
+    [project, rearrangeEntity, rearrangeGroup, rearrangeFlow],
   )
 
   const entityActions = project => ([

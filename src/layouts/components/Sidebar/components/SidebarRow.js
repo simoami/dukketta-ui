@@ -263,7 +263,7 @@ SidebarRow.propTypes = {
         icon: PropTypes.elementType,
         onClick: PropTypes.func,
         buttonProps: PropTypes.object,
-      })
+      }),
     ),
   ]),
   disabled: PropTypes.bool,

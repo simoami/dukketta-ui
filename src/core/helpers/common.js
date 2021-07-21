@@ -196,7 +196,7 @@ export const getPeriodLabel = (
   period = 'yearly',
   startDate,
   offset = 0,
-  fiscalStartMonth = 1
+  fiscalStartMonth = 1,
 ) => {
   // if (!startDate) {
   //   switch(period) {

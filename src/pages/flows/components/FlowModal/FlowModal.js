@@ -49,7 +49,7 @@ const FlowModal = ({
       template: null,
       selectedPreset: null,
     }),
-    [groupIdRef]
+    [groupIdRef],
   )
 
   useEffect(() => {

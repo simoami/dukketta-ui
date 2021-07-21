@@ -100,7 +100,7 @@ const Switch = React.forwardRef(
     ) : (
       tooltipComponent
     )
-  }
+  },
 )
 
 Switch.propTypes = {

@@ -2,7 +2,7 @@ import { getIn } from 'formik'
 
 export const fieldToTextField = (
   { field, form: { touched, errors, isSubmitting }, ...props },
-  { disabled = false, helperText, ...otherProps } = {}
+  { disabled = false, helperText, ...otherProps } = {},
 ) => {
   const { name } = field
   const fieldError = getIn(errors, name)
@@ -56,7 +56,7 @@ export const fieldToMonthField = (
     getOffset,
     helperText,
     ...otherProps
-  } = {}
+  } = {},
 ) => {
   const { name } = field
   const onChange = e => {
@@ -79,7 +79,7 @@ export const fieldToMonthField = (
 
 export const fieldToSlider = (
   { field, form: { isSubmitting, setFieldValue, setFieldTouched }, ...props },
-  { disabled = false, ...otherProps } = {}
+  { disabled = false, ...otherProps } = {},
 ) => {
   const { name } = field
   const onChange = (e, value) => {
@@ -98,7 +98,7 @@ export const fieldToSlider = (
 
 export const fieldToPanelField = (
   { field, form: { touched, errors, isSubmitting }, ...props },
-  { disabled = false, error, helperText, ...otherProps } = {}
+  { disabled = false, error, helperText, ...otherProps } = {},
 ) => {
   const { name } = field
 

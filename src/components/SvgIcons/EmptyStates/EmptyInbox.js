@@ -44,5 +44,5 @@ export default createSvgIcon(
   'EmptyInbox',
   {
     viewBox: '0 0 167 87',
-  }
+  },
 )

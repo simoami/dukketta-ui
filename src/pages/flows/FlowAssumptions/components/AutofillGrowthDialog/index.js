@@ -153,5 +153,5 @@ AutofillGrowthDialog.defaultProps = {
 
 export default compose(
   withStyles(styles),
-  injectIntl
+  injectIntl,
 )(AutofillGrowthDialog)

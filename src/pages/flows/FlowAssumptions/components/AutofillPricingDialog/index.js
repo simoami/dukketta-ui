@@ -76,7 +76,7 @@ const AutofillPricingDialog = ({ open, intl, totalAmount, onClose, onConfirm, ge
       paymentLength,
       paymentFrequency,
       totalAmount,
-      preserveDecimals
+      preserveDecimals,
     )
   }, [generateSchedule])
 
@@ -94,7 +94,7 @@ const AutofillPricingDialog = ({ open, intl, totalAmount, onClose, onConfirm, ge
           amount: v,
         }
       })
-      .filter(d => d.amount > 0)
+      .filter(d => d.amount > 0),
     )
     return previewRows
   }, [getSchedule, previewRows])
@@ -165,7 +165,7 @@ const AutofillPricingDialog = ({ open, intl, totalAmount, onClose, onConfirm, ge
                       </TextField>
                     )}
                   </Field>
-               of
+                  of
                   <Field name="startYear">
                     {props => (
                       <TextField
@@ -293,7 +293,7 @@ const AutofillPricingDialog = ({ open, intl, totalAmount, onClose, onConfirm, ge
                         className={classnames(
                           classes.input,
                           classes.inputUnit,
-                          classes.inputFirst
+                          classes.inputFirst,
                         )}
                         InputProps={{
                           endAdornment: (
@@ -380,5 +380,5 @@ const mapStateToProps = stores => ({
 
 export default compose(
   inject(mapStateToProps),
-  injectIntl
+  injectIntl,
 )(AutofillPricingDialog)

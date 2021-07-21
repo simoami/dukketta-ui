@@ -46,5 +46,5 @@ export default createSvgIcon(
   'Forbidden',
   {
     viewBox: '0 0 170 90',
-  }
+  },
 )

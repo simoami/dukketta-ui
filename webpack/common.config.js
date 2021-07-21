@@ -90,17 +90,21 @@ module.exports = ({ production = false, ssr = false } = {}) => {
             {
               loader: 'postcss-loader',
               options: {
-                plugins: () => [precss, autoprefixer],
+                postcssOptions: {
+                  plugins: () => [precss, autoprefixer],
+                },
               },
             },
             {
               loader: 'sass-loader',
               options: {
                 sourceMap: true,
-                data: '@import "variables";',
-                includePaths: [
-                  path.join(__dirname, '..', '/src/pages/App/styles'),
-                ],
+                sassOptions: {
+                  additionalData: '@import "variables";',
+                  includePaths: [
+                    path.join(__dirname, '..', '/src/pages/App/styles'),
+                  ],
+                },
               },
             },
           ],

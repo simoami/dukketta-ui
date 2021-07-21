@@ -10,7 +10,7 @@ const navigation = ({ t }) => ([
         title: t('Account Details'),
         index: true,
         description: t(
-          'Change your account details and preferences (e.g. timezone/clock, avatar, language)'
+          'Change your account details and preferences (e.g. timezone/clock, avatar, language)',
         ),
         id: 'profile',
       },
@@ -24,7 +24,7 @@ const navigation = ({ t }) => ([
         path: `${pathPrefix}/emails`,
         title: t('Emails'),
         description: t(
-          'Add or remove secondary emails, change your primary email, verify your emails'
+          'Add or remove secondary emails, change your primary email, verify your emails',
         ),
       },
     ],

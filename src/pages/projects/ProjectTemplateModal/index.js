@@ -107,7 +107,7 @@ const ProjectTemplateModal = ({
       () => {
         setSubmitting(false)
         onClose()
-      }
+      },
     )
   }
 
@@ -118,7 +118,7 @@ const ProjectTemplateModal = ({
         description: project.description,
         projectId: project.id,
       }
-      : {}
+      : {},
   ), [project])
   const isNew = true
 
@@ -240,5 +240,5 @@ const mapStateToProps = stores => ({
 
 export default compose(
   injectIntl,
-  inject(mapStateToProps)
+  inject(mapStateToProps),
 )(ProjectTemplateModal)

@@ -9,5 +9,5 @@ export default createSvgIcon(
   'Question',
   {
     viewBox: '0 0 551 551',
-  }
+  },
 )

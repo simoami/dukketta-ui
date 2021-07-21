@@ -55,7 +55,7 @@ describe('App', () => {
         organizationStore={organizationStore}
       >
         <App />
-      </Provider>
+      </Provider>,
     ).text()).toEqual('<inject-App />')
   })
 })

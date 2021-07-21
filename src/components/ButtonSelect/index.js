@@ -86,7 +86,7 @@ ButtonSelect.propTypes = {
     PropTypes.shape({
       value: PropTypes.any,
       label: PropTypes.any,
-    })
+    }),
   ),
   value: PropTypes.any,
   valueKey: PropTypes.string,

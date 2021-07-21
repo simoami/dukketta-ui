@@ -88,7 +88,7 @@ const ProjectModal = ({
   const months = numberRange(1, 12)
   const onStartPeriodChange = setFieldValue => e =>
     setFieldValue(
-      'startPeriod', e.target.value ? e.target.value.stringValue : null
+      'startPeriod', e.target.value ? e.target.value.stringValue : null,
     )
   const isNew = !project || !project.id
 

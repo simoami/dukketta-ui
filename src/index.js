@@ -42,7 +42,7 @@ function renderApp(app) {
         </MuiThemeProvider>
       </ConnectedIntlProvider>
     </MobxProvider>,
-    document.getElementById('app')
+    document.getElementById('app'),
   )
 }
 

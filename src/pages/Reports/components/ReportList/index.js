@@ -152,5 +152,5 @@ const mapStateToProps = (stores) => ({
 
 export default compose(
   inject(mapStateToProps),
-  withStyles(styles)
+  withStyles(styles),
 )(ReportList)

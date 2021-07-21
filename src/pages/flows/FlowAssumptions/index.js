@@ -98,7 +98,7 @@ const FlowAssumptions = ({
   const handleGrowthUpdated = useCallback(({ values, setFieldValue }) => (
     data,
     growthKey,
-    dataIndex
+    dataIndex,
   ) => {
     const forecast = update(values.forecast, {
       [growthKey]: {
@@ -106,7 +106,7 @@ const FlowAssumptions = ({
           values.forecast[growthKey],
           dataIndex,
           data.value,
-          preserveGrowth
+          preserveGrowth,
         ),
       },
     })
@@ -141,7 +141,7 @@ const FlowAssumptions = ({
           setLoading('')
           setSubmitting(false)
         },
-      }
+      },
     )
   }, [flow, updateFlow])
 

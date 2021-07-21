@@ -107,19 +107,19 @@ const styles = theme => ({
     '&:hover': {
       backgroundColor: darken(
         theme.standards.colors.gray[200],
-        theme.palette.tonalOffset
+        theme.palette.tonalOffset,
       ),
       '&:before': {
         borderColor: darken(
           theme.standards.colors.gray[200],
-          theme.palette.tonalOffset
+          theme.palette.tonalOffset,
         ),
         borderLeftColor: 'transparent',
       },
       '&:after': {
         borderLeftColor: darken(
           theme.standards.colors.gray[200],
-          theme.palette.tonalOffset
+          theme.palette.tonalOffset,
         ),
       },
     },
@@ -140,11 +140,11 @@ const styles = theme => ({
       '&:hover': {
         backgroundColor: darken(
           theme.standards.colors.gray[1000],
-          theme.palette.tonalOffset
+          theme.palette.tonalOffset,
         ),
         borderColor: darken(
           theme.standards.colors.gray[1000],
-          theme.palette.tonalOffset
+          theme.palette.tonalOffset,
         ),
         color: theme.palette.common.white,
         textDecoration: 'none',
@@ -152,7 +152,7 @@ const styles = theme => ({
         '&:before': {
           borderColor: darken(
             theme.standards.colors.gray[1000],
-            theme.palette.tonalOffset
+            theme.palette.tonalOffset,
           ),
           borderLeftColor: 'transparent',
         },
@@ -160,7 +160,7 @@ const styles = theme => ({
         '&:after': {
           borderLeftColor: darken(
             theme.standards.colors.gray[1000],
-            theme.palette.tonalOffset
+            theme.palette.tonalOffset,
           ),
         },
       },

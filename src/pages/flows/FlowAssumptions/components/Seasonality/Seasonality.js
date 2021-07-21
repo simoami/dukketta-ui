@@ -131,7 +131,7 @@ const SeasonalityTable = ({
         cellRenderer={nameCellRenderer}
         pinned
         suppressSelection
-      />
+      />,
     )
     for (let i = 0; i < 12; i++) {
       const period = i + 1
@@ -157,7 +157,7 @@ const SeasonalityTable = ({
         align="center"
         cellRenderer={totalRenderer}
         getRowMetaData={getSeasonalityTotal}
-      />
+      />,
     )
     return columns
   }

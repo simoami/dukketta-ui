@@ -243,7 +243,7 @@ export const FlowSchema = cache(() => Yup.object({
     .of(
       Yup.number().typeError('Must be a number')
         .min(0, 'must be zero or more')
-        .max(100)
+        .max(100),
     )
     .nullable(),
   loanData: LoanDataSchema().when('type', (type, schema) => {
@@ -351,7 +351,7 @@ export const InviteMembersSchema = cache(() => Yup.object({
     Yup.object({
       name: Yup.string().required('Field is required'),
       email: Yup.string().email('Must be a valid email').required('Field is required'),
-    })
+    }),
   ).ensure().min(1),
   role: Yup.string().default('member').required('Field is required'),
   addToExistingProjects: Yup.bool().default(false),

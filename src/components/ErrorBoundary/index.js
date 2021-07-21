@@ -51,7 +51,7 @@ class ErrorBoundary extends React.Component {
   renderErrorPage = page => {
     const loginUrl = `${__CONFIG__.publicUrl.replace(
       '{subdomain}',
-      'app'
+      'app',
     )}/login`
 
     let emptyStateProps = {

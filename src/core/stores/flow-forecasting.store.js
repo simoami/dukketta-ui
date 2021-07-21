@@ -15,7 +15,7 @@ export default class FlowForecastingStore {
     const maxKeyIndex = keys.reduce(
       (maxI, key, i, arr) =>
         source[key].length > source[arr[maxI]].length ? i : maxI,
-      0
+      0,
     )
     const maxSize = source[keys[maxKeyIndex]].length
     return this.applyLength(source, maxSize)
@@ -58,7 +58,7 @@ export default class FlowForecastingStore {
       const growthChangeProfile = growth
         .slice(index + 1) // capture
         .map((v, i, arr) =>
-          this.getGrowthChange(v, i === 0 ? currentValue : arr[i - 1])
+          this.getGrowthChange(v, i === 0 ? currentValue : arr[i - 1]),
         )
 
       return [
@@ -69,7 +69,7 @@ export default class FlowForecastingStore {
             acc.push(newValue)
             return acc
           },
-          [value]
+          [value],
         ),
       ]
     }

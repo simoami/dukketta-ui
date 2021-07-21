@@ -100,7 +100,7 @@ const PeriodButton = ({ classes, className, value, startYear, years = 3, onChang
       >
         <div className={classes.container}>
           <Typography variant="caption" className={classes.label}>
-              Select Period
+            Select Period
           </Typography>
           <div className={classes.options}>
             {values.map((data, index) => {

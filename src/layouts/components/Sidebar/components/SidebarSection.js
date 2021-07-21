@@ -79,7 +79,7 @@ const SidebarSection = ({
                   <Icon className={classes.titleIcon} />
                 </IconButton>
               </Tooltip>
-            )
+            ),
           )}
         </div>
       )}
@@ -100,7 +100,7 @@ SidebarSection.propTypes = {
       tooltip: PropTypes.string,
       icon: PropTypes.elementType,
       onClick: PropTypes.func,
-    })
+    }),
   ),
   showActionsOnHover: PropTypes.bool,
 }

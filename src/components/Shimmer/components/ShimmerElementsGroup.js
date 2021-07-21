@@ -51,7 +51,7 @@ class ShimmerElementsGroup extends Component {
             break
         }
         return elem
-      }
+      },
     )
 
     const rowHeight = itemsDefaulted.reduce((acc, next) => {
@@ -102,7 +102,7 @@ class ShimmerElementsGroup extends Component {
             case 'line':
               return <ShimmerLine key={index} {...filteredElem} backgroundColor={backgroundColor} style={this.getBorderStyles(elem, rowHeight)} />
           }
-        }
+        },
       )
     ) : (
       <ShimmerLine

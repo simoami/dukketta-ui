@@ -11,5 +11,5 @@ export default createSvgIcon(
       </g>
     </g>
   </g>,
-  'Loan'
+  'Loan',
 )

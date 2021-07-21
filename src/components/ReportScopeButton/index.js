@@ -129,7 +129,7 @@ ReportScopeButton.propTypes = {
     PropTypes.shape({
       id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
       name: PropTypes.string,
-    })
+    }),
   ),
   // onClose: PropTypes.func,
   onChange: PropTypes.func,

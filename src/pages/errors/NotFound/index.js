@@ -54,5 +54,5 @@ const NotFound = ({ classes }) => {
 }
 export default compose(
   withStyles(styles),
-  withRouter
+  withRouter,
 )(NotFound)

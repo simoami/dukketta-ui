@@ -211,5 +211,5 @@ const mapStateToProps = stores => ({
 })
 export default compose(
   withStyles(styles),
-  inject(mapStateToProps)
+  inject(mapStateToProps),
 )(VisibilitySelector)

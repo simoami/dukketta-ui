@@ -26,7 +26,7 @@ const FlowRow = ({ flow, titleWidth = 250, indent = 0, theme, children, data = [
 
   const bg = lighten(
     theme.standards.colors.gray[300],
-    1 - indent * 0.3
+    1 - indent * 0.3,
   )
 
   const getCells = useCallback(() => {

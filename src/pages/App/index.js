@@ -18,10 +18,10 @@ import RouteWithLayout from 'components/RouteWithLayout'
 import Loadable from '@react-loadable/revised'
 import ComponentLoader from 'components/ComponentLoader'
 import { BreadcrumbProvider } from 'core/contexts/BreadcrumbContext'
+import Analytics from 'components/Analytics'
 import AccountGate from '../../components/AccountGate'
 import { routes as commonRoutes, redirects as commonRedirects } from './components/CommonRoutes'
 import { routes as clientRoutes, redirects as clientRedirects } from './components/ClientRoutes'
-
 import './styles/app.scss'
 
 const NotFoundPage = Loadable({
@@ -63,7 +63,7 @@ const App = ({ loggedIn, getProfile }) => {
                         <Authenticated key={route.name} {...route} />
                       ) : (
                         <RouteWithLayout key={route.name} {...route} />
-                      )
+                      ),
                     )}
                     <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
                   </Switch>
@@ -78,7 +78,7 @@ const App = ({ loggedIn, getProfile }) => {
                       <Authenticated key={route.name} {...route} />
                     ) : (
                       <RouteWithLayout key={route.name} {...route} />
-                    )
+                    ),
                   )}
                   <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
                 </Switch>
@@ -86,6 +86,7 @@ const App = ({ loggedIn, getProfile }) => {
               <ConfirmationDialog />
               <RenameDialog />
               <Notifications />
+              <Analytics />
               <ReactQueryDevtools initialIsOpen={false} />
             </QueryClientProvider>
           </BreadcrumbProvider>

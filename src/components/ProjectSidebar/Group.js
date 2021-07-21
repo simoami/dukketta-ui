@@ -143,7 +143,7 @@ const Group = ({
             {
               [classes.disabled]: flow.disabled,
             },
-            classes.inflow
+            classes.inflow,
           )}
         />
       )
@@ -162,7 +162,7 @@ const Group = ({
             {
               [classes.disabled]: flow.disabled,
             },
-            classes.outflow
+            classes.outflow,
           )}
         />
       )
@@ -318,5 +318,5 @@ const mapStateToProps = stores => ({
 
 export default compose(
   inject(mapStateToProps),
-  withRouter
+  withRouter,
 )(Group)

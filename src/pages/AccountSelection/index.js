@@ -165,7 +165,7 @@ const AccountSelection = ({ profile, getProfile, viewStore, joinMembership, dele
                       <Button onClick={handleOrgClick(m)} variant="contained" color="secondary">Join</Button>
                     </ListItemSecondaryAction>
                   </ListItem>
-                )
+                ),
               )}
             </List>
           </div>

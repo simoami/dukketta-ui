@@ -20,11 +20,11 @@ const SecurityProtectionDialog = ({ open, onClose }) => {
       <DialogTitle id="security-protection-dialog-title">How We Protect Your Security</DialogTitle>
       <DialogContent>
         <Typography variant="body1">
-            At Dukketta, our highest priority is keeping your financial data safe and secure.
-            Your data is stored at a PCI-compliant data center that uses the same secure AES
-            256-bit encryption in use at major banks and financial institutions worldwide.
-            We perform regular 3rd party security audits, and use RSA, Verisign and other industry
-            state of the art security solutions and practices to protect our site.
+          At Dukketta, our highest priority is keeping your financial data safe and secure.
+          Your data is stored at a PCI-compliant data center that uses the same secure AES
+          256-bit encryption in use at major banks and financial institutions worldwide.
+          We perform regular 3rd party security audits, and use RSA, Verisign and other industry
+          state of the art security solutions and practices to protect our site.
         </Typography>
       </DialogContent>
       <DialogActions>

@@ -38,7 +38,7 @@ const FieldDialog = ({
       }
       return errors
     },
-    []
+    [],
   )
 
   return (

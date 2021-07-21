@@ -6,7 +6,7 @@ export default class FlowPricingStore {
     const maxKeyIndex = keys.reduce(
       (maxI, key, i, arr) =>
         pricing[key].length > pricing[arr[maxI]].length ? i : maxI,
-      0
+      0,
     )
     const maxSize =
       Math.floor((pricing[keys[maxKeyIndex]].length - 1) / 12) + 1
@@ -43,7 +43,7 @@ export default class FlowPricingStore {
     paymentLength,
     paymentFrequency,
     totalAmount,
-    preserveDecimals
+    preserveDecimals,
   ) => {
     const totalLength = start + paymentLength
     const schedule = getZeroArray(totalLength)

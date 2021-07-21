@@ -9,7 +9,7 @@ const gotoSwitchAccounts = () => {
   const subdomain = getSubdomain()
   let redirectUrl = `${__CONFIG__.publicUrl.replace(
     '{subdomain}',
-    'app'
+    'app',
   )}/switch-team`
   if (subdomain !== 'app') {
     const url = window.location.href

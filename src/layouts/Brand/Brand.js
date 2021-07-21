@@ -204,5 +204,5 @@ Brand.propTypes = {
 
 export default compose(
   inject('viewStore'),
-  withRouter
+  withRouter,
 )(Brand)

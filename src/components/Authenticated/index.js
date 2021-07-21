@@ -16,7 +16,7 @@ const Authenticated = ({
     if (!loggedIn) {
       let redirectUrl = `${__CONFIG__.publicUrl.replace(
         '{subdomain}',
-        'app'
+        'app',
       )}/auth/login`
       if (subdomain !== 'app') {
         const nextUrl = window.location.href

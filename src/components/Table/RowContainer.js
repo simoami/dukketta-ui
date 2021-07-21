@@ -122,7 +122,7 @@ class RowContainer extends React.PureComponent {
         isScrolling: isScrolling,
         pinned: pinned,
         onFocusRow: this.onFocusRow,
-      })
+      }),
     )
   }
 
@@ -141,12 +141,12 @@ class RowContainer extends React.PureComponent {
     const pinnedLeftWidth = getPinnedHeaderWidth(
       'left',
       columns,
-      defaultColWidth
+      defaultColWidth,
     )
     const pinnedRightWidth = getPinnedHeaderWidth(
       'right',
       columns,
-      defaultColWidth
+      defaultColWidth,
     )
 
     const pinnedLeftRows = this.getRows('left')
