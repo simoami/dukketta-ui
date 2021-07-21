@@ -63,7 +63,7 @@ const App = ({ loggedIn, getProfile }) => {
                         <Authenticated key={route.name} {...route} />
                       ) : (
                         <RouteWithLayout key={route.name} {...route} />
-                      )
+                      ),
                     )}
                     <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
                   </Switch>
@@ -78,7 +78,7 @@ const App = ({ loggedIn, getProfile }) => {
                       <Authenticated key={route.name} {...route} />
                     ) : (
                       <RouteWithLayout key={route.name} {...route} />
-                    )
+                    ),
                   )}
                   <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
                 </Switch>

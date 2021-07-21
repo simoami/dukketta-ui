@@ -51,7 +51,7 @@ const EntityModal = ({
   const isNew = !entityRef.current?.id
   const initialValues = useMemo(
     () => EntitySchema().cast(entityRef.current || { projectId: projectIdRef.current || '' }),
-    [entityRef.current, projectIdRef.current]
+    [entityRef.current, projectIdRef.current],
   )
 
   const handleClose = useCallback(() => {

@@ -61,5 +61,5 @@ export default createSvgIcon(
   'ServerError',
   {
     viewBox: '0 0 170 89',
-  }
+  },
 )

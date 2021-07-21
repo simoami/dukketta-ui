@@ -2,7 +2,7 @@ import ApiService from './api.service'
 
 export function list(parentId, params) {
   return ApiService.getCached(
-    `/entities/${parentId}/groups`, { params: { include: 'flows', ...params } }
+    `/entities/${parentId}/groups`, { params: { include: 'flows', ...params } },
   )
 }
 

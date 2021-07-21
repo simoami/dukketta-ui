@@ -58,7 +58,7 @@ const GroupTotalRow = ({ data = [], cellClass, title, description, titleWidth = 
         align="center"
         className={classnames(
           classes.column,
-          typeof cellClass === 'function' ? cellClass(index) : ''
+          typeof cellClass === 'function' ? cellClass(index) : '',
         )}
         style={{
           width: columnWidth,

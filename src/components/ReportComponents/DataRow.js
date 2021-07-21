@@ -48,7 +48,7 @@ const DataRow = ({
 
   const bg = lighten(
     theme.standards.colors.gray[300],
-    1 - indent * 0.2
+    1 - indent * 0.2,
   )
   const isLeaf = !children || children.length === 0
 

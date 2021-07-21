@@ -115,7 +115,7 @@ export default class ProjectStore {
         this.item = project
       })
       notifyInfo(
-        `Project "${project.name}" successfully created`
+        `Project "${project.name}" successfully created`,
       )
       return project
     } catch (err) {
@@ -143,7 +143,7 @@ export default class ProjectStore {
         this.items[idx] = this.item
       })
       notifyInfo(
-        `Project "${project.name}" successfully updated`
+        `Project "${project.name}" successfully updated`,
       )
       return project
     } catch (err) {
@@ -197,7 +197,7 @@ export default class ProjectStore {
         this.items = this.items.filter(i => i.id !== item.id)
       })
       notifyInfo(
-        `Project "${item.name}" successfully deleted`
+        `Project "${item.name}" successfully deleted`,
       )
       return item
     } catch (err) {

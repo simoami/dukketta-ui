@@ -5,11 +5,11 @@ export function getBalanceSheetReport(
   id,
   period,
   scope = '',
-  minYears
+  minYears,
 ) {
   return ApiService.getCached(
     `/reports/balanceSheet/${model}/${id}/json?period=${period}&scope=${scope ||
-      ''}&minYears=${minYears}`
+      ''}&minYears=${minYears}`,
   )
 }
 
@@ -18,11 +18,11 @@ export function getCashFlowReport(
   id,
   period,
   scope = '',
-  minYears
+  minYears,
 ) {
   return ApiService.getCached(
     `/reports/cashFlow/${model}/${id}/json?period=${period}&scope=${scope ||
-      ''}&minYears=${minYears}`
+      ''}&minYears=${minYears}`,
   )
 }
 
@@ -31,11 +31,11 @@ export function getProfitLossReport(
   id,
   period,
   scope = '',
-  minYears
+  minYears,
 ) {
   return ApiService.getCached(
     `/reports/profitLoss/${model}/${id}/json?period=${period}&scope=${scope ||
-      ''}&minYears=${minYears}`
+      ''}&minYears=${minYears}`,
   )
 }
 

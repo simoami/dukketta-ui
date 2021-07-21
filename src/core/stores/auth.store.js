@@ -76,7 +76,7 @@ export default class AuthStore {
     if (!redirect) return
     const redirectUrl = `${__CONFIG__.publicUrl.replace(
       '{subdomain}',
-      'app'
+      'app',
     )}/auth/login`
     window.location.replace(redirectUrl)
   };
@@ -89,7 +89,7 @@ export default class AuthStore {
   @action
   requireLogin = () => {
     notifyWarning(
-      'Your session expired. Please log back in to resume your session.'
+      'Your session expired. Please log back in to resume your session.',
     )
     this.logout()
   };

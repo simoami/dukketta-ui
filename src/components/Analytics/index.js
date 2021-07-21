@@ -20,7 +20,6 @@ const mapToProps = stores => ({
 export default inject(mapToProps)(Analytics)
 
 export const initPendo = (profile) => {
-
   if (!profile) return
 
   window.pendo.initialize({

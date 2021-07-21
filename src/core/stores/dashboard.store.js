@@ -36,7 +36,7 @@ export default class DashboardStore {
           this.error = error
           // notifyError(error.message);
         })
-      }
+      },
     )
   };
 

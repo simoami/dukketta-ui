@@ -29,7 +29,7 @@ const useStyles = makeStyles(theme => ({
 
 const FlowLabel = React.forwardRef(function FlowLabel(
   { type, noLabel, noTooltip, tooltip, children, className, ...props },
-  ref
+  ref,
 ) {
   const classes = useStyles()
   const typeLabel = <Trans i18nKey={`flows.common.type.${type}`} />

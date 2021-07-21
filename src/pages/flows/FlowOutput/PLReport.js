@@ -93,7 +93,7 @@ class PLReport extends React.Component {
           ))}
         </Report>
         <ReportFooter>
-        Generated on <FormattedDate value={reportDate} format="report-date-time" /> in{' '}
+          Generated on <FormattedDate value={reportDate} format="report-date-time" /> in{' '}
           {duration}s
         </ReportFooter>
       </>

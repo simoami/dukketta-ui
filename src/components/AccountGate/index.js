@@ -23,7 +23,7 @@ const AccountGate = ({
   const gotoPath = useCallback(path => {
     const url = path.indexOf('http') === 0 ? path : `${__CONFIG__.publicUrl.replace(
       '{subdomain}',
-      'app'
+      'app',
     )}${path}`
     window.location.href = url
   }, [])
@@ -74,5 +74,5 @@ const mapStateToProps = stores => ({
 })
 export default compose(
   inject(mapStateToProps),
-  withRouter
+  withRouter,
 )(AccountGate)

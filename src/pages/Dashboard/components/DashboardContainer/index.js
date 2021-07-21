@@ -57,7 +57,7 @@ DashboardContainer.propTypes = {
       subtitle: PropTypes.string,
       description: PropTypes.string,
       component: PropTypes.string.isRequired,
-    })
+    }),
   ).isRequired,
 }
 

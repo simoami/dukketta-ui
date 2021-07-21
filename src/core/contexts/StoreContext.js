@@ -30,7 +30,7 @@ export function useStore(mapActions) {
   if (typeof store === 'undefined') {
     const name = typeof store === 'string' ? store : store.constructor.name
     throw new Error(
-      `Store '${name}' is not available! Make sure it is passed on to the Store Provider`
+      `Store '${name}' is not available! Make sure it is passed on to the Store Provider`,
     )
   }
   return observer(store)

@@ -6,7 +6,7 @@ export function list(parentId, params) {
 
 export function get(id) {
   return ApiService.getCached(
-    `/flows/${id}?include=group.entity.project`
+    `/flows/${id}?include=group.entity.project`,
   )
 }
 
@@ -17,7 +17,7 @@ export function create(body) {
 export function update(id, body) {
   return ApiService.put(
     `/flows/${id}?include=group.entity.project`,
-    body
+    body,
   )
 }
 

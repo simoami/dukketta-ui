@@ -107,7 +107,7 @@ class BreadcrumbItem extends React.PureComponent {
             [classes.gutters]: !disableGutters,
             [classes.active]: active,
           },
-          className
+          className,
         )}
         tabIndex={newTabIndex}
         onClick={onClick}
@@ -159,5 +159,5 @@ BreadcrumbItem.defaultProps = {
 }
 
 export default withStyles(styles, { name: 'MuiBreadcrumbItem' })(
-  BreadcrumbItem
+  BreadcrumbItem,
 )

@@ -178,7 +178,7 @@ const Project = ({
       setVisibility(value)
       await updateProjectVisibility({ id: projectId, visibility: value })
     },
-    [projectId, updateProjectVisibility]
+    [projectId, updateProjectVisibility],
   )
 
   const handleRemoveProject = useCallback(

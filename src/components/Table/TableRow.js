@@ -192,5 +192,5 @@ TableRow.defaultProps = {
 
 export default compose(
   // withStyles(styles),
-  injectIntl
+  injectIntl,
 )(TableRow)

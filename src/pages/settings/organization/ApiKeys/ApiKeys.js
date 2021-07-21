@@ -149,7 +149,7 @@ const ApiKeys = ({ profile, keys, getApiKeys, createApiKey, deleteApiKey, viewSt
                 disabled={overLimit}
                 onClick={handleAddApiKey}
               >
-                  Create Api Key
+                Create Api Key
               </Button>
             </Toolbar>
             <Panel variant="outlined">

@@ -12,7 +12,7 @@ export function createSvgIcon(path, displayName, other) {
       >
         {path}
       </SvgIcon>
-    ))
+    )),
   )
 
   if (process.env.NODE_ENV !== 'production') {

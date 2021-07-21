@@ -19,5 +19,5 @@ export default createSvgIcon(
   'EmailSent',
   {
     viewBox: '0 0 167 88',
-  }
+  },
 )

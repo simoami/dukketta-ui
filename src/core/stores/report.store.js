@@ -36,7 +36,7 @@ export default class ReportStore {
         id,
         period,
         scope,
-        minYears
+        minYears,
       )
       const {
         data: { report },
@@ -64,7 +64,7 @@ export default class ReportStore {
         id,
         period,
         scope,
-        minYears
+        minYears,
       )
       const {
         data: { report },
@@ -92,7 +92,7 @@ export default class ReportStore {
         id,
         period,
         scope,
-        minYears
+        minYears,
       )
       const {
         data: { report },

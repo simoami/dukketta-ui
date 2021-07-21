@@ -147,7 +147,7 @@ class TableCell extends React.Component {
     this.setState({
       isCellValueChanging: this.props.isCellValueChanging(
         this.props.value,
-        nextProps.value
+        nextProps.value,
       ),
       isLockChanging: this.props.column.pinned !== nextProps.column.pinned,
     })
@@ -190,7 +190,7 @@ class TableCell extends React.Component {
           absoluteIdx: this.props.absoluteIdx,
           pinned: this.props.column.pinned || false,
         },
-        e
+        e,
       )
     }
   };
@@ -205,7 +205,7 @@ class TableCell extends React.Component {
           absoluteIdx: this.props.absoluteIdx,
           pinned: this.props.column.pinned || false,
         },
-        e
+        e,
       )
     }
   };
@@ -220,7 +220,7 @@ class TableCell extends React.Component {
           absoluteIdx: this.props.absoluteIdx,
           pinned: this.props.column.pinned || false,
         },
-        e
+        e,
       )
     }
   };
@@ -264,7 +264,7 @@ class TableCell extends React.Component {
       return this.props.column.getRowMetaData(
         this.getRowData(),
         this.props.column,
-        this.props.rowIdx
+        this.props.rowIdx,
       )
     }
     return {
@@ -286,7 +286,7 @@ class TableCell extends React.Component {
         : null,
       column.pinned === 'right'
         ? 'table-cell-pinned table-cell-pinned-right'
-        : null
+        : null,
     )
     const extraClasses = classnames({
       'table-row-selected': this.props.isRowSelected,
@@ -309,7 +309,7 @@ class TableCell extends React.Component {
       ? this.props.column.getUpdateCellClass(
         this.props.selectedColumn,
         this.props.column,
-        this.state.isCellValueChanging
+        this.state.isCellValueChanging,
       )
       : ''
   };
@@ -381,13 +381,13 @@ class TableCell extends React.Component {
       const currentRowMetaData = currentColumn.getRowMetaData(
         this.getRowData(),
         currentColumn,
-        this.props.rowIdx
+        this.props.rowIdx,
       )
       const nextColumn = nextProps.column
       const nextRowMetaData = nextColumn.getRowMetaData(
         this.getRowData(nextProps),
         nextColumn,
-        this.props.rowIdx
+        this.props.rowIdx,
       )
 
       hasChangedDependentValues = !isEqual(currentRowMetaData, nextRowMetaData)
@@ -606,5 +606,5 @@ class TableCell extends React.Component {
 
 export default compose(
   withStyles(styles),
-  injectIntl
+  injectIntl,
 )(TableCell)

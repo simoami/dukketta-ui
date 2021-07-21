@@ -57,5 +57,5 @@ const UnapprovedLocation = ({ classes }) => {
 }
 export default compose(
   withStyles(styles),
-  withRouter
+  withRouter,
 )(UnapprovedLocation)

@@ -8,7 +8,7 @@ export function get(id, options = {}) {
   // TODO use options.force
   return ApiService.getCached(
     `/projects/${id}`,
-    options
+    options,
   )
 }
 
@@ -16,7 +16,7 @@ export function getByFlowId(flowId, options = {}) {
   // TODO use options.force
   return ApiService.getCached(
     `/projects/by-flow/${flowId}`,
-    options
+    options,
   )
 }
 

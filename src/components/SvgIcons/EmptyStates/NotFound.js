@@ -100,5 +100,5 @@ export default createSvgIcon(
   'NotFound',
   {
     viewBox: '0 0 170 76',
-  }
+  },
 )

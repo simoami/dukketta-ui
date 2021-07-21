@@ -42,7 +42,7 @@ const Overview = ({ match, project, getProjectById }) => {
         setError(err)
       }
     },
-    [getProjectById]
+    [getProjectById],
   )
 
   useEffect(() => {

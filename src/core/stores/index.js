@@ -29,7 +29,7 @@ export const projectTemplateStore = new ProjectTemplateStore()
 export const groupStore = new GroupStore()
 export const flowStore = new FlowStore(
   groupStore,
-  authStore
+  authStore,
 )
 export const flowPresetStore = new FlowPresetStore()
 export const flowPricingStore = new FlowPricingStore()

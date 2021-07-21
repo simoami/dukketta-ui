@@ -84,5 +84,5 @@ function MonthField({ className, classes, intl, label, value, onChange, ...props
 
 export default compose(
   withStyles(styles),
-  injectIntl
+  injectIntl,
 )(MonthField)

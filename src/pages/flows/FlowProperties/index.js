@@ -113,14 +113,14 @@ const FlowProperties = () => {
       flow &&
       (
         balanceSheetSubcategoryOptions.find(
-          v => v.id === flow.balanceSheetSubcategory
+          v => v.id === flow.balanceSheetSubcategory,
         ) || {}
       ).name
   const plSubcategoryLabel =
       flow &&
       (
         profitLossSubcategoryOptions.find(
-          v => v.id === flow.profitLossSubcategory
+          v => v.id === flow.profitLossSubcategory,
         ) || {}
       ).name
   const offset = (flow && flow.startOffset) || 0

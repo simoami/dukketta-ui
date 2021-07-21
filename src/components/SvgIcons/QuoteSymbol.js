@@ -6,5 +6,5 @@ export default createSvgIcon(
   'QuoteSymbol',
   {
     viewBox: '0 0 95 95',
-  }
+  },
 )

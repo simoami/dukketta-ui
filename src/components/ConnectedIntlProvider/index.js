@@ -71,7 +71,7 @@ function resolveBrowserLocale(defaultLocale = DEFAULT_LOCALE) {
   // Rely on the window.navigator object to determine user locale
   const { language, browserLanguage, userLanguage } = window.navigator
   return (language || browserLanguage || userLanguage || defaultLocale).split(
-    '-'
+    '-',
   )[0]
 }
 

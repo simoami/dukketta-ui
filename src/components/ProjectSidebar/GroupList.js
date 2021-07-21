@@ -76,7 +76,7 @@ const GroupList = ({
       newState[id] = !newState[id]
       setCollapsedGroups(newState)
     },
-    [collapsedGroups]
+    [collapsedGroups],
   )
 
   const handleShowCreateFlowDialog = useCallback(() => {

@@ -89,7 +89,7 @@ const NotificationBar = ({
       currentElem.removeEventListener(
         'webkitAnimationEnd',
         animationClose,
-        false
+        false,
       )
       currentElem.removeEventListener('animationend', animationClose, false)
       currentElem.addEventListener('webkitAnimationEnd', animationClose, false)

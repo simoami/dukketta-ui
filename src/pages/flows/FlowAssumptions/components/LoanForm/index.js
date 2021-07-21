@@ -484,6 +484,6 @@ const mapToProps = stores => ({
 })
 export default compose(
   inject(mapToProps),
-  injectIntl
+  injectIntl,
 )(LoanForm)
 //

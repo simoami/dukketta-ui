@@ -247,5 +247,5 @@ const mapStateToProps = stores => ({
 })
 
 export default compose(
-  inject(mapStateToProps)
+  inject(mapStateToProps),
 )(Profile)

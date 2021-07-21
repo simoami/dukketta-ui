@@ -171,10 +171,10 @@ const FlowSettings = ({
     }
   })
   const plSubOptions = profitLossSubcategoryOptions.filter(
-    filterProfitLossSubcategories
+    filterProfitLossSubcategories,
   )
   const bsSubOptions = balanceSheetSubcategoryOptions.filter(
-    filterBSSubcategories
+    filterBSSubcategories,
   )
 
   const groups = useMemo(() => project.entities.map(entity => entity.groups).flat(), [project])

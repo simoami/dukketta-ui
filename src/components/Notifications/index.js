@@ -108,5 +108,5 @@ export function notifyError(message) {
 }
 
 export default compose(
-  withStyles(styles)
+  withStyles(styles),
 )(Notifications)

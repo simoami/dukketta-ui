@@ -23,5 +23,5 @@ export default createSvgIcon(
   'Location',
   {
     viewBox: '0 0 167 91',
-  }
+  },
 )

@@ -30,5 +30,5 @@ export default createSvgIcon(
   'Congrats',
   {
     viewBox: '0 0 167 91',
-  }
+  },
 )

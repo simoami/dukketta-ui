@@ -141,7 +141,7 @@ class PricingTable extends React.Component {
         cellRenderer={this.nameCellRenderer}
         headerRenderer={this.yearsHeaderRenderer}
         suppressSelection
-      />
+      />,
     );
 
     (pricing.cash || []).forEach((v, index) => {
@@ -158,7 +158,7 @@ class PricingTable extends React.Component {
           headerRenderer={this.periodHeaderRenderer}
           editable
           editor="numeric"
-        />
+        />,
       )
     })
 
@@ -171,7 +171,7 @@ class PricingTable extends React.Component {
         align="center"
         cellRenderer={this.totalRenderer}
         getRowMetaData={this.getRowTotal}
-      />
+      />,
     )
     return columns
   }

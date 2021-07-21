@@ -49,7 +49,7 @@ export default class ProjectTemplateStore {
         this.items = this.items.concat(item)
       })
       notifyInfo(
-        `Project template "${item.name}" successfully created`
+        `Project template "${item.name}" successfully created`,
       )
       return template
     } catch (err) {
@@ -77,7 +77,7 @@ export default class ProjectTemplateStore {
         this.items[idx] = template
       })
       notifyInfo(
-        `Project template "${template.name}" successfully updated`
+        `Project template "${template.name}" successfully updated`,
       )
       return template
     } catch (err) {
@@ -101,7 +101,7 @@ export default class ProjectTemplateStore {
         this.items = this.items.filter(i => i.id !== item.id)
       })
       notifyInfo(
-        `Project template "${item.name}" successfully deleted`
+        `Project template "${item.name}" successfully deleted`,
       )
       return item
     } catch (err) {

@@ -23,7 +23,7 @@ const CreateFlowGroupDialog = (props) => {
       })
       typeof confirmFn.current === 'function' && confirmFn.current(name)
     },
-    [createGroup]
+    [createGroup],
   )
 
   const handleClose = useCallback(() => {

@@ -17,7 +17,7 @@ const DuplicateFlowDialog = ({ viewStore, ...props }) => {
       duplicateFlow({ flowId: flowRef.current.id, projectId: projectIdRef.current, name })
       typeof confirmFn.current === 'function' && confirmFn.current(name)
     },
-    [flowRef, projectIdRef, duplicateFlow]
+    [flowRef, projectIdRef, duplicateFlow],
   )
 
   const handleClose = useCallback(() => {

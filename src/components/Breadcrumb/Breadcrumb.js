@@ -58,7 +58,7 @@ class Breadcrumb extends React.PureComponent {
     const beforeItems = allItems.slice(0, itemsBeforeCollapse)
     const afterItems = allItems.slice(
       allItems.length - itemsAfterCollapse,
-      allItems.length
+      allItems.length,
     )
 
     return [
@@ -103,11 +103,11 @@ class Breadcrumb extends React.PureComponent {
                 key: `separator-${i}`,
                 className: classNames(
                   classes.separator,
-                  classes.textSeparator
+                  classes.textSeparator,
                 ),
                 separatorText,
-              }
-          )
+              },
+          ),
         ) : arr.concat(v)
     }, [])
   }

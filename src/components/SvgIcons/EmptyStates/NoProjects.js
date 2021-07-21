@@ -53,5 +53,5 @@ export default createSvgIcon(
   'NoProjects',
   {
     viewBox: '0 0 167 82',
-  }
+  },
 )

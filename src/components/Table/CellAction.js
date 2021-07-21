@@ -26,7 +26,7 @@ const CellActionShape = {
     PropTypes.shape({
       text: PropTypes.string,
       callback: PropTypes.func,
-    })
+    }),
   ),
 }
 

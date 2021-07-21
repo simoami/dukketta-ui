@@ -90,7 +90,7 @@ const TransferProjectDialog = ({ profile, getProfile, getMembers, ...props }) =>
         handleClose()
       }
     },
-    [project, transferProject, handleClose]
+    [project, transferProject, handleClose],
   )
 
   const openModal = useCallback(({ projectId, onConfirm }) => {

@@ -14,5 +14,5 @@ export default createSvgIcon(
   'AllDone',
   {
     viewBox: '0 0 167 81',
-  }
+  },
 )

@@ -133,7 +133,7 @@ class FlowTemplate extends React.Component {
         (n.model.title.toLowerCase().includes(keyword.toLowerCase()) ||
           String(n.model.tags)
             .toLowerCase()
-            .includes(keyword.toLowerCase()))
+            .includes(keyword.toLowerCase())),
     )
   };
 

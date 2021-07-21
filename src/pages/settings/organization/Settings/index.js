@@ -70,7 +70,7 @@ function Settings({ organization, getOrganization, updateOrganization }) {
       // 'ipRestrictions',
       'forceTwoFactor',
       'autoJoinDomain',
-      'onlyAllowDomain'
+      'onlyAllowDomain',
     ))
   }, [organization])
 
