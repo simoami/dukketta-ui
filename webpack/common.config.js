@@ -90,7 +90,9 @@ module.exports = ({ production = false, ssr = false } = {}) => {
             {
               loader: 'postcss-loader',
               options: {
-                plugins: () => [precss, autoprefixer],
+                postcssOptions: {
+                  plugins: () => [precss, autoprefixer],
+                },
               },
             },
             {
