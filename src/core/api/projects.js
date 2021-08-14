@@ -9,7 +9,9 @@ export function useProjects() {
   const cacheKey = ['projects']
   const query = async () => {
     try {
-      const { data: { projects } } = await ProjectService.list({
+      const {
+        data: { projects },
+      } = await ProjectService.list({
         sort: '-createdAt',
       })
       return projects
@@ -51,7 +53,10 @@ export function useProjectByFlowId(flowId, options) {
   const query = async () => {
     const {
       data: { project },
-    } = await ProjectService.getByFlowId(flowId, { params: { include: 'entities.groups.flows' }, ...options })
+    } = await ProjectService.getByFlowId(flowId, {
+      params: { include: 'entities.groups.flows' },
+      ...options,
+    })
     return project
   }
   return useQuery(cacheKey, query, {
@@ -112,10 +117,10 @@ export function useUpdateProject() {
       queryClient.setQueryData('projects', () => items)
       return { oldItems }
     },
-    onSuccess: data => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries('projects')
       const cacheKey = ['project', { id: data.id }]
-      queryClient.setQueryData(cacheKey, data)
+      queryClient.invalidateQueries(cacheKey)
     },
     onError: (error, _variables, context) => {
       queryClient.setQueryData('projects', context.oldItems)
@@ -136,7 +141,7 @@ export function useDeleteProject() {
       const oldItems = queryClient.getQueryData('projects')
       if (!oldItems) return { oldItems }
       // optimistic update for projects
-      const items = oldItems.filter(v => (v.id !== data.id))
+      const items = oldItems.filter((v) => v.id !== data.id)
       queryClient.setQueryData('projects', () => items)
       return { oldItems }
     },
@@ -168,10 +173,10 @@ export function useUpdateProjectVisibility() {
       queryClient.setQueryData(cacheKey, () => ({ ...oldItem, visibility: variables.visibility }))
       return { oldItem }
     },
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries('projects')
       const cacheKey = ['project', { id: variables.id }]
-      queryClient.invalidateQueries(cacheKey, data)
+      queryClient.invalidateQueries(cacheKey)
     },
     onError: (error, variables, context) => {
       const cacheKey = ['project', { id: variables.id }]
@@ -197,10 +202,10 @@ export function useTransferProject() {
     //   queryClient.setQueryData(cacheKey, () => ({ ...oldItem, visibility: variables.visibility }))
     //   return { oldItem }
     // },
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries('projects')
       const cacheKey = ['project', { id: variables.id }]
-      queryClient.invalidateQueries(cacheKey, data)
+      queryClient.invalidateQueries(cacheKey)
     },
     onError: (error) => {
       // const cacheKey = ['project', { id: variables.id }]
@@ -229,10 +234,10 @@ export function useAddMembers(id, members) {
     //   queryClient.setQueryData(cacheKey, () => ({ ...oldItem, visibility: variables.visibility }))
     //   return { oldItem }
     // },
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries('projects')
       const cacheKey = ['project', { id: variables.id }]
-      queryClient.invalidateQueries(cacheKey, data)
+      queryClient.invalidateQueries(cacheKey)
     },
     onError: (error) => {
       // const cacheKey = ['project', { id: variables.id }]
@@ -258,10 +263,10 @@ export function useRemoveMember() {
     //   queryClient.setQueryData(cacheKey, () => ({ ...oldItem, visibility: variables.visibility }))
     //   return { oldItem }
     // },
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries('projects')
       const cacheKey = ['project', { id: variables.id }]
-      queryClient.invalidateQueries(cacheKey, data)
+      queryClient.invalidateQueries(cacheKey)
       notifyInfo('Member successfully removed from the project')
     },
     onError: (error) => {
