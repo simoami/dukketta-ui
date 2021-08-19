@@ -23,7 +23,7 @@ import { notifyError } from 'components/Notifications'
 import { extractError } from 'core/helpers/common'
 import { useCreateEntity, useUpdateEntity } from 'core/api/entities'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   radioRow: {
     marginTop: theme.spacing(1),
     marginBottom: theme.spacing(1 / 2),
@@ -35,12 +35,9 @@ const useStyles = makeStyles(theme => ({
 
 let openFn
 
-const EntityModal = ({
-  viewStore,
-  ...props
-}) => {
+const EntityModal = ({ viewStore, ...props }) => {
   const classes = useStyles()
-  const fullscreen = useMediaQuery(theme => theme.breakpoints.down('xs'))
+  const fullscreen = useMediaQuery((theme) => theme.breakpoints.down('xs'))
   const [open, setOpen] = useState(false)
   const confirmFn = useRef(null)
   const projectIdRef = useRef(null)
@@ -70,18 +67,21 @@ const EntityModal = ({
     openFn = openModal
   }, [openModal])
 
-  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
-    try {
-      const entity = await (values.id ? updateEntity : createEntity)(values)
-      setOpen(false)
-      typeof confirmFn.current === 'function' && confirmFn.current(entity)
-    } catch (err) {
-      notifyError(extractError(err))
-      throw err
-    } finally {
-      setSubmitting(false)
-    }
-  }, [createEntity, updateEntity])
+  const handleSubmit = useCallback(
+    async (values, { setSubmitting }) => {
+      try {
+        const entity = await (values.id ? updateEntity : createEntity)(values)
+        setOpen(false)
+        typeof confirmFn.current === 'function' && confirmFn.current(entity)
+      } catch (err) {
+        notifyError(extractError(err))
+        throw err
+      } finally {
+        setSubmitting(false)
+      }
+    },
+    [createEntity, updateEntity],
+  )
 
   return (
     <Observer>
@@ -99,6 +99,7 @@ const EntityModal = ({
           {/* <NotificationBar type="error" message={ error } effect="scale" /> */}
           {/* } */}
           <Formik
+            enableReinitialize
             initialValues={initialValues}
             validationSchema={EntitySchema()}
             onSubmit={handleSubmit}
@@ -198,7 +199,7 @@ export function open({ projectId, entity, onConfirm }) {
   openFn({ projectId, entity, onConfirm })
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
 })
 
