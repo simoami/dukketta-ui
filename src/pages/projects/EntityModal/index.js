@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
@@ -39,28 +39,28 @@ const EntityModal = ({ viewStore, ...props }) => {
   const classes = useStyles()
   const fullscreen = useMediaQuery((theme) => theme.breakpoints.down('xs'))
   const [open, setOpen] = useState(false)
-  const confirmFn = useRef(null)
-  const projectIdRef = useRef(null)
-  const entityRef = useRef(null)
+  const [projectId, setProjectId] = useState(null)
+  const [entity, setEntity] = useState(null)
+  const [confirmFn, setConfirmFn] = useState(null)
   const { mutate: createEntity } = useCreateEntity()
   const { mutate: updateEntity } = useUpdateEntity()
 
-  const isNew = !entityRef.current?.id
+  const isNew = !entity?.id
   const initialValues = useMemo(
-    () => EntitySchema().cast(entityRef.current || { projectId: projectIdRef.current || '' }),
-    [entityRef, projectIdRef],
+    () => EntitySchema().cast(entity || { projectId: projectId || '' }),
+    [entity, projectId],
   )
 
   const handleClose = useCallback(() => {
     setOpen(false)
-    confirmFn.current = null
+    setConfirmFn(null)
   }, [])
 
-  const openModal = useCallback(({ projectId, entity, onConfirm }) => {
+  const openModal = useCallback(({ projectId: id, entity: data, onConfirm }) => {
     setOpen(true)
-    projectIdRef.current = projectId
-    entityRef.current = entity
-    confirmFn.current = onConfirm
+    setProjectId(id)
+    setEntity(data)
+    setConfirmFn(onConfirm)
   }, [])
 
   useEffect(() => {
@@ -72,7 +72,7 @@ const EntityModal = ({ viewStore, ...props }) => {
       try {
         const entity = await (values.id ? updateEntity : createEntity)(values)
         setOpen(false)
-        typeof confirmFn.current === 'function' && confirmFn.current(entity)
+        typeof confirmFn === 'function' && confirmFn(entity)
       } catch (err) {
         notifyError(extractError(err))
         throw err
@@ -80,7 +80,7 @@ const EntityModal = ({ viewStore, ...props }) => {
         setSubmitting(false)
       }
     },
-    [createEntity, updateEntity],
+    [confirmFn, createEntity, updateEntity],
   )
 
   return (
@@ -99,7 +99,6 @@ const EntityModal = ({ viewStore, ...props }) => {
           {/* <NotificationBar type="error" message={ error } effect="scale" /> */}
           {/* } */}
           <Formik
-            enableReinitialize
             initialValues={initialValues}
             validationSchema={EntitySchema()}
             onSubmit={handleSubmit}
