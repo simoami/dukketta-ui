@@ -65,6 +65,8 @@ module.exports = ({ production = false, ssr = false } = {}) => {
           loaders: 'babel-loader',
           exclude: /node_modules/,
         },
+        // following is required for the handsontable component
+        { test: /\.mjs$/, include: /node_modules/, type: 'javascript/auto' },
         {
           test: /\.jpe?g$|\.gif$|\.png$|\.svg$|\.woff$|\.ttf$|\.wav$|\.mp3$/,
           loader: 'file-loader',
@@ -78,7 +80,7 @@ module.exports = ({ production = false, ssr = false } = {}) => {
           },
         },
         {
-          test: /\.scss$/,
+          test: /\.(css|s[ac]ss)$/i,
           use: [
             { loader: 'style-loader' },
             {
@@ -91,7 +93,7 @@ module.exports = ({ production = false, ssr = false } = {}) => {
               loader: 'postcss-loader',
               options: {
                 postcssOptions: {
-                  plugins: () => [precss, autoprefixer],
+                  plugins: [precss, autoprefixer],
                 },
               },
             },
@@ -99,9 +101,10 @@ module.exports = ({ production = false, ssr = false } = {}) => {
               loader: 'sass-loader',
               options: {
                 sourceMap: true,
+                // data: '@import "variables";',
                 sassOptions: {
-                  additionalData: '@import "variables";',
                   includePaths: [
+                    // additionalData: '@import "variables";',
                     path.join(__dirname, '..', '/src/pages/App/styles'),
                   ],
                 },
@@ -162,8 +165,8 @@ module.exports = ({ production = false, ssr = false } = {}) => {
               removeStyleLinkTypeAttributes: true,
               useShortDoctype: true,
             }
-            : {}
-        )
+            : {},
+        ),
       ),
       // Create / inline manifest.json into index.html
       // new PreloadWebpackPlugin({

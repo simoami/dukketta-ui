@@ -34,9 +34,7 @@ import { useRearrangeGroup } from 'core/api/groups'
 import { useRearrangeFlow } from 'core/api/flows'
 import GroupList from './GroupList'
 
-const AdapterNavLink = React.forwardRef((props, ref) => (
-  <NavLink innerRef={ref} {...props} />
-))
+const AdapterNavLink = React.forwardRef((props, ref) => <NavLink innerRef={ref} {...props} />)
 AdapterNavLink.displayName = 'AdapterNavLink'
 
 const ActionBar = withStyles((theme) => ({
@@ -123,9 +121,7 @@ const styles = (theme) => ({
   },
 })
 
-const EntityList = ({
-  classes, projectId, showControls, selectedItem, viewStore,
-}) => {
+const EntityList = ({ classes, projectId, showControls, selectedItem, viewStore }) => {
   const { data: project } = useProject(projectId)
   const { mutate: updateEntity, isLoading: isUpdating } = useUpdateEntity()
   const { mutate: deleteEntity, isLoading: isDeleting } = useDeleteEntity()
@@ -139,23 +135,21 @@ const EntityList = ({
   const [entitiesCollapsed, setEntitiesCollapsed] = useState(new Set())
 
   const handleToggleEntity = useCallback(
-    entity => () => {
+    (entity) => () => {
       if (entitiesCollapsed.has(entity.id)) entitiesCollapsed.delete(entity.id)
       else entitiesCollapsed.add(entity.id)
       setEntitiesCollapsed(new Set(entitiesCollapsed))
     },
     [entitiesCollapsed],
   )
-  const handleAddEntity = useCallback(project => () => {
-    openCreateEntityModal({
-      projectId: project?.id,
-      entity: selectedItem,
-      onConfirm: async () => {
-        // TODO refresh project directly in react query
-        // await getProject(project.id)
-      },
-    })
-  }, [selectedItem])
+  const handleAddEntity = useCallback(
+    (project) => () => {
+      openCreateEntityModal({
+        projectId: project?.id,
+      })
+    },
+    [],
+  )
 
   const handleRenameEntity = useCallback(() => {
     viewStore.toggleEntityContextMenu()
@@ -175,10 +169,13 @@ const EntityList = ({
     })
   }, [selectedItem, updateEntity, viewStore])
 
-  const handleShowEntityMenu = useCallback(entity => event => {
-    viewStore.setSelected(entity)
-    viewStore.toggleEntityContextMenu(event.currentTarget)
-  }, [viewStore])
+  const handleShowEntityMenu = useCallback(
+    (entity) => (event) => {
+      viewStore.setSelected(entity)
+      viewStore.toggleEntityContextMenu(event.currentTarget)
+    },
+    [viewStore],
+  )
 
   const handleDeleteEntity = useCallback(() => {
     viewStore.toggleEntityContextMenu()
@@ -194,18 +191,21 @@ const EntityList = ({
     })
   }, [deleteEntity, selectedItem, viewStore])
 
-  const handleAddFlow = useCallback(entity => () => {
-    openCreateFlowModal({
-      projectId: project?.id,
-      onConfirm: async () => {
-        // TODO refresh project directly in react query
-        // await getProject(project.id)
-      },
-    })
-  }, [project])
+  const handleAddFlow = useCallback(
+    (entity) => () => {
+      openCreateFlowModal({
+        projectId: project?.id,
+        onConfirm: async () => {
+          // TODO refresh project directly in react query
+          // await getProject(project.id)
+        },
+      })
+    },
+    [project],
+  )
 
   const handleAddGroup = useCallback(
-    entity => () => {
+    (entity) => () => {
       openCreateGroupDialog({
         projectId: entity.projectId,
         entityId: entity.id,
@@ -253,29 +253,28 @@ const EntityList = ({
     [project, rearrangeEntity, rearrangeGroup, rearrangeFlow],
   )
 
-  const entityActions = project => ([
+  const entityActions = (project) => [
     {
       id: 'add-entity',
       tooltip: 'Add Entity',
       icon: <BusinessIcon />,
       onClick: handleAddEntity(project),
     },
-  ])
-  const groupActions = entity => ([
+  ]
+  const groupActions = (entity) => [
     {
       id: 'add-group',
       tooltip: 'Add Group',
       icon: <CreateNewFolderIcon />,
       onClick: handleAddGroup(entity),
     },
-  ])
-  const flowActions = (entity) => ([
+  ]
+  const flowActions = (entity) => [
     { id: 'add=flow', tooltip: 'Add Flow', icon: <AddIcon />, onClick: handleAddFlow(entity) },
-  ])
+  ]
 
   const emptyStateProps = {
-    description:
-  <Typography variant="caption">This project is empty.</Typography>,
+    description: <Typography variant="caption">This project is empty.</Typography>,
     size: 'narrow',
     image: <EmptyInboxImage />,
     imageWidth: 80,
@@ -309,9 +308,14 @@ const EntityList = ({
                               ref={provided.innerRef}
                               {...provided.draggableProps}
                               {...provided.dragHandleProps}
-                              className={cn('entity', classes.groupContainer, provided.draggableProps.style, {
-                                [classes.elementInDrag]: snapshot.isDragging,
-                              })}
+                              className={cn(
+                                'entity',
+                                classes.groupContainer,
+                                provided.draggableProps.style,
+                                {
+                                  [classes.elementInDrag]: snapshot.isDragging,
+                                },
+                              )}
                             >
                               <SidebarRow
                                 // size="small"
@@ -397,12 +401,9 @@ EntityList.propTypes = {
   selectedItem: PropTypes.object,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
   selectedItem: stores.viewStore.selected,
 })
 
-export default compose(
-  withStyles(styles),
-  inject(mapStateToProps),
-)(EntityList)
+export default compose(withStyles(styles), inject(mapStateToProps))(EntityList)
