@@ -84,7 +84,7 @@ const ApiService = {
    * @param {String} url
    */
   _whitelisted401(url) {
-    const match = NO_REFRESH_401_PATHS.some(p => url.indexOf(p) > -1)
+    const match = NO_REFRESH_401_PATHS.some((p) => url.indexOf(p) > -1)
     return !!match
   },
 
@@ -100,12 +100,10 @@ const ApiService = {
    */
   mount401Interceptor() {
     this._401interceptor = axios.interceptors.response.use(
-      response => response,
-      async error => {
+      (response) => response,
+      async (error) => {
         const originalRequest = error.config
-        const isUnauthorized = error &&
-          error.response &&
-          error.response.status === 401
+        const isUnauthorized = error && error.response && error.response.status === 401
         const needRefresh = isUnauthorized && !originalRequest._retry
         // error.response.data &&
         // error.response.data.code === tokenStatuses.expired
@@ -130,9 +128,6 @@ const ApiService = {
           originalRequest._retry = true
           this.unmount401Interceptor()
           await this.refreshToken(refreshTokenURL)
-          // workaround for https://github.com/axios/axios/issues/1628
-          originalRequest.baseURL = originalRequest.url
-          originalRequest.url = ''
           return axios(originalRequest)
         } catch (e) {
           console.error(e)
@@ -147,10 +142,9 @@ const ApiService = {
 
   async refreshToken(refreshTokenURL) {
     if (!tokenUpdater) {
-      tokenUpdater = this.refreshInstance.post(refreshTokenURL)
-        .finally(() => {
-          tokenUpdater = null
-        })
+      tokenUpdater = this.refreshInstance.post(refreshTokenURL).finally(() => {
+        tokenUpdater = null
+      })
     }
     return tokenUpdater
   },
@@ -159,7 +153,6 @@ const ApiService = {
     // Eject the interceptor
     axios.interceptors.response.eject(this._401interceptor)
   },
-
 }
 
 export default ApiService
