@@ -2,7 +2,18 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { Observer, inject } from 'mobx-react'
-import { makeStyles, Typography, IconButton, Collapse, ButtonBase, Divider, withStyles, Grid, Tooltip, Box } from '@material-ui/core'
+import {
+  makeStyles,
+  Typography,
+  IconButton,
+  Collapse,
+  ButtonBase,
+  Divider,
+  withStyles,
+  Grid,
+  Tooltip,
+  Box,
+} from '@material-ui/core'
 import { compose } from 'recompose'
 import cn from 'classnames'
 import { useToggle } from 'react-use'
@@ -24,10 +35,10 @@ const VISIBILITY_TEAM = 'team'
 const VISIBILITY_COLLABORATORS = 'collaborators'
 
 function getOwner(project) {
-  return project.projectMemberships.find(member => member.isOwner)?.user
+  return project.projectMemberships.find((member) => member.isOwner)?.user
 }
 
-const AuditInfo = withStyles(theme => ({
+const AuditInfo = withStyles((theme) => ({
   properties: {
     padding: theme.spacing(1.5, 2, 1.5, 3),
   },
@@ -53,15 +64,15 @@ const AuditInfo = withStyles(theme => ({
       <Grid container spacing={2}>
         <Grid item xs={12}>
           <div className={classes.label}>Owner</div>
-          {owner
-            ? (
-              <div className={classes.avatarRow}>
-                <Avatar name={name} src={owner?.profilePicture} size="small" />
-                {name}
-                {isOwner ? <Badge priority="neutral" text="YOU" marginLeft /> : null}
-              </div>
-            )
-            : <Badge priority="warning" square text="No Owner" />}
+          {owner ? (
+            <div className={classes.avatarRow}>
+              <Avatar name={name} src={owner?.profilePicture} size="small" />
+              {name}
+              {isOwner ? <Badge priority="neutral" text="YOU" marginLeft /> : null}
+            </div>
+          ) : (
+            <Badge priority="warning" square text="No Owner" />
+          )}
         </Grid>
         <Grid item xs={12}>
           <div className={classes.label}>Created</div>
@@ -76,7 +87,7 @@ const AuditInfo = withStyles(theme => ({
   )
 })
 
-const FlowStats = withStyles(theme => ({
+const FlowStats = withStyles((theme) => ({
   properties: {
     padding: theme.spacing(1.5, 2, 1.5, 3),
     display: 'flex',
@@ -101,26 +112,37 @@ const FlowStats = withStyles(theme => ({
   return (
     <div className={classes.properties}>
       <div className={classes.label}>Flow Stats</div>
-      {count > 0
-        ? (
-          <>
-            {stats?.inflow > 0
-              ? <div className={classes.flowStat}><span>Income</span><Badge priority="neutral" square text={String(stats?.inflow)} /></div>
-              : null}
-            {stats?.outflow > 0
-              ? <div className={classes.flowStat}><span>Expense</span><Badge priority="neutral" square text={String(stats?.outflow)} /></div>
-              : null}
-            {stats?.loan > 0
-              ? <div className={classes.flowStat}><span>Loan</span><Badge priority="neutral" square text={String(stats?.loan)} /></div>
-              : null}
-          </>
-        )
-        : <div className={classes.noFlows}><Badge priority="neutral" square text="No Flows" /></div>}
+      {count > 0 ? (
+        <>
+          {stats?.inflow > 0 ? (
+            <div className={classes.flowStat}>
+              <span>Income</span>
+              <Badge priority="neutral" square text={String(stats?.inflow)} />
+            </div>
+          ) : null}
+          {stats?.outflow > 0 ? (
+            <div className={classes.flowStat}>
+              <span>Expense</span>
+              <Badge priority="neutral" square text={String(stats?.outflow)} />
+            </div>
+          ) : null}
+          {stats?.loan > 0 ? (
+            <div className={classes.flowStat}>
+              <span>Loan</span>
+              <Badge priority="neutral" square text={String(stats?.loan)} />
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <div className={classes.noFlows}>
+          <Badge priority="neutral" square text="No Flows" />
+        </div>
+      )}
     </div>
   )
 })
 
-const ProjectExpandedView = withStyles(theme => ({
+const ProjectExpandedView = withStyles((theme) => ({
   structure: {
     padding: theme.spacing(1.5, 1, 1.5, 3),
   },
@@ -317,16 +339,19 @@ const ProjectRow = ({ project, profile, viewStore }) => {
   const isPrivate = project.visibility === VISIBILITY_PRIVATE
   const allTeam = project.visibility === VISIBILITY_TEAM
   const collaboratorsOnly = project.visibility === VISIBILITY_COLLABORATORS
-  const collaborators = project.projectMemberships
+  const collaborators = project.projectMemberships || []
 
-  const handleToggleProjectMenu = useCallback(event => {
-    event.stopPropagation()
-    viewStore.setSelected(project)
-    viewStore.toggleProjectContextMenu(event.currentTarget)
-  }, [project, viewStore])
+  const handleToggleProjectMenu = useCallback(
+    (event) => {
+      event.stopPropagation()
+      viewStore.setSelected(project)
+      viewStore.toggleProjectContextMenu(event.currentTarget)
+    },
+    [project, viewStore],
+  )
 
   const getExtraAvatar = useCallback(
-    (props, extras) => (<Avatar size="small" color="default" name={`+ ${extras}`} {...props} />),
+    (props, extras) => <Avatar size="small" color="default" name={`+ ${extras}`} {...props} />,
     [],
   )
 
@@ -406,7 +431,7 @@ ProjectRow.propTypes = {
   viewStore: PropTypes.object.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
   profile: stores.userStore.profile,
 })
