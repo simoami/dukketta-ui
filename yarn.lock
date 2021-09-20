@@ -4471,10 +4471,10 @@ cosmiconfig@^7.0.0:
     path-type "^4.0.0"
     yaml "^1.10.0"
 
-countries-and-timezones@^2.2.0:
-  version "2.5.0"
-  resolved "https://registry.yarnpkg.com/countries-and-timezones/-/countries-and-timezones-2.5.0.tgz#d232681f28f667a03619191d7c3031302bf2545c"
-  integrity sha512-bleDLu9/Bgs/eT+ZJcXGAIu+S7QDosYbmViKtYdhT7IDTNqyQoAO5vmjKwVdalTDyqXE8TOR1hKbpbnK5f0COQ==
+countries-and-timezones@^3.2.2:
+  version "3.2.2"
+  resolved "https://registry.yarnpkg.com/countries-and-timezones/-/countries-and-timezones-3.2.2.tgz#c328f0b5acd717326babcf9bd9313733acfd87e0"
+  integrity sha512-bhWSUQRxYeyjJn9C3eGzo7FZe1wOt/8Efcl8rxWaD9Rqrh4r+9ofJjfRYvU2IHQ0TyjtF2lSV+TfZTmfhdTHOw==
 
 create-ecdh@^4.0.0:
   version "4.0.4"

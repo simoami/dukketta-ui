@@ -81,7 +81,7 @@ export function useCreateProject() {
       if (!oldItems) return { oldItems }
       // optimistic update for projects
       // order reflects reverse sorting direction on front page
-      const items = [{ ...data, id: 'dynamic' }, ...oldItems]
+      const items = [{ ...data, id: 'dynamic', projectMemberships: [] }, ...oldItems]
       queryClient.setQueryData('projects', () => items)
       // optimistic update for current project
       return { oldItems }
