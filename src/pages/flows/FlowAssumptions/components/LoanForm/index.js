@@ -215,7 +215,17 @@ const LoanForm = ({
                           fullWidth
                           margin="none"
                           type="number"
-                          label={<Trans i18nKey="flows.loanForm.term" />}
+                          label={
+                            <>
+                              <Trans i18nKey="flows.loanForm.term" />
+                              <HelpIcon
+                                placement="right"
+                                text={
+                                  <Trans i18nKey="flows.loanForm.term.description" />
+                                }
+                              />
+                            </>
+                          }
                           placeholder={intl.formatMessage({
                             id: 'flows.loanForm.term.placeholder',
                           })}

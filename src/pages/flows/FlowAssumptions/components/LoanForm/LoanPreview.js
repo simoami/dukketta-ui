@@ -6,6 +6,7 @@ import Typography from '@material-ui/core/Typography'
 import Grid from '@material-ui/core/Grid'
 import Divider from '@material-ui/core/Divider'
 import numeral from 'numeral'
+import { Trans } from 'react-i18next'
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -21,7 +22,7 @@ import { CustomTooltip } from 'core/helpers/charts'
 
 const ZERO_PLACEHOLDER = '—'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   bigNumber: {
     fontFamily: theme.typography.number.fontFamily,
   },
@@ -45,16 +46,14 @@ const BigNumber = ({ value, zero, format }) => {
   }
   return (
     <Typography variant="h5" className={classes.bigNumber}>
-      {value > 0 || typeof zero === 'undefined'
-        ? numeral(value).format(f)
-        : zero}
+      {value > 0 || typeof zero === 'undefined' ? numeral(value).format(f) : zero}
     </Typography>
   )
 }
 
-const DollarAmount = v => <FormattedNumber value={v} format="currency" />
+const DollarAmount = (v) => <FormattedNumber value={v} format="currency" />
 
-const getLoanChartSeries = schedule => {
+const getLoanChartSeries = (schedule) => {
   return schedule.map((s, index) => ({
     principal: s.principal,
     interest: s.interestAccrued,
@@ -66,14 +65,7 @@ const getLoanChartSeries = schedule => {
 const customTickLabel = ({ x, y, payload: { value } }) => {
   return (
     <g transform={`translate(${x},${y})`}>
-      <text
-        x={0}
-        y={0}
-        dy={12}
-        fontSize={10}
-        fill="#666"
-        textAnchor="middle"
-      >
+      <text x={0} y={0} dy={12} fontSize={10} fill="#666" textAnchor="middle">
         {value}
       </text>
     </g>
@@ -98,6 +90,7 @@ export default function LoanPreview({ data, ...props }) {
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
             Total Payments
+            <Trans i18nKey="flows.loanForm.loanPreview.totalPayments" />
             <BigNumber format="currency-auto" value={totalPayments} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
