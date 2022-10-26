@@ -19,6 +19,7 @@ import {
   Area,
 } from 'recharts'
 import { CustomTooltip } from 'core/helpers/charts'
+import HelpIcon from 'components/HelpIcon'
 
 const ZERO_PLACEHOLDER = '—'
 
@@ -89,26 +90,41 @@ export default function LoanPreview({ data, ...props }) {
       <Grid container spacing={1}>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Total Payments
             <Trans i18nKey="flows.loanForm.loanPreview.totalPayments" />
+            <HelpIcon
+              placement="right"
+              text={<Trans i18nKey="flows.loanForm.loanPreview.totalPayments.description" />}
+            />
             <BigNumber format="currency-auto" value={totalPayments} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Periodic Payment
+            <Trans i18nKey="flows.loanForm.loanPreview.periodicPayment" />
+            <HelpIcon
+              placement="right"
+              text={<Trans i18nKey="flows.loanForm.loanPreview.periodicPayment.description" />}
+            />
             <BigNumber format="currency-auto" value={periodPayment} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Total Interest
+            <Trans i18nKey="flows.loanForm.loanPreview.totalInterest" />
+            <HelpIcon
+              placement="right"
+              text={<Trans i18nKey="flows.loanForm.loanPreview.totalPayments.description" />}
+            />
             <BigNumber format="currency-auto" value={totalInterest} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <Typography variant="caption">
-            Periodic Interest Rate
+            <Trans i18nKey="flows.loanForm.loanPreview.periodicInterestRate" />
+            <HelpIcon
+              placement="right"
+              text={<Trans i18nKey="flows.loanForm.loanPreview.periodicInterestRate.description" />}
+            />
             <BigNumber format="percent-unit" value={periodInterestRate} zero={ZERO_PLACEHOLDER} />
           </Typography>
         </Grid>

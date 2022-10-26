@@ -24,18 +24,15 @@ import { Alert } from '@material-ui/lab'
 import { Trans, useTranslation } from 'react-i18next'
 
 function getErrorMessage(error) {
-  const { response: { status, data } } = error
+  const {
+    response: { status, data },
+  } = error
   switch (status) {
     case 401:
       if (data.locked) {
         return <Trans i18nKey="login.error.accountLocked" />
       } else if (data.attemptsLeft <= 3) {
-        return (
-          <Trans
-            id="login.error.attemptsLeft"
-            values={{ count: data.attemptsLeft }}
-          />
-        )
+        return <Trans id="login.error.attemptsLeft" values={{ count: data.attemptsLeft }} />
       } else {
         return <Trans i18nKey="login.error.invalidCreds" />
       }
@@ -57,7 +54,7 @@ function getErrorMessage(error) {
   }
 }
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   form: {
     marginTop: '-10%',
     paddingLeft: 100,
@@ -102,29 +99,36 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
     password: '',
   }
 
-  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
-    try {
-      setError(null)
-      const tokens = await loginWithEmailPassword(values.email, values.password)
-      if (tokens.twoFactorToken) {
-        // show 2FA auth
-        set2FAToken(tokens.twoFactorToken)
-        setRedirectTo('/auth/2fa')
-      } else {
-        await getProfile()
+  const handleSubmit = useCallback(
+    async (values, { setSubmitting }) => {
+      try {
+        setError(null)
+        const tokens = await loginWithEmailPassword(values.username, values.password)
+        if (tokens.twoFactorToken) {
+          // show 2FA auth
+          set2FAToken(tokens.twoFactorToken)
+          setRedirectTo('/auth/2fa')
+        } else {
+          await getProfile()
+        }
+      } catch (err) {
+        if (
+          err.response &&
+          err.response.status === 403 &&
+          err.response.data.message === 'unapproved-location'
+        ) {
+          setRedirectTo('/errors/unapproved-location')
+        } else {
+          setError(err)
+        }
+      } finally {
+        setSubmitting(false)
       }
-    } catch (err) {
-      if (err.response && err.response.status === 403 && err.response.data.message === 'unapproved-location') {
-        setRedirectTo('/errors/unapproved-location')
-      } else {
-        setError(err)
-      }
-    } finally {
-      setSubmitting(false)
-    }
-  }, [getProfile, loginWithEmailPassword, set2FAToken])
+    },
+    [getProfile, loginWithEmailPassword, set2FAToken],
+  )
 
-  const onMouseDownPassword = useCallback(event => {
+  const onMouseDownPassword = useCallback((event) => {
     event.preventDefault()
   }, [])
 
@@ -159,15 +163,19 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
             onSubmit={handleSubmit}
           >
             {({ isSubmitting }) => (
-              <Form className={classes.form}>
+              <Form className={classes.form} autoComplete="on">
                 <Typography variant="h5" className={classes.title}>
                   <Trans i18nKey="login.title" />
                 </Typography>
-                {error && <Alert severity="error"><div>{getErrorMessage(error)}</div></Alert>}
-                <Field name="email">
-                  {props => (
+                {error && (
+                  <Alert severity="error">
+                    <div>{getErrorMessage(error)}</div>
+                  </Alert>
+                )}
+                <Field name="username">
+                  {(props) => (
                     <TextField
-                      id="email"
+                      id={props.field.name}
                       fullWidth
                       variant="outlined"
                       color="secondary"
@@ -182,15 +190,15 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
                   )}
                 </Field>
                 <Field name="password">
-                  {props => (
+                  {(props) => (
                     <TextField
-                      id="password"
+                      id={props.field.name}
                       type={showPassword ? 'text' : 'password'}
                       fullWidth
                       variant="outlined"
                       color="secondary"
                       margin="normal"
-                      autoComplete="username"
+                      autoComplete="password"
                       className="text-md"
                       label={<Trans i18nKey="login.password.label" />}
                       placeholder={t('common.instructions.providePassword')}
@@ -202,13 +210,7 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
                               onClick={toggleShowPassword}
                               onMouseDown={onMouseDownPassword}
                             >
-                              {showPassword
-                                ? (
-                                  <VisibilityOff />
-                                )
-                                : (
-                                  <Visibility />
-                                )}
+                              {showPassword ? <VisibilityOff /> : <Visibility />}
                             </IconButton>
                           </InputAdornment>
                         ),
@@ -245,7 +247,11 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
                     </span>
                   </div>
                   <div>
-                    <Button color="secondary" className={classes.securityLink} onClick={toggleSecurityProtectionDialog}>
+                    <Button
+                      color="secondary"
+                      className={classes.securityLink}
+                      onClick={toggleSecurityProtectionDialog}
+                    >
                       <Trans i18nKey="login.actions.securityProtection" />
                     </Button>
                   </div>
@@ -270,12 +276,10 @@ LoginPage.propTypes = {
   getProfile: PropTypes.func,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
   loginWithEmailPassword: stores.authStore.loginWithEmailPassword,
   profile: stores.userStore.profile,
   getProfile: stores.userStore.getProfile,
 })
-export default compose(
-  inject(mapStateToProps),
-)(LoginPage)
+export default compose(inject(mapStateToProps))(LoginPage)
