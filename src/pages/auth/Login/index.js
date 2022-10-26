@@ -95,7 +95,7 @@ const LoginPage = ({ profile, getProfile, loginWithEmailPassword, viewStore }) =
   const [redirectTo, setRedirectTo] = useState(null)
   const [, set2FAToken] = useLocalStorage('2faToken')
   const initialValues = {
-    email: '',
+    username: '',
     password: '',
   }
 
