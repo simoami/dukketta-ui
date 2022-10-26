@@ -11,16 +11,16 @@ function deploy {
   (
     APP_NAME=$1
     IMAGE_NAME=dukketta/$APP_NAME:$BRANCH
-    REGISTRY_IMAGE_NAME=$REGISTRY_URL/$GOOGLE_PROJECT_ID/$APP_NAME
+    REGISTRY_IMAGE_NAME=$REGISTRY_URL/$APP_NAME:$BRANCH-$HASH
 
-    gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin https://$REGISTRY_URL
+    gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin https://us-docker.pkg.dev
     docker push $REGISTRY_IMAGE_NAME
 
     # Create namespace if it doesn't exist
     kubectl get ns $NAMESPACE || kubectl create ns $NAMESPACE
 
     # Push to Kubernetes
-    cat k8s/deployment.yaml | sed "s#__REPLICA__#${REPLICAS}#g" | sed "s#__APPNAME__#$APP_NAME#g" | sed "s#__DOCKER_IMAGE__#$REGISTRY_IMAGE_NAME:$BRANCH-$HASH#g" > k8s/deployment.new.yaml
+    cat k8s/deployment.yaml | sed "s#__REPLICA__#${REPLICAS}#g" | sed "s#__APPNAME__#$APP_NAME#g" | sed "s#__DOCKER_IMAGE__#$REGISTRY_IMAGE_NAME#g" > k8s/deployment.new.yaml
     cat k8s/deployment.new.yaml
     kubectl --namespace=$NAMESPACE apply -f k8s/deployment.new.yaml
     kubectl --namespace=$NAMESPACE rollout status deployment/${APP_NAME}

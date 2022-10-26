@@ -334,8 +334,9 @@ export function memoize(fn) {
 export function extractError(error, defValue) {
   let result
   if (error.response) {
-    if (error.response.data.message) {
-      result = `${error.response.data.message}!`
+    const message = error.response.data?.message || error.response.data?.error
+    if (message) {
+      result = message
     } else if (error.response.data.errors) {
       result = error.response.data.errors.map(error => error.message).join(', ')
     } else { result = 'Internal error!' }
