@@ -5,7 +5,7 @@ metadata:
   labels:
     app: __APPNAME__
 spec:
-  replicas: __REPLICA__
+  replicas: 1
   selector:
     matchLabels:
       app: __APPNAME__
