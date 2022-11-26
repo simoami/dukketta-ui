@@ -4,7 +4,7 @@ import cn from 'classnames'
 import EmptyState from 'components/EmptyState'
 import { makeStyles, fade } from '@material-ui/core'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   backdropWrapper: {
     zIndex: 1,
     position: 'absolute',
@@ -15,7 +15,7 @@ const useStyles = makeStyles(theme => ({
     margin: 'auto',
     width: '100%',
     height: '100%',
-
+    transition: theme.transitions.create('opacity'),
     '& $loader': {
       display: 'flex',
       alignItems: 'center',
@@ -30,20 +30,25 @@ const useStyles = makeStyles(theme => ({
     left: 0,
     width: '100%',
     height: '100%',
-    background: fade(theme.palette.common.white, 0.9),
-
+    background: fade(theme.palette.common.white, 0.8),
+  },
+  inactive: {
+    pointerEvents: 'none',
+    opacity: 0,
   },
   loader: {
     position: 'relative',
   },
 }))
 
-const Loader = ({ backdrop, content }) => {
+const Loader = ({ backdrop, content, active = true }) => {
   const classes = useStyles()
   return (
-    <div className={cn(classes.root, {
-      [classes.backdropWrapper]: backdrop,
-    })}
+    <div
+      className={cn(classes.root, {
+        [classes.backdropWrapper]: backdrop,
+        [classes.inactive]: !active,
+      })}
     >
       {backdrop && <div className={classes.backdrop} />}
       <div className={classes.loader}>
@@ -55,7 +60,8 @@ const Loader = ({ backdrop, content }) => {
 
 Loader.propTypes = {
   backdrop: PropTypes.bool,
-  content: PropTypes.string,
+  content: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  active: PropTypes.bool,
 }
 
 export default Loader

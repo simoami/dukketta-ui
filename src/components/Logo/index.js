@@ -23,13 +23,14 @@ const logos = {
 }
 
 /* component styles */
-const styles = theme => ({
+const styles = (theme) => ({
   root: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     boxSizing: 'border-box',
     '& a': { lineHeight: 0 },
+    '& img': { width: 100 },
   },
   logoHoriz: {
     // width: 100,
@@ -43,14 +44,19 @@ const styles = theme => ({
 function Logo({ className, classes, dark, vertical, noGutters, size = 24, ...props }) {
   return (
     <div
-      className={cn(
-        classes.root,
-        className, {
-          [classes.gutters]: !noGutters === true,
-        })}
+      className={cn(classes.root, className, {
+        [classes.gutters]: !noGutters === true,
+      })}
       {...props}
     >
-      <Link to="/"><img className={vertical ? classes.logoVert : classes.logoHoriz} src={logos[vertical ? 'vert' : 'horiz'][dark ? 'dark' : 'light']} style={{ [vertical ? 'width' : 'height']: size }} alt="DUKKETTA" /></Link>
+      <Link to="/">
+        <img
+          className={vertical ? classes.logoVert : classes.logoHoriz}
+          src={logos[vertical ? 'vert' : 'horiz'][dark ? 'dark' : 'light']}
+          style={{ [vertical ? 'width' : 'height']: size }}
+          alt="DUKKETTA"
+        />
+      </Link>
     </div>
   )
 }

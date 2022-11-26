@@ -16,7 +16,7 @@ import CardHeader from '@material-ui/core/CardHeader'
 import PasswordStrength from 'components/PasswordStrength'
 import ProfileAvatar from './ProfileAvatar'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   container: {
     margin: '7vh auto',
     maxWidth: 400,
@@ -35,11 +35,10 @@ const Profile = () => {
 
   const handleSubmit = (values, { setSubmitting, resetForm }) => {
     // updateProfile(values)
-    new Promise(resolve => resolve())
-      .finally(() => {
-        setSubmitting(false)
-        setStepComplete(true)
-      })
+    new Promise((resolve) => resolve()).finally(() => {
+      setSubmitting(false)
+      setStepComplete(true)
+    })
   }
 
   const initialValues = {
@@ -48,7 +47,7 @@ const Profile = () => {
     avatar: '',
   }
 
-  const accountEmail = 'user@example.com'
+  const accountEmail = 'john@doe.com'
   const isJoinByInvite = false
 
   if (stepComplete) {
@@ -64,30 +63,31 @@ const Profile = () => {
       >
         {({ dirty, isValid, isSubmitting, handleReset }) => (
           <Form>
-            <Grid
-              container
-              spacing={3}
-              className={classes.container}
-            >
+            <Grid container spacing={3} className={classes.container}>
               <Grid item xs={12}>
-                <Typography variant="h5" paragraph><Trans i18nKey="account.setup.step2.title" /></Typography>
+                <Typography variant="h5" paragraph>
+                  <Trans i18nKey="account.setup.step2.title" />
+                </Typography>
                 <Typography variant="body1">
-                  {isJoinByInvite
-                    ? <Trans i18nKey="account.setup.step2.summary.joinInvite" values={{ email: accountEmail }} />
-                    : <Trans i18nKey="account.setup.step2.summary.setupAccount" values={{ email: accountEmail }} />}
+                  {isJoinByInvite ? (
+                    <Trans
+                      i18nKey="account.setup.step2.summary.joinInvite"
+                      values={{ email: accountEmail }}
+                    />
+                  ) : (
+                    <Trans
+                      i18nKey="account.setup.step2.summary.setupAccount"
+                      values={{ email: accountEmail }}
+                    />
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
                 <Field name="name">
-                  {props => (
+                  {(props) => (
                     <CardHeader
                       className={classes.avatarHeader}
-                      avatar={
-                        <ProfileAvatar
-                          id={props.field.name}
-                          aria-label="Avatar"
-                        />
-                      }
+                      avatar={<ProfileAvatar id={props.field.name} aria-label="Avatar" />}
                       title={
                         <>
                           <Typography component="a" href="#" variant="body2">
@@ -107,13 +107,11 @@ const Profile = () => {
               </Grid>
               <Grid item xs={6}>
                 <Field name="name">
-                  {props => (
+                  {(props) => (
                     <TextField
                       fullWidth
                       margin="none"
-                      label={
-                        <Trans i18nKey="account.setup.step2.name" />
-                      }
+                      label={<Trans i18nKey="account.setup.step2.name" />}
                       {...fieldToTextField(props)}
                     />
                   )}
@@ -122,7 +120,7 @@ const Profile = () => {
 
               <Grid item xs={12}>
                 <Field name="password">
-                  {props => (
+                  {(props) => (
                     <PasswordStrength
                       value={String(props.field.value)}
                       onStrengthCheck={({ valid }) => {
@@ -133,9 +131,7 @@ const Profile = () => {
                           fullWidth
                           margin="none"
                           type="password"
-                          label={
-                            <Trans i18nKey="account.setup.step2.password" />
-                          }
+                          label={<Trans i18nKey="account.setup.step2.password" />}
                           helperText="We recommend at least 6 characters with one or more uppercase, one or more lowercase, one or more numbers, one or more special characters. Avoid common words"
                           InputProps={{
                             endAdornment: (
@@ -162,7 +158,6 @@ const Profile = () => {
                   <Trans i18nKey="common.actions.continue" />
                 </Button>
               </Grid>
-
             </Grid>
           </Form>
         )}

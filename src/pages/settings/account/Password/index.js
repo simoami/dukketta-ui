@@ -21,7 +21,7 @@ import Disable2FADialog from './Disable2FADialog'
 import BackupCodesDialog from './BackupCodesDialog'
 import AuthenticationPanelItem from './AuthenticationPanelItem'
 
-const DangerButton = withStyles(theme => ({
+const DangerButton = withStyles((theme) => ({
   root: {
     color: theme.palette.error.main,
     borderColor: theme.palette.error.main,
@@ -34,7 +34,7 @@ const DangerButton = withStyles(theme => ({
   },
 }))(Button)
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: {
     paddingBottom: 25,
     position: 'relative',
@@ -86,26 +86,29 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
   const [showBackupCodes, setShowBackupCodes] = useState(false)
   const twoFactorEnabled = !!(profile && profile.twoFactorEnabled)
 
-  const handleChangePassword = useCallback(async (values, { setSubmitting, resetForm }) => {
-    const { currentPassword, newPassword } = values
-    setError(null)
-    setLoading('Updating your password')
-    try {
-      await changePassword(currentPassword, newPassword)
-      resetForm()
-    } catch (err) {
-      if (err.response.status === 401) {
-        setError('Current password invalid')
-      } else if (err.response.status === 400) {
-        setError('Please check the password requirements below')
-      } else {
-        setError('Failed to change password')
+  const handleChangePassword = useCallback(
+    async (values, { setSubmitting, resetForm }) => {
+      const { currentPassword, newPassword } = values
+      setError(null)
+      setLoading('Updating your password')
+      try {
+        await changePassword(currentPassword, newPassword)
+        resetForm()
+      } catch (err) {
+        if (err.response.status === 401) {
+          setError('Current password invalid')
+        } else if (err.response.status === 400) {
+          setError('Please check the password requirements below')
+        } else {
+          setError('Failed to change password')
+        }
+      } finally {
+        setSubmitting(false)
+        setLoading('')
       }
-    } finally {
-      setSubmitting(false)
-      setLoading('')
-    }
-  }, [changePassword])
+    },
+    [changePassword],
+  )
 
   const handleEnable2FA = useCallback(async () => {
     setIsSubmitting2FA(true)
@@ -116,17 +119,20 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
     setIsSubmitting2FA(false)
   }, [enable2FA])
 
-  const handleVerify2FA = useCallback(async (code) => {
-    setLoading('Enabling 2FA')
-    try {
-      await verify2FA(code)
-      setShowBackupCodes(true)
-      await getProfile()
-    } finally {
-      setLoading('')
-      setIsSubmitting2FA(false)
-    }
-  }, [getProfile, verify2FA])
+  const handleVerify2FA = useCallback(
+    async (code) => {
+      setLoading('Enabling 2FA')
+      try {
+        await verify2FA(code)
+        setShowBackupCodes(true)
+        await getProfile()
+      } finally {
+        setLoading('')
+        setIsSubmitting2FA(false)
+      }
+    },
+    [getProfile, verify2FA],
+  )
 
   const handleShowDisable2FA = useCallback(() => setShowDisable2FA(true), [])
   const handleDisable2FA = useCallback(async () => {
@@ -173,26 +179,25 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
       >
         {({ values, dirty, isSubmitting }) => (
           <>
-            {loading && <Loader content={loading} backdrop />}
+            <Loader content={loading} active={!!loading} backdrop />
             <Form>
               <SettingsPageHeader title={<Trans i18nKey="account.security.title" />} />
               <Grid container spacing={3} className={classes.sectionContent}>
                 {error && (
                   <Grid item xs={12}>
-                    <NotificationBar
-                      type="error"
-                      disableGutters
-                      message={error}
-                      effect="scale"
-                    />
+                    <NotificationBar type="error" disableGutters message={error} effect="scale" />
                   </Grid>
                 )}
                 <Grid item xs={12}>
                   <Panel variant="outlined">
-                    <PanelHeader title={<Trans i18nKey="account.security.section.changePassword" />} />
-                    <PanelAlert type="info">Changing your password will invalidate all logged in sessions.</PanelAlert>
+                    <PanelHeader
+                      title={<Trans i18nKey="account.security.section.changePassword" />}
+                    />
+                    <PanelAlert type="info">
+                      Changing your password will invalidate all logged in sessions.
+                    </PanelAlert>
                     <Field name="currentPassword">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="account.security.currentPassword" />}
@@ -213,7 +218,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
                       )}
                     </Field>
                     <Field name="newPassword">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="account.security.newPassword" />}
@@ -244,7 +249,7 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
                       )}
                     </Field>
                     <Field name="repeatNewPassword">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="account.security.repeatNewPassword" />}
@@ -298,7 +303,8 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
                           onClick={handleShowDisable2FA}
                         >
                           <Trans i18nKey="account.security.section.2fa.action.disable" />
-                        </DangerButton>)}
+                        </DangerButton>
+                      )}
                       {!twoFactorEnabled && (
                         <Button
                           variant="outlined"
@@ -321,8 +327,8 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
                   title="Recovery Codes"
                   description="Recovery codes are the only way to access your account if you lose your device and cannot receive two factor authentication codes."
                   status={twoFactorEnabled}
-                  actions={twoFactorEnabled
-                    ? (
+                  actions={
+                    twoFactorEnabled ? (
                       <Button
                         variant="outlined"
                         className={classes.button}
@@ -331,17 +337,28 @@ const Password = ({ profile, getProfile, enable2FA, verify2FA, disable2FA, chang
                       >
                         <Trans i18nKey="account.security.section.2fa.action.viewCodes" />
                       </Button>
+                    ) : (
+                      'requires 2FA'
                     )
-                    : 'requires 2FA'}
+                  }
                 />
-
               </Panel>
             </Form>
           </>
         )}
       </Formik>
-      <OTPDialog open={showOTP} qrCode={qrCode} secret={secret} onClose={handleCloseOTP} onSubmit={handleVerify2FA} />
-      <Disable2FADialog open={showDisable2FA} onConfirm={handleDisable2FA} onClose={handleCloseDisable2FA} />
+      <OTPDialog
+        open={showOTP}
+        qrCode={qrCode}
+        secret={secret}
+        onClose={handleCloseOTP}
+        onSubmit={handleVerify2FA}
+      />
+      <Disable2FADialog
+        open={showDisable2FA}
+        onConfirm={handleDisable2FA}
+        onClose={handleCloseDisable2FA}
+      />
       <BackupCodesDialog open={showBackupCodes} onClose={handleCloseBackupCodes} />
     </div>
   )
@@ -356,7 +373,7 @@ Password.propTypes = {
   changePassword: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   profile: stores.userStore.profile,
   getProfile: stores.userStore.getProfile,
   enable2FA: stores.userStore.enable2FA,
@@ -365,6 +382,4 @@ const mapStateToProps = stores => ({
   changePassword: stores.userStore.changePassword,
 })
 
-export default compose(
-  inject(mapStateToProps),
-)(Password)
+export default compose(inject(mapStateToProps))(Password)

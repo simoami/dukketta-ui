@@ -1,8 +1,6 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
-import {
-  BrowserRouter as Router, Switch, Redirect,
-} from 'react-router-dom'
+import { BrowserRouter as Router, Switch, Redirect, Route } from 'react-router-dom'
 import { compose } from 'recompose'
 import { Helmet } from 'react-helmet'
 import { inject, Observer } from 'mobx-react'
@@ -19,14 +17,13 @@ import Loadable from '@react-loadable/revised'
 import ComponentLoader from 'components/ComponentLoader'
 import { BreadcrumbProvider } from 'core/contexts/BreadcrumbContext'
 import Analytics from 'components/Analytics'
-import AccountGate from '../../components/AccountGate'
+// import AccountGate from '../../components/AccountGate'
 import { routes as commonRoutes, redirects as commonRedirects } from './components/CommonRoutes'
 import { routes as clientRoutes, redirects as clientRedirects } from './components/ClientRoutes'
-import './styles/app.scss'
+import './styles/app.css'
 
 const NotFoundPage = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "not-found" */ 'pages/errors/NotFound'),
+  loader: () => import(/* webpackChunkName: "not-found" */ 'pages/errors/NotFound'),
   loading: ComponentLoader,
 })
 
@@ -39,7 +36,6 @@ const App = ({ loggedIn, getProfile }) => {
   // ? `${this.props.routing.title} | Dukketta`
   // : 'App name';
   const routes = isClientPage ? clientRoutes : commonRoutes
-  const redirects = isClientPage ? clientRedirects : commonRedirects
 
   useEffect(() => {
     loggedIn && getProfile()
@@ -52,37 +48,37 @@ const App = ({ loggedIn, getProfile }) => {
           <BreadcrumbProvider routes={routes}>
             <QueryClientProvider client={queryClient}>
               <Helmet title={String(title)} />
-              {isClientPage ? (
-                <AccountGate>
-                  <Switch>
-                    {redirects.map((redirect, idx) => (
-                      <Redirect key={idx} {...redirect} />
-                    ))}
-                    {routes.map((route) =>
-                      route.secured ? (
-                        <Authenticated key={route.name} {...route} />
-                      ) : (
-                        <RouteWithLayout key={route.name} {...route} />
-                      ),
-                    )}
-                    <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
-                  </Switch>
-                </AccountGate>
-              ) : (
-                <Switch>
-                  {redirects.map((redirect, idx) => (
-                    <Redirect key={idx} {...redirect} />
-                  ))}
-                  {routes.map((route) =>
-                    route.secured ? (
-                      <Authenticated key={route.name} {...route} />
-                    ) : (
-                      <RouteWithLayout key={route.name} {...route} />
-                    ),
-                  )}
-                  <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
-                </Switch>
-              )}
+              {/* {isClientPage ? ( */}
+              {/* <AccountGate> */}
+              <Switch>
+                {commonRedirects.map((redirect, idx) => (
+                  <Redirect key={idx} {...redirect} />
+                ))}
+
+                {commonRoutes.map((route) =>
+                  route.secured ? (
+                    <Authenticated key={route.name} {...route} />
+                  ) : (
+                    <RouteWithLayout key={route.name} {...route} />
+                  ),
+                )}
+                {clientRedirects.map((redirect, idx) => (
+                  <Redirect key={idx} {...redirect} />
+                ))}
+
+                <Route path="/:tenantId" component={TenantRoutes} />
+                {/* </AccountGate> */}
+                {/* ) : ( */}
+                {/* {commonRoutes.map((route) =>
+                  route.secured ? (
+                    <Authenticated key={route.name} {...route} />
+                  ) : (
+                    <RouteWithLayout key={route.name} {...route} />
+                  ),
+                )} */}
+                <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
+              </Switch>
+              {/* )} */}
               <ConfirmationDialog />
               <RenameDialog />
               <Notifications />
@@ -96,12 +92,28 @@ const App = ({ loggedIn, getProfile }) => {
   )
 }
 
+const TenantRoutes = ({ match: { params } }) => {
+  return (
+    <Switch>
+      {clientRedirects.map((redirect, idx) => (
+        <Redirect key={idx} {...redirect} />
+      ))}
+
+      {clientRoutes.map((route) => {
+        const Component = route.secured ? Authenticated : RouteWithLayout
+        return <Component key={route.name} {...route} />
+      })}
+      <RouteWithLayout layout={WideLayout} component={NotFoundPage} />
+    </Switch>
+  )
+}
+
 App.propTypes = {
   loggedIn: PropTypes.bool,
   getProfile: PropTypes.func,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   loggedIn: stores.authStore.loggedIn,
   getProfile: stores.userStore.getProfile,
 })

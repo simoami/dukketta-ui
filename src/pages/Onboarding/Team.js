@@ -16,7 +16,7 @@ import { compose } from 'recompose'
 import { inject } from 'mobx-react'
 import Loader from 'components/Loader'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: {
     position: 'relative',
   },
@@ -44,15 +44,18 @@ const Team = ({ organization, inviteMembers }) => {
   const classes = useStyles()
   const [stepComplete, setStepComplete] = useState(false)
 
-  const handleSubmit = useCallback(async (values, { setSubmitting }) => {
-    try {
-      await inviteMembers(values, organization.subdomain)
-      setSubmitting(false)
-      setStepComplete(true)
-    } catch (err) {
-      setSubmitting(false)
-    }
-  }, [inviteMembers, organization.subdomain])
+  const handleSubmit = useCallback(
+    async (values, { setSubmitting }) => {
+      try {
+        await inviteMembers(values, organization.subdomain)
+        setSubmitting(false)
+        setStepComplete(true)
+      } catch (err) {
+        setSubmitting(false)
+      }
+    },
+    [inviteMembers, organization.subdomain],
+  )
 
   const skipStep = useCallback(() => setStepComplete(true), [])
 
@@ -75,21 +78,16 @@ const Team = ({ organization, inviteMembers }) => {
         >
           {({ values, dirty, isValid, isSubmitting, setFieldValue, handleSubmit }) => (
             <Form>
-              {isSubmitting && <Loader content="Sending invitations" backdrop />}
+              <Loader content="Sending invitations" active={isSubmitting} backdrop />
 
-              <Grid
-                container
-                justify="center"
-                spacing={3}
-                className={classes.container}
-              >
+              <Grid container justify="center" spacing={3} className={classes.container}>
                 <Grid item xs={12}>
                   <Typography variant="h5" paragraph>
                     Invite your team and collaborate on projects
                   </Typography>
                   <Typography variant="body1" paragraph>
-                    If you have a team, you can invite them to collaborate.
-                    Everyone you invite will receilve a welcome email.
+                    If you have a team, you can invite them to collaborate. Everyone you invite will
+                    receilve a welcome email.
                   </Typography>
                   <FieldArray name="recipients">
                     {({ push, remove }) => (
@@ -99,7 +97,7 @@ const Team = ({ organization, inviteMembers }) => {
                           values.recipients.length > 0 &&
                           values.recipients.map((recipient, index) => (
                             <Field key={`recipient${index}`} name={`recipients[${index}]`}>
-                              {props => (
+                              {(props) => (
                                 <TextField
                                   fullWidth
                                   margin="dense"
@@ -119,26 +117,19 @@ const Team = ({ organization, inviteMembers }) => {
                                       </InputAdornment>
                                     ),
                                   }}
-
                                 />
                               )}
                             </Field>
                           ))}
-                        {
-                          values.recipients.length < 10 && (
-                            <div className={classes.linkWrapper}>
-                              <ButtonBase
-                                className={classes.link}
-                                onClick={() => push('')}
-                              >
-                                + Add another email
-                              </ButtonBase>
-                            </div>
-                          )
-                        }
+                        {values.recipients.length < 10 && (
+                          <div className={classes.linkWrapper}>
+                            <ButtonBase className={classes.link} onClick={() => push('')}>
+                              + Add another email
+                            </ButtonBase>
+                          </div>
+                        )}
                       </>
                     )}
-
                   </FieldArray>
                 </Grid>
                 <Grid item xs={12} sm={12}>
@@ -185,12 +176,10 @@ Team.propTypes = {
   getMembers: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   inviteMembers: stores.memberStore.invite,
   getMembers: stores.memberStore.list,
   organization: stores.organizationStore.item,
 })
 
-export default compose(
-  inject(mapStateToProps),
-)(Team)
+export default compose(inject(mapStateToProps))(Team)

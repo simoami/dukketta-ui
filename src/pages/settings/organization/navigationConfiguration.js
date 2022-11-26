@@ -1,26 +1,25 @@
-
 const pathPrefix = '/settings/organization'
 
-const navigation = ({ t }) => ([
+const navigation = ({ t, match }) => [
   {
     name: t('Organization'),
     items: [
       {
-        path: `${pathPrefix}`,
+        path: `/${match.params.tenantId}${pathPrefix}`,
         title: t('General Settings'),
         index: true,
         description: t('Configure general settings for an organization'),
         id: 'general',
       },
       {
-        path: `${pathPrefix}/members`,
+        path: `/${match.params.tenantId}${pathPrefix}/members`,
         title: t('Members'),
         // show: ({ access }) => access.has('member:read'),
         description: t('Manage user membership for an organization'),
         id: 'members',
       },
       {
-        path: `${pathPrefix}/api-keys`,
+        path: `/${match.params.tenantId}${pathPrefix}/api-keys`,
         title: t('API Keys'),
         // show: ({ access, features }) => features.has('api-keys') && access.has('org:admin'),
         id: 'api-keys',
@@ -52,6 +51,6 @@ const navigation = ({ t }) => ([
   //     },
   //   ],
   // },
-])
+]
 
 export default navigation

@@ -3,7 +3,7 @@ import { compose } from 'recompose'
 import { inject, Observer } from 'mobx-react'
 import { makeStyles } from '@material-ui/core/styles'
 import { Droppable } from 'react-beautiful-dnd'
-import { Redirect, useParams } from 'react-router-dom'
+import { Redirect, useParams, useRouteMatch } from 'react-router-dom'
 // Components
 import List from '@material-ui/core/List'
 import Fade from '@material-ui/core/Fade'
@@ -47,11 +47,7 @@ const useStyles = makeStyles((theme) => ({
   },
 }))
 
-const GroupList = ({
-  selectedItem,
-  entity,
-  viewStore,
-}) => {
+const GroupList = ({ selectedItem, entity, viewStore }) => {
   const classes = useStyles()
   const [collapsedGroups, setCollapsedGroups] = useState({})
   const [redirectToProject, setRedirectToProject] = useState(false)
@@ -64,6 +60,7 @@ const GroupList = ({
   const { mutate: updateFlow, isLoading: isUpdatingFlow } = useUpdateFlow()
   const { mutate: deleteFlow, isLoading: isDeletingFlow } = useDeleteFlow()
   const busy = isUpdatingGroup || isDeletingGroup || isUpdatingFlow || isDeletingFlow
+  const match = useRouteMatch()
 
   useEffect(() => {
     flow && setCollapsedGroups({ [flow.groupId]: true })
@@ -171,7 +168,7 @@ const GroupList = ({
     })
   }, [project, selectedItem, deleteGroup, viewStore])
 
-  if (redirectToProject) return <Redirect to={`/projects/${project.id}`} />
+  if (redirectToProject) return <Redirect to={`/${match.params.tenantId}/projects/${project.id}`} />
 
   return (
     <Observer>
@@ -261,7 +258,7 @@ const GroupList = ({
   )
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   selectedItem: stores.viewStore.selected,
   viewStore: stores.viewStore,
 })

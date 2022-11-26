@@ -1,4 +1,7 @@
-version: 2
+version: 2.1
+orbs:
+  gcp-gcr: circleci/gcp-gcr@0.15.0
+  gcp-gke: circleci/gcp-gke@1.4.0
 jobs:
   build_test:
     docker:

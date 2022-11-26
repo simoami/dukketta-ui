@@ -6,7 +6,7 @@ import Profile from './Profile'
 function Signup({ match }) {
   return (
     <Switch>
-      <Redirect exact from={match.path} to={`${match.path}/1`} />
+      <Redirect exact from={match.url} to={`${match.url}/1`} />
       <Route path={`${match.path}/1`} component={Profile} basePath={match.path} />
     </Switch>
   )

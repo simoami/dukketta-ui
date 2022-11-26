@@ -8,7 +8,7 @@ import Team from './Team'
 function AccountSetup({ match }) {
   return (
     <Switch>
-      <Redirect exact from={match.path} to={`${match.path}/step/1`} />
+      <Redirect exact from={match.url} to={`${match.url}/step/1`} />
       <Route path={`${match.path}/step/1`} component={Welcome} basePath={match.path} />
       <Route path={`${match.path}/step/2`} component={Profile} basePath={match.path} />
       <Route path={`${match.path}/step/3`} component={Team} basePath={match.path} />

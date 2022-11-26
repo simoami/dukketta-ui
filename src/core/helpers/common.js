@@ -1,5 +1,9 @@
 import { isObservableObject, toJS } from 'mobx'
-import { formatDistanceToNow as formatDistanceToNowFn, format as formatFn, parseISO } from 'date-fns'
+import {
+  formatDistanceToNow as formatDistanceToNowFn,
+  format as formatFn,
+  parseISO,
+} from 'date-fns'
 
 export function isLocal() {
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
@@ -20,13 +24,10 @@ export function copy(obj, include = [], exclude = []) {
 
 export function isFunction(functionToCheck) {
   const getType = {}
-  return (
-    functionToCheck &&
-    getType.toString.call(functionToCheck) === '[object Function]'
-  )
+  return functionToCheck && getType.toString.call(functionToCheck) === '[object Function]'
 }
 
-export const isDate = date => date instanceof Date && !isNaN(date.valueOf())
+export const isDate = (date) => date instanceof Date && !isNaN(date.valueOf())
 
 export function isKeyPrintable(keycode) {
   return (
@@ -57,9 +58,7 @@ export function toJson(value) {
  * @public
  */
 export function getDocument(rootElement) {
-  return rootElement && rootElement.ownerDocument
-    ? rootElement.ownerDocument
-    : document
+  return rootElement && rootElement.ownerDocument ? rootElement.ownerDocument : document
 }
 
 /**
@@ -111,9 +110,7 @@ export function omit(obj, ...keysToOmit) {
 
 export function monthsBetween(dateFrom, dateTo) {
   return (
-    dateTo.getMonth() -
-    dateFrom.getMonth() +
-    12 * (dateTo.getFullYear() - dateFrom.getFullYear())
+    dateTo.getMonth() - dateFrom.getMonth() + 12 * (dateTo.getFullYear() - dateFrom.getFullYear())
   )
 }
 
@@ -175,8 +172,7 @@ export const getFiscalQuarter = (date, fiscalStartMonth = 1) => {
   const qs = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4]
   const quarterRanges = [0, 3, 6, 9]
   const fiscalQuarter = qs[(date.getMonth() + 13 - fiscalStartMonth) % 12]
-  const firstMonth =
-    (quarterRanges[fiscalQuarter - 1] + fiscalStartMonth + 11) % 12
+  const firstMonth = (quarterRanges[fiscalQuarter - 1] + fiscalStartMonth + 11) % 12
   const lastMonth = (firstMonth + 2) % 12
   return {
     quarter: fiscalQuarter,
@@ -187,17 +183,10 @@ export const getFiscalQuarter = (date, fiscalStartMonth = 1) => {
 
 export const getFiscalYear = (date, fiscalStartMonth = 1) => {
   const month = date.getMonth()
-  return (
-    date.getFullYear() + (month >= ((fiscalStartMonth + 10) % 12) + 1 ? 1 : 0)
-  )
+  return date.getFullYear() + (month >= ((fiscalStartMonth + 10) % 12) + 1 ? 1 : 0)
 }
 
-export const getPeriodLabel = (
-  period = 'yearly',
-  startDate,
-  offset = 0,
-  fiscalStartMonth = 1,
-) => {
+export const getPeriodLabel = (period = 'yearly', startDate, offset = 0, fiscalStartMonth = 1) => {
   // if (!startDate) {
   //   switch(period) {
   //     case 'monthly': return `M${offset + 1}`
@@ -263,13 +252,12 @@ export const getPeriodLabel = (
 }
 
 export const getSubdomain = () => {
-  const hostname = window.location.hostname
-  const parts = hostname.split('.')
-  return parts.length > 2 ? parts[0] : ''
+  const parts = window.location.pathname.split('/')
+  return parts.length > 1 ? parts[1] : ''
 }
 
 export const isSubdomainValid = (organizations, subdomain) => {
-  return organizations.map(a => a.subdomain).indexOf(subdomain) > -1
+  return organizations.map((a) => a.subdomain).indexOf(subdomain) > -1
 }
 
 export function getQueryParam(name) {
@@ -307,13 +295,13 @@ export const stringToHslColor = (str = '', s, l) => {
  * @param name
  * @returns {string}
  */
-export const getInitials = name =>
+export const getInitials = (name) =>
   name
     ? name
       .split(' ')
-      .filter(w => w !== '')
+      .filter((w) => w !== '')
       .slice(0, 2)
-      .map(w => w[0])
+      .map((w) => w[0])
       .join('')
       .toUpperCase()
     : ''
@@ -324,8 +312,7 @@ export const getInitials = name =>
  */
 export function memoize(fn) {
   return function () {
-    var args =
-      Array.prototype.slice.call(arguments)
+    var args = Array.prototype.slice.call(arguments)
     fn.cache = fn.cache || {}
     return fn.cache[args] ? fn.cache[args] : (fn.cache[args] = fn.apply(this, args))
   }
@@ -338,8 +325,10 @@ export function extractError(error, defValue) {
     if (message) {
       result = message
     } else if (error.response.data.errors) {
-      result = error.response.data.errors.map(error => error.message).join(', ')
-    } else { result = 'Internal error!' }
+      result = error.response.data.errors.map((error) => error.message).join(', ')
+    } else {
+      result = 'Internal error!'
+    }
   } else {
     result = defValue || error.message
   }

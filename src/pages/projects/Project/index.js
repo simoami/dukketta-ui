@@ -15,7 +15,14 @@ import { parseDate } from 'core/helpers/common'
 import Content from 'components/Content'
 import DisplayField from 'components/DisplayField'
 import ErrorBoundary from 'components/ErrorBoundary'
-import { PanelHeader, PanelItem, Panel, PanelField, PanelAlert, PanelFooter } from 'components/Panel'
+import {
+  PanelHeader,
+  PanelItem,
+  Panel,
+  PanelField,
+  PanelAlert,
+  PanelFooter,
+} from 'components/Panel'
 import Button from 'components/Button'
 import { Trans } from 'react-i18next'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
@@ -34,14 +41,12 @@ import TransferProjectDialog, {
 } from './components/TransferProject/TransferProjectDialog'
 
 const ProjectModal = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "project-modal" */ 'pages/projects/ProjectModal'),
+  loader: () => import(/* webpackChunkName: "project-modal" */ 'pages/projects/ProjectModal'),
   loading: () => null,
 })
 
 const EntityModal = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/projects/EntityModal'),
+  loader: () => import(/* webpackChunkName: "entity-modal" */ 'pages/projects/EntityModal'),
   loading: () => null,
 })
 
@@ -52,8 +57,7 @@ const FlowModal = Loadable({
 })
 
 const MemberModal = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "member-modal" */ 'components/MemberModal'),
+  loader: () => import(/* webpackChunkName: "member-modal" */ 'components/MemberModal'),
   loading: () => null,
 })
 
@@ -135,30 +139,33 @@ const useStyles = makeStyles((theme) => ({
   },
 }))
 
-const Project = ({
-  match,
-  profile,
-}) => {
+const Project = ({ match, profile }) => {
   const classes = useStyles()
-  const { params: { projectId } } = match
-  const [loading, setLoading] = useState('Loading Project')
+  const {
+    params: { projectId },
+  } = match
   const [redirect, setRedirect] = useState(null)
   const { data: project, isLoading, error } = useProject(projectId)
   const { mutate: updateProjectVisibility } = useUpdateProjectVisibility()
-  const { mutate: deleteProject } = useDeleteProject()
+  const { mutate: deleteProject, isLoading: isDeleting } = useDeleteProject()
   const membershipRole = useMemo(() => {
     if (!profile || !project) return ''
     const membershipId = profile.currentMembership ? profile.currentMembership.id : null
-    const membership = project?.projectMemberships?.find(pm => pm.membershipId === membershipId)
+    const membership = project?.projectMemberships?.find((pm) => pm.membershipId === membershipId)
     return membership ? membership.role.slug : undefined
   }, [profile, project])
 
   const isOwner = membershipRole === ROLE_PROJECT_OWNER
-  const isPrivate = !!(project && (project.visibility === 'private'))
-  const visibleToCollaborators = !!(project && (project.visibility === 'collaborators'))
-  const visibleToTeam = !!(project && (project.visibility === 'team'))
-  const canEdit = isOwner || visibleToTeam || (visibleToCollaborators && membershipRole === ROLE_COLLABORATOR)
-  const canAddCollaborators = !!(project && visibleToCollaborators && (isOwner || membershipRole === ROLE_COLLABORATOR))
+  const isPrivate = !!(project && project.visibility === 'private')
+  const visibleToCollaborators = !!(project && project.visibility === 'collaborators')
+  const visibleToTeam = !!(project && project.visibility === 'team')
+  const canEdit =
+    isOwner || visibleToTeam || (visibleToCollaborators && membershipRole === ROLE_COLLABORATOR)
+  const canAddCollaborators = !!(
+    project &&
+    visibleToCollaborators &&
+    (isOwner || membershipRole === ROLE_COLLABORATOR)
+  )
   const canDelete = isOwner
 
   const [visibility, setVisibility] = useState('private')
@@ -181,23 +188,17 @@ const Project = ({
     [projectId, updateProjectVisibility],
   )
 
-  const handleRemoveProject = useCallback(
-    () => {
-      openConfirmDialog({
-        title: <Trans i18nKey="project.remove.confirmation.title" />,
-        message: <Trans i18nKey="project.remove.confirmation.description" />,
-        destructive: true,
-        onConfirm: async () => {
-          setLoading('Deleting Project')
-          try {
-            await deleteProject(project)
-            setRedirect(ROUTE_PROJECTS)
-          } finally {
-            setLoading('')
-          }
-        },
-      })
-    }, [deleteProject, project])
+  const handleRemoveProject = useCallback(() => {
+    openConfirmDialog({
+      title: <Trans i18nKey="project.remove.confirmation.title" />,
+      message: <Trans i18nKey="project.remove.confirmation.description" />,
+      destructive: true,
+      onConfirm: async () => {
+        await deleteProject(project)
+        setRedirect(ROUTE_PROJECTS)
+      },
+    })
+  }, [deleteProject, project])
 
   const handleShowTransferProject = useCallback(() => {
     openTransferProjectModal({
@@ -226,7 +227,11 @@ const Project = ({
       {() => (
         <div className={classes.root}>
           <Content>
-            {isLoading && <Loader content={loading} backdrop />}
+            <Loader
+              content={isDeleting ? 'Deleting Project' : 'Loading Project'}
+              active={isLoading || isDeleting}
+              backdrop
+            />
             <ErrorBoundary error={error}>
               {/* <Breadcrumbs
           className={classes.bcBox}
@@ -478,10 +483,7 @@ const Project = ({
           <CreateFlowGroupDialog />
           <DuplicateFlowDialog />
           <FlowModal fullWidth />
-          <MemberModal
-            fullWidth
-            maxWidth="xs"
-          />
+          <MemberModal fullWidth maxWidth="xs" />
           <TransferProjectDialog />
         </div>
       )}
@@ -494,10 +496,8 @@ Project.propTypes = {
   match: PropTypes.object,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   profile: stores.userStore.profile,
 })
 
-export default compose(
-  inject(mapStateToProps),
-)(Project)
+export default compose(inject(mapStateToProps))(Project)

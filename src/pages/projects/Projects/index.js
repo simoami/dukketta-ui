@@ -4,10 +4,8 @@ import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
 import { Link } from 'react-router-dom'
-import Loadable from '@react-loadable/revised'
 import Fade from '@material-ui/core/Fade'
 import Button from '@material-ui/core/Button'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import Divider from '@material-ui/core/Divider'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
@@ -30,13 +28,20 @@ import ProjectPageHeader from '../components/projectPageHeader'
 import ProjectList from './components/ProjectList'
 import ProjectToolbar from './components/ProjectToolbar'
 
-const ProjectModal = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "project-modal" */ 'pages/projects/ProjectModal'),
-  loading: () => null,
-})
+const ProjectModal = React.lazy(() =>
+  import(/* webpackChunkName: "project-modal" */ 'pages/projects/ProjectModal'),
+)
+const ProjectModalAsync = (props) => (
+  <React.Suspense fallback={<Loader content="Loading component" active backdrop />}>
+    <ProjectModal {...props} />
+  </React.Suspense>
+)
+//   Loadable({
+//   loader: () => import(/* webpackChunkName: "project-modal" */ 'pages/projects/ProjectModal'),
+//   loading: () => null,
+// })
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: theme.mixins.gutters({
     paddingTop: 25,
     paddingBottom: 25,
@@ -75,8 +80,6 @@ const useStyles = makeStyles(theme => ({
 
 const Projects = ({ organization, viewStore }) => {
   const classes = useStyles()
-  // const [error, setError] = useState(null)
-  const [loading] = useState('Loading projects')
   const [viewMode, setViewMode] = useState('list')
 
   const { data: projects, isLoading, error } = useProjects()
@@ -127,20 +130,12 @@ const Projects = ({ organization, viewStore }) => {
   // }, [loadData, viewStore])
 
   const primaryAction = (
-    <Button
-      variant="contained"
-      color="primary"
-      onClick={onShowCreateProject}
-    >
+    <Button variant="contained" color="primary" onClick={onShowCreateProject}>
       Create A Project
     </Button>
   )
   const secondaryAction = (
-    <Button
-      variant="outlined"
-      color="primary"
-      onClick={onShowCreateProject}
-    >
+    <Button variant="outlined" color="primary" onClick={onShowCreateProject}>
       Sample Project
     </Button>
   )
@@ -160,7 +155,7 @@ const Projects = ({ organization, viewStore }) => {
     <Observer>
       {() => (
         <div className={classes.content}>
-          {isLoading && <Loader content={loading} backdrop />}
+          <Loader content={<Trans i18nKey="projects.loading" />} active={isLoading} backdrop />
           <ErrorBoundary error={error}>
             <ProjectPageHeader
               title={<Trans i18nKey="navigation.projects" />}
@@ -178,14 +173,7 @@ const Projects = ({ organization, viewStore }) => {
             />
             <ProjectToolbar viewMode={viewMode} onViewModeChange={handleViewModeChange} />
             {hasRows ? <ProjectList projects={projects} viewMode={viewMode} /> : null}
-            {!hasRows ? !loading && <EmptyState {...emptyStateProps} /> : null}
-
-            {isLoading && (
-              <CircularProgress
-                color="inherit"
-                className={classes.buttonProgress}
-              />
-            )}
+            {!hasRows && !isLoading ? <EmptyState {...emptyStateProps} /> : null}
 
             <Menu
               MenuListProps={{ disablePadding: true, dense: true }}
@@ -200,8 +188,7 @@ const Projects = ({ organization, viewStore }) => {
               <MenuItem
                 onClick={() => viewStore.toggleProjectContextMenu()}
                 component={Link}
-                to={`/reports/project/${viewStore.selected &&
-                  viewStore.selected.id}`}
+                to={`reports/project/${viewStore.selected && viewStore.selected.id}`}
               >
                 <ReportIcon className={classes.leftIcon} />
                 View Reports
@@ -221,7 +208,7 @@ const Projects = ({ organization, viewStore }) => {
               </MenuItem>
             </Menu>
 
-            <ProjectModal fullWidth />
+            <ProjectModalAsync fullWidth />
 
             <ProjectTemplateModal
               fullWidth
@@ -229,7 +216,6 @@ const Projects = ({ organization, viewStore }) => {
               open={viewStore.isCreateTemplateProjectDialogShown}
               onClose={() => viewStore.toggleCreateProjectTemplateDialog()}
             />
-
           </ErrorBoundary>
         </div>
       )}
@@ -243,11 +229,8 @@ Projects.propTypes = {
   // projectStore: PropTypes.object.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
 })
 
-export default compose(
-  withOrganization,
-  inject(mapStateToProps),
-)(Projects)
+export default compose(withOrganization, inject(mapStateToProps))(Projects)

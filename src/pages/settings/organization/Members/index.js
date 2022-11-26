@@ -20,7 +20,7 @@ import { Panel } from 'components/Panel'
 import MemberList from './components/MemberList'
 import InviteMemberDialog from './components/InviteMemberDialog'
 
-const StyledTab = withStyles(theme => ({
+const StyledTab = withStyles((theme) => ({
   root: {
     textTransform: 'none',
     minWidth: 72,
@@ -28,7 +28,7 @@ const StyledTab = withStyles(theme => ({
     fontWeight: theme.typography.fontWeightRegular,
   },
   selected: {},
-}))(props => <Tab disableRipple {...props} />)
+}))((props) => <Tab disableRipple {...props} />)
 
 const StyledTabs = withStyles({
   root: {
@@ -46,7 +46,7 @@ const MeterBar = withStyles({
   bar: {},
 })(LinearProgress)
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: {
     paddingBottom: 25,
     position: 'relative',
@@ -93,9 +93,12 @@ const useStyles = makeStyles(theme => ({
 }))
 
 function partition(array, isValid) {
-  return array.reduce(([pass, fail], elem) => {
-    return isValid(elem) ? [[...pass, elem], fail] : [pass, [...fail, elem]]
-  }, [[], []])
+  return array.reduce(
+    ([pass, fail], elem) => {
+      return isValid(elem) ? [[...pass, elem], fail] : [pass, [...fail, elem]]
+    },
+    [[], []],
+  )
 }
 
 // const crumbItem = { id: 'api-keys', path: '/settings/organization/members', title: 'Members' }
@@ -113,10 +116,14 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
     setFilter(newValue)
   }, [])
 
-  const accountPlan = (profile && profile.currentMembership) ? profile.currentMembership.organization : {}
+  const accountPlan =
+    profile && profile.currentMembership ? profile.currentMembership.organization : {}
   const { maxUsers = 0 } = accountPlan
-  const filterFn = useCallback(m => !m.deletedAt, [])
-  const [activeMembers, inactiveMembers] = useMemo(() => partition(members, filterFn), [filterFn, members])
+  const filterFn = useCallback((m) => !m.deletedAt, [])
+  const [activeMembers, inactiveMembers] = useMemo(
+    () => partition(members, filterFn),
+    [filterFn, members],
+  )
   const filteredMembers = filter === 'inactive' ? inactiveMembers : activeMembers
   const overLimit = activeMembers ? activeMembers.length >= maxUsers : true
 
@@ -144,14 +151,20 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
     <Observer>
       {() => (
         <div className={cn(classes.content)}>
-          {loading && <Loader content={loading} backdrop />}
+          <Loader content={loading} active={!!loading} backdrop />
           <ErrorBoundary error={error}>
             <SettingsPageHeader title={<Trans i18nKey="account.members.title" />} />
             {overLimit && (
               <Alert variant="standard" severity="info">
                 <AlertTitle>User Limit</AlertTitle>
-                <Typography variant="inherit">You have reached your user limit. If you need extra users please consider upgrading</Typography>
-                <Typography variant="inherit"><strong>Note:</strong> You can always send unlimited invitations, however recipients won&apos;t be able to join if the user limit is met</Typography>
+                <Typography variant="inherit">
+                  You have reached your user limit. If you need extra users please consider
+                  upgrading
+                </Typography>
+                <Typography variant="inherit">
+                  <strong>Note:</strong> You can always send unlimited invitations, however
+                  recipients won&apos;t be able to join if the user limit is met
+                </Typography>
               </Alert>
             )}
             <Toolbar disableGutters className={classes.toolbar2}>
@@ -161,7 +174,7 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
                   className={classes.bar}
                   variant="determinate"
                   color="secondary"
-                  value={activeMembers.length / maxUsers * 100}
+                  value={(activeMembers.length / maxUsers) * 100}
                 />
                 <Typography variant="body2">
                   {activeMembers.length} of {maxUsers} used
@@ -181,7 +194,9 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
             </Toolbar>
             <Panel variant="outlined">
               <div className={classes.heading}>
-                <Typography variant="subtitle1">{filter === 'active' ? 'Active Members' : 'Inactive Members'}</Typography>
+                <Typography variant="subtitle1">
+                  {filter === 'active' ? 'Active Members' : 'Inactive Members'}
+                </Typography>
                 <span style={{ flex: 1 }} />
                 <StyledTabs
                   value={filter}
@@ -194,7 +209,9 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
                     label={
                       <span>
                         Active
-                        {activeMembers.length ? <span className={classes.tabBadge}>{activeMembers.length}</span> : null}
+                        {activeMembers.length ? (
+                          <span className={classes.tabBadge}>{activeMembers.length}</span>
+                        ) : null}
                       </span>
                     }
                     value="active"
@@ -203,9 +220,12 @@ const Members = ({ profile, members, getMembers, viewStore }) => {
                     label={
                       <span>
                         Inactive
-                        {inactiveMembers.length ? <span className={classes.tabBadge}>{inactiveMembers.length}</span> : null}
+                        {inactiveMembers.length ? (
+                          <span className={classes.tabBadge}>{inactiveMembers.length}</span>
+                        ) : null}
                       </span>
-                    } value="inactive"
+                    }
+                    value="inactive"
                   />
                 </StyledTabs>
               </div>
@@ -225,7 +245,7 @@ Members.propTypes = {
   getMembers: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   profile: stores.userStore.profile,
   members: stores.memberStore.items,
   getMembers: stores.memberStore.list,

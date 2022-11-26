@@ -14,42 +14,32 @@ import DuplicateFlowDialog from 'components/Dialogs/DuplicateFlowDialog'
 import { useFlow } from 'core/api/flows'
 
 const FlowProperties = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "flow-properties" */ 'pages/flows/FlowProperties'
-    ),
+  loader: () => import(/* webpackChunkName: "flow-properties" */ 'pages/flows/FlowProperties'),
   loading: ComponentLoader,
 })
 
 const FlowAssumptions = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "flow-assumptions" */ 'pages/flows/FlowAssumptions'
-    ),
+  loader: () => import(/* webpackChunkName: "flow-assumptions" */ 'pages/flows/FlowAssumptions'),
   loading: ComponentLoader,
 })
 
 const FlowOutput = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "flow-output" */ 'pages/flows/FlowOutput'),
+  loader: () => import(/* webpackChunkName: "flow-output" */ 'pages/flows/FlowOutput'),
   loading: ComponentLoader,
 })
 
 const FlowModal = Loadable({
   loader: () =>
-    import(
-      /* webpackChunkName: "flow-modal" */ 'pages/flows/components/FlowModal/FlowModal'
-    ),
+    import(/* webpackChunkName: "flow-modal" */ 'pages/flows/components/FlowModal/FlowModal'),
   loading: () => null,
 })
 
 const EntityModal = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "entity-modal" */ 'pages/projects/EntityModal'),
+  loader: () => import(/* webpackChunkName: "entity-modal" */ 'pages/projects/EntityModal'),
   loading: () => null,
 })
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   root: {
     flexGrow: 1,
     height: '100%',
@@ -86,7 +76,7 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const ROUTE_FLOW = '/flows/:flowId'
+const ROUTE_FLOW = '/:tenantId/flows/:flowId'
 
 const Flow = ({ selectedItem }) => {
   const classes = useStyles()

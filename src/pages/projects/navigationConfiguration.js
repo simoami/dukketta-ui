@@ -1,9 +1,7 @@
 import React from 'react'
 import ProjectSidebar from 'components/ProjectSidebar'
 
-const pathPrefix = '/projects'
-
-const navigation = ({ t, project }) => {
+const navigation = ({ t, project, match }) => {
   return [
     {
       name: t('Project'),
@@ -12,14 +10,14 @@ const navigation = ({ t, project }) => {
         {
           id: 'summary',
           title: t('Summary'),
-          path: `${pathPrefix}/${project?.id}`,
+          path: `/${match.params.tenantId}/projects/${project?.id}`,
           index: true,
           description: t(''),
         },
         {
           id: 'reports',
           // path: `${pathPrefix}/${project?.id}/reports`,
-          path: `/reports/project/${project?.id}`,
+          path: `/${match.params.tenantId}/reports/project/${project?.id}`,
           title: t('Reports'),
           description: t('Access project reports'),
         },

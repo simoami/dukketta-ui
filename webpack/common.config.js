@@ -1,4 +1,3 @@
-const path = require('path')
 const { LoaderOptionsPlugin, DefinePlugin } = require('webpack')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
@@ -44,7 +43,7 @@ module.exports = ({ production = false, ssr = false } = {}) => {
   const sourceMap = production ? 'source-map' : 'cheap-module-eval-source-map'
 
   const resolve = {
-    extensions: ['.jsx', '.js', '.json', '.scss'],
+    extensions: ['.jsx', '.js', '.json', '.css'],
     modules: ['node_modules', paths.appSrc],
   }
 
@@ -80,7 +79,7 @@ module.exports = ({ production = false, ssr = false } = {}) => {
           },
         },
         {
-          test: /\.(css|s[ac]ss)$/i,
+          test: /\.(css)$/i,
           use: [
             { loader: 'style-loader' },
             {
@@ -94,19 +93,6 @@ module.exports = ({ production = false, ssr = false } = {}) => {
               options: {
                 postcssOptions: {
                   plugins: [precss, autoprefixer],
-                },
-              },
-            },
-            {
-              loader: 'sass-loader',
-              options: {
-                sourceMap: true,
-                // data: '@import "variables";',
-                sassOptions: {
-                  includePaths: [
-                    // additionalData: '@import "variables";',
-                    path.join(__dirname, '..', '/src/pages/App/styles'),
-                  ],
                 },
               },
             },
@@ -152,19 +138,18 @@ module.exports = ({ production = false, ssr = false } = {}) => {
             markup: `<div id="app">${ssr ? '<%- markup %>' : ''}</div>`,
             inject: false,
           },
-          production
-            ? {
-              collapseWhitespace: true,
-              keepClosingSlash: true,
-              minifyJS: true,
-              minifyCSS: true,
-              removeComments: true,
-              removeEmptyAttributes: true,
-              removeRedundantAttributes: true,
-              removeScriptTypeAttributes: true,
-              removeStyleLinkTypeAttributes: true,
-              useShortDoctype: true,
-            }
+          production ? {
+            collapseWhitespace: true,
+            keepClosingSlash: true,
+            minifyJS: true,
+            minifyCSS: true,
+            removeComments: true,
+            removeEmptyAttributes: true,
+            removeRedundantAttributes: true,
+            removeScriptTypeAttributes: true,
+            removeStyleLinkTypeAttributes: true,
+            useShortDoctype: true,
+          }
             : {},
         ),
       ),

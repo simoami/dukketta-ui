@@ -13,16 +13,13 @@ import { toJson, pick, memoize, extractError } from 'core/helpers/common'
 import Button from 'components/Button'
 import NotificationBar from 'components/NotificationBar'
 import { Trans, useTranslation } from 'react-i18next'
-import {
-  getAllCountries,
-  getTimezonesForCountry,
-} from 'countries-and-timezones'
+import { getAllCountries, getTimezonesForCountry } from 'countries-and-timezones'
 import { Panel, PanelHeader, PanelField } from 'components/Panel'
 import ErrorBoundary from 'components/ErrorBoundary'
 import Loader from 'components/Loader'
 import SettingsPageHeader from 'pages/settings/components/settingsPageHeader'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   button: {
     marginRight: theme.spacing(1),
   },
@@ -37,7 +34,10 @@ const useStyles = makeStyles(theme => ({
 
 const getCountries = memoize(() => {
   const countries = getAllCountries()
-  return Object.keys(countries).map(k => ({ id: countries[k].id.toLowerCase(), name: countries[k].name }))
+  return Object.keys(countries).map((k) => ({
+    id: countries[k].id.toLowerCase(),
+    name: countries[k].name,
+  }))
 })
 
 const getTimezones = memoize((country) => {
@@ -56,30 +56,44 @@ function Profile({ profile, getProfile, updateProfile }) {
 
   const { t } = useTranslation()
   const countries = useMemo(() => getCountries(), [])
-  const handleSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
-    try {
-      setError(null)
-      setLoading('Saving profile')
-      // language == '' is no longer allowed, override with null
-      const data = {
-        ...values,
-        language: values.language || null,
+  const handleSubmit = useCallback(
+    async (values, { setSubmitting, resetForm }) => {
+      try {
+        setError(null)
+        setLoading('Saving profile')
+        // language == '' is no longer allowed, override with null
+        const data = {
+          ...values,
+          language: values.language || null,
+        }
+        await updateProfile(data)
+        resetForm({ values })
+      } catch (err) {
+        if (err.response && [400, 409, 422].includes(err.response.status)) {
+          setError(extractError(err))
+        }
+      } finally {
+        setSubmitting(false)
+        setLoading('')
       }
-      await updateProfile(data)
-      resetForm(values)
-    } catch (err) {
-      if (err.response && [400, 409, 422].includes(err.response.status)) {
-        setError(extractError(err))
-      }
-    } finally {
-      setSubmitting(false)
-      setLoading('')
-    }
-  }, [updateProfile])
+    },
+    [updateProfile],
+  )
 
   const initialValues = useMemo(() => {
     const values = toJson(profile)
-    return ProfileSchema().cast(pick(values || {}, 'name', 'username', 'title', 'phone', 'language', 'countryCode', 'timezone'))
+    return ProfileSchema().cast(
+      pick(
+        values || {},
+        'name',
+        'username',
+        'title',
+        'phone',
+        'language',
+        'countryCode',
+        'timezone',
+      ),
+    )
   }, [profile])
   const loadData = useCallback(async () => {
     if (!profile) {
@@ -97,7 +111,7 @@ function Profile({ profile, getProfile, updateProfile }) {
     <Observer>
       {() => (
         <div className={classes.content}>
-          {loading && <Loader content={loading} backdrop />}
+          <Loader content={loading} active={!!loading} backdrop />
           <ErrorBoundary error={error}>
             <SettingsPageHeader title={<Trans i18nKey="account.profile.section.profile" />} />
             <Formik
@@ -110,19 +124,16 @@ function Profile({ profile, getProfile, updateProfile }) {
                 <Form>
                   <Grid container spacing={3}>
                     <Grid item xs={12}>
-                      <NotificationBar
-                        type="error"
-                        disableGutters
-                        message={error}
-                        effect="scale"
-                      />
+                      <NotificationBar type="error" disableGutters message={error} effect="scale" />
                     </Grid>
                   </Grid>
 
                   <Panel variant="outlined">
-                    <PanelHeader title={<Trans i18nKey="account.profile.section.accountDetails" />} />
+                    <PanelHeader
+                      title={<Trans i18nKey="account.profile.section.accountDetails" />}
+                    />
                     <Field name="name">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="account.profile.name" />}
@@ -143,7 +154,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                       )}
                     </Field>
                     <Field name="username">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="account.profile.username" />}
@@ -164,7 +175,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                       )}
                     </Field>
                     <Field name="title">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="account.profile.title" />}
                           help={<Trans i18nKey="account.profile.title.description" />}
@@ -184,7 +195,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                       )}
                     </Field>
                     <Field name="phone">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="account.profile.phone" />}
                           help={<Trans i18nKey="account.profile.phone.description" />}
@@ -208,7 +219,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                   <Panel variant="outlined">
                     <PanelHeader title={<Trans i18nKey="account.profile.section.preferences" />} />
                     <Field name="language">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="account.profile.language" />}
                           {...fieldToPanelField(props)}
@@ -239,7 +250,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                       )}
                     </Field>
                     <Field name="countryCode">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="account.profile.country" />}
                           {...fieldToPanelField(props)}
@@ -251,7 +262,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                               margin="none"
                               variant="outlined"
                               {...fieldToTextField(props)}
-                              onChange={e => {
+                              onChange={(e) => {
                                 props.form.handleChange(e)
                                 props.form.setFieldValue('timezone', '')
                               }}
@@ -262,8 +273,10 @@ function Profile({ profile, getProfile, updateProfile }) {
                                   <Trans i18nKey="common.instructions.selectOption" />
                                 </em>
                               </MenuItem>
-                              {countries.map(c => (
-                                <MenuItem key={`country-${c.id}`} value={c.id}>{c.name}</MenuItem>
+                              {countries.map((c) => (
+                                <MenuItem key={`country-${c.id}`} value={c.id}>
+                                  {c.name}
+                                </MenuItem>
                               ))}
                             </TextField>
                           }
@@ -271,7 +284,7 @@ function Profile({ profile, getProfile, updateProfile }) {
                       )}
                     </Field>
                     <Field name="timezone">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="account.profile.timezone" />}
                           {...fieldToPanelField(props)}
@@ -290,8 +303,10 @@ function Profile({ profile, getProfile, updateProfile }) {
                                   <Trans i18nKey="common.instructions.selectOption" />
                                 </em>
                               </MenuItem>
-                              {getTimezones(values.countryCode).map(c => (
-                                <MenuItem key={`country-${c.name}`} value={c.name}>{c.name}</MenuItem>
+                              {getTimezones(values.countryCode).map((c) => (
+                                <MenuItem key={`country-${c.name}`} value={c.name}>
+                                  {c.name}
+                                </MenuItem>
                               ))}
                             </TextField>
                           }
@@ -340,7 +355,7 @@ Profile.propTypes = {
   busy: PropTypes.bool,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   emails: stores.userStore.emails,
   getProfile: stores.userStore.getProfile,
   updateProfile: stores.userStore.updateProfile,

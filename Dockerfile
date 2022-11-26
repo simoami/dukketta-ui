@@ -1,5 +1,8 @@
 ### STAGE 1: Build ###
-FROM node:10 as build-stage
+FROM node:16-slim as build-stage
+
+# uncomment next line if picking a slim image
+RUN apt-get update || : && apt-get install python -y
 
 WORKDIR /app
 
