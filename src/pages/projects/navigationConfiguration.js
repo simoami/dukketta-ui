@@ -17,7 +17,7 @@ const navigation = ({ t, project, match }) => {
         {
           id: 'reports',
           // path: `${pathPrefix}/${project?.id}/reports`,
-          path: `/${match.params.tenantId}/reports/project/${project?.id}`,
+          path: `/${match.params.tenantId}/projects/${project?.id}/reports/pl`,
           title: t('Reports'),
           description: t('Access project reports'),
         },

@@ -15,7 +15,7 @@ import ReportWrapper from '../ReportWrapper'
 import ReportOverviewHeader from './ReportOverviewHeader'
 import ReportOverviewList from './ReportOverviewList'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: theme.mixins.gutters({
     paddingTop: 10,
     paddingBottom: 25,
@@ -40,13 +40,16 @@ const ReportOverview = ({ match, project, getProjectById }) => {
     params: { projectId },
   } = match
 
-  const loadData = useCallback(async id => {
-    try {
-      await getProjectById(id)
-    } catch (err) {
-      setError(err)
-    }
-  }, [getProjectById])
+  const loadData = useCallback(
+    async (id) => {
+      try {
+        await getProjectById(id)
+      } catch (err) {
+        setError(err)
+      }
+    },
+    [getProjectById],
+  )
 
   useEffect(() => {
     loadData(projectId)
@@ -88,10 +91,7 @@ const ReportOverview = ({ match, project, getProjectById }) => {
                   </div>
                 )}
               />
-              <Route
-                path={`${match.path}/report/:reportType`}
-                component={ReportWrapper}
-              />
+              <Route path={`${match.path}/report/:reportType`} component={ReportWrapper} />
             </div>
           </ErrorBoundary>
         </Content>
@@ -105,7 +105,7 @@ ReportOverview.propTypes = {
   getProjectById: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   getProjectById: stores.projectStore.getById,
   project: stores.projectStore.item,
 })

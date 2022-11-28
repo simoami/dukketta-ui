@@ -4,18 +4,18 @@ import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
 import { inject, Observer } from 'mobx-react'
 import cn from 'classnames'
-import { Link } from 'react-router-dom'
+// import { Link } from 'react-router-dom'
 import { parseDate } from 'core/helpers/common'
 import Card from '@material-ui/core/Card'
 import CardContent from '@material-ui/core/CardContent'
 import Toolbar from '@material-ui/core/Toolbar'
-import Button from '@material-ui/core/Button'
+// import Button from '@material-ui/core/Button'
 import IconButton from '@material-ui/core/IconButton'
 // import Chip                   from '@material-ui/core/Chip';
 // import ExpandMoreIcon         from '@material-ui/icons/ExpandMore';
 import FullscreenIcon from '@material-ui/icons/Fullscreen'
 import FullscreenExitIcon from '@material-ui/icons/FullscreenExit'
-import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore'
+// import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore'
 import PeriodButton from 'components/PeriodButton'
 import ExportButton from 'components/ExportButton'
 import ReportScopeButton from 'components/ReportScopeButton'
@@ -27,7 +27,7 @@ import PLProjectReport from '../reports/PLProjectReport'
 import CFProjectReport from '../reports/CFProjectReport'
 import BSProjectReport from '../reports/BSProjectReport'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   toolbar: {
     padding: theme.spacing(0, 1),
     borderBottom: `1px solid ${theme.standards.colors.gray[200]}`,
@@ -111,14 +111,16 @@ const ReportWrapper = ({ match, history, project, getSignedUrlForDownload }) => 
     setFullscreen(!fullscreen)
   }, [fullscreen])
 
-  const handleChangeReport = useCallback(type => {
-    history.push(`/reports/project/${projectId}/report/${type}`)
-  }, [history, projectId])
+  const handleChangeReport = useCallback(
+    (type) => {
+      history.push(`/${match.params.tenantId}/projects/${projectId}/reports/${type}`)
+    },
+    [history, projectId],
+  )
 
   const currency = project ? project.currency : 'usd'
   const startPeriod =
-    (project && project.startPeriod && parseDate(project.startPeriod)) ||
-    new Date()
+    (project && project.startPeriod && parseDate(project.startPeriod)) || new Date()
   const fiscalStartMonth = (project && project.fiscalStartMonth) || 1
   const startYear = startPeriod.getFullYear()
   const reportNames = [
@@ -126,17 +128,20 @@ const ReportWrapper = ({ match, history, project, getSignedUrlForDownload }) => 
     { id: 'cf', name: 'Cash Flow' },
     { id: 'bs', name: 'Balance Sheet' },
   ]
-  const handleDownload = useCallback(async format => {
-    const url = await getSignedUrlForDownload({
-      id: projectId,
-      reportType: reportTypes[reportType],
-      modelType: 'project',
-      format,
-      period,
-      scope: reportScope,
-    })
-    window.location = url
-  }, [projectId, getSignedUrlForDownload, period, reportScope, reportType])
+  const handleDownload = useCallback(
+    async (format) => {
+      const url = await getSignedUrlForDownload({
+        id: projectId,
+        reportType: reportTypes[reportType],
+        modelType: 'project',
+        format,
+        period,
+        scope: reportScope,
+      })
+      window.location = url
+    },
+    [projectId, getSignedUrlForDownload, period, reportScope, reportType],
+  )
 
   return (
     <Observer>
@@ -144,15 +149,15 @@ const ReportWrapper = ({ match, history, project, getSignedUrlForDownload }) => 
         <div>
           <Card className={classes.reportView}>
             <Toolbar disableGutters className={classes.toolbar}>
-              <Button
+              {/* <Button
                 size="small"
                 component={Link}
-                to={`/reports/project/${projectId}`}
+                to={`/${match.params.tenantId}/reports/project/${projectId}`}
               >
                 <NavigateBeforeIcon />
                 Back
               </Button>
-              <span className={classes.separator} />
+              <span className={classes.separator} /> */}
               <ReportTypeButton
                 className={classes.toolbarIcon}
                 onChange={handleChangeReport}
@@ -173,10 +178,7 @@ const ReportWrapper = ({ match, history, project, getSignedUrlForDownload }) => 
                 years={10}
                 startYear={startYear}
               />
-              <ExportButton
-                className={classes.toolbarIcon}
-                onDownload={handleDownload}
-              />
+              <ExportButton className={classes.toolbarIcon} onDownload={handleDownload} />
               {/* <Chip label="Export" variant="outlined" className={classes.toolbarIcon} deleteIcon={<ExpandMoreIcon />} onClick={() => {}} onDelete={() => {}} /> */}
               {/* <Chip label="Print" variant="outlined" className={classes.toolbarIcon} onClick={()=> {}} /> */}
               <ReportConfigurePopover
@@ -196,10 +198,7 @@ const ReportWrapper = ({ match, history, project, getSignedUrlForDownload }) => 
                 [classes.fullscreen]: fullscreen,
               })}
             >
-              <IconButton
-                className={classes.fullscreenButton}
-                onClick={handleToggleFullScreen}
-              >
+              <IconButton className={classes.fullscreenButton} onClick={handleToggleFullScreen}>
                 {fullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}
               </IconButton>
               <ErrorBoundary>
@@ -247,11 +246,9 @@ ReportWrapper.propTypes = {
   project: PropTypes.object,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   project: stores.projectStore.item,
   getSignedUrlForDownload: stores.reportStore.getSignedUrlForDownload,
 })
-
-inject(mapStateToProps)
 
 export default compose(inject(mapStateToProps))(ReportWrapper)

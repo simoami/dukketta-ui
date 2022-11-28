@@ -188,7 +188,7 @@ const Projects = ({ organization, viewStore }) => {
               <MenuItem
                 onClick={() => viewStore.toggleProjectContextMenu()}
                 component={Link}
-                to={`reports/project/${viewStore.selected && viewStore.selected.id}`}
+                to={`projects/${viewStore.selected && viewStore.selected.id}/reports`}
               >
                 <ReportIcon className={classes.leftIcon} />
                 View Reports

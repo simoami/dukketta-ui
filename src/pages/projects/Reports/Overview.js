@@ -53,19 +53,17 @@ const Overview = ({ match, project, getProjectById }) => {
       {() => (
         <Content>
           <ErrorBoundary error={error}>
-            <div className={classes.content}>
-              <Route
-                exact
-                path={`${match.path}`}
-                render={() => (
-                  <div className={classes.overviewHeader}>
-                    {/* <ReportOverviewHeader /> */}
-                    <OverviewList parentUrl={match.url} />
-                  </div>
-                )}
-              />
-              <Route path={`${match.path}/:reportType`} component={ReportWrapper} />
-            </div>
+            <Route
+              exact
+              path={`${match.path}`}
+              render={() => (
+                <div className={classes.overviewHeader}>
+                  {/* <ReportOverviewHeader /> */}
+                  <OverviewList parentUrl={match.url} />
+                </div>
+              )}
+            />
+            <Route path={`${match.path}/:reportType`} component={ReportWrapper} />
           </ErrorBoundary>
         </Content>
       )}

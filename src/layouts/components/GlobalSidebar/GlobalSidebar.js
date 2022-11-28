@@ -5,7 +5,7 @@ import { makeStyles } from '@material-ui/core/styles'
 import { Drawer, MuiThemeProvider, darken, useTheme, useMediaQuery } from '@material-ui/core'
 import { IoIosArrowDropleft } from 'react-icons/io'
 import { RiFolderChartLine as ProjectIcon } from 'react-icons/ri'
-import { FiPieChart as ReportIcon, FiSettings as SettingsIcon } from 'react-icons/fi'
+import { FiSettings as SettingsIcon } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import { useRouteMatch } from 'react-router'
 // import Logo from 'components/Logo'
@@ -291,15 +291,6 @@ const GlobalSidebar = (props) => {
                 label={t('navigation.projects')}
                 to={`/${match.params.tenantId}/projects`}
                 id="projects"
-              />
-              <SidebarItem
-                {...sidebarItemProps}
-                index
-                onClick={hidePanel}
-                icon={<ReportIcon size={20} />}
-                label={t('navigation.reports')}
-                to={`/${match.params.tenantId}/reports`}
-                id="reports"
               />
             </SidebarSection>
             <SidebarSection>

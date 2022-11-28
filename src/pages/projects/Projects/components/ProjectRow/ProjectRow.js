@@ -394,7 +394,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
             </div>
             <div className={cn(classes.cell, classes.actionsColumn)}>
               <Tooltip title="Go to Reports">
-                <IconButton component={Link} to={`reports/project/${project?.id}`}>
+                <IconButton component={Link} to={`projects/${project?.id}/reports`}>
                   <ReportIcon className={classes.icon} />
                 </IconButton>
               </Tooltip>
