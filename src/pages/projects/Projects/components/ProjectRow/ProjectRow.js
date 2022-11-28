@@ -340,7 +340,6 @@ const ProjectRow = ({ project, profile, viewStore }) => {
   const allTeam = project.visibility === VISIBILITY_TEAM
   const collaboratorsOnly = project.visibility === VISIBILITY_COLLABORATORS
   const collaborators = project.projectMemberships || []
-
   const handleToggleProjectMenu = useCallback(
     (event) => {
       event.stopPropagation()
@@ -361,7 +360,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
         <Panel variant="outlined" noSpacing className={classes.root}>
           <Box tabIndex="0" onClick={toggleCollapsed} className={classes.row}>
             <div className={cn(classes.cell, classes.nameColumn)}>
-              <ButtonBase className={classes.link} component={Link} to={`/projects/${project?.id}`}>
+              <ButtonBase className={classes.link} component={Link} to={`projects/${project?.id}`}>
                 <Typography variant="subtitle1">{project.name}</Typography>
                 <LinkIcon className={classes.linkIcon} />
               </ButtonBase>
@@ -395,7 +394,7 @@ const ProjectRow = ({ project, profile, viewStore }) => {
             </div>
             <div className={cn(classes.cell, classes.actionsColumn)}>
               <Tooltip title="Go to Reports">
-                <IconButton component={Link} to={`/reports/project/${project?.id}`}>
+                <IconButton component={Link} to={`reports/project/${project?.id}`}>
                   <ReportIcon className={classes.icon} />
                 </IconButton>
               </Tooltip>

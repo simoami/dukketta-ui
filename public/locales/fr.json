@@ -59,7 +59,6 @@
     "Nov",
     "déc"
   ],
-  "projects.addEntity.defaultGroup": "Initialize avec le groupe de flux par défaut",
   "flows.common.type.label": "Type",
   "flows.common.type.inflow": "Revenu",
   "flows.common.type.outflow": "Dépenses",
@@ -148,6 +147,8 @@
   "projects.projects.modal.templates.title": "Modèles",
   "projects.projects.modal.properties.title": "Propriétés",
   "project.stats.flowCount": "Flow Count",
+  "projects.loading": "Chargement de Projets",
+  "projects.addEntity.defaultGroup": "Initialize avec le groupe de flux par défaut",
   "account.navigation.title": "Compte",
   "account.navigation.profile": "Profil",
   "account.navigation.settings": "Paramètres",

@@ -18,7 +18,7 @@ import Button from 'components/Button'
 import { Trans } from 'react-i18next'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   frame: {
     marginTop: '5rem',
     maxWidth: 396,
@@ -56,17 +56,21 @@ const AccountSelection = ({ profile, getProfile, viewStore, joinMembership, dele
   const classes = useStyles()
   const memberships = profile ? profile.memberships : []
 
-  const handleOrgClick = useCallback(membership => async () => {
-    if (!membership.accepted) await joinMembership(membership.id)
-    window.location.href = membership.organization.baseUrl
-  }, [joinMembership])
+  const handleOrgClick = useCallback(
+    (membership) => async () => {
+      if (!membership.accepted) await joinMembership(membership.id)
+      window.location.href = `/${membership.organization.subdomain}`
+    },
+    [joinMembership],
+  )
 
   const handleLeaveOrganization = useCallback(
-    membership => async e => {
+    (membership) => async (e) => {
       e.preventDefault()
       openConfirmDialog({
         title: 'Leave Organization?',
-        message: 'Are you sure you want to leave? Once you leave an Organization, you will no longer have access to its projects. You can only rejoin by invitation from an administrator',
+        message:
+          'Are you sure you want to leave? Once you leave an Organization, you will no longer have access to its projects. You can only rejoin by invitation from an administrator',
         destructive: true,
         onConfirm: async () => {
           await deleteMembership(membership)
@@ -112,10 +116,10 @@ const AccountSelection = ({ profile, getProfile, viewStore, joinMembership, dele
               <Trans i18nKey="organizationSelection.title" />
             </Typography>
             <List className={classes.list}>
-              {memberships.map((m, idx) => m.accepted
-                ? (
+              {memberships.map((m, idx) =>
+                m.accepted ? (
                   <a
-                    href={m.organization.baseUrl}
+                    href={`/${m.organization.subdomain}`}
                     key={`organization-${m.organization.id}`}
                   >
                     <ListItem button>
@@ -128,23 +132,22 @@ const AccountSelection = ({ profile, getProfile, viewStore, joinMembership, dele
                         classes={{
                           primary: classes.typography,
                         }}
-                        primary={
-                          <Typography variant="subtitle1">
-                            {m.organization.name}
-                          </Typography>
-                        }
+                        primary={<Typography variant="subtitle1">{m.organization.name}</Typography>}
                       />
                       <ListItemSecondaryAction className={classes.secondary}>
                         <Tooltip title={<Trans>Leave Organization</Trans>}>
-                          <IconButton aria-label="leave organization" className={classes.destructiveAction} onClick={handleLeaveOrganization(m)}>
+                          <IconButton
+                            aria-label="leave organization"
+                            className={classes.destructiveAction}
+                            onClick={handleLeaveOrganization(m)}
+                          >
                             <ExitToAppIcon />
                           </IconButton>
                         </Tooltip>
                       </ListItemSecondaryAction>
                     </ListItem>
                   </a>
-                )
-                : (
+                ) : (
                   <ListItem key={`organization-${m.organization.subdomain}-${idx}`}>
                     <ListItemAvatar>
                       <Avatar>
@@ -155,14 +158,12 @@ const AccountSelection = ({ profile, getProfile, viewStore, joinMembership, dele
                       classes={{
                         primary: classes.typography,
                       }}
-                      primary={
-                        <Typography variant="subtitle1">
-                          {m.organization.name}
-                        </Typography>
-                      }
+                      primary={<Typography variant="subtitle1">{m.organization.name}</Typography>}
                     />
                     <ListItemSecondaryAction className={classes.secondary}>
-                      <Button onClick={handleOrgClick(m)} variant="contained" color="secondary">Join</Button>
+                      <Button onClick={handleOrgClick(m)} variant="contained" color="secondary">
+                        Join
+                      </Button>
                     </ListItemSecondaryAction>
                   </ListItem>
                 ),
@@ -183,7 +184,7 @@ AccountSelection.propTypes = {
   deleteMembership: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
   profile: stores.userStore.profile,
   getProfile: stores.userStore.getProfile,

@@ -26,7 +26,7 @@ const MeterBar = withStyles({
   bar: {},
 })(LinearProgress)
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: {
     paddingBottom: 25,
     position: 'relative',
@@ -64,7 +64,7 @@ const ApiKeys = ({ profile, keys, getApiKeys, createApiKey, deleteApiKey, viewSt
 
   const [showCreateApiKey, setShowCreateApiKey] = useState(false)
 
-  const accountPlan = profile ? profile.currentMembership.organization : {}
+  const accountPlan = profile.currentMembership?.organization ?? {}
   const { maxApiKeys = 5 } = accountPlan
   const overLimit = keys ? keys.length >= maxApiKeys : true
 
@@ -82,18 +82,21 @@ const ApiKeys = ({ profile, keys, getApiKeys, createApiKey, deleteApiKey, viewSt
 
   const handleAddApiKey = useCallback(async () => setShowCreateApiKey(true), [])
   const handleCloseApiKey = useCallback(async () => setShowCreateApiKey(false), [])
-  const handleCreateApiKey = useCallback(async (data) => {
-    setLoading('Creating API Key')
-    try {
-      data.scopes = data.scopes.join(',')
-      await createApiKey(data)
-      setLoading('Loading API keys')
-      await getApiKeys({ withArchived: true })
-    } finally {
-      setLoading('')
-      setShowCreateApiKey(false)
-    }
-  }, [createApiKey, getApiKeys])
+  const handleCreateApiKey = useCallback(
+    async (data) => {
+      setLoading('Creating API Key')
+      try {
+        data.scopes = data.scopes.join(',')
+        await createApiKey(data)
+        setLoading('Loading API keys')
+        await getApiKeys({ withArchived: true })
+      } finally {
+        setLoading('')
+        setShowCreateApiKey(false)
+      }
+    },
+    [createApiKey, getApiKeys],
+  )
   useEffect(() => {
     loadData()
   }, [loadData, viewStore])
@@ -108,14 +111,22 @@ const ApiKeys = ({ profile, keys, getApiKeys, createApiKey, deleteApiKey, viewSt
       } finally {
         setLoading('')
       }
-    }, [deleteApiKey, getApiKeys])
-  const newApiKeyDialog = <NewApiKeyDialog open={showCreateApiKey} onClose={handleCloseApiKey} onSubmit={handleCreateApiKey} />
+    },
+    [deleteApiKey, getApiKeys],
+  )
+  const newApiKeyDialog = (
+    <NewApiKeyDialog
+      open={showCreateApiKey}
+      onClose={handleCloseApiKey}
+      onSubmit={handleCreateApiKey}
+    />
+  )
 
   return (
     <Observer>
       {() => (
         <div className={classes.content}>
-          {loading && <Loader content={loading} backdrop />}
+          <Loader content={loading} active={!!loading} backdrop />
           <ErrorBoundary error={error}>
             <SettingsPageHeader title={<Trans i18nKey="organization.apiKeys.title" />} />
             <Typography variant="body1" paragraph>
@@ -134,7 +145,7 @@ const ApiKeys = ({ profile, keys, getApiKeys, createApiKey, deleteApiKey, viewSt
                   className={classes.bar}
                   variant="determinate"
                   color="secondary"
-                  value={keys.length / maxApiKeys * 100}
+                  value={(keys.length / maxApiKeys) * 100}
                 />
                 <Typography variant="body2">
                   {keys.length} of {maxApiKeys} used
@@ -171,7 +182,7 @@ ApiKeys.propTypes = {
   deleteApiKey: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   profile: stores.userStore.profile,
   keys: stores.apiKeyStore.items,
   getApiKeys: stores.apiKeyStore.list,

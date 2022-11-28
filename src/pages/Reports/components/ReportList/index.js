@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect } from 'react'
+import React from 'react'
 import { inject } from 'mobx-react'
 import { withStyles } from '@material-ui/core/styles'
-import { Link, Redirect } from 'react-router-dom'
+import { Link, Redirect, useRouteMatch } from 'react-router-dom'
 // Components
 import Card from '@material-ui/core/Card'
 import ListItem from '@material-ui/core/ListItem'
@@ -13,7 +13,6 @@ import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
 import green from '@material-ui/core/colors/green'
 import ShowChartIcon from '@material-ui/icons/ShowChart'
 import NavigateNextIcon from '@material-ui/icons/NavigateNext'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import Toolbar from '@material-ui/core/Toolbar'
 import Button from '@material-ui/core/Button'
 import ReportIcon from '@material-ui/icons/Equalizer'
@@ -22,8 +21,12 @@ import EmptyInboxImage from 'components/SvgIcons/EmptyStates/EmptyInbox'
 import Content from 'components/Content'
 import Breadcrumb, { BreadcrumbItem } from 'components/Breadcrumb'
 import { compose } from 'recompose'
+import Loader from 'components/Loader'
+import { Trans } from 'react-i18next'
+import { useProjects } from 'core/api/projects'
+import ErrorBoundary from 'components/ErrorBoundary'
 
-const styles = theme => ({
+const styles = (theme) => ({
   content: theme.mixins.gutters({
     paddingTop: 25,
     paddingBottom: 25,
@@ -76,25 +79,20 @@ const emptyStateProps = {
   ),
 }
 
-const ReportList = ({ classes, projects, busy, getAllProjects }) => {
-  const loadData = useCallback(() => {
-    getAllProjects()
-  }, [getAllProjects])
-
-  useEffect(() => {
-    loadData()
-  }, [loadData])
-
-  if (projects.length === 1) {
+const ReportList = ({ classes }) => {
+  const { data: projects, isLoading, error } = useProjects()
+  const match = useRouteMatch()
+  const hasRows = projects?.length > 0
+  if (hasRows && projects.length === 1) {
     const [firstProject] = projects
-    return <Redirect to={`/reports/project/${firstProject.id}`} />
+    return <Redirect to={`/${match.params.tenantId}/reports/project/${firstProject.id}`} />
   }
 
   return (
     <div style={{ flex: 1 }}>
       <Content
         topToolbar={
-          projects.length ? (
+          hasRows ? (
             <Toolbar className={classes.toolbar}>
               <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
                 <BreadcrumbItem icon={<ReportIcon />} label="Reports" active />
@@ -103,42 +101,48 @@ const ReportList = ({ classes, projects, busy, getAllProjects }) => {
           ) : null
         }
       >
-        {!projects.length && !busy ? <EmptyState {...emptyStateProps} /> : null}
-        {projects.length ? (
-          <div className={classes.content}>
-            <Typography variant="subtitle1" className={classes.headerText}>
-              Select a Project
-            </Typography>
-            {projects.map((project) => (
-              <Card className={classes.card} key={project.id}>
-                <ListItem button component={Link} to={`/reports/project/${project.id}`}>
-                  <ListItemAvatar>
-                    <Avatar aria-label="Entity" className={classes.avatar}>
-                      <ShowChartIcon />
-                    </Avatar>
-                  </ListItemAvatar>
-                  <ListItemText
-                    className={classes.listItem}
-                    disableTypography
-                    primary={
-                      <div>
-                        <Typography variant="caption">Project</Typography>
-                        <Typography variant="h6">{project.name}</Typography>
-                      </div>
-                    }
-                    secondary={
-                      <Typography variant="caption">{project.description || null}</Typography>
-                    }
-                  />
-                  <ListItemSecondaryAction className={classes.optionsAction}>
-                    <NavigateNextIcon />
-                  </ListItemSecondaryAction>
-                </ListItem>
-              </Card>
-            ))}
-            {busy ? <CircularProgress color="inherit" className={classes.loadingIcon} /> : null}
-          </div>
-        ) : null}
+        <Loader content={<Trans i18nKey="projects.loading" />} active={isLoading} backdrop />
+        <ErrorBoundary error={error}>
+          {!hasRows && !isLoading ? <EmptyState {...emptyStateProps} /> : null}
+          {hasRows ? (
+            <div className={classes.content}>
+              <Typography variant="subtitle1" className={classes.headerText}>
+                Select a Project
+              </Typography>
+              {projects.map((project) => (
+                <Card className={classes.card} key={project.id}>
+                  <ListItem
+                    button
+                    component={Link}
+                    to={`/${match.params.tenantId}/reports/project/${project.id}`}
+                  >
+                    <ListItemAvatar>
+                      <Avatar aria-label="Entity" className={classes.avatar}>
+                        <ShowChartIcon />
+                      </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                      className={classes.listItem}
+                      disableTypography
+                      primary={
+                        <div>
+                          <Typography variant="caption">Project</Typography>
+                          <Typography variant="h6">{project.name}</Typography>
+                        </div>
+                      }
+                      secondary={
+                        <Typography variant="caption">{project.description || null}</Typography>
+                      }
+                    />
+                    <ListItemSecondaryAction className={classes.optionsAction}>
+                      <NavigateNextIcon />
+                    </ListItemSecondaryAction>
+                  </ListItem>
+                </Card>
+              ))}
+            </div>
+          ) : null}
+        </ErrorBoundary>
       </Content>
     </div>
   )
@@ -150,7 +154,4 @@ const mapStateToProps = (stores) => ({
   busy: stores.projectStore.busy,
 })
 
-export default compose(
-  inject(mapStateToProps),
-  withStyles(styles),
-)(ReportList)
+export default compose(inject(mapStateToProps), withStyles(styles))(ReportList)

@@ -2,11 +2,25 @@ import React, { useCallback, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { inject } from 'mobx-react'
 import { compose } from 'recompose'
-import { makeStyles, MenuItem, ListItemText, ListItemIcon, Divider, Collapse, ListItem, List, fade } from '@material-ui/core'
+import {
+  makeStyles,
+  MenuItem,
+  ListItemText,
+  ListItemIcon,
+  Divider,
+  Collapse,
+  ListItem,
+  List,
+  fade,
+} from '@material-ui/core'
 import CheckIcon from '@material-ui/icons/Check'
-import { Link } from 'react-router-dom'
+import { Link, useRouteMatch } from 'react-router-dom'
 import { Trans } from 'react-i18next'
-import { FiSettings as SettingsIcon, FiLogOut as LogoutIcon, FiUsers as MembersIcon } from 'react-icons/fi'
+import {
+  FiSettings as SettingsIcon,
+  FiLogOut as LogoutIcon,
+  FiUsers as MembersIcon,
+} from 'react-icons/fi'
 import { BsArrowLeftRight as SwitchIcon } from 'react-icons/bs'
 import ExpandLessIcon from '@material-ui/icons/ExpandLess'
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
@@ -14,7 +28,7 @@ import { useToggleState } from 'core/helpers/hooks'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
 import Avatar from 'components/Avatar'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   badge: {
     backgroundColor: theme.palette.secondary.main,
     fontSize: theme.typography.pxToRem(8),
@@ -57,6 +71,7 @@ const useStyles = makeStyles(theme => ({
 }))
 const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembership }) => {
   const classes = useStyles()
+  const match = useRouteMatch()
   const [moreExpanded, toggleMoreExpanded] = useToggleState(false)
   const [switchOrgExpanded, toggleSwitchOrgExpanded, setSwitchOrgBlock] = useToggleState(false)
   const memberships = profile ? profile.memberships : []
@@ -64,18 +79,23 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
   const currentOrgId = membership ? profile.currentMembership.organization.id : null
   const hasOrganization = !!currentOrgId
 
-  const handleOrgClick = useCallback(membership => async () => {
-    if (!membership.accepted) await joinMembership(membership.id)
-    window.location.href = membership.organization.baseUrl
-  }, [joinMembership])
+  const handleOrgClick = useCallback(
+    (membership) => async () => {
+      if (!membership.accepted) await joinMembership(membership.id)
+      // window.location.href = membership.organization.baseUrl
+      window.location.href = `/${membership.organization.subdomain}`
+    },
+    [joinMembership],
+  )
 
   const handleLeaveOrganization = useCallback(
-    membership => async e => {
+    (membership) => async (e) => {
       e.preventDefault()
       const { name } = membership.organization
       openConfirmDialog({
         title: `Leave ${name}?`,
-        message: 'Are you sure you want to leave? Once you leave an Organization, you will no longer have access to its projects. You can only rejoin by invitation from an administrator',
+        message:
+          'Are you sure you want to leave? Once you leave an Organization, you will no longer have access to its projects. You can only rejoin by invitation from an administrator',
         destructive: true,
         onConfirm: async () => {
           await deleteMembership(membership)
@@ -107,14 +127,19 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
       <Collapse in={switchOrgExpanded} timeout="auto" unmountOnExit>
         <ListItem disableGutters className={classes.noSpacing}>
           <List disablePadding className={classes.orgMenu}>
-            {memberships.map(m => (
+            {memberships.map((m) => (
               <MenuItem dense key={`org-${m.organization.id}`} onClick={handleOrgClick(m)}>
                 <ListItemIcon>
-                  <Avatar className={classes.avatar} size="small" variant="rounded" name={m.organization.name} alt={m.organization.name} color="dark" />
+                  <Avatar
+                    className={classes.avatar}
+                    size="small"
+                    variant="rounded"
+                    name={m.organization.name}
+                    alt={m.organization.name}
+                    color="dark"
+                  />
                 </ListItemIcon>
-                <ListItemText
-                  primary={m.organization.name}
-                />
+                <ListItemText primary={m.organization.name} />
                 {currentOrgId === m.organization.id && (
                   <CheckIcon fontSize="small" className={classes.checked} />
                 )}
@@ -131,13 +156,13 @@ const OrganizationList = ({ profile, getProfile, joinMembership, deleteMembershi
   }
   return (
     <>
-      <MenuItem component={Link} to="/settings/organization">
+      <MenuItem component={Link} to={`/${match.params.tenantId}/settings/organization`}>
         <ListItemIcon>
           <SettingsIcon fontSize="large" />
         </ListItemIcon>
         <Trans i18nKey="navigation.organizations.settings.title" />
       </MenuItem>
-      <MenuItem component={Link} to="/settings/organization/members">
+      <MenuItem component={Link} to={`/${match.params.tenantId}/settings/organization/members`}>
         <ListItemIcon>
           <MembersIcon fontSize="large" />
         </ListItemIcon>
@@ -172,7 +197,7 @@ OrganizationList.propTypes = {
   deleteMembership: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   profile: stores.userStore.profile,
   getProfile: stores.userStore.getProfile,
   joinMembership: stores.memberStore.joinMembership,

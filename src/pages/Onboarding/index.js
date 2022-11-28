@@ -9,7 +9,7 @@ import Team from './Team'
 function Onboarding({ match, viewStore }) {
   return (
     <Switch>
-      <Redirect exact from={match.path} to={`${match.path}/organization`} />
+      <Redirect exact from={match.url} to={`${match.url}/organization`} />
       <Route path={`${match.path}/organization`} component={Organization} basePath={match.path} />
       <Route path={`${match.path}/team`} component={Team} basePath={match.path} />
     </Switch>
@@ -21,10 +21,8 @@ Onboarding.propTypes = {
   viewStore: PropTypes.object.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
 })
 
-export default compose(
-  inject(mapStateToProps),
-)(Onboarding)
+export default compose(inject(mapStateToProps))(Onboarding)

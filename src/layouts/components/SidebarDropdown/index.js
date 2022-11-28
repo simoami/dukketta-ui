@@ -1,6 +1,15 @@
 import React, { useCallback, useState } from 'react'
 import PropTypes from 'prop-types'
-import { fade, Menu, ButtonBase, ListItemIcon, Divider, MenuItem, ListItem, MuiThemeProvider } from '@material-ui/core'
+import {
+  fade,
+  Menu,
+  ButtonBase,
+  ListItemIcon,
+  Divider,
+  MenuItem,
+  ListItem,
+  MuiThemeProvider,
+} from '@material-ui/core'
 import { inject, Observer } from 'mobx-react'
 import { compose } from 'recompose'
 import { makeStyles } from '@material-ui/core/styles'
@@ -10,11 +19,11 @@ import { FiUser as UserIcon, FiLogOut as LogoutIcon } from 'react-icons/fi'
 import cn from 'classnames'
 import Avatar from 'components/Avatar'
 import { Trans } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useRouteMatch } from 'react-router-dom'
 import { theme } from '../LightTheme'
 import OrganizationList from '../Topbar/components/ProfileDropdown/OrganizationList'
 
-const useAvatarRowStyles = makeStyles(theme => ({
+const useAvatarRowStyles = makeStyles((theme) => ({
   root: {
     display: 'flex',
     alignItems: 'center',
@@ -39,7 +48,7 @@ const useAvatarRowStyles = makeStyles(theme => ({
   },
 }))
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   root: {
     display: 'flex',
     alignItems: 'stretch',
@@ -125,18 +134,15 @@ const AvatarRow = ({ avatar, primary, secondary, primaryTypography, secondaryTyp
     <div className={classes.root}>
       {avatar}
       <div className={classes.contentWrapper}>
-        <div className={cn(classes.primary, primaryTypography)}>
-          {primary}
-        </div>
-        <div className={cn(classes.secondary, secondaryTypography)}>
-          {secondary}
-        </div>
+        <div className={cn(classes.primary, primaryTypography)}>{primary}</div>
+        <div className={cn(classes.secondary, secondaryTypography)}>{secondary}</div>
       </div>
     </div>
   )
 }
 const SidebarDropdown = ({ className, profile, logout, orientation, collapsed }) => {
   const classes = useStyles()
+  const match = useRouteMatch()
   const [anchorEl, setAnchorEl] = useState(null)
   const org = profile?.currentMembership?.organization
   const hasOrganization = !!org
@@ -147,7 +153,10 @@ const SidebarDropdown = ({ className, profile, logout, orientation, collapsed })
   // const hasTeamRead = org?.access?.includes('team:read');
   // const canCreateOrg = ConfigStore.get('features').has('organizations:create');
 
-  const handleClick = useCallback(({ currentTarget }) => setAnchorEl(anchorEl ? null : currentTarget), [anchorEl])
+  const handleClick = useCallback(
+    ({ currentTarget }) => setAnchorEl(anchorEl ? null : currentTarget),
+    [anchorEl],
+  )
   const handleClose = useCallback(() => setAnchorEl(null), [])
   const handleLogout = () => logout(true)
 
@@ -165,19 +174,27 @@ const SidebarDropdown = ({ className, profile, logout, orientation, collapsed })
             disableRipple
             onClick={handleClick}
           >
-            <Avatar className={classes.avatar} name={name} src={!hasOrganization ? profile?.profilePicture : null} alt={name} color="dark" variant="rounded" />
+            <Avatar
+              className={classes.avatar}
+              name={name}
+              src={!hasOrganization ? profile?.profilePicture : null}
+              alt={name}
+              color="dark"
+              variant="rounded"
+            />
             {!collapsed && orientation !== 'top' && (
               <div className={classes.orgAndUserWrapper}>
                 <div className={classes.orgOrUsername}>
                   {name}{' '}
-                  <ExpandMoreIcon className={cn(classes.twisty, { [classes.twistyExpanded]: anchorEl })} />
+                  <ExpandMoreIcon
+                    className={cn(classes.twisty, { [classes.twistyExpanded]: anchorEl })}
+                  />
                 </div>
                 <div className={classes.usernameOrEmail}>
                   {hasOrganization ? profile?.name : profile?.email}
                 </div>
               </div>
             )}
-
           </ButtonBase>
           <MuiThemeProvider theme={theme}>
             <Menu
@@ -193,16 +210,46 @@ const SidebarDropdown = ({ className, profile, logout, orientation, collapsed })
             >
               {hasOrganization && (
                 <ListItem className={classes.avatarRowWrapper}>
-                  <AvatarRow avatar={<Avatar className={classes.avatar} name={org?.name} alt={org?.name} color="dark" variant="rounded" />} primary={org?.name} secondary={null} />
+                  <AvatarRow
+                    avatar={
+                      <Avatar
+                        className={classes.avatar}
+                        name={org?.name}
+                        alt={org?.name}
+                        color="dark"
+                        variant="rounded"
+                      />
+                    }
+                    primary={org?.name}
+                    secondary={null}
+                  />
                 </ListItem>
               )}
               <OrganizationList />
               <Divider role="separator" aria-hidden="true" />
 
               <ListItem className={classes.avatarRowWrapper}>
-                <AvatarRow primaryTypography={classes.profileName} avatar={<Avatar className={classes.avatar} name={profile?.name} src={profile?.profilePicture} alt={profile?.name} color="light" variant="circle" />} primary={profile?.name} secondary={profile?.email} />
+                <AvatarRow
+                  primaryTypography={classes.profileName}
+                  avatar={
+                    <Avatar
+                      className={classes.avatar}
+                      name={profile?.name}
+                      src={profile?.profilePicture}
+                      alt={profile?.name}
+                      color="light"
+                      variant="circle"
+                    />
+                  }
+                  primary={profile?.name}
+                  secondary={profile?.email}
+                />
               </ListItem>
-              <MenuItem component={Link} to="/settings/account" onClick={handleClose}>
+              <MenuItem
+                component={Link}
+                to={`/${match.params.tenantId}/settings/account`}
+                onClick={handleClose}
+              >
                 <ListItemIcon className={classes.menuListItemIcon}>
                   <UserIcon fontSize="large" />
                 </ListItemIcon>
@@ -229,7 +276,7 @@ SidebarDropdown.propTypes = {
   logout: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   logout: stores.authStore.logout,
   profile: stores.userStore.profile,
 })

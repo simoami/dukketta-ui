@@ -1,4 +1,3 @@
-const path = require('path')
 const { optimize } = require('webpack')
 const ExtractTextPlugin = require('extract-text-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
@@ -14,7 +13,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.scss$/,
+        test: /\.css$/,
         use: ExtractTextPlugin.extract({
           fallback: 'style-loader',
           use: [
@@ -24,16 +23,6 @@ module.exports = {
             {
               loader: 'postcss-loader',
             },
-            {
-              loader: 'sass-loader',
-              options: {
-                sourceMap: true,
-                data: '@import "variables";',
-                includePaths: [
-                  path.join(__dirname, '..', '/src/pages/App/styles'),
-                ],
-              },
-            },
           ],
         }),
       },
@@ -41,12 +30,6 @@ module.exports = {
   },
 
   plugins: [
-    // new DefinePlugin({
-    //   'process.env': {
-    //     NODE_ENV: '"production"',
-    //   },
-    //   __DEVELOPMENT__: false,
-    // }),
     new ExtractTextPlugin({ filename: 'bundle.css' }),
     new optimize.UglifyJsPlugin({
       compress: {

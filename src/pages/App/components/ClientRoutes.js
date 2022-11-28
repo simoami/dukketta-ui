@@ -7,14 +7,12 @@ import ProjectsLayout from 'pages/projects/projectsLayout'
 import ProjectLayout from 'pages/projects/projectLayout'
 
 const DashboardPage = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "dashboard" */ 'pages/Dashboard'),
+  loader: () => import(/* webpackChunkName: "dashboard" */ 'pages/Dashboard'),
   loading: ComponentLoader,
 })
 
 const ProjectsPage = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "projects" */ 'pages/projects/Projects'),
+  loader: () => import(/* webpackChunkName: "projects" */ 'pages/projects/Projects'),
   loading: ComponentLoader,
 })
 
@@ -47,7 +45,8 @@ const EmailsPage = Loadable({
   loading: ComponentLoader,
 })
 const ProfilePasswordPage = Loadable({
-  loader: () => import(/* webpackChunkName: "account-password" */ 'pages/settings/account/Password'),
+  loader: () =>
+    import(/* webpackChunkName: "account-password" */ 'pages/settings/account/Password'),
   loading: ComponentLoader,
 })
 
@@ -57,28 +56,31 @@ const MembersPage = Loadable({
 })
 
 const OrganizationSettingsPage = Loadable({
-  loader: () => import(/* webpackChunkName: "organization-settings" */ 'pages/settings/organization/Settings'),
+  loader: () =>
+    import(/* webpackChunkName: "organization-settings" */ 'pages/settings/organization/Settings'),
   loading: ComponentLoader,
 })
 
 const ApiKeysPage = Loadable({
-  loader: () => import(/* webpackChunkName: "api-keys" */ 'pages/settings/organization/ApiKeys/ApiKeys'),
+  loader: () =>
+    import(/* webpackChunkName: "api-keys" */ 'pages/settings/organization/ApiKeys/ApiKeys'),
   loading: ComponentLoader,
 })
 const ApiKeyPage = Loadable({
-  loader: () => import(/* webpackChunkName: "api-key" */ 'pages/settings/organization/ApiKeys/ApiKey'),
+  loader: () =>
+    import(/* webpackChunkName: "api-key" */ 'pages/settings/organization/ApiKeys/ApiKey'),
   loading: ComponentLoader,
 })
 
 export const redirects = [
   {
-    from: '/',
-    to: '/projects',
+    from: '/:tenantId/',
+    to: '/:tenantId/projects',
     exact: true,
   },
   {
-    from: '/settings',
-    to: '/settings/organization',
+    from: '/:tenantId/settings',
+    to: '/:tenantId/settings/organization',
     exact: true,
   },
 ]
@@ -86,7 +88,7 @@ export const redirects = [
 export const routes = [
   {
     name: 'Dashboard',
-    path: '/dashboard',
+    path: 'dashboard',
     exact: true,
     layout: WideLayout,
     component: DashboardPage,
@@ -95,7 +97,7 @@ export const routes = [
   {
     id: 'projects',
     name: 'Projects',
-    path: '/projects',
+    path: '/:tenantId/projects',
     exact: true,
     layout: ProjectsLayout,
     component: ProjectsPage,
@@ -104,7 +106,7 @@ export const routes = [
   {
     id: 'project',
     name: 'Project',
-    path: '/projects/:projectId',
+    path: '/:tenantId/projects/:projectId',
     exact: true,
     layout: ProjectLayout,
     component: ProjectPage,
@@ -112,7 +114,7 @@ export const routes = [
   },
   {
     name: 'Reports',
-    path: '/projects/:projectId/reports',
+    path: '/:tenantId/projects/:projectId/reports',
     // exact: true,
     layout: ProjectLayout,
     component: ReportOverviewPage,
@@ -121,14 +123,14 @@ export const routes = [
   {
     id: 'flow',
     name: 'Flow',
-    path: '/flows/:flowId',
+    path: '/:tenantId/flows/:flowId',
     layout: ProjectLayout,
     component: FlowPage,
     secured: true,
   },
   {
     name: 'Reports',
-    path: '/reports',
+    path: '/:tenantId/reports',
     layout: WideLayout,
     component: ReportsPage,
     secured: true,
@@ -143,7 +145,7 @@ export const routes = [
   // },
   {
     name: 'Account',
-    path: '/settings/account',
+    path: '/:tenantId/settings/account',
     exact: true,
     layout: AccountSettingsLayout,
     component: ProfilePage,
@@ -151,21 +153,21 @@ export const routes = [
   },
   {
     name: 'Emails',
-    path: '/settings/account/emails',
+    path: '/:tenantId/settings/account/emails',
     layout: AccountSettingsLayout,
     component: EmailsPage,
     secured: true,
   },
   {
     name: 'Security',
-    path: '/settings/account/security',
+    path: '/:tenantId/settings/account/security',
     layout: AccountSettingsLayout,
     component: ProfilePasswordPage,
     secured: true,
   },
   {
     name: 'Organization',
-    path: '/settings/organization',
+    path: '/:tenantId/settings/organization',
     exact: true,
     layout: OrganizationSettingsLayout,
     component: OrganizationSettingsPage,
@@ -173,7 +175,7 @@ export const routes = [
   },
   {
     name: 'Members',
-    path: '/settings/organization/members',
+    path: '/:tenantId/settings/organization/members',
     layout: OrganizationSettingsLayout,
     component: MembersPage,
     secured: true,
@@ -181,7 +183,7 @@ export const routes = [
   {
     id: 'api-keys',
     name: 'API Keys',
-    path: '/settings/organization/api-keys',
+    path: '/:tenantId/settings/organization/api-keys',
     exact: true,
     layout: OrganizationSettingsLayout,
     component: ApiKeysPage,
@@ -190,7 +192,7 @@ export const routes = [
   {
     id: 'api-key',
     name: 'API Key',
-    path: '/settings/organization/api-keys/:apiKey',
+    path: '/:tenantId/settings/organization/api-keys/:apiKey',
     layout: OrganizationSettingsLayout,
     component: ApiKeyPage,
     secured: true,

@@ -17,16 +17,12 @@ const SignupPage = Loadable({
 })
 
 const RecoverPasswordPage = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "recover-password" */ 'pages/auth/RecoverPassword'
-    ),
+  loader: () => import(/* webpackChunkName: "recover-password" */ 'pages/auth/RecoverPassword'),
   loading: ComponentLoader,
 })
 
 const ResetPasswordPage = Loadable({
-  loader: () =>
-    import(/* webpackChunkName: "reset-password" */ 'pages/auth/ResetPassword'),
+  loader: () => import(/* webpackChunkName: "reset-password" */ 'pages/auth/ResetPassword'),
   loading: ComponentLoader,
 })
 
@@ -36,26 +32,17 @@ const TokensPage = Loadable({
 })
 
 const ProfileVerifiedPage = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "profile-verified" */ 'pages/ProfileVerified'
-    ),
+  loader: () => import(/* webpackChunkName: "profile-verified" */ 'pages/ProfileVerified'),
   loading: ComponentLoader,
 })
 
 const AccountSelectionPage = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "account-selection" */ 'pages/AccountSelection'
-    ),
+  loader: () => import(/* webpackChunkName: "account-selection" */ 'pages/AccountSelection'),
   loading: ComponentLoader,
 })
 
 const OnboardingPage = Loadable({
-  loader: () =>
-    import(
-      /* webpackChunkName: "onboarding" */ 'pages/Onboarding'
-    ),
+  loader: () => import(/* webpackChunkName: "onboarding" */ 'pages/Onboarding'),
   loading: ComponentLoader,
 })
 
@@ -126,7 +113,7 @@ export const routes = [
   },
   {
     name: 'Profile Verified',
-    path: '/verified',
+    path: '/auth/verified',
     layout: MinimalLayout,
     component: ProfileVerifiedPage,
   },

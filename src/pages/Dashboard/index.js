@@ -11,7 +11,7 @@ import RoutedTabs from 'components/RoutedTabs'
 import Content from 'components/Content'
 import DashboardContainer from './components/DashboardContainer'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   root: {
     height: '100%',
     zIndex: 1,
@@ -60,7 +60,7 @@ const Dashboard = ({
 
   const dashboardTabs = (
     <RoutedTabs
-      tabs={dashboards.map(dashboard => ({
+      tabs={dashboards.map((dashboard) => ({
         label: dashboard.title,
         path: `${match.path}/${dashboard.id}`,
       }))}
@@ -73,16 +73,16 @@ const Dashboard = ({
         path={match.path}
         exact
         render={() => {
-          return <Redirect to={`${match.path}/${defaultDashboardId}`} />
+          return <Redirect to={`${match.url}/${defaultDashboardId}`} />
         }}
       />
       <Route
         path={`${match.path}/:id`}
         exact
-        render={props => {
+        render={(props) => {
           const id = +props.match.params.id
           setActiveDashboard(id)
-          const widgets = dashboards.find(d => d.id === id).widgets
+          const widgets = dashboards.find((d) => d.id === id).widgets
           return <DashboardContainer widgets={widgets} />
         }}
       />
@@ -99,11 +99,7 @@ const Dashboard = ({
               topToolbar={
                 <Toolbar className={classes.toolbar}>
                   <Breadcrumb style={{ flex: 1 }} separator={NavigateNextIcon}>
-                    <BreadcrumbItem
-                      icon={<DashboardIcon />}
-                      label="Dashboard"
-                      active
-                    />
+                    <BreadcrumbItem icon={<DashboardIcon />} label="Dashboard" active />
                   </Breadcrumb>
                   {dashboardTabs}
                 </Toolbar>
@@ -118,7 +114,7 @@ const Dashboard = ({
   )
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   getAllDashboards: stores.dashboardStore.getAll,
   dashboards: stores.dashboardStore.dashboards,
   activeDashboard: stores.dashboardStore.activeDashboard,

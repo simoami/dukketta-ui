@@ -26,7 +26,7 @@ import RestrictionPanel from './components/RestrictionPanel'
 
 const ROUTE_API_KEYS = '/settings/organization/api-keys'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: {
     paddingBottom: 25,
     position: 'relative',
@@ -46,7 +46,17 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, updateApiKey, updateApiKeyState, deleteApiKey }) => {
+const ApiKey = ({
+  profile,
+  apiKey,
+  apiKeyState,
+  match,
+  getApiKeys,
+  getApiKey,
+  updateApiKey,
+  updateApiKeyState,
+  deleteApiKey,
+}) => {
   const classes = useStyles()
   const { t } = useTranslation()
   const [error, setError] = useState(null)
@@ -66,70 +76,90 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
     }
   }, [getApiKey, match])
 
-  const handleUpdateApiKey = useCallback(async (values, { setSubmitting }) => {
-    setSubmitting(false)
-    openConfirmDialog({
-      title: <Trans i18nKey="organization.apiKeys.details.confirmUpdate.title" />,
-      message: <Trans i18nKey="organization.apiKeys.details.confirmUpdate.description" />,
-      onConfirm: async () => {
-        try {
-          const payload = {
-            ...values,
-            scopes: values.scopes.join(','),
-            ipRestrictions: values.ipRestrictions.join(','),
-            referrerRestrictions: values.referrerRestrictions.join(','),
+  const handleUpdateApiKey = useCallback(
+    async (values, { setSubmitting }) => {
+      setSubmitting(false)
+      openConfirmDialog({
+        title: <Trans i18nKey="organization.apiKeys.details.confirmUpdate.title" />,
+        message: <Trans i18nKey="organization.apiKeys.details.confirmUpdate.description" />,
+        onConfirm: async () => {
+          try {
+            const payload = {
+              ...values,
+              scopes: values.scopes.join(','),
+              ipRestrictions: values.ipRestrictions.join(','),
+              referrerRestrictions: values.referrerRestrictions.join(','),
+            }
+            setSubmitting(true)
+            await updateApiKey(apiKey.id, payload)
+            await getApiKey(match.params.apiKey)
+          } finally {
+            setSubmitting(false)
           }
-          setSubmitting(true)
-          await updateApiKey(apiKey.id, payload)
-          await getApiKey(match.params.apiKey)
-        } finally {
-          setSubmitting(false)
-        }
-      },
-    })
-  }, [apiKey, getApiKey, match.params.apiKey, updateApiKey])
+        },
+      })
+    },
+    [apiKey, getApiKey, match.params.apiKey, updateApiKey],
+  )
 
   useEffect(() => {
     loadData()
   }, [loadData])
 
-  const handleDeleteApiKey = useCallback(apiKey => () => {
-    openConfirmDialog({
-      title: 'Delete Api Key?',
-      message: 'Are you sure you want to revoke this key? This will immediately remove and suspend its credentials',
-      destructive: true,
-      onConfirm: async () => {
-        setLoading('Deleting API key')
-        try {
-          await deleteApiKey(apiKey)
-          setRedirect(ROUTE_API_KEYS)
-        } finally {
-          setLoading('')
-        }
-      },
-    })
-  }, [deleteApiKey])
+  const handleDeleteApiKey = useCallback(
+    (apiKey) => () => {
+      openConfirmDialog({
+        title: 'Delete Api Key?',
+        message:
+          'Are you sure you want to revoke this key? This will immediately remove and suspend its credentials',
+        destructive: true,
+        onConfirm: async () => {
+          setLoading('Deleting API key')
+          try {
+            await deleteApiKey(apiKey)
+            setRedirect(ROUTE_API_KEYS)
+          } finally {
+            setLoading('')
+          }
+        },
+      })
+    },
+    [deleteApiKey],
+  )
 
-  const onChangeActiveStatus = useCallback(async (e, active) => {
-    try {
-      setCsActive({ saving: true, saved: false })
-      await updateApiKeyState(apiKey.id, active)
-      setCsActive({ saving: false, saved: true })
-    } catch (err) {
-      setCsActive({ saving: false, saved: false, error: err.message })
-    }
-  }, [apiKey, updateApiKeyState])
+  const onChangeActiveStatus = useCallback(
+    async (e, active) => {
+      try {
+        setCsActive({ saving: true, saved: false })
+        await updateApiKeyState(apiKey.id, active)
+        setCsActive({ saving: false, saved: true })
+      } catch (err) {
+        setCsActive({ saving: false, saved: false, error: err.message })
+      }
+    },
+    [apiKey, updateApiKeyState],
+  )
 
   const initialValues = useMemo(() => {
     if (!apiKey) {
-      const values = ApiKeySchema().cast({ scopes: [], jwtApiKey: '', ipRestrictions: [], referrerRestrictions: [], active: false })
+      const values = ApiKeySchema().cast({
+        scopes: [],
+        jwtApiKey: '',
+        ipRestrictions: [],
+        referrerRestrictions: [],
+        active: false,
+      })
       return values
     }
     const values = toJson(apiKey)
     values.scopes = values.scopes ? values.scopes.split(',') : []
     values.ipRestrictions = values.ipRestrictions ? values.ipRestrictions.split(',') : []
-    values.referrerRestrictions = values.referrerRestrictions ? values.referrerRestrictions.split(',') : []
-    return ApiKeySchema().cast(pick(values, 'name', 'active', 'scopes', 'ipRestrictions', 'referrerRestrictions'))
+    values.referrerRestrictions = values.referrerRestrictions
+      ? values.referrerRestrictions.split(',')
+      : []
+    return ApiKeySchema().cast(
+      pick(values, 'name', 'active', 'scopes', 'ipRestrictions', 'referrerRestrictions'),
+    )
   }, [apiKey])
 
   if (redirect) {
@@ -139,7 +169,7 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
     <Observer>
       {() => (
         <div className={cn(classes.content)}>
-          {loading && <Loader content={loading} backdrop />}
+          <Loader content={loading} active={!!loading} backdrop />
           <ErrorBoundary error={error}>
             <BackButton label="Back to API keys" to={ROUTE_API_KEYS} />
             <SettingsPageHeader title={<Trans i18nKey="organization.apiKeys.details.title" />} />
@@ -158,7 +188,7 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
                   <Panel variant="outlined">
                     <PanelHeader title="Details" />
                     <Field name="name">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           flexibleControlStateSize
                           required
@@ -182,7 +212,7 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
                       )}
                     </Field>
                     <Field name="active">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label="Active"
                           help="Accept events from this key? This may be used to temporarily suspend a key."
@@ -228,9 +258,19 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
                     <ScopeSelector values={values} />
                   </Panel>
 
-                  <RestrictionPanel values={values} title="IP Restrictions" name="ipRestrictions" placeholder="Enter an IP address or CIDR, e.g., 192.168.1.1/42" />
+                  <RestrictionPanel
+                    values={values}
+                    title="IP Restrictions"
+                    name="ipRestrictions"
+                    placeholder="Enter an IP address or CIDR, e.g., 192.168.1.1/42"
+                  />
 
-                  <RestrictionPanel values={values} title="Referrer Restrictions" name="referrerRestrictions" placeholder="Enter a host name without protocol, e.g., example.com" />
+                  <RestrictionPanel
+                    values={values}
+                    title="Referrer Restrictions"
+                    name="referrerRestrictions"
+                    placeholder="Enter a host name without protocol, e.g., example.com"
+                  />
 
                   <div className={classes.actionBar}>
                     <Button
@@ -252,18 +292,21 @@ const ApiKey = ({ profile, apiKey, apiKeyState, match, getApiKeys, getApiKey, up
                       <Trans i18nKey="common.actions.save" />
                     </Button>
                   </div>
-
                 </Form>
               )}
             </Formik>
             <Divider className={classes.divider} />
             <Panel variant="outlined" destructive>
               <PanelHeader title="Revoke Key" />
-              <PanelField label="Revoke Key" help="Revoking this key will immediately remove and suspend the credentials. This action is irreversible.">
-                <Button destructive color="primary" onClick={handleDeleteApiKey(apiKey)}>Revoke Key</Button>
+              <PanelField
+                label="Revoke Key"
+                help="Revoking this key will immediately remove and suspend the credentials. This action is irreversible."
+              >
+                <Button destructive color="primary" onClick={handleDeleteApiKey(apiKey)}>
+                  Revoke Key
+                </Button>
               </PanelField>
             </Panel>
-
           </ErrorBoundary>
         </div>
       )}
@@ -282,7 +325,7 @@ ApiKey.propTypes = {
   deleteApiKey: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   profile: stores.userStore.profile,
   apiKey: stores.apiKeyStore.item,
   apiKeyState: stores.apiKeyStore.activeState,

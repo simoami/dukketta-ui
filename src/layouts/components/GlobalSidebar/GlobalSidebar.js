@@ -7,6 +7,7 @@ import { IoIosArrowDropleft } from 'react-icons/io'
 import { RiFolderChartLine as ProjectIcon } from 'react-icons/ri'
 import { FiPieChart as ReportIcon, FiSettings as SettingsIcon } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
+import { useRouteMatch } from 'react-router'
 // import Logo from 'components/Logo'
 import { compose } from 'recompose'
 import { inject } from 'mobx-react'
@@ -16,7 +17,7 @@ import { darkTheme } from '../DarkTheme'
 import SidebarDropdown from '../SidebarDropdown'
 import SidebarItem from './SidebarItem'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   // drawer: {
   //   boxSizing: 'border-box',
   //   // backgroundColor: theme.standards.colors.gray[300],
@@ -24,7 +25,10 @@ const useStyles = makeStyles(theme => ({
   //   width: drawerWidth,
   // },
   drawer: {
-    background: `linear-gradient(${theme.palette.primary.main}, ${darken(theme.palette.primary.main, theme.palette.tonalOffset * 2.5)})`,
+    background: `linear-gradient(${theme.palette.primary.main}, ${darken(
+      theme.palette.primary.main,
+      theme.palette.tonalOffset * 2.5,
+    )})`,
     borderRight: 'none',
     boxSizing: 'border-box',
     width: theme.standards.drawerWidth,
@@ -63,7 +67,6 @@ const useStyles = makeStyles(theme => ({
     // lineHeight: 1,
     // justifyContent: 'space-between',
     // responsiveFlex: '',
-
     // '& > .sidebar-section:first-child': {
     //   paddingTop: 14,
     //   paddingBottom: 14,
@@ -121,32 +124,32 @@ const useStyles = makeStyles(theme => ({
     display: 'flex',
     flexDirection: 'column',
     '-ms-overflow-style': '-ms-autohiding-scrollbar',
-  // @media (max-height: 600px) and (min-width: ${p => p.theme.breakpoints[1]}) {
-  //   border-bottom: 1px solid ${p => p.theme.gray3};
-  //   padding-bottom: ${space(1)};
-  //   box-shadow: rgba(0, 0, 0, 0.15) 0px -10px 10px inset;
-  //   &::-webkit-scrollbar {
-  //     background-color: transparent;
-  //     width: 8px;
-  //   }
-  //   &::-webkit-scrollbar-thumb {
-  //     background: ${p => p.theme.gray3};
-  //     border-radius: 8px;
-  //   }
-  // }
-  // @media (max-width: ${p => p.theme.breakpoints[1]}) {
-  //   overflow-y: visible;
-  //   flex-direction: row;
-  //   height: 100%;
-  //   align-items: center;
-  //   border-right: 1px solid ${p => p.theme.gray3};
-  //   padding-right: ${space(1)};
-  //   margin-right: ${space(0.5)};
-  //   box-shadow: rgba(0, 0, 0, 0.15) -10px 0px 10px inset;
-  //   ::-webkit-scrollbar {
-  //     display: none;
-  //   }
-  // }
+    // @media (max-height: 600px) and (min-width: ${p => p.theme.breakpoints[1]}) {
+    //   border-bottom: 1px solid ${p => p.theme.gray3};
+    //   padding-bottom: ${space(1)};
+    //   box-shadow: rgba(0, 0, 0, 0.15) 0px -10px 10px inset;
+    //   &::-webkit-scrollbar {
+    //     background-color: transparent;
+    //     width: 8px;
+    //   }
+    //   &::-webkit-scrollbar-thumb {
+    //     background: ${p => p.theme.gray3};
+    //     border-radius: 8px;
+    //   }
+    // }
+    // @media (max-width: ${p => p.theme.breakpoints[1]}) {
+    //   overflow-y: visible;
+    //   flex-direction: row;
+    //   height: 100%;
+    //   align-items: center;
+    //   border-right: 1px solid ${p => p.theme.gray3};
+    //   padding-right: ${space(1)};
+    //   margin-right: ${space(0.5)};
+    //   box-shadow: rgba(0, 0, 0, 0.15) -10px 0px 10px inset;
+    //   ::-webkit-scrollbar {
+    //     display: none;
+    //   }
+    // }
   },
   collapseIcon: {
     width: 24,
@@ -156,8 +159,7 @@ const useStyles = makeStyles(theme => ({
       transform: 'rotate(180deg)',
     },
   },
-  collapsedIcon: {
-  },
+  collapsedIcon: {},
   logo: {
     animation: '$bounce 1s 0.5s',
     animationFillMode: 'both',
@@ -176,24 +178,30 @@ const useStyles = makeStyles(theme => ({
 
 const SidebarSectionGroup = ({ children, className, ...props }) => {
   const classes = useStyles()
-  return <div className={cn(classes.responsiveFlex, className)} {...props}>{children}</div>
+  return (
+    <div className={cn(classes.responsiveFlex, className)} {...props}>
+      {children}
+    </div>
+  )
 }
 
 const SidebarSectionGroupPrimary = ({ children, ...props }) => {
   const classes = useStyles()
-  return <SidebarSectionGroup className={classes.sectionGroup} {...props}>{children}</SidebarSectionGroup>
+  return (
+    <SidebarSectionGroup className={classes.sectionGroup} {...props}>
+      {children}
+    </SidebarSectionGroup>
+  )
 }
 
 const SidebarSection = ({ children, noMargin, noPadding }) => {
   const classes = useStyles()
   return (
     <SidebarSectionGroup
-      className={
-        cn(classes.section, {
-          'no-margin': noMargin,
-          'no-padding': noPadding,
-        })
-      }
+      className={cn(classes.section, {
+        'no-margin': noMargin,
+        'no-padding': noPadding,
+      })}
     >
       {children}
     </SidebarSectionGroup>
@@ -202,29 +210,25 @@ const SidebarSection = ({ children, noMargin, noPadding }) => {
 
 const StyledIconChevron = ({ collapsed }) => {
   const classes = useStyles()
-  return (
-    <IoIosArrowDropleft className={cn(classes.collapseIcon, { collapsed })} />
-  )
+  return <IoIosArrowDropleft className={cn(classes.collapseIcon, { collapsed })} />
 }
 
 const PrimaryItems = ({ children }) => {
   const classes = useStyles()
-  return (
-    <div className={classes.primaryItems}>{children}</div>
-  )
+  return <div className={classes.primaryItems}>{children}</div>
 }
 
-const GlobalSidebar = props => {
+const GlobalSidebar = (props) => {
   const { temporary = false, collapsed, onClose, toggleCollapse, toggleTemporary } = props
   const classes = useStyles()
   const { t } = useTranslation()
   const theme = useTheme()
+  const match = useRouteMatch()
   const isDesktop = useMediaQuery(theme.breakpoints.up('sm'), {
     defaultMatches: true,
   })
   const shouldHideSidebar = isDesktop ? false : temporary
   const shouldCollapseSidebar = isDesktop ? collapsed : false
-
   const [currentPanel, setCurrentPanel] = useState('')
   const [, setShowPanel] = useState(false)
   const [horizontal] = useState(false)
@@ -285,7 +289,7 @@ const GlobalSidebar = props => {
                 onClick={hidePanel}
                 icon={<ProjectIcon size={20} />}
                 label={t('navigation.projects')}
-                to="/projects/"
+                to={`/${match.params.tenantId}/projects`}
                 id="projects"
               />
               <SidebarItem
@@ -294,7 +298,7 @@ const GlobalSidebar = props => {
                 onClick={hidePanel}
                 icon={<ReportIcon size={20} />}
                 label={t('navigation.reports')}
-                to="/reports/"
+                to={`/${match.params.tenantId}/reports`}
                 id="reports"
               />
             </SidebarSection>
@@ -305,7 +309,7 @@ const GlobalSidebar = props => {
                 onClick={hidePanel}
                 icon={<SettingsIcon size={20} />}
                 label={t('navigation.settings.title')}
-                to="/settings/"
+                to={`/${match.params.tenantId}/settings`}
                 id="settings"
               />
             </SidebarSection>
@@ -319,11 +323,13 @@ const GlobalSidebar = props => {
                 data-test-id="sidebar-collapse"
                 {...sidebarItemProps}
                 icon={<StyledIconChevron collapsed={shouldCollapseSidebar} />}
-                label={shouldCollapseSidebar ? t('common.actions.expand') : t('common.actions.collapse')}
+                label={
+                  shouldCollapseSidebar ? t('common.actions.expand') : t('common.actions.collapse')
+                }
                 onClick={toggleCollapse}
-              />)}
+              />
+            )}
           </SidebarSection>
-
         </SidebarSectionGroup>
       </Drawer>
     </MuiThemeProvider>
@@ -339,7 +345,7 @@ GlobalSidebar.propTypes = {
   toggleTemporary: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   temporary: stores.viewStore.isGlobalSidebarTemporary,
   collapsed: stores.viewStore.isGlobalSidebarCollapsed,
   toggleCollapse: stores.viewStore.toggleGlobalSidebarCollapsed,

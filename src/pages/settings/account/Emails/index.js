@@ -14,7 +14,7 @@ import Loader from 'components/Loader'
 import SettingsPageHeader from 'pages/settings/components/settingsPageHeader'
 import EmailList from './EmailList'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   toolbar: {
     margin: theme.spacing(1, 0),
   },
@@ -46,18 +46,21 @@ function EmailAddresses({ emails, getEmails, addEmail }) {
     }
   }, [getEmails])
 
-  const handleAddEmail = useCallback(async (values, { setSubmitting }) => {
-    try {
-      setSubmitting(false)
-      setLoading('Adding new email')
-      await addEmail('me', values.email)
-      await getEmails('me')
-    } catch (err) {
-      setError(err)
-    } finally {
-      setLoading('')
-    }
-  }, [addEmail, getEmails])
+  const handleAddEmail = useCallback(
+    async (values, { setSubmitting }) => {
+      try {
+        setSubmitting(false)
+        setLoading('Adding new email')
+        await addEmail('me', values.email)
+        await getEmails('me')
+      } catch (err) {
+        setError(err)
+      } finally {
+        setLoading('')
+      }
+    },
+    [addEmail, getEmails],
+  )
 
   useEffect(() => {
     loadData()
@@ -67,27 +70,26 @@ function EmailAddresses({ emails, getEmails, addEmail }) {
     <Observer>
       {() => (
         <div className={classes.content}>
-          {loading && <Loader content={loading} backdrop />}
+          <Loader content={loading} active={!!loading} backdrop />
           <ErrorBoundary error={error}>
             <SettingsPageHeader title={<Trans i18nKey="account.emails.section.emailAddresses" />} />
             <Panel variant="outlined">
               <PanelHeader title={<Trans i18nKey="account.emails.section.emailAddresses" />} />
-              <PanelAlert type="info"><Trans i18nKey="account.emails.description" /></PanelAlert>
+              <PanelAlert type="info">
+                <Trans i18nKey="account.emails.description" />
+              </PanelAlert>
               <PanelItem disablePadding>
                 <EmailList emails={emails} />
               </PanelItem>
             </Panel>
 
-            <Formik
-              initialValues={{ email: '' }}
-              onSubmit={handleAddEmail}
-            >
+            <Formik initialValues={{ email: '' }} onSubmit={handleAddEmail}>
               {({ handleSubmit }) => (
                 <Form>
                   <Panel variant="outlined">
                     <PanelHeader title={<Trans i18nKey="account.emails.section.addEmail" />} />
                     <Field name="email">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="account.emails.email.name" />}
                           help={<Trans i18nKey="account.emails.email.name.description" />}
@@ -132,7 +134,7 @@ EmailAddresses.propTypes = {
   addEmail: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   emails: stores.userStore.emails,
   getEmails: stores.userStore.getEmails,
   addEmail: stores.userStore.addEmail,

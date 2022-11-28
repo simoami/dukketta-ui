@@ -13,9 +13,9 @@ import Warning from '@material-ui/icons/WarningOutlined'
 import Danger from '@material-ui/icons/ErrorOutline'
 import Typography from '@material-ui/core/Typography'
 /* component styles */
-import { styles } from './styles.scss'
+import { styles } from './styles.css'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   root: {
     display: 'flex',
     alignItems: 'flex-start',
@@ -86,28 +86,16 @@ const NotificationBar = ({
       closingTimeout = setTimeout(() => {
         currentElem.classList.add('hide')
       }, 100)
-      currentElem.removeEventListener(
-        'webkitAnimationEnd',
-        animationClose,
-        false,
-      )
+      currentElem.removeEventListener('webkitAnimationEnd', animationClose, false)
       currentElem.removeEventListener('animationend', animationClose, false)
       currentElem.addEventListener('webkitAnimationEnd', animationClose, false)
       currentElem.addEventListener('animationend', animationClose, false)
     }
   }, [onClose])
 
-  const classNames = `alert ${styles} ${type} ${
-    effect
-      ? `has-effect effect-${effect}`
-      : ''} show`
+  const classNames = `alert ${styles} ${type} ${effect ? `has-effect effect-${effect}` : ''} show`
 
-  const wrappedMessage = html ? (
-    <span dangerouslySetInnerHTML={{ __html: message }} />
-  )
-    : (
-      message
-    )
+  const wrappedMessage = html ? <span dangerouslySetInnerHTML={{ __html: message }} /> : message
 
   useEffect(() => {
     if (typeof timeout === 'number') {
@@ -159,7 +147,7 @@ NotificationBar.propTypes = {
   variant: PropTypes.oneOf(['default', 'boxed']),
   message: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   timeout: PropTypes.oneOfType([PropTypes.oneOf(['none']), PropTypes.number]),
-  effect: PropTypes.string,
+  effect: PropTypes.oneOf(['scale']),
   onShow: PropTypes.func,
   onClose: PropTypes.func,
   html: PropTypes.bool,

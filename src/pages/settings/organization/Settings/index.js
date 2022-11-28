@@ -20,7 +20,7 @@ import Loader from 'components/Loader'
 import { openConfirmDialog } from 'components/ConfirmationDialog'
 import SettingsPageHeader from 'pages/settings/components/settingsPageHeader'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   content: {
     paddingBottom: 25,
     position: 'relative',
@@ -46,51 +46,61 @@ function Settings({ organization, getOrganization, updateOrganization }) {
   const [loading, setLoading] = useState('')
 
   const { t } = useTranslation()
-  const handleSubmit = useCallback(async (values, { setSubmitting, resetForm }) => {
-    try {
-      setError(null)
-      setLoading('Saving organization settings')
-      await updateOrganization(subdomain, values)
-      resetForm(values)
-    } catch (err) {
-      if (err.response && [400, 403, 409, 422].includes(err.response.status)) {
-        setError(extractError(err))
+  const handleSubmit = useCallback(
+    async (values, { setSubmitting, resetForm }) => {
+      try {
+        setError(null)
+        setLoading('Saving organization settings')
+        await updateOrganization(subdomain, values)
+        resetForm({ values })
+      } catch (err) {
+        if (err.response && [400, 403, 409, 422].includes(err.response.status)) {
+          setError(extractError(err))
+        }
+      } finally {
+        setSubmitting(false)
+        setLoading('')
       }
-    } finally {
-      setSubmitting(false)
-      setLoading('')
-    }
-  }, [subdomain, updateOrganization])
+    },
+    [subdomain, updateOrganization],
+  )
 
   const initialValues = useMemo(() => {
-    return OrganizationSettingsSchema().cast(pick(toJson(organization) || {},
-      'name',
-      'subdomain',
-      // 'logoUrl',
-      // 'ipRestrictions',
-      'forceTwoFactor',
-      'autoJoinDomain',
-      'onlyAllowDomain',
-    ))
+    return OrganizationSettingsSchema().cast(
+      pick(
+        toJson(organization) || {},
+        'name',
+        'subdomain',
+        // 'logoUrl',
+        // 'ipRestrictions',
+        'forceTwoFactor',
+        'autoJoinDomain',
+        'onlyAllowDomain',
+      ),
+    )
   }, [organization])
 
-  const handleRemoveOrganization = useCallback(
-    () => {
-      openConfirmDialog({
-        // title: <Trans i18nKey="organization.settings.removeOrganization.confirmation.title" />,
-        message: <Trans i18nKey="organization.settings.removeOrganization.confirmation.description" values={organization} />,
-        destructive: true,
-        onConfirm: async () => {
-          setLoading('Removing Organization')
-          try {
-            // await deleteOrganization(project)
-            // setRedirect(ROUTE_PROJECTS)
-          } finally {
-            setLoading('')
-          }
-        },
-      })
-    }, [organization])
+  const handleRemoveOrganization = useCallback(() => {
+    openConfirmDialog({
+      // title: <Trans i18nKey="organization.settings.removeOrganization.confirmation.title" />,
+      message: (
+        <Trans
+          i18nKey="organization.settings.removeOrganization.confirmation.description"
+          values={organization}
+        />
+      ),
+      destructive: true,
+      onConfirm: async () => {
+        setLoading('Removing Organization')
+        try {
+          // await deleteOrganization(project)
+          // setRedirect(ROUTE_PROJECTS)
+        } finally {
+          setLoading('')
+        }
+      },
+    })
+  }, [organization])
 
   const loadData = useCallback(async () => {
     try {
@@ -114,7 +124,7 @@ function Settings({ organization, getOrganization, updateOrganization }) {
     <Observer>
       {() => (
         <div className={classes.content}>
-          {loading && <Loader content={loading} backdrop />}
+          <Loader content={loading} active={!!loading} backdrop />
           <ErrorBoundary error={error}>
             <SettingsPageHeader title={<Trans i18nKey="organization.settings.title" />} />
             <Formik
@@ -127,18 +137,15 @@ function Settings({ organization, getOrganization, updateOrganization }) {
                 <Form>
                   <Grid container spacing={3}>
                     <Grid item xs={12}>
-                      <NotificationBar
-                        type="error"
-                        disableGutters
-                        message={error}
-                        effect="scale"
-                      />
+                      <NotificationBar type="error" disableGutters message={error} effect="scale" />
                     </Grid>
                   </Grid>
                   <Panel variant="outlined">
-                    <PanelHeader title={<Trans i18nKey="organization.settings.section.general" />} />
+                    <PanelHeader
+                      title={<Trans i18nKey="organization.settings.section.general" />}
+                    />
                     <Field name="subdomain">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="organization.settings.subdomain" />}
@@ -166,7 +173,7 @@ function Settings({ organization, getOrganization, updateOrganization }) {
                       )}
                     </Field>
                     <Field name="name">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           required
                           label={<Trans i18nKey="organization.settings.name" />}
@@ -188,12 +195,16 @@ function Settings({ organization, getOrganization, updateOrganization }) {
                     </Field>
                   </Panel>
                   <Panel variant="outlined">
-                    <PanelHeader title={<Trans i18nKey="organization.settings.section.security" />} />
+                    <PanelHeader
+                      title={<Trans i18nKey="organization.settings.section.security" />}
+                    />
                     <Field name="forceTwoFactor">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="organization.settings.forceTwoFactor" />}
-                          help={<Trans i18nKey="organization.settings.forceTwoFactor.description" />}
+                          help={
+                            <Trans i18nKey="organization.settings.forceTwoFactor.description" />
+                          }
                           {...fieldToPanelField(props)}
                           field={
                             <FormControlLabel
@@ -205,10 +216,12 @@ function Settings({ organization, getOrganization, updateOrganization }) {
                       )}
                     </Field>
                     <Field name="autoJoinDomain">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="organization.settings.autoJoinDomain" />}
-                          help={<Trans i18nKey="organization.settings.autoJoinDomain.description" />}
+                          help={
+                            <Trans i18nKey="organization.settings.autoJoinDomain.description" />
+                          }
                           {...fieldToPanelField(props)}
                           field={
                             <FormControlLabel
@@ -220,10 +233,12 @@ function Settings({ organization, getOrganization, updateOrganization }) {
                       )}
                     </Field>
                     <Field name="onlyAllowDomain">
-                      {props => (
+                      {(props) => (
                         <PanelField
                           label={<Trans i18nKey="organization.settings.onlyAllowDomain" />}
-                          help={<Trans i18nKey="organization.settings.onlyAllowDomain.description" />}
+                          help={
+                            <Trans i18nKey="organization.settings.onlyAllowDomain.description" />
+                          }
                           {...fieldToPanelField(props)}
                           field={
                             <FormControlLabel
@@ -237,14 +252,19 @@ function Settings({ organization, getOrganization, updateOrganization }) {
                   </Panel>
 
                   <Panel variant="outlined">
-                    <PanelHeader title={<Trans i18nKey="organization.settings.section.removeOrganization" />} />
+                    <PanelHeader
+                      title={<Trans i18nKey="organization.settings.section.removeOrganization" />}
+                    />
                     <PanelField
                       label={<Trans i18nKey="organization.settings.removeOrganization" />}
-                      help={<Trans i18nKey="organization.settings.removeOrganization.description" />}
+                      help={
+                        <Trans i18nKey="organization.settings.removeOrganization.description" />
+                      }
                     >
-                      <Button destructive color="primary" onClick={handleRemoveOrganization}><Trans i18nKey="organization.settings.section.removeOrganization" /></Button>
+                      <Button destructive color="primary" onClick={handleRemoveOrganization}>
+                        <Trans i18nKey="organization.settings.section.removeOrganization" />
+                      </Button>
                     </PanelField>
-
                   </Panel>
                   <Grid container spacing={3}>
                     <Grid item xs={12} className={classes.actionBar}>
@@ -284,7 +304,7 @@ Settings.propTypes = {
   updateOrganization: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   organization: stores.organizationStore.item,
   getOrganization: stores.organizationStore.get,
   updateOrganization: stores.organizationStore.update,

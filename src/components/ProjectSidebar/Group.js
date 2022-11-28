@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { inject, Observer } from 'mobx-react'
-import { withRouter, useParams } from 'react-router-dom'
+import { withRouter, useParams, Link } from 'react-router-dom'
 import cn from 'classnames'
 import { makeStyles } from '@material-ui/core/styles'
 import { compose } from 'recompose'
@@ -90,38 +90,30 @@ const useStyles = makeStyles((theme) => ({
   flowContainer: {},
 }))
 
-const Group = ({
-  index,
-  group,
-  projectId,
-  collapsed,
-  onToggleGroup,
-  viewStore,
-  history,
-}) => {
+const Group = ({ index, group, projectId, collapsed, onToggleGroup, viewStore, history }) => {
   const classes = useStyles()
-  const { flowId } = useParams()
+  const { tenantId, flowId } = useParams()
 
   const { mutate: updateFlow } = useUpdateFlow()
 
-  const onFlowSelect = flow => {
+  const onFlowSelect = (flow) => {
     if (flowId !== flow.id) {
       viewStore.setSelected(flow)
-      history.push(`/flows/${flow.id}`)
+      // history.push(`/${tenantId}/flows/${flow.id}`)
     }
   }
 
-  const onShowGroupMenu = group => event => {
+  const onShowGroupMenu = (group) => (event) => {
     viewStore.setSelected(group)
     viewStore.toggleGroupContextMenu(event.currentTarget)
   }
 
-  const onShowFlowMenu = flow => event => {
+  const onShowFlowMenu = (flow) => (event) => {
     viewStore.setSelected(flow)
     viewStore.toggleFlowContextMenu(event.currentTarget)
   }
 
-  const onChangeFlowStatus = flow => event => {
+  const onChangeFlowStatus = (flow) => (event) => {
     const {
       target: { checked },
     } = event
@@ -186,6 +178,16 @@ const Group = ({
     })
   }
 
+  const folder = collapsed ? (
+    <Track>
+      <FolderIcon className={cn({ [classes.disabled]: group.disabled })} />
+    </Track>
+  ) : (
+    <Track>
+      <FolderOpenIcon className={cn({ [classes.disabled]: group.disabled })} />
+    </Track>
+  )
+
   return (
     <Observer>
       {() => (
@@ -208,13 +210,7 @@ const Group = ({
                 primary={group.name}
                 // size="small"
                 disabled={group.disabled}
-                icon={
-                  snapshot.isDragging
-                    ? DragIndicatorIcon
-                    : collapsed
-                      ? (<Track><FolderIcon className={cn({ [classes.disabled]: group.disabled })} /></Track>)
-                      : (<Track><FolderOpenIcon className={cn({ [classes.disabled]: group.disabled })} /></Track>)
-                }
+                icon={snapshot.isDragging ? DragIndicatorIcon : folder}
                 button
                 action={groupActions}
                 onClick={onToggleGroup}
@@ -257,8 +253,6 @@ const Group = ({
                                     className: cn({ [classes.flowSelected]: flow.id === flowId }),
                                   }}
                                   icon={<Track>{getFlowIcon(flow, flow.id === flowId)}</Track>}
-                                  button
-                                  disableRipple
                                   action={[
                                     {
                                       component: Switch,
@@ -278,6 +272,10 @@ const Group = ({
                                       onClick: onShowFlowMenu(flow),
                                     },
                                   ]}
+                                  button
+                                  component={Link}
+                                  disableRipple
+                                  to={`/${tenantId}/flows/${flow.id}`}
                                   onClick={() => onFlowSelect(flow)}
                                 />
                               </div>
@@ -312,11 +310,8 @@ Group.propTypes = {
   projectId: PropTypes.string,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   viewStore: stores.viewStore,
 })
 
-export default compose(
-  inject(mapStateToProps),
-  withRouter,
-)(Group)
+export default compose(inject(mapStateToProps), withRouter)(Group)
