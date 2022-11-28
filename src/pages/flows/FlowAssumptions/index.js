@@ -20,8 +20,9 @@ import GrowthTable from './components/GrowthTable'
 import PricingTable from './components/PricingTable'
 import { Seasonality, SeasonalityChart } from './components/Seasonality'
 import LoanForm from './components/LoanForm'
+// import SimplePricingTable from './components/PricingTable/SimplePricingTable'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   root: {
     margin: theme.spacing(2, 0),
   },
@@ -59,91 +60,90 @@ const useStyles = makeStyles(theme => ({
   },
 }))
 
-const isLoan = flow => flow && flow.type === 'loan'
+const isLoan = (flow) => flow && flow.type === 'loan'
 
-const FlowAssumptions = ({
-  flowId,
-  applyGrowth,
-  adjustLength,
-}) => {
+const FlowAssumptions = ({ flowId, applyGrowth, adjustLength }) => {
   const classes = useStyles()
   const [loading, setLoading] = useState('')
   const [viewType] = useState('yearly')
   const [preserveGrowth, setPreserveGrowth] = useState(false)
   const { data: flow } = useFlow(flowId)
   const { mutate: updateFlow } = useUpdateFlow()
-  const initialValues = useMemo(() => flow ? FlowSchema().cast(toJson(flow)) : null, [flow])
+  const initialValues = useMemo(() => (flow ? FlowSchema().cast(toJson(flow)) : null), [flow])
   const loanData = (initialValues && initialValues.loanData) || {}
-  const loanTermYears = typeof loanData.loanTerm === 'number' ? Math.floor(loanData.loanTerm / 12) : 0
-  const loanTermMonths = typeof loanData.loanTerm === 'number' ? loanData.loanTerm - loanTermYears * 12 : 0
+  const loanTermYears =
+    typeof loanData.loanTerm === 'number' ? Math.floor(loanData.loanTerm / 12) : 0
+  const loanTermMonths =
+    typeof loanData.loanTerm === 'number' ? loanData.loanTerm - loanTermYears * 12 : 0
   loanData.loanTermYears = loanTermYears
   loanData.loanTermMonths = loanTermMonths
 
-  const handlePricingUpdated = useCallback(({ values, setFieldValue }) => ({ pricing }) => {
-    // the pricing object has already been updated by the caller at this point
-    // All we need to do here is sync up the forecast table to reflect the total cash pricing
-    const unitPrice = sumList(pricing.cash)
-    if (unitPrice > 0 || !preserveGrowth) {
-      // don't pass zero unit when growth is to be maintained
-      // because it would reset all values to zero and lose the growth profile
-      const forecast = update(values.forecast, {
-        price: {
-          $set: applyGrowth(values.forecast.price, 0, unitPrice, preserveGrowth),
-        },
-      })
-      setFieldValue('forecast', adjustLength(forecast))
-    }
-  }, [adjustLength, applyGrowth, preserveGrowth])
-
-  const handleGrowthUpdated = useCallback(({ values, setFieldValue }) => (
-    data,
-    growthKey,
-    dataIndex,
-  ) => {
-    const forecast = update(values.forecast, {
-      [growthKey]: {
-        $set: applyGrowth(
-          values.forecast[growthKey],
-          dataIndex,
-          data.value,
-          preserveGrowth,
-        ),
+  const handlePricingUpdated = useCallback(
+    ({ values, setFieldValue }) =>
+      ({ pricing }) => {
+        // the pricing object has already been updated by the caller at this point
+        // All we need to do here is sync up the forecast table to reflect the total cash pricing
+        const unitPrice = sumList(pricing.cash)
+        if (unitPrice > 0 || !preserveGrowth) {
+          // don't pass zero unit when growth is to be maintained
+          // because it would reset all values to zero and lose the growth profile
+          const forecast = update(values.forecast, {
+            price: {
+              $set: applyGrowth(values.forecast.price, 0, unitPrice, preserveGrowth),
+            },
+          })
+          setFieldValue('forecast', adjustLength(forecast))
+        }
       },
-    })
-    setFieldValue('forecast', adjustLength(forecast))
-  }, [adjustLength, applyGrowth, preserveGrowth])
+    [adjustLength, applyGrowth, preserveGrowth],
+  )
 
-  const handleSubmit = useCallback((values, { setSubmitting }) => {
-    const update = {
-      ...values,
-    }
-    delete update.id
-    delete update.group
-    if (values.type === 'loan') {
-      const loanTerm =
-        values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths
-      update.loanData = {
-        ...values.loanData,
-        loanTerm,
+  const handleGrowthUpdated = useCallback(
+    ({ values, setFieldValue }) =>
+      (data, growthKey, dataIndex) => {
+        const forecast = update(values.forecast, {
+          [growthKey]: {
+            $set: applyGrowth(values.forecast[growthKey], dataIndex, data.value, preserveGrowth),
+          },
+        })
+        setFieldValue('forecast', adjustLength(forecast))
+      },
+    [adjustLength, applyGrowth, preserveGrowth],
+  )
+
+  const handleSubmit = useCallback(
+    (values, { setSubmitting }) => {
+      const update = {
+        ...values,
       }
-      delete update.loanData.loanTermYears
-      delete update.loanData.loanTermMonths
-    }
-    setLoading('Saving Flow')
-    const data = {
-      ...update,
-      id: flow.id,
-    }
-    updateFlow(
-      { flow: data, projectId: flow.group?.entity?.projectId },
-      {
-        onSettled: () => {
-          setLoading('')
-          setSubmitting(false)
+      delete update.id
+      delete update.group
+      if (values.type === 'loan') {
+        const loanTerm = values.loanData.loanTermYears * 12 + values.loanData.loanTermMonths
+        update.loanData = {
+          ...values.loanData,
+          loanTerm,
+        }
+        delete update.loanData.loanTermYears
+        delete update.loanData.loanTermMonths
+      }
+      setLoading('Saving Flow')
+      const data = {
+        ...update,
+        id: flow.id,
+      }
+      updateFlow(
+        { flow: data, projectId: flow.group?.entity?.projectId },
+        {
+          onSettled: () => {
+            setLoading('')
+            setSubmitting(false)
+          },
         },
-      },
-    )
-  }, [flow, updateFlow])
+      )
+    },
+    [flow, updateFlow],
+  )
 
   return (
     <Observer>
@@ -165,7 +165,7 @@ const FlowAssumptions = ({
           }) => (
             <Form>
               <div className={classes.root}>
-                {loading && <Loader content={loading} backdrop />}
+                <Loader content={loading} active={!!loading} backdrop />
                 {/* <Typography variant="body1" paragraph>
                       Filling out the grid below will translate your
                       business flows into financial statements.
@@ -181,7 +181,6 @@ const FlowAssumptions = ({
                     </PanelItem>
                   </Panel>
                 )}
-
                 {!isLoan(values) && (
                   <Panel variant="outlined">
                     <PanelHeader title={<Trans i18nKey="flows.pricing.title" />} />
@@ -189,9 +188,20 @@ const FlowAssumptions = ({
                       Define the pricing schedule for a single unit.
                     </PanelAlert>
                     <PanelItem disablePadding>
+                      {/* {values && (
+                        <SimplePricingTable
+                          flow={values}
+                          preserveGrowth={preserveGrowth}
+                          setFieldValue={setFieldValue}
+                          onRowUpdated={handlePricingUpdated({
+                            values,
+                            setFieldValue,
+                          })}
+                        />
+                      )} */}
                       {values && values.pricing && (
                         <PricingTable
-                          values={values}
+                          flow={values}
                           preserveGrowth={preserveGrowth}
                           setFieldValue={setFieldValue}
                           onRowUpdated={handlePricingUpdated({
@@ -203,7 +213,6 @@ const FlowAssumptions = ({
                     </PanelItem>
                   </Panel>
                 )}
-
                 <Panel variant="outlined">
                   <PanelHeader title={<Trans i18nKey="flows.assumptions.forecating" />} hasButtons>
                     <FormControlLabel
@@ -242,7 +251,6 @@ const FlowAssumptions = ({
                     )}
                   </PanelItem>
                 </Panel>
-
                 <Panel variant="outlined">
                   <PanelHeader title="Seasonality" hasButtons>
                     <SeasonalityChart data={(values && values.seasonality) || []} />
@@ -299,11 +307,9 @@ FlowAssumptions.propTypes = {
   adjustLength: PropTypes.func.isRequired,
 }
 
-const mapStateToProps = stores => ({
+const mapStateToProps = (stores) => ({
   applyGrowth: stores.flowForecastingStore.applyGrowth,
   adjustLength: stores.flowForecastingStore.adjustLength,
 })
 
-export default compose(
-  inject(mapStateToProps),
-)(FlowAssumptions)
+export default compose(inject(mapStateToProps))(FlowAssumptions)
