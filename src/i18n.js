@@ -26,7 +26,7 @@ i18n
     // lowerCaseLng: true,
     debug,
     backend: {
-      loadPath: `/locales/{{lng}}.json?${__VERSION__}`,
+      loadPath: `/locales/{{lng}}.json?${APP_VERSION}`,
     },
     keySeparator: false,
     interpolation: {

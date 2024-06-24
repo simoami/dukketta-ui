@@ -7,11 +7,11 @@ import { Trans } from 'react-i18next'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
-import { AccountSetupTeamSchema } from 'core/helpers/validations'
+import { AccountSetupTeamSchema } from '@/core/helpers/validations'
 import Typography from '@material-ui/core/Typography'
-import RecipientField from 'components/RecipientField'
+import RecipientField from '@/components/RecipientField'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   container: {
     margin: '7vh auto',
     maxWidth: 400,
@@ -27,11 +27,10 @@ const Profile = () => {
 
   const handleSubmit = (values, { setSubmitting, resetForm }) => {
     // updateProfile(values)
-    new Promise(resolve => resolve())
-      .finally(() => {
-        setSubmitting(false)
-        setStepComplete(true)
-      })
+    new Promise((resolve) => resolve()).finally(() => {
+      setSubmitting(false)
+      setStepComplete(true)
+    })
   }
 
   const initialValues = {
@@ -54,27 +53,23 @@ const Profile = () => {
       >
         {({ dirty, isValid, isSubmitting, handleReset }) => (
           <Form>
-            <Grid
-              container
-              spacing={3}
-              className={classes.container}
-            >
+            <Grid container spacing={3} className={classes.container}>
               <Grid item xs={12}>
-                <Typography variant="h5" paragraph><Trans i18nKey="account.setup.step3.title" /></Typography>
+                <Typography variant="h5" paragraph>
+                  <Trans i18nKey="account.setup.step3.title" />
+                </Typography>
               </Grid>
               <Grid item xs={12}>
                 <Field name="emails">
-                  {props => (
+                  {(props) => (
                     <RecipientField
                       fullWidth
-                      label={
-                        <Trans i18nKey="account.setup.step3.emailAddress" />
-                      }
+                      label={<Trans i18nKey="account.setup.step3.emailAddress" />}
                       placeholder="Teammateʼs email"
                       InputLabelProps={{
                         shrink: true,
                       }}
-                      onChange={v => props.form.setFieldValue(props.field.name, v)}
+                      onChange={(v) => props.form.setFieldValue(props.field.name, v)}
                     />
                   )}
                 </Field>
@@ -90,7 +85,6 @@ const Profile = () => {
                   <Trans i18nKey="common.actions.continue" />
                 </Button>
               </Grid>
-
             </Grid>
           </Form>
         )}

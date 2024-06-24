@@ -1,7 +1,7 @@
-import { useQuery, useQueryClient, useMutation } from 'react-query'
-import { EntityService } from 'core/services'
-import { notifyInfo, notifyError } from 'components/Notifications'
-import { extractError } from 'core/helpers/common'
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
+import { EntityService } from '@/core/services'
+import { notifyInfo, notifyError } from '@/components/Notifications'
+import { extractError } from '@/core/helpers/common'
 
 // const REFRESH_INTERVAL = 10 * 1000
 
@@ -19,9 +19,7 @@ export function useEntities(projectId) {
       throw extractError(err)
     }
   }
-  return useQuery(cacheKey, query, {
-    refetchOnWindowFocus: false,
-  })
+  return useQuery(cacheKey, query)
 }
 
 export function useEntity(id) {
@@ -38,7 +36,6 @@ export function useEntity(id) {
   }
   return useQuery(cacheKey, query, {
     enabled: !!id,
-    refetchOnWindowFocus: false,
   })
 }
 

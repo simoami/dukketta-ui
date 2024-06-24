@@ -1,7 +1,7 @@
-import { useQuery, useQueryClient, useMutation } from 'react-query'
-import { FlowService } from 'core/services'
-import { notifyInfo, notifyError } from 'components/Notifications'
-import { extractError } from 'core/helpers/common'
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
+import { FlowService } from '@/core/services'
+import { notifyInfo, notifyError } from '@/components/Notifications'
+import { extractError } from '@/core/helpers/common'
 import { useMemo } from 'react'
 
 // const REFRESH_INTERVAL = 10 * 1000
@@ -20,9 +20,7 @@ export function useFlows(projectId) {
       throw extractError(err)
     }
   }
-  return useQuery(cacheKey, query, {
-    refetchOnWindowFocus: false,
-  })
+  return useQuery(cacheKey, query)
 }
 
 export function useFlow(id) {
@@ -39,8 +37,6 @@ export function useFlow(id) {
   }
   return useQuery(cacheKey, query, {
     enabled: !!id,
-    refetchOnWindowFocus: false,
-    staleTime: 5 * 1000,
   })
 }
 
@@ -176,11 +172,14 @@ export function useRearrangeFlow() {
           const group = groups[j]
           const oldIndex = group.flows.findIndex((f) => f.id === variables.flowId)
           if (oldIndex > -1) {
-            [flow] = group.flows.splice(oldIndex, 1)
+            ;[flow] = group.flows.splice(oldIndex, 1)
             if (flow.groupId === variables.groupId) {
               targetGroup = group
             } else {
-              targetGroup = project.entities.map(entity => entity.groups).flat().find((group) => group.id === variables.groupId)
+              targetGroup = project.entities
+                .map((entity) => entity.groups)
+                .flat()
+                .find((group) => group.id === variables.groupId)
             }
             break
           }
@@ -204,13 +203,16 @@ export function useRearrangeFlow() {
 }
 
 export function useFlowCategories() {
-  return useMemo(() => ({
-    profitLossOptions,
-    profitLossSubcategoryOptions,
-    cashFlowOptions,
-    balanceSheetOptions,
-    balanceSheetSubcategoryOptions,
-  }), [])
+  return useMemo(
+    () => ({
+      profitLossOptions,
+      profitLossSubcategoryOptions,
+      cashFlowOptions,
+      balanceSheetOptions,
+      balanceSheetSubcategoryOptions,
+    }),
+    [],
+  )
 }
 
 const cashFlowOptions = [

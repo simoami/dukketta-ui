@@ -1,0 +1,173 @@
+import React, { useState, useCallback } from 'react'
+import PropTypes from 'prop-types'
+import { Redirect } from 'react-router-dom'
+import compose from '@shopify/react-compose'
+import { inject } from 'mobx-react'
+import { makeStyles } from '@material-ui/core/styles'
+import { Login2FASchema } from '@/core/helpers/validations'
+import { fieldToTextField } from '@/core/helpers/form'
+// Components
+import { Formik, Form, Field } from 'formik'
+import { Trans, useTranslation } from 'react-i18next'
+import TextField from '@material-ui/core/TextField'
+import Typography from '@material-ui/core/Typography'
+import { Link } from '@material-ui/core'
+import NotificationBar from '@/components/NotificationBar'
+import Button from '@/components/Button'
+import { getQueryParam } from '@/core/helpers/common'
+import { useLocalStorage } from '@/core/helpers/hooks'
+import { useProfile } from '@/core/api/users'
+
+function getErrorMessage(error) {
+  const {
+    response: { status, data },
+  } = error
+  switch (status) {
+    case 401:
+      return <Trans i18nKey="login.2fa.invalidToken" />
+    default:
+      // eslint-disable-next-line no-console
+      console.log(data.message)
+      return <Trans i18nKey="common.errors.internal" />
+  }
+}
+
+const useStyles = makeStyles((theme) => ({
+  form: {
+    marginTop: '-10%',
+    paddingLeft: 100,
+    paddingRight: 100,
+    flexBasis: 700,
+    boxSizing: 'border-box',
+    [theme.breakpoints.down('sm')]: {
+      paddingLeft: theme.spacing(2),
+      paddingRight: theme.spacing(2),
+    },
+  },
+  title: {
+    marginBottom: theme.spacing(3),
+  },
+  footer: {
+    ...theme.typography.body2,
+    color: theme.standards.colors.gray[700],
+    marginTop: theme.spacing(1.5),
+    textAlign: 'center',
+    '& > div': {
+      '&:first-child': {
+        display: 'flex',
+        justifyContent: 'space-between',
+      },
+    },
+  },
+  securityLink: {
+    marginTop: theme.spacing(4),
+  },
+  instructions: {
+    marginTop: theme.spacing(2),
+  },
+}))
+
+const MFALogin = ({ loginWith2FA, logout }) => {
+  const [error, setError] = useState(null)
+  const [token] = useLocalStorage('2faToken')
+  const { t } = useTranslation()
+  const classes = useStyles()
+  const { data: profile } = useProfile()
+
+  const initialValues = {
+    code: '',
+  }
+
+  const handleSubmit = useCallback(
+    async (values, { setSubmitting }) => {
+      try {
+        setError(null)
+        await loginWith2FA(values.code, token)
+        // await getProfile()
+      } catch (err) {
+        setError(err)
+      } finally {
+        setSubmitting(false)
+      }
+    },
+    [loginWith2FA, token],
+  )
+
+  if (profile) {
+    const nextUrl = getQueryParam('next')
+    return <Redirect to={nextUrl || '/switch-team'} />
+  }
+
+  return (
+    <Formik
+      initialValues={initialValues}
+      validationSchema={Login2FASchema()}
+      onSubmit={handleSubmit}
+    >
+      {({ isValid, isSubmitting }) => (
+        <Form className={classes.form}>
+          <Typography variant="h5" className={classes.title} paragraph>
+            <Trans i18nKey="login.2fa.title" />
+          </Typography>
+          <NotificationBar type="error" message={error && getErrorMessage(error)} effect="scale" />
+          <Typography variant="body1" className={classes.title}>
+            <Trans i18nKey="login.2fa.summary" />
+          </Typography>
+          <Field name="code">
+            {(props) => (
+              <TextField
+                id="email"
+                fullWidth
+                variant="outlined"
+                color="secondary"
+                margin="normal"
+                autoComplete="username"
+                autoFocus
+                className="text-md"
+                placeholder={t('Enter 6 digit code')}
+                {...fieldToTextField(props)}
+              />
+            )}
+          </Field>
+          <Button
+            fullWidth
+            type="submit"
+            variant="contained"
+            color="secondary"
+            size="large"
+            className="mt20"
+            busy={isSubmitting}
+            disabled={!isValid || isSubmitting}
+          >
+            <Trans i18nKey="login.2fa.submitLabel" />
+          </Button>
+          <Typography variant="subtitle1" className={classes.instructions}>
+            <Trans i18nKey="login.2fa.instructions.noDevice" />
+          </Typography>
+          <Typography variant="body1">
+            <Link color="secondary">
+              <Trans i18nKey="login.2fa.instructions.useBackupCodes" />
+            </Link>
+          </Typography>
+          <Typography variant="body1">
+            <Link href="#" color="secondary" onClick={logout}>
+              <Trans i18nKey="navigation.logout.title" />
+            </Link>
+          </Typography>
+        </Form>
+      )}
+    </Formik>
+  )
+}
+
+MFALogin.propTypes = {
+  loginWith2FA: PropTypes.func.isRequired,
+  logout: PropTypes.func.isRequired,
+}
+
+const mapStateToProps = (stores) => ({
+  loginWith2FA: stores.authStore.loginWith2FA,
+  logout: stores.authStore.logout,
+})
+
+export default compose(inject(mapStateToProps))(MFALogin)

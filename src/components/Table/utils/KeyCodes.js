@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   Backspace: 8,
   Tab: 9,
   Enter: 13,

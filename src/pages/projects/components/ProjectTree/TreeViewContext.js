@@ -5,7 +5,7 @@ import React, { useContext } from 'react'
  */
 const TreeViewContext = React.createContext({})
 
-if (process.env.NODE_ENV !== 'production') {
+if (!import.meta.env.PROD) {
   TreeViewContext.displayName = 'TreeViewContext'
 }
 

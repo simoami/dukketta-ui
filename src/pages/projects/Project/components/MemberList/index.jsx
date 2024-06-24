@@ -1,0 +1,177 @@
+import React, { useCallback } from 'react'
+import PropTypes from 'prop-types'
+import compose from '@shopify/react-compose'
+import { inject, Observer } from 'mobx-react'
+import { makeStyles } from '@material-ui/core/styles'
+// import CloseIcon from '@material-ui/icons/Close';
+import MoreVertIcon from '@material-ui/icons/MoreVert'
+import Menu from '@material-ui/core/Menu'
+import MenuItem from '@material-ui/core/MenuItem'
+import Fade from '@material-ui/core/Fade'
+import DeleteIcon from '@material-ui/icons/Delete'
+import { IconButton } from '@material-ui/core'
+import Avatar from '@/components/Avatar'
+import Badge from '@/components/Badge'
+import { useRemoveMember } from '@/core/api/projects'
+import { useProfile } from '@/core/api/users'
+
+const useStyles = makeStyles((theme) => ({
+  avatarContainer: {
+    minWidth: 32,
+  },
+  avatar: {
+    width: 24,
+    height: 24,
+    background: theme.standards.colors.gray[300],
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 3,
+    marginRight: theme.spacing(1),
+  },
+  role: {
+    // marginLeft: theme.spacing(1),
+    ...theme.typography.overline,
+    lineHeight: 1.7,
+  },
+  leftIcon: {
+    marginRight: theme.spacing(2),
+  },
+  danger: {
+    color: theme.palette.error.main,
+  },
+  tag: {
+    marginLeft: theme.spacing(1.5),
+  },
+  avatarBlock: {
+    display: 'flex',
+    alignItems: 'center',
+  },
+  smallAvatar: {
+    width: theme.spacing(3),
+    height: theme.spacing(3),
+    marginRight: theme.spacing(1),
+  },
+  row: {
+    borderBottom: `1px solid ${theme.palette.divider}`,
+    '&:last-child': {
+      border: 0,
+    },
+  },
+  nameCell: {
+    display: 'table-cell',
+    width: '100%',
+    padding: theme.spacing(1, 0.5, 1, 1),
+  },
+  actionCell: {
+    display: 'table-cell',
+    paddingRight: theme.spacing(0.5),
+  },
+}))
+
+const MemberList = ({ project, viewStore, selectedItem, roleFilter = () => true, ...rest }) => {
+  const classes = useStyles()
+  const { data: profile } = useProfile()
+
+  const userId = profile && profile.id
+  const { mutate: removeMember } = useRemoveMember()
+
+  const getAvatarCell = useCallback(
+    (membership, userId) => {
+      const isCurrentUser = userId === membership.user.id
+      const {
+        user: { name, profilePicture },
+      } = membership
+      return (
+        <div className={classes.avatarBlock}>
+          <Avatar
+            className={classes.smallAvatar}
+            aria-label="Avatar"
+            color="light"
+            name={name}
+            src={profilePicture}
+            size="small"
+          />
+          <div>
+            {membership.user.name}
+            <div className={classes.role}>
+              {membership.isOwner ? 'Owner' : membership.role.name}
+            </div>
+          </div>
+
+          {isCurrentUser ? (
+            <Badge className={classes.tag} priority="neutral" size="small" caps text="You" />
+          ) : null}
+        </div>
+      )
+    },
+    [classes.avatarBlock, classes.role, classes.smallAvatar, classes.tag],
+  )
+
+  const handleMemberContextMenu = useCallback(
+    (member) => (e) => {
+      viewStore.setSelected(member)
+      viewStore.toggleMemberContextMenu(e.currentTarget)
+    },
+    [viewStore],
+  )
+
+  const handleRemoveMember = async () => {
+    viewStore.toggleMemberContextMenu()
+    await removeMember({ id: project.id, membershipId: selectedItem.membershipId })
+  }
+
+  const membershipList = project
+    ? project.projectMemberships.filter(roleFilter).map((membership) => (
+        <div className={classes.row} key={membership.id}>
+          <div className={classes.nameCell}>{getAvatarCell(membership, userId)}</div>
+          <div className={classes.actionCell}>
+            {!membership.isOwner ? (
+              <IconButton onClick={handleMemberContextMenu(membership)}>
+                <MoreVertIcon />
+              </IconButton>
+            ) : null}
+          </div>
+        </div>
+      ))
+    : null
+
+  return (
+    <Observer>
+      {() => (
+        <>
+          <div className={classes.table} aria-label="project collaborators" {...rest}>
+            {membershipList}
+          </div>
+          <Menu
+            MenuListProps={{ disablePadding: true, dense: true }}
+            getContentAnchorEl={null}
+            anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+            TransitionComponent={Fade}
+            anchorEl={viewStore.memberContextMenuEl}
+            open={viewStore.isMemberContextMenuShown}
+            onClose={viewStore.toggleMemberContextMenu}
+          >
+            <MenuItem className={classes.danger} onClick={handleRemoveMember}>
+              <DeleteIcon className={classes.leftIcon} />
+              Remove
+            </MenuItem>
+          </Menu>
+        </>
+      )}
+    </Observer>
+  )
+}
+
+MemberList.propTypes = {
+  selectedItem: PropTypes.object,
+  roleFilter: PropTypes.func,
+  viewStore: PropTypes.object.isRequired,
+}
+
+const mapStateToProps = (stores) => ({
+  selectedItem: stores.viewStore.selected,
+  viewStore: stores.viewStore,
+})
+
+export default compose(inject(mapStateToProps))(MemberList)

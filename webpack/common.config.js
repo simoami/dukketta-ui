@@ -138,18 +138,19 @@ module.exports = ({ production = false, ssr = false } = {}) => {
             markup: `<div id="app">${ssr ? '<%- markup %>' : ''}</div>`,
             inject: false,
           },
-          production ? {
-            collapseWhitespace: true,
-            keepClosingSlash: true,
-            minifyJS: true,
-            minifyCSS: true,
-            removeComments: true,
-            removeEmptyAttributes: true,
-            removeRedundantAttributes: true,
-            removeScriptTypeAttributes: true,
-            removeStyleLinkTypeAttributes: true,
-            useShortDoctype: true,
-          }
+          production
+            ? {
+                collapseWhitespace: true,
+                keepClosingSlash: true,
+                minifyJS: true,
+                minifyCSS: true,
+                removeComments: true,
+                removeEmptyAttributes: true,
+                removeRedundantAttributes: true,
+                removeScriptTypeAttributes: true,
+                removeStyleLinkTypeAttributes: true,
+                useShortDoctype: true,
+              }
             : {},
         ),
       ),

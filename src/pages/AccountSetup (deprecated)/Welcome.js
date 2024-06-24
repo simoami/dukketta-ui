@@ -8,10 +8,10 @@ import Button from '@material-ui/core/Button'
 import Divider from '@material-ui/core/Divider'
 import Typography from '@material-ui/core/Typography'
 import Link from '@material-ui/core/Link'
-import EmptyState from 'components/EmptyState'
-import CongratsImage from 'components/SvgIcons/EmptyStates/Congrats'
+import EmptyState from '@/components/EmptyState'
+import CongratsImage from '@/components/SvgIcons/EmptyStates/Congrats'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   emptyStateContainer: {
     marginBottom: '7vh',
   },
@@ -46,10 +46,20 @@ const Welcome = () => {
       <Helmet title="Welcome to Dukketta" />
       <Grid container spacing={2} className={classes.container}>
         <EmptyState className={classes.emptyStateContainer} {...emptyStateProps} />
-        <Grid item xs={12}><Divider /></Grid>
+        <Grid item xs={12}>
+          <Divider />
+        </Grid>
         <Grid item xs={12}>
           <Typography variant="caption">
-            By continuing, you agree to the <Link color="secondary" href="/terms">Terms of Service</Link> and <Link color="secondary" href="/terms">Privacy Policy</Link>.
+            By continuing, you agree to the{' '}
+            <Link color="secondary" href="/terms">
+              Terms of Service
+            </Link>{' '}
+            and{' '}
+            <Link color="secondary" href="/terms">
+              Privacy Policy
+            </Link>
+            .
           </Typography>
         </Grid>
       </Grid>

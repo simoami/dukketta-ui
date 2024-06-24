@@ -1,7 +1,7 @@
-import { useQuery, useQueryClient, useMutation } from 'react-query'
-import { GroupService } from 'core/services'
-import { notifyInfo, notifyError } from 'components/Notifications'
-import { extractError } from 'core/helpers/common'
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
+import { GroupService } from '@/core/services'
+import { notifyInfo, notifyError } from '@/components/Notifications'
+import { extractError } from '@/core/helpers/common'
 
 // const REFRESH_INTERVAL = 10 * 1000
 
@@ -19,9 +19,7 @@ export function useGroups(projectId) {
       throw extractError(err)
     }
   }
-  return useQuery(cacheKey, query, {
-    refetchOnWindowFocus: false,
-  })
+  return useQuery(cacheKey, query)
 }
 
 export function useGroup(id) {
@@ -38,7 +36,6 @@ export function useGroup(id) {
   }
   return useQuery(cacheKey, query, {
     enabled: !!id,
-    refetchOnWindowFocus: false,
   })
 }
 
@@ -148,12 +145,13 @@ export function useRearrangeGroup() {
       for (let i = 0, len = project.entities.length; i < len; i++) {
         const entity = project.entities[i]
         const groups = entity.groups
-        const oldIndex = groups.findIndex(g => g.id === variables.groupId)
+        const oldIndex = groups.findIndex((g) => g.id === variables.groupId)
         if (oldIndex > -1) {
-          [group] = groups.splice(oldIndex, 1)
-          targetEntity = group.entityId === variables.entityId
-            ? entity
-            : project.entities.find((entity) => entity.id === variables.entityId)
+          ;[group] = groups.splice(oldIndex, 1)
+          targetEntity =
+            group.entityId === variables.entityId
+              ? entity
+              : project.entities.find((entity) => entity.id === variables.entityId)
           break
         }
       }
