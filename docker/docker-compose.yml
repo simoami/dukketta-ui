@@ -1,0 +1,82 @@
+# Docker Compose to set up api and db in sync
+
+services:
+  api:
+    build:
+      context: ../../data-service
+      dockerfile: ./Dockerfile
+    image: data-service
+    command: yarn start
+    ports:
+      - 8080:8080
+    links:
+      - db:postgres
+      - reporting
+      - export
+    depends_on:
+      - migration
+      # - cache
+    environment:
+      - PORT=8080
+      - DB_HOST=db
+      - DB_USER=dukketta-user
+      - DB_PASSWORD=***REMOVED***
+      - SENDGRID_API_KEY=***REMOVED***
+      - GOOGLE_APPLICATION_CREDENTIALS=../.gcloud/keyfile.json
+      - REPORTING_SERVICE_URL=http://reporting:8080
+      - EXPORT_SERVICE_URL=http://export:8080
+
+  # cache:
+  #   image: redis:6.2-alpine
+  #   restart: always
+  #   ports:
+  #     - '6379:6379'
+  #   command: redis-server --save 20 1 --loglevel warning
+  db:
+    image: postgres:latest
+    # restart: always
+    ports:
+      - 5543:5432
+    command: ['postgres', '-c', 'log_statement=all']
+    environment:
+      POSTGRES_DB: dukketta
+      POSTGRES_USER: dukketta-user
+      POSTGRES_PASSWORD: ***REMOVED***
+
+  migration:
+    build:
+      context: ../../data-service
+      dockerfile: ./Dockerfile
+    image: data-service
+    command: >
+      bash -c "yarn db:migrate && yarn db:seed"
+    links:
+      - db:postgres
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_USER=dukketta-user
+      - DB_PASSWORD=***REMOVED***
+  
+  reporting:
+    build:
+      context: ../../reporting-service
+      dockerfile: ./Dockerfile
+    image: reporting-service
+    ports:
+      - 8081:8080
+    command: python app.py
+    environment:
+      - PORT=8080
+  export:
+    build:
+      context: ../../export-service
+      dockerfile: ./Dockerfile
+    image: export-service
+    ports:
+      - 8082:8080
+    command: python manage.py runserver
+    environment:
+      - PORT=8080
+    
