@@ -1,89 +1,46 @@
 # Dukketta UI
 
-[![CircleCI](https://circleci.com/bb/dukketta/dukketta-ui/tree/develop.svg?style=svg&circle-token=***REMOVED***)](https://circleci.com/bb/dukketta/dukketta-ui/tree/develop)
+React front end for Dukketta.
 
-Dukketta Front-End App, built with React.
+Dukketta is a financial forecasting SaaS. Users build a project for a company, model revenue, costs, financing and cash flows, and get P&L, balance sheet and cash-flow statements by month, quarter and year, with Excel export. Each customer organization is a tenant with its own members, roles and subdomain.
 
-# Setup
+Stack: React, TypeScript and JavaScript, Vite, Material-UI, MobX, TanStack Query, Formik, Handsontable, Recharts, i18next.
 
-Add the following host entry to `/etc/hosts` or equivalent
+## Run locally
 
-```
-127.0.0.1       dukketta.local www.dukketta.local app.dukketta.local northwind.dukketta.local dukketta.dukketta.local test.dukketta.local
-```
+Requirements: Node 16+, Yarn.
 
-Install the LTS version of node along with Yarn
-To switch between node versions use the `n` tool. Example: `n lts` will install the LTS version of node
+1. Add local host names (each tenant is served on its own subdomain):
+   ```
+   127.0.0.1  dukketta.local app.dukketta.local northwind.dukketta.local
+   ```
+2. Start [dukketta-data-service](https://github.com/simoami/dukketta-data-service). The dev server proxies `/api` to `http://127.0.0.1:8080` (see `vite.config.js`).
+3. Set the API URL in `env/.env.local` (`VITE_API_SERVER_URL`, `VITE_API_SERVER_BASE_PATH=/api/v1`).
+4. Install and start:
+   ```
+   yarn install
+   yarn start
+   ```
+   Then open https://app.dukketta.local:3000.
 
-## Development
+Other commands: `yarn build:prod` (production build), `yarn test` (lint and Jest), `yarn lint`. A `Dockerfile` builds the app and serves it with nginx.
 
-```
-$ yarn install
-$ yarn start
+## Repositories
 
-```
-
-Then point your browser to https://app.dukketta.local:3000
-
-## Building for production
-
-```
-$ yarn build
-```
-
-Clean the `build` folder and rebuilds the app for deployment
-
-```
-$ yarn build:debug
-```
-
-Builds the app into the 'build' folder without minification
-
-## Run automated test suite
+| Repo | Role |
+| --- | --- |
+| [dukketta-ui](https://github.com/simoami/dukketta-ui) | React front end: projects, model editors, report views |
+| [dukketta-data-service](https://github.com/simoami/dukketta-data-service) | Core API (Node, TypeScript, Fastify, Postgres): tenants, auth, projects, statements |
+| [dukketta-reporting-service](https://github.com/simoami/dukketta-reporting-service) | Python calculation engine that turns models into financial statements |
+| [dukketta-export-service](https://github.com/simoami/dukketta-export-service) | Python service that exports reports to Excel |
+| [dukketta-api-server](https://github.com/simoami/dukketta-api-server) | First-generation API (LoopBack, MongoDB), replaced by data-service |
+| [dukketta-api-testing](https://github.com/simoami/dukketta-api-testing) | Postman/Newman API test suites for the calculation engine |
 
 ```
-$ yarn test
+browser -> dukketta-ui -> data-service (Postgres, Redis) -> reporting-service
+                                                         -> export-service
 ```
 
-## Run ESLint
+## License
 
-```
-$ yarn lint
-```
-
-## Analyze build
-
-Analyze build by running and displaying a bundle audit report:
-
-```
-yarn analyze
-```
-
-### Commit and Release
-
-Commit messages need to follow the Conventional Commits specification.
-https://www.conventionalcommits.org/en/v1.0.0/
-
-```
-<type>[optional scope]: <description>
-```
-where type is:
-- fix: patches a bug in your codebase and will trigger a patch version bump
-- feat: introduces a new feature to the codebase and will trigger a minor version bump
-- BREAKING CHANGE: a commit that has a footer BREAKING CHANGE:, or appends a ! after 
-  the type/scope, introduces a breaking API change and will trigger a major version bump
-- types other than fix: and feat: are allowed. Recommended types are:
-  build:, chore:, ci:, docs:, style:, refactor:, perf:, test: will trigger a patch update
-
-  To release and push changes to develop, use:
-  ```
-  yarn release
-  ```
-
-## Material-UI Icons
-
-You can import Material-UI SVG icons. Here's where to find a [list of them.](https://github.com/callemall/material-ui/tree/master/src/svg-icons)
-
-## Author
-
-Simo Moujami <smoujami@dukketta.com>
+MIT. See [LICENSE](LICENSE).
